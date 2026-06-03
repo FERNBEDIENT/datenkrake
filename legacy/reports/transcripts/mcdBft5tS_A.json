@@ -1,0 +1,1536 @@
+{
+  "video_id": "mcdBft5tS_A",
+  "title": "Layer 2 Switch vs. Layer 3 Switch | Differences & When Should I Use Which?",
+  "url": "https://www.youtube.com/watch?v=mcdBft5tS_A",
+  "upload_date": null,
+  "duration": 548.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Was ist eigentlich der Unterschied",
+      "start": 0.16,
+      "duration": 3.239
+    },
+    {
+      "text": "zwischen einem Leer 2 Switch und einem",
+      "start": 1.319,
+      "duration": 3.841
+    },
+    {
+      "text": "Leer 3 Switch? Genau das erkläre ich",
+      "start": 3.399,
+      "duration": 3.791
+    },
+    {
+      "text": "euch in diesem",
+      "start": 5.16,
+      "duration": 6.88
+    },
+    {
+      "text": "[Musik]",
+      "start": 7.19,
+      "duration": 7.01
+    },
+    {
+      "text": "Video. Hallo und herzlich willkommen zu",
+      "start": 12.04,
+      "duration": 3.519
+    },
+    {
+      "text": "diesem neuen Video. Schön, dass du",
+      "start": 14.2,
+      "duration": 2.8
+    },
+    {
+      "text": "wieder eingeschaltet hast. Wir schauen",
+      "start": 15.559,
+      "duration": 3.121
+    },
+    {
+      "text": "uns heute an, was ist der Unterschied",
+      "start": 17.0,
+      "duration": 4.24
+    },
+    {
+      "text": "zwischen einem Layer 3 Switch und einem",
+      "start": 18.68,
+      "duration": 4.4
+    },
+    {
+      "text": "Layer 2 Switch? Das ist ja vielleicht",
+      "start": 21.24,
+      "duration": 2.799
+    },
+    {
+      "text": "auch dem einen oder anderen nicht so",
+      "start": 23.08,
+      "duration": 2.76
+    },
+    {
+      "text": "ganz so klar. Ich versuche das hier auf",
+      "start": 24.039,
+      "duration": 3.32
+    },
+    {
+      "text": "einfache Weise euch dann jetzt mal zu",
+      "start": 25.84,
+      "duration": 3.64
+    },
+    {
+      "text": "erklären. Äh Spoiler, es geht natürlich",
+      "start": 27.359,
+      "duration": 4.601
+    },
+    {
+      "text": "wieder um das Osi Schichtenmodell. Das",
+      "start": 29.48,
+      "duration": 3.36
+    },
+    {
+      "text": "werden wir uns jetzt auch noch mal ein",
+      "start": 31.96,
+      "duration": 3.04
+    },
+    {
+      "text": "bisschen näher im Detail anschauen, was",
+      "start": 32.84,
+      "duration": 3.719
+    },
+    {
+      "text": "das damit zu tun hat und vor allen",
+      "start": 35.0,
+      "duration": 2.719
+    },
+    {
+      "text": "Dingen auch, was sind die Vor und",
+      "start": 36.559,
+      "duration": 3.281
+    },
+    {
+      "text": "Nachteile für einen Layer 2 Switch und",
+      "start": 37.719,
+      "duration": 3.641
+    },
+    {
+      "text": "die Vor und Nachteile für ein Layer 3",
+      "start": 39.84,
+      "duration": 3.52
+    },
+    {
+      "text": "Switch und am Ende ist auch die Frage,",
+      "start": 41.36,
+      "duration": 3.679
+    },
+    {
+      "text": "was soll ich jetzt wirklich kaufen? Das",
+      "start": 43.36,
+      "duration": 2.96
+    },
+    {
+      "text": "ist vielleicht für den ein anderen von",
+      "start": 45.039,
+      "duration": 2.921
+    },
+    {
+      "text": "euch ganz wichtig. Deswegen würde ich",
+      "start": 46.32,
+      "duration": 2.719
+    },
+    {
+      "text": "sagen, starten wir rein in den",
+      "start": 47.96,
+      "duration": 2.759
+    },
+    {
+      "text": "Screencast. Um das Ganze ein bisschen",
+      "start": 49.039,
+      "duration": 3.16
+    },
+    {
+      "text": "besser zu verstehen, habe ich euch hier",
+      "start": 50.719,
+      "duration": 3.761
+    },
+    {
+      "text": "mal das Osi Schichtenmodell mitgebracht.",
+      "start": 52.199,
+      "duration": 4.121
+    },
+    {
+      "text": "Dazu gibt's auch ein dediziertes Video,",
+      "start": 54.48,
+      "duration": 3.079
+    },
+    {
+      "text": "was ich euch verlinkt habe, wenn ihr",
+      "start": 56.32,
+      "duration": 3.32
+    },
+    {
+      "text": "wirklich die kompletten Schichten mal",
+      "start": 57.559,
+      "duration": 3.96
+    },
+    {
+      "text": "erklärt haben wollt und wissen wollt,",
+      "start": 59.64,
+      "duration": 3.64
+    },
+    {
+      "text": "was damit passiert. Das Osi",
+      "start": 61.519,
+      "duration": 3.6
+    },
+    {
+      "text": "Schichtenmodell oder auch Open System",
+      "start": 63.28,
+      "duration": 3.0
+    },
+    {
+      "text": "Interconnection Modell ist ein",
+      "start": 65.119,
+      "duration": 3.161
+    },
+    {
+      "text": "Referenzmodell, das die Kommunikation in",
+      "start": 66.28,
+      "duration": 3.64
+    },
+    {
+      "text": "Netzwerken in sieben Schichten",
+      "start": 68.28,
+      "duration": 3.64
+    },
+    {
+      "text": "unterteilt. Jede dieser Schichten hat",
+      "start": 69.92,
+      "duration": 4.08
+    },
+    {
+      "text": "spezielle Aufgaben und definiert, wie",
+      "start": 71.92,
+      "duration": 3.48
+    },
+    {
+      "text": "Daten von einem Gerät zum anderen",
+      "start": 74.0,
+      "duration": 3.04
+    },
+    {
+      "text": "übertragen werden. Ein Switch kann auf",
+      "start": 75.4,
+      "duration": 3.48
+    },
+    {
+      "text": "unterschiedlichen Ebenen dieses Modells",
+      "start": 77.04,
+      "duration": 3.8
+    },
+    {
+      "text": "arbeiten. Stell dir das OSI Modell wie",
+      "start": 78.88,
+      "duration": 3.8
+    },
+    {
+      "text": "ein mehrstückiges Gebäude vor. Jede",
+      "start": 80.84,
+      "duration": 3.76
+    },
+    {
+      "text": "Etage hat ihre eigene Funktion und",
+      "start": 82.68,
+      "duration": 3.56
+    },
+    {
+      "text": "Verantwortung. Auf der zweiten Etage",
+      "start": 84.6,
+      "duration": 3.72
+    },
+    {
+      "text": "finden wir die Layer 2 Switche, die sich",
+      "start": 86.24,
+      "duration": 4.08
+    },
+    {
+      "text": "um die direkte Datenübertragung zwischen",
+      "start": 88.32,
+      "duration": 3.68
+    },
+    {
+      "text": "Geräten kümmern. ein Stockwerk darüber.",
+      "start": 90.32,
+      "duration": 3.32
+    },
+    {
+      "text": "Auf der dritten Ebene befinden sich die",
+      "start": 92.0,
+      "duration": 3.56
+    },
+    {
+      "text": "Layer 3 Switche, die nicht nur Geräte",
+      "start": 93.64,
+      "duration": 3.759
+    },
+    {
+      "text": "verbinden, sondern auch den Datenverkehr",
+      "start": 95.56,
+      "duration": 3.559
+    },
+    {
+      "text": "zwischen verschiedenen Netzwerken",
+      "start": 97.399,
+      "duration": 3.561
+    },
+    {
+      "text": "organisieren. Starten wir mit der",
+      "start": 99.119,
+      "duration": 3.161
+    },
+    {
+      "text": "Bitübertragungsschicht. Das ist die",
+      "start": 100.96,
+      "duration": 3.159
+    },
+    {
+      "text": "unterste Schicht. Diese stellt einen",
+      "start": 102.28,
+      "duration": 3.76
+    },
+    {
+      "text": "physikalischen Layer zur Verfügung. Auf",
+      "start": 104.119,
+      "duration": 3.801
+    },
+    {
+      "text": "dieser Ebene wird gelöst, auf welche Art",
+      "start": 106.04,
+      "duration": 3.88
+    },
+    {
+      "text": "und Weise ein einzelnes Bit übertragen",
+      "start": 107.92,
+      "duration": 3.64
+    },
+    {
+      "text": "werden soll. In Rechenzentrum werden",
+      "start": 109.92,
+      "duration": 3.239
+    },
+    {
+      "text": "Informationen in Form von Bit oder",
+      "start": 111.56,
+      "duration": 3.599
+    },
+    {
+      "text": "Symbolfolgen übertragen. In Kupferkabel",
+      "start": 113.159,
+      "duration": 3.32
+    },
+    {
+      "text": "oder bei Funkübertragung sind",
+      "start": 115.159,
+      "duration": 2.56
+    },
+    {
+      "text": "elektromagnetische Wellen die",
+      "start": 116.479,
+      "duration": 2.721
+    },
+    {
+      "text": "Informationsträger. Hardware in dieser",
+      "start": 117.719,
+      "duration": 3.76
+    },
+    {
+      "text": "Schicht sind z.B. Stecker, Leitung,",
+      "start": 119.2,
+      "duration": 4.36
+    },
+    {
+      "text": "Repeater oder auch Hubs. Schaden wir mit",
+      "start": 121.479,
+      "duration": 4.32
+    },
+    {
+      "text": "der zweiten Schicht. Layer 2 Switcher",
+      "start": 123.56,
+      "duration": 3.36
+    },
+    {
+      "text": "arbeiten auf der sogenannten",
+      "start": 125.799,
+      "duration": 2.721
+    },
+    {
+      "text": "Sicherungsschicht oder auch Datalink",
+      "start": 126.92,
+      "duration": 3.479
+    },
+    {
+      "text": "Layer genannt, also der zweiten Schicht",
+      "start": 128.52,
+      "duration": 3.719
+    },
+    {
+      "text": "des OSI Modells. Diese Schicht ist für",
+      "start": 130.399,
+      "duration": 3.48
+    },
+    {
+      "text": "die direkte Datenübertragung zwischen",
+      "start": 132.239,
+      "duration": 3.561
+    },
+    {
+      "text": "Geräten in einem lokalen Netzwerk, also",
+      "start": 133.879,
+      "duration": 3.961
+    },
+    {
+      "text": "LAN verantwortlich. Ein LAN Switch nutzt",
+      "start": 135.8,
+      "duration": 4.36
+    },
+    {
+      "text": "hier MACAressen, also Media Access",
+      "start": 137.84,
+      "duration": 4.56
+    },
+    {
+      "text": "Control, um Datenpakete an das richtige",
+      "start": 140.16,
+      "duration": 3.64
+    },
+    {
+      "text": "Gerät weiterzuleiten. Ein einfaches",
+      "start": 142.4,
+      "duration": 3.32
+    },
+    {
+      "text": "Beispiel: Stell dir ein Bürogebäude mit",
+      "start": 143.8,
+      "duration": 3.88
+    },
+    {
+      "text": "mehreren Computern vor, die miteinander",
+      "start": 145.72,
+      "duration": 4.0
+    },
+    {
+      "text": "vernetzt sind. Ein Layer 2 Switch sorgt",
+      "start": 147.68,
+      "duration": 4.04
+    },
+    {
+      "text": "dafür, dass die Daten eines Computers",
+      "start": 149.72,
+      "duration": 4.159
+    },
+    {
+      "text": "nur an den richtigen Empfänger innerhalb",
+      "start": 151.72,
+      "duration": 3.76
+    },
+    {
+      "text": "des Netzwerks gesendet werden. Dabei",
+      "start": 153.879,
+      "duration": 3.0
+    },
+    {
+      "text": "wird die physische Adresse, also die",
+      "start": 155.48,
+      "duration": 3.08
+    },
+    {
+      "text": "MAC-adresse jedes angeschlossenen",
+      "start": 156.879,
+      "duration": 4.121
+    },
+    {
+      "text": "Gerätes verwendet, um den Datenverkehr",
+      "start": 158.56,
+      "duration": 4.679
+    },
+    {
+      "text": "effizient zu steuern. Ein Layer 2 Switch",
+      "start": 161.0,
+      "duration": 4.44
+    },
+    {
+      "text": "ist ideal, wenn du ein einzelnes lokales",
+      "start": 163.239,
+      "duration": 4.241
+    },
+    {
+      "text": "Netzwerk betreiben möchtest, indem alle",
+      "start": 165.44,
+      "duration": 4.0
+    },
+    {
+      "text": "Geräte direkt miteinander kommunizieren",
+      "start": 167.48,
+      "duration": 3.839
+    },
+    {
+      "text": "können. Solche Switche sind oft die",
+      "start": 169.44,
+      "duration": 4.079
+    },
+    {
+      "text": "erste Wahl für kleine Netzwerke wie z.B.",
+      "start": 171.319,
+      "duration": 3.321
+    },
+    {
+      "text": "für einem Büro oder auch einem",
+      "start": 173.519,
+      "duration": 2.72
+    },
+    {
+      "text": "Smarthome. Auf dieser Schicht ist auch",
+      "start": 174.64,
+      "duration": 2.4
+    },
+    {
+      "text": "das",
+      "start": 176.239,
+      "duration": 3.321
+    },
+    {
+      "text": "ii80211 Protokoll angesiedelt, was viele",
+      "start": 177.04,
+      "duration": 3.88
+    },
+    {
+      "text": "wahrscheinlich eher unter dem",
+      "start": 179.56,
+      "duration": 3.319
+    },
+    {
+      "text": "WLANSandard kennen. Weiter geht es mit",
+      "start": 180.92,
+      "duration": 3.8
+    },
+    {
+      "text": "der Vermittlungsschicht. Layer 3",
+      "start": 182.879,
+      "duration": 3.28
+    },
+    {
+      "text": "Switcher hingegen arbeiten auf der",
+      "start": 184.72,
+      "duration": 3.079
+    },
+    {
+      "text": "Vermittlungsschicht, also der dritten",
+      "start": 186.159,
+      "duration": 3.601
+    },
+    {
+      "text": "Schicht des OSI Modells. Diese Schicht",
+      "start": 187.799,
+      "duration": 3.881
+    },
+    {
+      "text": "ist für die logische Adressierung und",
+      "start": 189.76,
+      "duration": 3.52
+    },
+    {
+      "text": "die Fahrtwahl verantwortlich. Hier",
+      "start": 191.68,
+      "duration": 3.639
+    },
+    {
+      "text": "werden IP-Adressen verwendet, um Daten",
+      "start": 193.28,
+      "duration": 3.879
+    },
+    {
+      "text": "zwischen unterschiedlichen Netzwerken zu",
+      "start": 195.319,
+      "duration": 3.2
+    },
+    {
+      "text": "routen. Stell dir vor, du hast ein",
+      "start": 197.159,
+      "duration": 2.881
+    },
+    {
+      "text": "großes Unternehmen mit mehreren",
+      "start": 198.519,
+      "duration": 2.961
+    },
+    {
+      "text": "Abteilungen, die jeweils ihr eigenes",
+      "start": 200.04,
+      "duration": 3.64
+    },
+    {
+      "text": "Netzwerk haben, z.B. Marketing, IT oder",
+      "start": 201.48,
+      "duration": 3.759
+    },
+    {
+      "text": "Vertrieb. Diese Abteilungen müssen nicht",
+      "start": 203.68,
+      "duration": 3.279
+    },
+    {
+      "text": "nur intern, sondern auch miteinander",
+      "start": 205.239,
+      "duration": 3.08
+    },
+    {
+      "text": "kommunizieren können. Hier kommt der",
+      "start": 206.959,
+      "duration": 3.2
+    },
+    {
+      "text": "Layer 3 Switch ins Spiel. Er kann Daten",
+      "start": 208.319,
+      "duration": 3.401
+    },
+    {
+      "text": "zwischen diesen verschiedenen Netzwerken",
+      "start": 210.159,
+      "duration": 3.16
+    },
+    {
+      "text": "austauschen, indem er IP-Adressen",
+      "start": 211.72,
+      "duration": 3.239
+    },
+    {
+      "text": "verwendet. Ähnlich wie ein Router, aber",
+      "start": 213.319,
+      "duration": 3.48
+    },
+    {
+      "text": "mit Geschwindigkeit und Effizienz eines",
+      "start": 214.959,
+      "duration": 3.84
+    },
+    {
+      "text": "Switches. Leer 3 Switche sind ideal,",
+      "start": 216.799,
+      "duration": 3.921
+    },
+    {
+      "text": "wenn du größere komplexe Netzwerke",
+      "start": 218.799,
+      "duration": 4.241
+    },
+    {
+      "text": "betreibst, die über mehrere Subnetze",
+      "start": 220.72,
+      "duration": 4.159
+    },
+    {
+      "text": "verteilt sind und logische Trennung",
+      "start": 223.04,
+      "duration": 3.479
+    },
+    {
+      "text": "erfordern. Das ist z.B. wie bei Firmen,",
+      "start": 224.879,
+      "duration": 3.201
+    },
+    {
+      "text": "Rechenzentren oder natürlich auch",
+      "start": 226.519,
+      "duration": 2.92
+    },
+    {
+      "text": "größeren und Smartominstallationen",
+      "start": 228.08,
+      "duration": 2.56
+    },
+    {
+      "text": "sinnvoll, in denen verschiedene",
+      "start": 229.439,
+      "duration": 2.841
+    },
+    {
+      "text": "Gerätegruppe getrennt, aber den auch",
+      "start": 230.64,
+      "duration": 3.319
+    },
+    {
+      "text": "vernetzt arbeiten soll. Ein weiteres",
+      "start": 232.28,
+      "duration": 3.959
+    },
+    {
+      "text": "klassisches Layer 3 Gerät wären z.B.",
+      "start": 233.959,
+      "duration": 3.801
+    },
+    {
+      "text": "auch die Unify Gateways, wo ich",
+      "start": 236.239,
+      "duration": 3.681
+    },
+    {
+      "text": "natürlich dann VLAN etc. auch einstellen",
+      "start": 237.76,
+      "duration": 3.6
+    },
+    {
+      "text": "kann oder auf der rechten Seite sehen",
+      "start": 239.92,
+      "duration": 3.84
+    },
+    {
+      "text": "wir z.B. noch mal einen entsprechenden",
+      "start": 241.36,
+      "duration": 4.879
+    },
+    {
+      "text": "Layer 3 Switch von Unify, der z.B.",
+      "start": 243.76,
+      "duration": 4.559
+    },
+    {
+      "text": "mehrere Layer 2 Switche unter sich hat",
+      "start": 246.239,
+      "duration": 3.321
+    },
+    {
+      "text": "und oben dann letztendlich dieses",
+      "start": 248.319,
+      "duration": 3.881
+    },
+    {
+      "text": "komplette Routing vornimmt und da",
+      "start": 249.56,
+      "duration": 4.2
+    },
+    {
+      "text": "letztendlich die Datenpakete an die",
+      "start": 252.2,
+      "duration": 3.2
+    },
+    {
+      "text": "richtige Stelle weiterleitet. Kommen wir",
+      "start": 253.76,
+      "duration": 3.439
+    },
+    {
+      "text": "jetzt noch zu den Vor und nachteilen der",
+      "start": 255.4,
+      "duration": 3.079
+    },
+    {
+      "text": "jeweiligen Switche, weil ihr vielleicht",
+      "start": 257.199,
+      "duration": 2.801
+    },
+    {
+      "text": "nicht weiß, okay, was kann der eine, was",
+      "start": 258.479,
+      "duration": 3.04
+    },
+    {
+      "text": "kann der andere, für was brauche ich",
+      "start": 260.0,
+      "duration": 2.96
+    },
+    {
+      "text": "jetzt was? Ich habe euch das mal hier in",
+      "start": 261.519,
+      "duration": 2.281
+    },
+    {
+      "text": "dieser Tabelle so ein bisschen",
+      "start": 262.96,
+      "duration": 2.64
+    },
+    {
+      "text": "aufgelistet. Wir haben den ersten Punkt",
+      "start": 263.8,
+      "duration": 3.959
+    },
+    {
+      "text": "Weiterleitung der Datenpakete. Leer 2",
+      "start": 265.6,
+      "duration": 4.039
+    },
+    {
+      "text": "Switche leiten Datenpakete basiert auf",
+      "start": 267.759,
+      "duration": 3.201
+    },
+    {
+      "text": "den Macadressen der angeschlossenen",
+      "start": 269.639,
+      "duration": 2.321
+    },
+    {
+      "text": "Geräte weiter, hatte ich ja gerade",
+      "start": 270.96,
+      "duration": 2.519
+    },
+    {
+      "text": "gesagt. Das sorgt für schnelle und",
+      "start": 271.96,
+      "duration": 3.079
+    },
+    {
+      "text": "direkt direkte Verbindung innerhalb",
+      "start": 273.479,
+      "duration": 3.641
+    },
+    {
+      "text": "eines lokalen Netz. Leer drei Switche",
+      "start": 275.039,
+      "duration": 3.72
+    },
+    {
+      "text": "hingegen arbeiten mit IP-Adressen und",
+      "start": 277.12,
+      "duration": 3.72
+    },
+    {
+      "text": "nutzen Rootingtabellen, um den besten",
+      "start": 278.759,
+      "duration": 3.601
+    },
+    {
+      "text": "Fah für die Daten zu finden. Das",
+      "start": 280.84,
+      "duration": 3.639
+    },
+    {
+      "text": "ermöglicht die Kommunikation zwischen",
+      "start": 282.36,
+      "duration": 3.64
+    },
+    {
+      "text": "verschiedene Netzwerken. Nächste Punkt",
+      "start": 284.479,
+      "duration": 3.841
+    },
+    {
+      "text": "ist Konfiguration. Layer 2 Switche sind",
+      "start": 286.0,
+      "duration": 4.039
+    },
+    {
+      "text": "oft sehr einfach einzurichten. In vielen",
+      "start": 288.32,
+      "duration": 3.439
+    },
+    {
+      "text": "Fällen reicht es sie anzuschließen und",
+      "start": 290.039,
+      "duration": 3.641
+    },
+    {
+      "text": "sie funktionieren sofort. Layer 3",
+      "start": 291.759,
+      "duration": 4.0
+    },
+    {
+      "text": "Switche erfordern dagegen eine komplexe",
+      "start": 293.68,
+      "duration": 3.56
+    },
+    {
+      "text": "Konfiguration, da sie nicht nur die",
+      "start": 295.759,
+      "duration": 2.801
+    },
+    {
+      "text": "Netzwerferverbindung, sondern auch",
+      "start": 297.24,
+      "duration": 2.84
+    },
+    {
+      "text": "Routingentscheidungen verwalten müssen.",
+      "start": 298.56,
+      "duration": 3.12
+    },
+    {
+      "text": "Kommen wir als nächstes zu den Kosten.",
+      "start": 300.08,
+      "duration": 3.48
+    },
+    {
+      "text": "Layer 2 Switche sind in der Regel",
+      "start": 301.68,
+      "duration": 3.88
+    },
+    {
+      "text": "kostengünstiger und daher ideal für",
+      "start": 303.56,
+      "duration": 3.359
+    },
+    {
+      "text": "kleine Netzwerke, bei denen die",
+      "start": 305.56,
+      "duration": 3.0
+    },
+    {
+      "text": "Anforderung überschaubar sind. Layer 3",
+      "start": 306.919,
+      "duration": 3.441
+    },
+    {
+      "text": "Switche sind teurer, bieten dafür aber",
+      "start": 308.56,
+      "duration": 3.44
+    },
+    {
+      "text": "deutlich mehr Funktion und sind besser",
+      "start": 310.36,
+      "duration": 3.839
+    },
+    {
+      "text": "für große komplexe Netzwerke geil. Als",
+      "start": 312.0,
+      "duration": 3.919
+    },
+    {
+      "text": "nächstes kommen wir zu Flow Accounting.",
+      "start": 314.199,
+      "duration": 3.641
+    },
+    {
+      "text": "Beide Gerätetypen unterstützen Flow",
+      "start": 315.919,
+      "duration": 3.361
+    },
+    {
+      "text": "Accounting, also die Erfassung und",
+      "start": 317.84,
+      "duration": 3.16
+    },
+    {
+      "text": "Überwachung von Datenflüssen, was bei",
+      "start": 319.28,
+      "duration": 3.32
+    },
+    {
+      "text": "der Netzwerküberwachung hilfreich sein",
+      "start": 321.0,
+      "duration": 3.319
+    },
+    {
+      "text": "kann. Kommen wir als nächstes zu Latenz.",
+      "start": 322.6,
+      "duration": 3.68
+    },
+    {
+      "text": "Layer 2 Switche bieten oft geringe",
+      "start": 324.319,
+      "duration": 4.241
+    },
+    {
+      "text": "Latenzzeiten, da sie Datenpakete direkt",
+      "start": 326.28,
+      "duration": 4.12
+    },
+    {
+      "text": "weiterleiten können, ohne komplexe",
+      "start": 328.56,
+      "duration": 3.24
+    },
+    {
+      "text": "Routingentscheidung treffen zu müssen.",
+      "start": 330.4,
+      "duration": 2.88
+    },
+    {
+      "text": "Leer 3 Switche können höhere",
+      "start": 331.8,
+      "duration": 2.76
+    },
+    {
+      "text": "Latenzzeiten verursachen, da sie",
+      "start": 333.28,
+      "duration": 3.24
+    },
+    {
+      "text": "zusätzlich die beste Route für die Daten",
+      "start": 334.56,
+      "duration": 2.84
+    },
+    {
+      "text": "berechnen müssen. Kommen wir als",
+      "start": 336.52,
+      "duration": 2.88
+    },
+    {
+      "text": "nächstes Punkt zum Thema Routing. Layer",
+      "start": 337.4,
+      "duration": 4.079
+    },
+    {
+      "text": "2 Switche können keine Daten zwischen",
+      "start": 339.4,
+      "duration": 3.68
+    },
+    {
+      "text": "unterschiedlichen Netzwerken routen, da",
+      "start": 341.479,
+      "duration": 3.72
+    },
+    {
+      "text": "sie lokal arbeiten. Layer 3 Switche",
+      "start": 343.08,
+      "duration": 4.08
+    },
+    {
+      "text": "dagegen sind in der Lage Datenpakete",
+      "start": 345.199,
+      "duration": 3.641
+    },
+    {
+      "text": "zwischen Netzwerken zu routen, ähnlich",
+      "start": 347.16,
+      "duration": 3.039
+    },
+    {
+      "text": "wie bei einem Router. Der nächste Punkt",
+      "start": 348.84,
+      "duration": 3.96
+    },
+    {
+      "text": "ist Quality of Service. Layer 2 Switche",
+      "start": 350.199,
+      "duration": 4.241
+    },
+    {
+      "text": "bieten keine Quality of Service",
+      "start": 352.8,
+      "duration": 3.239
+    },
+    {
+      "text": "Unterstützung, was für zeitkritische",
+      "start": 354.44,
+      "duration": 3.8
+    },
+    {
+      "text": "Anwendung wie z.B. Voice over IP",
+      "start": 356.039,
+      "duration": 3.921
+    },
+    {
+      "text": "problematisch sein kann. Layer 3 Switch",
+      "start": 358.24,
+      "duration": 3.399
+    },
+    {
+      "text": "hingegen bieten Quality of Service",
+      "start": 359.96,
+      "duration": 3.6
+    },
+    {
+      "text": "Funktion, um bestimmte Datenströme zu",
+      "start": 361.639,
+      "duration": 3.68
+    },
+    {
+      "text": "priorisieren. Der nächste Punkt ist",
+      "start": 363.56,
+      "duration": 3.68
+    },
+    {
+      "text": "VLANUstützung. Leer 2 Switche",
+      "start": 365.319,
+      "duration": 4.561
+    },
+    {
+      "text": "unterstützen typischerweise bis zu 1024",
+      "start": 367.24,
+      "duration": 4.92
+    },
+    {
+      "text": "VLAN und können damit Netzwerke logisch",
+      "start": 369.88,
+      "duration": 4.24
+    },
+    {
+      "text": "segmentieren. Diese VLAN ermöglichen es",
+      "start": 372.16,
+      "duration": 3.439
+    },
+    {
+      "text": "ein physisches Netzwerk in kleine",
+      "start": 374.12,
+      "duration": 2.96
+    },
+    {
+      "text": "logische getrennte Netzwerke",
+      "start": 375.599,
+      "duration": 3.361
+    },
+    {
+      "text": "aufzuteilen, was die Verwaltung und",
+      "start": 377.08,
+      "duration": 3.76
+    },
+    {
+      "text": "Sicherheit deutlich verbessert. Layer 3",
+      "start": 378.96,
+      "duration": 3.2
+    },
+    {
+      "text": "Switche bieten darüber hinaus die",
+      "start": 380.84,
+      "duration": 3.84
+    },
+    {
+      "text": "Möglichkeit bis zu 4096 VLAN zu",
+      "start": 382.16,
+      "duration": 4.12
+    },
+    {
+      "text": "verwalten und unterstützen zusätzlich",
+      "start": 384.68,
+      "duration": 4.359
+    },
+    {
+      "text": "das Routing zwischen den VLAN. Intervan",
+      "start": 386.28,
+      "duration": 4.52
+    },
+    {
+      "text": "Routing nennt man das. Das bedeutet,",
+      "start": 389.039,
+      "duration": 3.241
+    },
+    {
+      "text": "dass ein Layer 3 Switch sowohl",
+      "start": 390.8,
+      "duration": 3.56
+    },
+    {
+      "text": "MACAressabellen als auch IP Routing",
+      "start": 392.28,
+      "duration": 4.12
+    },
+    {
+      "text": "Tabellen verwendet, um den Datenverkehr",
+      "start": 394.36,
+      "duration": 3.8
+    },
+    {
+      "text": "effizient zwischen Bilan zu steuern.",
+      "start": 396.4,
+      "duration": 3.359
+    },
+    {
+      "text": "Einfache Layer 3 Switch, die nur",
+      "start": 398.16,
+      "duration": 3.319
+    },
+    {
+      "text": "statisches Routing unterstützen, werden",
+      "start": 399.759,
+      "duration": 4.44
+    },
+    {
+      "text": "oft auch als Layer 2 Plus oder Layer 3",
+      "start": 401.479,
+      "duration": 4.761
+    },
+    {
+      "text": "Light bezeichnet. Der letzte Punkt ist",
+      "start": 404.199,
+      "duration": 4.321
+    },
+    {
+      "text": "erforderliche Rechenleistung. Layer 2",
+      "start": 406.24,
+      "duration": 3.92
+    },
+    {
+      "text": "Switche haben oft einen geringen Bedarf",
+      "start": 408.52,
+      "duration": 3.36
+    },
+    {
+      "text": "an Rechenleistung, da sie einfache",
+      "start": 410.16,
+      "duration": 3.36
+    },
+    {
+      "text": "Weiterleitungsentscheidung treffen. Leer",
+      "start": 411.88,
+      "duration": 3.2
+    },
+    {
+      "text": "3 Switch hingegen benötigen mehr",
+      "start": 413.52,
+      "duration": 2.92
+    },
+    {
+      "text": "Rechenleistung, da sie komplexe",
+      "start": 415.08,
+      "duration": 2.92
+    },
+    {
+      "text": "Routingtabellen verwalten müssen. Ich",
+      "start": 416.44,
+      "duration": 2.72
+    },
+    {
+      "text": "hoffe, ihr habt jetzt verstanden, was",
+      "start": 418.0,
+      "duration": 3.039
+    },
+    {
+      "text": "der Unterschied zwischen einem Leer 2",
+      "start": 419.16,
+      "duration": 4.2
+    },
+    {
+      "text": "Switch und einem Leer 3 Switch ist.",
+      "start": 421.039,
+      "duration": 3.801
+    },
+    {
+      "text": "Vielleicht aber da noch mal die Frage,",
+      "start": 423.36,
+      "duration": 3.08
+    },
+    {
+      "text": "die du vielleicht jetzt hast, so okay,",
+      "start": 424.84,
+      "duration": 3.52
+    },
+    {
+      "text": "Jan, was welchen Switch brauche ich den",
+      "start": 426.44,
+      "duration": 3.4
+    },
+    {
+      "text": "jetzt? Wann wann kann ich irgendwie was",
+      "start": 428.36,
+      "duration": 3.36
+    },
+    {
+      "text": "einsetzen? Das ist immer die die Antwort",
+      "start": 429.84,
+      "duration": 2.799
+    },
+    {
+      "text": "ist immer eigentlich drauf. Es kommt",
+      "start": 431.72,
+      "duration": 3.24
+    },
+    {
+      "text": "immer drauf an, wenn du z.B. ein",
+      "start": 432.639,
+      "duration": 4.641
+    },
+    {
+      "text": "größeres Smart Home Plans, wo viele",
+      "start": 434.96,
+      "duration": 4.28
+    },
+    {
+      "text": "Netzwerke, wo viele VLAN entsprechend",
+      "start": 437.28,
+      "duration": 3.56
+    },
+    {
+      "text": "drin sind, dann würde ich dir auf jeden",
+      "start": 439.24,
+      "duration": 3.959
+    },
+    {
+      "text": "Fall zu einem Layer 3 Switch raten. Wenn",
+      "start": 440.84,
+      "duration": 3.639
+    },
+    {
+      "text": "du jetzt sagst, okay, ich habe hier nur",
+      "start": 443.199,
+      "duration": 3.361
+    },
+    {
+      "text": "meine Standardgeräte, keine Ahnung, in",
+      "start": 444.479,
+      "duration": 4.12
+    },
+    {
+      "text": "meinem Smart Home, dann würde auch ein",
+      "start": 446.56,
+      "duration": 4.16
+    },
+    {
+      "text": "Layer 2 Switch reichen. Die Frage ist",
+      "start": 448.599,
+      "duration": 4.121
+    },
+    {
+      "text": "auch immer, brauchst du überall Layer 3",
+      "start": 450.72,
+      "duration": 3.319
+    },
+    {
+      "text": "oder kannst du z.B. auch so eine",
+      "start": 452.72,
+      "duration": 2.64
+    },
+    {
+      "text": "Struktur machen, dass du wirklich einen",
+      "start": 454.039,
+      "duration": 3.521
+    },
+    {
+      "text": "Main Switch hast, der z.B. Layer 3 ist",
+      "start": 455.36,
+      "duration": 4.279
+    },
+    {
+      "text": "und mehrere kleine Layer 2 Switche, die",
+      "start": 457.56,
+      "duration": 3.96
+    },
+    {
+      "text": "dann letztendlich die kleineren Aufgaben",
+      "start": 459.639,
+      "duration": 3.321
+    },
+    {
+      "text": "übernehmen. Das kannst du dir natürlich",
+      "start": 461.52,
+      "duration": 3.239
+    },
+    {
+      "text": "immer überlegen und da kannst du auch",
+      "start": 462.96,
+      "duration": 3.44
+    },
+    {
+      "text": "mal gucken, was für dich da am besten",
+      "start": 464.759,
+      "duration": 3.201
+    },
+    {
+      "text": "passt. Jetzt würde ich von dir gerne mal",
+      "start": 466.4,
+      "duration": 4.12
+    },
+    {
+      "text": "wissen, welche Switche hast du am Start?",
+      "start": 467.96,
+      "duration": 4.72
+    },
+    {
+      "text": "Hast du Ehleer 2 Switche oder Airle 3",
+      "start": 470.52,
+      "duration": 4.04
+    },
+    {
+      "text": "Switche? Schreibe das gerne unter dieses",
+      "start": 472.68,
+      "duration": 3.359
+    },
+    {
+      "text": "Video in die Kommentare. Des weiteren",
+      "start": 474.56,
+      "duration": 2.639
+    },
+    {
+      "text": "kannst du natürlich auch ja gerne",
+      "start": 476.039,
+      "duration": 2.921
+    },
+    {
+      "text": "jederzeit deine Fragen reinposten und",
+      "start": 477.199,
+      "duration": 2.84
+    },
+    {
+      "text": "ich freue mich da auf eine rege",
+      "start": 478.96,
+      "duration": 2.6
+    },
+    {
+      "text": "Diskussion. Wenn du abseits von diesem",
+      "start": 480.039,
+      "duration": 2.921
+    },
+    {
+      "text": "YouTube-Kanal noch wissen möchtest, was",
+      "start": 481.56,
+      "duration": 2.919
+    },
+    {
+      "text": "ich alles noch so mache, dann schau auch",
+      "start": 482.96,
+      "duration": 3.28
+    },
+    {
+      "text": "gerne auf meinem Instagramkanal vorbei.",
+      "start": 484.479,
+      "duration": 3.201
+    },
+    {
+      "text": "Da gibt's auch regelmäßig behind the",
+      "start": 486.24,
+      "duration": 3.239
+    },
+    {
+      "text": "scenes. Was ist hier auf als nächstes",
+      "start": 487.68,
+      "duration": 3.16
+    },
+    {
+      "text": "auf dem Tisch? Welche Produkte werden",
+      "start": 489.479,
+      "duration": 3.481
+    },
+    {
+      "text": "als nächstes hier getestet? Oder auch so",
+      "start": 490.84,
+      "duration": 2.88
+    },
+    {
+      "text": "Sachen wie, dass ich mein",
+      "start": 492.96,
+      "duration": 2.519
+    },
+    {
+      "text": "Balkonkraftwerk umbaue und das natürlich",
+      "start": 493.72,
+      "duration": 3.36
+    },
+    {
+      "text": "dann auch als Instagram Story oder auch",
+      "start": 495.479,
+      "duration": 3.881
+    },
+    {
+      "text": "als Real festhalte. Also abonniere gerne",
+      "start": 497.08,
+      "duration": 4.079
+    },
+    {
+      "text": "den Kanal. Den Link dazu gibt's unten in",
+      "start": 499.36,
+      "duration": 3.119
+    },
+    {
+      "text": "der Videobeschreibung. Wenn du jetzt auf",
+      "start": 501.159,
+      "duration": 2.961
+    },
+    {
+      "text": "der Suche nach weiteren Grundlagen",
+      "start": 502.479,
+      "duration": 3.601
+    },
+    {
+      "text": "Videos sind, wie z.B. Was ist ein DNS?",
+      "start": 504.12,
+      "duration": 4.479
+    },
+    {
+      "text": "Wie sieht DCP aus? Wie was sind die",
+      "start": 506.08,
+      "duration": 3.519
+    },
+    {
+      "text": "weiteren Schichten des OS",
+      "start": 508.599,
+      "duration": 2.681
+    },
+    {
+      "text": "Schichtenmodells? Dann schaue auch gerne",
+      "start": 509.599,
+      "duration": 3.0
+    },
+    {
+      "text": "meine Playlist, die ich oben rechts im",
+      "start": 511.28,
+      "duration": 2.439
+    },
+    {
+      "text": "Eck verlinkt habe. Da habe ich so ein",
+      "start": 512.599,
+      "duration": 3.081
+    },
+    {
+      "text": "bisschen versucht, die Grundlagen der IT",
+      "start": 513.719,
+      "duration": 4.081
+    },
+    {
+      "text": "so ein bisschen einfach zu erklären. Da",
+      "start": 515.68,
+      "duration": 3.279
+    },
+    {
+      "text": "kannst du gerne reinklicken und das",
+      "start": 517.8,
+      "duration": 2.28
+    },
+    {
+      "text": "Ganze anschauen. Wenn dir das Video",
+      "start": 518.959,
+      "duration": 2.161
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 520.08,
+      "duration": 2.439
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gebst,",
+      "start": 521.12,
+      "duration": 2.919
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 522.519,
+      "duration": 2.961
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 524.039,
+      "duration": 2.681
+    },
+    {
+      "text": "benachrichtigt wirst, sobald ich ein",
+      "start": 525.48,
+      "duration": 2.84
+    },
+    {
+      "text": "neues Video hochlade. Ich bedanke mich",
+      "start": 526.72,
+      "duration": 3.36
+    },
+    {
+      "text": "bei dir fürs Zuschauen und sage ciao bis",
+      "start": 528.32,
+      "duration": 4.8
+    },
+    {
+      "text": "zum nächsten Mal.",
+      "start": 530.08,
+      "duration": 5.87
+    },
+    {
+      "text": "Oh.",
+      "start": 533.12,
+      "duration": 12.79
+    },
+    {
+      "text": "[Musik]",
+      "start": 535.95,
+      "duration": 9.96
+    },
+    {
+      "text": "เ",
+      "start": 547.92,
+      "duration": 2.039
+    }
+  ]
+}

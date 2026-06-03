@@ -1,0 +1,1121 @@
+{
+  "video_id": "amH16meBaks",
+  "title": "Network planning in your own home – practical guide for beginners - presentation of my eBook",
+  "url": "https://www.youtube.com/watch?v=amH16meBaks",
+  "upload_date": null,
+  "duration": 381.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 0.08,
+      "duration": 2.24
+    },
+    {
+      "text": "Video. Schön, dass du wieder",
+      "start": 1.439,
+      "duration": 2.52
+    },
+    {
+      "text": "eingeschaltet hast. Heute schauen wir",
+      "start": 2.32,
+      "duration": 3.8
+    },
+    {
+      "text": "uns mal mein neues Ebook an und zwar",
+      "start": 3.959,
+      "duration": 3.92
+    },
+    {
+      "text": "Netzwerkplanung im Eigenheim. Wir",
+      "start": 6.12,
+      "duration": 3.16
+    },
+    {
+      "text": "springen direkt rein und ich zeige mal",
+      "start": 7.879,
+      "duration": 3.321
+    },
+    {
+      "text": "euch, was ihr dafür bekommt, damit ihr",
+      "start": 9.28,
+      "duration": 3.8
+    },
+    {
+      "text": "nicht die Katze im Sack kauft, sondern",
+      "start": 11.2,
+      "duration": 3.84
+    },
+    {
+      "text": "genau wisst, okay, das bekomme ich dafür",
+      "start": 13.08,
+      "duration": 3.76
+    },
+    {
+      "text": "und darauf könnt ihr euch freuen. Hier",
+      "start": 15.04,
+      "duration": 3.64
+    },
+    {
+      "text": "seht ihr erstmal zunächst das Deckblatt,",
+      "start": 16.84,
+      "duration": 3.76
+    },
+    {
+      "text": "Netzwerkplanung Eigenheim, Praxisgeldide",
+      "start": 18.68,
+      "duration": 3.64
+    },
+    {
+      "text": "für Einsteiger. Ich wollte es so halten,",
+      "start": 20.6,
+      "duration": 3.599
+    },
+    {
+      "text": "dass wirklich jeder mitkommt und das",
+      "start": 22.32,
+      "duration": 4.039
+    },
+    {
+      "text": "wirklich alles so gemacht ist, dass man",
+      "start": 24.199,
+      "duration": 4.24
+    },
+    {
+      "text": "es sehr schnell versteht und dass da",
+      "start": 26.359,
+      "duration": 3.961
+    },
+    {
+      "text": "wirklich nicht groß fachinesisch geredet",
+      "start": 28.439,
+      "duration": 3.561
+    },
+    {
+      "text": "wird und 1000 Begriffe um die Ohren",
+      "start": 30.32,
+      "duration": 3.28
+    },
+    {
+      "text": "gehauen wird, sondern wenn ich einen",
+      "start": 32.0,
+      "duration": 3.16
+    },
+    {
+      "text": "Begriff erkläre habe, dann erkläre ich",
+      "start": 33.6,
+      "duration": 2.6
+    },
+    {
+      "text": "den auch direkt und versuche das",
+      "start": 35.16,
+      "duration": 2.719
+    },
+    {
+      "text": "möglichst einfach darzustellen. Habe das",
+      "start": 36.2,
+      "duration": 2.8
+    },
+    {
+      "text": "Ganze auch ein bisschen locker",
+      "start": 37.879,
+      "duration": 2.881
+    },
+    {
+      "text": "geschrieben und wir springen einmal hier",
+      "start": 39.0,
+      "duration": 3.48
+    },
+    {
+      "text": "ins Inhaltsverzeichnis, damit ihr so ein",
+      "start": 40.76,
+      "duration": 3.4
+    },
+    {
+      "text": "bisschen wisst, was erwartet euch da.",
+      "start": 42.48,
+      "duration": 2.96
+    },
+    {
+      "text": "Zunächst einmal haben wir z.B.",
+      "start": 44.16,
+      "duration": 2.919
+    },
+    {
+      "text": "Einleitung, dann die Themen in unserem",
+      "start": 45.44,
+      "duration": 2.759
+    },
+    {
+      "text": "Haus im Überblick, da springen wir",
+      "start": 47.079,
+      "duration": 2.64
+    },
+    {
+      "text": "gleich auch noch mal kurz rein. Dann die",
+      "start": 48.199,
+      "duration": 3.04
+    },
+    {
+      "text": "grüne Wiese, was",
+      "start": 49.719,
+      "duration": 2.52
+    },
+    {
+      "text": "wo könnte man zukünftig",
+      "start": 51.239,
+      "duration": 2.881
+    },
+    {
+      "text": "Netzwerkverbindung benötigen? Dann das",
+      "start": 52.239,
+      "duration": 3.281
+    },
+    {
+      "text": "Thema Verkabelung, wo brauche ich",
+      "start": 54.12,
+      "duration": 3.239
+    },
+    {
+      "text": "überall Netzwerkkabel, dann das Thema",
+      "start": 55.52,
+      "duration": 2.8
+    },
+    {
+      "text": "Netzwerkkabel ist nicht gleich",
+      "start": 57.359,
+      "duration": 2.241
+    },
+    {
+      "text": "Netzwerkkabel, was gibt's da für",
+      "start": 58.32,
+      "duration": 3.32
+    },
+    {
+      "text": "Unterschiede, wo sollte man Accesspoints",
+      "start": 59.6,
+      "duration": 4.119
+    },
+    {
+      "text": "platzieren, Außenverkabelung etc.,",
+      "start": 61.64,
+      "duration": 3.839
+    },
+    {
+      "text": "genauso wie eine Schaltzentrale und auch",
+      "start": 63.719,
+      "duration": 2.921
+    },
+    {
+      "text": "in dem Kapitel gibt's eine kleine",
+      "start": 65.479,
+      "duration": 2.64
+    },
+    {
+      "text": "Checkliste, die ihr dann direkt für euch",
+      "start": 66.64,
+      "duration": 3.28
+    },
+    {
+      "text": "zu Hause anwenden könnt. Dann haben wir",
+      "start": 68.119,
+      "duration": 3.721
+    },
+    {
+      "text": "hier noch äh Internet im Eigenheim. Was",
+      "start": 69.92,
+      "duration": 3.559
+    },
+    {
+      "text": "gibt's da für Möglichkeiten? Vielleicht",
+      "start": 71.84,
+      "duration": 2.88
+    },
+    {
+      "text": "sagt der ein oder andere: \"Ja, okay,",
+      "start": 73.479,
+      "duration": 3.0
+    },
+    {
+      "text": "Glasfer ist noch nicht da, DSL gibt's",
+      "start": 74.72,
+      "duration": 3.0
+    },
+    {
+      "text": "noch nicht, welche anderen Möglichkeiten",
+      "start": 76.479,
+      "duration": 2.68
+    },
+    {
+      "text": "gibt's da?\" Also, das habe ich auch noch",
+      "start": 77.72,
+      "duration": 3.52
+    },
+    {
+      "text": "mal gezeigt. Genauso wie hier das Thema",
+      "start": 79.159,
+      "duration": 4.161
+    },
+    {
+      "text": "Router ist ja auch sehr wichtig, dass",
+      "start": 81.24,
+      "duration": 3.32
+    },
+    {
+      "text": "man dann auch weiß, welchen Router man",
+      "start": 83.32,
+      "duration": 2.92
+    },
+    {
+      "text": "nehmen soll und am Ende hier noch",
+      "start": 84.56,
+      "duration": 3.44
+    },
+    {
+      "text": "Netzwerkschrank, wo alles zusammenläuft.",
+      "start": 86.24,
+      "duration": 3.76
+    },
+    {
+      "text": "Genauso wie neun ist dann z.B. das Thema",
+      "start": 88.0,
+      "duration": 4.079
+    },
+    {
+      "text": "WLAN. Das auch noch mal wichtig zu",
+      "start": 90.0,
+      "duration": 3.159
+    },
+    {
+      "text": "verstehen, was der Unterschied ist",
+      "start": 92.079,
+      "duration": 4.161
+    },
+    {
+      "text": "zwischen 2,4 GHz und 5 GHz z.B. oder",
+      "start": 93.159,
+      "duration": 5.161
+    },
+    {
+      "text": "auch ähm welche WLAN Kanäle gibt es, wie",
+      "start": 96.24,
+      "duration": 3.839
+    },
+    {
+      "text": "viel Access Points benötige ich für mein",
+      "start": 98.32,
+      "duration": 3.6
+    },
+    {
+      "text": "Haus und wo platziere ich diese und",
+      "start": 100.079,
+      "duration": 3.441
+    },
+    {
+      "text": "welche Faktoren schränken z.B. auch",
+      "start": 101.92,
+      "duration": 3.199
+    },
+    {
+      "text": "meine WLAN Signalstärke ein. Das ist",
+      "start": 103.52,
+      "duration": 3.44
+    },
+    {
+      "text": "ganz ganz wichtig. Als letztes haben wir",
+      "start": 105.119,
+      "duration": 3.561
+    },
+    {
+      "text": "noch das Thema Netzwerk konfigurieren.",
+      "start": 106.96,
+      "duration": 2.6
+    },
+    {
+      "text": "Das geht dann schon so mehr in die",
+      "start": 108.68,
+      "duration": 2.719
+    },
+    {
+      "text": "Software Richtung, was eine IP-Adresse",
+      "start": 109.56,
+      "duration": 3.8
+    },
+    {
+      "text": "ist, welche WLANVerschüssungsarten es",
+      "start": 111.399,
+      "duration": 3.921
+    },
+    {
+      "text": "gibt, wie man ein sicheres WLAN Passwort",
+      "start": 113.36,
+      "duration": 3.92
+    },
+    {
+      "text": "macht und warum ich ein eigenes Gastwan",
+      "start": 115.32,
+      "duration": 3.64
+    },
+    {
+      "text": "benötige und wie ich meinen WLAN",
+      "start": 117.28,
+      "duration": 3.08
+    },
+    {
+      "text": "optimieren kann. Ich würde sagen, wir",
+      "start": 118.96,
+      "duration": 2.36
+    },
+    {
+      "text": "springen mal so ein bisschen rein. Ich",
+      "start": 120.36,
+      "duration": 2.079
+    },
+    {
+      "text": "scroll hier mal einmal so ein bisschen",
+      "start": 121.32,
+      "duration": 2.759
+    },
+    {
+      "text": "schnell durch, dann ein kleines Vorwort",
+      "start": 122.439,
+      "duration": 3.04
+    },
+    {
+      "text": "und hier noch mal das Thema. Was habe",
+      "start": 124.079,
+      "duration": 2.68
+    },
+    {
+      "text": "ich, wie ist das Gebuch so ein bisschen",
+      "start": 125.479,
+      "duration": 2.881
+    },
+    {
+      "text": "aufgebaut? Wir haben, wir fangen mit der",
+      "start": 126.759,
+      "duration": 3.041
+    },
+    {
+      "text": "Verkabelung an, dann geht das Thema",
+      "start": 128.36,
+      "duration": 3.08
+    },
+    {
+      "text": "Internetanschluss los, dann das Thema",
+      "start": 129.8,
+      "duration": 3.68
+    },
+    {
+      "text": "Router, WLAN und Access Points und am",
+      "start": 131.44,
+      "duration": 3.68
+    },
+    {
+      "text": "Ende gibt's no so ein ganz kleines ganz",
+      "start": 133.48,
+      "duration": 3.6
+    },
+    {
+      "text": "kleinen Ausblick auf Addons, was man",
+      "start": 135.12,
+      "duration": 3.199
+    },
+    {
+      "text": "dann zukünftig noch vielleicht bauen",
+      "start": 137.08,
+      "duration": 3.2
+    },
+    {
+      "text": "kann. So, dann haben wir hier ganz klar",
+      "start": 138.319,
+      "duration": 3.121
+    },
+    {
+      "text": "noch, wo könnte man in Zukunft",
+      "start": 140.28,
+      "duration": 2.8
+    },
+    {
+      "text": "Netzwerkverbindung benötigen. Da habe",
+      "start": 141.44,
+      "duration": 2.56
+    },
+    {
+      "text": "ich hier so ein bisschen noch mal was",
+      "start": 143.08,
+      "duration": 3.04
+    },
+    {
+      "text": "aufgeschrieben, unterschiedliche Orte in",
+      "start": 144.0,
+      "duration": 3.519
+    },
+    {
+      "text": "dem Haus, wo man sagt, ja, da sehe ich",
+      "start": 146.12,
+      "duration": 3.0
+    },
+    {
+      "text": "heute vielleicht noch nichts, aber in 5",
+      "start": 147.519,
+      "duration": 3.281
+    },
+    {
+      "text": "Jahren, äh, wenn dann im Gar in der",
+      "start": 149.12,
+      "duration": 3.119
+    },
+    {
+      "text": "Garage das Elektroauto steht, wäre es",
+      "start": 150.8,
+      "duration": 2.64
+    },
+    {
+      "text": "vielleicht sinnvoll, wenn ich bei meiner",
+      "start": 152.239,
+      "duration": 2.72
+    },
+    {
+      "text": "Planung da auch schon Netzwerkkabel",
+      "start": 153.44,
+      "duration": 3.36
+    },
+    {
+      "text": "hingelegt habe, um z.B. meine Wallbox",
+      "start": 154.959,
+      "duration": 3.321
+    },
+    {
+      "text": "oder auch vielleicht Batteriespeicher",
+      "start": 156.8,
+      "duration": 2.84
+    },
+    {
+      "text": "anschließen zu können. Also, das sollte",
+      "start": 158.28,
+      "duration": 2.52
+    },
+    {
+      "text": "man auf jeden Fall immer mit bedacht",
+      "start": 159.64,
+      "duration": 3.2
+    },
+    {
+      "text": "bedenken, genauso wie so Sachen wie",
+      "start": 160.8,
+      "duration": 4.359
+    },
+    {
+      "text": "Einfahrt, ein Zauntor. Äh, das ist auch",
+      "start": 162.84,
+      "duration": 4.319
+    },
+    {
+      "text": "immer sehr gut. Wenn ihr eh den Garten",
+      "start": 165.159,
+      "duration": 3.241
+    },
+    {
+      "text": "offen habt, dann kann man da noch mal",
+      "start": 167.159,
+      "duration": 2.961
+    },
+    {
+      "text": "Lehrerrohr zum Zaun legen, um vielleicht",
+      "start": 168.4,
+      "duration": 3.199
+    },
+    {
+      "text": "sowas dann auch zu machen. Dann haben",
+      "start": 170.12,
+      "duration": 3.96
+    },
+    {
+      "text": "wir das Thema Verkabelung. Äh wie viel",
+      "start": 171.599,
+      "duration": 3.72
+    },
+    {
+      "text": "Netzwerkkabel brauchen wir denn",
+      "start": 174.08,
+      "duration": 2.84
+    },
+    {
+      "text": "eigentlich? Wo? Ähm, dann haben wir hier",
+      "start": 175.319,
+      "duration": 3.28
+    },
+    {
+      "text": "so eine ganz kleine Übersicht ähm und",
+      "start": 176.92,
+      "duration": 2.84
+    },
+    {
+      "text": "können uns das Ganze entsprechend",
+      "start": 178.599,
+      "duration": 2.521
+    },
+    {
+      "text": "anschauen. Habe mal so ein bisschen eine",
+      "start": 179.76,
+      "duration": 2.72
+    },
+    {
+      "text": "kleine Empfehlung auch von mir gegeben,",
+      "start": 181.12,
+      "duration": 3.08
+    },
+    {
+      "text": "wie viel Ports man wo für welchen Raum",
+      "start": 182.48,
+      "duration": 3.839
+    },
+    {
+      "text": "benötigen könnte. Ähm und dann geht's",
+      "start": 184.2,
+      "duration": 3.92
+    },
+    {
+      "text": "auch schon direkt weiter mit dem Thema",
+      "start": 186.319,
+      "duration": 4.081
+    },
+    {
+      "text": "Cutkabel. Was für Unterschiede gibt es",
+      "start": 188.12,
+      "duration": 4.28
+    },
+    {
+      "text": "da? Was für Geschwindigkeitsunterschiede",
+      "start": 190.4,
+      "duration": 4.199
+    },
+    {
+      "text": "hat man da und was sollte man kaufen?",
+      "start": 192.4,
+      "duration": 3.399
+    },
+    {
+      "text": "Dann gehen wir noch weiter runter. Hier",
+      "start": 194.599,
+      "duration": 2.72
+    },
+    {
+      "text": "noch eine ganz kurze Übersicht über die",
+      "start": 195.799,
+      "duration": 3.601
+    },
+    {
+      "text": "Verkabelungsarten ist auch mal ganz",
+      "start": 197.319,
+      "duration": 4.0
+    },
+    {
+      "text": "wichtig. Und auch das Thema Platzierung",
+      "start": 199.4,
+      "duration": 4.04
+    },
+    {
+      "text": "von Access Points ist auch sinnvoll und",
+      "start": 201.319,
+      "duration": 4.161
+    },
+    {
+      "text": "auch das Thema Außenverkabelung, was man",
+      "start": 203.44,
+      "duration": 3.799
+    },
+    {
+      "text": "da auch auf jeden Fall nutzen kann. Äh,",
+      "start": 205.48,
+      "duration": 2.56
+    },
+    {
+      "text": "das habe ich hier auch noch so ein",
+      "start": 207.239,
+      "duration": 2.28
+    },
+    {
+      "text": "bisschen runtergeschrieben. Äh, dann",
+      "start": 208.04,
+      "duration": 2.68
+    },
+    {
+      "text": "gibt's hier noch eine kleine Checkliste,",
+      "start": 209.519,
+      "duration": 2.64
+    },
+    {
+      "text": "wo ihr das Ganze dann ausdrücken könnt",
+      "start": 210.72,
+      "duration": 2.64
+    },
+    {
+      "text": "und selber aufschreiben könnt, was",
+      "start": 212.159,
+      "duration": 2.64
+    },
+    {
+      "text": "brauche ich wofür mit so ein paar Ideen",
+      "start": 213.36,
+      "duration": 3.36
+    },
+    {
+      "text": "von mir. Ich glaube, das ist auch ganz",
+      "start": 214.799,
+      "duration": 3.8
+    },
+    {
+      "text": "ganz sinnvoll. So, dann noch das Thema,",
+      "start": 216.72,
+      "duration": 3.36
+    },
+    {
+      "text": "wie kommt das Internet ins Eigenheim?",
+      "start": 218.599,
+      "duration": 3.2
+    },
+    {
+      "text": "Kapitel 6 ist auch immer sehr wichtig.",
+      "start": 220.08,
+      "duration": 3.68
+    },
+    {
+      "text": "Glasfaser VDSL Kabel Mobilfung oder",
+      "start": 221.799,
+      "duration": 3.481
+    },
+    {
+      "text": "Starlink habe ich eins alle",
+      "start": 223.76,
+      "duration": 2.479
+    },
+    {
+      "text": "Möglichkeiten mal hier so ein bisschen",
+      "start": 225.28,
+      "duration": 2.44
+    },
+    {
+      "text": "aufgeschrieben oder auch hier mal",
+      "start": 226.239,
+      "duration": 2.36
+    },
+    {
+      "text": "aufgeschrieben, wie sieht denn",
+      "start": 227.72,
+      "duration": 2.239
+    },
+    {
+      "text": "eigentlich so eine Glasfaserverkabelung",
+      "start": 228.599,
+      "duration": 3.28
+    },
+    {
+      "text": "auf, was aus, was muss ich da beachten",
+      "start": 229.959,
+      "duration": 4.2
+    },
+    {
+      "text": "etc. etc. So, dann geht's hier weiter zu",
+      "start": 231.879,
+      "duration": 3.601
+    },
+    {
+      "text": "dem Thema Router, die allerlegende",
+      "start": 234.159,
+      "duration": 3.36
+    },
+    {
+      "text": "Wollmichsau, wie so schön heißt, was der",
+      "start": 235.48,
+      "duration": 3.2
+    },
+    {
+      "text": "Unterschied ist zwischen dem All in One",
+      "start": 237.519,
+      "duration": 3.28
+    },
+    {
+      "text": "Güter, klassische Fritzbox und z.B.",
+      "start": 238.68,
+      "duration": 4.04
+    },
+    {
+      "text": "einem Unify System, was hat man da für",
+      "start": 240.799,
+      "duration": 3.561
+    },
+    {
+      "text": "Möglichkeiten? Das wollte ich aber hier",
+      "start": 242.72,
+      "duration": 2.96
+    },
+    {
+      "text": "nur anreißen. Das ist jetzt hier kein",
+      "start": 244.36,
+      "duration": 3.0
+    },
+    {
+      "text": "Unify Guide, sondern erstmal nur",
+      "start": 245.68,
+      "duration": 3.639
+    },
+    {
+      "text": "grundlegend, damit man versteht, was man",
+      "start": 247.36,
+      "duration": 3.799
+    },
+    {
+      "text": "denn hier überhaupt benötigt. Dann äh",
+      "start": 249.319,
+      "duration": 3.601
+    },
+    {
+      "text": "geht's hier weiter. Netzwerkschrank ist",
+      "start": 251.159,
+      "duration": 3.681
+    },
+    {
+      "text": "auch sehr wichtig. Noch mal ein bisschen",
+      "start": 252.92,
+      "duration": 2.879
+    },
+    {
+      "text": "erklärt, was ist der Unterschied",
+      "start": 254.84,
+      "duration": 2.0
+    },
+    {
+      "text": "zwischen Netzwerkschrank und",
+      "start": 255.799,
+      "duration": 2.881
+    },
+    {
+      "text": "Serverschrank? Das ist, glaube ich, auch",
+      "start": 256.84,
+      "duration": 4.239
+    },
+    {
+      "text": "ganz hilfreich. Patch Panel Switch, was",
+      "start": 258.68,
+      "duration": 3.68
+    },
+    {
+      "text": "ist da der Unterschied? Weil das auch",
+      "start": 261.079,
+      "duration": 3.041
+    },
+    {
+      "text": "sehr viele Fragen, habe ich das hier",
+      "start": 262.36,
+      "duration": 3.92
+    },
+    {
+      "text": "noch mal versucht sauber aufzuschreiben,",
+      "start": 264.12,
+      "duration": 4.04
+    },
+    {
+      "text": "damit ihr das auch für euch klar habt.",
+      "start": 266.28,
+      "duration": 3.639
+    },
+    {
+      "text": "Dann gibt's hier so ein paar Komponenten",
+      "start": 268.16,
+      "duration": 3.599
+    },
+    {
+      "text": "das Ganze ein bisschen erklärt. Genau.",
+      "start": 269.919,
+      "duration": 2.881
+    },
+    {
+      "text": "Und das könnt ihr euch entspannt",
+      "start": 271.759,
+      "duration": 3.28
+    },
+    {
+      "text": "durchlesen. Äh, das Thema WLAN ist",
+      "start": 272.8,
+      "duration": 4.0
+    },
+    {
+      "text": "natürlich auch am Start. Was gibt's da",
+      "start": 275.039,
+      "duration": 4.16
+    },
+    {
+      "text": "für unterschiedliche Möglichkeiten? 2,4",
+      "start": 276.8,
+      "duration": 4.52
+    },
+    {
+      "text": "GHz, 5 GHz. Das könnt ihr euch hier",
+      "start": 279.199,
+      "duration": 3.881
+    },
+    {
+      "text": "alles genau nachgucken. Äh, ich habe",
+      "start": 281.32,
+      "duration": 2.76
+    },
+    {
+      "text": "versucht, das Ganze auch immer mit",
+      "start": 283.08,
+      "duration": 2.839
+    },
+    {
+      "text": "Grafiken möglichst anschaulich zu",
+      "start": 284.08,
+      "duration": 3.399
+    },
+    {
+      "text": "erklären und was es da für Möglichkeiten",
+      "start": 285.919,
+      "duration": 2.84
+    },
+    {
+      "text": "gibt. Genauso wie noch mal die WiFi",
+      "start": 287.479,
+      "duration": 2.841
+    },
+    {
+      "text": "Standards hier aufgelistet, wenn ihr",
+      "start": 288.759,
+      "duration": 3.081
+    },
+    {
+      "text": "Hardware kauft, dass ihr wisst, okay,",
+      "start": 290.32,
+      "duration": 2.96
+    },
+    {
+      "text": "ist das jetzt ein neuer WiFi Standard",
+      "start": 291.84,
+      "duration": 3.28
+    },
+    {
+      "text": "oder doch ein älterer? Ähm, dann noch",
+      "start": 293.28,
+      "duration": 4.04
+    },
+    {
+      "text": "mal das Thema WLAN Kanäle erklärt,",
+      "start": 295.12,
+      "duration": 4.2
+    },
+    {
+      "text": "genauso wie Access Points, die man halt",
+      "start": 297.32,
+      "duration": 3.28
+    },
+    {
+      "text": "benötigt. habe ich hier so eine schöne",
+      "start": 299.32,
+      "duration": 3.08
+    },
+    {
+      "text": "Grafik aus dem Unify Design Center",
+      "start": 300.6,
+      "duration": 3.2
+    },
+    {
+      "text": "zusammengeklickt, sodass ihr noch genau",
+      "start": 302.4,
+      "duration": 3.04
+    },
+    {
+      "text": "sehen könnt, wo ich wie gut",
+      "start": 303.8,
+      "duration": 3.48
+    },
+    {
+      "text": "ausgeleuchtet bin. Also, da kann man auf",
+      "start": 305.44,
+      "duration": 2.88
+    },
+    {
+      "text": "jeden Fall sich einiges anschauen,",
+      "start": 307.28,
+      "duration": 2.88
+    },
+    {
+      "text": "genauso wie Faktoren für WLAN",
+      "start": 308.32,
+      "duration": 3.76
+    },
+    {
+      "text": "Signalstärke und ganz zum Schluss noch",
+      "start": 310.16,
+      "duration": 3.72
+    },
+    {
+      "text": "das Thema Netzwerk konfigurieren. Also",
+      "start": 312.08,
+      "duration": 2.8
+    },
+    {
+      "text": "haben wir hier auch noch mal die",
+      "start": 313.88,
+      "duration": 3.0
+    },
+    {
+      "text": "Möglichkeit uns IP-Adressen anzuschauen.",
+      "start": 314.88,
+      "duration": 4.12
+    },
+    {
+      "text": "Netzwerk Verschüssungsarten, WLAN",
+      "start": 316.88,
+      "duration": 4.599
+    },
+    {
+      "text": "Passwörter äh genau welche warum",
+      "start": 319.0,
+      "duration": 3.8
+    },
+    {
+      "text": "benötige ich überhaupt ein Gastwan, wie",
+      "start": 321.479,
+      "duration": 3.041
+    },
+    {
+      "text": "kann man sein WLAN optimieren? Äh genau",
+      "start": 322.8,
+      "duration": 2.48
+    },
+    {
+      "text": "und dann hier noch so ein bisschen",
+      "start": 324.52,
+      "duration": 2.36
+    },
+    {
+      "text": "Ausblick, was kann man in Zukunft",
+      "start": 325.28,
+      "duration": 3.28
+    },
+    {
+      "text": "vielleicht noch erwarten? Äh, also das",
+      "start": 326.88,
+      "duration": 2.759
+    },
+    {
+      "text": "könnt ihr euch auf jeden Fall mal gerne",
+      "start": 328.56,
+      "duration": 2.4
+    },
+    {
+      "text": "anschauen. Also das war so ein ganz",
+      "start": 329.639,
+      "duration": 3.321
+    },
+    {
+      "text": "kleiner Wrapup hier über meinen Ebook.",
+      "start": 330.96,
+      "duration": 3.72
+    },
+    {
+      "text": "Äh, wenn ihr dazu weitere Informationen",
+      "start": 332.96,
+      "duration": 3.32
+    },
+    {
+      "text": "haben wollt zu diesem Ebook, dann checkt",
+      "start": 334.68,
+      "duration": 3.799
+    },
+    {
+      "text": "auch gerne unten den YouTube Link oder",
+      "start": 336.28,
+      "duration": 3.759
+    },
+    {
+      "text": "den Link in der Videobeschreibung aus.",
+      "start": 338.479,
+      "duration": 2.72
+    },
+    {
+      "text": "Da habe ich noch mal das Ganze",
+      "start": 340.039,
+      "duration": 2.521
+    },
+    {
+      "text": "eingefügt. Könnt euch ja gerne noch mal",
+      "start": 341.199,
+      "duration": 3.481
+    },
+    {
+      "text": "durchlesen. Und mit dem Gutscheincode",
+      "start": 342.56,
+      "duration": 4.8
+    },
+    {
+      "text": "Bonus 10 bekommt ihr 10% Rabatt auf den",
+      "start": 344.68,
+      "duration": 4.16
+    },
+    {
+      "text": "Kaufpreis. Damit unterstützt ihr",
+      "start": 347.36,
+      "duration": 3.04
+    },
+    {
+      "text": "natürlich auch hier meine Arbeit auf",
+      "start": 348.84,
+      "duration": 3.24
+    },
+    {
+      "text": "diesem Kanal. Und ich freue mich",
+      "start": 350.4,
+      "duration": 3.079
+    },
+    {
+      "text": "natürlich auch gerne über Feedback, wenn",
+      "start": 352.08,
+      "duration": 2.72
+    },
+    {
+      "text": "ihr sagt: \"Hey Jan, das hat mir super",
+      "start": 353.479,
+      "duration": 2.881
+    },
+    {
+      "text": "weitergeholfen oder\" oder \"Hey Jan, das",
+      "start": 354.8,
+      "duration": 3.36
+    },
+    {
+      "text": "da und das fehlt noch was. Äh gibt mir",
+      "start": 356.36,
+      "duration": 3.399
+    },
+    {
+      "text": "da gerne Feedback hier auch unten in den",
+      "start": 358.16,
+      "duration": 3.039
+    },
+    {
+      "text": "Kommentaren. Ich freue mich da auf jeden",
+      "start": 359.759,
+      "duration": 3.241
+    },
+    {
+      "text": "Fall auf euer Feedback und sage ciao bis",
+      "start": 361.199,
+      "duration": 5.161
+    },
+    {
+      "text": "zum nächsten Mal.",
+      "start": 363.0,
+      "duration": 3.36
+    },
+    {
+      "text": "โ",
+      "start": 374.28,
+      "duration": 3.0
+    }
+  ]
+}

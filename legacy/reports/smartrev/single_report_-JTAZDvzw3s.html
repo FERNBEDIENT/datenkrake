@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Text-Analyse — Shelly devices now with Thread? IoT disaster in the garden and new favorite HACS find for Home As...</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1f232c;
+    --text: #e8ecf1;
+    --muted: #8b95a5;
+    --accent: #f5a524;
+    --accent-2: #4cc9f0;
+    --border: #2a2f3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  header {
+    padding: 24px 28px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header .meta { color: var(--muted); font-size: 13px; }
+  header a { color: var(--accent-2); text-decoration: none; }
+  header a:hover { text-decoration: underline; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+  }
+  .stat .v { font-size: 20px; font-weight: 600; color: var(--accent); }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 28px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  nav button {
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 14px; cursor: pointer; font-size: 13px;
+  }
+  nav button.active {
+    background: var(--accent); color: #1a1a1a; border-color: var(--accent);
+    font-weight: 600;
+  }
+  main { padding: 24px 28px 80px; max-width: 1400px; }
+  section { display: none; }
+  section.active { display: block; }
+  section h2 { margin: 0 0 14px; font-size: 18px; color: var(--accent-2); }
+  section .hint { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+
+  /* word card grid with mini timelines */
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .wcard {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+    transition: transform .1s ease, border-color .1s ease;
+  }
+  .wcard:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .wcard .top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  }
+  .wcard .w { font-size: 15px; font-weight: 600; }
+  .wcard .c { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; }
+  .wcard .first {
+    font-size: 11px; color: var(--muted);
+  }
+  .wcard .first a { color: var(--accent-2); text-decoration: none; }
+  .wcard .first a:hover { text-decoration: underline; }
+  .wcard svg { width: 100%; height: 36px; display: block; }
+  .wcard svg .bar { fill: var(--accent-2); }
+  .wcard svg .bar:hover { fill: var(--accent); }
+
+  /* n-gram rows */
+  .ngrams { display: grid; gap: 6px; }
+  .nrow {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    display: grid; grid-template-columns: 1fr 200px 60px 70px; gap: 12px; align-items: center;
+  }
+  .nrow .p { font-size: 14px; }
+  .nrow .c { color: var(--accent); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .nrow .t { color: var(--muted); font-size: 11px; text-align: right; }
+  .nrow .t a { color: var(--accent-2); text-decoration: none; }
+  .nrow svg { width: 100%; height: 24px; }
+
+  .chart-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;
+  }
+  .chart-card h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); font-weight: 500; }
+  .chart-card svg { width: 100%; height: 130px; }
+
+  .quote {
+    background: var(--panel); border-left: 3px solid var(--accent);
+    padding: 12px 16px; border-radius: 6px; margin: 0 0 12px;
+    font-size: 14px; line-height: 1.55;
+  }
+  .quote .q-meta { color: var(--muted); font-size: 11px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px; }
+
+  .topic-strip { display: grid; gap: 2px; }
+  .topic-strip .trow {
+    display: grid; grid-template-columns: 70px 1fr 1fr 50px;
+    gap: 10px; align-items: center;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 12px; font-size: 13px;
+  }
+  .topic-strip .trow .ts { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .topic-strip .trow .ts a { color: var(--accent-2); text-decoration: none; }
+  .topic-strip .trow .w { font-weight: 600; }
+  .topic-strip .trow .bar-w {
+    height: 6px; background: var(--border); border-radius: 3px; position: relative; overflow: hidden;
+  }
+  .topic-strip .trow .bar-w span {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    border-radius: 3px;
+  }
+  .topic-strip .trow .c { color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Shelly devices now with Thread? IoT disaster in the garden and new favorite HACS find for Home As...</h1>
+  <div class="meta">
+    Video <a href="https://www.youtube.com/watch?v=-JTAZDvzw3s" target="_blank">-JTAZDvzw3s</a>
+    · Sprache: de (auto-generiert)
+    · Dauer: 16:29
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+const DATA = {"video_id": "-JTAZDvzw3s", "title": "Shelly devices now with Thread? IoT disaster in the garden and new favorite HACS find for Home As...", "url": "https://www.youtube.com/watch?v=-JTAZDvzw3s", "lang": "de", "is_generated": true, "duration_seconds": 989.7589999999999, "duration_human": "16:29", "bin_count": 40, "bin_size": 24.743975, "segments": 397, "total_words": 2518, "unique_words": 709, "ttr": 0.282, "wpm": 152.6, "top_content_words": [{"word": "natürlich", "count": 46, "bins": [0, 1, 2, 3, 2, 3, 2, 2, 2, 1, 1, 0, 0, 1, 1, 0, 1, 1, 2, 0, 1, 4, 5, 2, 0, 0, 0, 2, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 3], "first": 36.639625, "first_human": "0:36"}, {"word": "wirklich", "count": 22, "bins": [1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 2, 1, 0, 0, 1, 0, 1, 0, 3, 2, 1, 1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "first": 24.02566666666667, "first_human": "0:24"}, {"word": "kannst", "count": 18, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 1, 0, 2, 2, 4, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 76.03, "first_human": "1:16"}, {"word": "also", "count": 18, "bins": [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 2, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0], "first": 130.699375, "first_human": "2:10"}, {"word": "jeden", "count": 14, "bins": [1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1], "first": 11.04, "first_human": "0:11"}, {"word": "betrifft", "count": 14, "bins": [0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0], "first": 26.3512, "first_human": "0:26"}, {"word": "fall", "count": 13, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1], "first": 11.651428571428571, "first_human": "0:11"}, {"word": "hast", "count": 13, "bins": [0, 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0], "first": 60.125, "first_human": "1:00"}, {"word": "heißt", "count": 12, "bins": [0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 95.866, "first_human": "1:35"}, {"word": "wieder", "count": 11, "bins": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0], "first": 51.048, "first_human": "0:51"}, {"word": "ganze", "count": 11, "bins": [0, 0, 0, 1, 0, 1, 1, 2, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "first": 86.11999999999999, "first_human": "1:26"}, {"word": "haben", "count": 11, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 2, 1, 1, 0, 1, 0], "first": 390.25233333333335, "first_human": "6:30"}, {"word": "home", "count": 9, "bins": [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1], "first": 5.839, "first_human": "0:05"}, {"word": "dir", "count": 9, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], "first": 20.919714285714285, "first_human": "0:20"}, {"word": "siehst", "count": 9, "bins": [0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 83.83999999999999, "first_human": "1:23"}, {"word": "entsprechend", "count": 9, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 209.696, "first_human": "3:29"}, {"word": "einfach", "count": 8, "bins": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 42.711, "first_human": "0:42"}, {"word": "assistant", "count": 6, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], "first": 17.279, "first_human": "0:17"}, {"word": "shelly", "count": 6, "bins": [0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 25.439, "first_human": "0:25"}, {"word": "richtig", "count": 6, "bins": [0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 30.04, "first_human": "0:30"}, {"word": "neue", "count": 6, "bins": [0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 39.14257142857143, "first_human": "0:39"}, {"word": "bisschen", "count": 6, "bins": [0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 51.944, "first_human": "0:51"}, {"word": "okay", "count": 6, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], "first": 201.097, "first_human": "3:21"}, {"word": "beispielsweise", "count": 6, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0], "first": 267.5438, "first_human": "4:27"}, {"word": "allen", "count": 5, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 22.999142857142857, "first_human": "0:22"}, {"word": "sich", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 156.76, "first_human": "2:36"}, {"word": "deswegen", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], "first": 167.78, "first_human": "2:47"}, {"word": "glaube", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0], "first": 202.708, "first_human": "3:22"}, {"word": "mir", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 275.639, "first_human": "4:35"}, {"word": "gesagt", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "first": 329.12, "first_human": "5:29"}, {"word": "ding", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "first": 466.05266666666665, "first_human": "7:46"}, {"word": "bis", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 1], "first": 796.44, "first_human": "13:16"}, {"word": "smart", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0], "first": 7.755800000000001, "first_human": "0:07"}, {"word": "zumindest", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 8.4395, "first_human": "0:08"}, {"word": "finde", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 14.097142857142856, "first_human": "0:14"}, {"word": "dingen", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 21.199, "first_human": "0:21"}, {"word": "cool", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 24.732333333333337, "first_human": "0:24"}, {"word": "trad", "count": 4, "bins": [0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 27.4, "first_human": "0:27"}, {"word": "würde", "count": 4, "bins": [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 42.29642857142857, "first_human": "0:42"}, {"word": "lass", "count": 4, "bins": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 40.039, "first_human": "0:40"}, {"word": "eigentlich", "count": 4, "bins": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], "first": 67.159, "first_human": "1:07"}, {"word": "genau", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "first": 167.09, "first_human": "2:47"}, {"word": "nämlich", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], "first": 208.808, "first_human": "3:28"}, {"word": "vielleicht", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0], "first": 285.17, "first_human": "4:45"}, {"word": "vieles", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 298.0627142857143, "first_human": "4:58"}, {"word": "passwort", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 350.24, "first_human": "5:50"}, {"word": "gut", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 495.8933333333333, "first_human": "8:15"}, {"word": "sachen", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 549.2595, "first_human": "9:09"}, {"word": "news", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], "first": 637.809375, "first_human": "10:37"}, {"word": "teurer", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0], "first": 830.7427142857142, "first_human": "13:50"}, {"word": "neuen", "count": 3, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 22.612333333333336, "first_human": "0:22"}, {"word": "supergau", "count": 3, "bins": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 31.84, "first_human": "0:31"}, {"word": "däumchen", "count": 3, "bins": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0], "first": 52.84, "first_human": "0:52"}, {"word": "sonst", "count": 3, "bins": [0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 56.96, "first_human": "0:56"}, {"word": "kommt", "count": 3, "bins": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0], "first": 61.754000000000005, "first_human": "1:01"}, {"word": "gucken", "count": 3, "bins": [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 83.36925000000001, "first_human": "1:23"}, {"word": "tatsächlich", "count": 3, "bins": [0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 108.11971428571428, "first_human": "1:48"}, {"word": "geräten", "count": 3, "bins": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 119.0476, "first_human": "1:59"}, {"word": "direkt", "count": 3, "bins": [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 123.739, "first_human": "2:03"}, {"word": "button", "count": 3, "bins": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0], "first": 126.40583333333333, "first_human": "2:06"}, {"word": "besser", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 151.99333333333334, "first_human": "2:31"}, {"word": "arg", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 159.8595, "first_human": "2:39"}, {"word": "gerät", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 165.594875, "first_human": "2:45"}, {"word": "device", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 174.11985714285714, "first_human": "2:54"}, {"word": "man", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "first": 198.89714285714285, "first_human": "3:18"}, {"word": "willst", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "first": 216.47899999999998, "first_human": "3:36"}, {"word": "unten", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "first": 220.07233333333332, "first_human": "3:40"}, {"word": "gibt's", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 233.53685714285714, "first_human": "3:53"}, {"word": "irgendwie", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 264.18814285714285, "first_human": "4:24"}, {"word": "nächste", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 273.96, "first_human": "4:33"}, {"word": "sogar", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 295.11357142857145, "first_human": "4:55"}, {"word": "definitiv", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 306.3595, "first_human": "5:06"}, {"word": "anfang", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 386.319, "first_human": "6:26"}, {"word": "selbst", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 435.30285714285714, "first_human": "7:15"}, {"word": "zwar", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 478.33912499999997, "first_human": "7:58"}, {"word": "gefällt", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 494.176, "first_human": "8:14"}, {"word": "pro", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], "first": 580.7942857142857, "first_human": "9:40"}, {"word": "philips", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 665.71, "first_human": "11:05"}, {"word": "outdoor", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 730.7825714285715, "first_human": "12:10"}, {"word": "aura", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0], "first": 901.5699999999999, "first_human": "15:01"}], "fillers": [{"word": "ja", "count": 86, "bins": [2, 2, 2, 3, 0, 3, 3, 0, 1, 5, 5, 2, 3, 1, 2, 1, 2, 2, 2, 3, 2, 1, 0, 3, 3, 3, 4, 2, 4, 2, 1, 2, 1, 2, 2, 1, 2, 2, 4, 1], "first": 11.546, "first_human": "0:11"}, {"word": "so", "count": 46, "bins": [0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 2, 2, 2, 0, 1, 2, 0, 2, 0, 2, 2, 3, 0, 2, 0, 2, 2, 2, 3, 1, 1, 0, 1, 0, 2, 1, 0, 0, 2, 1], "first": 37.319500000000005, "first_human": "0:37"}, {"word": "mal", "count": 29, "bins": [0, 0, 1, 1, 0, 2, 0, 0, 3, 2, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 3, 2, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1], "first": 50.152, "first_human": "0:50"}, {"word": "also", "count": 18, "bins": [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 2, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0], "first": 130.699375, "first_human": "2:10"}, {"word": "eben", "count": 15, "bins": [0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 2, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0], "first": 105.45316666666666, "first_human": "1:45"}, {"word": "wohl", "count": 6, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 360.169, "first_human": "6:00"}, {"word": "ähm", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 185.84, "first_human": "3:05"}, {"word": "äh", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], "first": 331.504, "first_human": "5:31"}, {"word": "quasi", "count": 1, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 298.9395, "first_human": "4:58"}, {"word": "halt", "count": 1, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "first": 849.6, "first_human": "14:09"}], "ngrams": {"2": [{"phrase": "auf jeden", "count": 13, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1], "first": 12.1725, "first_human": "0:12"}, {"phrase": "jeden fall", "count": 13, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1], "first": 11.04, "first_human": "0:11"}, {"phrase": "das ganze", "count": 11, "bins": [0, 0, 0, 1, 0, 1, 1, 2, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "first": 85.36, "first_human": "1:25"}, {"phrase": "natürlich auch", "count": 11, "bins": [0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0], "first": 98.00649999999999, "first_human": "1:38"}, {"phrase": "das heißt", "count": 10, "bins": [0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 95.15249999999999, "first_human": "1:35"}, {"phrase": "kannst du", "count": 8, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 76.03, "first_human": "1:16"}, {"phrase": "hast du", "count": 7, "bins": [0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "first": 62.84, "first_human": "1:02"}, {"phrase": "also das", "count": 7, "bins": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 175.7485714285714, "first_human": "2:55"}, {"phrase": "du natürlich", "count": 6, "bins": [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 76.535, "first_human": "1:16"}, {"phrase": "ist natürlich", "count": 6, "bins": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 97.29299999999999, "first_human": "1:37"}, {"phrase": "du siehst", "count": 6, "bins": [0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 111.27933333333333, "first_human": "1:51"}, {"phrase": "home assistant", "count": 5, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], "first": 19.228571428571428, "first_human": "0:19"}, {"phrase": "z b", "count": 5, "bins": [0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 37.04, "first_human": "0:37"}, {"phrase": "natürlich dann", "count": 5, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 75.479, "first_human": "1:15"}, {"phrase": "natürlich hier", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 179.159, "first_human": "2:59"}, {"phrase": "das ding", "count": 5, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "first": 465.49949999999995, "first_human": "7:45"}, {"phrase": "finde ich", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 14.097142857142856, "first_human": "0:14"}, {"phrase": "vor allen", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 22.479285714285712, "first_human": "0:22"}, {"phrase": "allen dingen", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 22.999142857142857, "first_human": "0:22"}, {"phrase": "mal wieder", "count": 4, "bins": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 50.152, "first_human": "0:50"}, {"phrase": "heißt das", "count": 4, "bins": [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 95.866, "first_human": "1:35"}, {"phrase": "ganze hier", "count": 4, "bins": [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 133.499875, "first_human": "2:13"}, {"phrase": "na ja", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "first": 162.37437500000001, "first_human": "2:42"}, {"phrase": "ist wirklich", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 241.82814285714286, "first_human": "4:01"}, {"phrase": "so vieles", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 297.3254285714286, "first_human": "4:57"}, {"phrase": "vieles mehr", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 298.0627142857143, "first_human": "4:58"}, {"phrase": "entsprechend auch", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 391.039, "first_human": "6:31"}, {"phrase": "du kannst", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 468.29266666666666, "first_human": "7:48"}, {"phrase": "du hast", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], "first": 526.2266666666667, "first_human": "8:46"}, {"phrase": "wirklich cool", "count": 3, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 24.02566666666667, "first_human": "0:24"}, {"phrase": "betrifft und", "count": 3, "bins": [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 26.3512, "first_human": "0:26"}, {"phrase": "auch wirklich", "count": 3, "bins": [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 33.68, "first_human": "0:33"}, {"phrase": "lass uns", "count": 3, "bins": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 40.039, "first_human": "0:40"}, {"phrase": "da kannst", "count": 3, "bins": [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 75.525, "first_human": "1:15"}, {"phrase": "wirklich nur", "count": 3, "bins": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 103.3195, "first_human": "1:43"}, {"phrase": "natürlich da", "count": 3, "bins": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 113.746, "first_human": "1:53"}, {"phrase": "betrifft das", "count": 3, "bins": [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 144.6525, "first_human": "2:24"}, {"phrase": "arg viel", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 159.8595, "first_human": "2:39"}, {"phrase": "ein bisschen", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 231.5027142857143, "first_human": "3:51"}, {"phrase": "betrifft ja", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 256.4222857142857, "first_human": "4:16"}, {"phrase": "ist einfach", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 278.9533333333333, "first_human": "4:38"}, {"phrase": "einfach so", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 279.9066666666667, "first_human": "4:39"}, {"phrase": "ich glaube", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "first": 293.28799999999995, "first_human": "4:53"}, {"phrase": "am anfang", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 388.519875, "first_human": "6:28"}, {"phrase": "die haben", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0], "first": 418.599, "first_human": "6:58"}, {"phrase": "immer wieder", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], "first": 439.56, "first_human": "7:19"}, {"phrase": "kannst hier", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 487.47922222222223, "first_human": "8:07"}, {"phrase": "gefällt mir", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 494.176, "first_human": "8:14"}, {"phrase": "kannst natürlich", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 531.6719999999999, "first_human": "8:51"}, {"phrase": "dir das", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 573.9198333333334, "first_human": "9:33"}, {"phrase": "smart home", "count": 2, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "first": 7.755800000000001, "first_human": "0:07"}, {"phrase": "assistant das", "count": 2, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 17.279, "first_human": "0:17"}, {"phrase": "ich dir", "count": 2, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 20.39985714285714, "first_human": "0:20"}, {"phrase": "dir heute", "count": 2, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 20.919714285714285, "first_human": "0:20"}, {"phrase": "der neuen", "count": 2, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 21.90566666666667, "first_human": "0:21"}, {"phrase": "funkprotokoll trad", "count": 2, "bins": [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 29.0878, "first_human": "0:29"}, {"phrase": "iot supergau", "count": 2, "bins": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 30.92, "first_human": "0:30"}, {"phrase": "und natürlich", "count": 2, "bins": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 35.95975, "first_human": "0:35"}, {"phrase": "ich würde", "count": 2, "bins": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 41.24514285714286, "first_human": "0:41"}, {"phrase": "würde sagen", "count": 2, "bins": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 42.29642857142857, "first_human": "0:42"}], "3": [{"phrase": "auf jeden fall", "count": 13, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1], "first": 12.1725, "first_human": "0:12"}, {"phrase": "vor allen dingen", "count": 4, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 22.479285714285712, "first_human": "0:22"}, {"phrase": "das ist natürlich", "count": 4, "bins": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 96.5795, "first_human": "1:36"}, {"phrase": "das ganze hier", "count": 4, "bins": [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 132.79975, "first_human": "2:12"}, {"phrase": "und so vieles", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 296.5881428571429, "first_human": "4:56"}, {"phrase": "so vieles mehr", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 297.3254285714286, "first_human": "4:57"}, {"phrase": "ja auf jeden", "count": 3, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 11.546, "first_human": "0:11"}, {"phrase": "da kannst du", "count": 3, "bins": [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 75.525, "first_human": "1:15"}, {"phrase": "natürlich dann auch", "count": 3, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 75.479, "first_human": "1:15"}, {"phrase": "das heißt das", "count": 3, "bins": [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 95.15249999999999, "first_human": "1:35"}, {"phrase": "und du siehst", "count": 3, "bins": [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 110.37916666666666, "first_human": "1:50"}, {"phrase": "also das ist", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 175.7485714285714, "first_human": "2:55"}, {"phrase": "das ist wirklich", "count": 3, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 241.25085714285714, "first_human": "4:01"}, {"phrase": "home assistant das", "count": 2, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 19.228571428571428, "first_human": "0:19"}, {"phrase": "ich würde sagen", "count": 2, "bins": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 41.24514285714286, "first_human": "0:41"}, {"phrase": "lass uns einfach", "count": 2, "bins": [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 40.039, "first_human": "0:40"}, {"phrase": "dann hast du", "count": 2, "bins": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 64.31316666666666, "first_human": "1:04"}, {"phrase": "kannst du natürlich", "count": 2, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 76.03, "first_human": "1:16"}, {"phrase": "du natürlich dann", "count": 2, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 76.535, "first_human": "1:16"}, {"phrase": "trad ist doch", "count": 2, "bins": [0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 78.80000000000001, "first_human": "1:18"}, {"phrase": "ist doch logisch", "count": 2, "bins": [0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 79.68, "first_human": "1:19"}, {"phrase": "siehst du das", "count": 2, "bins": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 83.83999999999999, "first_human": "1:23"}, {"phrase": "du musst natürlich", "count": 2, "bins": [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 90.7598, "first_human": "1:30"}, {"phrase": "hast du natürlich", "count": 2, "bins": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 135.38666666666666, "first_human": "2:15"}, {"phrase": "nicht so arg", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 158.30974999999998, "first_human": "2:38"}, {"phrase": "so arg viel", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 159.084625, "first_human": "2:39"}, {"phrase": "ich werde es", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 212.834, "first_human": "3:32"}, {"phrase": "mal ganz kurz", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 222.39414285714287, "first_human": "3:42"}, {"phrase": "du siehst richtig", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 225.4195, "first_human": "3:45"}, {"phrase": "so ein bisschen", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 230.88542857142858, "first_human": "3:50"}, {"phrase": "betrifft ja und", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 256.4222857142857, "first_human": "4:16"}, {"phrase": "bei home assistant", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 259.925, "first_human": "4:19"}, {"phrase": "ist einfach so", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 278.9533333333333, "first_human": "4:38"}, {"phrase": "vieles mehr also", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 298.0627142857143, "first_human": "4:58"}, {"phrase": "ist wirklich cool", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 319.342, "first_human": "5:19"}, {"phrase": "dann entsprechend auch", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 392.81333333333333, "first_human": "6:32"}, {"phrase": "dann kannst du", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "first": 455.065, "first_human": "7:35"}, {"phrase": "du kannst hier", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 486.9193333333333, "first_human": "8:06"}, {"phrase": "also das gefällt", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 492.11199999999997, "first_human": "8:12"}, {"phrase": "das gefällt mir", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 493.144, "first_human": "8:13"}, {"phrase": "gefällt mir wirklich", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 494.176, "first_human": "8:14"}, {"phrase": "ich das ding", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "first": 509.479, "first_human": "8:29"}, {"phrase": "und du hast", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 525.64, "first_human": "8:45"}, {"phrase": "das heißt du", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 527.9998333333334, "first_human": "8:47"}, {"phrase": "kannst natürlich auch", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 536.3466666666667, "first_human": "8:56"}, {"phrase": "natürlich auch hier", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 544.346, "first_human": "9:04"}, {"phrase": "kannst du das", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 583.0571428571428, "first_human": "9:43"}, {"phrase": "das nächste mal", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 656.28, "first_human": "10:56"}, {"phrase": "ich auf jeden", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 669.9657142857143, "first_human": "11:09"}, {"phrase": "haben wir noch", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 730.2197500000001, "first_human": "12:10"}, {"phrase": "ich gehe mal", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 746.965, "first_human": "12:26"}, {"phrase": "gehe mal von", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 747.62, "first_human": "12:27"}, {"phrase": "der homie pro", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0], "first": 836.6718, "first_human": "13:56"}], "4": [{"phrase": "und so vieles mehr", "count": 4, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "first": 296.5881428571429, "first_human": "4:56"}, {"phrase": "ja auf jeden fall", "count": 3, "bins": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 11.546, "first_human": "0:11"}, {"phrase": "kannst du natürlich dann", "count": 2, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 76.03, "first_human": "1:16"}, {"phrase": "du natürlich dann auch", "count": 2, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 76.535, "first_human": "1:16"}, {"phrase": "nicht so arg viel", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 158.30974999999998, "first_human": "2:38"}, {"phrase": "so vieles mehr also", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 297.3254285714286, "first_human": "4:57"}, {"phrase": "und das ist natürlich", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 361.45266666666663, "first_human": "6:01"}, {"phrase": "also das gefällt mir", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 492.11199999999997, "first_human": "8:12"}, {"phrase": "ich auf jeden fall", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "first": 669.9657142857143, "first_human": "11:09"}, {"phrase": "ich gehe mal von", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 746.965, "first_human": "12:26"}, {"phrase": "gehe mal von aus", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 747.62, "first_human": "12:27"}], "5": [{"phrase": "kannst du natürlich dann auch", "count": 2, "bins": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 76.03, "first_human": "1:16"}, {"phrase": "und so vieles mehr also", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "first": 296.5881428571429, "first_human": "4:56"}, {"phrase": "ich gehe mal von aus", "count": 2, "bins": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0], "first": 746.965, "first_human": "12:26"}], "6": []}, "opener": "[schnauben] Welcome to greatest Smart Home auf YouTube, zumindest Germany oder wie [gelächter] auch immer. Ja, auf jeden Fall dieses Tool, das finde ich sowas von absolut genial, dass ich das", "closer": "vieles mehr. Es lohnt sich definitiv und ist einfach nur ein Klick entfernt. Vielen Dank auf jeden Fall dafür. Ja, macht's gut. Bis zum nächsten Mal. Ciao, ciao, euer J. Yeah.", "longest_sentences": ["Ja, und MQDT war wohl auch nicht richtig abgesichert und das ist natürlich ein absoluter Superg, das heißt, er konnte das entsprechend dann den Leuten auch zuordnen und es wurde bereitwillig wohl auch irgendwie das WLAN Passwort beispielsweise gesagt und so vieles mehr, so dass er sogar ja bei den Leuten ein Besuch abstatten konnte und da kann man doch wirklich sagen, das kann doch nicht deren Ernst sein", "Ja, Home Assistant, das neue Release kennst du vielleicht vor allen Dingen was Infrarot betrifft und wenn ich es richtig verstanden habe, ist das jetzt durchaus ja ein Infrarot Remote Controller, der eben preflasht mit der neuen ESP Home Firmw ist und ready to Use", "Wie immer eine bitte Vorab, ja, wenn du der Meinung bist, dass der Kanal es verdient hat, mal wieder bisschen wiederbelebt zu werden, dann gern Abo, Däumchen, natürlich viele, viele Kommentare, Hypefunktion und was es sonst noch so alles so gibt", "Ja, und es gab ja auch ein Open Beta Calling, was Akara betrifft für den neuen Smart Outdoor Black und ja, ich gehe mal von aus, dass der natürlich dann auch jetzt endlich bald kommen wird", "Richte ja ein eigenes VLAN ein, damit das eben separiert ist von deinem restlichen Netz und dann kannst du da natürlich auch ein entsprechendes WiFi Passwort vergeben, was eben genau nur für solche Geräte ist"], "sentence_count": 225, "pace_bins": [145.5, 155.2, 179.4, 147.9, 126.1, 152.8, 143.1, 145.5, 169.7, 174.6, 164.9, 147.9, 160.0, 126.1, 160.0, 152.8, 145.5, 177.0, 157.6, 164.9, 155.2, 140.6, 140.6, 162.5, 143.1, 167.3, 191.6, 189.1, 160.0, 147.9, 140.6, 111.5, 89.7, 164.9, 164.9, 143.1, 143.1, 133.4, 167.3, 152.8], "cum_unique": [51, 97, 134, 151, 168, 189, 210, 227, 253, 274, 291, 310, 327, 345, 363, 375, 389, 405, 422, 442, 452, 462, 469, 484, 498, 514, 530, 543, 562, 575, 589, 599, 612, 627, 637, 647, 664, 679, 691, 709], "cum_total": [60, 124, 198, 259, 311, 374, 433, 493, 563, 635, 703, 764, 830, 882, 948, 1011, 1071, 1144, 1209, 1277, 1341, 1399, 1457, 1524, 1583, 1652, 1731, 1809, 1875, 1936, 1994, 2040, 2077, 2145, 2213, 2272, 2331, 2386, 2455, 2518], "topic_per_bin": [{"word": "home", "count": 2, "t": 0.0}, {"word": "neues", "count": 1, "t": 24.743975}, {"word": "natürlich", "count": 2, "t": 49.48795}, {"word": "natürlich", "count": 3, "t": 74.23192499999999}, {"word": "heißt", "count": 2, "t": 98.9759}, {"word": "hast", "count": 3, "t": 123.719875}, {"word": "natürlich", "count": 2, "t": 148.46384999999998}, {"word": "device", "count": 2, "t": 173.20782499999999}, {"word": "natürlich", "count": 2, "t": 197.9518}, {"word": "league", "count": 2, "t": 222.695775}, {"word": "gibt's", "count": 1, "t": 247.43975}, {"word": "wirklich", "count": 2, "t": 272.183725}, {"word": "also", "count": 2, "t": 296.92769999999996}, {"word": "nämlich", "count": 2, "t": 321.671675}, {"word": "jeden", "count": 1, "t": 346.41564999999997}, {"word": "sogar", "count": 2, "t": 371.159625}, {"word": "haben", "count": 2, "t": 395.9036}, {"word": "wieder", "count": 3, "t": 420.64757499999996}, {"word": "natürlich", "count": 2, "t": 445.39155}, {"word": "wirklich", "count": 3, "t": 470.135525}, {"word": "mir", "count": 2, "t": 494.8795}, {"word": "natürlich", "count": 4, "t": 519.623475}, {"word": "natürlich", "count": 5, "t": 544.36745}, {"word": "kannst", "count": 4, "t": 569.1114249999999}, {"word": "home", "count": 2, "t": 593.8553999999999}, {"word": "use", "count": 1, "t": 618.599375}, {"word": "bisschen", "count": 2, "t": 643.34335}, {"word": "jeden", "count": 3, "t": 668.087325}, {"word": "könnte", "count": 2, "t": 692.8312999999999}, {"word": "also", "count": 2, "t": 717.5752749999999}, {"word": "einiges", "count": 1, "t": 742.31925}, {"word": "haben", "count": 1, "t": 767.063225}, {"word": "bis", "count": 2, "t": 791.8072}, {"word": "okay", "count": 2, "t": 816.551175}, {"word": "haben", "count": 2, "t": 841.2951499999999}, {"word": "knapp", "count": 2, "t": 866.039125}, {"word": "wieder", "count": 2, "t": 890.7831}, {"word": "bis", "count": 2, "t": 915.527075}, {"word": "betrifft", "count": 2, "t": 940.27105}, {"word": "natürlich", "count": 3, "t": 965.0150249999999}], "sent_hist": [71, 84, 43, 15, 6, 4, 1, 0, 0, 1], "sent_hist_labels": ["1-6", "7-13", "14-20", "21-27", "28-34", "35-41", "42-48", "49-55", "56-62", "63-69"], "sent_max_len": 69};
+const BIN_COUNT = DATA.bin_count;
+const BIN_SIZE = DATA.bin_size;
+const DURATION = DATA.duration_seconds;
+const VIDEO_URL = DATA.url;
+
+function fmtTs(s) {
+  s = Math.floor(s);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  const mm = m < 10 && h ? '0' + m : m;
+  return h ? `${h}:${mm}:${String(ss).padStart(2,'0')}` : `${m}:${String(ss).padStart(2,'0')}`;
+}
+
+function youtubeAt(seconds) {
+  return `${VIDEO_URL}&t=${Math.floor(seconds)}s`;
+}
+
+function escape(s) {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function sparkBars(bins, width=200, height=36) {
+  const max = Math.max(1, ...bins);
+  const bw = width / bins.length;
+  let svg = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">`;
+  bins.forEach((v, i) => {
+    if (v === 0) return;
+    const h = (v / max) * (height - 4);
+    const y = height - h;
+    const x = i * bw;
+    const t = i * BIN_SIZE;
+    svg += `<rect class="bar" x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${(bw - 0.5).toFixed(2)}" height="${h.toFixed(2)}"><title>${fmtTs(t)} – ${fmtTs(t + BIN_SIZE)} : ${v}×</title></rect>`;
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+function lineChart(values, opts={}) {
+  const { width=800, height=130, color=getComputedStyle(document.documentElement).getPropertyValue('--accent-2').trim(), fillBelow=true, label='' } = opts;
+  const max = Math.max(1, ...values);
+  const stepX = width / (values.length - 1 || 1);
+  const points = values.map((v, i) => [i * stepX, height - 14 - (v / max) * (height - 30)]);
+  const path = 'M ' + points.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L ');
+  const fill = fillBelow
+    ? `<path d="${path} L ${width} ${height-14} L 0 ${height-14} Z" fill="${color}" opacity="0.15"/>`
+    : '';
+  let svg = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">`;
+  svg += fill;
+  svg += `<path d="${path}" fill="none" stroke="${color}" stroke-width="1.6"/>`;
+  values.forEach((v, i) => {
+    const [x, y] = points[i];
+    const t = i * BIN_SIZE;
+    svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${color}"><title>${fmtTs(t)} : ${v}${label}</title></circle>`;
+  });
+  // x-axis ticks: every ~25%
+  for (let i = 0; i <= 4; i++) {
+    const x = (i / 4) * width;
+    const t = (i / 4) * DURATION;
+    svg += `<text x="${x.toFixed(1)}" y="${height - 2}" font-size="9" fill="#8b95a5" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}">${fmtTs(t)}</text>`;
+  }
+  // y-axis max label
+  svg += `<text x="2" y="10" font-size="9" fill="#8b95a5">${max}${label}</text>`;
+  svg += '</svg>';
+  return svg;
+}
+
+// ---- stat cards ----
+const STAT_CARDS = [
+  { v: DATA.total_words.toLocaleString('de-DE'), l: 'Wörter gesamt' },
+  { v: DATA.unique_words.toLocaleString('de-DE'), l: 'Unique Wörter' },
+  { v: DATA.ttr.toFixed(2), l: 'Type-Token-Ratio' },
+  { v: DATA.wpm.toFixed(0), l: 'Wörter / Minute' },
+  { v: DATA.sentence_count.toLocaleString('de-DE'), l: 'Sätze (geschätzt)' },
+  { v: DATA.segments.toLocaleString('de-DE'), l: 'Caption-Segmente' },
+];
+const statsEl = document.getElementById('stats');
+STAT_CARDS.forEach(s => {
+  const d = document.createElement('div'); d.className = 'stat';
+  d.innerHTML = `<div class="v">${s.v}</div><div class="l">${s.l}</div>`;
+  statsEl.appendChild(d);
+});
+
+const TABS = [
+  { id: 'words',    label: 'Wörter + Timeline' },
+  { id: 'pace',     label: 'Verlauf' },
+  { id: 'topics',   label: 'Themen pro Abschnitt' },
+  { id: 'n2',       label: '2-Gramme' },
+  { id: 'n3',       label: '3-Gramme' },
+  { id: 'n4',       label: '4-Gramme' },
+  { id: 'n5',       label: '5-Gramme' },
+  { id: 'n6',       label: '6-Gramme' },
+  { id: 'fillers',  label: 'Füllwörter' },
+  { id: 'sent',     label: 'Sätze' },
+  { id: 'frame',    label: 'Intro / Outro' },
+];
+
+const nav = document.getElementById('nav');
+const main = document.getElementById('main');
+
+TABS.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.textContent = t.label;
+  if (i === 0) b.classList.add('active');
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('section').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('sec-' + t.id).classList.add('active');
+  };
+  nav.appendChild(b);
+});
+
+function makeSection(id, title, hint, active=false) {
+  const s = document.createElement('section');
+  s.id = 'sec-' + id;
+  if (active) s.classList.add('active');
+  const h = document.createElement('h2'); h.textContent = title; s.appendChild(h);
+  if (hint) {
+    const p = document.createElement('p'); p.className = 'hint'; p.textContent = hint;
+    s.appendChild(p);
+  }
+  main.appendChild(s);
+  return s;
+}
+
+function wordCard(item) {
+  const card = document.createElement('div'); card.className = 'wcard';
+  card.innerHTML = `
+    <div class="top">
+      <span class="w">${escape(item.word)}</span>
+      <span class="c">${item.count}×</span>
+    </div>
+    ${sparkBars(item.bins)}
+    <div class="first">Zuerst bei <a href="${youtubeAt(item.first)}" target="_blank">${item.first_human}</a></div>
+  `;
+  return card;
+}
+
+// ---- words tab ----
+{
+  const sec = makeSection('words', 'Top Inhaltswörter mit Zeitverteilung',
+    'Pro Wort eine Mini-Timeline (40 Buckets über die Video-Dauer). Klick auf den Timestamp öffnet YouTube an der Stelle.', true);
+  const grid = document.createElement('div'); grid.className = 'grid-cards';
+  DATA.top_content_words.forEach(item => grid.appendChild(wordCard(item)));
+  sec.appendChild(grid);
+}
+
+// ---- pace / vocab tab ----
+{
+  const sec = makeSection('pace', 'Tempo & Wortschatz über die Zeit',
+    'Sprachtempo in Wörter/Minute pro Bucket, kumulative Token-Anzahl und Vokabular-Wachstum.');
+
+  const c1 = document.createElement('div'); c1.className = 'chart-card';
+  c1.innerHTML = `<h3>Sprechtempo (Wörter pro Minute)</h3>` + lineChart(DATA.pace_bins, {label: ' wpm'});
+  sec.appendChild(c1);
+
+  const c2 = document.createElement('div'); c2.className = 'chart-card';
+  c2.innerHTML = `<h3>Kumulative Wörter (Gesamtanzahl)</h3>` + lineChart(DATA.cum_total, {label: ' Wörter'});
+  sec.appendChild(c2);
+
+  const c3 = document.createElement('div'); c3.className = 'chart-card';
+  c3.innerHTML = `<h3>Vokabular-Wachstum (kumulative unique Wörter)</h3>` + lineChart(DATA.cum_unique, {label: ' unique', color: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()});
+  sec.appendChild(c3);
+}
+
+// ---- topic strip ----
+{
+  const sec = makeSection('topics', 'Dominantes Wort pro Abschnitt',
+    `Das häufigste Inhaltswort in jedem ${Math.round(BIN_SIZE)}-Sekunden-Bucket. Gibt einen groben Themenverlauf.`);
+  const strip = document.createElement('div'); strip.className = 'topic-strip';
+  const max = Math.max(1, ...DATA.topic_per_bin.map(b => b.count));
+  DATA.topic_per_bin.forEach(b => {
+    if (!b.word) return;
+    const row = document.createElement('div'); row.className = 'trow';
+    row.innerHTML = `
+      <div class="ts"><a href="${youtubeAt(b.t)}" target="_blank">${fmtTs(b.t)}</a></div>
+      <div class="w">${escape(b.word)}</div>
+      <div class="bar-w"><span style="width:${(b.count/max*100).toFixed(1)}%"></span></div>
+      <div class="c">${b.count}×</div>
+    `;
+    strip.appendChild(row);
+  });
+  sec.appendChild(strip);
+}
+
+// ---- n-grams ----
+[2,3,4,5,6].forEach(n => {
+  const list = DATA.ngrams[n] || [];
+  const sec = makeSection('n' + n, `Top ${n}-Gramme`,
+    list.length ? 'Pro Phrase: Häufigkeit, Zeit-Sparkline und Sprung zum ersten Vorkommen.' : 'Keine wiederkehrenden Phrasen dieser Länge.');
+  if (!list.length) return;
+  const wrap = document.createElement('div'); wrap.className = 'ngrams';
+  list.forEach(row => {
+    const d = document.createElement('div'); d.className = 'nrow';
+    d.innerHTML = `
+      <div class="p">${escape(row.phrase)}</div>
+      <div>${sparkBars(row.bins, 200, 24)}</div>
+      <div class="c">${row.count}×</div>
+      <div class="t"><a href="${youtubeAt(row.first)}" target="_blank">${row.first_human}</a></div>
+    `;
+    wrap.appendChild(d);
+  });
+  sec.appendChild(wrap);
+});
+
+// ---- fillers ----
+{
+  const sec = makeSection('fillers', 'Füllwörter & Hesitationen',
+    'Typische deutsche Füllwörter. Hinweis: Auto-Captions normalisieren „äh"/„ähm" oft weg.');
+  if (!DATA.fillers.length) {
+    const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Keine erkannt.';
+    sec.appendChild(p);
+  } else {
+    const grid = document.createElement('div'); grid.className = 'grid-cards';
+    DATA.fillers.forEach(item => grid.appendChild(wordCard(item)));
+    sec.appendChild(grid);
+  }
+}
+
+// ---- sentences ----
+{
+  const sec = makeSection('sent', 'Satz-Analyse', 'Verteilung der Satzlängen und längste Sätze.');
+
+  if (DATA.sent_hist.length) {
+    const card = document.createElement('div'); card.className = 'chart-card';
+    const labels = DATA.sent_hist_labels;
+    const max = Math.max(1, ...DATA.sent_hist);
+    const width = 800, height = 160, padL = 30, padB = 28;
+    const bw = (width - padL - 10) / DATA.sent_hist.length;
+    let svg = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">`;
+    DATA.sent_hist.forEach((v, i) => {
+      const h = (v / max) * (height - padB - 10);
+      const x = padL + i * bw;
+      const y = height - padB - h;
+      svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 3).toFixed(1)}" height="${h.toFixed(1)}" fill="var(--accent-2)"><title>${labels[i]} Wörter : ${v} Sätze</title></rect>`;
+      svg += `<text x="${(x + bw/2).toFixed(1)}" y="${height - padB + 12}" font-size="10" fill="#8b95a5" text-anchor="middle">${labels[i]}</text>`;
+      if (v > 0) {
+        svg += `<text x="${(x + bw/2).toFixed(1)}" y="${(y - 3).toFixed(1)}" font-size="10" fill="#e8ecf1" text-anchor="middle">${v}</text>`;
+      }
+    });
+    svg += `<text x="2" y="12" font-size="10" fill="#8b95a5">Sätze</text>`;
+    svg += `<text x="${width/2}" y="${height - 4}" font-size="10" fill="#8b95a5" text-anchor="middle">Satzlänge in Wörtern</text>`;
+    svg += '</svg>';
+    card.innerHTML = `<h3>Histogramm Satzlängen (max ${DATA.sent_max_len} Wörter)</h3>` + svg;
+    card.querySelector('svg').style.height = '160px';
+    sec.appendChild(card);
+  }
+
+  const h = document.createElement('h3');
+  h.textContent = 'Längste Sätze';
+  h.style.cssText = 'font-size:14px;color:var(--muted);margin:18px 0 10px;font-weight:500;';
+  sec.appendChild(h);
+  DATA.longest_sentences.forEach((s, i) => {
+    const q = document.createElement('div'); q.className = 'quote';
+    q.innerHTML = `<div class="q-meta">#${i+1} · ${s.split(/\s+/).length} Wörter</div>${escape(s)}`;
+    sec.appendChild(q);
+  });
+}
+
+// ---- intro / outro ----
+{
+  const sec = makeSection('frame', 'Intro & Outro (jeweils ~15 s)', 'Wörtlicher Anfang und Schluss.');
+  const intro = document.createElement('div'); intro.className = 'quote';
+  intro.innerHTML = `<div class="q-meta">Intro · erste 15 s · <a href="${youtubeAt(0)}" target="_blank" style="color:var(--accent-2)">öffnen</a></div>${escape(DATA.opener || '—')}`;
+  sec.appendChild(intro);
+  const outro = document.createElement('div'); outro.className = 'quote';
+  outro.innerHTML = `<div class="q-meta">Outro · letzte 15 s · <a href="${youtubeAt(Math.max(0, DURATION - 15))}" target="_blank" style="color:var(--accent-2)">öffnen</a></div>${escape(DATA.closer || '—')}`;
+  sec.appendChild(outro);
+}
+</script>
+</body>
+</html>

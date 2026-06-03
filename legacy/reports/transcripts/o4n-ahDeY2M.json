@@ -1,0 +1,831 @@
+{
+  "video_id": "o4n-ahDeY2M",
+  "title": "News from the UniFi booth at Integrated Systems 2026",
+  "url": "https://www.youtube.com/watch?v=o4n-ahDeY2M",
+  "upload_date": null,
+  "duration": 296.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 0.04,
+      "duration": 2.879
+    },
+    {
+      "text": "neuen Video. Heute mal ein bisschen",
+      "start": 1.48,
+      "duration": 3.4
+    },
+    {
+      "text": "anderes Setting, denn ich bin aktuell in",
+      "start": 2.919,
+      "duration": 4.48
+    },
+    {
+      "text": "Barcelona auf der Integrated Systems",
+      "start": 4.88,
+      "duration": 4.92
+    },
+    {
+      "text": "2026 und das coole ist, Unify ist hier",
+      "start": 7.399,
+      "duration": 3.681
+    },
+    {
+      "text": "auch am Start und ich habe gedacht, ich",
+      "start": 9.8,
+      "duration": 2.32
+    },
+    {
+      "text": "nehme euch mal heute so ein bisschen mit",
+      "start": 11.08,
+      "duration": 2.439
+    },
+    {
+      "text": "und wir schauen uns mal ein bisschen den",
+      "start": 12.12,
+      "duration": 3.04
+    },
+    {
+      "text": "Unifire Stand an, was es da für neue",
+      "start": 13.519,
+      "duration": 3.121
+    },
+    {
+      "text": "Produkte gibt, vielleicht das ein oder",
+      "start": 15.16,
+      "duration": 2.6
+    },
+    {
+      "text": "andere, was vielleicht noch nicht so",
+      "start": 16.64,
+      "duration": 2.719
+    },
+    {
+      "text": "draußen ist. Wir gehen mal ein bisschen",
+      "start": 17.76,
+      "duration": 5.519
+    },
+    {
+      "text": "los und schauen mal rein.",
+      "start": 19.359,
+      "duration": 3.92
+    },
+    {
+      "text": "Starten wir mit dem Thema Kamera",
+      "start": 27.24,
+      "duration": 2.879
+    },
+    {
+      "text": "Security. Ihr seht ja schon da so ein",
+      "start": 28.599,
+      "duration": 4.561
+    },
+    {
+      "text": "paar G5 G6 PTZ Kameras. Dazu wird es",
+      "start": 30.119,
+      "duration": 4.241
+    },
+    {
+      "text": "auch noch mal ein extra Vergleichsvideo",
+      "start": 33.16,
+      "duration": 2.719
+    },
+    {
+      "text": "geben. Das habe ich schon quasi fertig.",
+      "start": 34.36,
+      "duration": 3.879
+    },
+    {
+      "text": "Das kommt auch bald bei uns online. Äh",
+      "start": 35.879,
+      "duration": 3.961
+    },
+    {
+      "text": "das ist auf jeden Fall ganz cool mit der",
+      "start": 38.239,
+      "duration": 4.84
+    },
+    {
+      "text": "G6 PTZ und G6 Turent. Ähm auf hier auf",
+      "start": 39.84,
+      "duration": 5.199
+    },
+    {
+      "text": "der anderen Seite haben wir jetzt z.B.",
+      "start": 43.079,
+      "duration": 6.201
+    },
+    {
+      "text": "Einmal die G6 180° mit zwei Kameralinsen",
+      "start": 45.039,
+      "duration": 5.68
+    },
+    {
+      "text": "ist natürlich preislich ein bisschen",
+      "start": 49.28,
+      "duration": 3.119
+    },
+    {
+      "text": "weiter oben als vielleicht andere",
+      "start": 50.719,
+      "duration": 3.441
+    },
+    {
+      "text": "Konkurrenten. Was ich sehr cool finde,",
+      "start": 52.399,
+      "duration": 2.96
+    },
+    {
+      "text": "hier ganz oben haben wir wirklich eine",
+      "start": 54.16,
+      "duration": 3.559
+    },
+    {
+      "text": "richtig amtliche PTZ Kamera von Unify.",
+      "start": 55.359,
+      "duration": 3.801
+    },
+    {
+      "text": "Also, man sieht auch schon ganz klar im",
+      "start": 57.719,
+      "duration": 3.0
+    },
+    {
+      "text": "Portfolio, das wird auch immer",
+      "start": 59.16,
+      "duration": 3.559
+    },
+    {
+      "text": "professioneller und immer größer und da",
+      "start": 60.719,
+      "duration": 3.201
+    },
+    {
+      "text": "hat man auf jeden Fall in dem Bereich",
+      "start": 62.719,
+      "duration": 2.4
+    },
+    {
+      "text": "auf jeden ist man auf jeden Fall gut",
+      "start": 63.92,
+      "duration": 2.92
+    },
+    {
+      "text": "aufgestellt. Hier seht ihr die Device,",
+      "start": 65.119,
+      "duration": 3.281
+    },
+    {
+      "text": "dem Device Bridge Switch und das ist",
+      "start": 66.84,
+      "duration": 2.88
+    },
+    {
+      "text": "eigentlich nichts anderes als so eine",
+      "start": 68.4,
+      "duration": 3.52
+    },
+    {
+      "text": "normale Device Bridge mit ein bisschen",
+      "start": 69.72,
+      "duration": 3.8
+    },
+    {
+      "text": "Switch hinten dran. äh ist glaube ich",
+      "start": 71.92,
+      "duration": 3.32
+    },
+    {
+      "text": "ganz cool, wenn man so wirklich äh keine",
+      "start": 73.52,
+      "duration": 3.48
+    },
+    {
+      "text": "Ahnung Kamerainstallationen hat, wo man",
+      "start": 75.24,
+      "duration": 3.559
+    },
+    {
+      "text": "vielleicht eine Funkstrecke überbrücken",
+      "start": 77.0,
+      "duration": 3.159
+    },
+    {
+      "text": "muss, dann hat man nicht irgendwie wie",
+      "start": 78.799,
+      "duration": 2.921
+    },
+    {
+      "text": "früher ein Access Point plus Switch,",
+      "start": 80.159,
+      "duration": 2.481
+    },
+    {
+      "text": "sondern es ist alles in einem",
+      "start": 81.72,
+      "duration": 2.439
+    },
+    {
+      "text": "integriert. Was ich allerdings noch",
+      "start": 82.64,
+      "duration": 3.32
+    },
+    {
+      "text": "nicht kenne, ist z.B. diese Device",
+      "start": 84.159,
+      "duration": 4.161
+    },
+    {
+      "text": "Bridge IoT, äh was immer da auch mit",
+      "start": 85.96,
+      "duration": 3.44
+    },
+    {
+      "text": "passiert. Wahrscheinlich wird das auch",
+      "start": 88.32,
+      "duration": 2.52
+    },
+    {
+      "text": "im Bereich von diesem Superlink",
+      "start": 89.4,
+      "duration": 3.2
+    },
+    {
+      "text": "passieren und die Device Bridge habe ich",
+      "start": 90.84,
+      "duration": 3.2
+    },
+    {
+      "text": "so auch noch nicht gesehen und ich bin",
+      "start": 92.6,
+      "duration": 3.68
+    },
+    {
+      "text": "mal gespannt, was da Uniy zeigen wird.",
+      "start": 94.04,
+      "duration": 3.52
+    },
+    {
+      "text": "Hier seht ihr noch mal Superlink, auch",
+      "start": 96.28,
+      "duration": 2.96
+    },
+    {
+      "text": "dazu gab's ja schon ein Video, was jetzt",
+      "start": 97.56,
+      "duration": 2.64
+    },
+    {
+      "text": "hier vielleicht noch mal interessant",
+      "start": 99.24,
+      "duration": 2.239
+    },
+    {
+      "text": "ist. Wir haben hier den Motion Sensor",
+      "start": 100.2,
+      "duration": 3.04
+    },
+    {
+      "text": "und den Glasbreak Sensor und es gibt",
+      "start": 101.479,
+      "duration": 3.121
+    },
+    {
+      "text": "jetzt hier auch so eine Fernbedienung",
+      "start": 103.24,
+      "duration": 3.68
+    },
+    {
+      "text": "mit so vier Knöpfen, äh wo ich dann auch",
+      "start": 104.6,
+      "duration": 4.76
+    },
+    {
+      "text": "mein äh mein System sichern kann,",
+      "start": 106.92,
+      "duration": 3.76
+    },
+    {
+      "text": "entsichern kann. Ist vielleicht auch",
+      "start": 109.36,
+      "duration": 3.799
+    },
+    {
+      "text": "ganz interessant für Sicherheitsdienste,",
+      "start": 110.68,
+      "duration": 3.52
+    },
+    {
+      "text": "dass man den auch wirklich was in die",
+      "start": 113.159,
+      "duration": 2.521
+    },
+    {
+      "text": "Hand geben kann. Äh und da hat man",
+      "start": 114.2,
+      "duration": 3.76
+    },
+    {
+      "text": "wirklich auch ein großes Portfolio zum",
+      "start": 115.68,
+      "duration": 4.24
+    },
+    {
+      "text": "Thema Superlink am Start und wir sehen",
+      "start": 117.96,
+      "duration": 3.96
+    },
+    {
+      "text": "hier z.B. auch noch mal den Alarmhub. Da",
+      "start": 119.92,
+      "duration": 3.04
+    },
+    {
+      "text": "ist das Ganze noch mal alles schön",
+      "start": 121.92,
+      "duration": 2.72
+    },
+    {
+      "text": "eingebaut mit einer 12 Volt",
+      "start": 122.96,
+      "duration": 3.439
+    },
+    {
+      "text": "Batteriemöglichkeit. Wir haben hier auch",
+      "start": 124.64,
+      "duration": 2.88
+    },
+    {
+      "text": "den Alarmhaup, mit dem ich dann",
+      "start": 126.399,
+      "duration": 2.761
+    },
+    {
+      "text": "letztendlich alles anschließen kann. Das",
+      "start": 127.52,
+      "duration": 3.799
+    },
+    {
+      "text": "das Ganze ist schön verpackt im sauberen",
+      "start": 129.16,
+      "duration": 3.719
+    },
+    {
+      "text": "Gehäuse, was ich auch dann automäßig",
+      "start": 131.319,
+      "duration": 3.361
+    },
+    {
+      "text": "anschließen kann. Also auch da, wenn ihr",
+      "start": 132.879,
+      "duration": 4.281
+    },
+    {
+      "text": "das Thema Alarm mit Unifi auf jeden Fall",
+      "start": 134.68,
+      "duration": 4.16
+    },
+    {
+      "text": "mit Superlink die richtige Möglichkeit.",
+      "start": 137.16,
+      "duration": 2.96
+    },
+    {
+      "text": "Hier seht ihr noch mal ein wunderschönes",
+      "start": 138.84,
+      "duration": 2.52
+    },
+    {
+      "text": "Unify Reck. Ich muss ja auch sagen, das",
+      "start": 140.12,
+      "duration": 2.56
+    },
+    {
+      "text": "sieht auch designtechnisch immer sehr",
+      "start": 141.36,
+      "duration": 2.519
+    },
+    {
+      "text": "sehr schick aus. Wir haben hier unten",
+      "start": 142.68,
+      "duration": 4.48
+    },
+    {
+      "text": "jetzt die neue USB mit drin äh in 2HE",
+      "start": 143.879,
+      "duration": 4.681
+    },
+    {
+      "text": "Größe, wo man dann auf jeden Fall das",
+      "start": 147.16,
+      "duration": 3.719
+    },
+    {
+      "text": "Ganze auch backuppen kann. haben hier",
+      "start": 148.56,
+      "duration": 5.039
+    },
+    {
+      "text": "die Enterprise 100G Switche drin. Also",
+      "start": 150.879,
+      "duration": 4.44
+    },
+    {
+      "text": "das ist auf jeden Fall nur solide Sache.",
+      "start": 153.599,
+      "duration": 2.961
+    },
+    {
+      "text": "Und was jetzt ja auch neu ist, wir haben",
+      "start": 155.319,
+      "duration": 2.64
+    },
+    {
+      "text": "ja auch diese ganzen Rex, die es jetzt",
+      "start": 156.56,
+      "duration": 3.36
+    },
+    {
+      "text": "auch fertig von Unifi zu kaufen gibt.",
+      "start": 157.959,
+      "duration": 3.441
+    },
+    {
+      "text": "Das ist jetzt auch neu am Start hier bei",
+      "start": 159.92,
+      "duration": 3.12
+    },
+    {
+      "text": "Uniy und ist vielleicht für den ein",
+      "start": 161.4,
+      "duration": 3.08
+    },
+    {
+      "text": "anden von euch, der sagt, okay, ich will",
+      "start": 163.04,
+      "duration": 2.839
+    },
+    {
+      "text": "alles von Uniy haben, auch eine gute",
+      "start": 164.48,
+      "duration": 3.24
+    },
+    {
+      "text": "Sache. Wir sind ja hier auf einer Pro AV",
+      "start": 165.879,
+      "duration": 4.561
+    },
+    {
+      "text": "Messe und da darf natürlich der UniFi",
+      "start": 167.72,
+      "duration": 4.2
+    },
+    {
+      "text": "PowerP auch nicht fehlen. Das Ganze",
+      "start": 170.44,
+      "duration": 3.799
+    },
+    {
+      "text": "funktioniert mit Unify Play, das heißt,",
+      "start": 171.92,
+      "duration": 4.2
+    },
+    {
+      "text": "wir haben hier eine extra Uniy App. Äh,",
+      "start": 174.239,
+      "duration": 3.681
+    },
+    {
+      "text": "ihr kennt das üblicherweise von Unify,",
+      "start": 176.12,
+      "duration": 3.479
+    },
+    {
+      "text": "dass man hier eine native App hat, wo",
+      "start": 177.92,
+      "duration": 2.84
+    },
+    {
+      "text": "man dann letztendlich die Sachen steuern",
+      "start": 179.599,
+      "duration": 2.481
+    },
+    {
+      "text": "kann. Hier ganz cool. Wir haben hier",
+      "start": 180.76,
+      "duration": 2.52
+    },
+    {
+      "text": "natürlich auch die Möglichkeit dran zu",
+      "start": 182.08,
+      "duration": 2.92
+    },
+    {
+      "text": "drehen, Lautstärke einzustellen und von",
+      "start": 183.28,
+      "duration": 3.0
+    },
+    {
+      "text": "Unify kennt man es ja auch. Ist alles",
+      "start": 185.0,
+      "duration": 3.239
+    },
+    {
+      "text": "touch. Das heißt, ich kann hier gewisse",
+      "start": 186.28,
+      "duration": 3.879
+    },
+    {
+      "text": "Informationen abrufen. Durch runter",
+      "start": 188.239,
+      "duration": 3.08
+    },
+    {
+      "text": "swipen. Kann ich hier auch umstellen,",
+      "start": 190.159,
+      "duration": 2.321
+    },
+    {
+      "text": "welchen Kanal ich haben, weil ich kann",
+      "start": 191.319,
+      "duration": 3.56
+    },
+    {
+      "text": "hier HDMI bauen, ich habe Line Inn, ich",
+      "start": 192.48,
+      "duration": 4.759
+    },
+    {
+      "text": "habe C auf der Rückseite. Das ganze",
+      "start": 194.879,
+      "duration": 4.08
+    },
+    {
+      "text": "funktioniert über Netzwerk. Äh, ich habe",
+      "start": 197.239,
+      "duration": 3.481
+    },
+    {
+      "text": "natürlich da die Möglichkeit z.B. so",
+      "start": 198.959,
+      "duration": 3.84
+    },
+    {
+      "text": "Multirom Geschichten an Start zu",
+      "start": 200.72,
+      "duration": 3.84
+    },
+    {
+      "text": "bringen. Wenn ich jetzt z.B. einen",
+      "start": 202.799,
+      "duration": 3.281
+    },
+    {
+      "text": "Restaurant habe, wo ich unterschiedliche",
+      "start": 204.56,
+      "duration": 3.0
+    },
+    {
+      "text": "Bereiche mit Musik beschalen will, dann",
+      "start": 206.08,
+      "duration": 3.6
+    },
+    {
+      "text": "kann ich das hier über den Unii Power",
+      "start": 207.56,
+      "duration": 3.399
+    },
+    {
+      "text": "machen. Ist vielleicht auch mal ganz",
+      "start": 209.68,
+      "duration": 2.119
+    },
+    {
+      "text": "interessant. Ihr könnt ja mal in die",
+      "start": 210.959,
+      "duration": 1.961
+    },
+    {
+      "text": "Kommentare schreiben, ob ich dazu",
+      "start": 211.799,
+      "duration": 2.08
+    },
+    {
+      "text": "vielleicht auch mal ein Video machen",
+      "start": 212.92,
+      "duration": 2.239
+    },
+    {
+      "text": "soll von Unify, dann kann ich da gerne",
+      "start": 213.879,
+      "duration": 3.321
+    },
+    {
+      "text": "mal anfragen, ob die mir den Power",
+      "start": 215.159,
+      "duration": 3.321
+    },
+    {
+      "text": "einmal schicken können. Das war so der",
+      "start": 217.2,
+      "duration": 3.28
+    },
+    {
+      "text": "kleine Rundgang vom Universtand auf der",
+      "start": 218.48,
+      "duration": 4.56
+    },
+    {
+      "text": "Integrated Systems 2026. Eigentlich",
+      "start": 220.48,
+      "duration": 4.0
+    },
+    {
+      "text": "wollte ich auch euch gerne noch die",
+      "start": 223.04,
+      "duration": 3.32
+    },
+    {
+      "text": "neuen Pro AV Switche zeigen. Die sind",
+      "start": 224.48,
+      "duration": 3.72
+    },
+    {
+      "text": "zwar hier zu sehen, aber leider durften",
+      "start": 226.36,
+      "duration": 3.239
+    },
+    {
+      "text": "wir dann hier noch nicht filmen, weil",
+      "start": 228.2,
+      "duration": 2.319
+    },
+    {
+      "text": "die wahrscheinlich noch nicht ganz",
+      "start": 229.599,
+      "duration": 2.241
+    },
+    {
+      "text": "fertig sind und noch nicht ganz final",
+      "start": 230.519,
+      "duration": 3.161
+    },
+    {
+      "text": "vom Produktdesign her. Aber es gab schon",
+      "start": 231.84,
+      "duration": 3.399
+    },
+    {
+      "text": "eine kleine Sneak und ich freue mich",
+      "start": 233.68,
+      "duration": 2.88
+    },
+    {
+      "text": "schon auf jeden Fall drauf euch die dann",
+      "start": 235.239,
+      "duration": 3.041
+    },
+    {
+      "text": "zu präsentieren, wenn sie wirklich final",
+      "start": 236.56,
+      "duration": 3.679
+    },
+    {
+      "text": "sind. Dazu werde ich im April auch zur",
+      "start": 238.28,
+      "duration": 3.599
+    },
+    {
+      "text": "Unify World Konferenz fahren nach",
+      "start": 240.239,
+      "duration": 3.681
+    },
+    {
+      "text": "München und da werde ich mir gibt's",
+      "start": 241.879,
+      "duration": 3.401
+    },
+    {
+      "text": "bestimmt noch ein paar Updates zu dieser",
+      "start": 243.92,
+      "duration": 2.679
+    },
+    {
+      "text": "ganzen Geschichte. Wenn ihr euch jetzt",
+      "start": 245.28,
+      "duration": 2.56
+    },
+    {
+      "text": "vielleicht auch fragt, h wieso habt der",
+      "start": 246.599,
+      "duration": 2.48
+    },
+    {
+      "text": "Jan auf einmal jetzt hier so ein Stage",
+      "start": 247.84,
+      "duration": 3.399
+    },
+    {
+      "text": "223 Shirt an? Das ist dar liegt daran,",
+      "start": 249.079,
+      "duration": 4.321
+    },
+    {
+      "text": "dass wir hier auf der Integrated Systems",
+      "start": 251.239,
+      "duration": 4.36
+    },
+    {
+      "text": "mit unserem anderen YouTube-Kanal",
+      "start": 253.4,
+      "duration": 3.72
+    },
+    {
+      "text": "Online Magazin für Veranstaltungstechnik",
+      "start": 255.599,
+      "duration": 3.681
+    },
+    {
+      "text": "auch weitere Videos drehen im Bereich",
+      "start": 257.12,
+      "duration": 3.88
+    },
+    {
+      "text": "Veranstaltungstechnik. Also von daher",
+      "start": 259.28,
+      "duration": 2.96
+    },
+    {
+      "text": "passte das ganz gut, dass wir dann auch",
+      "start": 261.0,
+      "duration": 2.639
+    },
+    {
+      "text": "hier waren. Wenn ihr weitere",
+      "start": 262.24,
+      "duration": 2.56
+    },
+    {
+      "text": "Informationen zu den ganzen Unify",
+      "start": 263.639,
+      "duration": 2.321
+    },
+    {
+      "text": "Produkten noch haben wollt, checkt gerne",
+      "start": 264.8,
+      "duration": 2.56
+    },
+    {
+      "text": "noch mal in die Videobeschreibung ab und",
+      "start": 265.96,
+      "duration": 2.76
+    },
+    {
+      "text": "ich würde von euch gerne mal wissen,",
+      "start": 267.36,
+      "duration": 2.96
+    },
+    {
+      "text": "welches der gezeigten Produkte hat euch",
+      "start": 268.72,
+      "duration": 3.0
+    },
+    {
+      "text": "am meisten gefallen? Wo soll man noch",
+      "start": 270.32,
+      "duration": 2.56
+    },
+    {
+      "text": "ein bisschen tiefer reingehen? Dann",
+      "start": 271.72,
+      "duration": 2.073
+    },
+    {
+      "text": "schreibt das gerne in die Kommentare",
+      "start": 272.88,
+      "duration": 1.44
+    },
+    {
+      "text": "[musik]",
+      "start": 273.793,
+      "duration": 2.167
+    },
+    {
+      "text": "unter das Video und ich würde sagen, wir",
+      "start": 274.32,
+      "duration": 2.92
+    },
+    {
+      "text": "sehen uns beim nächsten Video. Bis dann",
+      "start": 275.96,
+      "duration": 4.44
+    },
+    {
+      "text": "und ciao.",
+      "start": 277.24,
+      "duration": 3.16
+    }
+  ]
+}

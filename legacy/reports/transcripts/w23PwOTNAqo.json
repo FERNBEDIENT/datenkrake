@@ -1,0 +1,5071 @@
+{
+  "video_id": "w23PwOTNAqo",
+  "title": "UniFi Kameras im Vergleich | G5-PTZ vs. G6-Bullet vs. G6-Turret | erklärt mit UniFi Protect 6.2",
+  "url": "https://www.youtube.com/watch?v=w23PwOTNAqo",
+  "upload_date": null,
+  "duration": 1776.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hier seht ihr drei Unify Kameras. Einmal",
+      "start": 0.12,
+      "duration": 5.36
+    },
+    {
+      "text": "die G6 Bullet, die G6 Torrent und die G5",
+      "start": 2.56,
+      "duration": 5.52
+    },
+    {
+      "text": "PTZ. Was diese drei können und welche",
+      "start": 5.48,
+      "duration": 4.039
+    },
+    {
+      "text": "Möglichkeiten der Installation die",
+      "start": 8.08,
+      "duration": 2.72
+    },
+    {
+      "text": "bieten, genau das schauen wir uns an in",
+      "start": 9.519,
+      "duration": 4.481
+    },
+    {
+      "text": "diesem Video.",
+      "start": 10.8,
+      "duration": 3.2
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 18.0,
+      "duration": 2.64
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 19.4,
+      "duration": 2.56
+    },
+    {
+      "text": "eingeschaltet hast. Wir schauen uns",
+      "start": 20.64,
+      "duration": 3.32
+    },
+    {
+      "text": "heute Unify Kameras an und da ich mir",
+      "start": 21.96,
+      "duration": 3.76
+    },
+    {
+      "text": "gedacht habe, eine Uni Kamera ist ist",
+      "start": 23.96,
+      "duration": 3.239
+    },
+    {
+      "text": "ein bisschen langweilig, testen wir doch",
+      "start": 25.72,
+      "duration": 3.16
+    },
+    {
+      "text": "mal in diesem Video direkt drei Stück.",
+      "start": 27.199,
+      "duration": 3.4
+    },
+    {
+      "text": "Und zwar habe ich einmal die G6 Bullet",
+      "start": 28.88,
+      "duration": 5.12
+    },
+    {
+      "text": "am Start, die G6 Torrent und die G5 PTZ",
+      "start": 30.599,
+      "duration": 4.921
+    },
+    {
+      "text": "seht ihr auch hier schon im Hintergrund.",
+      "start": 34.0,
+      "duration": 2.76
+    },
+    {
+      "text": "Äh, die werden wir uns jetzt mal in",
+      "start": 35.52,
+      "duration": 2.32
+    },
+    {
+      "text": "diesem Video ein bisschen detailliert",
+      "start": 36.76,
+      "duration": 2.28
+    },
+    {
+      "text": "anschauen. Ich werde ein bisschen",
+      "start": 37.84,
+      "duration": 3.08
+    },
+    {
+      "text": "gucken, wie man das Ganze installiert.",
+      "start": 39.04,
+      "duration": 3.56
+    },
+    {
+      "text": "Wir werden ganz kleinen Feldtest machen,",
+      "start": 40.92,
+      "duration": 3.52
+    },
+    {
+      "text": "wo mal ausprobiert wird, wie gut das",
+      "start": 42.6,
+      "duration": 3.599
+    },
+    {
+      "text": "Ganze alles funktioniert, welche",
+      "start": 44.44,
+      "duration": 3.279
+    },
+    {
+      "text": "Möglichkeiten es da gibt, auch mit der",
+      "start": 46.199,
+      "duration": 4.761
+    },
+    {
+      "text": "neuen Uniy Protect Version, mit der",
+      "start": 47.719,
+      "duration": 4.441
+    },
+    {
+      "text": "Applikation, was habe ich da für",
+      "start": 50.96,
+      "duration": 2.75
+    },
+    {
+      "text": "Möglichkeiten? Wie kann ich auch diese",
+      "start": 52.16,
+      "duration": 3.239
+    },
+    {
+      "text": "[musik] Daten, die ich da erfasse, über",
+      "start": 53.71,
+      "duration": 4.009
+    },
+    {
+      "text": "diese ganzen Enhanced AI Features auch",
+      "start": 55.399,
+      "duration": 3.881
+    },
+    {
+      "text": "vielleicht weiter nutzen? Das seht ihr",
+      "start": 57.719,
+      "duration": 2.561
+    },
+    {
+      "text": "alles in diesem Video und ich würde",
+      "start": 59.28,
+      "duration": 2.239
+    },
+    {
+      "text": "sagen, wir starten direkt rein in den",
+      "start": 60.28,
+      "duration": 2.919
+    },
+    {
+      "text": "Screencast. Starten wir also rein und",
+      "start": 61.519,
+      "duration": 3.201
+    },
+    {
+      "text": "schauen uns zunächst einmal die ganzen",
+      "start": 63.199,
+      "duration": 3.561
+    },
+    {
+      "text": "Facts und technischen Daten der drei",
+      "start": 64.72,
+      "duration": 3.88
+    },
+    {
+      "text": "Kameras ein an, die wir jetzt hier, die",
+      "start": 66.76,
+      "duration": 2.8
+    },
+    {
+      "text": "ich jetzt hier auf dem Tisch liegen",
+      "start": 68.6,
+      "duration": 2.44
+    },
+    {
+      "text": "habe. Wir haben hier wieder mal die",
+      "start": 69.56,
+      "duration": 2.879
+    },
+    {
+      "text": "Unify Webseite, weil ich finde, man kann",
+      "start": 71.04,
+      "duration": 3.0
+    },
+    {
+      "text": "auf der Uniy Webseite sehr gut",
+      "start": 72.439,
+      "duration": 3.36
+    },
+    {
+      "text": "vergleichen, sich die einzelnen Facts",
+      "start": 74.04,
+      "duration": 3.36
+    },
+    {
+      "text": "anschauen und muss, da muss ich nicht",
+      "start": 75.799,
+      "duration": 2.881
+    },
+    {
+      "text": "immer irgendwelche Folien bauen, wo ich",
+      "start": 77.4,
+      "duration": 2.84
+    },
+    {
+      "text": "das dann einmal rauskopiere, sondern wir",
+      "start": 78.68,
+      "duration": 3.04
+    },
+    {
+      "text": "können es hier wirklich direkt ander auf",
+      "start": 80.24,
+      "duration": 3.28
+    },
+    {
+      "text": "der Unify Seite sehr gut zeigen. Ihr",
+      "start": 81.72,
+      "duration": 2.92
+    },
+    {
+      "text": "könnt das so machen, indem ihr einfach",
+      "start": 83.52,
+      "duration": 2.4
+    },
+    {
+      "text": "hier drüber geht und dann auf hier auf",
+      "start": 84.64,
+      "duration": 2.56
+    },
+    {
+      "text": "Compare klickt, könnt ihr die",
+      "start": 85.92,
+      "duration": 3.04
+    },
+    {
+      "text": "letztendlich dann hier hinzufügen oder",
+      "start": 87.2,
+      "duration": 3.16
+    },
+    {
+      "text": "abwählen. Ich habe jetzt schon die drei",
+      "start": 88.96,
+      "duration": 4.28
+    },
+    {
+      "text": "Kameras ausgewählt, die wir hier haben.",
+      "start": 90.36,
+      "duration": 4.48
+    },
+    {
+      "text": "Ähm und wir haben ja ganz viele",
+      "start": 93.24,
+      "duration": 3.199
+    },
+    {
+      "text": "Möglichkeiten. Es gibt ja hier Bullet",
+      "start": 94.84,
+      "duration": 3.36
+    },
+    {
+      "text": "Kameras, Dom Kameras, eigentlich für",
+      "start": 96.439,
+      "duration": 4.161
+    },
+    {
+      "text": "jeden Bereich unterschiedliche Kameras.",
+      "start": 98.2,
+      "duration": 4.199
+    },
+    {
+      "text": "Wir haben hier jetzt auch die G5 PTZ,",
+      "start": 100.6,
+      "duration": 3.519
+    },
+    {
+      "text": "also Generation 5. Das ist die ältere",
+      "start": 102.399,
+      "duration": 4.281
+    },
+    {
+      "text": "Version und dann die G6 ist die neue.",
+      "start": 104.119,
+      "duration": 3.481
+    },
+    {
+      "text": "Worauf ihr vielleicht ein bisschen",
+      "start": 106.68,
+      "duration": 2.719
+    },
+    {
+      "text": "achten solltet, wenn ihr die Kameras",
+      "start": 107.6,
+      "duration": 3.199
+    },
+    {
+      "text": "auswählt. Es gibt hier einmal den",
+      "start": 109.399,
+      "duration": 3.521
+    },
+    {
+      "text": "Unterschied zwischen AI Detections und",
+      "start": 110.799,
+      "duration": 4.801
+    },
+    {
+      "text": "Enhanced AI. Dieses Enhanced NHI ist",
+      "start": 112.92,
+      "duration": 4.199
+    },
+    {
+      "text": "halt das neue, das heißt, da werde ich",
+      "start": 115.6,
+      "duration": 3.24
+    },
+    {
+      "text": "euch gleich mal zeigen, was es da für",
+      "start": 117.119,
+      "duration": 3.761
+    },
+    {
+      "text": "Möglichkeiten gibt und AI Detection",
+      "start": 118.84,
+      "duration": 3.959
+    },
+    {
+      "text": "funktioniert auch, aber hier und da sind",
+      "start": 120.88,
+      "duration": 3.4
+    },
+    {
+      "text": "natürlich einige Funktionen nicht mit",
+      "start": 122.799,
+      "duration": 4.081
+    },
+    {
+      "text": "dabei, die es dann bei Enhanced AI gibt.",
+      "start": 124.28,
+      "duration": 3.56
+    },
+    {
+      "text": "So, wir haben jetzt hier diese drei",
+      "start": 126.88,
+      "duration": 5.24
+    },
+    {
+      "text": "Kameras einmal G6 Bullet, G5 PTZ und G6",
+      "start": 127.84,
+      "duration": 5.88
+    },
+    {
+      "text": "Turet. Und da haben wir dann",
+      "start": 132.12,
+      "duration": 3.32
+    },
+    {
+      "text": "letztendlich die Möglichkeiten, uns hier",
+      "start": 133.72,
+      "duration": 3.2
+    },
+    {
+      "text": "die Specs mal anzuschauen. Night Vision",
+      "start": 135.44,
+      "duration": 3.56
+    },
+    {
+      "text": "ist bei allen fast ähnlich. Ein großer",
+      "start": 136.92,
+      "duration": 4.16
+    },
+    {
+      "text": "Unterschied ist natürlich hier beim",
+      "start": 139.0,
+      "duration": 3.16
+    },
+    {
+      "text": "Zoom. Wir haben hier ein zweifachen",
+      "start": 141.08,
+      "duration": 4.48
+    },
+    {
+      "text": "optischen Zoom bei der G5 PTZ Kamera. By",
+      "start": 142.16,
+      "duration": 6.56
+    },
+    {
+      "text": "the way, PTZ heißt Pantild Zoom, das",
+      "start": 145.56,
+      "duration": 4.959
+    },
+    {
+      "text": "heißt Bewegung im vertikalen,",
+      "start": 148.72,
+      "duration": 3.799
+    },
+    {
+      "text": "horizontalen und im Zoombereich, so dass",
+      "start": 150.519,
+      "duration": 3.8
+    },
+    {
+      "text": "ich hier die Möglichkeit habe wirklich",
+      "start": 152.519,
+      "duration": 3.961
+    },
+    {
+      "text": "auch alles zu tracken. Äh, wenn ich",
+      "start": 154.319,
+      "duration": 4.121
+    },
+    {
+      "text": "jetzt hier oben z.B. mal auf Unixpecs",
+      "start": 156.48,
+      "duration": 3.64
+    },
+    {
+      "text": "only klicke, dann sehen wir hier, was",
+      "start": 158.44,
+      "duration": 3.4
+    },
+    {
+      "text": "sind die Unterschiede. Und hier sehen",
+      "start": 160.12,
+      "duration": 4.24
+    },
+    {
+      "text": "wir ganz klar Unterschiede äh beim Thema",
+      "start": 161.84,
+      "duration": 5.039
+    },
+    {
+      "text": "äh Gesichtserkennung und License Plate,",
+      "start": 164.36,
+      "duration": 4.599
+    },
+    {
+      "text": "also Kennzeichenerkennung. Das können",
+      "start": 166.879,
+      "duration": 5.481
+    },
+    {
+      "text": "nur die G6 äh Generation 6 Kameras ähm",
+      "start": 168.959,
+      "duration": 6.121
+    },
+    {
+      "text": "und die G5 kann das leider nicht, aber",
+      "start": 172.36,
+      "duration": 4.0
+    },
+    {
+      "text": "die Frage ist halt, braucht ihr das",
+      "start": 175.08,
+      "duration": 3.159
+    },
+    {
+      "text": "wirklich? Ähm, dann haben wir hier noch",
+      "start": 176.36,
+      "duration": 4.04
+    },
+    {
+      "text": "diese ganzen Smart Detections, wie z.B.",
+      "start": 178.239,
+      "duration": 5.121
+    },
+    {
+      "text": "Personen äh wie Fahrzeuge, wie Tiere.",
+      "start": 180.4,
+      "duration": 5.28
+    },
+    {
+      "text": "Ähm, also das klappt echt ganz gut. Ähm,",
+      "start": 183.36,
+      "duration": 4.12
+    },
+    {
+      "text": "wir haben hier noch einen guten Field of",
+      "start": 185.68,
+      "duration": 3.36
+    },
+    {
+      "text": "You bei allen drei Kameras, muss ich",
+      "start": 187.48,
+      "duration": 4.319
+    },
+    {
+      "text": "sagen. Äh, und klar, beim Pan bei der",
+      "start": 189.04,
+      "duration": 4.8
+    },
+    {
+      "text": "PTZ Kamera, bei der G5 habe ich dann ja",
+      "start": 191.799,
+      "duration": 4.041
+    },
+    {
+      "text": "auch noch mehr Möglichkeiten. 350° kann",
+      "start": 193.84,
+      "duration": 3.6
+    },
+    {
+      "text": "ich da wirklich schwenken. Ein guter",
+      "start": 195.84,
+      "duration": 3.28
+    },
+    {
+      "text": "eine gute Überlegung ist übrigens auch",
+      "start": 197.44,
+      "duration": 3.6
+    },
+    {
+      "text": "ähm das Ganze an der Hausecke",
+      "start": 199.12,
+      "duration": 3.64
+    },
+    {
+      "text": "anzubringen. Ähm da kann man die",
+      "start": 201.04,
+      "duration": 3.64
+    },
+    {
+      "text": "Möglichkeit nutzen um letztendlich",
+      "start": 202.76,
+      "duration": 4.72
+    },
+    {
+      "text": "einfach eine PTZ Kamera an die Haus äh",
+      "start": 204.68,
+      "duration": 4.639
+    },
+    {
+      "text": "Spitze oder Ecke zu hängen, sass ich",
+      "start": 207.48,
+      "duration": 4.319
+    },
+    {
+      "text": "beide Seiten dann beide Hausseiten damit",
+      "start": 209.319,
+      "duration": 4.681
+    },
+    {
+      "text": "abdecken kann. Also so bräuchte ich z.B.",
+      "start": 211.799,
+      "duration": 4.8
+    },
+    {
+      "text": "nur zwei PTZ Kameras, anstatt vier",
+      "start": 214.0,
+      "duration": 4.08
+    },
+    {
+      "text": "normale Kameras. Könnt ihr euch",
+      "start": 216.599,
+      "duration": 3.161
+    },
+    {
+      "text": "überlegen, ob das vielleicht für euch in",
+      "start": 218.08,
+      "duration": 4.439
+    },
+    {
+      "text": "Frage kommt. Sonst von den Effects her",
+      "start": 219.76,
+      "duration": 4.32
+    },
+    {
+      "text": "muss ich sagen, sind ist es eigentlich",
+      "start": 222.519,
+      "duration": 3.561
+    },
+    {
+      "text": "alles sehr solide. Alle können 30 FPS.",
+      "start": 224.08,
+      "duration": 3.68
+    },
+    {
+      "text": "Wir haben hier bei den G6ern 8",
+      "start": 226.08,
+      "duration": 4.68
+    },
+    {
+      "text": "Megapixel, bei der G5 4 Megapixel. Ähm",
+      "start": 227.76,
+      "duration": 4.52
+    },
+    {
+      "text": "ja und Stromverbrauch ist auf jeden Fall",
+      "start": 230.76,
+      "duration": 4.839
+    },
+    {
+      "text": "auch solide. 9,9 Watt bis 14 Watt. Klar,",
+      "start": 232.28,
+      "duration": 5.519
+    },
+    {
+      "text": "die PTZ Kamera braucht mit den Motoren",
+      "start": 235.599,
+      "duration": 4.241
+    },
+    {
+      "text": "natürlich dann ein bisschen mehr Strom.",
+      "start": 237.799,
+      "duration": 3.72
+    },
+    {
+      "text": "Ja, das sind so ein bisschen die Facts,",
+      "start": 239.84,
+      "duration": 3.16
+    },
+    {
+      "text": "die wir hier haben. Was ich jetzt auch",
+      "start": 241.519,
+      "duration": 3.841
+    },
+    {
+      "text": "noch hinzufügen könnte, wäre z.B. Es",
+      "start": 243.0,
+      "duration": 3.92
+    },
+    {
+      "text": "gibt nämlich jetzt auch schon die neue",
+      "start": 245.36,
+      "duration": 3.239
+    },
+    {
+      "text": "G6 PTZ, die könnte ich jetzt auch noch",
+      "start": 246.92,
+      "duration": 3.319
+    },
+    {
+      "text": "mal hier mit einfügen. Da haben wir dann",
+      "start": 248.599,
+      "duration": 3.441
+    },
+    {
+      "text": "noch mal bisschen mehr Möglichkeiten.",
+      "start": 250.239,
+      "duration": 2.961
+    },
+    {
+      "text": "Wir sehen aber hier preisig ist sie",
+      "start": 252.04,
+      "duration": 3.119
+    },
+    {
+      "text": "natürlich schon noch deutlich teurer. Da",
+      "start": 253.2,
+      "duration": 4.24
+    },
+    {
+      "text": "habe ich dann auch die Möglichkeit",
+      "start": 255.159,
+      "duration": 4.881
+    },
+    {
+      "text": "License Plate und Gesichtserkennung mit",
+      "start": 257.44,
+      "duration": 4.6
+    },
+    {
+      "text": "zu aktivieren und da funktionieren",
+      "start": 260.04,
+      "duration": 3.92
+    },
+    {
+      "text": "gewisse Dinge auch ein bisschen besser.",
+      "start": 262.04,
+      "duration": 3.4
+    },
+    {
+      "text": "Äh ist natürlich die Frage, ob ihr das",
+      "start": 263.96,
+      "duration": 2.799
+    },
+    {
+      "text": "haben wollt. Ich finde ein zehnfach",
+      "start": 265.44,
+      "duration": 2.44
+    },
+    {
+      "text": "Hybridzoom irgendwie ein bisschen",
+      "start": 266.759,
+      "duration": 2.561
+    },
+    {
+      "text": "schwierig, weil ein optischer Zoom ist",
+      "start": 267.88,
+      "duration": 2.8
+    },
+    {
+      "text": "schon mal immer noch besser als so ein",
+      "start": 269.32,
+      "duration": 3.68
+    },
+    {
+      "text": "Hybrid digitaloom, sage ich mal so. Ähm,",
+      "start": 270.68,
+      "duration": 3.959
+    },
+    {
+      "text": "also da muss man überlegen, was da für",
+      "start": 273.0,
+      "duration": 3.52
+    },
+    {
+      "text": "einen in Frage kommt. Und auch da sieht",
+      "start": 274.639,
+      "duration": 3.84
+    },
+    {
+      "text": "man hier, die hat fast 10 Watt mehr",
+      "start": 276.52,
+      "duration": 3.76
+    },
+    {
+      "text": "Stromaufnahme. Muss man auch überlegen,",
+      "start": 278.479,
+      "duration": 3.56
+    },
+    {
+      "text": "ob das für einen an der Stelle passt.",
+      "start": 280.28,
+      "duration": 3.08
+    },
+    {
+      "text": "Aber das ist noch mal so eine Überlegung",
+      "start": 282.039,
+      "duration": 2.561
+    },
+    {
+      "text": "und könnt euch noch mal anschauen, was",
+      "start": 283.36,
+      "duration": 3.16
+    },
+    {
+      "text": "da für euch in Freihe kommt und welche",
+      "start": 284.6,
+      "duration": 4.2
+    },
+    {
+      "text": "Kamera vielleicht für euch geeignet ist.",
+      "start": 286.52,
+      "duration": 3.399
+    },
+    {
+      "text": "Hier vor mir seht ihr jetzt auf dem",
+      "start": 288.8,
+      "duration": 2.839
+    },
+    {
+      "text": "Tisch die drei Kameras in echt. Wir",
+      "start": 289.919,
+      "duration": 3.361
+    },
+    {
+      "text": "haben hier einmal, wie gesagt, die G6",
+      "start": 291.639,
+      "duration": 6.0
+    },
+    {
+      "text": "Touret, die G5 PTZ und die G6 Bullet.",
+      "start": 293.28,
+      "duration": 6.32
+    },
+    {
+      "text": "drei Kameras von Unify. Die",
+      "start": 297.639,
+      "duration": 3.881
+    },
+    {
+      "text": "funktionieren wie gesagt alle mit POE,",
+      "start": 299.6,
+      "duration": 3.48
+    },
+    {
+      "text": "also Power Easernet. Das heißt, ihr",
+      "start": 301.52,
+      "duration": 3.88
+    },
+    {
+      "text": "braucht nur ein Ladabel. Ich habe mir",
+      "start": 303.08,
+      "duration": 3.64
+    },
+    {
+      "text": "jetzt überlegt, diese ganze Geschichte",
+      "start": 305.4,
+      "duration": 3.04
+    },
+    {
+      "text": "mit was ist im Lieferumfang enthalten",
+      "start": 306.72,
+      "duration": 2.88
+    },
+    {
+      "text": "würde ich euch sagen, schaut am besten",
+      "start": 308.44,
+      "duration": 2.64
+    },
+    {
+      "text": "auf der Unify Webseite vorbei, weil",
+      "start": 309.6,
+      "duration": 3.0
+    },
+    {
+      "text": "sonst würde das den Rahmen dieses Videos",
+      "start": 311.08,
+      "duration": 3.16
+    },
+    {
+      "text": "sprengen. Was glaube ich viel wichtiger",
+      "start": 312.6,
+      "duration": 3.4
+    },
+    {
+      "text": "ist, wie installiert man diese ganzen",
+      "start": 314.24,
+      "duration": 3.239
+    },
+    {
+      "text": "Sachen und das werden wir uns jetzt mal",
+      "start": 316.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Schritt für Schritt anschauen. Zunächst",
+      "start": 317.479,
+      "duration": 2.761
+    },
+    {
+      "text": "einmal haben wir erstmal die Überlegung,",
+      "start": 319.0,
+      "duration": 3.84
+    },
+    {
+      "text": "welche Kamera kann ich wo gut anbringen?",
+      "start": 320.24,
+      "duration": 4.76
+    },
+    {
+      "text": "Zunächst einmal haben wir hier die G6",
+      "start": 322.84,
+      "duration": 3.32
+    },
+    {
+      "text": "Touret. Die habe ich da habe ich die",
+      "start": 325.0,
+      "duration": 2.96
+    },
+    {
+      "text": "Möglichkeit, die primär auch wirklich",
+      "start": 326.16,
+      "duration": 3.64
+    },
+    {
+      "text": "unten drunter unter eine Decke drunter",
+      "start": 327.96,
+      "duration": 3.079
+    },
+    {
+      "text": "zu schrauben. Ich kann sie aber auch",
+      "start": 329.8,
+      "duration": 3.16
+    },
+    {
+      "text": "hier mit diesem mitgelieferten Ding äh",
+      "start": 331.039,
+      "duration": 3.681
+    },
+    {
+      "text": "auch entsprechend an Wand dran machen.",
+      "start": 332.96,
+      "duration": 3.44
+    },
+    {
+      "text": "Kann dann hier mit dem Kabel rausgehen.",
+      "start": 334.72,
+      "duration": 2.36
+    },
+    {
+      "text": "Das werden wir uns aber glaube ich",
+      "start": 336.4,
+      "duration": 2.88
+    },
+    {
+      "text": "gleich noch mal bisschen näher im Detail",
+      "start": 337.08,
+      "duration": 5.8
+    },
+    {
+      "text": "anschauen. Bei der G5 PTZ ist es so,",
+      "start": 339.28,
+      "duration": 5.359
+    },
+    {
+      "text": "dass wir die dann letztendlich hier über",
+      "start": 342.88,
+      "duration": 4.0
+    },
+    {
+      "text": "diese Halterung einfach irgendwo an der",
+      "start": 344.639,
+      "duration": 4.0
+    },
+    {
+      "text": "Wand anbringen können. Also ich sehe das",
+      "start": 346.88,
+      "duration": 3.439
+    },
+    {
+      "text": "ein bisschen schwierig, die an den Decke",
+      "start": 348.639,
+      "duration": 3.0
+    },
+    {
+      "text": "anzubringen, jedenfalls mit dem",
+      "start": 350.319,
+      "duration": 3.241
+    },
+    {
+      "text": "mitgelieferten Zubehör. Es gibt",
+      "start": 351.639,
+      "duration": 4.201
+    },
+    {
+      "text": "natürlich für die G5 BTZ noch weitere",
+      "start": 353.56,
+      "duration": 4.84
+    },
+    {
+      "text": "Zubehörmöglichkeiten, um die z.B. auf",
+      "start": 355.84,
+      "duration": 4.919
+    },
+    {
+      "text": "einen äh an den an den äh ja an",
+      "start": 358.4,
+      "duration": 4.88
+    },
+    {
+      "text": "Fahenmast dranzubauen etc. etc. Also, da",
+      "start": 360.759,
+      "duration": 4.481
+    },
+    {
+      "text": "kann man überlegen, was man dafür ein",
+      "start": 363.28,
+      "duration": 3.8
+    },
+    {
+      "text": "was man da letztendlich braucht. Ganz",
+      "start": 365.24,
+      "duration": 4.079
+    },
+    {
+      "text": "ganz rechts haben wir dann jetzt die G6",
+      "start": 367.08,
+      "duration": 3.839
+    },
+    {
+      "text": "Bullet. Die ist dann so ein bisschen",
+      "start": 369.319,
+      "duration": 3.041
+    },
+    {
+      "text": "größer und massiver. Hier habe ich auch",
+      "start": 370.919,
+      "duration": 2.761
+    },
+    {
+      "text": "die Möglichkeit, die so ein bisschen",
+      "start": 372.36,
+      "duration": 3.0
+    },
+    {
+      "text": "auch im Winkel einzustellen. Ich muss",
+      "start": 373.68,
+      "duration": 2.799
+    },
+    {
+      "text": "aber persönlich sagen, ich finde hier",
+      "start": 375.36,
+      "duration": 2.6
+    },
+    {
+      "text": "mit dieser G6 habe ich mir echt schon",
+      "start": 376.479,
+      "duration": 3.0
+    },
+    {
+      "text": "richtig ein abgebrochen und es ist halt",
+      "start": 377.96,
+      "duration": 3.92
+    },
+    {
+      "text": "echt schwierig, die so auch einzustellen",
+      "start": 379.479,
+      "duration": 3.72
+    },
+    {
+      "text": "und das das Netzwerkkabel dadurch",
+      "start": 381.88,
+      "duration": 2.64
+    },
+    {
+      "text": "zuukriegen. Das würde ich sagen. Schauen",
+      "start": 383.199,
+      "duration": 2.681
+    },
+    {
+      "text": "wir uns jetzt mal an, wie man das Ganze,",
+      "start": 384.52,
+      "duration": 2.84
+    },
+    {
+      "text": "wie man diese drei Kameras hier einfach",
+      "start": 385.88,
+      "duration": 3.2
+    },
+    {
+      "text": "aus dem Holzbalken installiert. Schauen",
+      "start": 387.36,
+      "duration": 3.36
+    },
+    {
+      "text": "wir uns jetzt mal an, wie man das Ganze",
+      "start": 389.08,
+      "duration": 3.08
+    },
+    {
+      "text": "installiert. Dafür habe ich hier eine",
+      "start": 390.72,
+      "duration": 3.599
+    },
+    {
+      "text": "deutsche Dachlatte am Start, mit der wir",
+      "start": 392.16,
+      "duration": 4.08
+    },
+    {
+      "text": "das Ganze mal testen werden. Wir starten",
+      "start": 394.319,
+      "duration": 5.041
+    },
+    {
+      "text": "zunächst mit der G5 PTZ. Da ist hier",
+      "start": 396.24,
+      "duration": 5.0
+    },
+    {
+      "text": "dieses diese Halterung mit dabei. Die",
+      "start": 399.36,
+      "duration": 3.279
+    },
+    {
+      "text": "kann ich einfach so nach hinten schieben",
+      "start": 401.24,
+      "duration": 2.84
+    },
+    {
+      "text": "und dann kann ich die auseinander bauen",
+      "start": 402.639,
+      "duration": 3.0
+    },
+    {
+      "text": "und dann habe ich hier die Möglichkeit",
+      "start": 404.08,
+      "duration": 3.239
+    },
+    {
+      "text": "das Netzwerkkabel durchzuschieben. Das",
+      "start": 405.639,
+      "duration": 3.761
+    },
+    {
+      "text": "ist wirklich echt ein bisschen frickelig",
+      "start": 407.319,
+      "duration": 3.241
+    },
+    {
+      "text": "und man muss gucken, dass man das",
+      "start": 409.4,
+      "duration": 3.44
+    },
+    {
+      "text": "durchbekommt und das Netzwerkkabel echt",
+      "start": 410.56,
+      "duration": 4.039
+    },
+    {
+      "text": "ordentlich knicken. Äh man kann das dann",
+      "start": 412.84,
+      "duration": 3.479
+    },
+    {
+      "text": "hier einfach erstmal rausdrücken und das",
+      "start": 414.599,
+      "duration": 3.0
+    },
+    {
+      "text": "dann entsprechend verlegen. Wir",
+      "start": 416.319,
+      "duration": 2.44
+    },
+    {
+      "text": "installieren das Ganze jetzt einfach.",
+      "start": 417.599,
+      "duration": 2.561
+    },
+    {
+      "text": "Wir haben jetzt hier so eine Halterung",
+      "start": 418.759,
+      "duration": 2.961
+    },
+    {
+      "text": "wie gesagt diese Dachlatte. Da kann ich",
+      "start": 420.16,
+      "duration": 3.56
+    },
+    {
+      "text": "hier jetzt einfach das Ganze einmal",
+      "start": 421.72,
+      "duration": 4.12
+    },
+    {
+      "text": "ranchrauben. Und dann machen wir das",
+      "start": 423.72,
+      "duration": 3.159
+    },
+    {
+      "text": "einmal kurz fest und dann sehen wir uns",
+      "start": 425.84,
+      "duration": 2.12
+    },
+    {
+      "text": "gleich wieder. So, jetzt haben wir hier",
+      "start": 426.879,
+      "duration": 2.88
+    },
+    {
+      "text": "die Halterung dran. So könnte man sie an",
+      "start": 427.96,
+      "duration": 3.72
+    },
+    {
+      "text": "Wand dranchrauben. Und das coole ist",
+      "start": 429.759,
+      "duration": 3.361
+    },
+    {
+      "text": "hier, wir haben bei der Kamera hier",
+      "start": 431.68,
+      "duration": 3.4
+    },
+    {
+      "text": "jeweils ein Punkt und auch da der muss",
+      "start": 433.12,
+      "duration": 3.199
+    },
+    {
+      "text": "übereinstimmen und dann kann ich das",
+      "start": 435.08,
+      "duration": 3.16
+    },
+    {
+      "text": "Ganze hier ganz einfach so dran drehen",
+      "start": 436.319,
+      "duration": 3.44
+    },
+    {
+      "text": "und dann ist die Kamera dran. Und hier",
+      "start": 438.24,
+      "duration": 2.799
+    },
+    {
+      "text": "an der Oberseite habe ich dann",
+      "start": 439.759,
+      "duration": 2.801
+    },
+    {
+      "text": "letztendlich ein Netzwerk, den ich so",
+      "start": 441.039,
+      "duration": 2.801
+    },
+    {
+      "text": "rausführen muss. Da muss ich hier das",
+      "start": 442.56,
+      "duration": 3.479
+    },
+    {
+      "text": "Ding noch da drüber bauen. Dann kommt",
+      "start": 443.84,
+      "duration": 4.44
+    },
+    {
+      "text": "hier letztendlich der das Knetzwerkkabel",
+      "start": 446.039,
+      "duration": 3.761
+    },
+    {
+      "text": "raus. Dann kann ich am Ende, wenn ich",
+      "start": 448.28,
+      "duration": 3.319
+    },
+    {
+      "text": "das hier alles drauf gebaut habe,",
+      "start": 449.8,
+      "duration": 3.76
+    },
+    {
+      "text": "einfach so dran schieben. Das ist",
+      "start": 451.599,
+      "duration": 3.28
+    },
+    {
+      "text": "eigentlich eigentlich ganz kompakt und",
+      "start": 453.56,
+      "duration": 2.96
+    },
+    {
+      "text": "einfach so. Und dann kann ich hier oben",
+      "start": 454.879,
+      "duration": 3.921
+    },
+    {
+      "text": "die Schraube randrehen und dann ist das",
+      "start": 456.52,
+      "duration": 3.56
+    },
+    {
+      "text": "Ganze schon installiert und könnt ihr",
+      "start": 458.8,
+      "duration": 3.519
+    },
+    {
+      "text": "die dann einfach so entspannt nutzen.",
+      "start": 460.08,
+      "duration": 3.48
+    },
+    {
+      "text": "Hier auf der Vorderseite gibt's übrigens",
+      "start": 462.319,
+      "duration": 3.16
+    },
+    {
+      "text": "auch noch ein paar LEDs, sodass man das",
+      "start": 463.56,
+      "duration": 3.16
+    },
+    {
+      "text": "Ganze auch noch mal auhellen kann, wenn",
+      "start": 465.479,
+      "duration": 2.68
+    },
+    {
+      "text": "man Spotlight haben möchte. Also",
+      "start": 466.72,
+      "duration": 2.68
+    },
+    {
+      "text": "eigentlich eine solide Sache. Wie",
+      "start": 468.159,
+      "duration": 2.641
+    },
+    {
+      "text": "gesagt, es gibt für die G5 aber noch",
+      "start": 469.4,
+      "duration": 2.44
+    },
+    {
+      "text": "viele weitere",
+      "start": 470.8,
+      "duration": 2.519
+    },
+    {
+      "text": "Installationsmöglichkeiten. Das ist",
+      "start": 471.84,
+      "duration": 3.199
+    },
+    {
+      "text": "jetzt nur eine, die standardmäßig mit",
+      "start": 473.319,
+      "duration": 4.28
+    },
+    {
+      "text": "dabei ist. Weiter geht es mit der G6",
+      "start": 475.039,
+      "duration": 4.041
+    },
+    {
+      "text": "Bullet. Das ist manchmal noch die",
+      "start": 477.599,
+      "duration": 3.32
+    },
+    {
+      "text": "Kamera, die am kompliziertesten ist",
+      "start": 479.08,
+      "duration": 3.44
+    },
+    {
+      "text": "anzubringen, aber man hat hier sehr,",
+      "start": 480.919,
+      "duration": 2.96
+    },
+    {
+      "text": "sehr viele Möglichkeiten, die zu",
+      "start": 482.52,
+      "duration": 2.959
+    },
+    {
+      "text": "installieren vom Winkel her. Also, man",
+      "start": 483.879,
+      "duration": 3.32
+    },
+    {
+      "text": "kann sie ja sowohl an der Decke als auch",
+      "start": 485.479,
+      "duration": 3.361
+    },
+    {
+      "text": "an der Wand dran schrauben. Äh, wir",
+      "start": 487.199,
+      "duration": 2.361
+    },
+    {
+      "text": "können das Ganze hier einfach",
+      "start": 488.84,
+      "duration": 1.88
+    },
+    {
+      "text": "auseinanderschrauben. Hat man hier",
+      "start": 489.56,
+      "duration": 2.599
+    },
+    {
+      "text": "mehrere Teile. Hier auf der Rückseite",
+      "start": 490.72,
+      "duration": 3.68
+    },
+    {
+      "text": "sehen wir dann z.B. den LANport. Hier,",
+      "start": 492.159,
+      "duration": 4.121
+    },
+    {
+      "text": "das ist die Halterung und hier ist dann",
+      "start": 494.4,
+      "duration": 3.199
+    },
+    {
+      "text": "dieser diese Halterung, die war in der",
+      "start": 496.28,
+      "duration": 2.44
+    },
+    {
+      "text": "Wand schrauben. Das heißt, ich schraube",
+      "start": 497.599,
+      "duration": 3.16
+    },
+    {
+      "text": "diese Halterung letztendlich hier ganz",
+      "start": 498.72,
+      "duration": 3.96
+    },
+    {
+      "text": "einfach einmal auf dieses Holzbalt",
+      "start": 500.759,
+      "duration": 3.4
+    },
+    {
+      "text": "drauf, damit ihr wisst, wie das Ganze",
+      "start": 502.68,
+      "duration": 2.68
+    },
+    {
+      "text": "funktioniert. Das wäre jetzt z.B. in",
+      "start": 504.159,
+      "duration": 3.361
+    },
+    {
+      "text": "diesem Fall hier einfach die Wand, die",
+      "start": 505.36,
+      "duration": 3.799
+    },
+    {
+      "text": "kann ich hier einfach ganz entspannt",
+      "start": 507.52,
+      "duration": 3.16
+    },
+    {
+      "text": "festschrauben mit meinen zwei",
+      "start": 509.159,
+      "duration": 3.32
+    },
+    {
+      "text": "Spackschrauben hier. ähm einfach nur",
+      "start": 510.68,
+      "duration": 3.359
+    },
+    {
+      "text": "damit ich euch mal zeigen kann, wie das",
+      "start": 512.479,
+      "duration": 2.721
+    },
+    {
+      "text": "Ganze funktioniert. Muss ein bisschen",
+      "start": 514.039,
+      "duration": 3.161
+    },
+    {
+      "text": "festschrauben, damit das auch hält. So",
+      "start": 515.2,
+      "duration": 4.319
+    },
+    {
+      "text": "und dann ist das schon fertig. Und was",
+      "start": 517.2,
+      "duration": 3.279
+    },
+    {
+      "text": "wir dann machen müssen, ist",
+      "start": 519.519,
+      "duration": 2.44
+    },
+    {
+      "text": "letztendlich, wenn ich das hier unten",
+      "start": 520.479,
+      "duration": 4.121
+    },
+    {
+      "text": "einmal abschraube, dieses Ding hier",
+      "start": 521.959,
+      "duration": 3.88
+    },
+    {
+      "text": "drauf schrauben, weil wir haben hier",
+      "start": 524.6,
+      "duration": 2.32
+    },
+    {
+      "text": "zwei Löcher, mit denen ich das",
+      "start": 525.839,
+      "duration": 2.841
+    },
+    {
+      "text": "festmachen kann. Wichtig ist, dass ihr",
+      "start": 526.92,
+      "duration": 4.24
+    },
+    {
+      "text": "dann hier auch das Kabel da rausführt.",
+      "start": 528.68,
+      "duration": 3.64
+    },
+    {
+      "text": "Wenn ihr jetzt nicht hinten durch die",
+      "start": 531.16,
+      "duration": 2.4
+    },
+    {
+      "text": "Wand durch wollt, ihr könnt ja auch",
+      "start": 532.32,
+      "duration": 2.639
+    },
+    {
+      "text": "sagen, okay, ich habe dahinter ein Loch,",
+      "start": 533.56,
+      "duration": 2.719
+    },
+    {
+      "text": "dann könnt ihr das da letztendlich",
+      "start": 534.959,
+      "duration": 3.361
+    },
+    {
+      "text": "einfach auch rausführen, aber oben ist",
+      "start": 536.279,
+      "duration": 4.081
+    },
+    {
+      "text": "auch ohne Probleme möglich. Dann sehen",
+      "start": 538.32,
+      "duration": 4.079
+    },
+    {
+      "text": "wir hier diese Halterung. Äh da ist es",
+      "start": 540.36,
+      "duration": 3.68
+    },
+    {
+      "text": "so das Problem, dass wir normales",
+      "start": 542.399,
+      "duration": 3.081
+    },
+    {
+      "text": "Netzwerkkabel dann nicht so einfach",
+      "start": 544.04,
+      "duration": 3.12
+    },
+    {
+      "text": "durchbekommen. Ich habe jetzt z.B. hier",
+      "start": 545.48,
+      "duration": 3.56
+    },
+    {
+      "text": "bei diesem Netzwerkkabel schon die eine",
+      "start": 547.16,
+      "duration": 3.84
+    },
+    {
+      "text": "Seite ein bisschen abgeschnitten, sodass",
+      "start": 549.04,
+      "duration": 4.239
+    },
+    {
+      "text": "man hier auch das da durchbkommt.",
+      "start": 551.0,
+      "duration": 4.36
+    },
+    {
+      "text": "Wichtig ist immer drauf zu achten, wieum",
+      "start": 553.279,
+      "duration": 4.041
+    },
+    {
+      "text": "das da dran muss und wir haben hier z.B.",
+      "start": 555.36,
+      "duration": 4.2
+    },
+    {
+      "text": "noch so ein kleines Ding, das heißt man",
+      "start": 557.32,
+      "duration": 3.48
+    },
+    {
+      "text": "würde das letztendlich hier so",
+      "start": 559.56,
+      "duration": 3.399
+    },
+    {
+      "text": "reinbauen. Ähm wichtig ist natürlich das",
+      "start": 560.8,
+      "duration": 3.36
+    },
+    {
+      "text": "Ganze dann da durchzuschieben. Das",
+      "start": 562.959,
+      "duration": 2.88
+    },
+    {
+      "text": "heißt, ich würde es immer empfehlen,",
+      "start": 564.16,
+      "duration": 3.28
+    },
+    {
+      "text": "nacheinander reinzuschieben, weil das",
+      "start": 565.839,
+      "duration": 2.841
+    },
+    {
+      "text": "ist ja die Kameraseite, das ist die",
+      "start": 567.44,
+      "duration": 3.12
+    },
+    {
+      "text": "Seite mit der Wand. Und dann könnt ihr",
+      "start": 568.68,
+      "duration": 3.08
+    },
+    {
+      "text": "hier das Kabel einfach durchschieben.",
+      "start": 570.56,
+      "duration": 3.12
+    },
+    {
+      "text": "Das geht hier vorne noch halbwegs gut.",
+      "start": 571.76,
+      "duration": 3.68
+    },
+    {
+      "text": "Schwieriger wird's hier bei diesem",
+      "start": 573.68,
+      "duration": 3.12
+    },
+    {
+      "text": "kleinen Adapter. Und da sehen wir hier,",
+      "start": 575.44,
+      "duration": 3.16
+    },
+    {
+      "text": "wenn wir mal genau reingucken, dass der",
+      "start": 576.8,
+      "duration": 3.88
+    },
+    {
+      "text": "so ein bisschen ich sag mal äh",
+      "start": 578.6,
+      "duration": 4.4
+    },
+    {
+      "text": "rechteckig ist oder quadratisch. Und da",
+      "start": 580.68,
+      "duration": 3.399
+    },
+    {
+      "text": "müsst ihr ein bisschen drücken. Das ist",
+      "start": 583.0,
+      "duration": 2.44
+    },
+    {
+      "text": "immer echt ein bisschen",
+      "start": 584.079,
+      "duration": 3.0
+    },
+    {
+      "text": "schwierig, das jetzt hier durchzumachen.",
+      "start": 585.44,
+      "duration": 2.44
+    },
+    {
+      "text": "Ich habe jetzt schon ein bisschen",
+      "start": 587.079,
+      "duration": 2.601
+    },
+    {
+      "text": "versucht, das mal reinzumachen, aber das",
+      "start": 587.88,
+      "duration": 3.199
+    },
+    {
+      "text": "hat bei echt bei der Installation echt",
+      "start": 589.68,
+      "duration": 2.64
+    },
+    {
+      "text": "nicht so ganz so gut funktioniert und",
+      "start": 591.079,
+      "duration": 3.601
+    },
+    {
+      "text": "war ein bisschen Moment, wo ich gedacht",
+      "start": 592.32,
+      "duration": 4.199
+    },
+    {
+      "text": "habe, boah, jetzt ist hier aber echt",
+      "start": 594.68,
+      "duration": 3.36
+    },
+    {
+      "text": "ein bisschen nervig, das da so",
+      "start": 596.519,
+      "duration": 2.921
+    },
+    {
+      "text": "durchzumachen. Ähm, so würde es",
+      "start": 598.04,
+      "duration": 2.76
+    },
+    {
+      "text": "theoretisch funktionieren. Ich mache das",
+      "start": 599.44,
+      "duration": 2.839
+    },
+    {
+      "text": "hier einfach jetzt mal so durch. Dann",
+      "start": 600.8,
+      "duration": 2.76
+    },
+    {
+      "text": "würde man das hier in die Kamera",
+      "start": 602.279,
+      "duration": 2.8
+    },
+    {
+      "text": "einstecken.",
+      "start": 603.56,
+      "duration": 3.519
+    },
+    {
+      "text": "Ähm, wichtig ist natürlich davor, bevor",
+      "start": 605.079,
+      "duration": 3.721
+    },
+    {
+      "text": "man das hier durchmacht, auch noch mal",
+      "start": 607.079,
+      "duration": 3.841
+    },
+    {
+      "text": "ähm das Ganze hier auch noch mit",
+      "start": 608.8,
+      "duration": 3.719
+    },
+    {
+      "text": "durchzubauen, um dann letztendlich das",
+      "start": 610.92,
+      "duration": 2.919
+    },
+    {
+      "text": "Ganze auch festschrauben zu können.",
+      "start": 612.519,
+      "duration": 3.161
+    },
+    {
+      "text": "Also, wir machen es hier einmal durch,",
+      "start": 613.839,
+      "duration": 4.041
+    },
+    {
+      "text": "dann geht's hier durch von von mit der",
+      "start": 615.68,
+      "duration": 4.24
+    },
+    {
+      "text": "Seite und dann geht's hier weiter",
+      "start": 617.88,
+      "duration": 4.959
+    },
+    {
+      "text": "geradeaus. Dann würde theoretisch dieses",
+      "start": 619.92,
+      "duration": 4.0
+    },
+    {
+      "text": "kleine Teil reinkommen, das lasse ich",
+      "start": 622.839,
+      "duration": 2.401
+    },
+    {
+      "text": "jetzt auch kurz weg, damit ich euch das",
+      "start": 623.92,
+      "duration": 3.28
+    },
+    {
+      "text": "besser demonstrieren kann. Dann stecken",
+      "start": 625.24,
+      "duration": 4.48
+    },
+    {
+      "text": "wir das Ganze hinten in die Kamera rein.",
+      "start": 627.2,
+      "duration": 4.96
+    },
+    {
+      "text": "Schrauben das Ganze dann so fest. damit",
+      "start": 629.72,
+      "duration": 4.4
+    },
+    {
+      "text": "das Ganze hier auch dann vernünftig drin",
+      "start": 632.16,
+      "duration": 4.56
+    },
+    {
+      "text": "ist. Und dann als zu guter Letzt machen",
+      "start": 634.12,
+      "duration": 4.44
+    },
+    {
+      "text": "wir das dann noch so, dass wir das hier",
+      "start": 636.72,
+      "duration": 3.559
+    },
+    {
+      "text": "dann noch festschrauben. Da müssen wir",
+      "start": 638.56,
+      "duration": 4.519
+    },
+    {
+      "text": "einmal das Kabel hier nach oben legen.",
+      "start": 640.279,
+      "duration": 4.601
+    },
+    {
+      "text": "Äh das Ganze dann so festschrauben. Wie",
+      "start": 643.079,
+      "duration": 2.961
+    },
+    {
+      "text": "gesagt, ihr seht schon, es ist echt ein",
+      "start": 644.88,
+      "duration": 3.24
+    },
+    {
+      "text": "bisschen schwierig mal, wenn man",
+      "start": 646.04,
+      "duration": 3.84
+    },
+    {
+      "text": "Installation das machen möchte. Das ist",
+      "start": 648.12,
+      "duration": 4.24
+    },
+    {
+      "text": "aber ein bisschen äh frickelig. Äh, aber",
+      "start": 649.88,
+      "duration": 3.6
+    },
+    {
+      "text": "das kriegt man, glaube ich, ganz gut",
+      "start": 652.36,
+      "duration": 2.599
+    },
+    {
+      "text": "hin. Das heißt, wir machen das jetzt",
+      "start": 653.48,
+      "duration": 3.56
+    },
+    {
+      "text": "hier einmal dadurch. So, das müsste",
+      "start": 654.959,
+      "duration": 3.521
+    },
+    {
+      "text": "eigentlich passen. Dann haben wir hier",
+      "start": 657.04,
+      "duration": 3.76
+    },
+    {
+      "text": "diese zwei Löcher bzw. die zwei",
+      "start": 658.48,
+      "duration": 3.96
+    },
+    {
+      "text": "Schrauben, die man da festschrauben",
+      "start": 660.8,
+      "duration": 3.159
+    },
+    {
+      "text": "können. Da brauche ich einmal meinen",
+      "start": 662.44,
+      "duration": 2.56
+    },
+    {
+      "text": "anderen Schraubendreher, weil das",
+      "start": 663.959,
+      "duration": 3.0
+    },
+    {
+      "text": "natürlich kein Tor ist. Hier haben wir",
+      "start": 665.0,
+      "duration": 3.32
+    },
+    {
+      "text": "dann den Schraubendreher. Damit drehe",
+      "start": 666.959,
+      "duration": 3.201
+    },
+    {
+      "text": "ich das dann letztendlich hier ein so",
+      "start": 668.32,
+      "duration": 2.92
+    },
+    {
+      "text": "fest. Ich zeige euch jetzt auch mal",
+      "start": 670.16,
+      "duration": 2.56
+    },
+    {
+      "text": "komplett, damit ihr auch das wisst, weil",
+      "start": 671.24,
+      "duration": 2.719
+    },
+    {
+      "text": "das hat bei mir echt auch lange",
+      "start": 672.72,
+      "duration": 3.16
+    },
+    {
+      "text": "gedauert, bis ich gecheckt habe, wie das",
+      "start": 673.959,
+      "duration": 3.68
+    },
+    {
+      "text": "funktioniert. So, das schrauben wir",
+      "start": 675.88,
+      "duration": 4.16
+    },
+    {
+      "text": "jetzt hier einmal komplett dran. So,",
+      "start": 677.639,
+      "duration": 3.521
+    },
+    {
+      "text": "dann ist das hier durch. Ihr seht ja",
+      "start": 680.04,
+      "duration": 3.039
+    },
+    {
+      "text": "schon, das Kabel läuft dann hier super",
+      "start": 681.16,
+      "duration": 3.64
+    },
+    {
+      "text": "easy durch. Und dann können wir das Ding",
+      "start": 683.079,
+      "duration": 2.641
+    },
+    {
+      "text": "hier nehmen, das so ein bisschen",
+      "start": 684.8,
+      "duration": 3.479
+    },
+    {
+      "text": "zurückmachen und das dann letztendlich",
+      "start": 685.72,
+      "duration": 5.44
+    },
+    {
+      "text": "so einmal drauf drehen. So. Und dann",
+      "start": 688.279,
+      "duration": 4.481
+    },
+    {
+      "text": "sehen wir hier ist es so fest. Und dann",
+      "start": 691.16,
+      "duration": 3.08
+    },
+    {
+      "text": "könnt ihr natürlich jetzt hier auch den",
+      "start": 692.76,
+      "duration": 3.28
+    },
+    {
+      "text": "Winkel einstellen, je nachdem wie ihr",
+      "start": 694.24,
+      "duration": 3.76
+    },
+    {
+      "text": "das haben wollt, ne? Ihr könnt das auch",
+      "start": 696.04,
+      "duration": 3.0
+    },
+    {
+      "text": "frei dann hier so ein bisschen",
+      "start": 698.0,
+      "duration": 2.56
+    },
+    {
+      "text": "justieren. Müsst natürlich noch ein",
+      "start": 699.04,
+      "duration": 2.479
+    },
+    {
+      "text": "bisschen losschrauben, wenn ihr sagt,",
+      "start": 700.56,
+      "duration": 2.279
+    },
+    {
+      "text": "okay, ich will es jetzt z.B. nach vorne",
+      "start": 701.519,
+      "duration": 3.361
+    },
+    {
+      "text": "haben, dann einfach festschrauben, wenn",
+      "start": 702.839,
+      "duration": 4.56
+    },
+    {
+      "text": "ihr die Position gefunden habt und dann",
+      "start": 704.88,
+      "duration": 4.399
+    },
+    {
+      "text": "passt das. Was auch noch dabei ist, ist",
+      "start": 707.399,
+      "duration": 3.56
+    },
+    {
+      "text": "dieses Ding hier. Das könnt ihr nutzen,",
+      "start": 709.279,
+      "duration": 2.961
+    },
+    {
+      "text": "um es letztendlich hier hinter auch noch",
+      "start": 710.959,
+      "duration": 3.68
+    },
+    {
+      "text": "mal anzubringen, äh damit da nichts",
+      "start": 712.24,
+      "duration": 4.399
+    },
+    {
+      "text": "passiert. Äh damit man das auch fest",
+      "start": 714.639,
+      "duration": 3.721
+    },
+    {
+      "text": "einstellen kann. Das kann man auch noch",
+      "start": 716.639,
+      "duration": 4.081
+    },
+    {
+      "text": "entsprechend arretieren. Ähm falls ihr",
+      "start": 718.36,
+      "duration": 4.24
+    },
+    {
+      "text": "da irgendwie eine Sicherung haben wollt,",
+      "start": 720.72,
+      "duration": 3.32
+    },
+    {
+      "text": "äh könnt ihr das dann damit mit diesem",
+      "start": 722.6,
+      "duration": 3.72
+    },
+    {
+      "text": "Teil einfach nutzen. Alle guten Dinge",
+      "start": 724.04,
+      "duration": 3.52
+    },
+    {
+      "text": "sind drei. Jetzt schauen wir uns noch",
+      "start": 726.32,
+      "duration": 3.16
+    },
+    {
+      "text": "mal die G6 Turet an. Das ist",
+      "start": 727.56,
+      "duration": 3.44
+    },
+    {
+      "text": "letztendlich die Kamera, die ich nutzen",
+      "start": 729.48,
+      "duration": 3.919
+    },
+    {
+      "text": "kann, um sie an Wände oder auch an",
+      "start": 731.0,
+      "duration": 4.56
+    },
+    {
+      "text": "Decken anzubringen. Da gibt's hier diese",
+      "start": 733.399,
+      "duration": 4.041
+    },
+    {
+      "text": "Halterung mit dabei. Das heißt, wir",
+      "start": 735.56,
+      "duration": 3.839
+    },
+    {
+      "text": "können hier diese zwei Löcher einmal",
+      "start": 737.44,
+      "duration": 4.079
+    },
+    {
+      "text": "wieder hier reinbauen. Hier ist es so,",
+      "start": 739.399,
+      "duration": 4.0
+    },
+    {
+      "text": "das ist die einzige Kamera, wo das Kabel",
+      "start": 741.519,
+      "duration": 3.361
+    },
+    {
+      "text": "schon integriert ist. Das finde ich",
+      "start": 743.399,
+      "duration": 3.281
+    },
+    {
+      "text": "ehrlich gesagt persönlich ganz cool,",
+      "start": 744.88,
+      "duration": 3.319
+    },
+    {
+      "text": "weil man da letztendlich dann auch nicht",
+      "start": 746.68,
+      "duration": 3.48
+    },
+    {
+      "text": "viel rumfummeln muss mit dem Kabel. Das",
+      "start": 748.199,
+      "duration": 3.521
+    },
+    {
+      "text": "einzige, was ihr wissen müsst, das hier",
+      "start": 750.16,
+      "duration": 3.4
+    },
+    {
+      "text": "einmal durchzufädeln, damit ihr das",
+      "start": 751.72,
+      "duration": 3.2
+    },
+    {
+      "text": "installieren könnt, egal, ob ihr es an",
+      "start": 753.56,
+      "duration": 3.519
+    },
+    {
+      "text": "der Wand oder an der Decke anbringt. Und",
+      "start": 754.92,
+      "duration": 3.32
+    },
+    {
+      "text": "dann ist es so, dass ich hier auf der",
+      "start": 757.079,
+      "duration": 3.681
+    },
+    {
+      "text": "Rückseite so ein kleines Ding habt, wo",
+      "start": 758.24,
+      "duration": 3.68
+    },
+    {
+      "text": "ihr dann letztendlich das Ganze",
+      "start": 760.76,
+      "duration": 2.72
+    },
+    {
+      "text": "arretieren könnt. Da könnt ihr das Kabel",
+      "start": 761.92,
+      "duration": 3.279
+    },
+    {
+      "text": "durchschieben und dann hier einmal das",
+      "start": 763.48,
+      "duration": 3.4
+    },
+    {
+      "text": "ganze rüber schieben, damit dann auch so",
+      "start": 765.199,
+      "duration": 3.561
+    },
+    {
+      "text": "ein bisschen so eine Kabelarretierung da",
+      "start": 766.88,
+      "duration": 3.44
+    },
+    {
+      "text": "ist. Das können wir einmal so dran",
+      "start": 768.76,
+      "duration": 3.0
+    },
+    {
+      "text": "machen und dann ist das letztendlich",
+      "start": 770.32,
+      "duration": 3.44
+    },
+    {
+      "text": "fest, damit das da auch integriert ist.",
+      "start": 771.76,
+      "duration": 3.079
+    },
+    {
+      "text": "So, das ganze schrauben wir jetzt",
+      "start": 773.76,
+      "duration": 2.56
+    },
+    {
+      "text": "einfach noch mal hier eben so ein",
+      "start": 774.839,
+      "duration": 3.36
+    },
+    {
+      "text": "bisschen mit auf diese auf diese",
+      "start": 776.32,
+      "duration": 3.36
+    },
+    {
+      "text": "Holzplatte mit drauf. Da habe ich hier",
+      "start": 778.199,
+      "duration": 3.801
+    },
+    {
+      "text": "oder zwei Löcher am Start, die wir dann",
+      "start": 779.68,
+      "duration": 3.839
+    },
+    {
+      "text": "letztendlich nutzen können. Damit kann",
+      "start": 782.0,
+      "duration": 3.88
+    },
+    {
+      "text": "ich das Ganze dann festmachen. Äh wie",
+      "start": 783.519,
+      "duration": 4.0
+    },
+    {
+      "text": "gesagt, ist super einfach, das hier",
+      "start": 785.88,
+      "duration": 3.44
+    },
+    {
+      "text": "einmal festzuschrauben und dann passt",
+      "start": 787.519,
+      "duration": 3.401
+    },
+    {
+      "text": "das. Schraube Nummer 2 haben wir auch",
+      "start": 789.32,
+      "duration": 3.72
+    },
+    {
+      "text": "schon hier am Start. Ähm so, dann ist",
+      "start": 790.92,
+      "duration": 4.08
+    },
+    {
+      "text": "das hier einmal festgeschraubt, dann",
+      "start": 793.04,
+      "duration": 4.56
+    },
+    {
+      "text": "hält das auch. Und als nächstes müssen",
+      "start": 795.0,
+      "duration": 4.399
+    },
+    {
+      "text": "wir jetzt nur noch das Kabel hier so ein",
+      "start": 797.6,
+      "duration": 3.08
+    },
+    {
+      "text": "bisschen durchziehen, damit das dann",
+      "start": 799.399,
+      "duration": 3.201
+    },
+    {
+      "text": "auch passt. dann die Kamera da so drauf",
+      "start": 800.68,
+      "duration": 3.2
+    },
+    {
+      "text": "legen und dann haben wir hier auf der",
+      "start": 802.6,
+      "duration": 2.56
+    },
+    {
+      "text": "Vorderseite, zeige ich euch gleich noch",
+      "start": 803.88,
+      "duration": 3.8
+    },
+    {
+      "text": "mal ganz kurz, ähm die Möglichkeit, was",
+      "start": 805.16,
+      "duration": 3.72
+    },
+    {
+      "text": "festzuschrauben. Da müssen wir einmal",
+      "start": 807.68,
+      "duration": 2.76
+    },
+    {
+      "text": "kurz ein bisschen gucken, dass das hier",
+      "start": 808.88,
+      "duration": 2.68
+    },
+    {
+      "text": "auch sauber drauf ist. Ihr seht schon,",
+      "start": 810.44,
+      "duration": 2.44
+    },
+    {
+      "text": "das ist manchmal nicht ganz so einfach.",
+      "start": 811.56,
+      "duration": 2.88
+    },
+    {
+      "text": "So, jetzt ist es drauf und jetzt seht",
+      "start": 812.88,
+      "duration": 3.04
+    },
+    {
+      "text": "ihr hier an der Vorderseite, da ist",
+      "start": 814.44,
+      "duration": 2.839
+    },
+    {
+      "text": "jetzt noch ein ganz kleiner Imbus, da",
+      "start": 815.92,
+      "duration": 2.44
+    },
+    {
+      "text": "ist auch ein mitgelieferter",
+      "start": 817.279,
+      "duration": 2.92
+    },
+    {
+      "text": "Imbusschlüssel am Start. Ihr könnt die",
+      "start": 818.36,
+      "duration": 4.32
+    },
+    {
+      "text": "Kamera jetzt noch frei positionieren.",
+      "start": 820.199,
+      "duration": 3.88
+    },
+    {
+      "text": "Hier auf der Oberseite seht ihr auch",
+      "start": 822.68,
+      "duration": 3.719
+    },
+    {
+      "text": "dann äh, wo die Kamera oben ist, also wo",
+      "start": 824.079,
+      "duration": 4.2
+    },
+    {
+      "text": "der wo das nach oben zeigt. Ähm ist",
+      "start": 826.399,
+      "duration": 2.841
+    },
+    {
+      "text": "natürlich ein bisschen schwierig, das",
+      "start": 828.279,
+      "duration": 2.641
+    },
+    {
+      "text": "dann auch zu verstellen. Ähm aber wenn",
+      "start": 829.24,
+      "duration": 3.48
+    },
+    {
+      "text": "ihr alles erstellt verstellt habt und",
+      "start": 830.92,
+      "duration": 3.68
+    },
+    {
+      "text": "eingestellt habt, könnt ihr das hier mit",
+      "start": 832.72,
+      "duration": 4.32
+    },
+    {
+      "text": "diesem Imbus hier letztendlich einmal",
+      "start": 834.6,
+      "duration": 4.56
+    },
+    {
+      "text": "festziehen, diese kleine Schraube und",
+      "start": 837.04,
+      "duration": 3.68
+    },
+    {
+      "text": "dann ist das eigentlich auch fest",
+      "start": 839.16,
+      "duration": 3.52
+    },
+    {
+      "text": "eingestellt. Ich denke mal, das macht's",
+      "start": 840.72,
+      "duration": 4.08
+    },
+    {
+      "text": "auf jeden Fall ganz entspannt. Ist",
+      "start": 842.68,
+      "duration": 3.279
+    },
+    {
+      "text": "natürlich nicht so einfach, ist",
+      "start": 844.8,
+      "duration": 4.08
+    },
+    {
+      "text": "natürlich einfacher als jetzt bei der G6",
+      "start": 845.959,
+      "duration": 4.841
+    },
+    {
+      "text": "Bullet. Ähm, da ist hier wirklich einmal",
+      "start": 848.88,
+      "duration": 3.72
+    },
+    {
+      "text": "alles fest und dann könnt ihr die Kamera",
+      "start": 850.8,
+      "duration": 3.24
+    },
+    {
+      "text": "letztendlich dann auch so nutzen. Hier",
+      "start": 852.6,
+      "duration": 3.159
+    },
+    {
+      "text": "einfach Netzwerkkabel anschließen und",
+      "start": 854.04,
+      "duration": 3.56
+    },
+    {
+      "text": "dann seid ihr ready to go. Schauen wir",
+      "start": 855.759,
+      "duration": 3.64
+    },
+    {
+      "text": "uns jetzt mal an, welche Möglichkeiten",
+      "start": 857.6,
+      "duration": 3.84
+    },
+    {
+      "text": "ich in Unify Protect habe. Ihr seht",
+      "start": 859.399,
+      "duration": 3.921
+    },
+    {
+      "text": "Hintergrund mir im Hintergrund den",
+      "start": 861.44,
+      "duration": 3.28
+    },
+    {
+      "text": "Schreibtisch, wo ich die Kameras",
+      "start": 863.32,
+      "duration": 3.16
+    },
+    {
+      "text": "installiert habe und ihr seht gerade das",
+      "start": 864.72,
+      "duration": 3.119
+    },
+    {
+      "text": "Bild von den drei Kameras. Ich habe aber",
+      "start": 866.48,
+      "duration": 2.68
+    },
+    {
+      "text": "gerade das ganze noch mal in so einem",
+      "start": 867.839,
+      "duration": 3.281
+    },
+    {
+      "text": "kleinen Testaufbau nach draußen gehängt.",
+      "start": 869.16,
+      "duration": 3.239
+    },
+    {
+      "text": "Habe da noch mal so eine kleine",
+      "start": 871.12,
+      "duration": 2.519
+    },
+    {
+      "text": "Dachlatte genommen, die da dran",
+      "start": 872.399,
+      "duration": 2.601
+    },
+    {
+      "text": "geschraubt und bin dann noch mal zweimal",
+      "start": 873.639,
+      "duration": 2.921
+    },
+    {
+      "text": "dreimal die Allenfahrt rauf und runter",
+      "start": 875.0,
+      "duration": 2.959
+    },
+    {
+      "text": "gelaufen. Und das schauen wir uns jetzt",
+      "start": 876.56,
+      "duration": 2.639
+    },
+    {
+      "text": "so ein bisschen an bzw. We schauen wir",
+      "start": 877.959,
+      "duration": 2.521
+    },
+    {
+      "text": "uns mal an, welche Möglichkeiten ich",
+      "start": 879.199,
+      "duration": 3.481
+    },
+    {
+      "text": "jetzt hier in der Unify Protect App",
+      "start": 880.48,
+      "duration": 3.52
+    },
+    {
+      "text": "habe. Wenn wir jetzt hier auf den",
+      "start": 882.68,
+      "duration": 3.04
+    },
+    {
+      "text": "Playback Button gehen, sehen wir gerade",
+      "start": 884.0,
+      "duration": 3.399
+    },
+    {
+      "text": "das Livebild. Das ist jetzt auch nicht",
+      "start": 885.72,
+      "duration": 3.119
+    },
+    {
+      "text": "wirklich sehr spektakulär, weil wir ja",
+      "start": 887.399,
+      "duration": 3.401
+    },
+    {
+      "text": "hier einfach nur den Boden zeigen, aber",
+      "start": 888.839,
+      "duration": 3.281
+    },
+    {
+      "text": "hier in der linken Leiste sind auf jeden",
+      "start": 890.8,
+      "duration": 2.56
+    },
+    {
+      "text": "Fall ein paar spannende Themen, die man",
+      "start": 892.12,
+      "duration": 2.839
+    },
+    {
+      "text": "sich anschauen sollte. Zum einen einmal",
+      "start": 893.36,
+      "duration": 3.599
+    },
+    {
+      "text": "die Kamera Capacity. Das heißt, da könnt",
+      "start": 894.959,
+      "duration": 3.961
+    },
+    {
+      "text": "ihr sehen, wie viel Möglichkeiten, wie",
+      "start": 896.959,
+      "duration": 3.44
+    },
+    {
+      "text": "viel Kapazität habe ich noch bei meinem",
+      "start": 898.92,
+      "duration": 4.0
+    },
+    {
+      "text": "Gateway, um hier letztendlich noch",
+      "start": 900.399,
+      "duration": 5.041
+    },
+    {
+      "text": "weiter äh Kameras dazu zu kaufen. Ähm,",
+      "start": 902.92,
+      "duration": 4.64
+    },
+    {
+      "text": "wir sehen jetzt hier zwei 4K Kameras,",
+      "start": 905.44,
+      "duration": 4.759
+    },
+    {
+      "text": "eine 2K Kamera äh sodass wir dann hier",
+      "start": 907.56,
+      "duration": 3.8
+    },
+    {
+      "text": "noch mehr Möglichkeiten haben und ich",
+      "start": 910.199,
+      "duration": 3.241
+    },
+    {
+      "text": "würde mal so behaupten, so 50 % ist das",
+      "start": 911.36,
+      "duration": 4.039
+    },
+    {
+      "text": "Ganze schon ausgelastet. Also muss man",
+      "start": 913.44,
+      "duration": 3.56
+    },
+    {
+      "text": "mal gucken, was man dann für Kameras",
+      "start": 915.399,
+      "duration": 2.841
+    },
+    {
+      "text": "wählt. Wir haben hier noch die aktuelle",
+      "start": 917.0,
+      "duration": 3.639
+    },
+    {
+      "text": "Bitrate insgesamt, die rüber kommt. Und",
+      "start": 918.24,
+      "duration": 3.399
+    },
+    {
+      "text": "noch ein paar weitere Sachen, die",
+      "start": 920.639,
+      "duration": 2.12
+    },
+    {
+      "text": "schauen wir uns aber dann noch mal",
+      "start": 921.639,
+      "duration": 2.721
+    },
+    {
+      "text": "später an. Zunächst einmal gehen wir",
+      "start": 922.759,
+      "duration": 3.2
+    },
+    {
+      "text": "jetzt hier einmal unter die Devices. Da",
+      "start": 924.36,
+      "duration": 3.479
+    },
+    {
+      "text": "sehen wir jetzt die drei Kameras. Wir",
+      "start": 925.959,
+      "duration": 4.201
+    },
+    {
+      "text": "haben die G5pt PTZ, die mit der fangen",
+      "start": 927.839,
+      "duration": 3.601
+    },
+    {
+      "text": "wir mal an. Da habe ich hier ganz viele",
+      "start": 930.16,
+      "duration": 4.0
+    },
+    {
+      "text": "Möglichkeiten, diese AI Events",
+      "start": 931.44,
+      "duration": 4.199
+    },
+    {
+      "text": "letztendlich hinzuzufügen. Und ich kann",
+      "start": 934.16,
+      "duration": 3.96
+    },
+    {
+      "text": "sagen, es sollen Personen, es sollen",
+      "start": 935.639,
+      "duration": 6.0
+    },
+    {
+      "text": "Tiere und auch Fahrzeuge erkannt werden.",
+      "start": 938.12,
+      "duration": 5.12
+    },
+    {
+      "text": "Wir können hier auch Audio Detections",
+      "start": 941.639,
+      "duration": 4.12
+    },
+    {
+      "text": "einstellen. Ich kann Motion Detections",
+      "start": 943.24,
+      "duration": 4.039
+    },
+    {
+      "text": "oder Motion Events definieren. Wie lange",
+      "start": 945.759,
+      "duration": 3.2
+    },
+    {
+      "text": "soll da aufgenommen werden? Dann kann",
+      "start": 947.279,
+      "duration": 4.24
+    },
+    {
+      "text": "ich noch hier die die Aufnahme Qualität",
+      "start": 948.959,
+      "duration": 3.8
+    },
+    {
+      "text": "einstellen, ich kann Encoding",
+      "start": 951.519,
+      "duration": 3.041
+    },
+    {
+      "text": "einstellen, ich kann die Overlay",
+      "start": 952.759,
+      "duration": 3.121
+    },
+    {
+      "text": "Information einstellen. Also ganz viele",
+      "start": 954.56,
+      "duration": 3.079
+    },
+    {
+      "text": "Möglichkeiten, die ich hier habe. Äh wir",
+      "start": 955.88,
+      "duration": 4.04
+    },
+    {
+      "text": "haben aber hier z.B. auch bei den äh bei",
+      "start": 957.639,
+      "duration": 5.12
+    },
+    {
+      "text": "der PTZ die Möglichkeit Bewegungszonen",
+      "start": 959.92,
+      "duration": 4.8
+    },
+    {
+      "text": "und smarte Zonen zu definieren und",
+      "start": 962.759,
+      "duration": 4.841
+    },
+    {
+      "text": "genauso auch ähm Privacy Zonen. Das",
+      "start": 964.72,
+      "duration": 4.72
+    },
+    {
+      "text": "heißt, wenn ihr eure PTZ Kamera",
+      "start": 967.6,
+      "duration": 3.039
+    },
+    {
+      "text": "irgendwie in der Nähe von der Straße",
+      "start": 969.44,
+      "duration": 2.879
+    },
+    {
+      "text": "aufhängt, könnt ihr dann damit sagen,",
+      "start": 970.639,
+      "duration": 3.2
+    },
+    {
+      "text": "pass auf, das ist der Privacy Bereich,",
+      "start": 972.319,
+      "duration": 3.281
+    },
+    {
+      "text": "da bitte nicht reinzoomen. Bzw. Also",
+      "start": 973.839,
+      "duration": 3.36
+    },
+    {
+      "text": "wird das dann entsprechend geblurt. Das",
+      "start": 975.6,
+      "duration": 2.679
+    },
+    {
+      "text": "geht, wenn ihr einfach hier auf Add",
+      "start": 977.199,
+      "duration": 2.961
+    },
+    {
+      "text": "klickt, könnt ihr dann hier den Bereich",
+      "start": 978.279,
+      "duration": 3.12
+    },
+    {
+      "text": "ganz einfach definieren, könnt das hin",
+      "start": 980.16,
+      "duration": 2.52
+    },
+    {
+      "text": "und her schieben, könnt dann sagen, so",
+      "start": 981.399,
+      "duration": 2.88
+    },
+    {
+      "text": "pass auf, das ist jetzt hier Privacy, da",
+      "start": 982.68,
+      "duration": 3.8
+    },
+    {
+      "text": "darf man nichts machen. Das ist das an",
+      "start": 984.279,
+      "duration": 4.081
+    },
+    {
+      "text": "der Stelle, das gibt's für die anderen",
+      "start": 986.48,
+      "duration": 3.279
+    },
+    {
+      "text": "beiden Kameras auch. Wir haben hier die",
+      "start": 988.36,
+      "duration": 3.36
+    },
+    {
+      "text": "G6 Bullet, da haben wir jetzt die",
+      "start": 989.759,
+      "duration": 3.401
+    },
+    {
+      "text": "neueste Generation, das heißt, wir haben",
+      "start": 991.72,
+      "duration": 3.52
+    },
+    {
+      "text": "hier enhanced AI, da sehen wir haben",
+      "start": 993.16,
+      "duration": 3.919
+    },
+    {
+      "text": "noch mehr Audio Detections, die erkannt",
+      "start": 995.24,
+      "duration": 4.159
+    },
+    {
+      "text": "werden. Wir haben hier neben den",
+      "start": 997.079,
+      "duration": 4.721
+    },
+    {
+      "text": "License, neben den Personen auch Faces",
+      "start": 999.399,
+      "duration": 4.44
+    },
+    {
+      "text": "und neben den Vehicles auch Licensp,",
+      "start": 1001.8,
+      "duration": 3.56
+    },
+    {
+      "text": "also Kennzeichenerkennung. Schauen wir",
+      "start": 1003.839,
+      "duration": 2.841
+    },
+    {
+      "text": "uns gerne noch mal ganz kurz an. Und",
+      "start": 1005.36,
+      "duration": 2.36
+    },
+    {
+      "text": "auch da habe ich die Möglichkeit",
+      "start": 1006.68,
+      "duration": 3.2
+    },
+    {
+      "text": "unterschiedliche Qualitäts",
+      "start": 1007.72,
+      "duration": 3.72
+    },
+    {
+      "text": "Recordingstufen einzustellen. Ich könnte",
+      "start": 1009.88,
+      "duration": 3.439
+    },
+    {
+      "text": "hier ein 4K hab auch ein HD, je nachdem",
+      "start": 1011.44,
+      "duration": 3.16
+    },
+    {
+      "text": "wie groß auch meine Platte ist und wie",
+      "start": 1013.319,
+      "duration": 3.241
+    },
+    {
+      "text": "viel ich aufzeichnen möchte. Encoding",
+      "start": 1014.6,
+      "duration": 3.4
+    },
+    {
+      "text": "ist auch ganz klar, da kann man zwischen",
+      "start": 1016.56,
+      "duration": 3.32
+    },
+    {
+      "text": "Standard Enhanced und Advanced wählen.",
+      "start": 1018.0,
+      "duration": 2.88
+    },
+    {
+      "text": "Äh da habe ich unterschiedliche",
+      "start": 1019.88,
+      "duration": 4.12
+    },
+    {
+      "text": "Möglichkeiten die Größe der Videodateien",
+      "start": 1020.88,
+      "duration": 5.159
+    },
+    {
+      "text": "mir einzustellen, je nachdem, was ich da",
+      "start": 1024.0,
+      "duration": 3.4
+    },
+    {
+      "text": "haben will und wie viel Speicherplatz",
+      "start": 1026.039,
+      "duration": 2.92
+    },
+    {
+      "text": "ich habe. Auch hier gibt's wieder ganz",
+      "start": 1027.4,
+      "duration": 3.159
+    },
+    {
+      "text": "normal diese Motion Zones und Smart",
+      "start": 1028.959,
+      "duration": 3.24
+    },
+    {
+      "text": "Zones. Ähm, man kann hier auch sagen",
+      "start": 1030.559,
+      "duration": 3.52
+    },
+    {
+      "text": "Crossing Lines ähm und auch diese",
+      "start": 1032.199,
+      "duration": 3.521
+    },
+    {
+      "text": "Privacy Zonen. Also, da ist auf jeden",
+      "start": 1034.079,
+      "duration": 2.84
+    },
+    {
+      "text": "Fall schon wieder ein bisschen mehr",
+      "start": 1035.72,
+      "duration": 3.239
+    },
+    {
+      "text": "noch, was man einstellen kann. Äh, das",
+      "start": 1036.919,
+      "duration": 3.841
+    },
+    {
+      "text": "gleiche ist, es gibt's auch bei der G6",
+      "start": 1038.959,
+      "duration": 3.441
+    },
+    {
+      "text": "Toured und da haben wir auch die",
+      "start": 1040.76,
+      "duration": 3.439
+    },
+    {
+      "text": "Möglichkeit hier diese Videetections",
+      "start": 1042.4,
+      "duration": 3.32
+    },
+    {
+      "text": "einzustellen. Und auch was ich cool",
+      "start": 1044.199,
+      "duration": 3.801
+    },
+    {
+      "text": "finde, ist diesen Recordingmus. Da",
+      "start": 1045.72,
+      "duration": 4.76
+    },
+    {
+      "text": "gibt's ja einmal continue, also kompl",
+      "start": 1048.0,
+      "duration": 4.88
+    },
+    {
+      "text": "ganze Zeit, ne, dauerhaft dann halt",
+      "start": 1050.48,
+      "duration": 4.72
+    },
+    {
+      "text": "Event basiert und adaptiv. Da ist es so,",
+      "start": 1052.88,
+      "duration": 4.36
+    },
+    {
+      "text": "wenn ich adaptiv wähle, dann entscheidet",
+      "start": 1055.2,
+      "duration": 3.16
+    },
+    {
+      "text": "die Kamera selber, wann sie denn",
+      "start": 1057.24,
+      "duration": 3.0
+    },
+    {
+      "text": "wirklich gut aufzeichnen kann und wann",
+      "start": 1058.36,
+      "duration": 3.92
+    },
+    {
+      "text": "das Ganze passt. Also, das ist auf jeden",
+      "start": 1060.24,
+      "duration": 3.52
+    },
+    {
+      "text": "Fall noch was und was ich hier noch",
+      "start": 1062.28,
+      "duration": 2.72
+    },
+    {
+      "text": "einstellen kann. Ich könnte auch z.B.",
+      "start": 1063.76,
+      "duration": 3.0
+    },
+    {
+      "text": "sagen Temper Detection, das heißt, wenn",
+      "start": 1065.0,
+      "duration": 4.0
+    },
+    {
+      "text": "jemand versucht, die Kamera abzureißen,",
+      "start": 1066.76,
+      "duration": 3.6
+    },
+    {
+      "text": "äh dann wird das automatisch auch zu",
+      "start": 1069.0,
+      "duration": 3.12
+    },
+    {
+      "text": "einem Event führen und kann ich dann in",
+      "start": 1070.36,
+      "duration": 3.92
+    },
+    {
+      "text": "dem Case Manager entsprechend auch",
+      "start": 1072.12,
+      "duration": 3.919
+    },
+    {
+      "text": "definieren, was dann passieren soll.",
+      "start": 1074.28,
+      "duration": 3.399
+    },
+    {
+      "text": "Jetzt springen wir mal als nächstes hier",
+      "start": 1076.039,
+      "duration": 3.921
+    },
+    {
+      "text": "in den Playback Bereich rein und da habe",
+      "start": 1077.679,
+      "duration": 3.88
+    },
+    {
+      "text": "ich jetzt vorhin was aufgezeichnet. Ihr",
+      "start": 1079.96,
+      "duration": 3.12
+    },
+    {
+      "text": "seht jetzt hier die Einfahrt, der lädt",
+      "start": 1081.559,
+      "duration": 3.12
+    },
+    {
+      "text": "das noch mal ganz kurz und dann seht ihr",
+      "start": 1083.08,
+      "duration": 3.24
+    },
+    {
+      "text": "hier mich schon letztendlich hier",
+      "start": 1084.679,
+      "duration": 3.721
+    },
+    {
+      "text": "rumlaufen. Ähm und hier sagt er auch",
+      "start": 1086.32,
+      "duration": 4.96
+    },
+    {
+      "text": "schon okay zu 88% ist das ein Mensch.",
+      "start": 1088.4,
+      "duration": 3.88
+    },
+    {
+      "text": "Das könnt ihr übrigens hier oben rechts",
+      "start": 1091.28,
+      "duration": 2.24
+    },
+    {
+      "text": "in der Ecke einstellen, was er euch",
+      "start": 1092.28,
+      "duration": 2.759
+    },
+    {
+      "text": "anzeigen soll. auch das Confidence",
+      "start": 1093.52,
+      "duration": 3.159
+    },
+    {
+      "text": "Level. Ähm, das könnt ihr halt",
+      "start": 1095.039,
+      "duration": 2.801
+    },
+    {
+      "text": "konfigurieren. Ich finde das immer ganz",
+      "start": 1096.679,
+      "duration": 3.041
+    },
+    {
+      "text": "spannend zu sehen, wann er denn jetzt",
+      "start": 1097.84,
+      "duration": 3.719
+    },
+    {
+      "text": "wie gut das erkennt und äh man sieht ja,",
+      "start": 1099.72,
+      "duration": 3.04
+    },
+    {
+      "text": "ich bin jetzt schon auch ganz schön weit",
+      "start": 1101.559,
+      "duration": 2.721
+    },
+    {
+      "text": "weg, kann da auch auf jeden Fall dann",
+      "start": 1102.76,
+      "duration": 3.88
+    },
+    {
+      "text": "das ganze gut erkennen. Und was ihr",
+      "start": 1104.28,
+      "duration": 3.639
+    },
+    {
+      "text": "auch, was ich euch auch empfehlen kann,",
+      "start": 1106.64,
+      "duration": 2.399
+    },
+    {
+      "text": "wenn ihr jetzt ja hier diese drei",
+      "start": 1107.919,
+      "duration": 3.321
+    },
+    {
+      "text": "Kameras habt, die ja zu ähnlich äh",
+      "start": 1109.039,
+      "duration": 4.081
+    },
+    {
+      "text": "ähnlich platziert sind und sagen wollt,",
+      "start": 1111.24,
+      "duration": 3.12
+    },
+    {
+      "text": "okay, ich will jetzt aber mal, ich habe",
+      "start": 1113.12,
+      "duration": 3.28
+    },
+    {
+      "text": "jetzt z.B. Kameras ums Haus rum und an",
+      "start": 1114.36,
+      "duration": 3.64
+    },
+    {
+      "text": "jeder Ecke habe ich eine Kamera und es",
+      "start": 1116.4,
+      "duration": 3.04
+    },
+    {
+      "text": "wäre jetzt ja mega nervig auf jede",
+      "start": 1118.0,
+      "duration": 2.84
+    },
+    {
+      "text": "einzelne Kamera drauf zu klicken und zu",
+      "start": 1119.44,
+      "duration": 3.16
+    },
+    {
+      "text": "sagen: \"Hey, zeig mir doch mal jetzt",
+      "start": 1120.84,
+      "duration": 4.4
+    },
+    {
+      "text": "hier die Zeit an bei der Kamera.\" Da",
+      "start": 1122.6,
+      "duration": 3.52
+    },
+    {
+      "text": "gibt's einfach eine ganz einfache",
+      "start": 1125.24,
+      "duration": 2.4
+    },
+    {
+      "text": "Option. Ihr könnt hier oben diese Show",
+      "start": 1126.12,
+      "duration": 3.4
+    },
+    {
+      "text": "Shortcuts einstellen und dann sehen wir",
+      "start": 1127.64,
+      "duration": 3.08
+    },
+    {
+      "text": "hier habe ich hier einen Shortcut",
+      "start": 1129.52,
+      "duration": 2.279
+    },
+    {
+      "text": "erstellt für die Kamera, die jetzt",
+      "start": 1130.72,
+      "duration": 2.64
+    },
+    {
+      "text": "direkt rechts daneben ist. Und wenn ich",
+      "start": 1131.799,
+      "duration": 3.721
+    },
+    {
+      "text": "da drauf klicke, wandere ich genau auf",
+      "start": 1133.36,
+      "duration": 4.12
+    },
+    {
+      "text": "die gleichen auf den gleichen Timeframe",
+      "start": 1135.52,
+      "duration": 3.32
+    },
+    {
+      "text": "bei der anderen Kamera sind jetzt quasi",
+      "start": 1137.48,
+      "duration": 2.84
+    },
+    {
+      "text": "ein nach rechts gesprungen und wir sehen",
+      "start": 1138.84,
+      "duration": 2.88
+    },
+    {
+      "text": "hier, der hat jetzt schon zu 90%",
+      "start": 1140.32,
+      "duration": 3.359
+    },
+    {
+      "text": "erkannt, dass ich da auf jeden Fall eine",
+      "start": 1141.72,
+      "duration": 3.6
+    },
+    {
+      "text": "Person habe und hier auch ein Gesicht.",
+      "start": 1143.679,
+      "duration": 4.201
+    },
+    {
+      "text": "Also das funktioniert echt richtig gut.",
+      "start": 1145.32,
+      "duration": 4.479
+    },
+    {
+      "text": "Ähm und dann haben wir jetzt hier noch",
+      "start": 1147.88,
+      "duration": 3.279
+    },
+    {
+      "text": "die weitere Möglichkeit, dass ich z.B.",
+      "start": 1149.799,
+      "duration": 3.641
+    },
+    {
+      "text": "hier auch noch mal mit meinem Auto",
+      "start": 1151.159,
+      "duration": 3.88
+    },
+    {
+      "text": "fahren kann. Hier sehen wir auch, hat er",
+      "start": 1153.44,
+      "duration": 3.08
+    },
+    {
+      "text": "das Kennzeichen sofort erkannt. Ich kann",
+      "start": 1155.039,
+      "duration": 3.161
+    },
+    {
+      "text": "noch mal ein bisschen zurück äh fahren",
+      "start": 1156.52,
+      "duration": 2.68
+    },
+    {
+      "text": "und dann können wir uns das Ganze noch",
+      "start": 1158.2,
+      "duration": 2.68
+    },
+    {
+      "text": "mal angucken. Wenn ich hier rumfahre,",
+      "start": 1159.2,
+      "duration": 3.2
+    },
+    {
+      "text": "dann sehen wir gleich hier wird er das",
+      "start": 1160.88,
+      "duration": 2.919
+    },
+    {
+      "text": "erkennen und sagt: \"Ah ja, hier okay,",
+      "start": 1162.4,
+      "duration": 4.08
+    },
+    {
+      "text": "ist ein äh äh schwarzer Sedan, also",
+      "start": 1163.799,
+      "duration": 4.481
+    },
+    {
+      "text": "wahrscheinlich schwarze SUV mit dem",
+      "start": 1166.48,
+      "duration": 4.559
+    },
+    {
+      "text": "Kennzeichen und ist zu 67% schwarz und",
+      "start": 1168.28,
+      "duration": 6.639
+    },
+    {
+      "text": "zu 83% Sedan.\" Genau. Und dann trckt das",
+      "start": 1171.039,
+      "duration": 5.601
+    },
+    {
+      "text": "hier so ein bisschen. Dann haben wir",
+      "start": 1174.919,
+      "duration": 3.441
+    },
+    {
+      "text": "noch als nächstes die PDZ Kamera. Da",
+      "start": 1176.64,
+      "duration": 3.36
+    },
+    {
+      "text": "kann ich auch einmal reinspringen. Ähm",
+      "start": 1178.36,
+      "duration": 2.559
+    },
+    {
+      "text": "und da haben wir hier dann die",
+      "start": 1180.0,
+      "duration": 2.24
+    },
+    {
+      "text": "Möglichkeit, sehen wir hier, dann fährt",
+      "start": 1180.919,
+      "duration": 2.561
+    },
+    {
+      "text": "sie aus dem Bild. Und da habe ich mich",
+      "start": 1182.24,
+      "duration": 2.72
+    },
+    {
+      "text": "gefragt, hä, wieso macht er denn hier",
+      "start": 1183.48,
+      "duration": 3.6
+    },
+    {
+      "text": "kein Motion Tracking? Bei der PTZ",
+      "start": 1184.96,
+      "duration": 4.4
+    },
+    {
+      "text": "Kamera, der G5, ist es so, dass das",
+      "start": 1187.08,
+      "duration": 4.36
+    },
+    {
+      "text": "Motion Tracking nur funktioniert, wenn",
+      "start": 1189.36,
+      "duration": 3.16
+    },
+    {
+      "text": "eine Person dabei ist. Das habe ich",
+      "start": 1191.44,
+      "duration": 2.68
+    },
+    {
+      "text": "jetzt mal getestet, indem ich hier",
+      "start": 1192.52,
+      "duration": 4.159
+    },
+    {
+      "text": "einfach mal ein bisschen zurückscrolle",
+      "start": 1194.12,
+      "duration": 4.88
+    },
+    {
+      "text": "und da einmal rumlaufe. Und dann können",
+      "start": 1196.679,
+      "duration": 4.24
+    },
+    {
+      "text": "wir einmal ganz kurz gucken. Äh da habe",
+      "start": 1199.0,
+      "duration": 3.44
+    },
+    {
+      "text": "ich das einmal eingestellt. Hier sehen",
+      "start": 1200.919,
+      "duration": 3.561
+    },
+    {
+      "text": "wir jetzt, da laufe ich. Ähm und da",
+      "start": 1202.44,
+      "duration": 3.0
+    },
+    {
+      "text": "sehen wir jetzt schon, wie die Kamera",
+      "start": 1204.48,
+      "duration": 2.92
+    },
+    {
+      "text": "auch ranzoomt, wie sie mich erkennt und",
+      "start": 1205.44,
+      "duration": 3.8
+    },
+    {
+      "text": "dann automatisch weiterschwenkt. Meiner",
+      "start": 1207.4,
+      "duration": 3.159
+    },
+    {
+      "text": "Meinung nach könnte das ein bisschen",
+      "start": 1209.24,
+      "duration": 2.52
+    },
+    {
+      "text": "flüssiger sein. Also, man sieht ja",
+      "start": 1210.559,
+      "duration": 3.081
+    },
+    {
+      "text": "schon, das ist wirklich kurz vor knapp.",
+      "start": 1211.76,
+      "duration": 3.2
+    },
+    {
+      "text": "Also, da weiß die Kamera ja ungefähr in",
+      "start": 1213.64,
+      "duration": 3.6
+    },
+    {
+      "text": "welchen welche Richtung ich laufe. Ähm,",
+      "start": 1214.96,
+      "duration": 3.599
+    },
+    {
+      "text": "hier ist es halt so, hier kann ich dann",
+      "start": 1217.24,
+      "duration": 3.36
+    },
+    {
+      "text": "auch sagen Person. Hier sagt er aber zu",
+      "start": 1218.559,
+      "duration": 3.921
+    },
+    {
+      "text": "85 % ist eine Person, aber es ist nicht",
+      "start": 1220.6,
+      "duration": 4.559
+    },
+    {
+      "text": "so ähm ich sag mal detailliert wie jetzt",
+      "start": 1222.48,
+      "duration": 5.0
+    },
+    {
+      "text": "bei der G6. Ähm und was auch ganz",
+      "start": 1225.159,
+      "duration": 3.841
+    },
+    {
+      "text": "wichtig ist, wenn ihr diese, wenn das",
+      "start": 1227.48,
+      "duration": 3.04
+    },
+    {
+      "text": "bei euch nicht funktionieren sollte mit",
+      "start": 1229.0,
+      "duration": 4.08
+    },
+    {
+      "text": "der G5 oder mit dem PTZ, ähm da habt ihr",
+      "start": 1230.52,
+      "duration": 4.36
+    },
+    {
+      "text": "die Möglichkeit, wenn ihr hier einmal in",
+      "start": 1233.08,
+      "duration": 3.44
+    },
+    {
+      "text": "die ähm in die Kameraeinstellung",
+      "start": 1234.88,
+      "duration": 3.44
+    },
+    {
+      "text": "reingeht, wir gehen einmal kurz zurück.",
+      "start": 1236.52,
+      "duration": 3.639
+    },
+    {
+      "text": "Ähm dann haben wir hier die Möglichkeit,",
+      "start": 1238.32,
+      "duration": 3.4
+    },
+    {
+      "text": "ich gehe da einmal kurz rein, wenn wir",
+      "start": 1240.159,
+      "duration": 5.121
+    },
+    {
+      "text": "hier auf die Recording Settings gehen.",
+      "start": 1241.72,
+      "duration": 4.64
+    },
+    {
+      "text": "Warte mal, da müssen wir einmal ganz",
+      "start": 1245.28,
+      "duration": 2.519
+    },
+    {
+      "text": "kurz gucken, bzw. wir können auch hier",
+      "start": 1246.36,
+      "duration": 3.16
+    },
+    {
+      "text": "einmal wieder zurück ins Playback",
+      "start": 1247.799,
+      "duration": 3.921
+    },
+    {
+      "text": "reingehen, bzw. weiß ich ne hier hier",
+      "start": 1249.52,
+      "duration": 5.039
+    },
+    {
+      "text": "war's in den Multiviewer und dann gibt's",
+      "start": 1251.72,
+      "duration": 4.56
+    },
+    {
+      "text": "hier oben ein Punkt Return to Home. Also",
+      "start": 1254.559,
+      "duration": 3.201
+    },
+    {
+      "text": "ich kann ja auch Presets definieren. Ich",
+      "start": 1256.28,
+      "duration": 3.36
+    },
+    {
+      "text": "kann aber auch hier sagen Auto tracking.",
+      "start": 1257.76,
+      "duration": 2.72
+    },
+    {
+      "text": "So, das muss ich immer einmal",
+      "start": 1259.64,
+      "duration": 2.32
+    },
+    {
+      "text": "aktivieren, damit das funktioniert.",
+      "start": 1260.48,
+      "duration": 3.199
+    },
+    {
+      "text": "Also, wenn ihr vorher hier mit den",
+      "start": 1261.96,
+      "duration": 3.719
+    },
+    {
+      "text": "manuellen Funktionen hin und her",
+      "start": 1263.679,
+      "duration": 3.48
+    },
+    {
+      "text": "gefahren seid, ne, wenn ich das hier mal",
+      "start": 1265.679,
+      "duration": 3.36
+    },
+    {
+      "text": "so mache, das ist ja jetzt live quasi,",
+      "start": 1267.159,
+      "duration": 3.561
+    },
+    {
+      "text": "ähm, dann müsst ihr das hier oben immer",
+      "start": 1269.039,
+      "duration": 3.161
+    },
+    {
+      "text": "einmal aktivieren, damit das dann auch",
+      "start": 1270.72,
+      "duration": 2.36
+    },
+    {
+      "text": "wieder funktioniert. Also, wenn ihr",
+      "start": 1272.2,
+      "duration": 2.76
+    },
+    {
+      "text": "einmal gefahren seid, dann geht das äh",
+      "start": 1273.08,
+      "duration": 3.12
+    },
+    {
+      "text": "schaltet sich das automatisch aus.",
+      "start": 1274.96,
+      "duration": 2.719
+    },
+    {
+      "text": "Wusste ich auch nicht. habe ich dann an",
+      "start": 1276.2,
+      "duration": 3.32
+    },
+    {
+      "text": "der Stelle auch hinbekommen und wie",
+      "start": 1277.679,
+      "duration": 2.761
+    },
+    {
+      "text": "gesagt, das sehen wir dann jetzt ja",
+      "start": 1279.52,
+      "duration": 1.84
+    },
+    {
+      "text": "hier, wenn ich jetzt hier einmal wieder",
+      "start": 1280.44,
+      "duration": 2.64
+    },
+    {
+      "text": "zurückspringe, hat er das auch wunderbar",
+      "start": 1281.36,
+      "duration": 3.64
+    },
+    {
+      "text": "erkannt. Ähm und bleibt dann auch stehen",
+      "start": 1283.08,
+      "duration": 2.92
+    },
+    {
+      "text": "und nach ein paar Sekunden, wenn das",
+      "start": 1285.0,
+      "duration": 2.64
+    },
+    {
+      "text": "Event dann vorbei ist, springt er dann",
+      "start": 1286.0,
+      "duration": 3.279
+    },
+    {
+      "text": "automatisch auch wieder zurück auf seine",
+      "start": 1287.64,
+      "duration": 3.12
+    },
+    {
+      "text": "auf seine normale Position. Das könnt",
+      "start": 1289.279,
+      "duration": 3.361
+    },
+    {
+      "text": "ihr dann so definieren, äh wie ihr das",
+      "start": 1290.76,
+      "duration": 2.96
+    },
+    {
+      "text": "angelegt habt. Also ihr könnt dann",
+      "start": 1292.64,
+      "duration": 2.88
+    },
+    {
+      "text": "einfach ein Preset bauen, wo denn",
+      "start": 1293.72,
+      "duration": 3.64
+    },
+    {
+      "text": "wirklich die Home Position ist. Ich",
+      "start": 1295.52,
+      "duration": 3.0
+    },
+    {
+      "text": "würde es z.B. da machen, wo das",
+      "start": 1297.36,
+      "duration": 2.439
+    },
+    {
+      "text": "Grundstück irgendwie anfängt, um einfach",
+      "start": 1298.52,
+      "duration": 3.159
+    },
+    {
+      "text": "mal zu gucken, wie das Ganze denn so",
+      "start": 1299.799,
+      "duration": 3.36
+    },
+    {
+      "text": "funktioniert. Ja, das ist so ein",
+      "start": 1301.679,
+      "duration": 3.201
+    },
+    {
+      "text": "bisschen so der Überblick. Ähm, ich",
+      "start": 1303.159,
+      "duration": 2.841
+    },
+    {
+      "text": "finde das auf jeden Fall schon eine gute",
+      "start": 1304.88,
+      "duration": 2.12
+    },
+    {
+      "text": "Sache und wir können jetzt noch",
+      "start": 1306.0,
+      "duration": 1.919
+    },
+    {
+      "text": "weiterspringen, weil das ist jetzt",
+      "start": 1307.0,
+      "duration": 1.919
+    },
+    {
+      "text": "erstmal der Anfang. Jetzt haben wir die",
+      "start": 1307.919,
+      "duration": 2.601
+    },
+    {
+      "text": "Sachen, die Daten erfasst und jetzt",
+      "start": 1308.919,
+      "duration": 3.281
+    },
+    {
+      "text": "gibt's hier diesen neuen Tab Find",
+      "start": 1310.52,
+      "duration": 2.96
+    },
+    {
+      "text": "anything und das ist wirklich eine",
+      "start": 1312.2,
+      "duration": 3.599
+    },
+    {
+      "text": "Sache, die echt gut funktioniert. Hier",
+      "start": 1313.48,
+      "duration": 3.6
+    },
+    {
+      "text": "auf der linken Seite habe ich dann diese",
+      "start": 1315.799,
+      "duration": 3.12
+    },
+    {
+      "text": "ganzen Detections und mit diesen",
+      "start": 1317.08,
+      "duration": 3.32
+    },
+    {
+      "text": "Detection kann ich dann entsprechend",
+      "start": 1318.919,
+      "duration": 3.24
+    },
+    {
+      "text": "arbeiten. Ich kann z.B. Wir sagen zeige",
+      "start": 1320.4,
+      "duration": 3.12
+    },
+    {
+      "text": "mir jetzt mal alle Personen an. Wo hat",
+      "start": 1322.159,
+      "duration": 3.921
+    },
+    {
+      "text": "er ein Gesicht erkannt? Und er kann man",
+      "start": 1323.52,
+      "duration": 4.12
+    },
+    {
+      "text": "kann auch sagen, okay, Confidence Level,",
+      "start": 1326.08,
+      "duration": 3.4
+    },
+    {
+      "text": "also wie sicher er sich ist, mindestens",
+      "start": 1327.64,
+      "duration": 4.12
+    },
+    {
+      "text": "58%. Und dann sehen wir hier, mein",
+      "start": 1329.48,
+      "duration": 3.84
+    },
+    {
+      "text": "Gesicht hat er auf jeden Fall erkannt,",
+      "start": 1331.76,
+      "duration": 2.84
+    },
+    {
+      "text": "das hat gut funktioniert. Hier sieht man",
+      "start": 1333.32,
+      "duration": 3.68
+    },
+    {
+      "text": "noch, wie ich das ganze dann aufbaue.",
+      "start": 1334.6,
+      "duration": 4.28
+    },
+    {
+      "text": "Also das klappt wirklich sehr, sehr gut.",
+      "start": 1337.0,
+      "duration": 3.6
+    },
+    {
+      "text": "Dann haben wir das Thema License Plates",
+      "start": 1338.88,
+      "duration": 3.52
+    },
+    {
+      "text": "und da gibt's dann dann die Möglichkeit",
+      "start": 1340.6,
+      "duration": 3.16
+    },
+    {
+      "text": "auch noch hier sich anzugucken, okay, wo",
+      "start": 1342.4,
+      "duration": 3.04
+    },
+    {
+      "text": "habe ich denn jetzt mein mein",
+      "start": 1343.76,
+      "duration": 3.72
+    },
+    {
+      "text": "Licensplate erkannt?",
+      "start": 1345.44,
+      "duration": 4.16
+    },
+    {
+      "text": "Kann z.B. hier jetzt meine meine meine",
+      "start": 1347.48,
+      "duration": 3.96
+    },
+    {
+      "text": "meine Kennzeichen ausfüllen oder",
+      "start": 1349.6,
+      "duration": 3.6
+    },
+    {
+      "text": "anklicken und dann sehe ich hier okay an",
+      "start": 1351.44,
+      "duration": 4.28
+    },
+    {
+      "text": "bei den Clips war das Auto mit drauf und",
+      "start": 1353.2,
+      "duration": 4.32
+    },
+    {
+      "text": "ihr müsst auch immer bedenken, man kann",
+      "start": 1355.72,
+      "duration": 3.319
+    },
+    {
+      "text": "das Ganze ja auch dann noch weiter",
+      "start": 1357.52,
+      "duration": 2.68
+    },
+    {
+      "text": "verarbeiten. Also wir könnten jetzt auch",
+      "start": 1359.039,
+      "duration": 2.401
+    },
+    {
+      "text": "in den Case Manager gehen und sagen,",
+      "start": 1360.2,
+      "duration": 2.64
+    },
+    {
+      "text": "pass auf, wenn mein Kennzeichen auf den",
+      "start": 1361.44,
+      "duration": 4.119
+    },
+    {
+      "text": "Hof fährt, äh mache z.B. über Unify",
+      "start": 1362.84,
+      "duration": 5.079
+    },
+    {
+      "text": "Access äh das das Tor auf, ne? Das ist",
+      "start": 1365.559,
+      "duration": 4.36
+    },
+    {
+      "text": "ja auch alles mittlerweile schon möglich",
+      "start": 1367.919,
+      "duration": 4.281
+    },
+    {
+      "text": "und dafür ist sowas natürlich echt gut.",
+      "start": 1369.919,
+      "duration": 3.561
+    },
+    {
+      "text": "Ähm und man kann hier wirklich sich ganz",
+      "start": 1372.2,
+      "duration": 3.12
+    },
+    {
+      "text": "genau das Ganze angucken. Wie gesagt, äh",
+      "start": 1373.48,
+      "duration": 2.96
+    },
+    {
+      "text": "man kann hier einmal hin und her",
+      "start": 1375.32,
+      "duration": 2.52
+    },
+    {
+      "text": "springen. Äh kann da auch",
+      "start": 1376.44,
+      "duration": 4.2
+    },
+    {
+      "text": "unterschiedliche Farben definieren, kann",
+      "start": 1377.84,
+      "duration": 4.52
+    },
+    {
+      "text": "auch sagen, was sollen die Personen",
+      "start": 1380.64,
+      "duration": 3.039
+    },
+    {
+      "text": "angehabt haben. Das ist natürlich jetzt",
+      "start": 1382.36,
+      "duration": 2.12
+    },
+    {
+      "text": "hier an der Stelle ein bisschen",
+      "start": 1383.679,
+      "duration": 2.041
+    },
+    {
+      "text": "schwierig, weil ich nur einmal daad",
+      "start": 1384.48,
+      "duration": 2.52
+    },
+    {
+      "text": "durchgelaufen bin, aber in der Regel",
+      "start": 1385.72,
+      "duration": 2.88
+    },
+    {
+      "text": "kann man das dann jetzt ja so bauen,",
+      "start": 1387.0,
+      "duration": 2.76
+    },
+    {
+      "text": "dass man dann auch genau erkennen kann,",
+      "start": 1388.6,
+      "duration": 3.84
+    },
+    {
+      "text": "okay, zeig mir mal Leute mit",
+      "start": 1389.76,
+      "duration": 4.72
+    },
+    {
+      "text": "grünen Hoodie oder Leute mit gelben",
+      "start": 1392.44,
+      "duration": 4.56
+    },
+    {
+      "text": "Hoodie oder auch ein Auto was gelb ist.",
+      "start": 1394.48,
+      "duration": 3.96
+    },
+    {
+      "text": "Äh, das kann man hier dann alles in dein",
+      "start": 1397.0,
+      "duration": 2.64
+    },
+    {
+      "text": "entsprechend definieren, wo man sagen",
+      "start": 1398.44,
+      "duration": 2.4
+    },
+    {
+      "text": "kann, okay, ich will jetzt nur schwarze",
+      "start": 1399.64,
+      "duration": 2.88
+    },
+    {
+      "text": "Autos mir angezeigt bekommen. Also, das",
+      "start": 1400.84,
+      "duration": 2.6
+    },
+    {
+      "text": "kann man wirklich sehr, sehr gut",
+      "start": 1402.52,
+      "duration": 2.159
+    },
+    {
+      "text": "rausfiltern, das kann man sich sehr,",
+      "start": 1403.44,
+      "duration": 2.44
+    },
+    {
+      "text": "sehr gut angucken. Also, das",
+      "start": 1404.679,
+      "duration": 2.88
+    },
+    {
+      "text": "funktioniert bei Unify schon echt gut.",
+      "start": 1405.88,
+      "duration": 2.48
+    },
+    {
+      "text": "Und ihr seht ja auch die",
+      "start": 1407.559,
+      "duration": 2.36
+    },
+    {
+      "text": "Kennzeichenerkennung, die klappt schon",
+      "start": 1408.36,
+      "duration": 3.08
+    },
+    {
+      "text": "extrem gut auf eine Distanz von, ich",
+      "start": 1409.919,
+      "duration": 3.88
+    },
+    {
+      "text": "sage 10 m. Und es ist nicht mehr so,",
+      "start": 1411.44,
+      "duration": 4.28
+    },
+    {
+      "text": "dass die Kamera wirklich parallel auf",
+      "start": 1413.799,
+      "duration": 3.681
+    },
+    {
+      "text": "der auf der Autokennzeichenhöhe",
+      "start": 1415.72,
+      "duration": 4.24
+    },
+    {
+      "text": "irgendwie äh hängen muss, sondern ist ja",
+      "start": 1417.48,
+      "duration": 4.079
+    },
+    {
+      "text": "jetzt schon ziemlich weit weg. Äh, also",
+      "start": 1419.96,
+      "duration": 3.16
+    },
+    {
+      "text": "von daher erkennt die das schon echt",
+      "start": 1421.559,
+      "duration": 3.321
+    },
+    {
+      "text": "richtig gut. Dann möchte ich euch noch",
+      "start": 1423.12,
+      "duration": 3.4
+    },
+    {
+      "text": "eine Funktion zeigen. Also man kann ja",
+      "start": 1424.88,
+      "duration": 3.679
+    },
+    {
+      "text": "auch hier z.B. Audio Sachen Audio Events",
+      "start": 1426.52,
+      "duration": 3.519
+    },
+    {
+      "text": "aufzeichnen. Und was hier ganz cool ist,",
+      "start": 1428.559,
+      "duration": 3.161
+    },
+    {
+      "text": "es gibt hier auch so eine Übersicht und",
+      "start": 1430.039,
+      "duration": 3.24
+    },
+    {
+      "text": "hier kann man sogar auch sehen, wie",
+      "start": 1431.72,
+      "duration": 3.72
+    },
+    {
+      "text": "viele Personen und Autos hier",
+      "start": 1433.279,
+      "duration": 3.721
+    },
+    {
+      "text": "letztendlich in der letzten Stunde",
+      "start": 1435.44,
+      "duration": 2.8
+    },
+    {
+      "text": "rumgelaufen sind. Also da kann man",
+      "start": 1437.0,
+      "duration": 3.0
+    },
+    {
+      "text": "wirklich dann auch sehr gut auswerten,",
+      "start": 1438.24,
+      "duration": 3.4
+    },
+    {
+      "text": "was denn hier wirklich passiert ist auf",
+      "start": 1440.0,
+      "duration": 3.679
+    },
+    {
+      "text": "meinem Grundstück. Ähm das ist natürlich",
+      "start": 1441.64,
+      "duration": 3.72
+    },
+    {
+      "text": "jetzt für den privaten um fürs private",
+      "start": 1443.679,
+      "duration": 3.441
+    },
+    {
+      "text": "Umfeld nicht so spannend, aber wenn ich",
+      "start": 1445.36,
+      "duration": 4.12
+    },
+    {
+      "text": "z.B. jetzt eine große Firma habe und da",
+      "start": 1447.12,
+      "duration": 3.4
+    },
+    {
+      "text": "was überwachen möchte, dann kann ich",
+      "start": 1449.48,
+      "duration": 2.559
+    },
+    {
+      "text": "auch mal sehen, okay, wann habe ich denn",
+      "start": 1450.52,
+      "duration": 4.08
+    },
+    {
+      "text": "jetzt hier irgendwelche High High Times?",
+      "start": 1452.039,
+      "duration": 4.201
+    },
+    {
+      "text": "Also, da kann man immer ganz gut diese",
+      "start": 1454.6,
+      "duration": 3.12
+    },
+    {
+      "text": "Sachen auswerten. Das wollte ich euch an",
+      "start": 1456.24,
+      "duration": 2.52
+    },
+    {
+      "text": "dieser Stelle auch noch mal kurz zeigen.",
+      "start": 1457.72,
+      "duration": 2.36
+    },
+    {
+      "text": "Eine ganz kleine Option will ich euch",
+      "start": 1458.76,
+      "duration": 2.72
+    },
+    {
+      "text": "noch zusätzlich zeigen, die mir gerade",
+      "start": 1460.08,
+      "duration": 3.16
+    },
+    {
+      "text": "noch aufgefallen ist, gerade beim Thema",
+      "start": 1461.48,
+      "duration": 3.679
+    },
+    {
+      "text": "Kennzeichen kann man sich hier z.B. so",
+      "start": 1463.24,
+      "duration": 3.08
+    },
+    {
+      "text": "eine Watchlist bauen. Das heißt, man",
+      "start": 1465.159,
+      "duration": 3.281
+    },
+    {
+      "text": "könnte jetzt hier wenn man letztendlich",
+      "start": 1466.32,
+      "duration": 5.0
+    },
+    {
+      "text": "hier auf Manage drauf geht, äh kann ich",
+      "start": 1468.44,
+      "duration": 4.92
+    },
+    {
+      "text": "hier z.B. mit meinen Kennzeichen",
+      "start": 1471.32,
+      "duration": 3.479
+    },
+    {
+      "text": "auswählen, kann dann hier auf Manage",
+      "start": 1473.36,
+      "duration": 2.84
+    },
+    {
+      "text": "gehen und hab dann hier z.B. Spel die",
+      "start": 1474.799,
+      "duration": 2.841
+    },
+    {
+      "text": "Möglichkeit eine Watchliste zu",
+      "start": 1476.2,
+      "duration": 2.56
+    },
+    {
+      "text": "erstellen. Also ich könnte meinen Auto",
+      "start": 1477.64,
+      "duration": 3.919
+    },
+    {
+      "text": "jetzt benennen und sagen Jans Auto ähm",
+      "start": 1478.76,
+      "duration": 4.799
+    },
+    {
+      "text": "und könnte dann sagen hier Add to watch",
+      "start": 1481.559,
+      "duration": 3.6
+    },
+    {
+      "text": "list und immer wenn ich dann mit meinem",
+      "start": 1483.559,
+      "duration": 3.24
+    },
+    {
+      "text": "Auto auf den Hof fahre, kriege ich z.B.",
+      "start": 1485.159,
+      "duration": 3.281
+    },
+    {
+      "text": "Benachrichtigung. Das halt z.B. ein",
+      "start": 1486.799,
+      "duration": 2.841
+    },
+    {
+      "text": "Vorteil, dass ich da dann auch wieder",
+      "start": 1488.44,
+      "duration": 3.08
+    },
+    {
+      "text": "Events mitärigern kann. Bestes Beispiel,",
+      "start": 1489.64,
+      "duration": 3.24
+    },
+    {
+      "text": "wenn man sagt, pass auf, ich möchte",
+      "start": 1491.52,
+      "duration": 3.08
+    },
+    {
+      "text": "jetzt hier einen, es kommt immer der",
+      "start": 1492.88,
+      "duration": 3.6
+    },
+    {
+      "text": "gleiche Postbote oder es kommt immer",
+      "start": 1494.6,
+      "duration": 4.16
+    },
+    {
+      "text": "irgendein Person, wo man sagt, pass auf,",
+      "start": 1496.48,
+      "duration": 3.48
+    },
+    {
+      "text": "da will ich informiert werden, wenn die",
+      "start": 1498.76,
+      "duration": 3.32
+    },
+    {
+      "text": "kommt. Z.B. wie der Chef auf dem Hof",
+      "start": 1499.96,
+      "duration": 3.599
+    },
+    {
+      "text": "fährt, kann man sagen, alles klar, hier",
+      "start": 1502.08,
+      "duration": 2.56
+    },
+    {
+      "text": "Chef ist auf dem Hof, wir müssen jetzt",
+      "start": 1503.559,
+      "duration": 3.12
+    },
+    {
+      "text": "mal anfangen mit arbeiten. Ähm, sowas",
+      "start": 1504.64,
+      "duration": 3.48
+    },
+    {
+      "text": "kann man sich natürlich dann bauen und",
+      "start": 1506.679,
+      "duration": 2.161
+    },
+    {
+      "text": "wird dann auch entsprechend",
+      "start": 1508.12,
+      "duration": 1.96
+    },
+    {
+      "text": "benachrichtigt. Also, da muss man sagen,",
+      "start": 1508.84,
+      "duration": 2.959
+    },
+    {
+      "text": "kann man diese Kennzeichenerkennung von",
+      "start": 1510.08,
+      "duration": 3.92
+    },
+    {
+      "text": "den G6 Unify Kameras wirklich sehr gut",
+      "start": 1511.799,
+      "duration": 4.081
+    },
+    {
+      "text": "nutzen. Kommen wir jetzt noch zu meinem",
+      "start": 1514.0,
+      "duration": 4.159
+    },
+    {
+      "text": "persönlichen Fazit zu diesen drei Unify",
+      "start": 1515.88,
+      "duration": 3.6
+    },
+    {
+      "text": "Kameras, die jetzt ja hier noch mal im",
+      "start": 1518.159,
+      "duration": 3.321
+    },
+    {
+      "text": "Hintergrund seht, die wir jetzt hier in",
+      "start": 1519.48,
+      "duration": 3.04
+    },
+    {
+      "text": "diesem Video ein bisschen getestet",
+      "start": 1521.48,
+      "duration": 2.28
+    },
+    {
+      "text": "haben. Ich hoffe, ihr habt jetzt so ein",
+      "start": 1522.52,
+      "duration": 3.2
+    },
+    {
+      "text": "bisschen den Eindruck bekommen, was die",
+      "start": 1523.76,
+      "duration": 3.32
+    },
+    {
+      "text": "Kameras so alles können und was sie",
+      "start": 1525.72,
+      "duration": 2.48
+    },
+    {
+      "text": "vielleicht auch nicht können.",
+      "start": 1527.08,
+      "duration": 2.599
+    },
+    {
+      "text": "Grundsätzlich muss ich sagen, liefern",
+      "start": 1528.2,
+      "duration": 3.16
+    },
+    {
+      "text": "alle drei ein sehr, sehr gutes Bild.",
+      "start": 1529.679,
+      "duration": 3.161
+    },
+    {
+      "text": "Ganz wichtig zu wissen, sind natürlich",
+      "start": 1531.36,
+      "duration": 3.76
+    },
+    {
+      "text": "alle auch outdoor fähig, sodass man die",
+      "start": 1532.84,
+      "duration": 3.48
+    },
+    {
+      "text": "dann auch wirklich bei Wind und Wetter",
+      "start": 1535.12,
+      "duration": 3.279
+    },
+    {
+      "text": "irgendwo an die Hauswand dranchrauben",
+      "start": 1536.32,
+      "duration": 3.56
+    },
+    {
+      "text": "kann. Die Frage an euch ist natürlich",
+      "start": 1538.399,
+      "duration": 3.28
+    },
+    {
+      "text": "jetzt immer, was habt ihr Verantwortung?",
+      "start": 1539.88,
+      "duration": 3.84
+    },
+    {
+      "text": "Wo muss die Kamera installiert werden?",
+      "start": 1541.679,
+      "duration": 3.12
+    },
+    {
+      "text": "Habt ihr die Möglichkeit, eine",
+      "start": 1543.72,
+      "duration": 3.0
+    },
+    {
+      "text": "Deckeninstallation zu machen? Habt ihr",
+      "start": 1544.799,
+      "duration": 3.161
+    },
+    {
+      "text": "die Möglichkeit zu sagen, okay, ich will",
+      "start": 1546.72,
+      "duration": 3.0
+    },
+    {
+      "text": "es lieber an der Hauswand haben, was",
+      "start": 1547.96,
+      "duration": 3.199
+    },
+    {
+      "text": "wollt ihr überwachen? Weil wenn man es",
+      "start": 1549.72,
+      "duration": 2.64
+    },
+    {
+      "text": "natürlich ganz an die Hauswand dran",
+      "start": 1551.159,
+      "duration": 2.52
+    },
+    {
+      "text": "macht, äh muss man natürlich die",
+      "start": 1552.36,
+      "duration": 3.08
+    },
+    {
+      "text": "Ausrichtung so einstellen von der",
+      "start": 1553.679,
+      "duration": 3.561
+    },
+    {
+      "text": "Kamera, dass man möglichst weg von der",
+      "start": 1555.44,
+      "duration": 4.04
+    },
+    {
+      "text": "Hauswand kommt. Da ist natürlich besser,",
+      "start": 1557.24,
+      "duration": 3.319
+    },
+    {
+      "text": "wenn man dann unterm Dach so ein",
+      "start": 1559.48,
+      "duration": 2.64
+    },
+    {
+      "text": "bisschen so ein Vorstand hat, wo man es",
+      "start": 1560.559,
+      "duration": 3.081
+    },
+    {
+      "text": "dann letztendlich unten drunter unter",
+      "start": 1562.12,
+      "duration": 2.64
+    },
+    {
+      "text": "die Decke schrauben kann, um so ein",
+      "start": 1563.64,
+      "duration": 3.32
+    },
+    {
+      "text": "bisschen vom Hause wegzukommen. Da",
+      "start": 1564.76,
+      "duration": 4.08
+    },
+    {
+      "text": "grundsätzlich die Überlegung, ob man auf",
+      "start": 1566.96,
+      "duration": 4.199
+    },
+    {
+      "text": "eine PTZ Kamera geht, wo man dann z.B.",
+      "start": 1568.84,
+      "duration": 5.079
+    },
+    {
+      "text": "nur zwei diagonal auf jeder Hausseite",
+      "start": 1571.159,
+      "duration": 4.721
+    },
+    {
+      "text": "installiert, um dann letztendlich zwei",
+      "start": 1573.919,
+      "duration": 4.081
+    },
+    {
+      "text": "Haushälften so ein bisschen absichern zu",
+      "start": 1575.88,
+      "duration": 3.64
+    },
+    {
+      "text": "können. Eine PDZ Kamera ist ja",
+      "start": 1578.0,
+      "duration": 2.44
+    },
+    {
+      "text": "grundsätzlich auch ein bisschen",
+      "start": 1579.52,
+      "duration": 3.279
+    },
+    {
+      "text": "flexibler auch durch den Zoom hat aber",
+      "start": 1580.44,
+      "duration": 3.8
+    },
+    {
+      "text": "dafür dann z.B. ein bisschen weniger",
+      "start": 1582.799,
+      "duration": 3.48
+    },
+    {
+      "text": "Funktion, gerade was diese AI Features",
+      "start": 1584.24,
+      "duration": 3.319
+    },
+    {
+      "text": "anbelangt. Wenn ihr sagt, okay, ich",
+      "start": 1586.279,
+      "duration": 3.441
+    },
+    {
+      "text": "brauche jetzt nicht zwangsig eine",
+      "start": 1587.559,
+      "duration": 4.281
+    },
+    {
+      "text": "eine Face Recognition oder auch eine",
+      "start": 1589.72,
+      "duration": 3.76
+    },
+    {
+      "text": "eine Kennzeichenerkennung, dann ist das",
+      "start": 1591.84,
+      "duration": 3.199
+    },
+    {
+      "text": "vielleicht eine gute Sache, sich so eine",
+      "start": 1593.48,
+      "duration": 3.6
+    },
+    {
+      "text": "G5 PDZ zu holen. Aber wie gesagt, es",
+      "start": 1595.039,
+      "duration": 3.161
+    },
+    {
+      "text": "gibt ja auch schon den Nachfolger, die",
+      "start": 1597.08,
+      "duration": 2.88
+    },
+    {
+      "text": "G6 PTZ, die dann ein bisschen teurer",
+      "start": 1598.2,
+      "duration": 2.88
+    },
+    {
+      "text": "ist, aber die dann letztendlich auch",
+      "start": 1599.96,
+      "duration": 3.52
+    },
+    {
+      "text": "diese G6 Features kann. Grundsätzlich",
+      "start": 1601.08,
+      "duration": 4.319
+    },
+    {
+      "text": "muss ich sagen, ist die Bildqualität auf",
+      "start": 1603.48,
+      "duration": 3.799
+    },
+    {
+      "text": "jeden Fall sehr, sehr gut. Äh, das läuft",
+      "start": 1605.399,
+      "duration": 3.241
+    },
+    {
+      "text": "auch wirklich sehr nativ. Die",
+      "start": 1607.279,
+      "duration": 3.361
+    },
+    {
+      "text": "Einrichtung ist gewohnt einfach wie bei",
+      "start": 1608.64,
+      "duration": 3.759
+    },
+    {
+      "text": "Unify. Was mich natürlich ein bisschen",
+      "start": 1610.64,
+      "duration": 3.84
+    },
+    {
+      "text": "genervt hat, ist von dieser G6 Bullet,",
+      "start": 1612.399,
+      "duration": 4.0
+    },
+    {
+      "text": "diese ganzen diese ganze Installation",
+      "start": 1614.48,
+      "duration": 3.52
+    },
+    {
+      "text": "mit diesem Kabel, dass man das Kabel so",
+      "start": 1616.399,
+      "duration": 3.361
+    },
+    {
+      "text": "durchbauen muss, äh dass man das Kabel",
+      "start": 1618.0,
+      "duration": 3.399
+    },
+    {
+      "text": "teilweise abschneiden muss, damit das da",
+      "start": 1619.76,
+      "duration": 3.039
+    },
+    {
+      "text": "irgendwie durchpasst. Das hat mich",
+      "start": 1621.399,
+      "duration": 2.721
+    },
+    {
+      "text": "ehrlich gesagt persönlich ein bisschen",
+      "start": 1622.799,
+      "duration": 2.801
+    },
+    {
+      "text": "genervt. Da hätte ich es besser",
+      "start": 1624.12,
+      "duration": 2.84
+    },
+    {
+      "text": "gefunden, wenn man das Ganze irgendwie",
+      "start": 1625.6,
+      "duration": 3.24
+    },
+    {
+      "text": "auch wie bei der G6 Torent so gelöst",
+      "start": 1626.96,
+      "duration": 2.8
+    },
+    {
+      "text": "hätte, dass man einfach nur so ein",
+      "start": 1628.84,
+      "duration": 2.64
+    },
+    {
+      "text": "Dongel dran hat, wo man das Kabel dran",
+      "start": 1629.76,
+      "duration": 3.399
+    },
+    {
+      "text": "steckt und das Kabel ist dann sauber in",
+      "start": 1631.48,
+      "duration": 3.48
+    },
+    {
+      "text": "der Kamera drin. Hat natürlich den",
+      "start": 1633.159,
+      "duration": 3.321
+    },
+    {
+      "text": "Nachteil, dass wenn irgendwas mit diesem",
+      "start": 1634.96,
+      "duration": 2.88
+    },
+    {
+      "text": "Kabel ist, ich Kamera irgendwie",
+      "start": 1636.48,
+      "duration": 2.919
+    },
+    {
+      "text": "einschicken muss. Das kann ich bei der",
+      "start": 1637.84,
+      "duration": 3.079
+    },
+    {
+      "text": "G6 Bullet ja ganz einfach machen, indem",
+      "start": 1639.399,
+      "duration": 3.28
+    },
+    {
+      "text": "ich dann das Kabel rausziehe und anderes",
+      "start": 1640.919,
+      "duration": 3.961
+    },
+    {
+      "text": "dran mache. Aber man muss dazu sagen,",
+      "start": 1642.679,
+      "duration": 4.321
+    },
+    {
+      "text": "man verbiegt und verknickt die Kabel",
+      "start": 1644.88,
+      "duration": 3.679
+    },
+    {
+      "text": "dann schon noch ein bisschen, dass ich",
+      "start": 1647.0,
+      "duration": 2.72
+    },
+    {
+      "text": "dann noch ein bisschen die Befürchtung",
+      "start": 1648.559,
+      "duration": 2.161
+    },
+    {
+      "text": "habe, dass es dann hier und da",
+      "start": 1649.72,
+      "duration": 2.88
+    },
+    {
+      "text": "vielleicht zu Problemen kommen kann. Ihr",
+      "start": 1650.72,
+      "duration": 3.28
+    },
+    {
+      "text": "habt ja gerade gesehen, was bei Unify",
+      "start": 1652.6,
+      "duration": 2.92
+    },
+    {
+      "text": "Protect noch alles möglich ist. Das ist",
+      "start": 1654.0,
+      "duration": 3.24
+    },
+    {
+      "text": "ja wirklich ein kompletter Software",
+      "start": 1655.52,
+      "duration": 3.08
+    },
+    {
+      "text": "Stack, der jetzt neu dazu gekommen ist",
+      "start": 1657.24,
+      "duration": 3.88
+    },
+    {
+      "text": "mit der neuen Unify Protect Applikation.",
+      "start": 1658.6,
+      "duration": 3.439
+    },
+    {
+      "text": "Also, da gibt's auch ganz viele",
+      "start": 1661.12,
+      "duration": 2.12
+    },
+    {
+      "text": "Möglichkeiten. Auch diese ganzen",
+      "start": 1662.039,
+      "duration": 2.76
+    },
+    {
+      "text": "Playback Funktionen finde ich super und",
+      "start": 1663.24,
+      "duration": 4.559
+    },
+    {
+      "text": "auch diese Funktion, wie gut diese AI",
+      "start": 1664.799,
+      "duration": 4.841
+    },
+    {
+      "text": "Detection letztendlich ist, das kann man",
+      "start": 1667.799,
+      "duration": 3.281
+    },
+    {
+      "text": "sich mit diesen Kameras letztendlich",
+      "start": 1669.64,
+      "duration": 3.36
+    },
+    {
+      "text": "mitkaufen. Ob man es braucht, müsst ihr",
+      "start": 1671.08,
+      "duration": 3.76
+    },
+    {
+      "text": "selber entscheiden bzw. würde ich von",
+      "start": 1673.0,
+      "duration": 3.12
+    },
+    {
+      "text": "euch gerne mal wissen, was haltet ihr",
+      "start": 1674.84,
+      "duration": 3.199
+    },
+    {
+      "text": "von diesen ganzen AI Features? Hilft",
+      "start": 1676.12,
+      "duration": 3.6
+    },
+    {
+      "text": "euch das? Ich persönlich sehe es so,",
+      "start": 1678.039,
+      "duration": 3.201
+    },
+    {
+      "text": "dass dieses Feature richtig gut ist,",
+      "start": 1679.72,
+      "duration": 4.079
+    },
+    {
+      "text": "weil man da auch Verknüpfung dran",
+      "start": 1681.24,
+      "duration": 4.0
+    },
+    {
+      "text": "machen kann. Das heißt, ich kann sagen,",
+      "start": 1683.799,
+      "duration": 3.321
+    },
+    {
+      "text": "okay, wenn diese Person dieses Auto,",
+      "start": 1685.24,
+      "duration": 3.679
+    },
+    {
+      "text": "dieses Kennzeichen auf mein Gelände",
+      "start": 1687.12,
+      "duration": 3.64
+    },
+    {
+      "text": "fährt, soll das und das passieren im",
+      "start": 1688.919,
+      "duration": 3.64
+    },
+    {
+      "text": "Guten, sowie im schlechten Sinne. Also",
+      "start": 1690.76,
+      "duration": 3.279
+    },
+    {
+      "text": "äh kann man da letztendlich alles",
+      "start": 1692.559,
+      "duration": 3.881
+    },
+    {
+      "text": "mögliche einstellen an Alarm und so.",
+      "start": 1694.039,
+      "duration": 3.841
+    },
+    {
+      "text": "Also, da ist schon eine große",
+      "start": 1696.44,
+      "duration": 3.239
+    },
+    {
+      "text": "Möglichkeit dabei, was man mit Unify",
+      "start": 1697.88,
+      "duration": 3.44
+    },
+    {
+      "text": "Protect und diesen drei Kameras alles",
+      "start": 1699.679,
+      "duration": 2.761
+    },
+    {
+      "text": "machen kann. Wenn ihr jetzt gerade in",
+      "start": 1701.32,
+      "duration": 3.199
+    },
+    {
+      "text": "der Umbauphase eures Hauses seid, dann",
+      "start": 1702.44,
+      "duration": 3.76
+    },
+    {
+      "text": "kann ich euch auch mein neuestes Ebook",
+      "start": 1704.519,
+      "duration": 3.081
+    },
+    {
+      "text": "empfehlen. Da geht's um ein bisschen um",
+      "start": 1706.2,
+      "duration": 2.68
+    },
+    {
+      "text": "das Thema, wie kann ich mein",
+      "start": 1707.6,
+      "duration": 3.079
+    },
+    {
+      "text": "Heimnetzwerk solide und vor allen Dingen",
+      "start": 1708.88,
+      "duration": 3.96
+    },
+    {
+      "text": "auch zukunftssicher aufstellen? Da habe",
+      "start": 1710.679,
+      "duration": 2.761
+    },
+    {
+      "text": "ich mal alles so ein bisschen",
+      "start": 1712.84,
+      "duration": 2.6
+    },
+    {
+      "text": "zusammengeschrieben. Ganz Hands on ohne",
+      "start": 1713.44,
+      "duration": 4.04
+    },
+    {
+      "text": "großes Fachinesisch bzw. wenn ich d",
+      "start": 1715.44,
+      "duration": 4.16
+    },
+    {
+      "text": "Begriffe äh erklärt habe oder",
+      "start": 1717.48,
+      "duration": 3.76
+    },
+    {
+      "text": "beschrieben habe, habe ich die natürlich",
+      "start": 1719.6,
+      "duration": 3.48
+    },
+    {
+      "text": "auch ganz klar aufgelistet, was die",
+      "start": 1721.24,
+      "duration": 3.52
+    },
+    {
+      "text": "bedeuten und wirklich versucht einfach",
+      "start": 1723.08,
+      "duration": 3.16
+    },
+    {
+      "text": "zu erklären. Da gibt's Checklisten",
+      "start": 1724.76,
+      "duration": 2.72
+    },
+    {
+      "text": "dabei, also könnt ihr gerne mal",
+      "start": 1726.24,
+      "duration": 2.6
+    },
+    {
+      "text": "reinchecken. Den Link zu dem Ebook",
+      "start": 1727.48,
+      "duration": 2.199
+    },
+    {
+      "text": "findet ihr unten in der",
+      "start": 1728.84,
+      "duration": 1.88
+    },
+    {
+      "text": "Videobeschreibung. Wenn du wissen",
+      "start": 1729.679,
+      "duration": 2.401
+    },
+    {
+      "text": "möchtest, was abseits von diesem",
+      "start": 1730.72,
+      "duration": 2.88
+    },
+    {
+      "text": "YouTube-Kanal alles passiert, welche",
+      "start": 1732.08,
+      "duration": 3.479
+    },
+    {
+      "text": "neuen Produkte am Start sind oder was",
+      "start": 1733.6,
+      "duration": 3.559
+    },
+    {
+      "text": "bei mir im Alltag passiert, dann check",
+      "start": 1735.559,
+      "duration": 3.0
+    },
+    {
+      "text": "auch gerne meinen Instagramkanal ab.",
+      "start": 1737.159,
+      "duration": 2.76
+    },
+    {
+      "text": "Dann nehme ich dich immer regelmäßig mit",
+      "start": 1738.559,
+      "duration": 3.12
+    },
+    {
+      "text": "hinter die Kulissen von diesem Kanal.",
+      "start": 1739.919,
+      "duration": 2.76
+    },
+    {
+      "text": "Also ich würde mich freuen, wenn du",
+      "start": 1741.679,
+      "duration": 2.561
+    },
+    {
+      "text": "dabei wärst. Den Link zum Instagramkanal",
+      "start": 1742.679,
+      "duration": 2.561
+    },
+    {
+      "text": "gibt's auch unten in der",
+      "start": 1744.24,
+      "duration": 2.72
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir dieser Mega",
+      "start": 1745.24,
+      "duration": 3.799
+    },
+    {
+      "text": "Vergleich zu den Unify Kameras gefallen",
+      "start": 1746.96,
+      "duration": 3.36
+    },
+    {
+      "text": "hat, würde ich mich mega freuen, wenn du",
+      "start": 1749.039,
+      "duration": 2.52
+    },
+    {
+      "text": "einen Daumen hoch gibst, den Kanal",
+      "start": 1750.32,
+      "duration": 2.68
+    },
+    {
+      "text": "abonnierst und natürlich die Glocke",
+      "start": 1751.559,
+      "duration": 3.24
+    },
+    {
+      "text": "läutest, damit du zukünftig bene wirst,",
+      "start": 1753.0,
+      "duration": 3.64
+    },
+    {
+      "text": "sobald ich ein neues Video hochlade. Ich",
+      "start": 1754.799,
+      "duration": 3.041
+    },
+    {
+      "text": "bedanke mich dich fürs zuschauen und",
+      "start": 1756.64,
+      "duration": 5.24
+    },
+    {
+      "text": "sage ciao bis zum nächsten Mal.",
+      "start": 1757.84,
+      "duration": 4.04
+    },
+    {
+      "text": "โ",
+      "start": 1769.76,
+      "duration": 3.0
+    }
+  ]
+}

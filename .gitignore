@@ -1,0 +1,35 @@
+# node
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# data / runtime
+/data/
+/thumbs/
+*.sqlite
+*.sqlite-journal
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# legacy python (keep tree, drop noise)
+legacy/.venv/
+legacy/**/__pycache__/
+legacy/**/*.pyc

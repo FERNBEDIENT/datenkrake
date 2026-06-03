@@ -1,0 +1,2431 @@
+{
+  "video_id": "GpDbqWRvq_w",
+  "title": "No more apps: How to control your Roborock completely via Home Assistant!",
+  "url": "https://www.youtube.com/watch?v=GpDbqWRvq_w",
+  "upload_date": null,
+  "duration": 1067.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Herzlich willkommen zu diesem neuen",
+      "start": 0.04,
+      "duration": 2.76
+    },
+    {
+      "text": "Video. In diesem Video möchte ich dir",
+      "start": 1.4,
+      "duration": 3.28
+    },
+    {
+      "text": "einmal zeigen, wie du eine dynamische",
+      "start": 2.8,
+      "duration": 3.2
+    },
+    {
+      "text": "Multiraumreinigung mit deinem",
+      "start": 4.68,
+      "duration": 3.44
+    },
+    {
+      "text": "Staubsaugroboter umsetzen kannst. Das",
+      "start": 6.0,
+      "duration": 4.16
+    },
+    {
+      "text": "ganze in Home Assistant, so dass du die",
+      "start": 8.12,
+      "duration": 3.96
+    },
+    {
+      "text": "Herstellerapp hoffentlich gar nicht mehr",
+      "start": 10.16,
+      "duration": 3.32
+    },
+    {
+      "text": "brauchst. Aber warum ist das jetzt was",
+      "start": 12.08,
+      "duration": 4.6
+    },
+    {
+      "text": "Besonderes und auch ein Vide? Na ja,",
+      "start": 13.48,
+      "duration": 6.12
+    },
+    {
+      "text": "also dynamische Raumreinigungen in Homes",
+      "start": 16.68,
+      "duration": 4.88
+    },
+    {
+      "text": "umzusetzen ist gar nicht so trivial, wie",
+      "start": 19.6,
+      "duration": 4.12
+    },
+    {
+      "text": "man meint, denn man braucht ja die",
+      "start": 21.56,
+      "duration": 5.24
+    },
+    {
+      "text": "Raumids und die Raumids für eine",
+      "start": 23.72,
+      "duration": 5.399
+    },
+    {
+      "text": "Raumreinigung, die übernimmt zumindest",
+      "start": 26.8,
+      "duration": 4.559
+    },
+    {
+      "text": "der Roborock über ein Array an Daten.",
+      "start": 29.119,
+      "duration": 4.6
+    },
+    {
+      "text": "Bis datu konnte ich also jeden Raum oder",
+      "start": 31.359,
+      "duration": 3.681
+    },
+    {
+      "text": "eine bestimmte",
+      "start": 33.719,
+      "duration": 3.921
+    },
+    {
+      "text": "Raumkombination fest und statisch immer",
+      "start": 35.04,
+      "duration": 5.08
+    },
+    {
+      "text": "mal wieder zur Reinigung anstoßen oder",
+      "start": 37.64,
+      "duration": 4.36
+    },
+    {
+      "text": "eben die ganze Wohnung reinigen. Es",
+      "start": 40.12,
+      "duration": 3.52
+    },
+    {
+      "text": "kommt aber immer mal wieder vor, dass",
+      "start": 42.0,
+      "duration": 4.039
+    },
+    {
+      "text": "wir hier entweder nur die Küche oder",
+      "start": 43.64,
+      "duration": 4.439
+    },
+    {
+      "text": "Wohnzimmer, Essbereich und Küche",
+      "start": 46.039,
+      "duration": 3.601
+    },
+    {
+      "text": "zusammensaugen möchten. Das heißt, das",
+      "start": 48.079,
+      "duration": 3.48
+    },
+    {
+      "text": "Endergebnis wird dann folgendermaßen",
+      "start": 49.64,
+      "duration": 3.96
+    },
+    {
+      "text": "aussehen. Du hast hier deine Räume, die",
+      "start": 51.559,
+      "duration": 5.361
+    },
+    {
+      "text": "du jeweils durchkonfigurieren kannst und",
+      "start": 53.6,
+      "duration": 4.52
+    },
+    {
+      "text": "dann kannst du dich noch entscheiden, ob",
+      "start": 56.92,
+      "duration": 3.56
+    },
+    {
+      "text": "der Staubsauger wischen oder saugen soll",
+      "start": 58.12,
+      "duration": 4.079
+    },
+    {
+      "text": "und dann schickst du ihn einfach los.",
+      "start": 60.48,
+      "duration": 3.28
+    },
+    {
+      "text": "Als kleine Disclaimer an dieser Stelle",
+      "start": 62.199,
+      "duration": 3.561
+    },
+    {
+      "text": "mal direkt, ich führe das Ganze mit",
+      "start": 63.76,
+      "duration": 5.32
+    },
+    {
+      "text": "meinem Roborock CO curve aus. Das heißt,",
+      "start": 65.76,
+      "duration": 5.399
+    },
+    {
+      "text": "beim anderen Hersteller könnte das Ganze",
+      "start": 69.08,
+      "duration": 4.12
+    },
+    {
+      "text": "dann etwas anders aussehen. Ich beziehe",
+      "start": 71.159,
+      "duration": 4.161
+    },
+    {
+      "text": "mich jetzt hier erstmal nur auf",
+      "start": 73.2,
+      "duration": 3.88
+    },
+    {
+      "text": "Roborock. Fangen wir mit den zwei",
+      "start": 75.32,
+      "duration": 4.479
+    },
+    {
+      "text": "grundsätzlichen Voraussetzungen an. Das",
+      "start": 77.08,
+      "duration": 4.8
+    },
+    {
+      "text": "sind einmal die Roborock App. Darin",
+      "start": 79.799,
+      "duration": 4.36
+    },
+    {
+      "text": "brauchst du deine Karte konfigurieren,",
+      "start": 81.88,
+      "duration": 4.199
+    },
+    {
+      "text": "dass du eben jeden einzelnen Raum, den",
+      "start": 84.159,
+      "duration": 4.121
+    },
+    {
+      "text": "du ansteuern möchtest, auch entsprechend",
+      "start": 86.079,
+      "duration": 4.841
+    },
+    {
+      "text": "anlegst. Wie das funktioniert, erklärt",
+      "start": 88.28,
+      "duration": 4.36
+    },
+    {
+      "text": "dir die Roborock App eigentlich schon",
+      "start": 90.92,
+      "duration": 4.159
+    },
+    {
+      "text": "sehr gut. Und du brauchst natürlich die",
+      "start": 92.64,
+      "duration": 4.68
+    },
+    {
+      "text": "Roborock Integration in Home Assistant",
+      "start": 95.079,
+      "duration": 4.201
+    },
+    {
+      "text": "und kannst damit dann den Roborock",
+      "start": 97.32,
+      "duration": 4.92
+    },
+    {
+      "text": "grundsätzlich steuern. Und da kommen wir",
+      "start": 99.28,
+      "duration": 4.92
+    },
+    {
+      "text": "dann eben zu der ersten Sache. Wir",
+      "start": 102.24,
+      "duration": 3.36
+    },
+    {
+      "text": "müssen jetzt die beiden Sachen einmal",
+      "start": 104.2,
+      "duration": 4.599
+    },
+    {
+      "text": "verknüpfen. Die angelegten Räume haben",
+      "start": 105.6,
+      "duration": 5.08
+    },
+    {
+      "text": "im Hintergrund vergebene IDs und die",
+      "start": 108.799,
+      "duration": 4.201
+    },
+    {
+      "text": "können wir per Aktion einmal abfragen.",
+      "start": 110.68,
+      "duration": 4.439
+    },
+    {
+      "text": "Das Ganze nennt sich dann",
+      "start": 113.0,
+      "duration": 4.799
+    },
+    {
+      "text": "Roborock Get Maps. Das heißt, auf der",
+      "start": 115.119,
+      "duration": 4.401
+    },
+    {
+      "text": "Entity des Staubsaugers kannst du einmal",
+      "start": 117.799,
+      "duration": 3.401
+    },
+    {
+      "text": "diesen Dienst ausführen über die",
+      "start": 119.52,
+      "duration": 3.48
+    },
+    {
+      "text": "Entwicklerwerkzeuge und bekommst dann",
+      "start": 121.2,
+      "duration": 5.279
+    },
+    {
+      "text": "als Antwort dann auch deine Raumids zu.",
+      "start": 123.0,
+      "duration": 5.08
+    },
+    {
+      "text": "Dann sehen wir hier, dass wir die",
+      "start": 126.479,
+      "duration": 3.161
+    },
+    {
+      "text": "einzelnen",
+      "start": 128.08,
+      "duration": 4.519
+    },
+    {
+      "text": "IDs vergeben haben und dahinter verbiegt",
+      "start": 129.64,
+      "duration": 5.879
+    },
+    {
+      "text": "sich dann der jeweilige Raum. Ich würde",
+      "start": 132.599,
+      "duration": 4.92
+    },
+    {
+      "text": "vorschlagen, du notierst dir dein",
+      "start": 135.519,
+      "duration": 4.161
+    },
+    {
+      "text": "Ergebnis hier einmal, denn diese Nummern",
+      "start": 137.519,
+      "duration": 4.281
+    },
+    {
+      "text": "und diese Zuordnung, die werden später",
+      "start": 139.68,
+      "duration": 3.6
+    },
+    {
+      "text": "noch mal ganz ganz wichtig. Jetzt haben",
+      "start": 141.8,
+      "duration": 3.6
+    },
+    {
+      "text": "wir zwar eine Raumliste, aber wir wollen",
+      "start": 143.28,
+      "duration": 4.4
+    },
+    {
+      "text": "natürlich auch eine Auswahl treffen. Das",
+      "start": 145.4,
+      "duration": 4.559
+    },
+    {
+      "text": "Ganze funktioniert in Home Assystem über",
+      "start": 147.68,
+      "duration": 4.96
+    },
+    {
+      "text": "Helfer. Das heißt, jeder einzelne Raum",
+      "start": 149.959,
+      "duration": 5.081
+    },
+    {
+      "text": "ist bei mir dann ein SwitchHelfer, also",
+      "start": 152.64,
+      "duration": 4.44
+    },
+    {
+      "text": "ein Schalter. Und hier gehen wir dann",
+      "start": 155.04,
+      "duration": 5.0
+    },
+    {
+      "text": "über die Geräte und Dienste zu unseren",
+      "start": 157.08,
+      "duration": 5.4
+    },
+    {
+      "text": "Helfern rüber. Und hier siehst du dann",
+      "start": 160.04,
+      "duration": 5.6
+    },
+    {
+      "text": "auch habe ich pro Raum jeweils einen",
+      "start": 162.48,
+      "duration": 5.44
+    },
+    {
+      "text": "Input Bullen, so heißt der technisch,",
+      "start": 165.64,
+      "duration": 4.16
+    },
+    {
+      "text": "Helfer angelegt. Das Ganze findest du",
+      "start": 167.92,
+      "duration": 3.16
+    },
+    {
+      "text": "unter Helfer",
+      "start": 169.8,
+      "duration": 4.519
+    },
+    {
+      "text": "erstellen, Schalter und hast dann hier",
+      "start": 171.08,
+      "duration": 4.68
+    },
+    {
+      "text": "entsprechend",
+      "start": 174.319,
+      "duration": 3.721
+    },
+    {
+      "text": "einen Raum. Als nächstes kommt ein",
+      "start": 175.76,
+      "duration": 3.64
+    },
+    {
+      "text": "optionaler Schritt, denn wir wollen",
+      "start": 178.04,
+      "duration": 2.72
+    },
+    {
+      "text": "natürlich jetzt auch noch sagen, soll",
+      "start": 179.4,
+      "duration": 2.839
+    },
+    {
+      "text": "der Staubsauger jetzt gerade wischen",
+      "start": 180.76,
+      "duration": 3.24
+    },
+    {
+      "text": "oder saugen? Das heißt, wir brauchen",
+      "start": 182.239,
+      "duration": 4.441
+    },
+    {
+      "text": "jetzt hier eine Auswahl und bei mir",
+      "start": 184.0,
+      "duration": 5.159
+    },
+    {
+      "text": "kommt das Ganze durch eine",
+      "start": 186.68,
+      "duration": 4.76
+    },
+    {
+      "text": "Tarifstruktur. Das heißt, ich habe in",
+      "start": 189.159,
+      "duration": 4.841
+    },
+    {
+      "text": "einem bisherigen Staubsaugroboter Video,",
+      "start": 191.44,
+      "duration": 5.12
+    },
+    {
+      "text": "was du oben verlinkt findest, schon",
+      "start": 194.0,
+      "duration": 4.84
+    },
+    {
+      "text": "hinterlegt, ob der Staubsauger gerade",
+      "start": 196.56,
+      "duration": 3.92
+    },
+    {
+      "text": "saugt oder wischt. Und das stelle ich",
+      "start": 198.84,
+      "duration": 4.56
+    },
+    {
+      "text": "entsprechend fest und erhöhe dann einen",
+      "start": 200.48,
+      "duration": 4.839
+    },
+    {
+      "text": "Zähler, der die Quadratmeterzahl für",
+      "start": 203.4,
+      "duration": 3.759
+    },
+    {
+      "text": "Saugen oder Wischen erhöht.",
+      "start": 205.319,
+      "duration": 5.361
+    },
+    {
+      "text": "Dadurch kommt schon eine Auswahl, eine",
+      "start": 207.159,
+      "duration": 5.561
+    },
+    {
+      "text": "Select Auswahl, ob saugen oder wischen",
+      "start": 210.68,
+      "duration": 4.0
+    },
+    {
+      "text": "angelegt wird. Du kannst das hier für",
+      "start": 212.72,
+      "duration": 4.239
+    },
+    {
+      "text": "dieses Video einfach über ein Input",
+      "start": 214.68,
+      "duration": 4.119
+    },
+    {
+      "text": "Select realisieren. Das zeige ich dir",
+      "start": 216.959,
+      "duration": 3.401
+    },
+    {
+      "text": "jetzt mal eben. Das heißt, wir gehen",
+      "start": 218.799,
+      "duration": 3.281
+    },
+    {
+      "text": "jetzt einmal hier wieder auf Helfer",
+      "start": 220.36,
+      "duration": 4.28
+    },
+    {
+      "text": "erstellen und schreiben hier einmal ein",
+      "start": 222.08,
+      "duration": 4.96
+    },
+    {
+      "text": "Select. Zu Deutsch heißt es Dropdown",
+      "start": 224.64,
+      "duration": 5.04
+    },
+    {
+      "text": "Menü, warum auch immer. Und wir gehen",
+      "start": 227.04,
+      "duration": 6.36
+    },
+    {
+      "text": "jetzt hier auf",
+      "start": 229.68,
+      "duration": 3.72
+    },
+    {
+      "text": "Reinigungsart und schreiben jetzt hier",
+      "start": 233.519,
+      "duration": 6.36
+    },
+    {
+      "text": "als erste Option saugen und als zweite",
+      "start": 235.64,
+      "duration": 10.12
+    },
+    {
+      "text": "Option dann wischen. Das ergibt dann die",
+      "start": 239.879,
+      "duration": 5.881
+    },
+    {
+      "text": "Reinigungsart mit den beiden Optionen",
+      "start": 245.959,
+      "duration": 4.0
+    },
+    {
+      "text": "saugen oder wischen. Das heißt, darüber",
+      "start": 248.2,
+      "duration": 3.319
+    },
+    {
+      "text": "können wir dann gleich steuern, ob der",
+      "start": 249.959,
+      "duration": 4.0
+    },
+    {
+      "text": "Staubsauger saugt oder wischt. Und das",
+      "start": 251.519,
+      "duration": 3.961
+    },
+    {
+      "text": "ganze läuft dann über ein Skript",
+      "start": 253.959,
+      "duration": 3.12
+    },
+    {
+      "text": "zusammen. Und ich würde sagen, das",
+      "start": 255.48,
+      "duration": 3.12
+    },
+    {
+      "text": "Skript ist dann auch die nächste",
+      "start": 257.079,
+      "duration": 3.081
+    },
+    {
+      "text": "Haltstelle in unserem Video. Und an",
+      "start": 258.6,
+      "duration": 3.039
+    },
+    {
+      "text": "dieser Stelle muss ich auch ein kleines",
+      "start": 260.16,
+      "duration": 4.0
+    },
+    {
+      "text": "Shoutout geben an den YouTube-Kanal My",
+      "start": 261.639,
+      "duration": 3.84
+    },
+    {
+      "text": "Smart Home. Das ist ein",
+      "start": 264.16,
+      "duration": 3.2
+    },
+    {
+      "text": "englischsprachiger Kanal und der hat",
+      "start": 265.479,
+      "duration": 3.921
+    },
+    {
+      "text": "auch schon ein Video dazu gemacht und",
+      "start": 267.36,
+      "duration": 3.279
+    },
+    {
+      "text": "bei dem habe ich mich tatsächlich auch",
+      "start": 269.4,
+      "duration": 3.76
+    },
+    {
+      "text": "ein bisschen orientiert. Allerdings habe",
+      "start": 270.639,
+      "duration": 4.041
+    },
+    {
+      "text": "ich dann die Saugen und Wischfunktion",
+      "start": 273.16,
+      "duration": 3.319
+    },
+    {
+      "text": "noch erweitert, da sie für mich am",
+      "start": 274.68,
+      "duration": 4.04
+    },
+    {
+      "text": "sinnvollsten erschien. Das referenzierte",
+      "start": 276.479,
+      "duration": 3.841
+    },
+    {
+      "text": "Video packe ich dir einmal in die",
+      "start": 278.72,
+      "duration": 3.16
+    },
+    {
+      "text": "Videobeschreibung, da kannst du auch das",
+      "start": 280.32,
+      "duration": 3.439
+    },
+    {
+      "text": "Original einmal sehen. Auf jeden Fall",
+      "start": 281.88,
+      "duration": 4.24
+    },
+    {
+      "text": "hat es mir schon mal sehr geholfen und",
+      "start": 283.759,
+      "duration": 3.921
+    },
+    {
+      "text": "auf jeden Fall in die richtige Richtung",
+      "start": 286.12,
+      "duration": 3.72
+    },
+    {
+      "text": "getreten. Und jetzt kommt der spaßige",
+      "start": 287.68,
+      "duration": 5.28
+    },
+    {
+      "text": "Teil, nämlich die Skripte bzw. ist es",
+      "start": 289.84,
+      "duration": 5.96
+    },
+    {
+      "text": "nur ein Skript, was wir jetzt ausführen,",
+      "start": 292.96,
+      "duration": 5.12
+    },
+    {
+      "text": "damit wir immer wieder eine dynamische",
+      "start": 295.8,
+      "duration": 3.76
+    },
+    {
+      "text": "Raumauswahl treffen können und den",
+      "start": 298.08,
+      "duration": 2.64
+    },
+    {
+      "text": "Staubsauger dann entsprechend",
+      "start": 299.56,
+      "duration": 4.079
+    },
+    {
+      "text": "losschicken können. Aber gucken wir mal.",
+      "start": 300.72,
+      "duration": 6.12
+    },
+    {
+      "text": "Das ist ein recht simples Script.",
+      "start": 303.639,
+      "duration": 4.921
+    },
+    {
+      "text": "Allerdings haben wir ein paar komplexere",
+      "start": 306.84,
+      "duration": 4.0
+    },
+    {
+      "text": "Bausteine da drin. Wir definieren als",
+      "start": 308.56,
+      "duration": 4.84
+    },
+    {
+      "text": "allererstes einmal die Variablen,",
+      "start": 310.84,
+      "duration": 5.32
+    },
+    {
+      "text": "nämlich die Room Configs. Das heißt, das",
+      "start": 313.4,
+      "duration": 5.96
+    },
+    {
+      "text": "sind Variablen, die Room Configs heißt",
+      "start": 316.16,
+      "duration": 5.879
+    },
+    {
+      "text": "und hier entsprechend dann unsere Liste",
+      "start": 319.36,
+      "duration": 5.119
+    },
+    {
+      "text": "von vorhin mal wieder zum Einsatz kommt.",
+      "start": 322.039,
+      "duration": 4.6
+    },
+    {
+      "text": "Und zwar verknüpfen wir jetzt hier rüber",
+      "start": 324.479,
+      "duration": 4.801
+    },
+    {
+      "text": "unsere Input Boolians mit den jeweiligen",
+      "start": 326.639,
+      "duration": 5.361
+    },
+    {
+      "text": "IDs, die der Staubsauger ja technisch",
+      "start": 329.28,
+      "duration": 5.0
+    },
+    {
+      "text": "benötigt, um in den jeweiligen Raum dann",
+      "start": 332.0,
+      "duration": 3.96
+    },
+    {
+      "text": "zu navigieren. Das heißt, du nimmst",
+      "start": 334.28,
+      "duration": 3.84
+    },
+    {
+      "text": "deine Liste und erweiterst die einmal",
+      "start": 335.96,
+      "duration": 5.72
+    },
+    {
+      "text": "entsprechend mit diesem Boolian Note in",
+      "start": 338.12,
+      "duration": 5.48
+    },
+    {
+      "text": "diesem Jammel. Das heißt, wir haben",
+      "start": 341.68,
+      "duration": 4.16
+    },
+    {
+      "text": "jetzt einmal den Namen Schlafzimmer,",
+      "start": 343.6,
+      "duration": 5.08
+    },
+    {
+      "text": "dann den Booli, der dazu passt und dann",
+      "start": 345.84,
+      "duration": 5.4
+    },
+    {
+      "text": "entsprechend die ID aus der vorhin",
+      "start": 348.68,
+      "duration": 4.84
+    },
+    {
+      "text": "abgefragten Liste. Das machst du einmal",
+      "start": 351.24,
+      "duration": 5.64
+    },
+    {
+      "text": "für jeden Raum. einmal hier achten auf",
+      "start": 353.52,
+      "duration": 5.519
+    },
+    {
+      "text": "die Einrückungen im Jammel und hast dann",
+      "start": 356.88,
+      "duration": 4.4
+    },
+    {
+      "text": "erstmal schon mal die erste Variable",
+      "start": 359.039,
+      "duration": 4.041
+    },
+    {
+      "text": "gefüttert. Dann müssen wir jetzt etwas",
+      "start": 361.28,
+      "duration": 3.88
+    },
+    {
+      "text": "füllen, womit der Staubsauger auch etwas",
+      "start": 363.08,
+      "duration": 6.0
+    },
+    {
+      "text": "anfangen kann, nämlich ein Selected",
+      "start": 365.16,
+      "duration": 6.039
+    },
+    {
+      "text": "Rooms müssen wir zusammenbauen. Das",
+      "start": 369.08,
+      "duration": 4.76
+    },
+    {
+      "text": "heißt, hier oben sagen wir, welche Räume",
+      "start": 371.199,
+      "duration": 4.961
+    },
+    {
+      "text": "gibt es generell und hier sagen wir,",
+      "start": 373.84,
+      "duration": 4.04
+    },
+    {
+      "text": "welche sind denn ausgewählt über die",
+      "start": 376.16,
+      "duration": 4.0
+    },
+    {
+      "text": "Input bullions, die wir ja eingeschaltet",
+      "start": 377.88,
+      "duration": 4.28
+    },
+    {
+      "text": "haben. Das heiß, wir legen jetzt erstmal",
+      "start": 380.16,
+      "duration": 4.68
+    },
+    {
+      "text": "die Variable selected Rooms an. und",
+      "start": 382.16,
+      "duration": 4.759
+    },
+    {
+      "text": "füllen die im Prinzip mit einem",
+      "start": 384.84,
+      "duration": 4.04
+    },
+    {
+      "text": "Namespace Array.",
+      "start": 386.919,
+      "duration": 4.041
+    },
+    {
+      "text": "Hier füllen wir dann in einer",
+      "start": 388.88,
+      "duration": 5.319
+    },
+    {
+      "text": "Vorschleife jeden einzelnen Raum, der",
+      "start": 390.96,
+      "duration": 6.519
+    },
+    {
+      "text": "denn eingeschaltet ist, nämlich ist",
+      "start": 394.199,
+      "duration": 7.44
+    },
+    {
+      "text": "State Room Boo on. Das heißt, ist die",
+      "start": 397.479,
+      "duration": 7.201
+    },
+    {
+      "text": "Auswahl getroffen worden durch uns und",
+      "start": 401.639,
+      "duration": 5.201
+    },
+    {
+      "text": "da entsprechend füllen wir dann die ID",
+      "start": 404.68,
+      "duration": 5.639
+    },
+    {
+      "text": "in dieses Array und packen dann hier in",
+      "start": 406.84,
+      "duration": 6.199
+    },
+    {
+      "text": "dieser Schleife ein Ende und geben dann",
+      "start": 410.319,
+      "duration": 5.32
+    },
+    {
+      "text": "zurück unseren Namespace mit den",
+      "start": 413.039,
+      "duration": 5.84
+    },
+    {
+      "text": "unterschiedlichen IDs, die dann über die",
+      "start": 415.639,
+      "duration": 5.68
+    },
+    {
+      "text": "Input Boolians ausgewählt wurden. Im",
+      "start": 418.879,
+      "duration": 5.081
+    },
+    {
+      "text": "nächsten Schritt überprüfe ich dann, ob",
+      "start": 421.319,
+      "duration": 5.201
+    },
+    {
+      "text": "wischen oder saugen ausgewählt ist. Ich",
+      "start": 423.96,
+      "duration": 6.519
+    },
+    {
+      "text": "habe jetzt hier ein if gemacht, wenn die",
+      "start": 426.52,
+      "duration": 6.079
+    },
+    {
+      "text": "Reinigungsart, in meinem Fall heißt sie",
+      "start": 430.479,
+      "duration": 4.521
+    },
+    {
+      "text": "dann jetzt Staubsauger Reinigung auf",
+      "start": 432.599,
+      "duration": 6.681
+    },
+    {
+      "text": "wischen steht, dann wähle bitte auch die",
+      "start": 435.0,
+      "duration": 6.759
+    },
+    {
+      "text": "Wischintensität medium und ansonsten",
+      "start": 439.28,
+      "duration": 5.72
+    },
+    {
+      "text": "geht es eben auf die Wischintensität",
+      "start": 441.759,
+      "duration": 5.521
+    },
+    {
+      "text": "off, damit der eben nur saugt. Und jetzt",
+      "start": 445.0,
+      "duration": 4.12
+    },
+    {
+      "text": "müssen wir dem Staubsauger noch sagen,",
+      "start": 447.28,
+      "duration": 4.759
+    },
+    {
+      "text": "das erwischen bzw. das er reinigen soll.",
+      "start": 449.12,
+      "duration": 5.16
+    },
+    {
+      "text": "Das Ganze läuft dann über den über die",
+      "start": 452.039,
+      "duration": 5.56
+    },
+    {
+      "text": "Aktion Staubsauger Befehl senden, also",
+      "start": 454.28,
+      "duration": 6.84
+    },
+    {
+      "text": "vaum Send Command auf die Entity deines",
+      "start": 457.599,
+      "duration": 5.561
+    },
+    {
+      "text": "Staubsaugers und hier ist der Befehl",
+      "start": 461.12,
+      "duration": 5.28
+    },
+    {
+      "text": "dann ein App Segment Clean und das",
+      "start": 463.16,
+      "duration": 5.599
+    },
+    {
+      "text": "verlangt tatsächlich dann die Segmente",
+      "start": 466.4,
+      "duration": 5.28
+    },
+    {
+      "text": "und das sind die unterschiedlichen IDs.",
+      "start": 468.759,
+      "duration": 4.681
+    },
+    {
+      "text": "Das heißt, wir haben jetzt hier die",
+      "start": 471.68,
+      "duration": 4.799
+    },
+    {
+      "text": "Segments und die übergeben wir mittels",
+      "start": 473.44,
+      "duration": 4.92
+    },
+    {
+      "text": "der Variable selected Rooms, die wir",
+      "start": 476.479,
+      "duration": 3.56
+    },
+    {
+      "text": "oben angelegt haben. In meinem",
+      "start": 478.36,
+      "duration": 4.2
+    },
+    {
+      "text": "speziellen Fall habe ich dann noch, wenn",
+      "start": 480.039,
+      "duration": 4.0
+    },
+    {
+      "text": "die Reinigung im Wohnzimmer",
+      "start": 482.56,
+      "duration": 4.16
+    },
+    {
+      "text": "eingeschaltet ist, dass das Sofa",
+      "start": 484.039,
+      "duration": 4.56
+    },
+    {
+      "text": "geschlossen wird. Wir haben ein Sofa mit",
+      "start": 486.72,
+      "duration": 4.439
+    },
+    {
+      "text": "einer variablen Liegefläche, daran habe",
+      "start": 488.599,
+      "duration": 4.841
+    },
+    {
+      "text": "ich einen ESB Home angeschlossen und",
+      "start": 491.159,
+      "duration": 4.32
+    },
+    {
+      "text": "wenn im Wohnzimmer gesaugt wird, fährt",
+      "start": 493.44,
+      "duration": 4.039
+    },
+    {
+      "text": "eben das Sofa auch ein. Damit ich die",
+      "start": 495.479,
+      "duration": 3.761
+    },
+    {
+      "text": "ganzen Raumschalter nicht wieder",
+      "start": 497.479,
+      "duration": 3.68
+    },
+    {
+      "text": "händisch zurücksetzen muss, mache ich",
+      "start": 499.24,
+      "duration": 4.0
+    },
+    {
+      "text": "das Ganze dann am Ende des Skriptes. Das",
+      "start": 501.159,
+      "duration": 4.921
+    },
+    {
+      "text": "heißt, wenn der Roborok einmal seine",
+      "start": 503.24,
+      "duration": 5.76
+    },
+    {
+      "text": "Reinigung abgeschlossen hat, ähm da",
+      "start": 506.08,
+      "duration": 5.079
+    },
+    {
+      "text": "gibt's einen Binary Sensor für, der",
+      "start": 509.0,
+      "duration": 3.479
+    },
+    {
+      "text": "wechselt von Innenbetrieb zu",
+      "start": 511.159,
+      "duration": 3.601
+    },
+    {
+      "text": "Außerbetrieb. Ich hatte es vorher mit",
+      "start": 512.479,
+      "duration": 5.161
+    },
+    {
+      "text": "Return to Dog gemacht. Allerdings äh",
+      "start": 514.76,
+      "duration": 5.719
+    },
+    {
+      "text": "wenn du wischt und hast hinterlegt, dass",
+      "start": 517.64,
+      "duration": 5.199
+    },
+    {
+      "text": "nach jedem Raum gewischt werden soll,",
+      "start": 520.479,
+      "duration": 4.241
+    },
+    {
+      "text": "bzw. also der Mob ausgewaschen werden",
+      "start": 522.839,
+      "duration": 4.281
+    },
+    {
+      "text": "soll, dann kann es sein, dass der Status",
+      "start": 524.72,
+      "duration": 4.6
+    },
+    {
+      "text": "auch zu Return to Dog wechselt und das",
+      "start": 527.12,
+      "duration": 4.04
+    },
+    {
+      "text": "heißt, die Raumreinigung ist dann an der",
+      "start": 529.32,
+      "duration": 4.0
+    },
+    {
+      "text": "Stelle auch beendet. Deshalb benutzt",
+      "start": 531.16,
+      "duration": 4.92
+    },
+    {
+      "text": "lieber den Reinigung ist aktiv Binary",
+      "start": 533.32,
+      "duration": 3.959
+    },
+    {
+      "text": "Sensor, das funktioniert auf jeden Fall",
+      "start": 536.08,
+      "duration": 3.199
+    },
+    {
+      "text": "besser. Und wenn das dann zugetroffen",
+      "start": 537.279,
+      "duration": 4.761
+    },
+    {
+      "text": "hat, dann setzen wir alle einzelnen",
+      "start": 539.279,
+      "duration": 5.641
+    },
+    {
+      "text": "Input Booli wieder auf aus, damit wir",
+      "start": 542.04,
+      "duration": 4.84
+    },
+    {
+      "text": "dann die nächste Reinigung natürlich",
+      "start": 544.92,
+      "duration": 5.96
+    },
+    {
+      "text": "wieder ganz ganz plan und gereinigt",
+      "start": 546.88,
+      "duration": 5.639
+    },
+    {
+      "text": "wieder steuern können. Aber das Ganze",
+      "start": 550.88,
+      "duration": 3.28
+    },
+    {
+      "text": "müssen wir natürlich auch steuern und",
+      "start": 552.519,
+      "duration": 3.961
+    },
+    {
+      "text": "das machen wir über ein Dashboard. Aber",
+      "start": 554.16,
+      "duration": 3.6
+    },
+    {
+      "text": "bevor es jetzt hier weitergeht, lass uns",
+      "start": 556.48,
+      "duration": 2.919
+    },
+    {
+      "text": "mal ganz kurz über diese Perspektive",
+      "start": 557.76,
+      "duration": 4.12
+    },
+    {
+      "text": "hier sprechen. Das ist ja meine Facecam,",
+      "start": 559.399,
+      "duration": 4.921
+    },
+    {
+      "text": "die du ja auch aus allen Screen Captures",
+      "start": 561.88,
+      "duration": 4.76
+    },
+    {
+      "text": "hier auf diesem Kanal kennst. Allerdings",
+      "start": 564.32,
+      "duration": 4.36
+    },
+    {
+      "text": "hat sich da die Kamera dahinter etwas",
+      "start": 566.64,
+      "duration": 3.639
+    },
+    {
+      "text": "verändert. Normalerweise steht ihr hier",
+      "start": 568.68,
+      "duration": 3.599
+    },
+    {
+      "text": "vor mir auf meinem iPhone. Ich nehme ja",
+      "start": 570.279,
+      "duration": 5.081
+    },
+    {
+      "text": "alles mit dem iPhone hier auf und sonst",
+      "start": 572.279,
+      "duration": 4.401
+    },
+    {
+      "text": "stelle ich euch immer so ein bisschen",
+      "start": 575.36,
+      "duration": 2.56
+    },
+    {
+      "text": "zur Seite, damit ich auch was sehen",
+      "start": 576.68,
+      "duration": 3.44
+    },
+    {
+      "text": "kann. Normalerweise steht ihr direkt vor",
+      "start": 577.92,
+      "duration": 4.159
+    },
+    {
+      "text": "meinem Bildschirm, was schon mal etwas",
+      "start": 580.12,
+      "duration": 4.399
+    },
+    {
+      "text": "unpraktikabel war. Also nun eine Kamera",
+      "start": 582.079,
+      "duration": 4.44
+    },
+    {
+      "text": "haben, die auch dauerhaft in meinem",
+      "start": 584.519,
+      "duration": 4.121
+    },
+    {
+      "text": "Setup integriert bleiben kann und ich",
+      "start": 586.519,
+      "duration": 4.161
+    },
+    {
+      "text": "nicht immer mein iPhone extra aufbauen",
+      "start": 588.64,
+      "duration": 3.8
+    },
+    {
+      "text": "muss, nur um mal eine Screen Capture",
+      "start": 590.68,
+      "duration": 3.12
+    },
+    {
+      "text": "Aufnahme zu machen. Ich wollte eine",
+      "start": 592.44,
+      "duration": 3.36
+    },
+    {
+      "text": "möglichst unauffällige Kamera, denn aus",
+      "start": 593.8,
+      "duration": 3.2
+    },
+    {
+      "text": "meinem Schreibtischvideo weißt du",
+      "start": 595.8,
+      "duration": 2.56
+    },
+    {
+      "text": "vielleicht, dass ich ein sehr cleanes",
+      "start": 597.0,
+      "duration": 3.48
+    },
+    {
+      "text": "Setup bevorzuge. Vor mir steht nichts",
+      "start": 598.36,
+      "duration": 4.52
+    },
+    {
+      "text": "anderes als ein Studiisplay und mein",
+      "start": 600.48,
+      "duration": 4.919
+    },
+    {
+      "text": "MacBook auf einer Monitorhalterung. Und",
+      "start": 602.88,
+      "duration": 4.44
+    },
+    {
+      "text": "zur Monitorhalterung habe ich auch noch",
+      "start": 605.399,
+      "duration": 3.601
+    },
+    {
+      "text": "eine Möglichkeit für diese Webcam",
+      "start": 607.32,
+      "duration": 3.639
+    },
+    {
+      "text": "gefunden und das zeige ich dir gleich",
+      "start": 609.0,
+      "duration": 3.959
+    },
+    {
+      "text": "mal kurz. Also habe ich nun die perfekte",
+      "start": 610.959,
+      "duration": 3.921
+    },
+    {
+      "text": "Lösung für mich gefunden, nämlich die",
+      "start": 612.959,
+      "duration": 5.241
+    },
+    {
+      "text": "OSPOT Mi 2. Das ist eine 4K Kamera, eine",
+      "start": 614.88,
+      "duration": 6.44
+    },
+    {
+      "text": "Webcam und die verwalt jetzt neben oder",
+      "start": 618.2,
+      "duration": 5.36
+    },
+    {
+      "text": "genauer gesagt zwischen meinen Displays",
+      "start": 621.32,
+      "duration": 4.04
+    },
+    {
+      "text": "und das ist auch der perfekte Ort, den",
+      "start": 623.56,
+      "duration": 3.88
+    },
+    {
+      "text": "ich da einfach noch mal mit 3D Druck",
+      "start": 625.36,
+      "duration": 3.76
+    },
+    {
+      "text": "erweitern konnte. Opspot kennst du",
+      "start": 627.44,
+      "duration": 3.04
+    },
+    {
+      "text": "wahrscheinlich eher durch die",
+      "start": 629.12,
+      "duration": 3.52
+    },
+    {
+      "text": "motoresteuerten Kameras, die erfreuen",
+      "start": 630.48,
+      "duration": 3.799
+    },
+    {
+      "text": "sich ja großer Beliebtheit bei vielen",
+      "start": 632.64,
+      "duration": 4.319
+    },
+    {
+      "text": "anderen Produktionen und das wä mir aber",
+      "start": 634.279,
+      "duration": 4.401
+    },
+    {
+      "text": "tatsächlich zu viel und zu aufregend",
+      "start": 636.959,
+      "duration": 3.801
+    },
+    {
+      "text": "hier im Setup gewesen, denn das sollte",
+      "start": 638.68,
+      "duration": 3.599
+    },
+    {
+      "text": "ja möglichst schlicht bleiben. Und hier",
+      "start": 640.76,
+      "duration": 3.0
+    },
+    {
+      "text": "geht auch an dieser Stelle ein großer",
+      "start": 642.279,
+      "duration": 4.0
+    },
+    {
+      "text": "Dank an Opspot raus, denn die haben mir",
+      "start": 643.76,
+      "duration": 4.24
+    },
+    {
+      "text": "diese Kamera zur Verfügung gestellt,",
+      "start": 646.279,
+      "duration": 3.881
+    },
+    {
+      "text": "dass ich sie mir anschaue und auch hier",
+      "start": 648.0,
+      "duration": 4.24
+    },
+    {
+      "text": "in meinem Setup verbleiben darf. Danke",
+      "start": 650.16,
+      "duration": 4.52
+    },
+    {
+      "text": "dafür. Da ich ja ein recht kurzer Typ",
+      "start": 652.24,
+      "duration": 5.44
+    },
+    {
+      "text": "bin, war die Perspektive auf dem Monitor",
+      "start": 654.68,
+      "duration": 4.68
+    },
+    {
+      "text": "befestigt tatsächlich nicht so ganz",
+      "start": 657.68,
+      "duration": 3.24
+    },
+    {
+      "text": "meins, denn da entsteht immer so eine",
+      "start": 659.36,
+      "duration": 3.44
+    },
+    {
+      "text": "kleine Vogelperspektive und ich habe",
+      "start": 660.92,
+      "duration": 4.2
+    },
+    {
+      "text": "euch lieber gerne auf Augenhöhe. Das",
+      "start": 662.8,
+      "duration": 4.92
+    },
+    {
+      "text": "beindert aber meistens, dass ihr so kurz",
+      "start": 665.12,
+      "duration": 5.279
+    },
+    {
+      "text": "vor dem Monitor steht und dafür habe ich",
+      "start": 667.72,
+      "duration": 3.96
+    },
+    {
+      "text": "jetzt eine Lösung gefunden, nämlich aus",
+      "start": 670.399,
+      "duration": 3.24
+    },
+    {
+      "text": "dem 3D-Ducker. Ich habe mir einfach",
+      "start": 671.68,
+      "duration": 4.599
+    },
+    {
+      "text": "einen weiteren Arm für meinen Monitorarm",
+      "start": 673.639,
+      "duration": 4.64
+    },
+    {
+      "text": "hier besorgt und den habe ich",
+      "start": 676.279,
+      "duration": 4.441
+    },
+    {
+      "text": "ausgedruckt auf Makerworld gefunden,",
+      "start": 678.279,
+      "duration": 5.24
+    },
+    {
+      "text": "gedruckt mit Neodym Magneten versorgt",
+      "start": 680.72,
+      "duration": 6.0
+    },
+    {
+      "text": "und darauf droht jetzt meine OPSPOT Mi",
+      "start": 683.519,
+      "duration": 5.241
+    },
+    {
+      "text": "2. Auch wenn die Kamera selber nicht",
+      "start": 686.72,
+      "duration": 3.6
+    },
+    {
+      "text": "viel größer ist als so ein AirPod",
+      "start": 688.76,
+      "duration": 3.519
+    },
+    {
+      "text": "Ladecase, habe ich jetzt die Möglichkeit",
+      "start": 690.32,
+      "duration": 3.84
+    },
+    {
+      "text": "mit diesem kleinen Ärmchen an meinem",
+      "start": 692.279,
+      "duration": 4.281
+    },
+    {
+      "text": "Monitorarm die Kamera einfach hinter dem",
+      "start": 694.16,
+      "duration": 4.4
+    },
+    {
+      "text": "Studiisplay verschwinden zu lassen,",
+      "start": 696.56,
+      "duration": 4.16
+    },
+    {
+      "text": "genauso wie mein Videolicht, das mich",
+      "start": 698.56,
+      "duration": 3.88
+    },
+    {
+      "text": "gerade beleuchtet. Und somit habe ich",
+      "start": 700.72,
+      "duration": 3.44
+    },
+    {
+      "text": "dann wieder die Möglichkeit ein sehr",
+      "start": 702.44,
+      "duration": 3.76
+    },
+    {
+      "text": "sehr clean Setup hier zu haben, denn das",
+      "start": 704.16,
+      "duration": 3.799
+    },
+    {
+      "text": "ist ja auch mein normales Homeoffice und",
+      "start": 706.2,
+      "duration": 3.96
+    },
+    {
+      "text": "nicht immer eine Videoproduktionsset.",
+      "start": 707.959,
+      "duration": 3.88
+    },
+    {
+      "text": "Und wir befinden uns jetzt hier wieder",
+      "start": 710.16,
+      "duration": 3.56
+    },
+    {
+      "text": "auf Augenhöhe und lass uns da mal kurz",
+      "start": 711.839,
+      "duration": 3.721
+    },
+    {
+      "text": "ein Blick drauf werfen. Blicken wir hier",
+      "start": 713.72,
+      "duration": 4.84
+    },
+    {
+      "text": "mal in die Totale der Opspot Mi 2, denn",
+      "start": 715.56,
+      "duration": 4.36
+    },
+    {
+      "text": "das ist ja wahrscheinlich das Bild, was",
+      "start": 718.56,
+      "duration": 4.519
+    },
+    {
+      "text": "du als Webcam User häufiger sehen wirst.",
+      "start": 719.92,
+      "duration": 5.32
+    },
+    {
+      "text": "Für mich ist das tatsächlich meine",
+      "start": 723.079,
+      "duration": 5.361
+    },
+    {
+      "text": "B-Kera für diese Art von Shots. Und da",
+      "start": 725.24,
+      "duration": 4.36
+    },
+    {
+      "text": "werden wir auf jeden Fall mal eben auf",
+      "start": 728.44,
+      "duration": 2.8
+    },
+    {
+      "text": "den Autofokus schauen, denn der ist",
+      "start": 729.6,
+      "duration": 4.16
+    },
+    {
+      "text": "tatsächlich sehr, sehr schnell und weiß",
+      "start": 731.24,
+      "duration": 4.76
+    },
+    {
+      "text": "auch wieder sehr sehr schnell",
+      "start": 733.76,
+      "duration": 3.72
+    },
+    {
+      "text": "zurückzufokussieren. Und das ist für",
+      "start": 736.0,
+      "duration": 3.0
+    },
+    {
+      "text": "mich natürlich sehr sehr praktisch, wenn",
+      "start": 737.48,
+      "duration": 4.08
+    },
+    {
+      "text": "wir mal ebeno Perspektivwechsel brauchen",
+      "start": 739.0,
+      "duration": 4.079
+    },
+    {
+      "text": "und ich dir gerne mal etwas zeigen",
+      "start": 741.56,
+      "duration": 2.959
+    },
+    {
+      "text": "möchte. Die Kamera unterstützt auch noch",
+      "start": 743.079,
+      "duration": 3.0
+    },
+    {
+      "text": "Gestensteuerung. Das heißt, ich kann",
+      "start": 744.519,
+      "duration": 3.081
+    },
+    {
+      "text": "euch jetzt hier mit dieser Geste auch",
+      "start": 746.079,
+      "duration": 4.361
+    },
+    {
+      "text": "noch mal näher an mich heranholen und",
+      "start": 747.6,
+      "duration": 4.72
+    },
+    {
+      "text": "auch mit der gleichen Geste auch wieder",
+      "start": 750.44,
+      "duration": 3.72
+    },
+    {
+      "text": "zurückschubsen. Das Ganze ist ein",
+      "start": 752.32,
+      "duration": 4.6
+    },
+    {
+      "text": "digitaler Zoom, also ein nicht optischer",
+      "start": 754.16,
+      "duration": 4.96
+    },
+    {
+      "text": "Zoom. Allerdings reicht das dank der 4K",
+      "start": 756.92,
+      "duration": 5.0
+    },
+    {
+      "text": "Auflösung für mal ebenso Heranzoom auf",
+      "start": 759.12,
+      "duration": 4.44
+    },
+    {
+      "text": "jeden Fall dicke. Für mich ist die",
+      "start": 761.92,
+      "duration": 3.8
+    },
+    {
+      "text": "Offsport Mi 2 genau das, was ich haben",
+      "start": 763.56,
+      "duration": 4.12
+    },
+    {
+      "text": "wollte, nämlich eine Kamera, die sich",
+      "start": 765.72,
+      "duration": 4.28
+    },
+    {
+      "text": "unauffällig in mein System integriert",
+      "start": 767.68,
+      "duration": 4.519
+    },
+    {
+      "text": "und trotzdem noch eine gute Qualität mit",
+      "start": 770.0,
+      "duration": 4.279
+    },
+    {
+      "text": "sich bringt und fest in meinem Setup",
+      "start": 772.199,
+      "duration": 3.721
+    },
+    {
+      "text": "integriert ist, sodass ich auch mal",
+      "start": 774.279,
+      "duration": 4.081
+    },
+    {
+      "text": "ebenso ein Video aufnehmen kann. Vielen",
+      "start": 775.92,
+      "duration": 3.68
+    },
+    {
+      "text": "Dank noch mal an Opspot für das",
+      "start": 778.36,
+      "duration": 3.12
+    },
+    {
+      "text": "Bereitschaden dieser Kamera und wenn dir",
+      "start": 779.6,
+      "duration": 3.799
+    },
+    {
+      "text": "die Mi 2 gefallen hat, dann schau doch",
+      "start": 781.48,
+      "duration": 3.76
+    },
+    {
+      "text": "mal, ob sie auch was für dich ist. Ich",
+      "start": 783.399,
+      "duration": 3.481
+    },
+    {
+      "text": "habe jetzt genug der Kameras. Lass uns",
+      "start": 785.24,
+      "duration": 4.2
+    },
+    {
+      "text": "jetzt mal zurück zu Home Assystem gehen.",
+      "start": 786.88,
+      "duration": 4.68
+    },
+    {
+      "text": "Ich hoffe übrigens dir gefällt nicht nur",
+      "start": 789.44,
+      "duration": 4.12
+    },
+    {
+      "text": "die neue Kameraperspektive, sondern auch",
+      "start": 791.56,
+      "duration": 4.76
+    },
+    {
+      "text": "der neue Videohintergrund. Ich habe hier",
+      "start": 793.56,
+      "duration": 4.32
+    },
+    {
+      "text": "mal meine Akustikpanele ein bisschen",
+      "start": 796.32,
+      "duration": 4.28
+    },
+    {
+      "text": "frisch gemacht. Wenn du solche",
+      "start": 797.88,
+      "duration": 4.68
+    },
+    {
+      "text": "Renovierungsprojekte auch noch sehen",
+      "start": 800.6,
+      "duration": 3.32
+    },
+    {
+      "text": "möchtest, dann folg mir doch gerne auf",
+      "start": 802.56,
+      "duration": 2.68
+    },
+    {
+      "text": "Instagram, denn da begleite ich das",
+      "start": 803.92,
+      "duration": 3.44
+    },
+    {
+      "text": "Ganze ebenfalls. Und da sind wir jetzt",
+      "start": 805.24,
+      "duration": 4.64
+    },
+    {
+      "text": "am Dashboard angelangt und hier findest",
+      "start": 807.36,
+      "duration": 5.52
+    },
+    {
+      "text": "du jetzt ein paar Dinge, die tatsächlich",
+      "start": 809.88,
+      "duration": 4.68
+    },
+    {
+      "text": "äh für mich wieder relevant sind,",
+      "start": 812.88,
+      "duration": 4.6
+    },
+    {
+      "text": "nämlich, dass wir das Hundebett auch mal",
+      "start": 814.56,
+      "duration": 4.48
+    },
+    {
+      "text": "hände schreinigen wollen. Aber",
+      "start": 817.48,
+      "duration": 4.08
+    },
+    {
+      "text": "grundsätzlich zu dem Script, das ist",
+      "start": 819.04,
+      "duration": 5.12
+    },
+    {
+      "text": "diese gesamte Konfiguration hier. Das",
+      "start": 821.56,
+      "duration": 4.279
+    },
+    {
+      "text": "heißt, das sind die jeweiligen Input",
+      "start": 824.16,
+      "duration": 5.0
+    },
+    {
+      "text": "Boolians. Hier ist der Select. für",
+      "start": 825.839,
+      "duration": 6.201
+    },
+    {
+      "text": "saugen oder wischen. Und hierüber",
+      "start": 829.16,
+      "duration": 4.4
+    },
+    {
+      "text": "starten wir dann das Skript. Aber das",
+      "start": 832.04,
+      "duration": 3.479
+    },
+    {
+      "text": "ist eine Teilcart. Da müssen wir mal",
+      "start": 833.56,
+      "duration": 4.0
+    },
+    {
+      "text": "eben gucken. Das heißt, wir gehen jetzt",
+      "start": 835.519,
+      "duration": 4.961
+    },
+    {
+      "text": "einmal hier in so einen Abschnitt. Da",
+      "start": 837.56,
+      "duration": 4.839
+    },
+    {
+      "text": "habe ich jetzt einen Titel vergeben. Der",
+      "start": 840.48,
+      "duration": 3.68
+    },
+    {
+      "text": "ist aber natürlich auch wieder komplett",
+      "start": 842.399,
+      "duration": 3.641
+    },
+    {
+      "text": "nach deinem Belangen. Und je nach Gusto",
+      "start": 844.16,
+      "duration": 2.84
+    },
+    {
+      "text": "kannst du hier natürlich was",
+      "start": 846.04,
+      "duration": 2.719
+    },
+    {
+      "text": "hinschreiben. Die Reihenfolge ist",
+      "start": 847.0,
+      "duration": 5.04
+    },
+    {
+      "text": "natürlich auch stark nach dir gerichtet.",
+      "start": 848.759,
+      "duration": 4.921
+    },
+    {
+      "text": "Und hier kannst du dann eben sagen, ich",
+      "start": 852.04,
+      "duration": 4.96
+    },
+    {
+      "text": "möchte eine Kachelkarte mit der Entity",
+      "start": 853.68,
+      "duration": 4.959
+    },
+    {
+      "text": "Wohnzimmerreinigung. Also, da kommt dann",
+      "start": 857.0,
+      "duration": 3.839
+    },
+    {
+      "text": "der Input Boolian rein. Du kannst ein",
+      "start": 858.639,
+      "duration": 4.041
+    },
+    {
+      "text": "Namen vergeben oder was noch sehr",
+      "start": 860.839,
+      "duration": 4.281
+    },
+    {
+      "text": "passend ist, ein passendes Symbol und",
+      "start": 862.68,
+      "duration": 5.159
+    },
+    {
+      "text": "gehst dann quasi hier einmal ganz normal",
+      "start": 865.12,
+      "duration": 4.839
+    },
+    {
+      "text": "in den Umschalten und kannst dir dann",
+      "start": 867.839,
+      "duration": 5.601
+    },
+    {
+      "text": "hier deine jeweiligen Räume einmal",
+      "start": 869.959,
+      "duration": 5.761
+    },
+    {
+      "text": "durchkonfigurieren und dann wird das",
+      "start": 873.44,
+      "duration": 5.72
+    },
+    {
+      "text": "Script eben entsprechend angewendet. Wir",
+      "start": 875.72,
+      "duration": 4.6
+    },
+    {
+      "text": "sagen jetzt noch, dass wir wischen",
+      "start": 879.16,
+      "duration": 3.239
+    },
+    {
+      "text": "wollen und würden jetzt hier über",
+      "start": 880.32,
+      "duration": 4.92
+    },
+    {
+      "text": "Reinigung starten auf das Scripten, aber",
+      "start": 882.399,
+      "duration": 4.081
+    },
+    {
+      "text": "das funktioniert natürlich nicht mal",
+      "start": 885.24,
+      "duration": 3.92
+    },
+    {
+      "text": "eben so. Hier brauchen wir wieder eine",
+      "start": 886.48,
+      "duration": 6.359
+    },
+    {
+      "text": "Karelkarte, die bekommt die Entität",
+      "start": 889.16,
+      "duration": 6.239
+    },
+    {
+      "text": "Raumreinigung. Das ist ein Script, da",
+      "start": 892.839,
+      "duration": 3.68
+    },
+    {
+      "text": "gucken wir uns am besten mal eben das",
+      "start": 895.399,
+      "duration": 3.281
+    },
+    {
+      "text": "Jammel an. Und zwar ist das eine",
+      "start": 896.519,
+      "duration": 5.041
+    },
+    {
+      "text": "Teilcard mit der Entity",
+      "start": 898.68,
+      "duration": 4.76
+    },
+    {
+      "text": "Scriptereimreunigung, also das Script,",
+      "start": 901.56,
+      "duration": 4.079
+    },
+    {
+      "text": "was wir vorhin angelegt haben und können",
+      "start": 903.44,
+      "duration": 4.079
+    },
+    {
+      "text": "jetzt hier sagen, ich möchte bei der Tab",
+      "start": 905.639,
+      "duration": 5.361
+    },
+    {
+      "text": "Action bitte einmal das Scripten. Das",
+      "start": 907.519,
+      "duration": 4.76
+    },
+    {
+      "text": "habe ich jetzt hier, damit wir keine",
+      "start": 911.0,
+      "duration": 3.36
+    },
+    {
+      "text": "Fehlbedienung haben, einfach komplett",
+      "start": 912.279,
+      "duration": 4.641
+    },
+    {
+      "text": "auf jeder Aktion einmal hinterlegt,",
+      "start": 914.36,
+      "duration": 4.76
+    },
+    {
+      "text": "damit wir hier direkt starten können. Es",
+      "start": 916.92,
+      "duration": 4.719
+    },
+    {
+      "text": "ist so ein Dashboard zwar schön und gut,",
+      "start": 919.12,
+      "duration": 3.8
+    },
+    {
+      "text": "allerdings ist das jetzt nicht ganz",
+      "start": 921.639,
+      "duration": 3.32
+    },
+    {
+      "text": "barrierefrei bzw. auch nicht super",
+      "start": 922.92,
+      "duration": 3.2
+    },
+    {
+      "text": "schnell. Ich müsste jetzt mein Handy",
+      "start": 924.959,
+      "duration": 3.68
+    },
+    {
+      "text": "zücken, um jetzt die Küche saugen zu",
+      "start": 926.12,
+      "duration": 5.519
+    },
+    {
+      "text": "lassen. Ich habe da jetzt in der Küche",
+      "start": 928.639,
+      "duration": 5.161
+    },
+    {
+      "text": "für unseren Wohn und Essbereich und die",
+      "start": 931.639,
+      "duration": 4.56
+    },
+    {
+      "text": "Küche, weil das so die Hauptorte sind,",
+      "start": 933.8,
+      "duration": 4.519
+    },
+    {
+      "text": "in den wir so eine Raumreinigung auch",
+      "start": 936.199,
+      "duration": 3.721
+    },
+    {
+      "text": "losstarten wollen, habe ich einen",
+      "start": 938.319,
+      "duration": 4.361
+    },
+    {
+      "text": "kleinen Taster installiert. Das ist der",
+      "start": 939.92,
+      "duration": 5.399
+    },
+    {
+      "text": "Smattex Met Button. Das heißt, der hat",
+      "start": 942.68,
+      "duration": 5.959
+    },
+    {
+      "text": "eine kleine Holzfräsung und da ist auch",
+      "start": 945.319,
+      "duration": 6.041
+    },
+    {
+      "text": "ein Symbol reingelasert und darüber",
+      "start": 948.639,
+      "duration": 4.921
+    },
+    {
+      "text": "kannst du dann eben bzw. mache ich das",
+      "start": 951.36,
+      "duration": 5.719
+    },
+    {
+      "text": "so. ähm die drei Räume auswählen. Kann",
+      "start": 953.56,
+      "duration": 4.88
+    },
+    {
+      "text": "dann sagen, ich möchte jetzt eben das",
+      "start": 957.079,
+      "duration": 3.081
+    },
+    {
+      "text": "Esszimmer oder nur die Küche oder",
+      "start": 958.44,
+      "duration": 3.959
+    },
+    {
+      "text": "Esszimmer und Küche einmal auswählen.",
+      "start": 960.16,
+      "duration": 3.039
+    },
+    {
+      "text": "Das heiß, ich habe dann auf die",
+      "start": 962.399,
+      "duration": 3.841
+    },
+    {
+      "text": "Tastendrücke dann entsprechend die Input",
+      "start": 963.199,
+      "duration": 5.161
+    },
+    {
+      "text": "Bullens drauf gelegt und auf der rechts",
+      "start": 966.24,
+      "duration": 3.68
+    },
+    {
+      "text": "unten Taste ist dann eben das",
+      "start": 968.36,
+      "duration": 4.12
+    },
+    {
+      "text": "Skriptinigung starten und dadurch habe",
+      "start": 969.92,
+      "duration": 4.24
+    },
+    {
+      "text": "ich dann eben einen schnellen Weg, kann",
+      "start": 972.48,
+      "duration": 3.08
+    },
+    {
+      "text": "man eben beim Kücheverlassen drauf",
+      "start": 974.16,
+      "duration": 4.0
+    },
+    {
+      "text": "drücken und hat dann entsprechend einen",
+      "start": 975.56,
+      "duration": 4.959
+    },
+    {
+      "text": "sehr sehr einfachen Weg, um eine",
+      "start": 978.16,
+      "duration": 4.52
+    },
+    {
+      "text": "Raumreinigung loszutreten. Auf dem",
+      "start": 980.519,
+      "duration": 4.521
+    },
+    {
+      "text": "anderen Ende der Wohnung habe ich ein NS",
+      "start": 982.68,
+      "duration": 4.639
+    },
+    {
+      "text": "Panel und habe dann hier eine Seite",
+      "start": 985.04,
+      "duration": 4.239
+    },
+    {
+      "text": "angelegt, wo ich auch die Input bullens",
+      "start": 987.319,
+      "duration": 3.64
+    },
+    {
+      "text": "einmal drauf gelegt habe, damit ich z.B.",
+      "start": 989.279,
+      "duration": 3.081
+    },
+    {
+      "text": "mal eben das Schlafzimmer oder das",
+      "start": 990.959,
+      "duration": 3.921
+    },
+    {
+      "text": "Kinderzimmer oder beide eben auswählen",
+      "start": 992.36,
+      "duration": 4.36
+    },
+    {
+      "text": "kann. Das heißt, das ist relativ",
+      "start": 994.88,
+      "duration": 4.56
+    },
+    {
+      "text": "einfach. Du lässt die Symbole dann",
+      "start": 996.72,
+      "duration": 4.359
+    },
+    {
+      "text": "einblenden und kannst dann eben eine",
+      "start": 999.44,
+      "duration": 3.6
+    },
+    {
+      "text": "Auswahl treffen. Das sind so haptische",
+      "start": 1001.079,
+      "duration": 4.32
+    },
+    {
+      "text": "Wege ohne nach dem Handy zu suchen, weil",
+      "start": 1003.04,
+      "duration": 4.12
+    },
+    {
+      "text": "das Handy tatsächlich mal immer irgendwo",
+      "start": 1005.399,
+      "duration": 4.56
+    },
+    {
+      "text": "liegt. ähm wo ich tatsächlich noch",
+      "start": 1007.16,
+      "duration": 4.88
+    },
+    {
+      "text": "keinen Weg aktuell gefunden habe, aber",
+      "start": 1009.959,
+      "duration": 4.56
+    },
+    {
+      "text": "da wird wahrscheinlich Meta jetzt ähm",
+      "start": 1012.04,
+      "duration": 4.4
+    },
+    {
+      "text": "über die Integration meines Roborock",
+      "start": 1014.519,
+      "duration": 3.521
+    },
+    {
+      "text": "Curves ein bisschen besser",
+      "start": 1016.44,
+      "duration": 3.24
+    },
+    {
+      "text": "funktionieren. Ich habe keinen Weg",
+      "start": 1018.04,
+      "duration": 3.599
+    },
+    {
+      "text": "gefunden, auch einen dynamischen",
+      "start": 1019.68,
+      "duration": 4.68
+    },
+    {
+      "text": "Sprachbefehl äh hin die",
+      "start": 1021.639,
+      "duration": 4.4
+    },
+    {
+      "text": "mehrfachraumreinigung zu machen. Das",
+      "start": 1024.36,
+      "duration": 3.24
+    },
+    {
+      "text": "heißt, ich könnte jetzt zwar eine",
+      "start": 1026.039,
+      "duration": 3.721
+    },
+    {
+      "text": "mehrfachauswahl über einen Kurzbefehl",
+      "start": 1027.6,
+      "duration": 4.68
+    },
+    {
+      "text": "über Siri zu mir kommen lassen, aber das",
+      "start": 1029.76,
+      "duration": 3.88
+    },
+    {
+      "text": "habe ich jetzt erstmal überworfen, weil",
+      "start": 1032.28,
+      "duration": 3.519
+    },
+    {
+      "text": "die Siri aktuell sowieso ein bisschen",
+      "start": 1033.64,
+      "duration": 4.199
+    },
+    {
+      "text": "zickig ist. Ich hoffe, du bist noch dran",
+      "start": 1035.799,
+      "duration": 3.321
+    },
+    {
+      "text": "geblieben und dir hat das Video",
+      "start": 1037.839,
+      "duration": 4.36
+    },
+    {
+      "text": "gefallen. Ich hoffe, mein Schuh, der mir",
+      "start": 1039.12,
+      "duration": 4.959
+    },
+    {
+      "text": "mit der Raumreinigung gedrückt hat, den",
+      "start": 1042.199,
+      "duration": 3.401
+    },
+    {
+      "text": "konnte ich dir jetzt auch etwas lösen",
+      "start": 1044.079,
+      "duration": 4.161
+    },
+    {
+      "text": "und bequemer machen. Wenn du wie gesagt",
+      "start": 1045.6,
+      "duration": 4.28
+    },
+    {
+      "text": "Lust hast, mir noch nebenbei ein",
+      "start": 1048.24,
+      "duration": 3.52
+    },
+    {
+      "text": "bisschen Gesellschaft zu leisten, dann",
+      "start": 1049.88,
+      "duration": 3.799
+    },
+    {
+      "text": "folge mir sehr gerne auf TikTok und auf",
+      "start": 1051.76,
+      "duration": 4.039
+    },
+    {
+      "text": "Instagram. Da kannst du solche",
+      "start": 1053.679,
+      "duration": 3.721
+    },
+    {
+      "text": "Renovierungsprojekte, wie wir jetzt hier",
+      "start": 1055.799,
+      "duration": 4.321
+    },
+    {
+      "text": "gemacht haben, gerne nachverfolgen. Du",
+      "start": 1057.4,
+      "duration": 4.76
+    },
+    {
+      "text": "findest mich auf Instagram und TikTok",
+      "start": 1060.12,
+      "duration": 4.04
+    },
+    {
+      "text": "auch unter Flotomation. Vielen Dank fürs",
+      "start": 1062.16,
+      "duration": 6.08
+    },
+    {
+      "text": "Zuschauen. Bis zum nächsten Video.",
+      "start": 1064.16,
+      "duration": 4.08
+    }
+  ]
+}

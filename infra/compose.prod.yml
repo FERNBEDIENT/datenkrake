@@ -1,0 +1,221 @@
+name: datenkrake
+
+x-app: &app
+  build:
+    context: ..
+    dockerfile: Dockerfile
+  image: datenkrake-app:local
+  restart: unless-stopped
+  env_file:
+    - ../.env
+  environment:
+    NODE_ENV: production
+    DATABASE_URL: postgres://datenkrake:${POSTGRES_PASSWORD:?must-set}@postgres:5432/datenkrake
+    REDIS_URL: redis://redis:6379
+    THUMB_DIR: /data/thumbs
+    API_INTERNAL_URL: http://api:3011
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_started
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: datenkrake
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?must-set}
+      POSTGRES_DB: datenkrake
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datenkrake"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["pnpm", "--filter", "@datenkrake/db", "migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    command: ["pnpm", "--filter", "@datenkrake/api", "exec", "tsx", "src/main.ts"]
+    ports:
+      - "127.0.0.1:3011:3011"
+    volumes:
+      - thumbs:/data/thumbs
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["pnpm", "--filter", "@datenkrake/worker", "exec", "tsx", "src/main.ts"]
+    # Bound the worker generously so a runaway can't eat the whole box, but high
+    # enough for the periodic map recompute (commenter + keyword maps) to fit.
+    mem_limit: 4g
+    volumes:
+      - thumbs:/data/thumbs
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # One-shot: backfill exact publish/upload timestamps for videos missing them.
+  # Not started by `up`; run on demand:
+  #   docker compose -f infra/compose.prod.yml --env-file .env run --rm backfill-upload-times
+  backfill-upload-times:
+    <<: *app
+    restart: "no"
+    profiles: ["tools"]
+    command: ["pnpm", "--filter", "@datenkrake/worker", "exec", "tsx", "src/backfill-upload-times.ts"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # One-shot: force-recompute the channel + commenter network caches now.
+  #   docker compose -f infra/compose.prod.yml --env-file .env run --rm recompute-network
+  recompute-network:
+    <<: *app
+    restart: "no"
+    profiles: ["tools"]
+    command: ["pnpm", "--filter", "@datenkrake/worker", "exec", "tsx", "src/recompute-network.ts"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # One-shot: backfill thumbnail image features. COLOR_ONLY=1 for the fast colour pass.
+  #   docker compose -f infra/compose.prod.yml --env-file .env run --rm -e COLOR_ONLY=1 backfill-thumb-images
+  backfill-thumb-images:
+    <<: *app
+    restart: "no"
+    profiles: ["tools"]
+    command: ["pnpm", "--filter", "@datenkrake/worker", "exec", "tsx", "src/backfill-thumb-images.ts"]
+    volumes:
+      - thumbs:/data/thumbs
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # One-shot: recompute only the keyword map in isolation (low peak memory).
+  #   docker compose -f infra/compose.prod.yml --env-file .env run --rm recompute-keywords
+  recompute-keywords:
+    <<: *app
+    restart: "no"
+    profiles: ["tools"]
+    command: ["pnpm", "--filter", "@datenkrake/worker", "exec", "tsx", "src/recompute-keywords.ts"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    <<: *app
+    command: ["pnpm", "--filter", "@datenkrake/web", "start"]
+    environment:
+      NODE_ENV: production
+      API_INTERNAL_URL: http://api:3011
+    ports:
+      - "127.0.0.1:3010:3010"
+    depends_on:
+      - api
+
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=90d"
+      - "--web.external-url=https://prometheus.datenkrake.gastspiel.rath.li"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus:/prometheus
+    ports:
+      - "127.0.0.1:9091:9090"
+    depends_on:
+      - api
+
+  # Keycloak-backed SSO for the dashboard. nginx (on the host) calls /oauth2/auth
+  # as an auth_request subrequest; unauthenticated users get bounced to Keycloak.
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.7.1
+    restart: unless-stopped
+    environment:
+      OAUTH2_PROXY_PROVIDER: keycloak-oidc
+      OAUTH2_PROXY_OIDC_ISSUER_URL: https://identitaet.rathblume.de/realms/datenkrake
+      OAUTH2_PROXY_CLIENT_ID: datenkrake
+      OAUTH2_PROXY_CLIENT_SECRET: ${OAUTH2_CLIENT_SECRET:?must-set}
+      OAUTH2_PROXY_COOKIE_SECRET: ${OAUTH2_COOKIE_SECRET:?must-set}
+      OAUTH2_PROXY_REDIRECT_URL: https://datenkrake.gastspiel.rath.li/oauth2/callback
+      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      OAUTH2_PROXY_SET_XAUTHREQUEST: "true"
+      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
+      OAUTH2_PROXY_CODE_CHALLENGE_METHOD: S256
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_COOKIE_SECURE: "true"
+      OAUTH2_PROXY_COOKIE_DOMAINS: datenkrake.gastspiel.rath.li
+      OAUTH2_PROXY_WHITELIST_DOMAINS: datenkrake.gastspiel.rath.li
+      OAUTH2_PROXY_UPSTREAMS: static://202
+      # Server-side sessions in Redis: the Keycloak tokens are too big for a 4kb
+      # cookie, so keep only a small ticket in the cookie and the rest in Redis.
+      OAUTH2_PROXY_SESSION_STORE_TYPE: redis
+      OAUTH2_PROXY_REDIS_CONNECTION_URL: redis://redis:6379/2
+    depends_on:
+      redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:4180:4180"
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASS:?must-set}
+      GF_SERVER_ROOT_URL: https://grafana.datenkrake.gastspiel.rath.li
+      GF_SERVER_DOMAIN: grafana.datenkrake.gastspiel.rath.li
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_INSTALL_PLUGINS: ""
+      GRAFANA_PG_PASS: ${GRAFANA_PG_PASS:?must-set}
+      # --- Keycloak SSO (datenkrake realm). Local admin login stays as break-glass. ---
+      GF_AUTH_GENERIC_OAUTH_ENABLED: "true"
+      GF_AUTH_GENERIC_OAUTH_NAME: Keycloak
+      GF_AUTH_GENERIC_OAUTH_CLIENT_ID: grafana
+      GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: ${GRAFANA_OIDC_SECRET:?must-set}
+      GF_AUTH_GENERIC_OAUTH_SCOPES: "openid email profile"
+      GF_AUTH_GENERIC_OAUTH_AUTH_URL: https://identitaet.rathblume.de/realms/datenkrake/protocol/openid-connect/auth
+      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://identitaet.rathblume.de/realms/datenkrake/protocol/openid-connect/token
+      GF_AUTH_GENERIC_OAUTH_API_URL: https://identitaet.rathblume.de/realms/datenkrake/protocol/openid-connect/userinfo
+      GF_AUTH_GENERIC_OAUTH_LOGIN_ATTRIBUTE_PATH: preferred_username
+      GF_AUTH_GENERIC_OAUTH_EMAIL_ATTRIBUTE_PATH: email
+      GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: "contains(roles[*], 'grafana-admin') && 'Admin' || 'Viewer'"
+      GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP: "true"
+      GF_AUTH_GENERIC_OAUTH_USE_PKCE: "true"
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3013:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  pg:
+  thumbs:
+  prometheus:
+  grafana:

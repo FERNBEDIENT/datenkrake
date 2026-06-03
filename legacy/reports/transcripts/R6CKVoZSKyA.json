@@ -1,0 +1,1061 @@
+{
+  "video_id": "R6CKVoZSKyA",
+  "title": "Das sind die neuen UniFi Produkte 2026 | Preview auf der UniFi World Conference 2026 in München",
+  "url": "https://www.youtube.com/watch?v=R6CKVoZSKyA",
+  "upload_date": null,
+  "duration": 372.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hallo und herzlich willkommen hier auf",
+      "start": 0.04,
+      "duration": 4.12
+    },
+    {
+      "text": "der Unify World Konferenz 2026 in",
+      "start": 1.48,
+      "duration": 4.44
+    },
+    {
+      "text": "München. Wir sind hier im Showpalast und",
+      "start": 4.16,
+      "duration": 3.44
+    },
+    {
+      "text": "Unify zeigt hier wieder den neuen heißen",
+      "start": 5.92,
+      "duration": 3.92
+    },
+    {
+      "text": "Scheiß. Drin startet gleich die Keyote",
+      "start": 7.6,
+      "duration": 3.919
+    },
+    {
+      "text": "und da wird natürlich einiges verraten,",
+      "start": 9.84,
+      "duration": 3.28
+    },
+    {
+      "text": "was wir euch leider nicht zeigen dürfen,",
+      "start": 11.519,
+      "duration": 2.561
+    },
+    {
+      "text": "aber hier in dieser kleinen",
+      "start": 13.12,
+      "duration": 2.36
+    },
+    {
+      "text": "Ausstellungsfläche gibt's so ein paar",
+      "start": 14.08,
+      "duration": 2.76
+    },
+    {
+      "text": "kleine heiße News und die schauen wir",
+      "start": 15.48,
+      "duration": 4.68
+    },
+    {
+      "text": "uns jetzt mal an.",
+      "start": 16.84,
+      "duration": 3.32
+    },
+    {
+      "text": "[musik] Hier haben wir noch ein sehr",
+      "start": 23.58,
+      "duration": 2.26
+    },
+    {
+      "text": "spannendes Produkt, was noch nicht auf",
+      "start": 24.68,
+      "duration": 2.359
+    },
+    {
+      "text": "dem Markt ist. Und zwar haben wir ja",
+      "start": 25.84,
+      "duration": 3.199
+    },
+    {
+      "text": "schon den Unifi Max, den habt ihr bei",
+      "start": 27.039,
+      "duration": 3.521
+    },
+    {
+      "text": "mir schon auf dem Kanal gesehen, aber es",
+      "start": 29.039,
+      "duration": 3.841
+    },
+    {
+      "text": "gibt jetzt auch das Uni 5G Backup. Das",
+      "start": 30.56,
+      "duration": 4.2
+    },
+    {
+      "text": "ist eine kleinere Variante, die auch",
+      "start": 32.88,
+      "duration": 3.48
+    },
+    {
+      "text": "über POI funktioniert und das ist gerade",
+      "start": 34.76,
+      "duration": 3.16
+    },
+    {
+      "text": "für die Geschichten interessant, wenn",
+      "start": 36.36,
+      "duration": 3.16
+    },
+    {
+      "text": "ihr jetzt ein Cloud Gateway Fiber oder",
+      "start": 37.92,
+      "duration": 3.2
+    },
+    {
+      "text": "einen Cloud Gateway Ultra habt, um",
+      "start": 39.52,
+      "duration": 2.96
+    },
+    {
+      "text": "einfach das Ganze noch mal als Backup zu",
+      "start": 41.12,
+      "duration": 3.16
+    },
+    {
+      "text": "machen. Viel kompakter, viel handlicher",
+      "start": 42.48,
+      "duration": 2.68
+    },
+    {
+      "text": "und ich könnte mir das auch gut",
+      "start": 44.28,
+      "duration": 2.2
+    },
+    {
+      "text": "vorstellen bei uns in diesem kleinen",
+      "start": 45.16,
+      "duration": 2.919
+    },
+    {
+      "text": "Netzwerkreck, was wir da gebaut haben.",
+      "start": 46.48,
+      "duration": 2.8
+    },
+    {
+      "text": "Da könnte ich mir dieses Backup auf",
+      "start": 48.079,
+      "duration": 2.48
+    },
+    {
+      "text": "jeden Fall gut vorstellen. Ich bin",
+      "start": 49.28,
+      "duration": 2.279
+    },
+    {
+      "text": "gespannt. Ich hoffe, es kommt bald",
+      "start": 50.559,
+      "duration": 2.081
+    },
+    {
+      "text": "online und könnt ihr mal in die",
+      "start": 51.559,
+      "duration": 2.121
+    },
+    {
+      "text": "Kommentare schreiben, ob ihr es auch",
+      "start": 52.64,
+      "duration": 2.84
+    },
+    {
+      "text": "einsetzen würdet. Das hier ist auch eine",
+      "start": 53.68,
+      "duration": 3.0
+    },
+    {
+      "text": "Neuerung, die ich so noch nicht gesehen",
+      "start": 55.48,
+      "duration": 3.079
+    },
+    {
+      "text": "habe. Man nennt es die Dream Machine",
+      "start": 56.68,
+      "duration": 3.839
+    },
+    {
+      "text": "Beast und das ist eine Dream Machine,",
+      "start": 58.559,
+      "duration": 4.601
+    },
+    {
+      "text": "ein Gateway, was 25G hat und wir haben",
+      "start": 60.519,
+      "duration": 7.041
+    },
+    {
+      "text": "hier also 2 x 25G SFP Port, 2 x 10G SFP",
+      "start": 63.16,
+      "duration": 6.319
+    },
+    {
+      "text": "Port, wir haben hier Warnports verbaut.",
+      "start": 67.56,
+      "duration": 3.44
+    },
+    {
+      "text": "Also, ich bin gespannt, was Unifer sich",
+      "start": 69.479,
+      "duration": 3.481
+    },
+    {
+      "text": "da überlegt und wir haben auch hier zwei",
+      "start": 71.0,
+      "duration": 5.799
+    },
+    {
+      "text": "Slots für den NVR bzw. das Unify",
+      "start": 72.96,
+      "duration": 5.479
+    },
+    {
+      "text": "Protect. Ähm, ich bin gespannt, was sich",
+      "start": 76.799,
+      "duration": 3.401
+    },
+    {
+      "text": "da Unify wieder ausgedacht hat und ihr",
+      "start": 78.439,
+      "duration": 3.04
+    },
+    {
+      "text": "könnt mal in die Kommentare schreiben,",
+      "start": 80.2,
+      "duration": 3.48
+    },
+    {
+      "text": "für was ihr die Unifi Dream Machine",
+      "start": 81.479,
+      "duration": 3.801
+    },
+    {
+      "text": "Beast sehen würdet. Könnt ihr gerne mal",
+      "start": 83.68,
+      "duration": 3.399
+    },
+    {
+      "text": "reinschreiben. Ein sehr begehrtes Unifi",
+      "start": 85.28,
+      "duration": 3.24
+    },
+    {
+      "text": "ist der Unifi Travel Router. Ich",
+      "start": 87.079,
+      "duration": 2.321
+    },
+    {
+      "text": "versuche ihn auch immer noch zu",
+      "start": 88.52,
+      "duration": 1.88
+    },
+    {
+      "text": "bekommen. Bisher ist ja immer noch",
+      "start": 89.4,
+      "duration": 2.679
+    },
+    {
+      "text": "ausverkauft, aber wirklich kleines",
+      "start": 90.4,
+      "duration": 2.92
+    },
+    {
+      "text": "kompaktes Ding. Ich sehen das erste Mal",
+      "start": 92.079,
+      "duration": 3.04
+    },
+    {
+      "text": "jetzt wirklich im Real Life. Und daneben",
+      "start": 93.32,
+      "duration": 3.64
+    },
+    {
+      "text": "haben wir noch den Airwire. Das ist ein",
+      "start": 95.119,
+      "duration": 3.201
+    },
+    {
+      "text": "Produkt, wo ich sage, ich weiß nicht,",
+      "start": 96.96,
+      "duration": 2.92
+    },
+    {
+      "text": "wofür man es einsetzen kann, aber hier",
+      "start": 98.32,
+      "duration": 3.119
+    },
+    {
+      "text": "könnte man letztendlich einfach ein",
+      "start": 99.88,
+      "duration": 4.519
+    },
+    {
+      "text": "Netzwerkgerät anschließen und dann über",
+      "start": 101.439,
+      "duration": 5.121
+    },
+    {
+      "text": "WiFi 7 mit MLO dann letztendlich das",
+      "start": 104.399,
+      "duration": 5.76
+    },
+    {
+      "text": "ganze an den an die U7 Serie von Unifir",
+      "start": 106.56,
+      "duration": 5.32
+    },
+    {
+      "text": "anschließen. Kann man nutzen. Ich",
+      "start": 110.159,
+      "duration": 3.0
+    },
+    {
+      "text": "persönlich sehe aber wie gesagt keinen",
+      "start": 111.88,
+      "duration": 3.04
+    },
+    {
+      "text": "Anwendungszweck. Wenn ihr da wisst, was",
+      "start": 113.159,
+      "duration": 2.721
+    },
+    {
+      "text": "wo man für man einsetzen könnte,",
+      "start": 114.92,
+      "duration": 2.08
+    },
+    {
+      "text": "schreibt gerne mal in die Kommentare.",
+      "start": 115.88,
+      "duration": 3.559
+    },
+    {
+      "text": "Hier gibt's jetzt die Doess Serie zu",
+      "start": 117.0,
+      "duration": 3.439
+    },
+    {
+      "text": "sehen. Wir haben jetzt einmal hier die",
+      "start": 119.439,
+      "duration": 2.801
+    },
+    {
+      "text": "G6 Entry Pro. Die ist jetzt ganz neu",
+      "start": 120.439,
+      "duration": 3.441
+    },
+    {
+      "text": "raus. Wir haben hier ein schönes großes",
+      "start": 122.24,
+      "duration": 3.199
+    },
+    {
+      "text": "Display, wo ich dann auch z.B. hier",
+      "start": 123.88,
+      "duration": 3.36
+    },
+    {
+      "text": "drauf drücken kann. Ich kann dieses",
+      "start": 125.439,
+      "duration": 4.281
+    },
+    {
+      "text": "Display komplett customizen. Wenn wir",
+      "start": 127.24,
+      "duration": 3.96
+    },
+    {
+      "text": "jetzt hier mal in die ins Access",
+      "start": 129.72,
+      "duration": 2.56
+    },
+    {
+      "text": "reinschauen, habe ich hier einen schönen",
+      "start": 131.2,
+      "duration": 2.679
+    },
+    {
+      "text": "Interface Designer, wo ich wirklich ganz",
+      "start": 132.28,
+      "duration": 3.64
+    },
+    {
+      "text": "einfache Logos mir einstellen kann. Je",
+      "start": 133.879,
+      "duration": 3.121
+    },
+    {
+      "text": "nachdem, was ich für natürlich für eine",
+      "start": 135.92,
+      "duration": 2.679
+    },
+    {
+      "text": "Firma habe, kann ich unterschiedliche",
+      "start": 137.0,
+      "duration": 2.84
+    },
+    {
+      "text": "Sachen einstellen, was ich cool finde,",
+      "start": 138.599,
+      "duration": 3.64
+    },
+    {
+      "text": "dass man Face ID hat und auch NFC und",
+      "start": 139.84,
+      "duration": 3.36
+    },
+    {
+      "text": "eigentlich alle gängigen",
+      "start": 142.239,
+      "duration": 2.601
+    },
+    {
+      "text": "Zugangsmöglichkeiten. Also ich glaube,",
+      "start": 143.2,
+      "duration": 2.6
+    },
+    {
+      "text": "das ist auf jeden Fall noch mal was, was",
+      "start": 144.84,
+      "duration": 2.32
+    },
+    {
+      "text": "ich mir noch mal angucken schaue soll.",
+      "start": 145.8,
+      "duration": 2.32
+    },
+    {
+      "text": "Schreibt gerne mal in die Kommentare,",
+      "start": 147.16,
+      "duration": 2.04
+    },
+    {
+      "text": "was ihr dazu wissen wollt. Hier sehen",
+      "start": 148.12,
+      "duration": 2.28
+    },
+    {
+      "text": "wir zwei Kameras, die jetzt auch neu",
+      "start": 149.2,
+      "duration": 2.56
+    },
+    {
+      "text": "vorgestellt worden sind von Unify und",
+      "start": 150.4,
+      "duration": 3.839
+    },
+    {
+      "text": "zwar einmal die G6 Edge Turrent. Das ist",
+      "start": 151.76,
+      "duration": 3.759
+    },
+    {
+      "text": "die kleine Variante, die jetzt auch",
+      "start": 154.239,
+      "duration": 3.161
+    },
+    {
+      "text": "diese AI Features integriert hat. Sieht",
+      "start": 155.519,
+      "duration": 4.44
+    },
+    {
+      "text": "auch sehr cool aus hier. Und die EG6",
+      "start": 157.4,
+      "duration": 4.6
+    },
+    {
+      "text": "Edge Dome. Äh, die haben halt diese",
+      "start": 159.959,
+      "duration": 3.601
+    },
+    {
+      "text": "Features integriert, dass ich da dann",
+      "start": 162.0,
+      "duration": 4.4
+    },
+    {
+      "text": "auch PA einbauen kann in der Unify",
+      "start": 163.56,
+      "duration": 4.679
+    },
+    {
+      "text": "Protect Software. Aber da gibt's auch",
+      "start": 166.4,
+      "duration": 3.24
+    },
+    {
+      "text": "noch mal ein genaues Video, wo ich dann",
+      "start": 168.239,
+      "duration": 3.441
+    },
+    {
+      "text": "Protect 7.0 noch mal zeige und zeige,",
+      "start": 169.64,
+      "duration": 3.44
+    },
+    {
+      "text": "welche Features ihr da habt. Hier sehen",
+      "start": 171.68,
+      "duration": 2.76
+    },
+    {
+      "text": "wir noch eine rechts unten Variante und",
+      "start": 173.08,
+      "duration": 3.439
+    },
+    {
+      "text": "zwar ist das der Enterprise Campus Core",
+      "start": 174.44,
+      "duration": 4.799
+    },
+    {
+      "text": "Switch. Wir haben hier einmal 100G QSFP",
+      "start": 176.519,
+      "duration": 4.241
+    },
+    {
+      "text": "Module verbaut. Die sind ein bisschen",
+      "start": 179.239,
+      "duration": 3.441
+    },
+    {
+      "text": "breiter als die SFP Module. Äh, dafür",
+      "start": 180.76,
+      "duration": 3.68
+    },
+    {
+      "text": "kann ich da aber 100G drauf hauen. Wir",
+      "start": 182.68,
+      "duration": 3.72
+    },
+    {
+      "text": "haben hier Layer 3 äh und natürlich das",
+      "start": 184.44,
+      "duration": 3.2
+    },
+    {
+      "text": "ganze auch hinten mit",
+      "start": 186.4,
+      "duration": 2.919
+    },
+    {
+      "text": "Hochverfügbarkeitsnetzteilen. Das heißt,",
+      "start": 187.64,
+      "duration": 3.2
+    },
+    {
+      "text": "ich kann Hotspotmäßig, wenn ein Netzteil",
+      "start": 189.319,
+      "duration": 3.56
+    },
+    {
+      "text": "ausfallen sollte, das Ganze halt bauen.",
+      "start": 190.84,
+      "duration": 3.24
+    },
+    {
+      "text": "Das ist natürlich für Anwendung, die",
+      "start": 192.879,
+      "duration": 4.0
+    },
+    {
+      "text": "extrem viel Datenraffic brauchen. Ich",
+      "start": 194.08,
+      "duration": 3.96
+    },
+    {
+      "text": "wüsste jetzt gerade keine Anwendung, wo",
+      "start": 196.879,
+      "duration": 2.601
+    },
+    {
+      "text": "man sehen könnte, aber auf jeden Fall",
+      "start": 198.04,
+      "duration": 2.72
+    },
+    {
+      "text": "cool, dass so Uni sowas auch ein",
+      "start": 199.48,
+      "duration": 2.72
+    },
+    {
+      "text": "Portfolio hat. Auf der ISE konnte ich",
+      "start": 200.76,
+      "duration": 2.44
+    },
+    {
+      "text": "euch denzwischen noch nicht zeigen.",
+      "start": 202.2,
+      "duration": 2.759
+    },
+    {
+      "text": "Jetzt hier bei der Univerwonferenz steht",
+      "start": 203.2,
+      "duration": 2.8
+    },
+    {
+      "text": "er hier und ich darf ihn euch endlich",
+      "start": 204.959,
+      "duration": 3.241
+    },
+    {
+      "text": "zeigen. Es gibt geht einmal um die",
+      "start": 206.0,
+      "duration": 3.799
+    },
+    {
+      "text": "Enterprise Audio Video Bridge. Das ist",
+      "start": 208.2,
+      "duration": 4.039
+    },
+    {
+      "text": "ein kleines Gerät, wo ich HDMI und",
+      "start": 209.799,
+      "duration": 4.041
+    },
+    {
+      "text": "Videos Signale reingeben kann. Ich habe",
+      "start": 212.239,
+      "duration": 3.28
+    },
+    {
+      "text": "auf der Rückseite zweimal XLR und",
+      "start": 213.84,
+      "duration": 3.44
+    },
+    {
+      "text": "zweimal Combobuchse, sodass ich hier",
+      "start": 215.519,
+      "duration": 3.201
+    },
+    {
+      "text": "auch mein Audiosignal ganz einfach",
+      "start": 217.28,
+      "duration": 3.319
+    },
+    {
+      "text": "reinkriege. Dann haben wir noch einmal",
+      "start": 218.72,
+      "duration": 3.519
+    },
+    {
+      "text": "den Enterprise Switch. In der Fiber",
+      "start": 220.599,
+      "duration": 3.0
+    },
+    {
+      "text": "Variante haben wir hier ganz viele SF",
+      "start": 222.239,
+      "duration": 3.841
+    },
+    {
+      "text": "Ports und ich habe hier hinten QSFP mit",
+      "start": 223.599,
+      "duration": 4.681
+    },
+    {
+      "text": "100G, also volle Kalotte für dieses",
+      "start": 226.08,
+      "duration": 3.96
+    },
+    {
+      "text": "Audio Videosignal und hier unten drunter",
+      "start": 228.28,
+      "duration": 3.36
+    },
+    {
+      "text": "haben wir noch mal den Enterprise Switch",
+      "start": 230.04,
+      "duration": 4.279
+    },
+    {
+      "text": "in der XG24 POE Variante, sodass ich",
+      "start": 231.64,
+      "duration": 4.879
+    },
+    {
+      "text": "hier wirklich mein Audio und Videosignal",
+      "start": 234.319,
+      "duration": 4.161
+    },
+    {
+      "text": "verarbeiten kann. Ich bin gespannt auch",
+      "start": 236.519,
+      "duration": 3.92
+    },
+    {
+      "text": "gerade, was ihr dazu sagt im Vergleich",
+      "start": 238.48,
+      "duration": 3.56
+    },
+    {
+      "text": "zu den Black Magic Switchen, die jetzt",
+      "start": 240.439,
+      "duration": 3.201
+    },
+    {
+      "text": "ja auch rausgekommen sind. wie sich die",
+      "start": 242.04,
+      "duration": 2.759
+    },
+    {
+      "text": "schlagen werden. Vielleicht schaffe ich",
+      "start": 243.64,
+      "duration": 2.239
+    },
+    {
+      "text": "es ja auch mal einen zum Testen zu",
+      "start": 244.799,
+      "duration": 2.08
+    },
+    {
+      "text": "bekommen und dann können wir uns das",
+      "start": 245.879,
+      "duration": 2.08
+    },
+    {
+      "text": "Ganze mal anschauen. Dann habe ich hier",
+      "start": 246.879,
+      "duration": 2.481
+    },
+    {
+      "text": "noch ein Produkt, was so noch nicht auf",
+      "start": 247.959,
+      "duration": 2.601
+    },
+    {
+      "text": "dem Markt ist, was ich trotzdem hier",
+      "start": 249.36,
+      "duration": 2.68
+    },
+    {
+      "text": "einmal gerne zeigen kann. Und zwar ist",
+      "start": 250.56,
+      "duration": 3.84
+    },
+    {
+      "text": "es das UMR 5G. Das ist auch so ein",
+      "start": 252.04,
+      "duration": 4.8
+    },
+    {
+      "text": "Modem, was ich nutzen kann, um größeren",
+      "start": 254.4,
+      "duration": 4.16
+    },
+    {
+      "text": "Umgebung 5G am Start zu bringen. Wir",
+      "start": 256.84,
+      "duration": 2.72
+    },
+    {
+      "text": "haben ja auf der Unterseite die",
+      "start": 258.56,
+      "duration": 2.199
+    },
+    {
+      "text": "Möglichkeit, das Ganze abzunehmen. Habe",
+      "start": 259.56,
+      "duration": 3.12
+    },
+    {
+      "text": "ich hier POI integriert. Ich habe hier",
+      "start": 260.759,
+      "duration": 3.88
+    },
+    {
+      "text": "Power Socket für Industrieanwendung. Ich",
+      "start": 262.68,
+      "duration": 2.76
+    },
+    {
+      "text": "habe hier die Möglichkeit, meine",
+      "start": 264.639,
+      "duration": 2.721
+    },
+    {
+      "text": "SIM-Karte einzubauen. Auch ESIM geht",
+      "start": 265.44,
+      "duration": 3.599
+    },
+    {
+      "text": "hier ohne Probleme. Ähm, dann auf der",
+      "start": 267.36,
+      "duration": 3.16
+    },
+    {
+      "text": "Oberseite haben wir noch drei Antennen.",
+      "start": 269.039,
+      "duration": 3.72
+    },
+    {
+      "text": "Eine ist für letztendlich GPS und die",
+      "start": 270.52,
+      "duration": 3.76
+    },
+    {
+      "text": "anderen beiden sind letztendlich für LTE",
+      "start": 272.759,
+      "duration": 3.921
+    },
+    {
+      "text": "oder bzw. 5G Empfang. Und ich bin",
+      "start": 274.28,
+      "duration": 4.04
+    },
+    {
+      "text": "gespannt, was Unify dazu rausbringen",
+      "start": 276.68,
+      "duration": 2.88
+    },
+    {
+      "text": "wird und könnt ihr mal in die Kommentare",
+      "start": 278.32,
+      "duration": 2.599
+    },
+    {
+      "text": "schreiben, was ihr davon haltet. Unify",
+      "start": 279.56,
+      "duration": 3.359
+    },
+    {
+      "text": "zeigt ja hier auch wieder schön, was sie",
+      "start": 280.919,
+      "duration": 3.401
+    },
+    {
+      "text": "mit Rex alles machen können und wir",
+      "start": 282.919,
+      "duration": 3.28
+    },
+    {
+      "text": "haben hier z.B. in diesem Rack die AI",
+      "start": 284.32,
+      "duration": 4.04
+    },
+    {
+      "text": "Keys integriert. Da könnt ihr z.B. hö",
+      "start": 286.199,
+      "duration": 3.72
+    },
+    {
+      "text": "eure bestehenden Unify Kameras, die noch",
+      "start": 288.36,
+      "duration": 3.64
+    },
+    {
+      "text": "kein AI Feature haben, aktivieren, dass",
+      "start": 289.919,
+      "duration": 3.761
+    },
+    {
+      "text": "jetzt auch diese Smart Tracking Funktion",
+      "start": 292.0,
+      "duration": 3.199
+    },
+    {
+      "text": "Funktionen aktiviert werden. Und wir",
+      "start": 293.68,
+      "duration": 2.84
+    },
+    {
+      "text": "haben hier unten den neuen Enterprise",
+      "start": 295.199,
+      "duration": 3.961
+    },
+    {
+      "text": "NVR mit dem Display, äh also, dass man",
+      "start": 296.52,
+      "duration": 4.6
+    },
+    {
+      "text": "da auch sehen kann, was jetzt gerade in",
+      "start": 299.16,
+      "duration": 3.879
+    },
+    {
+      "text": "dem NVR verbaut ist, wie der gerade",
+      "start": 301.12,
+      "duration": 3.68
+    },
+    {
+      "text": "läuft und das ist ja auch noch mal ein",
+      "start": 303.039,
+      "duration": 3.521
+    },
+    {
+      "text": "ganz cooles Feature und das Enterprise",
+      "start": 304.8,
+      "duration": 3.0
+    },
+    {
+      "text": "MVR ist ja gerade dafür gedacht, wenn",
+      "start": 306.56,
+      "duration": 2.919
+    },
+    {
+      "text": "ich viele Kamerainstallationen habe, wo",
+      "start": 307.8,
+      "duration": 2.88
+    },
+    {
+      "text": "ich viele Kameras habe im großen",
+      "start": 309.479,
+      "duration": 2.361
+    },
+    {
+      "text": "Stadien. Also auch eine spannende",
+      "start": 310.68,
+      "duration": 2.56
+    },
+    {
+      "text": "Geschichte. Das war die Uni World",
+      "start": 311.84,
+      "duration": 3.76
+    },
+    {
+      "text": "Conference 2026 hier aus dem Showpalast",
+      "start": 313.24,
+      "duration": 4.16
+    },
+    {
+      "text": "in München. Es hat mir sehr viel Spaß",
+      "start": 315.6,
+      "duration": 3.28
+    },
+    {
+      "text": "gemacht hier zu zu lauschen, was es",
+      "start": 317.4,
+      "duration": 3.4
+    },
+    {
+      "text": "wirklich jetzt unter der Haube von Unify",
+      "start": 318.88,
+      "duration": 3.24
+    },
+    {
+      "text": "zu entdecken gibt. Wir haben unter",
+      "start": 320.8,
+      "duration": 3.08
+    },
+    {
+      "text": "anderem was zum Thema ProAV gehört. Es",
+      "start": 322.12,
+      "duration": 3.24
+    },
+    {
+      "text": "gab noch das Thema Industrial und",
+      "start": 323.88,
+      "duration": 4.12
+    },
+    {
+      "text": "natürlich das große Thema 55G. Da gibt's",
+      "start": 325.36,
+      "duration": 4.04
+    },
+    {
+      "text": "ganz viele neue coole Produkte in den",
+      "start": 328.0,
+      "duration": 2.919
+    },
+    {
+      "text": "nächsten Monaten. Jetzt würde ich von",
+      "start": 329.4,
+      "duration": 2.919
+    },
+    {
+      "text": "euch gerne mal wissen, habt ihr noch",
+      "start": 330.919,
+      "duration": 2.601
+    },
+    {
+      "text": "weitere Fragen zu den einzelnen",
+      "start": 332.319,
+      "duration": 2.561
+    },
+    {
+      "text": "Produkten? Welche der vorgestellten",
+      "start": 333.52,
+      "duration": 2.959
+    },
+    {
+      "text": "Produkte hat euch am besten gefallen und",
+      "start": 334.88,
+      "duration": 3.4
+    },
+    {
+      "text": "welche wollt ihr ganz mal Metall sehen?",
+      "start": 336.479,
+      "duration": 3.28
+    },
+    {
+      "text": "schreibt das gerne in die Kommentare und",
+      "start": 338.28,
+      "duration": 3.12
+    },
+    {
+      "text": "ihr könnt natürlich gerne eure Fragen da",
+      "start": 339.759,
+      "duration": 3.121
+    },
+    {
+      "text": "reinschauen reinschreiben. Wenn euch das",
+      "start": 341.4,
+      "duration": 2.6
+    },
+    {
+      "text": "Video gefallen hat, würde ich mich mega",
+      "start": 342.88,
+      "duration": 2.319
+    },
+    {
+      "text": "freuen, wenn ihr einen Daumen hoch gibt,",
+      "start": 344.0,
+      "duration": 2.52
+    },
+    {
+      "text": "den Kanal abonniert und natürlich die",
+      "start": 345.199,
+      "duration": 2.681
+    },
+    {
+      "text": "Glocke läutet, damit ihr zukünftig",
+      "start": 346.52,
+      "duration": 2.519
+    },
+    {
+      "text": "benachrichtigt werdet, sobald ich ein",
+      "start": 347.88,
+      "duration": 2.68
+    },
+    {
+      "text": "neues Video hochlade. Ich bedanke mich",
+      "start": 349.039,
+      "duration": 3.081
+    },
+    {
+      "text": "we fürs zuschauen und sage ciao bis zum",
+      "start": 350.56,
+      "duration": 4.8
+    },
+    {
+      "text": "nächsten Mal.",
+      "start": 352.12,
+      "duration": 3.24
+    },
+    {
+      "text": "โ",
+      "start": 364.72,
+      "duration": 3.0
+    }
+  ]
+}

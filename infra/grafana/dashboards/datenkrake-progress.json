@@ -1,0 +1,663 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "yellow",
+                "value": 80
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          },
+          "unit": "percent"
+        }
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "WITH targets AS (\n  SELECT (SELECT count(*) FROM videos) AS v,\n         (SELECT count(*) FROM channels) AS c\n),\nactual AS (\n  SELECT\n    (SELECT count(*) FROM transcripts) AS t_done,\n    (SELECT count(*) FROM analysis_video) AS av_done,\n    (SELECT count(*) FROM comments_meta) AS cm_done,\n    (SELECT count(*) FROM analysis_comments_video WHERE generated_at IS NOT NULL) AS acv_done,\n    (SELECT count(*) FROM analysis_channel) AS ach_done,\n    (SELECT count(*) FROM analysis_comments_channel) AS acch_done\n)\nSELECT\n  ROUND(\n    ((SELECT t_done + av_done + cm_done + acv_done FROM actual)::numeric * 100.0\n      + (SELECT ach_done + acch_done FROM actual)::numeric * 100.0\n    ) /\n    NULLIF(\n      ((SELECT v FROM targets) * 4)::numeric\n      + ((SELECT c FROM targets) * 2)::numeric, 0)\n  , 1) AS pct",
+          "refId": "A"
+        }
+      ],
+      "title": "Gesamt-Fortschritt",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT count(*) AS n FROM videos",
+          "refId": "A"
+        }
+      ],
+      "title": "Videos erfasst",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT count(*) AS n FROM channels",
+          "refId": "A"
+        }
+      ],
+      "title": "Kanäle",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#c08864",
+            "mode": "fixed"
+          }
+        }
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "WITH t AS (\n  SELECT (SELECT count(*) FROM videos) AS v,\n         (SELECT count(*) FROM channels) AS c\n)\nSELECT\n  GREATEST(0, (SELECT v FROM t) - (SELECT count(*) FROM transcripts))\n+ GREATEST(0, (SELECT v FROM t) - (SELECT count(*) FROM analysis_video))\n+ GREATEST(0, (SELECT v FROM t) - (SELECT count(*) FROM comments_meta))\n+ GREATEST(0, (SELECT v FROM t) - (SELECT count(*) FROM analysis_comments_video))\n+ GREATEST(0, (SELECT c FROM t) - (SELECT count(*) FROM analysis_channel))\n+ GREATEST(0, (SELECT c FROM t) - (SELECT count(*) FROM analysis_comments_channel)) AS n",
+          "refId": "A"
+        }
+      ],
+      "title": "noch offen (gesamt)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#7fb069",
+            "mode": "fixed"
+          }
+        }
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT (\n  (SELECT count(*) FROM transcripts WHERE fetched_at >= now() - interval '1 hour')\n+ (SELECT count(*) FROM analysis_video WHERE generated_at >= now() - interval '1 hour')\n+ (SELECT count(*) FROM analysis_channel WHERE generated_at >= now() - interval '1 hour')\n+ (SELECT count(*) FROM analysis_comments_video WHERE generated_at >= now() - interval '1 hour')\n+ (SELECT count(*) FROM analysis_comments_channel WHERE generated_at >= now() - interval '1 hour')\n+ (SELECT count(*) FROM comments WHERE first_seen_at >= now() - interval '1 hour')\n+ (SELECT count(*) FROM videos WHERE first_seen_at >= now() - interval '1 hour')\n+ (SELECT count(*) FROM video_stats WHERE observed_at >= now() - interval '1 hour')\n) AS n",
+          "refId": "A"
+        }
+      ],
+      "title": "Inserts letzte Stunde",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Soll"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ist"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Fehlt"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "inverted": true,
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "%"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Rate/h"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ETA"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "id": 10,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "WITH t AS (\n  SELECT (SELECT count(*) FROM videos) AS v,\n         (SELECT count(*) FROM channels) AS c\n),\nsections AS (\n  SELECT 'Transkripte (je Video)'         AS bereich, (SELECT v FROM t)::bigint AS soll, (SELECT count(*) FROM transcripts)::bigint AS ist,\n         (SELECT count(*) FROM transcripts WHERE fetched_at >= now() - interval '1 hour')::bigint AS rate_h\n  UNION ALL SELECT 'Text-Analyse (je Video)',  (SELECT v FROM t),  (SELECT count(*) FROM analysis_video),\n         (SELECT count(*) FROM analysis_video WHERE generated_at >= now() - interval '1 hour')\n  UNION ALL SELECT 'Kommentar-Meta (je Video)', (SELECT v FROM t), (SELECT count(*) FROM comments_meta),\n         (SELECT count(*) FROM comments_meta WHERE last_fetched_at >= now() - interval '1 hour')\n  UNION ALL SELECT 'Kommentar-Analyse (je Video)', (SELECT v FROM t), (SELECT count(*) FROM analysis_comments_video),\n         (SELECT count(*) FROM analysis_comments_video WHERE generated_at >= now() - interval '1 hour')\n  UNION ALL SELECT 'Kanal-Analyse (je Kanal)',  (SELECT c FROM t),  (SELECT count(*) FROM analysis_channel),\n         (SELECT count(*) FROM analysis_channel WHERE generated_at >= now() - interval '1 hour')\n  UNION ALL SELECT 'Kanal-Kommentar-Analyse',   (SELECT c FROM t),  (SELECT count(*) FROM analysis_comments_channel),\n         (SELECT count(*) FROM analysis_comments_channel WHERE generated_at >= now() - interval '1 hour')\n  UNION ALL SELECT 'Variant-Bündel (je Video)', (SELECT v FROM t),  (SELECT count(DISTINCT video_id) FROM video_variants),\n         (SELECT count(DISTINCT video_id) FROM video_variants WHERE first_seen_at >= now() - interval '1 hour')\n  UNION ALL SELECT 'Stats-Snapshots (je Video)', (SELECT v FROM t), (SELECT count(DISTINCT video_id) FROM video_stats),\n         (SELECT count(DISTINCT video_id) FROM video_stats WHERE observed_at >= now() - interval '1 hour')\n)\nSELECT\n  bereich AS \"Bereich\",\n  soll AS \"Soll\",\n  ist  AS \"Ist\",\n  GREATEST(0, soll - ist) AS \"Fehlt\",\n  ROUND(ist::numeric * 100 / NULLIF(soll, 0), 1) AS \"%\",\n  rate_h AS \"Rate/h\",\n  CASE\n    WHEN ist >= soll THEN 'fertig'\n    WHEN rate_h > 0 THEN\n      CASE\n        WHEN GREATEST(0, soll - ist)::numeric / rate_h < 1\n          THEN ROUND(GREATEST(0, soll - ist)::numeric / rate_h * 60)::text || ' Min'\n        WHEN GREATEST(0, soll - ist)::numeric / rate_h < 48\n          THEN ROUND(GREATEST(0, soll - ist)::numeric / rate_h, 1)::text || ' h'\n        ELSE ROUND(GREATEST(0, soll - ist)::numeric / rate_h / 24, 1)::text || ' T'\n      END\n    ELSE 'ruht'\n  END AS \"ETA\"\nFROM sections\nORDER BY (soll - ist) DESC, bereich",
+          "refId": "A"
+        }
+      ],
+      "title": "Fortschritt pro Bereich",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Videos|Transkript|offen"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "offen"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "inverted": true,
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "% erledigt"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 12,
+        "x": 0,
+        "y": 19
+      },
+      "id": 20,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT\n  ch.title AS \"Kanal\",\n  count(v.id) AS \"Videos\",\n  count(t.video_id) FILTER (WHERE t.no_transcript IS NOT TRUE) AS \"mit Transkript\",\n  count(t.video_id) FILTER (WHERE t.no_transcript = TRUE) AS \"ohne Transkript\",\n  GREATEST(0, count(v.id) - count(t.video_id)) AS \"offen\",\n  ROUND((count(t.video_id) FILTER (WHERE t.no_transcript IS NOT TRUE))::numeric * 100 / NULLIF(count(v.id), 0), 1) AS \"% erledigt\"\nFROM channels ch\nLEFT JOIN videos v ON v.channel_id = ch.id\nLEFT JOIN transcripts t ON t.video_id = v.id\nGROUP BY ch.title\nORDER BY GREATEST(0, count(v.id) - count(t.video_id)) DESC",
+          "refId": "A"
+        }
+      ],
+      "title": "Fortschritt pro Kanal — Transkripte",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Videos|Analyse|erfasst"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "%"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 12,
+        "x": 12,
+        "y": 19
+      },
+      "id": 21,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT\n  ch.title AS \"Kanal\",\n  count(v.id) AS \"Videos\",\n  count(av.video_id) AS \"Text-Analyse\",\n  count(acv.video_id) AS \"Komm.-Analyse\",\n  count(cm.video_id) AS \"Komm. erfasst\",\n  ROUND((count(av.video_id))::numeric * 100 / NULLIF(count(v.id), 0), 1) AS \"%\"\nFROM channels ch\nLEFT JOIN videos v ON v.channel_id = ch.id\nLEFT JOIN analysis_video av ON av.video_id = v.id\nLEFT JOIN analysis_comments_video acv ON acv.video_id = v.id\nLEFT JOIN comments_meta cm ON cm.video_id = v.id\nGROUP BY ch.title\nORDER BY (count(v.id) - count(av.video_id)) DESC",
+          "refId": "A"
+        }
+      ],
+      "title": "Fortschritt pro Kanal — Analyse",
+      "type": "table"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 5,
+            "lineWidth": 1
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 33
+      },
+      "id": 30,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last",
+            "mean"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_transcripts_total[1h]) * 3600",
+          "legendFormat": "transcripts",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_videos_total[1h]) * 3600",
+          "legendFormat": "videos",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_comments_total[1h]) * 3600",
+          "legendFormat": "comments",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_variants_total[1h]) * 3600",
+          "legendFormat": "variants",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_video_stats_total[1h]) * 3600",
+          "legendFormat": "stats",
+          "refId": "E"
+        }
+      ],
+      "title": "Inserts pro Stunde (Schreibrate)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Wann"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeFromNow"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 41
+      },
+      "id": 40,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "WITH recent AS (\n  SELECT fetched_at      AS ts, 'Transkript'          AS art, video_id::text AS bezug FROM transcripts                WHERE fetched_at >= now() - interval '6 hours'\n  UNION ALL SELECT generated_at, 'Text-Analyse',       video_id::text FROM analysis_video           WHERE generated_at >= now() - interval '6 hours'\n  UNION ALL SELECT generated_at, 'Komm.-Analyse',      video_id::text FROM analysis_comments_video  WHERE generated_at >= now() - interval '6 hours'\n  UNION ALL SELECT generated_at, 'Kanal-Analyse',      channel_id::text FROM analysis_channel       WHERE generated_at >= now() - interval '6 hours'\n  UNION ALL SELECT generated_at, 'Kanal-Komm.-Analyse',channel_id::text FROM analysis_comments_channel WHERE generated_at >= now() - interval '6 hours'\n  UNION ALL SELECT last_fetched_at, 'Kommentare',      video_id::text FROM comments_meta            WHERE last_fetched_at >= now() - interval '6 hours'\n)\nSELECT ts AS \"Wann\", art AS \"Art\", bezug AS \"Bezug\" FROM recent ORDER BY ts DESC LIMIT 30",
+          "refId": "A"
+        }
+      ],
+      "title": "Letzte 30 erledigte Items (Activity-Feed)",
+      "type": "table"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 39,
+  "tags": [
+    "datenkrake"
+  ],
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Datenkrake — Fortschritt",
+  "uid": "datenkrake-progress"
+}

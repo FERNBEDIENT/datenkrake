@@ -1,0 +1,2021 @@
+{
+  "video_id": "-n6JgtzQrxg",
+  "title": "Power over Ethernet explained simply: How PoE works! | PoE port for UniFi Cloud Gateway!",
+  "url": "https://www.youtube.com/watch?v=-n6JgtzQrxg",
+  "upload_date": null,
+  "duration": 772.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Was ist eigentlich POE und welche POE",
+      "start": 0.16,
+      "duration": 4.52
+    },
+    {
+      "text": "Leistungsklassen gibt es und wie kann",
+      "start": 2.76,
+      "duration": 3.32
+    },
+    {
+      "text": "ich meinem Cloud Gateway Ultra oder",
+      "start": 4.68,
+      "duration": 3.839
+    },
+    {
+      "text": "Cloud Gateway Max entsprechend ein POE",
+      "start": 6.08,
+      "duration": 3.84
+    },
+    {
+      "text": "Board hinzufügen? Genau, das schauen wir",
+      "start": 8.519,
+      "duration": 3.191
+    },
+    {
+      "text": "uns an in diesem Video.",
+      "start": 9.92,
+      "duration": 7.39
+    },
+    {
+      "text": "[Musik]",
+      "start": 11.71,
+      "duration": 5.6
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 17.56,
+      "duration": 2.6
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 18.96,
+      "duration": 2.84
+    },
+    {
+      "text": "eingeschaltet hast. Heute gibt es wieder",
+      "start": 20.16,
+      "duration": 3.8
+    },
+    {
+      "text": "ein neues Grundlagenvideo zum Thema",
+      "start": 21.8,
+      "duration": 5.12
+    },
+    {
+      "text": "Power Overanernet kurz POE. Der ein oder",
+      "start": 23.96,
+      "duration": 4.8
+    },
+    {
+      "text": "andere von euch hat mir ein die ein oder",
+      "start": 26.92,
+      "duration": 3.279
+    },
+    {
+      "text": "andere Frage gestellt, wo ich gedacht",
+      "start": 28.76,
+      "duration": 3.08
+    },
+    {
+      "text": "habe, okay, es macht jetzt mal Sinn ein",
+      "start": 30.199,
+      "duration": 3.561
+    },
+    {
+      "text": "Grundlagenvideo zu machen zum Thema",
+      "start": 31.84,
+      "duration": 4.08
+    },
+    {
+      "text": "Power Easernet. Welche Leistungsklassen",
+      "start": 33.76,
+      "duration": 3.6
+    },
+    {
+      "text": "gibt es, was ist vor allen Dingen auch",
+      "start": 35.92,
+      "duration": 3.44
+    },
+    {
+      "text": "ein POE Budget und woran erkenne ich",
+      "start": 37.36,
+      "duration": 3.679
+    },
+    {
+      "text": "überhaupt, ob mein Switch oder mein",
+      "start": 39.36,
+      "duration": 4.48
+    },
+    {
+      "text": "Switch Portsprechend POE besitzt? Genau",
+      "start": 41.039,
+      "duration": 4.281
+    },
+    {
+      "text": "das schauen wir uns an und ich habe auch",
+      "start": 43.84,
+      "duration": 2.879
+    },
+    {
+      "text": "noch ein kleines Schman für euch",
+      "start": 45.32,
+      "duration": 3.0
+    },
+    {
+      "text": "rausgesucht und zwar gibt es nämlich",
+      "start": 46.719,
+      "duration": 4.241
+    },
+    {
+      "text": "auch ein Netzteil, mit dem ich meinem",
+      "start": 48.32,
+      "duration": 4.36
+    },
+    {
+      "text": "Cloud Gateway bei Max oder Cloud Gateway",
+      "start": 50.96,
+      "duration": 4.119
+    },
+    {
+      "text": "Ultra ein POE Port hinzufügen kann. Das",
+      "start": 52.68,
+      "duration": 3.559
+    },
+    {
+      "text": "schauen wir uns alles an in diesem Video",
+      "start": 55.079,
+      "duration": 2.521
+    },
+    {
+      "text": "und ich würde sagen, wir starten rein in",
+      "start": 56.239,
+      "duration": 2.921
+    },
+    {
+      "text": "den Screencast. Hast du schon mal ein",
+      "start": 57.6,
+      "duration": 3.479
+    },
+    {
+      "text": "Gerät gesehen, das ganz ohne Netz",
+      "start": 59.16,
+      "duration": 4.079
+    },
+    {
+      "text": "auskommt und trotzdem funktioniert? Das",
+      "start": 61.079,
+      "duration": 4.841
+    },
+    {
+      "text": "Zauberwort heißt hier Power Overaneret,",
+      "start": 63.239,
+      "duration": 4.721
+    },
+    {
+      "text": "also kurz POE. Damit wird der Strom",
+      "start": 65.92,
+      "duration": 3.28
+    },
+    {
+      "text": "direkt über das Netzwerkkabel",
+      "start": 67.96,
+      "duration": 3.12
+    },
+    {
+      "text": "mitgeliefert zusammen mit dem Dart.",
+      "start": 69.2,
+      "duration": 3.279
+    },
+    {
+      "text": "Technisch funktioniert das Ganze über",
+      "start": 71.08,
+      "duration": 3.8
+    },
+    {
+      "text": "ein sogenanntes Twisted Pair Kabel, also",
+      "start": 72.479,
+      "duration": 5.361
+    },
+    {
+      "text": "ein ganz normales Netzwerkkabel mit RJ45",
+      "start": 74.88,
+      "duration": 4.64
+    },
+    {
+      "text": "Steckern. Je nach POE Standard können",
+      "start": 77.84,
+      "duration": 4.279
+    },
+    {
+      "text": "damit heute bis zu 90 Watt übertragen",
+      "start": 79.52,
+      "duration": 4.44
+    },
+    {
+      "text": "werden. Powerover ENet bringt gleich",
+      "start": 82.119,
+      "duration": 3.36
+    },
+    {
+      "text": "mehrere Vorteile mit sich, vor allem",
+      "start": 83.96,
+      "duration": 3.64
+    },
+    {
+      "text": "wenn es schnell flexibel und sauber",
+      "start": 85.479,
+      "duration": 3.881
+    },
+    {
+      "text": "installiert sein soll. Ein Vorteil ist",
+      "start": 87.6,
+      "duration": 4.12
+    },
+    {
+      "text": "z.B. weniger Kabel. POE spart dir das",
+      "start": 89.36,
+      "duration": 4.56
+    },
+    {
+      "text": "separate Stromkabel. Du brauchst nur ein",
+      "start": 91.72,
+      "duration": 4.039
+    },
+    {
+      "text": "einziges Netzwerkkabel für Daten und",
+      "start": 93.92,
+      "duration": 3.08
+    },
+    {
+      "text": "Strom. Das reduziert den",
+      "start": 95.759,
+      "duration": 3.121
+    },
+    {
+      "text": "Verkabelungsaufwand deutlich gerade bei",
+      "start": 97.0,
+      "duration": 3.079
+    },
+    {
+      "text": "einer Nachrüstung. Dann haben wir die",
+      "start": 98.88,
+      "duration": 2.919
+    },
+    {
+      "text": "flexible Platzierung. Wenn du keine",
+      "start": 100.079,
+      "duration": 3.36
+    },
+    {
+      "text": "Steckdosen brauchst, kannst du Geräte",
+      "start": 101.799,
+      "duration": 3.36
+    },
+    {
+      "text": "genau dort installieren, wo du sie",
+      "start": 103.439,
+      "duration": 4.161
+    },
+    {
+      "text": "brauchst. Z.B. WLAN Access Points unter",
+      "start": 105.159,
+      "duration": 4.24
+    },
+    {
+      "text": "der Decke oder IP Kameras im",
+      "start": 107.6,
+      "duration": 3.32
+    },
+    {
+      "text": "Außenbereich. Die Hauptsache ist, dass",
+      "start": 109.399,
+      "duration": 3.0
+    },
+    {
+      "text": "du mit dem Netzwerkkabel dahinkommst.",
+      "start": 110.92,
+      "duration": 2.839
+    },
+    {
+      "text": "Ein Vorteil, den der ein oder andere",
+      "start": 112.399,
+      "duration": 2.641
+    },
+    {
+      "text": "nicht auf dem Schirm hat, ist die",
+      "start": 113.759,
+      "duration": 2.96
+    },
+    {
+      "text": "zentrale Stromversorgung. Die",
+      "start": 115.04,
+      "duration": 3.24
+    },
+    {
+      "text": "Stromversorgung läuft direkt über den",
+      "start": 116.719,
+      "duration": 3.44
+    },
+    {
+      "text": "Switch oder über einen sogenannten POE",
+      "start": 118.28,
+      "duration": 3.159
+    },
+    {
+      "text": "Injector. Den seht ihr auf der rechten",
+      "start": 120.159,
+      "duration": 2.801
+    },
+    {
+      "text": "Seite. Dadurch brauchst du keine",
+      "start": 121.439,
+      "duration": 3.6
+    },
+    {
+      "text": "Netzteile vor Ort, ideal für Wartung",
+      "start": 122.96,
+      "duration": 3.479
+    },
+    {
+      "text": "oder wenn du die Geräte auch mal neu",
+      "start": 125.039,
+      "duration": 3.241
+    },
+    {
+      "text": "starten musst. POE ist sicher und",
+      "start": 126.439,
+      "duration": 4.121
+    },
+    {
+      "text": "standardisiert. POE arbeitet mit der",
+      "start": 128.28,
+      "duration": 4.88
+    },
+    {
+      "text": "Schutzkleinspannung, also unter 60 Volt",
+      "start": 130.56,
+      "duration": 4.28
+    },
+    {
+      "text": "und erfüllt natürlich die entsprechenden",
+      "start": 133.16,
+      "duration": 3.24
+    },
+    {
+      "text": "Sicherheitsnormen. Außerdem ist es",
+      "start": 134.84,
+      "duration": 3.32
+    },
+    {
+      "text": "Herstellerübergreifend standardisiert",
+      "start": 136.4,
+      "duration": 4.96
+    },
+    {
+      "text": "nach iii 802.3 und ist damit",
+      "start": 138.16,
+      "duration": 4.52
+    },
+    {
+      "text": "zukunftssicher und vor allen Dingen",
+      "start": 141.36,
+      "duration": 3.68
+    },
+    {
+      "text": "kompatibel. Ob der AJ45 Port an deinem",
+      "start": 142.68,
+      "duration": 4.48
+    },
+    {
+      "text": "Switch POE besitzt, erkennt ihr an dem",
+      "start": 145.04,
+      "duration": 3.4
+    },
+    {
+      "text": "kleinen Blitz und je nach",
+      "start": 147.16,
+      "duration": 2.88
+    },
+    {
+      "text": "Leistungsklasse stehen daneben dann",
+      "start": 148.44,
+      "duration": 3.439
+    },
+    {
+      "text": "unterschiedlich viele Pluszeichen. Die",
+      "start": 150.04,
+      "duration": 3.6
+    },
+    {
+      "text": "Leistung steht bei einer Kabellänge von",
+      "start": 151.879,
+      "duration": 4.481
+    },
+    {
+      "text": "bis zu 100 m zur Verfügung. Aber POE ist",
+      "start": 153.64,
+      "duration": 4.599
+    },
+    {
+      "text": "nicht gleich POE. Es gibt verschiedene",
+      "start": 156.36,
+      "duration": 3.56
+    },
+    {
+      "text": "Leistungsklassen und die schauen wir uns",
+      "start": 158.239,
+      "duration": 3.08
+    },
+    {
+      "text": "jetzt mal an. Beginnen wir mit dem",
+      "start": 159.92,
+      "duration": 5.64
+    },
+    {
+      "text": "Standard Ilei 802.3 3 AF, auch POE",
+      "start": 161.319,
+      "duration": 5.761
+    },
+    {
+      "text": "genannt. Dieser funktioniert mit",
+      "start": 165.56,
+      "duration": 4.64
+    },
+    {
+      "text": "Fastnet, also 100 Mbits pro Sekunde und",
+      "start": 167.08,
+      "duration": 5.2
+    },
+    {
+      "text": "nutzt nur zwei der vier ADare im",
+      "start": 170.2,
+      "duration": 3.88
+    },
+    {
+      "text": "Netzwerkkabel für die Datenübertragung.",
+      "start": 172.28,
+      "duration": 4.12
+    },
+    {
+      "text": "Die übrigen beiden ADE bleiben frei und",
+      "start": 174.08,
+      "duration": 4.48
+    },
+    {
+      "text": "genau diese können wir nutzen, um Strom",
+      "start": 176.4,
+      "duration": 4.199
+    },
+    {
+      "text": "einzuspeisen. Das nennt man dann Spare",
+      "start": 178.56,
+      "duration": 4.319
+    },
+    {
+      "text": "per Speisung. Alternativ kann auch Strom",
+      "start": 180.599,
+      "duration": 3.801
+    },
+    {
+      "text": "direkt über die Datenleitung geschickt",
+      "start": 182.879,
+      "duration": 3.0
+    },
+    {
+      "text": "werden. Das nennt man dann wiederum",
+      "start": 184.4,
+      "duration": 3.32
+    },
+    {
+      "text": "Phantomspeisung. Die Spannung liegt hier",
+      "start": 185.879,
+      "duration": 4.801
+    },
+    {
+      "text": "bei rund 48 Volt und pro Port sind bis",
+      "start": 187.72,
+      "duration": 6.32
+    },
+    {
+      "text": "zu 15,4 Watt möglich. Davon kommen wegen",
+      "start": 190.68,
+      "duration": 6.52
+    },
+    {
+      "text": "Leistungsverlusten am Ende etwa 12,95",
+      "start": 194.04,
+      "duration": 5.119
+    },
+    {
+      "text": "Watt beim Gerät an. Das reicht für",
+      "start": 197.2,
+      "duration": 4.08
+    },
+    {
+      "text": "kleine Geräte wie WLAN Access Points",
+      "start": 199.159,
+      "duration": 4.0
+    },
+    {
+      "text": "oder Kameras aber vollkommen aus. Der",
+      "start": 201.28,
+      "duration": 4.0
+    },
+    {
+      "text": "nächste Schritt ist POE Plus, auch",
+      "start": 203.159,
+      "duration": 5.08
+    },
+    {
+      "text": "bekannt als iilei 802.3",
+      "start": 205.28,
+      "duration": 4.92
+    },
+    {
+      "text": "AT. Dieser Standard wurde entwickelt, um",
+      "start": 208.239,
+      "duration": 4.0
+    },
+    {
+      "text": "auch Gigabitet zu unterstützen. Das",
+      "start": 210.2,
+      "duration": 4.16
+    },
+    {
+      "text": "nutzt alle vier Adernpare für die",
+      "start": 212.239,
+      "duration": 3.681
+    },
+    {
+      "text": "Datenübertragung. Deshalb funktioniert",
+      "start": 214.36,
+      "duration": 3.56
+    },
+    {
+      "text": "hier auch nur noch die Phantomspeisung.",
+      "start": 215.92,
+      "duration": 4.0
+    },
+    {
+      "text": "Die Leistung wurde fast verdoppelt, bis",
+      "start": 217.92,
+      "duration": 4.08
+    },
+    {
+      "text": "zu 30 Watt pro Porte möglich. Am",
+      "start": 219.92,
+      "duration": 5.48
+    },
+    {
+      "text": "Endgerät kommen etwa 25,5 W an. Ideal",
+      "start": 222.0,
+      "duration": 5.56
+    },
+    {
+      "text": "für leistungsstärkere Gerät. Und dann",
+      "start": 225.4,
+      "duration": 5.28
+    },
+    {
+      "text": "gibt es noch POE Plus+ nach dem Standard",
+      "start": 227.56,
+      "duration": 5.56
+    },
+    {
+      "text": "IEi 802.3",
+      "start": 230.68,
+      "duration": 4.44
+    },
+    {
+      "text": "BT. Hier werden erstmals alle vier",
+      "start": 233.12,
+      "duration": 4.039
+    },
+    {
+      "text": "Aderpaare für die Stromversor genutzt.",
+      "start": 235.12,
+      "duration": 4.08
+    },
+    {
+      "text": "Das nennt man dann vor per Power over",
+      "start": 237.159,
+      "duration": 4.961
+    },
+    {
+      "text": "Isaneret oder kurz 4 PPOE. Damit sind",
+      "start": 239.2,
+      "duration": 5.8
+    },
+    {
+      "text": "Leistungen von 60 Watt pro Port möglich.",
+      "start": 242.12,
+      "duration": 5.479
+    },
+    {
+      "text": "Am Endgerät kommen allerdings rund 51",
+      "start": 245.0,
+      "duration": 4.4
+    },
+    {
+      "text": "Watt an. Damit lässt sich z.B. Wi ein",
+      "start": 247.599,
+      "duration": 2.881
+    },
+    {
+      "text": "kompletter Arbeitsplatz mit",
+      "start": 249.4,
+      "duration": 3.08
+    },
+    {
+      "text": "Stromversorgung, Monitor, Thinklein,",
+      "start": 250.48,
+      "duration": 3.72
+    },
+    {
+      "text": "Telefon und alles über ein einziges",
+      "start": 252.48,
+      "duration": 3.16
+    },
+    {
+      "text": "Netzwerkkabel. Die höchste derzeit",
+      "start": 254.2,
+      "duration": 5.159
+    },
+    {
+      "text": "definierte Klasse ist POE Plus+ nach ii",
+      "start": 255.64,
+      "duration": 5.36
+    },
+    {
+      "text": "802.3",
+      "start": 259.359,
+      "duration": 4.201
+    },
+    {
+      "text": "BT. Hier sind bis zu 90 Watt pro Port",
+      "start": 261.0,
+      "duration": 5.479
+    },
+    {
+      "text": "möglich. Am Gerät kommen davon ca. 71",
+      "start": 263.56,
+      "duration": 4.28
+    },
+    {
+      "text": "Watt an genug, um komplette",
+      "start": 266.479,
+      "duration": 3.28
+    },
+    {
+      "text": "Arbeitsplätze oder Beleuchtungssysteme",
+      "start": 267.84,
+      "duration": 3.76
+    },
+    {
+      "text": "direkt über das Netzwerk mit Strom zu",
+      "start": 269.759,
+      "duration": 3.601
+    },
+    {
+      "text": "versorgen. Denkbar sind auch Displays,",
+      "start": 271.6,
+      "duration": 3.56
+    },
+    {
+      "text": "LED Lichtsysteme oder digitale",
+      "start": 273.36,
+      "duration": 3.52
+    },
+    {
+      "text": "Infoscreens, die nicht nur gesteuert,",
+      "start": 275.16,
+      "duration": 3.4
+    },
+    {
+      "text": "sondern auch mit Strom versorgt werden",
+      "start": 276.88,
+      "duration": 4.08
+    },
+    {
+      "text": "sollen. Alles über ein einziges RJ45",
+      "start": 278.56,
+      "duration": 4.6
+    },
+    {
+      "text": "gab. Damit wird der AJ45 Stecker so",
+      "start": 280.96,
+      "duration": 4.6
+    },
+    {
+      "text": "etwas wie ein USB ein Standardanschluss",
+      "start": 283.16,
+      "duration": 4.759
+    },
+    {
+      "text": "für Strom und Daten gleichzeitig. In",
+      "start": 285.56,
+      "duration": 4.4
+    },
+    {
+      "text": "Zusammenhang mit PowerO Iseret fällt",
+      "start": 287.919,
+      "duration": 4.72
+    },
+    {
+      "text": "öfters mal auch der Begriff POE Budget.",
+      "start": 289.96,
+      "duration": 4.4
+    },
+    {
+      "text": "Und was bedeutet jetzt eigentlich POE",
+      "start": 292.639,
+      "duration": 3.801
+    },
+    {
+      "text": "Budget bei einem Switch und wie kann ich",
+      "start": 294.36,
+      "duration": 3.96
+    },
+    {
+      "text": "mir das Ganze anschauen oder vorstellen?",
+      "start": 296.44,
+      "duration": 3.319
+    },
+    {
+      "text": "Als Beispiel habe ich euch hier mal den",
+      "start": 298.32,
+      "duration": 5.0
+    },
+    {
+      "text": "Unify Pro Max 24 POE Switch mitgebracht.",
+      "start": 299.759,
+      "duration": 4.921
+    },
+    {
+      "text": "Ein klassischer Switch, den man",
+      "start": 303.32,
+      "duration": 3.08
+    },
+    {
+      "text": "letztendlich einsetzen kann im 19 Zoll",
+      "start": 304.68,
+      "duration": 3.84
+    },
+    {
+      "text": "Format. Wir haben hier vorne einmal 8*",
+      "start": 306.4,
+      "duration": 5.48
+    },
+    {
+      "text": "Gigabit Ezet POE Plus mit 30 Watt, dann",
+      "start": 308.52,
+      "duration": 6.92
+    },
+    {
+      "text": "haben wir 8 Gigabitet POE Plus+ mit 60",
+      "start": 311.88,
+      "duration": 6.8
+    },
+    {
+      "text": "Watt pro Port und noch mal 8 x 2,5G",
+      "start": 315.44,
+      "duration": 6.199
+    },
+    {
+      "text": "POE++ auch mit 60 Watt. So, jetzt denkt",
+      "start": 318.68,
+      "duration": 4.519
+    },
+    {
+      "text": "man, ja, ist ja cool, dann rechne ich",
+      "start": 321.639,
+      "duration": 3.361
+    },
+    {
+      "text": "jetzt quasi einfach alle Ports zusammen",
+      "start": 323.199,
+      "duration": 3.44
+    },
+    {
+      "text": "und dann habe ich meinen POE Budget und",
+      "start": 325.0,
+      "duration": 4.319
+    },
+    {
+      "text": "meine POE Gesamtkapazität. Also 8 x 30",
+      "start": 326.639,
+      "duration": 6.601
+    },
+    {
+      "text": "Watt sind 240 Watt und 16 x POE+ sind",
+      "start": 329.319,
+      "duration": 7.361
+    },
+    {
+      "text": "960 Watt macht in Summe 1200 Watt. Das",
+      "start": 333.24,
+      "duration": 5.44
+    },
+    {
+      "text": "allerdings ist ein Druckschluss, weil",
+      "start": 336.68,
+      "duration": 3.76
+    },
+    {
+      "text": "das ist nicht so und das hat damit zu",
+      "start": 338.68,
+      "duration": 4.04
+    },
+    {
+      "text": "tun, wie natürlich die, ich sag mal",
+      "start": 340.44,
+      "duration": 4.24
+    },
+    {
+      "text": "Stromzuleitung von dem Switch geregelt",
+      "start": 342.72,
+      "duration": 3.44
+    },
+    {
+      "text": "ist und wie groß natürlich auch das",
+      "start": 344.68,
+      "duration": 3.12
+    },
+    {
+      "text": "Netzteil des Switches ist. In diesem",
+      "start": 346.16,
+      "duration": 2.879
+    },
+    {
+      "text": "Fall ist es so, dass das PoE",
+      "start": 347.8,
+      "duration": 3.72
+    },
+    {
+      "text": "Gesamtbudget hier bei 400 Watt liegt.",
+      "start": 349.039,
+      "duration": 4.201
+    },
+    {
+      "text": "Wobei man auch da sagen muss, man wird",
+      "start": 351.52,
+      "duration": 3.239
+    },
+    {
+      "text": "nie auf den Fall kommen, dass man",
+      "start": 353.24,
+      "duration": 4.48
+    },
+    {
+      "text": "wirklich an jedem Portoe Plus+ Power",
+      "start": 354.759,
+      "duration": 4.521
+    },
+    {
+      "text": "anliegt. Also ist das auch wichtig zu",
+      "start": 357.72,
+      "duration": 2.8
+    },
+    {
+      "text": "wissen, dass ihr, wenn ihr euch ein",
+      "start": 359.28,
+      "duration": 3.52
+    },
+    {
+      "text": "Switch holt und auch da entsprechend mal",
+      "start": 360.52,
+      "duration": 3.959
+    },
+    {
+      "text": "durchrechnen müsst, was ihr dann",
+      "start": 362.8,
+      "duration": 3.56
+    },
+    {
+      "text": "letztendlich braucht. Und auf der Uni",
+      "start": 364.479,
+      "duration": 3.401
+    },
+    {
+      "text": "Webseite z.B. steht auch bei jedem",
+      "start": 366.36,
+      "duration": 3.959
+    },
+    {
+      "text": "Switch dabei, wie viel POE Power er hat.",
+      "start": 367.88,
+      "duration": 3.68
+    },
+    {
+      "text": "Klar, wenn man jetzt z.B. kleinere",
+      "start": 370.319,
+      "duration": 2.72
+    },
+    {
+      "text": "Switche hat, da ist es so, da kann man",
+      "start": 371.56,
+      "duration": 2.88
+    },
+    {
+      "text": "natürlich durch den Zukauf von dem",
+      "start": 373.039,
+      "duration": 4.401
+    },
+    {
+      "text": "Netzteil z.B. bei diesem Ultra Switch äh",
+      "start": 374.44,
+      "duration": 5.28
+    },
+    {
+      "text": "letztendlich dann auch die POE, das POE",
+      "start": 377.44,
+      "duration": 3.64
+    },
+    {
+      "text": "Budget ein bisschen erhöhen, aber bei",
+      "start": 379.72,
+      "duration": 3.08
+    },
+    {
+      "text": "den großen Switches ist natürlich",
+      "start": 381.08,
+      "duration": 3.08
+    },
+    {
+      "text": "festgelegt, wenn ihr natürlich sagt,",
+      "start": 382.8,
+      "duration": 3.399
+    },
+    {
+      "text": "okay, 400 Watt in Summe für den gesamten",
+      "start": 384.16,
+      "duration": 3.56
+    },
+    {
+      "text": "Switch sind mir zu wenig, dann gibt's",
+      "start": 386.199,
+      "duration": 3.44
+    },
+    {
+      "text": "natürlich von Uniy auch Enterprise",
+      "start": 387.72,
+      "duration": 3.759
+    },
+    {
+      "text": "Switcher, die deutlich mehr POE",
+      "start": 389.639,
+      "duration": 3.68
+    },
+    {
+      "text": "Gesamtkapazität zur Verfügung stellen.",
+      "start": 391.479,
+      "duration": 3.0
+    },
+    {
+      "text": "Jetzt fragt ihr euch sicher, okay,",
+      "start": 393.319,
+      "duration": 2.681
+    },
+    {
+      "text": "welche Geräte kann ich denn jetzt über",
+      "start": 394.479,
+      "duration": 4.28
+    },
+    {
+      "text": "POE eigentlich ansteuern bzw. mit Strom",
+      "start": 396.0,
+      "duration": 4.28
+    },
+    {
+      "text": "versorgen? Ganz klassisch, als erstes",
+      "start": 398.759,
+      "duration": 3.041
+    },
+    {
+      "text": "fällt sicher dem ein oder anderen ein,",
+      "start": 400.28,
+      "duration": 3.199
+    },
+    {
+      "text": "okay, ist Access Points. In diesem Fall",
+      "start": 401.8,
+      "duration": 3.799
+    },
+    {
+      "text": "wäre es z.B. jetzt hier ein Unify XGS",
+      "start": 403.479,
+      "duration": 4.361
+    },
+    {
+      "text": "Access Point, den ich über POE Plus dann",
+      "start": 405.599,
+      "duration": 3.921
+    },
+    {
+      "text": "letztendlich mit Strom versorgen kann",
+      "start": 407.84,
+      "duration": 3.72
+    },
+    {
+      "text": "und der dann letztendlich mein WLANignal",
+      "start": 409.52,
+      "duration": 3.399
+    },
+    {
+      "text": "verteilt. Dann haben wir natürlich noch",
+      "start": 411.56,
+      "duration": 3.199
+    },
+    {
+      "text": "sowas wie Kameras",
+      "start": 412.919,
+      "duration": 4.761
+    },
+    {
+      "text": "dann über das Ethernetkabel entsprechend",
+      "start": 414.759,
+      "duration": 4.601
+    },
+    {
+      "text": "mit Strom versorgen kann und die dann",
+      "start": 417.68,
+      "duration": 3.76
+    },
+    {
+      "text": "letztendlich auch meine mein Videobild",
+      "start": 419.36,
+      "duration": 4.04
+    },
+    {
+      "text": "und meine Videobewachung nutzen und",
+      "start": 421.44,
+      "duration": 4.159
+    },
+    {
+      "text": "sichtbar machen oder auch Telefone, wir",
+      "start": 423.4,
+      "duration": 3.919
+    },
+    {
+      "text": "sehen es auf der rechten Seite hier. Ähm",
+      "start": 425.599,
+      "duration": 3.04
+    },
+    {
+      "text": "was ich aber auch sehr spannend finde,",
+      "start": 427.319,
+      "duration": 2.681
+    },
+    {
+      "text": "sind auch kleinere Displays. Wir haben",
+      "start": 428.639,
+      "duration": 3.721
+    },
+    {
+      "text": "hier ein 21 Zoll Display für Unify",
+      "start": 430.0,
+      "duration": 4.28
+    },
+    {
+      "text": "Connect z.B. Das wird natürlich dann",
+      "start": 432.36,
+      "duration": 4.04
+    },
+    {
+      "text": "wahrscheinlich eher mit POE+ oder mit",
+      "start": 434.28,
+      "duration": 4.24
+    },
+    {
+      "text": "POE++ versorgt, weil wir da natürlich",
+      "start": 436.4,
+      "duration": 3.84
+    },
+    {
+      "text": "auch höhere Leistung für so ein Display",
+      "start": 438.52,
+      "duration": 3.44
+    },
+    {
+      "text": "benötigen. Aber ich find spannend, dass",
+      "start": 440.24,
+      "duration": 3.2
+    },
+    {
+      "text": "man mit der entsprechenden Infrastruktur",
+      "start": 441.96,
+      "duration": 3.519
+    },
+    {
+      "text": "im Hintergrund sowas auch komplett über",
+      "start": 443.44,
+      "duration": 3.84
+    },
+    {
+      "text": "ein Netzwerkkabel steuern kann. Welche",
+      "start": 445.479,
+      "duration": 3.201
+    },
+    {
+      "text": "Geräte aber viele von euch vielleicht",
+      "start": 447.28,
+      "duration": 3.08
+    },
+    {
+      "text": "nicht auf dem Schirm haben, sind auch",
+      "start": 448.68,
+      "duration": 3.359
+    },
+    {
+      "text": "Switche. Also, wir haben hier z.B. den",
+      "start": 450.36,
+      "duration": 4.559
+    },
+    {
+      "text": "Flex Mini 2,5G. Den kann ich quasi ganz",
+      "start": 452.039,
+      "duration": 6.28
+    },
+    {
+      "text": "einfach über ein POE Plus bzw. POE",
+      "start": 454.919,
+      "duration": 5.481
+    },
+    {
+      "text": "einfach mit Strom versorgen. Da geht",
+      "start": 458.319,
+      "duration": 3.481
+    },
+    {
+      "text": "natürlich dann nichts mehr raus. Also,",
+      "start": 460.4,
+      "duration": 3.32
+    },
+    {
+      "text": "ich kann dann da keine POE Geräte",
+      "start": 461.8,
+      "duration": 3.32
+    },
+    {
+      "text": "anschließen, aber es ist halt sehr",
+      "start": 463.72,
+      "duration": 2.4
+    },
+    {
+      "text": "praktisch, dass ich hier wirklich einen",
+      "start": 465.12,
+      "duration": 2.24
+    },
+    {
+      "text": "kleinen Switch habe, den ich dann",
+      "start": 466.12,
+      "duration": 2.84
+    },
+    {
+      "text": "letztendlich ähm z.B. bei meinem",
+      "start": 467.36,
+      "duration": 3.119
+    },
+    {
+      "text": "Fernseher installieren kann, ohne dass",
+      "start": 468.96,
+      "duration": 2.959
+    },
+    {
+      "text": "ich da jetzt wirklich gucken muss, äh",
+      "start": 470.479,
+      "duration": 2.481
+    },
+    {
+      "text": "wie ich da jetzt irgendwie Strom",
+      "start": 471.919,
+      "duration": 2.521
+    },
+    {
+      "text": "entsprechend zu dem Switch bekomme. Eine",
+      "start": 472.96,
+      "duration": 2.919
+    },
+    {
+      "text": "weitere Variante ist aber noch ein",
+      "start": 474.44,
+      "duration": 3.36
+    },
+    {
+      "text": "Upgrade dazu, ist quasi der Ultra",
+      "start": 475.879,
+      "duration": 3.841
+    },
+    {
+      "text": "Switch. Da habe ich dann quasi ein POE",
+      "start": 477.8,
+      "duration": 4.72
+    },
+    {
+      "text": "Plus Eingang und kann dann mit 7 POE",
+      "start": 479.72,
+      "duration": 4.599
+    },
+    {
+      "text": "Plus Worts sogar rausgehen. Also das ist",
+      "start": 482.52,
+      "duration": 3.639
+    },
+    {
+      "text": "natürlich für weitere Anwendung möglich.",
+      "start": 484.319,
+      "duration": 3.081
+    },
+    {
+      "text": "Und das ist auch der Switch, den ich",
+      "start": 486.159,
+      "duration": 3.361
+    },
+    {
+      "text": "meinte vorhin, der wirklich auch bis zu",
+      "start": 487.4,
+      "duration": 4.84
+    },
+    {
+      "text": "210 Watt entsprechend da mit dem",
+      "start": 489.52,
+      "duration": 4.76
+    },
+    {
+      "text": "Netzteil zur Verfügung stellen kann. Äh",
+      "start": 492.24,
+      "duration": 3.28
+    },
+    {
+      "text": "das ist natürlich auch ein gutes",
+      "start": 494.28,
+      "duration": 2.68
+    },
+    {
+      "text": "Upgrade. Klar muss man natürlich dann",
+      "start": 495.52,
+      "duration": 2.88
+    },
+    {
+      "text": "das so sehen, dass man da letztendlich",
+      "start": 496.96,
+      "duration": 2.919
+    },
+    {
+      "text": "dann einfach ein Netzteil anschließt,",
+      "start": 498.4,
+      "duration": 3.239
+    },
+    {
+      "text": "damit dann da auch diese POE Power zur",
+      "start": 499.879,
+      "duration": 3.0
+    },
+    {
+      "text": "Verfügung steht. Der ein oder andere von",
+      "start": 501.639,
+      "duration": 3.28
+    },
+    {
+      "text": "euch hat sicher ein Cloud Gateway Ultra",
+      "start": 502.879,
+      "duration": 3.72
+    },
+    {
+      "text": "am Start und hat gesagt, boah, es wäre",
+      "start": 504.919,
+      "duration": 2.881
+    },
+    {
+      "text": "cool, wenn ich da auch noch irgendwie",
+      "start": 506.599,
+      "duration": 3.201
+    },
+    {
+      "text": "ein POE Port hätte, um z.B. für den",
+      "start": 507.8,
+      "duration": 3.959
+    },
+    {
+      "text": "Access Point mit Strom zu versorgen. Und",
+      "start": 509.8,
+      "duration": 3.599
+    },
+    {
+      "text": "ich habe letztens im Unify Store durch",
+      "start": 511.759,
+      "duration": 3.881
+    },
+    {
+      "text": "Zufall einen richtig coolen Poe Adapter",
+      "start": 513.399,
+      "duration": 3.721
+    },
+    {
+      "text": "gefunden, den wir uns jetzt mal näher im",
+      "start": 515.64,
+      "duration": 3.199
+    },
+    {
+      "text": "Detail anschauen. Hier vor mir auf dem",
+      "start": 517.12,
+      "duration": 3.96
+    },
+    {
+      "text": "Tisch seht ihr jetzt den Unify POE Plus",
+      "start": 518.839,
+      "duration": 4.401
+    },
+    {
+      "text": "und USB-C Adapter. Das ist ein richtig",
+      "start": 521.08,
+      "duration": 3.64
+    },
+    {
+      "text": "gutes Netzteil, was ich durch Zufall,",
+      "start": 523.24,
+      "duration": 3.32
+    },
+    {
+      "text": "wie gesagt, im Unify Store gefunden",
+      "start": 524.72,
+      "duration": 3.2
+    },
+    {
+      "text": "habe. Das möchte ich euch heute einmal",
+      "start": 526.56,
+      "duration": 3.44
+    },
+    {
+      "text": "zeigen, damit ihr z.B. mit eurem Cloud",
+      "start": 527.92,
+      "duration": 3.919
+    },
+    {
+      "text": "Gateway Ultra oder Cloud Gateway Max",
+      "start": 530.0,
+      "duration": 4.24
+    },
+    {
+      "text": "entsprechend einen POE Portkommt. Was",
+      "start": 531.839,
+      "duration": 3.321
+    },
+    {
+      "text": "haben wir hier? Wir haben zunächst",
+      "start": 534.24,
+      "duration": 2.24
+    },
+    {
+      "text": "einmal klar dieses Netzteil. Da haben",
+      "start": 535.16,
+      "duration": 2.52
+    },
+    {
+      "text": "wir auf der Rückseite normalen",
+      "start": 536.48,
+      "duration": 3.28
+    },
+    {
+      "text": "klassischen Kaltgeräte Anschluss. Da",
+      "start": 537.68,
+      "duration": 3.56
+    },
+    {
+      "text": "kann ich z.B. dieses Kabel jetzt hier",
+      "start": 539.76,
+      "duration": 3.0
+    },
+    {
+      "text": "reinstecken. Kann das Ganze sogar auch",
+      "start": 541.24,
+      "duration": 3.08
+    },
+    {
+      "text": "verriegeln. Das heißt, da hält auch",
+      "start": 542.76,
+      "duration": 3.759
+    },
+    {
+      "text": "alles. Das ist super easy zu nutzen.",
+      "start": 544.32,
+      "duration": 3.24
+    },
+    {
+      "text": "Dann haben wir hier an der Seite noch",
+      "start": 546.519,
+      "duration": 2.201
+    },
+    {
+      "text": "die Möglichkeit auch so eine kleine",
+      "start": 547.56,
+      "duration": 2.719
+    },
+    {
+      "text": "Halterung dran zu machen. Wenn ich diese",
+      "start": 548.72,
+      "duration": 3.0
+    },
+    {
+      "text": "dieses Netzteil irgendwo dran schrauben",
+      "start": 550.279,
+      "duration": 3.041
+    },
+    {
+      "text": "möchte, kann ich das hier quasi einfach",
+      "start": 551.72,
+      "duration": 3.88
+    },
+    {
+      "text": "reinklippen und so an den Schrank oder",
+      "start": 553.32,
+      "duration": 3.84
+    },
+    {
+      "text": "wo immer es ich auch installiert habe",
+      "start": 555.6,
+      "duration": 2.88
+    },
+    {
+      "text": "installieren. Wenn wir jetzt uns die",
+      "start": 557.16,
+      "duration": 2.64
+    },
+    {
+      "text": "andere Seite anschauen, dann sehen wir,",
+      "start": 558.48,
+      "duration": 4.16
+    },
+    {
+      "text": "hier haben wir hier ein 10G POE Plus",
+      "start": 559.8,
+      "duration": 4.4
+    },
+    {
+      "text": "Port. Das heißt, hier können wir nachher",
+      "start": 562.64,
+      "duration": 2.96
+    },
+    {
+      "text": "den Access Point entsprechend",
+      "start": 564.2,
+      "duration": 3.16
+    },
+    {
+      "text": "einstecken. Und wenn ich jetzt an diesem",
+      "start": 565.6,
+      "duration": 3.4
+    },
+    {
+      "text": "Kabel mal weitergehe, haben wir hier",
+      "start": 567.36,
+      "duration": 2.479
+    },
+    {
+      "text": "noch zwei weitere",
+      "start": 569.0,
+      "duration": 2.399
+    },
+    {
+      "text": "Anschlussmöglichkeiten. Zum einen einmal",
+      "start": 569.839,
+      "duration": 5.281
+    },
+    {
+      "text": "ein USB-C Kabel und ein R45 Stecker für",
+      "start": 571.399,
+      "duration": 5.281
+    },
+    {
+      "text": "die Netzwerkverbindung. So, jetzt fragt",
+      "start": 575.12,
+      "duration": 3.04
+    },
+    {
+      "text": "ihr euch sicher, okay, wie installiert",
+      "start": 576.68,
+      "duration": 2.8
+    },
+    {
+      "text": "man das Ganze? Dazu habe ich euch hier",
+      "start": 578.16,
+      "duration": 2.84
+    },
+    {
+      "text": "jetzt mal mein Cloudgateway Max",
+      "start": 579.48,
+      "duration": 3.16
+    },
+    {
+      "text": "rangeholt. Wir sehen ja hier auf der",
+      "start": 581.0,
+      "duration": 3.44
+    },
+    {
+      "text": "Rückseite habe ich vier",
+      "start": 582.64,
+      "duration": 4.28
+    },
+    {
+      "text": "Netzwerkanchlüsse und mein USB-C. Also",
+      "start": 584.44,
+      "duration": 4.68
+    },
+    {
+      "text": "ganz klassisch schließe hier mein USB-C",
+      "start": 586.92,
+      "duration": 3.72
+    },
+    {
+      "text": "an die Stromversorgung des Cloud",
+      "start": 589.12,
+      "duration": 3.48
+    },
+    {
+      "text": "Gateways an. Und dann haben wir ja hier,",
+      "start": 590.64,
+      "duration": 3.72
+    },
+    {
+      "text": "weil wir keinen POE haben, natürlich die",
+      "start": 592.6,
+      "duration": 3.2
+    },
+    {
+      "text": "Möglichkeit, einfach hier mein",
+      "start": 594.36,
+      "duration": 3.52
+    },
+    {
+      "text": "Netzwerkkabel reinzustecken. Mein A45",
+      "start": 595.8,
+      "duration": 3.599
+    },
+    {
+      "text": "Stecker, den drehen wir einfach mal hier",
+      "start": 597.88,
+      "duration": 3.199
+    },
+    {
+      "text": "rein. Was ich übrigens sehr cool finde,",
+      "start": 599.399,
+      "duration": 3.401
+    },
+    {
+      "text": "wir haben hier auch schon Esser Lighting",
+      "start": 601.079,
+      "duration": 3.32
+    },
+    {
+      "text": "verbaut. Das heißt, man könnte da sogar",
+      "start": 602.8,
+      "duration": 3.2
+    },
+    {
+      "text": "auch schon theoretisch Esser Lighting",
+      "start": 604.399,
+      "duration": 3.88
+    },
+    {
+      "text": "nutzen, wenn man das hat. Äh und was",
+      "start": 606.0,
+      "duration": 3.36
+    },
+    {
+      "text": "machen wir dann? Dann haben wir hier",
+      "start": 608.279,
+      "duration": 3.321
+    },
+    {
+      "text": "noch ein quasi Access Point, den ich mal",
+      "start": 609.36,
+      "duration": 4.08
+    },
+    {
+      "text": "am Start gebracht habe. Den können wir",
+      "start": 611.6,
+      "duration": 3.479
+    },
+    {
+      "text": "quasi hinten erstmal entsprechend",
+      "start": 613.44,
+      "duration": 3.16
+    },
+    {
+      "text": "anschließen, das Netzwerkkabel hinten",
+      "start": 615.079,
+      "duration": 2.841
+    },
+    {
+      "text": "reinstecken. Dann müssen wir einmal kurz",
+      "start": 616.6,
+      "duration": 3.64
+    },
+    {
+      "text": "hier dieses Netzwerkkabel da reinmachen.",
+      "start": 617.92,
+      "duration": 3.56
+    },
+    {
+      "text": "So, zack. Und dann haben wir das",
+      "start": 620.24,
+      "duration": 2.8
+    },
+    {
+      "text": "verbunden. Und dann schließe ich diesen",
+      "start": 621.48,
+      "duration": 3.84
+    },
+    {
+      "text": "Access Point quasi ganz einfach hier an",
+      "start": 623.04,
+      "duration": 4.28
+    },
+    {
+      "text": "das Netzteil mit an, ne? Einfach ganz",
+      "start": 625.32,
+      "duration": 3.88
+    },
+    {
+      "text": "hier ganz easy rein. So. Und damit hätte",
+      "start": 627.32,
+      "duration": 4.24
+    },
+    {
+      "text": "ich quasi in meinem Cloud Gateway Max",
+      "start": 629.2,
+      "duration": 4.28
+    },
+    {
+      "text": "jetzt hier diesen Access Point an Start",
+      "start": 631.56,
+      "duration": 3.399
+    },
+    {
+      "text": "gebracht und kann den letztendlich dann",
+      "start": 633.48,
+      "duration": 3.28
+    },
+    {
+      "text": "über POE entsprechend nutzen. Ich hoffe,",
+      "start": 634.959,
+      "duration": 2.921
+    },
+    {
+      "text": "dieses Video hat euch eine gute",
+      "start": 636.76,
+      "duration": 3.12
+    },
+    {
+      "text": "Übersicht und Klarheit geschafft beim",
+      "start": 637.88,
+      "duration": 4.32
+    },
+    {
+      "text": "Thema POE. Grundsätzlich muss ich sagen,",
+      "start": 639.88,
+      "duration": 4.12
+    },
+    {
+      "text": "das Thema POIE Budget sollte man sich",
+      "start": 642.2,
+      "duration": 2.759
+    },
+    {
+      "text": "auf jeden Fall ein bisschen",
+      "start": 644.0,
+      "duration": 2.639
+    },
+    {
+      "text": "detaillierter anschauen. Wie gesagt,",
+      "start": 644.959,
+      "duration": 3.56
+    },
+    {
+      "text": "z.B. Auf der Unifer Webseite steht bei",
+      "start": 646.639,
+      "duration": 3.88
+    },
+    {
+      "text": "jedem Switch ganz genau, wie die POE",
+      "start": 648.519,
+      "duration": 3.681
+    },
+    {
+      "text": "Gesamtkapazität ist, sodass ihr das",
+      "start": 650.519,
+      "duration": 3.641
+    },
+    {
+      "text": "natürlich auch vernünftig kalkulieren",
+      "start": 652.2,
+      "duration": 4.52
+    },
+    {
+      "text": "kann. Da mein Tipp an euch versucht die",
+      "start": 654.16,
+      "duration": 4.6
+    },
+    {
+      "text": "POE Gesamtkapazität möglichst ein",
+      "start": 656.72,
+      "duration": 4.239
+    },
+    {
+      "text": "bisschen höher zu wählen. Gerade wenn",
+      "start": 658.76,
+      "duration": 4.199
+    },
+    {
+      "text": "natürlich auch zukünftig weitere POE",
+      "start": 660.959,
+      "duration": 3.801
+    },
+    {
+      "text": "Geräte dazu kommen, da lieber ein",
+      "start": 662.959,
+      "duration": 3.32
+    },
+    {
+      "text": "bisschen mehr einplanen als wenn Sinter",
+      "start": 664.76,
+      "duration": 3.319
+    },
+    {
+      "text": "zu eng wird und ihr dann komplett neuen",
+      "start": 666.279,
+      "duration": 3.201
+    },
+    {
+      "text": "Switch kaufen müsst. Des weiteren finde",
+      "start": 668.079,
+      "duration": 2.801
+    },
+    {
+      "text": "ich es auch sehr gut, dass man jetzt",
+      "start": 669.48,
+      "duration": 3.08
+    },
+    {
+      "text": "auch da beim Cloud Gateway Max oder",
+      "start": 670.88,
+      "duration": 3.399
+    },
+    {
+      "text": "Ultra da die Möglichkeit geschaffen hat",
+      "start": 672.56,
+      "duration": 3.719
+    },
+    {
+      "text": "mit diesem Netzteil entsprechend da auch",
+      "start": 674.279,
+      "duration": 4.481
+    },
+    {
+      "text": "ein POE Port oder POE Plus Port",
+      "start": 676.279,
+      "duration": 4.521
+    },
+    {
+      "text": "hinzuzufügen. Darüber hinaus gibt's ja",
+      "start": 678.76,
+      "duration": 3.519
+    },
+    {
+      "text": "auch, wie gesagt so kleine POE",
+      "start": 680.8,
+      "duration": 2.839
+    },
+    {
+      "text": "Injectoren, die man auch nutzen kann,",
+      "start": 682.279,
+      "duration": 2.441
+    },
+    {
+      "text": "wenn man sagen kann, okay, ich brauche",
+      "start": 683.639,
+      "duration": 3.44
+    },
+    {
+      "text": "jetzt an der Stelle vielleicht irgendwie",
+      "start": 684.72,
+      "duration": 4.799
+    },
+    {
+      "text": "POE Power, wo ich jetzt z.B. gerade kein",
+      "start": 687.079,
+      "duration": 4.241
+    },
+    {
+      "text": "Netzwerkkabel hinlegen kann. Ich habe es",
+      "start": 689.519,
+      "duration": 3.721
+    },
+    {
+      "text": "z.B. bei mir so gemacht, dass so ein POE",
+      "start": 691.32,
+      "duration": 3.88
+    },
+    {
+      "text": "Injector bei mir am Anfang auf dem",
+      "start": 693.24,
+      "duration": 3.719
+    },
+    {
+      "text": "Balkon ist, weil ich da z.B. wie kein",
+      "start": 695.2,
+      "duration": 3.56
+    },
+    {
+      "text": "Netzwerkkabel hinbekomme. Da ist",
+      "start": 696.959,
+      "duration": 3.521
+    },
+    {
+      "text": "natürlich so Lösung auf jeden Fall auch",
+      "start": 698.76,
+      "duration": 3.519
+    },
+    {
+      "text": "eine gute Sache. Jetzt würde ich von dir",
+      "start": 700.48,
+      "duration": 3.72
+    },
+    {
+      "text": "gerne mal wissen, welche POE Geräte hast",
+      "start": 702.279,
+      "duration": 3.441
+    },
+    {
+      "text": "du am Start? Gibt's vielleicht noch",
+      "start": 704.2,
+      "duration": 3.079
+    },
+    {
+      "text": "Geräte, wo du sagst, Jan, die sollte man",
+      "start": 705.72,
+      "duration": 2.52
+    },
+    {
+      "text": "sich auf jeden Fall auch noch mal",
+      "start": 707.279,
+      "duration": 3.161
+    },
+    {
+      "text": "anschauen. Oder hast du Fragen zum Thema",
+      "start": 708.24,
+      "duration": 3.839
+    },
+    {
+      "text": "Power overnet, dann schreib gerne",
+      "start": 710.44,
+      "duration": 3.24
+    },
+    {
+      "text": "Kommentar unter das Video und dann",
+      "start": 712.079,
+      "duration": 3.521
+    },
+    {
+      "text": "können wir da gerne diskutieren. Du",
+      "start": 713.68,
+      "duration": 3.599
+    },
+    {
+      "text": "möchtest einen Blick hinter die Kulissen",
+      "start": 715.6,
+      "duration": 3.16
+    },
+    {
+      "text": "werfen, was hier abseits von meinem",
+      "start": 717.279,
+      "duration": 3.12
+    },
+    {
+      "text": "YouTube-Kanal alles passiert, welche",
+      "start": 718.76,
+      "duration": 3.72
+    },
+    {
+      "text": "neuen Videos anstehen, welche neuen",
+      "start": 720.399,
+      "duration": 3.44
+    },
+    {
+      "text": "Produkte ich hier auf dem Tisch liegen",
+      "start": 722.48,
+      "duration": 3.159
+    },
+    {
+      "text": "habe, dann würde ich mega freuen, wenn",
+      "start": 723.839,
+      "duration": 3.8
+    },
+    {
+      "text": "du meinem Instagramkanal folgen wirst.",
+      "start": 725.639,
+      "duration": 3.681
+    },
+    {
+      "text": "Da habe ich z.B. auch schon diesen PoE",
+      "start": 727.639,
+      "duration": 3.64
+    },
+    {
+      "text": "Adapter frühzeitig einmal vorgestellt",
+      "start": 729.32,
+      "duration": 3.6
+    },
+    {
+      "text": "und gezeigt. Für den ein oder anderen",
+      "start": 731.279,
+      "duration": 3.721
+    },
+    {
+      "text": "sicher auch sehr, sehr hilfreich. Wenn",
+      "start": 732.92,
+      "duration": 3.44
+    },
+    {
+      "text": "du da nichts mehr verpassen willst, dann",
+      "start": 735.0,
+      "duration": 3.12
+    },
+    {
+      "text": "abonniere gerne meinen Kanal. Den Link",
+      "start": 736.36,
+      "duration": 2.8
+    },
+    {
+      "text": "dazu findest du unten in der",
+      "start": 738.12,
+      "duration": 2.44
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir dieses",
+      "start": 739.16,
+      "duration": 3.72
+    },
+    {
+      "text": "Grundlagen Video zum Thema Power Easet",
+      "start": 740.56,
+      "duration": 3.719
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 742.88,
+      "duration": 2.84
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 744.279,
+      "duration": 3.081
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 745.72,
+      "duration": 3.119
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 747.36,
+      "duration": 3.12
+    },
+    {
+      "text": "beneigt wirst, sobald ich ein neues",
+      "start": 748.839,
+      "duration": 3.281
+    },
+    {
+      "text": "Video hochlade. Ich bedanke mich bei dir",
+      "start": 750.48,
+      "duration": 3.28
+    },
+    {
+      "text": "fürs Zuschauen und sage ciao bis zum",
+      "start": 752.12,
+      "duration": 4.08
+    },
+    {
+      "text": "nächsten Mal.",
+      "start": 753.76,
+      "duration": 9.519
+    },
+    {
+      "text": "[Musik]",
+      "start": 756.2,
+      "duration": 10.06
+    },
+    {
+      "text": "โ",
+      "start": 763.279,
+      "duration": 6.041
+    },
+    {
+      "text": "[Musik]",
+      "start": 766.26,
+      "duration": 3.06
+    }
+  ]
+}

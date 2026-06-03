@@ -1,0 +1,1971 @@
+{
+  "video_id": "xAtRdBDRoMc",
+  "title": "Matter is getting serious! Finally - the Shelly mmWave is here, cool stuff from Aqara and more sm...",
+  "url": "https://www.youtube.com/watch?v=xAtRdBDRoMc",
+  "upload_date": null,
+  "duration": 996.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Moin meine Freunde des Mann zu Hauses.",
+      "start": 0.359,
+      "duration": 4.121
+    },
+    {
+      "text": "Da sind sie wieder die Smartome News und",
+      "start": 2.32,
+      "duration": 4.64
+    },
+    {
+      "text": "ich verspreche euch heute gibt es wieder",
+      "start": 4.48,
+      "duration": 5.48
+    },
+    {
+      "text": "coole Geräte und Metter meint es",
+      "start": 6.96,
+      "duration": 5.839
+    },
+    {
+      "text": "tatsächlich ernst und ja die erste",
+      "start": 9.96,
+      "duration": 6.52
+    },
+    {
+      "text": "Competition vom Smart Home, dass wir ja",
+      "start": 12.799,
+      "duration": 5.721
+    },
+    {
+      "text": "planen gemeinsam, dass ich soweit auch",
+      "start": 16.48,
+      "duration": 5.559
+    },
+    {
+      "text": "fertig und nächsten Mittwoch so ca. 20",
+      "start": 18.52,
+      "duration": 6.32
+    },
+    {
+      "text": "Uhr wird es einen neuen Livestream geben",
+      "start": 22.039,
+      "duration": 4.961
+    },
+    {
+      "text": "und zwar mit YouTube Kollegen unter",
+      "start": 24.84,
+      "duration": 4.359
+    },
+    {
+      "text": "anderem Thomas von Steuer dein Leben",
+      "start": 27.0,
+      "duration": 3.8
+    },
+    {
+      "text": "beispielsweise,",
+      "start": 29.199,
+      "duration": 3.641
+    },
+    {
+      "text": "das wird auch cool. Also auf jeden Fall",
+      "start": 30.8,
+      "duration": 3.64
+    },
+    {
+      "text": "vormerken und ich würde sagen, los",
+      "start": 32.84,
+      "duration": 4.6
+    },
+    {
+      "text": "geht's.",
+      "start": 34.44,
+      "duration": 3.0
+    },
+    {
+      "text": "Wir beginnen heute mal mit Akara. Zum",
+      "start": 38.28,
+      "duration": 4.56
+    },
+    {
+      "text": "einen den Thermostartup. Ein sehr",
+      "start": 40.64,
+      "duration": 5.12
+    },
+    {
+      "text": "umfangreiches Gerät mit einem tollen 4",
+      "start": 42.84,
+      "duration": 5.28
+    },
+    {
+      "text": "Zoll Touchscreen. Ja, integrierter",
+      "start": 45.76,
+      "duration": 5.68
+    },
+    {
+      "text": "Millimeter Wave Sensor. Ja, somit",
+      "start": 48.12,
+      "duration": 5.52
+    },
+    {
+      "text": "müssten Automatisierung möglich sein, um",
+      "start": 51.44,
+      "duration": 4.639
+    },
+    {
+      "text": "eben bei Anwesenheit die Temperatur zu",
+      "start": 53.64,
+      "duration": 5.0
+    },
+    {
+      "text": "steuern. Ja, für Apple Home ist z.B.",
+      "start": 56.079,
+      "duration": 4.841
+    },
+    {
+      "text": "auch die adaptive Raumtemperatur",
+      "start": 58.64,
+      "duration": 5.12
+    },
+    {
+      "text": "möglich. Ja, leider Gottes ist dieses",
+      "start": 60.92,
+      "duration": 5.199
+    },
+    {
+      "text": "Gerät eben hier noch nicht erhältlich",
+      "start": 63.76,
+      "duration": 4.08
+    },
+    {
+      "text": "und wohl auch nicht so schnell, wie ich",
+      "start": 66.119,
+      "duration": 4.64
+    },
+    {
+      "text": "damals bei der IFA erfahren habe. Ja,",
+      "start": 67.84,
+      "duration": 4.8
+    },
+    {
+      "text": "trotzdem können wir uns aber über eine",
+      "start": 70.759,
+      "duration": 3.961
+    },
+    {
+      "text": "Sache freuen, nämlich den Multistate",
+      "start": 72.64,
+      "duration": 4.799
+    },
+    {
+      "text": "Sensor. Der war auch auf der IFA, den",
+      "start": 74.72,
+      "duration": 4.88
+    },
+    {
+      "text": "P100.",
+      "start": 77.439,
+      "duration": 5.081
+    },
+    {
+      "text": "Ja, und der ist ja so, dass er dann eben",
+      "start": 79.6,
+      "duration": 6.24
+    },
+    {
+      "text": "schon bestellbar ist auf der Akara Seite",
+      "start": 82.52,
+      "duration": 6.919
+    },
+    {
+      "text": "und am 12. eben auch bei Amazon. Ja, wie",
+      "start": 85.84,
+      "duration": 5.56
+    },
+    {
+      "text": "du mittlerweile bei allen Geräten hier",
+      "start": 89.439,
+      "duration": 4.601
+    },
+    {
+      "text": "bei Akara hast, ist das zum einen wie",
+      "start": 91.4,
+      "duration": 6.359
+    },
+    {
+      "text": "Sigbi einbindbar oder auch Metread, also",
+      "start": 94.04,
+      "duration": 6.039
+    },
+    {
+      "text": "das Protokoll ist auswählbar. Ja, und du",
+      "start": 97.759,
+      "duration": 4.841
+    },
+    {
+      "text": "brauchst zum Switch eben keine Akara",
+      "start": 100.079,
+      "duration": 5.04
+    },
+    {
+      "text": "Bridge. Das geht eben über die App, über",
+      "start": 102.6,
+      "duration": 5.04
+    },
+    {
+      "text": "Bluetooth ohne Probleme. Da können sich",
+      "start": 105.119,
+      "duration": 4.28
+    },
+    {
+      "text": "einige wirklich noch eine Scheibe von",
+      "start": 107.64,
+      "duration": 3.56
+    },
+    {
+      "text": "abschneiden. Das ganze ist ein",
+      "start": 109.399,
+      "duration": 4.601
+    },
+    {
+      "text": "Kontaktsensor fürs Fenster der Tür,",
+      "start": 111.2,
+      "duration": 5.599
+    },
+    {
+      "text": "erkennt auch Vibration, aber eben auch",
+      "start": 114.0,
+      "duration": 5.479
+    },
+    {
+      "text": "Sturz oder die Ausrichtung, also die",
+      "start": 116.799,
+      "duration": 5.64
+    },
+    {
+      "text": "Neigung beispielsweise. Ja, damit sind",
+      "start": 119.479,
+      "duration": 5.401
+    },
+    {
+      "text": "viele Szenarien und Einsatzgebiete",
+      "start": 122.439,
+      "duration": 5.521
+    },
+    {
+      "text": "möglich. Ich habe mir natürlich für euch",
+      "start": 124.88,
+      "duration": 6.32
+    },
+    {
+      "text": "bestellt, also seid gespannt. Ja, auch",
+      "start": 127.96,
+      "duration": 5.56
+    },
+    {
+      "text": "bestellt habe ich mir den neuen Shelly",
+      "start": 131.2,
+      "duration": 5.319
+    },
+    {
+      "text": "Millim Wave Sensor. Na, den habe ich ja",
+      "start": 133.52,
+      "duration": 5.2
+    },
+    {
+      "text": "auch schon ganz kurz auf der IFA im",
+      "start": 136.519,
+      "duration": 5.281
+    },
+    {
+      "text": "Einsatz gesehen gehabt und ja, hier bin",
+      "start": 138.72,
+      "duration": 5.239
+    },
+    {
+      "text": "ich vor allen Dingen gespannt, wie er",
+      "start": 141.8,
+      "duration": 4.24
+    },
+    {
+      "text": "performt im Gegensatz zu meinen",
+      "start": 143.959,
+      "duration": 6.36
+    },
+    {
+      "text": "beispielsweise FP2 mm Radar. Ja, den",
+      "start": 146.04,
+      "duration": 6.52
+    },
+    {
+      "text": "habe ich hier im Büro beispielsweise im",
+      "start": 150.319,
+      "duration": 5.961
+    },
+    {
+      "text": "Einsatz. Ja, auch den FP300, der ja mit",
+      "start": 152.56,
+      "duration": 5.44
+    },
+    {
+      "text": "Batteriearbeit",
+      "start": 156.28,
+      "duration": 3.879
+    },
+    {
+      "text": "habe ich hier im Einsatz. Hab aber",
+      "start": 158.0,
+      "duration": 6.48
+    },
+    {
+      "text": "beispielsweise im Gäste Bad ja enorme",
+      "start": 160.159,
+      "duration": 7.041
+    },
+    {
+      "text": "Probleme. Ja, erst nach ein paar Wochen",
+      "start": 164.48,
+      "duration": 5.0
+    },
+    {
+      "text": "sind die aufgetreten. Werd euch hier",
+      "start": 167.2,
+      "duration": 4.759
+    },
+    {
+      "text": "aber noch weiter berichten dazu. Werde",
+      "start": 169.48,
+      "duration": 4.8
+    },
+    {
+      "text": "den jetzt wohl mal neu kalibrieren. Ja,",
+      "start": 171.959,
+      "duration": 4.36
+    },
+    {
+      "text": "wenn du da ähnliche Erfahrung hast, lass",
+      "start": 174.28,
+      "duration": 4.12
+    },
+    {
+      "text": "es uns wirklich gerne in den Kommentaren",
+      "start": 176.319,
+      "duration": 5.081
+    },
+    {
+      "text": "wissen. Ja, der Presence 4 von Shelly",
+      "start": 178.4,
+      "duration": 5.44
+    },
+    {
+      "text": "soll ja bis zu 42",
+      "start": 181.4,
+      "duration": 5.8
+    },
+    {
+      "text": "abdecken und bis zu sechs Personen. Ja,",
+      "start": 183.84,
+      "duration": 6.52
+    },
+    {
+      "text": "das ganze mit Sigbe Meta Over WiFi sowie",
+      "start": 187.2,
+      "duration": 6.399
+    },
+    {
+      "text": "natürlich direkt über Shelly. Ja, und",
+      "start": 190.36,
+      "duration": 6.2
+    },
+    {
+      "text": "wir werden uns gemeinsam das ganz genau",
+      "start": 193.599,
+      "duration": 5.121
+    },
+    {
+      "text": "anschauen. Vor allen Dingen natürlich",
+      "start": 196.56,
+      "duration": 5.36
+    },
+    {
+      "text": "auch mit den Zonen etc. Wenn du das",
+      "start": 198.72,
+      "duration": 5.079
+    },
+    {
+      "text": "alles nicht verpassen möchtest, dann",
+      "start": 201.92,
+      "duration": 3.64
+    },
+    {
+      "text": "freue ich mich natürlich, wenn du den",
+      "start": 203.799,
+      "duration": 3.921
+    },
+    {
+      "text": "Kanal abonnierst und ein Däumchen, wenn",
+      "start": 205.56,
+      "duration": 5.16
+    },
+    {
+      "text": "dir das heutige Video gefällt. Kommen",
+      "start": 207.72,
+      "duration": 5.799
+    },
+    {
+      "text": "wir mal zu Switchbot. Ja, und es wird ja",
+      "start": 210.72,
+      "duration": 4.76
+    },
+    {
+      "text": "immer wärmer, also ist das gar nicht so",
+      "start": 213.519,
+      "duration": 4.601
+    },
+    {
+      "text": "schlecht hier. irgendwelche Vendys zu",
+      "start": 215.48,
+      "duration": 5.16
+    },
+    {
+      "text": "haben. Der ist nicht umsonst jetzt noch",
+      "start": 218.12,
+      "duration": 5.399
+    },
+    {
+      "text": "unavailable, denn der ist relativ neu.",
+      "start": 220.64,
+      "duration": 6.04
+    },
+    {
+      "text": "Du siehst auch oben co.jp,",
+      "start": 223.519,
+      "duration": 4.561
+    },
+    {
+      "text": "das heißt, der ist noch nicht hier",
+      "start": 226.68,
+      "duration": 3.759
+    },
+    {
+      "text": "erhältlich. Wird allerdings wohl dann",
+      "start": 228.08,
+      "duration": 6.799
+    },
+    {
+      "text": "bald kommen. Das ist der Circulator Pro.",
+      "start": 230.439,
+      "duration": 6.8
+    },
+    {
+      "text": "Ja, und der normale, der befindet sich",
+      "start": 234.879,
+      "duration": 5.481
+    },
+    {
+      "text": "ja eben hier hinten und der wird ja",
+      "start": 237.239,
+      "duration": 5.92
+    },
+    {
+      "text": "jetzt dann prämiert, das heißt eben für",
+      "start": 240.36,
+      "duration": 6.079
+    },
+    {
+      "text": "das Smarthome, wo wir ja gesagt haben,",
+      "start": 243.159,
+      "duration": 5.8
+    },
+    {
+      "text": "wir wollen eine Wohnung ausstatten, also",
+      "start": 246.439,
+      "duration": 4.36
+    },
+    {
+      "text": "einer von den, ich weiß gar nicht, sie",
+      "start": 248.959,
+      "duration": 3.92
+    },
+    {
+      "text": "acht Leuten, die teilgenommen haben.",
+      "start": 250.799,
+      "duration": 4.121
+    },
+    {
+      "text": "Also die Chance ist sehr, sehr groß,",
+      "start": 252.879,
+      "duration": 4.36
+    },
+    {
+      "text": "eines der Sachen da un zu gewinnen. Der",
+      "start": 254.92,
+      "duration": 4.76
+    },
+    {
+      "text": "Rest hat halt leider Pech gehabt. Ja,",
+      "start": 257.239,
+      "duration": 5.041
+    },
+    {
+      "text": "und da freue ich mich am Wochenende oder",
+      "start": 259.68,
+      "duration": 5.28
+    },
+    {
+      "text": "nächstes Wochenende wird es das Video ja",
+      "start": 262.28,
+      "duration": 4.68
+    },
+    {
+      "text": "dazu geben. Wenn du dann nicht der",
+      "start": 264.96,
+      "duration": 3.76
+    },
+    {
+      "text": "glückliche Gewinner bist, dann guck",
+      "start": 266.96,
+      "duration": 4.48
+    },
+    {
+      "text": "trotzdem mal auf der Switchbot Seite,",
+      "start": 268.72,
+      "duration": 6.0
+    },
+    {
+      "text": "denn da gibt es eben diesen Standing",
+      "start": 271.44,
+      "duration": 6.199
+    },
+    {
+      "text": "Sirulator B. Und zwar kannst du den",
+      "start": 274.72,
+      "duration": 5.919
+    },
+    {
+      "text": "beispielsweise auch kleiner und größer",
+      "start": 277.639,
+      "duration": 5.801
+    },
+    {
+      "text": "machen. Das heißt, das Gute, das ist ein",
+      "start": 280.639,
+      "duration": 5.241
+    },
+    {
+      "text": "indikerter wieder aufladbarer Akku,",
+      "start": 283.44,
+      "duration": 5.16
+    },
+    {
+      "text": "überall flexibel einsetzbar mit ja der",
+      "start": 285.88,
+      "duration": 5.0
+    },
+    {
+      "text": "seinen Teschä",
+      "start": 288.6,
+      "duration": 4.92
+    },
+    {
+      "text": "und eine Luftstromreichweit bis zu 27",
+      "start": 290.88,
+      "duration": 6.0
+    },
+    {
+      "text": "m². Ja, und wohl geringerer",
+      "start": 293.52,
+      "duration": 6.2
+    },
+    {
+      "text": "Energieverbrauch, wie Sie sagen, eine",
+      "start": 296.88,
+      "duration": 6.68
+    },
+    {
+      "text": "90° horizontale Oszillation und 100°",
+      "start": 299.72,
+      "duration": 6.319
+    },
+    {
+      "text": "vertikale Verstellung. Ja, und du kannst",
+      "start": 303.56,
+      "duration": 5.8
+    },
+    {
+      "text": "eben drei Höhen einstellen. Übrigens hat",
+      "start": 306.039,
+      "duration": 7.88
+    },
+    {
+      "text": "äh Switchbot auch den AI Hub im Moment",
+      "start": 309.36,
+      "duration": 7.92
+    },
+    {
+      "text": "im Angebot, also den KI Hub und der",
+      "start": 313.919,
+      "duration": 6.241
+    },
+    {
+      "text": "wurde jetzt dort auch noch überarbeitet",
+      "start": 317.28,
+      "duration": 4.199
+    },
+    {
+      "text": "und zwar hast du da jetzt eine",
+      "start": 320.16,
+      "duration": 5.2
+    },
+    {
+      "text": "vereinfachte Open Claw Initialisierung.",
+      "start": 321.479,
+      "duration": 7.0
+    },
+    {
+      "text": "Du hast richtig gehört, OpenCla, wo ja",
+      "start": 325.36,
+      "duration": 5.8
+    },
+    {
+      "text": "nutzende Videos, was sage ich, Dutzende",
+      "start": 328.479,
+      "duration": 5.961
+    },
+    {
+      "text": "Hunderte Videos existieren auf YouTube",
+      "start": 331.16,
+      "duration": 6.159
+    },
+    {
+      "text": "beispielsweise, wo E-Mails gelöscht",
+      "start": 334.44,
+      "duration": 5.479
+    },
+    {
+      "text": "wurden, wo keine Ahnung was gemacht",
+      "start": 337.319,
+      "duration": 6.041
+    },
+    {
+      "text": "wurde, getradet wurde und und ja und",
+      "start": 339.919,
+      "duration": 6.0
+    },
+    {
+      "text": "OpenCla ist jetzt ja auch auf diesem KI",
+      "start": 343.36,
+      "duration": 5.959
+    },
+    {
+      "text": "Hub drauf und kann damit einige Dinge",
+      "start": 345.919,
+      "duration": 5.881
+    },
+    {
+      "text": "machen. Ähm, das heißt, es wurde hier",
+      "start": 349.319,
+      "duration": 4.521
+    },
+    {
+      "text": "eben jetzt hal auch eine Möglichkeit",
+      "start": 351.8,
+      "duration": 4.56
+    },
+    {
+      "text": "geschaffen, ja, alles was Sensorik",
+      "start": 353.84,
+      "duration": 4.96
+    },
+    {
+      "text": "betrifft etc. dann auch oben klar zu",
+      "start": 356.36,
+      "duration": 5.399
+    },
+    {
+      "text": "geben und kann damit natürlich einiges",
+      "start": 358.8,
+      "duration": 4.92
+    },
+    {
+      "text": "anfangen und da bin ich wirklich gerade",
+      "start": 361.759,
+      "duration": 4.681
+    },
+    {
+      "text": "am schauen, was kann das Ding, ja, wie",
+      "start": 363.72,
+      "duration": 5.36
+    },
+    {
+      "text": "schlimm ist es etc. auch da wird es dem",
+      "start": 366.44,
+      "duration": 5.0
+    },
+    {
+      "text": "nächsten Video geben. Ja, und bin mal",
+      "start": 369.08,
+      "duration": 5.04
+    },
+    {
+      "text": "gespannt, was du dann davon hältst. Ja,",
+      "start": 371.44,
+      "duration": 5.24
+    },
+    {
+      "text": "mit Smart Sings habe ich ja Meta 15",
+      "start": 374.12,
+      "duration": 5.799
+    },
+    {
+      "text": "schon getestet und die Kamerageschichte,",
+      "start": 376.68,
+      "duration": 6.12
+    },
+    {
+      "text": "die neu dazuekommen ist und das erste",
+      "start": 379.919,
+      "duration": 5.441
+    },
+    {
+      "text": "Mal finde ich nimmt die CSA das Ganze",
+      "start": 382.8,
+      "duration": 5.08
+    },
+    {
+      "text": "ernst, denn Met1",
+      "start": 385.36,
+      "duration": 5.64
+    },
+    {
+      "text": "ist da. Ja, und du siehst das ganze, die",
+      "start": 387.88,
+      "duration": 5.4
+    },
+    {
+      "text": "Verbesserung der Kameraleistung und",
+      "start": 391.0,
+      "duration": 6.039
+    },
+    {
+      "text": "Erweiterung der Geräteflexibilität.",
+      "start": 393.28,
+      "duration": 5.319
+    },
+    {
+      "text": "Das ist doch schon mal eine schöne",
+      "start": 397.039,
+      "duration": 3.121
+    },
+    {
+      "text": "Sache, finde ich. Das heißt,",
+      "start": 398.599,
+      "duration": 4.281
+    },
+    {
+      "text": "effizienteres Kamerastreaming wird",
+      "start": 400.16,
+      "duration": 5.36
+    },
+    {
+      "text": "geboten. Ja, du siehst es, mehrere",
+      "start": 402.88,
+      "duration": 3.879
+    },
+    {
+      "text": "Nutzer oder Dienste auf dem",
+      "start": 405.52,
+      "duration": 2.88
+    },
+    {
+      "text": "Kamerastream.",
+      "start": 406.759,
+      "duration": 3.601
+    },
+    {
+      "text": "Äh, das ist auf jeden Fall jetzt hat",
+      "start": 408.4,
+      "duration": 4.04
+    },
+    {
+      "text": "dann entsprechend da möglich, eine",
+      "start": 410.36,
+      "duration": 5.119
+    },
+    {
+      "text": "unabhängige Streams einzurichten.",
+      "start": 412.44,
+      "duration": 5.12
+    },
+    {
+      "text": "Dann hast du hier unterschiedliche",
+      "start": 415.479,
+      "duration": 3.681
+    },
+    {
+      "text": "Videoqualitäten",
+      "start": 417.56,
+      "duration": 4.24
+    },
+    {
+      "text": "äh auch zur Verfügung, ja, mehr",
+      "start": 419.16,
+      "duration": 5.08
+    },
+    {
+      "text": "Linsenkameras und so. erweiterte",
+      "start": 421.8,
+      "duration": 5.399
+    },
+    {
+      "text": "Unterstützung für Medienformate.",
+      "start": 424.24,
+      "duration": 5.04
+    },
+    {
+      "text": "Das heißt hier Schnappschüsse jetzt mit",
+      "start": 427.199,
+      "duration": 6.081
+    },
+    {
+      "text": "dem Bildcode äh mit drin eben besser als",
+      "start": 429.28,
+      "duration": 6.24
+    },
+    {
+      "text": "JPEG beispielsweise,",
+      "start": 433.28,
+      "duration": 5.96
+    },
+    {
+      "text": "ja und volle Unterstützung, HLS etc.",
+      "start": 435.52,
+      "duration": 6.519
+    },
+    {
+      "text": "Kamerabedienung, Zuverlässigkeit wurde",
+      "start": 439.24,
+      "duration": 5.76
+    },
+    {
+      "text": "entsprechend äh noch mal aktualisiert.",
+      "start": 442.039,
+      "duration": 6.041
+    },
+    {
+      "text": "Das heißt, PTZ Möglichkeiten, die haben",
+      "start": 445.0,
+      "duration": 4.96
+    },
+    {
+      "text": "ja soweit bei mir schon mal funktioniert",
+      "start": 448.08,
+      "duration": 5.16
+    },
+    {
+      "text": "gehabt, aber auch da mehr und das ist",
+      "start": 449.96,
+      "duration": 5.679
+    },
+    {
+      "text": "wirklich schön. Das heißt, jetzt wird ja",
+      "start": 453.24,
+      "duration": 4.6
+    },
+    {
+      "text": "Verbesserung für Türklingel Gongs und",
+      "start": 455.639,
+      "duration": 3.881
+    },
+    {
+      "text": "Gegensprechanlagen.",
+      "start": 457.84,
+      "duration": 5.079
+    },
+    {
+      "text": "Ja, also da geht es wirklich rund. Wir",
+      "start": 459.52,
+      "duration": 5.639
+    },
+    {
+      "text": "haben ja früher tatsächlich lange auf",
+      "start": 462.919,
+      "duration": 5.881
+    },
+    {
+      "text": "Updates gewartet. So kann es definitiv",
+      "start": 465.159,
+      "duration": 6.281
+    },
+    {
+      "text": "weitergehen, muss ich mal sagen. Also,",
+      "start": 468.8,
+      "duration": 4.88
+    },
+    {
+      "text": "das finde ich gut. Hoffen wir mal, dass",
+      "start": 471.44,
+      "duration": 4.52
+    },
+    {
+      "text": "auch bei den anderen Sachen dann jetzt",
+      "start": 473.68,
+      "duration": 5.0
+    },
+    {
+      "text": "als die Geschwindigkeit zunehmen wird.",
+      "start": 475.96,
+      "duration": 4.0
+    },
+    {
+      "text": "So, vorhin haben wir schon gesagt,",
+      "start": 478.68,
+      "duration": 3.12
+    },
+    {
+      "text": "langsam ist Gartenzeit und wenn du da",
+      "start": 479.96,
+      "duration": 3.959
+    },
+    {
+      "text": "bisschen Licht brauchst, Nanolief hat",
+      "start": 481.8,
+      "duration": 3.959
+    },
+    {
+      "text": "hier auch was Neues im Angebot. Die",
+      "start": 483.919,
+      "duration": 3.481
+    },
+    {
+      "text": "Solargartenlichter,",
+      "start": 485.759,
+      "duration": 4.801
+    },
+    {
+      "text": "ein zweier Park für ein knappen 70er.",
+      "start": 487.4,
+      "duration": 5.199
+    },
+    {
+      "text": "Ja, du siehst es mit Fernbedienung, so",
+      "start": 490.56,
+      "duration": 4.52
+    },
+    {
+      "text": "wie ich das verstehe. Das ist sonst",
+      "start": 492.599,
+      "duration": 4.6
+    },
+    {
+      "text": "nicht smart.",
+      "start": 495.08,
+      "duration": 3.88
+    },
+    {
+      "text": "Da die cool aussehen, habe ich sie mir",
+      "start": 497.199,
+      "duration": 3.481
+    },
+    {
+      "text": "trotzdem mal bestellt. Also kannst du",
+      "start": 498.96,
+      "duration": 3.48
+    },
+    {
+      "text": "dir bei mir auf dem Kanal natürlich",
+      "start": 500.68,
+      "duration": 4.32
+    },
+    {
+      "text": "ansehen. Ja, alles weitere weißt du ja,",
+      "start": 502.44,
+      "duration": 5.28
+    },
+    {
+      "text": "um eben Updates zu bekommen. Ja, und auf",
+      "start": 505.0,
+      "duration": 5.08
+    },
+    {
+      "text": "Meta Alpha haben wir auch was gefunden",
+      "start": 507.72,
+      "duration": 5.96
+    },
+    {
+      "text": "und zwar neues von IKEA. Ja, die",
+      "start": 510.08,
+      "duration": 6.439
+    },
+    {
+      "text": "Leuchtmittel sind so na ja, aber alles",
+      "start": 513.68,
+      "duration": 5.279
+    },
+    {
+      "text": "weitere fand ich jetzt wirklich wirklich",
+      "start": 516.519,
+      "duration": 4.0
+    },
+    {
+      "text": "gut und vor allen Dingen natürlich zu",
+      "start": 518.959,
+      "duration": 4.161
+    },
+    {
+      "text": "diesem günstigen Preis und deswegen",
+      "start": 520.519,
+      "duration": 4.681
+    },
+    {
+      "text": "freue ich mich, dass natürlich hier auch",
+      "start": 523.12,
+      "duration": 4.92
+    },
+    {
+      "text": "weitergeht. Das heißt, neue Meta über",
+      "start": 525.2,
+      "duration": 6.16
+    },
+    {
+      "text": "Dread leuchten von IKEA wird es",
+      "start": 528.04,
+      "duration": 5.56
+    },
+    {
+      "text": "demnächst dann entsprechend geben, wie",
+      "start": 531.36,
+      "duration": 5.8
+    },
+    {
+      "text": "Meta Alpha hier sagt. Also, da gibt es",
+      "start": 533.6,
+      "duration": 5.6
+    },
+    {
+      "text": "neue Patentanmeldung,",
+      "start": 537.16,
+      "duration": 5.48
+    },
+    {
+      "text": "das heißt ja Unterel. Ja. und äh äh",
+      "start": 539.2,
+      "duration": 5.4
+    },
+    {
+      "text": "spiegelblank, wie auch immer das",
+      "start": 542.64,
+      "duration": 4.639
+    },
+    {
+      "text": "ausgesprochen wird. Also, auch da bin",
+      "start": 544.6,
+      "duration": 4.479
+    },
+    {
+      "text": "ich wirklich mal gespannt. Eine Runde",
+      "start": 547.279,
+      "duration": 3.8
+    },
+    {
+      "text": "Leuchten mit breiten gewölbten",
+      "start": 549.079,
+      "duration": 5.721
+    },
+    {
+      "text": "Außenring, wie hier steht. Ja, 15 bis",
+      "start": 551.079,
+      "duration": 8.44
+    },
+    {
+      "text": "1800 Lumen, das ist vollkommen okay. Ja,",
+      "start": 554.8,
+      "duration": 6.24
+    },
+    {
+      "text": "natürlich gibt's da auch eine",
+      "start": 559.519,
+      "duration": 3.481
+    },
+    {
+      "text": "Siegbonnektivität. Das haben wir ja auch",
+      "start": 561.04,
+      "duration": 3.96
+    },
+    {
+      "text": "schon mal festgestellt,",
+      "start": 563.0,
+      "duration": 3.76
+    },
+    {
+      "text": "ähm denn wir haben ja auch hier die",
+      "start": 565.0,
+      "duration": 5.68
+    },
+    {
+      "text": "Möglichke Fernbedienung beispielsweise",
+      "start": 566.76,
+      "duration": 6.36
+    },
+    {
+      "text": "ein Leuchtmittel äh direkt zu steuern.",
+      "start": 570.68,
+      "duration": 4.96
+    },
+    {
+      "text": "Das heißt, die SIGI Direkt Geschichte",
+      "start": 573.12,
+      "duration": 4.56
+    },
+    {
+      "text": "beispielsweise, aber jetzt nicht",
+      "start": 575.64,
+      "duration": 3.639
+    },
+    {
+      "text": "täuschen lassen. Das kannst du trotzdem",
+      "start": 577.68,
+      "duration": 4.92
+    },
+    {
+      "text": "mit Sigbi normalerweise nicht koppeln.",
+      "start": 579.279,
+      "duration": 5.68
+    },
+    {
+      "text": "Ja, hier steht auch keine Sigbi Berichte",
+      "start": 582.6,
+      "duration": 5.52
+    },
+    {
+      "text": "beispielsweise steht also hier auch wohl",
+      "start": 584.959,
+      "duration": 5.681
+    },
+    {
+      "text": "nicht so zur Verfügung, nicht mit eben",
+      "start": 588.12,
+      "duration": 5.6
+    },
+    {
+      "text": "Sigbi Lightlink und einer Fernbedienung",
+      "start": 590.64,
+      "duration": 5.84
+    },
+    {
+      "text": "wohl. Also scheint hier eben nicht zu",
+      "start": 593.72,
+      "duration": 4.76
+    },
+    {
+      "text": "funktionieren. Trotzdem bin ich mal",
+      "start": 596.48,
+      "duration": 3.28
+    },
+    {
+      "text": "gespannt",
+      "start": 598.48,
+      "duration": 3.64
+    },
+    {
+      "text": "wie das da eben sein wird. Und das ist",
+      "start": 599.76,
+      "duration": 5.72
+    },
+    {
+      "text": "eben das zweite Modell äh was es hier",
+      "start": 602.12,
+      "duration": 6.88
+    },
+    {
+      "text": "gibt. Neues austauschbares Akosystem.",
+      "start": 605.48,
+      "duration": 5.84
+    },
+    {
+      "text": "Ja, schön, dass es auf jeden Fall hier",
+      "start": 609.0,
+      "duration": 3.8
+    },
+    {
+      "text": "weitergeht.",
+      "start": 611.32,
+      "duration": 3.639
+    },
+    {
+      "text": "So und da wir es eben von Licht hatten,",
+      "start": 612.8,
+      "duration": 4.599
+    },
+    {
+      "text": "darf natürlich Philips nicht fehlen. Ja,",
+      "start": 614.959,
+      "duration": 4.681
+    },
+    {
+      "text": "und da gibt's die neue überarbeitete",
+      "start": 617.399,
+      "duration": 4.761
+    },
+    {
+      "text": "Version eben von Luca. Ja, und du",
+      "start": 619.64,
+      "duration": 4.24
+    },
+    {
+      "text": "siehst, die erste ist da auch",
+      "start": 622.16,
+      "duration": 5.84
+    },
+    {
+      "text": "entsprechend da für 159",
+      "start": 623.88,
+      "duration": 4.12
+    },
+    {
+      "text": "ähm, die du natürlich dann bei dir auf",
+      "start": 628.6,
+      "duration": 5.44
+    },
+    {
+      "text": "dem Boden stellen kannst. Also, soweit",
+      "start": 630.64,
+      "duration": 6.52
+    },
+    {
+      "text": "schon mal ganz witzig. Das heißt, mit",
+      "start": 634.04,
+      "duration": 5.44
+    },
+    {
+      "text": "den neuen A60",
+      "start": 637.16,
+      "duration": 4.56
+    },
+    {
+      "text": "Leuchtmittel da drinne, das heißt",
+      "start": 639.48,
+      "duration": 6.52
+    },
+    {
+      "text": "natürlich dann eben auch trad.",
+      "start": 641.72,
+      "duration": 7.119
+    },
+    {
+      "text": "Das ist ja auch dann relativ neu. Ja,",
+      "start": 646.0,
+      "duration": 4.04
+    },
+    {
+      "text": "und dann gibt's die anderen zwei",
+      "start": 648.839,
+      "duration": 3.161
+    },
+    {
+      "text": "Optionen, die sind hier derzeit eben",
+      "start": 650.04,
+      "duration": 4.52
+    },
+    {
+      "text": "nicht auf Lager. Das heißt, eben hast du",
+      "start": 652.0,
+      "duration": 5.279
+    },
+    {
+      "text": "das Wandlicht, die Luca, die finde ich",
+      "start": 654.56,
+      "duration": 4.44
+    },
+    {
+      "text": "eigentlich auch ganz nice. Und dann noch",
+      "start": 657.279,
+      "duration": 3.68
+    },
+    {
+      "text": "mal eine kleinere Variante, die",
+      "start": 659.0,
+      "duration": 4.92
+    },
+    {
+      "text": "Sockelleuchte, die kommt dann jetzt dann",
+      "start": 660.959,
+      "duration": 5.601
+    },
+    {
+      "text": "wohl auch bald. Also von dem her schon",
+      "start": 663.92,
+      "duration": 4.599
+    },
+    {
+      "text": "mal wirklich schön. Das heißt, wie du es",
+      "start": 666.56,
+      "duration": 4.56
+    },
+    {
+      "text": "kennst, entweder Sigbi mit der Bridge,",
+      "start": 668.519,
+      "duration": 5.201
+    },
+    {
+      "text": "dann natürlich da auch Metal Möglich",
+      "start": 671.12,
+      "duration": 5.36
+    },
+    {
+      "text": "oder eben direkt über Thread. Kommen wir",
+      "start": 673.72,
+      "duration": 4.4
+    },
+    {
+      "text": "noch mal zu dem leidigen Thema",
+      "start": 676.48,
+      "duration": 3.24
+    },
+    {
+      "text": "Türfenstersensoren.",
+      "start": 678.12,
+      "duration": 3.36
+    },
+    {
+      "text": "Die sehen natürlich immer nicht so schön",
+      "start": 679.72,
+      "duration": 3.96
+    },
+    {
+      "text": "aus im Nachrisssektor.",
+      "start": 681.48,
+      "duration": 4.84
+    },
+    {
+      "text": "Ja, da kannst du dir z.B. hier Sens bei",
+      "start": 683.68,
+      "duration": 5.44
+    },
+    {
+      "text": "Marco angucken. Die sind wirklich klein",
+      "start": 686.32,
+      "duration": 5.16
+    },
+    {
+      "text": "und wenn du bisschen Platz hast im Fals,",
+      "start": 689.12,
+      "duration": 4.44
+    },
+    {
+      "text": "dann ist das eine coole Möglichkeit auf",
+      "start": 691.48,
+      "duration": 4.24
+    },
+    {
+      "text": "jeden Fall. Das heißt auch hier mit",
+      "start": 693.56,
+      "duration": 4.2
+    },
+    {
+      "text": "Trad. Dann habe ich ja diesen tollen",
+      "start": 695.72,
+      "duration": 5.2
+    },
+    {
+      "text": "Senoro, den neuen, getestet gehabt und",
+      "start": 697.76,
+      "duration": 7.48
+    },
+    {
+      "text": "bei mir funktioniert er 0,0 vernünftig.",
+      "start": 700.92,
+      "duration": 6.12
+    },
+    {
+      "text": "Ich hatte auch da mit dem Support",
+      "start": 705.24,
+      "duration": 3.92
+    },
+    {
+      "text": "Kontakt und der hat irgendwann den",
+      "start": 707.04,
+      "duration": 3.72
+    },
+    {
+      "text": "Kontakt eingestellt, obwohl ich d noch",
+      "start": 709.16,
+      "duration": 3.359
+    },
+    {
+      "text": "gefragt habe, hallo, wie schaut's denn",
+      "start": 710.76,
+      "duration": 4.72
+    },
+    {
+      "text": "aus? Meiner funktioniert nicht. Äh ja,",
+      "start": 712.519,
+      "duration": 4.88
+    },
+    {
+      "text": "Gewährleistung und so. Ich habe nichts",
+      "start": 715.48,
+      "duration": 3.919
+    },
+    {
+      "text": "mehr von denen gehört. Das Ding wandert",
+      "start": 717.399,
+      "duration": 4.88
+    },
+    {
+      "text": "jetzt bei mir definitiv in den Müll.",
+      "start": 719.399,
+      "duration": 6.041
+    },
+    {
+      "text": "Meine eigene Meinung bitte nicht kaufen,",
+      "start": 722.279,
+      "duration": 5.441
+    },
+    {
+      "text": "denn so geht es echt gar nicht. Ich",
+      "start": 725.44,
+      "duration": 4.24
+    },
+    {
+      "text": "verstehe nicht, was da mit denen los",
+      "start": 727.72,
+      "duration": 3.799
+    },
+    {
+      "text": "ist. Ich habe gehört, bei anderen mag",
+      "start": 729.68,
+      "duration": 4.44
+    },
+    {
+      "text": "das durchaus anders sein, aber von mir",
+      "start": 731.519,
+      "duration": 5.0
+    },
+    {
+      "text": "persönlich, ich kann ihn deswegen nicht",
+      "start": 734.12,
+      "duration": 4.36
+    },
+    {
+      "text": "empfehlen. Ja, und jetzt gibt es wieder",
+      "start": 736.519,
+      "duration": 4.801
+    },
+    {
+      "text": "was Neues, nämlich den Schigo",
+      "start": 738.48,
+      "duration": 5.28
+    },
+    {
+      "text": "Funksensor. Ja, den kannst du dann bei",
+      "start": 741.32,
+      "duration": 5.24
+    },
+    {
+      "text": "Kunststofffenster und Türen dann",
+      "start": 743.76,
+      "duration": 4.92
+    },
+    {
+      "text": "entsprechend ja unsichtbar auch",
+      "start": 746.56,
+      "duration": 4.959
+    },
+    {
+      "text": "einbauen. Das ist ein relativ kompaktes",
+      "start": 748.68,
+      "duration": 5.36
+    },
+    {
+      "text": "Gerät und dann eben unsichtbar und",
+      "start": 751.519,
+      "duration": 6.401
+    },
+    {
+      "text": "kommuniziert dann auch über dann eben",
+      "start": 754.04,
+      "duration": 7.56
+    },
+    {
+      "text": "mit den Genixen Smarthome Geräten. Ja,",
+      "start": 757.92,
+      "duration": 6.24
+    },
+    {
+      "text": "das kannst du eben werkseitig einbauen",
+      "start": 761.6,
+      "duration": 5.4
+    },
+    {
+      "text": "lassen oder eben nachrüsten",
+      "start": 764.16,
+      "duration": 5.28
+    },
+    {
+      "text": "und ja ist eben mit allen Schugo Türen",
+      "start": 767.0,
+      "duration": 5.399
+    },
+    {
+      "text": "und Fenster mit einem Variotech Advance",
+      "start": 769.44,
+      "duration": 5.36
+    },
+    {
+      "text": "und Eurobeschlag. auf jeden Fall",
+      "start": 772.399,
+      "duration": 4.921
+    },
+    {
+      "text": "komibel, aber ja, du kannst natürlich",
+      "start": 774.8,
+      "duration": 5.64
+    },
+    {
+      "text": "auch versuchen, den so nachzurüsten. Ja,",
+      "start": 777.32,
+      "duration": 4.68
+    },
+    {
+      "text": "leider Gottes habe ich ihn noch nicht",
+      "start": 780.44,
+      "duration": 3.72
+    },
+    {
+      "text": "gefunden zum Kaufen, aber da halte ich",
+      "start": 782.0,
+      "duration": 4.12
+    },
+    {
+      "text": "dich natürlich bei den News auf dem",
+      "start": 784.16,
+      "duration": 4.88
+    },
+    {
+      "text": "Laufenden. So, dann hier noch News, was",
+      "start": 786.12,
+      "duration": 5.159
+    },
+    {
+      "text": "eben Xens betrifft. Mit dem letzten",
+      "start": 789.04,
+      "duration": 4.919
+    },
+    {
+      "text": "Update bin ich jetzt wirklich glücklich,",
+      "start": 791.279,
+      "duration": 4.68
+    },
+    {
+      "text": "denn jetzt ist es so, dass eben die",
+      "start": 793.959,
+      "duration": 4.56
+    },
+    {
+      "text": "Entitäten auch aktualisiert werden und",
+      "start": 795.959,
+      "duration": 4.601
+    },
+    {
+      "text": "nicht irgendwie Stunden später, sondern",
+      "start": 798.519,
+      "duration": 4.521
+    },
+    {
+      "text": "vernünftig. Und somit kann ich den",
+      "start": 800.56,
+      "duration": 5.2
+    },
+    {
+      "text": "wirklich ja auf jeden Fall relativ gut",
+      "start": 803.04,
+      "duration": 4.799
+    },
+    {
+      "text": "leben, muss ich sagen. Ja, es gibt",
+      "start": 805.76,
+      "duration": 4.12
+    },
+    {
+      "text": "allerdings auch, wer eben auf Trad",
+      "start": 807.839,
+      "duration": 4.12
+    },
+    {
+      "text": "beispielsweise steht, was Neues von",
+      "start": 809.88,
+      "duration": 4.44
+    },
+    {
+      "text": "Abus. Ja, und da ist der Abus",
+      "start": 811.959,
+      "duration": 5.921
+    },
+    {
+      "text": "Rauchmelder Brefierer. Das heißt",
+      "start": 814.32,
+      "duration": 5.28
+    },
+    {
+      "text": "Metatibel.",
+      "start": 817.88,
+      "duration": 3.88
+    },
+    {
+      "text": "Ja, 595",
+      "start": 819.6,
+      "duration": 5.64
+    },
+    {
+      "text": "ist eigentlich okay. Natürlich für so",
+      "start": 821.76,
+      "duration": 6.04
+    },
+    {
+      "text": "ein Smarthome fähigen Rauchmelder.",
+      "start": 825.24,
+      "duration": 5.56
+    },
+    {
+      "text": "Allerdings die XS sechs Stück für, ich",
+      "start": 827.8,
+      "duration": 6.44
+    },
+    {
+      "text": "habe glaube ich einmal gezahlt 79 95",
+      "start": 830.8,
+      "duration": 5.76
+    },
+    {
+      "text": "oder so im Superangebot",
+      "start": 834.24,
+      "duration": 4.12
+    },
+    {
+      "text": "ist natürlich trotzdem ein anderer",
+      "start": 836.56,
+      "duration": 4.8
+    },
+    {
+      "text": "Schnack. Ähm als von dem her musst du",
+      "start": 838.36,
+      "duration": 5.839
+    },
+    {
+      "text": "wirklich ganz genau überlegen. Ja,",
+      "start": 841.36,
+      "duration": 5.64
+    },
+    {
+      "text": "dreifache Fehlalarmreduzierung,",
+      "start": 844.199,
+      "duration": 4.361
+    },
+    {
+      "text": "doppeltkontrollierte optische",
+      "start": 847.0,
+      "duration": 3.759
+    },
+    {
+      "text": "Raucherkennung. Klingt natürlich",
+      "start": 848.56,
+      "duration": 5.44
+    },
+    {
+      "text": "definitiv cool, muss ich sagen. Ja, nur",
+      "start": 850.759,
+      "duration": 6.281
+    },
+    {
+      "text": "7 cm Durchmesser ist auch dezent. wobei",
+      "start": 854.0,
+      "duration": 6.0
+    },
+    {
+      "text": "auch da die XS nicht verstecken müssen.",
+      "start": 857.04,
+      "duration": 5.799
+    },
+    {
+      "text": "Austauschbare 5 Jahresbatterie und",
+      "start": 860.0,
+      "duration": 5.959
+    },
+    {
+      "text": "natürlich entsprechend zertifiziert. Das",
+      "start": 862.839,
+      "duration": 5.881
+    },
+    {
+      "text": "ist ja wirklich wichtig. Und zum Schluss",
+      "start": 865.959,
+      "duration": 5.44
+    },
+    {
+      "text": "noch eine Klasse Sache für alle Home",
+      "start": 868.72,
+      "duration": 5.16
+    },
+    {
+      "text": "User. Du siehst es hier schon.",
+      "start": 871.399,
+      "duration": 5.161
+    },
+    {
+      "text": "Installieren kannst du eben die Riolink",
+      "start": 873.88,
+      "duration": 5.399
+    },
+    {
+      "text": "App. Das heißt so ziemlich alle Riolink",
+      "start": 876.56,
+      "duration": 5.8
+    },
+    {
+      "text": "Kameras und auch Türklingeln kannst du",
+      "start": 879.279,
+      "duration": 5.841
+    },
+    {
+      "text": "da jetzt entsprechend benutzen mit",
+      "start": 882.36,
+      "duration": 6.64
+    },
+    {
+      "text": "Benachrichtigung. Und und ja und Riolink",
+      "start": 885.12,
+      "duration": 7.12
+    },
+    {
+      "text": "ist ja auch Partner von mir und es wird",
+      "start": 889.0,
+      "duration": 5.519
+    },
+    {
+      "text": "ja in dem nächsten Video, wo ich eben",
+      "start": 892.24,
+      "duration": 5.12
+    },
+    {
+      "text": "die Smart Homes von euch vorstelle, die",
+      "start": 894.519,
+      "duration": 6.041
+    },
+    {
+      "text": "die Wohnung ausgerüstet haben, kann ja",
+      "start": 897.36,
+      "duration": 5.52
+    },
+    {
+      "text": "jeder auf jeden Fall eine der neuesten",
+      "start": 900.56,
+      "duration": 4.719
+    },
+    {
+      "text": "Reolink Kameras auch gewinnen. Mehr",
+      "start": 902.88,
+      "duration": 5.199
+    },
+    {
+      "text": "dazu, wie gesagt, dann ja auf jeden Fall",
+      "start": 905.279,
+      "duration": 5.601
+    },
+    {
+      "text": "in diesem Video. Du siehst ja Napo lohnt",
+      "start": 908.079,
+      "duration": 5.641
+    },
+    {
+      "text": "sich hier definitiv. Ja und wie immer",
+      "start": 910.88,
+      "duration": 5.04
+    },
+    {
+      "text": "natürlich vielen Dank fürs zusehen.",
+      "start": 913.72,
+      "duration": 4.76
+    },
+    {
+      "text": "Denkt nächsten Mittwoch daran, es wird",
+      "start": 915.92,
+      "duration": 4.8
+    },
+    {
+      "text": "da den Livestream geben, unter anderem",
+      "start": 918.48,
+      "duration": 4.0
+    },
+    {
+      "text": "wie gesagt mit Thomas von Steuer dann",
+      "start": 920.72,
+      "duration": 4.16
+    },
+    {
+      "text": "leben. Das wird auf jeden Fall kon und",
+      "start": 922.48,
+      "duration": 4.359
+    },
+    {
+      "text": "es bestimmt noch den einen oder anderen",
+      "start": 924.88,
+      "duration": 5.399
+    },
+    {
+      "text": "auch noch dabei. Da besprechen wir dann,",
+      "start": 926.839,
+      "duration": 6.56
+    },
+    {
+      "text": "wie man ja eine Wohnung einrichtet. Das",
+      "start": 930.279,
+      "duration": 5.48
+    },
+    {
+      "text": "heißt, so meine Präferenzen, die von",
+      "start": 933.399,
+      "duration": 4.24
+    },
+    {
+      "text": "Thomas und vielleicht noch dem einen",
+      "start": 935.759,
+      "duration": 3.921
+    },
+    {
+      "text": "oder anderen Kollegen. Wird mit",
+      "start": 937.639,
+      "duration": 4.56
+    },
+    {
+      "text": "Sicherheit spannend auch mal zu sehen,",
+      "start": 939.68,
+      "duration": 4.68
+    },
+    {
+      "text": "wie denn andere was einrichten. Vor",
+      "start": 942.199,
+      "duration": 3.961
+    },
+    {
+      "text": "allen Dingen Thomas hat ja tatsächlich",
+      "start": 944.36,
+      "duration": 4.32
+    },
+    {
+      "text": "erst ja vor einiger Zeit noch mal eine",
+      "start": 946.16,
+      "duration": 5.039
+    },
+    {
+      "text": "Wohnung eingerichtet. Also, da bin ich",
+      "start": 948.68,
+      "duration": 4.76
+    },
+    {
+      "text": "auf jeden Fall auch gespannt drauf. Und",
+      "start": 951.199,
+      "duration": 3.76
+    },
+    {
+      "text": "wie gesagt, dieses Wochenende oder",
+      "start": 953.44,
+      "duration": 3.759
+    },
+    {
+      "text": "nächstes Wochenende wird es dann die",
+      "start": 954.959,
+      "duration": 4.481
+    },
+    {
+      "text": "Smarthoms von euch geben. Auch das",
+      "start": 957.199,
+      "duration": 5.281
+    },
+    {
+      "text": "dürfte definitiv spannend sein, was denn",
+      "start": 959.44,
+      "duration": 5.24
+    },
+    {
+      "text": "da alles für verschiedene Dinge genutzt",
+      "start": 962.48,
+      "duration": 4.44
+    },
+    {
+      "text": "wurden. Also ich finde das Projekt cool.",
+      "start": 964.68,
+      "duration": 4.0
+    },
+    {
+      "text": "Schade, dass er wenig mitgemacht haben,",
+      "start": 966.92,
+      "duration": 3.719
+    },
+    {
+      "text": "könnte aber auch meine Schuld gewesen",
+      "start": 968.68,
+      "duration": 4.36
+    },
+    {
+      "text": "sein, denn die meisten werden wohl zu",
+      "start": 970.639,
+      "duration": 4.921
+    },
+    {
+      "text": "Ostern weggefahren sein. Ich hoffe es",
+      "start": 973.04,
+      "duration": 4.44
+    },
+    {
+      "text": "zumindest für euch. War natürlich",
+      "start": 975.56,
+      "duration": 3.6
+    },
+    {
+      "text": "trotzdem schade, aber ja, das nächste",
+      "start": 977.48,
+      "duration": 3.599
+    },
+    {
+      "text": "Mal denke ich da vielleicht dran, dass",
+      "start": 979.16,
+      "duration": 3.44
+    },
+    {
+      "text": "das vielleicht nicht so eine",
+      "start": 981.079,
+      "duration": 4.281
+    },
+    {
+      "text": "intelligente Idee war. Und ja,",
+      "start": 982.6,
+      "duration": 4.96
+    },
+    {
+      "text": "vielleicht gibt es ja bald wieder sowas.",
+      "start": 985.36,
+      "duration": 4.36
+    },
+    {
+      "text": "Schreibt mir unten die Kommentare, ob",
+      "start": 987.56,
+      "duration": 4.32
+    },
+    {
+      "text": "ich das noch mal wiederholen soll. Danke",
+      "start": 989.72,
+      "duration": 3.96
+    },
+    {
+      "text": "fürs Zusehen noch mal. Macht's gut.",
+      "start": 991.88,
+      "duration": 5.28
+    },
+    {
+      "text": "Ciao. Ciao. Euer J. Yeah.",
+      "start": 993.68,
+      "duration": 3.48
+    }
+  ]
+}

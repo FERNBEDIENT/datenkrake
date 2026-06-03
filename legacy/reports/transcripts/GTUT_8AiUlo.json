@@ -1,0 +1,3626 @@
+{
+  "video_id": "GTUT_8AiUlo",
+  "title": "Matter Smart Home Standard | Alles, was du dazu wissen solltest! | Grundlagen für Einsteiger!",
+  "url": "https://www.youtube.com/watch?v=GTUT_8AiUlo",
+  "upload_date": null,
+  "duration": 1368.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Habt ihr euch im Smart Home Kontext",
+      "start": 0.24,
+      "duration": 3.479
+    },
+    {
+      "text": "schon mal gefragt, was ist eigentlich",
+      "start": 1.839,
+      "duration": 4.0
+    },
+    {
+      "text": "Meta und was ist Metaover Thread und",
+      "start": 3.719,
+      "duration": 4.241
+    },
+    {
+      "text": "Meta WiFi? Warum hat IKEA jetzt auf",
+      "start": 5.839,
+      "duration": 4.121
+    },
+    {
+      "text": "einmal ganz viele neue Meta Smart Home",
+      "start": 7.96,
+      "duration": 4.04
+    },
+    {
+      "text": "Geräte im Programm? Welche Metageräte",
+      "start": 9.96,
+      "duration": 3.679
+    },
+    {
+      "text": "gibt es? Wie funktioniert eigentlich so",
+      "start": 12.0,
+      "duration": 3.4
+    },
+    {
+      "text": "ein Metinrichtungsprozess",
+      "start": 13.639,
+      "duration": 3.56
+    },
+    {
+      "text": "und was es da für Möglichkeiten gibt und",
+      "start": 15.4,
+      "duration": 2.4
+    },
+    {
+      "text": "auch so ein bisschen die",
+      "start": 17.199,
+      "duration": 2.16
+    },
+    {
+      "text": "Metaentwicklung. Das schauen wir uns",
+      "start": 17.8,
+      "duration": 3.52
+    },
+    {
+      "text": "jetzt mal ganz genau in diesem Video an.",
+      "start": 19.359,
+      "duration": 2.961
+    },
+    {
+      "text": "Ich habe so ein bisschen versucht, das",
+      "start": 21.32,
+      "duration": 2.92
+    },
+    {
+      "text": "Ganze möglichst kompakt und als",
+      "start": 22.32,
+      "duration": 3.36
+    },
+    {
+      "text": "Grundlageneinsteigervideo zu",
+      "start": 24.24,
+      "duration": 2.92
+    },
+    {
+      "text": "formulieren, sodass ihr wirklich jetzt",
+      "start": 25.68,
+      "duration": 3.359
+    },
+    {
+      "text": "hier von vorne mitgenommen würde werdet.",
+      "start": 27.16,
+      "duration": 3.48
+    },
+    {
+      "text": "Wir schauen uns die Entwicklung von Meta",
+      "start": 29.039,
+      "duration": 4.401
+    },
+    {
+      "text": "an und auch die Frage, welche Smart Home",
+      "start": 30.64,
+      "duration": 4.36
+    },
+    {
+      "text": "Plattformen haben eigentlich welche",
+      "start": 33.44,
+      "duration": 3.2
+    },
+    {
+      "text": "Metaversion? Das ist nämlich auch immer",
+      "start": 35.0,
+      "duration": 3.239
+    },
+    {
+      "text": "interessant, gerade wenn es um das Thema",
+      "start": 36.64,
+      "duration": 3.48
+    },
+    {
+      "text": "Funktionsumfang geht. Das werden wir uns",
+      "start": 38.239,
+      "duration": 2.921
+    },
+    {
+      "text": "in die Video anschauen und ich würde",
+      "start": 40.12,
+      "duration": 2.36
+    },
+    {
+      "text": "sagen, wir starten direkt rein in den",
+      "start": 41.16,
+      "duration": 4.32
+    },
+    {
+      "text": "Screencast.",
+      "start": 42.48,
+      "duration": 3.0
+    },
+    {
+      "text": "Legen wir also los und die erste Frage,",
+      "start": 49.52,
+      "duration": 3.28
+    },
+    {
+      "text": "die ihr euch sicher bei dem Thema",
+      "start": 51.68,
+      "duration": 3.84
+    },
+    {
+      "text": "stellt, was ist Meta überhaupt? Meta ist",
+      "start": 52.8,
+      "duration": 5.2
+    },
+    {
+      "text": "im Kern eine gemeinsame Sprache für",
+      "start": 55.52,
+      "duration": 4.64
+    },
+    {
+      "text": "Smart Home Geräte. Man kann sich das so",
+      "start": 58.0,
+      "duration": 4.0
+    },
+    {
+      "text": "vorstellen wie bei Menschen. Wenn alle",
+      "start": 60.16,
+      "duration": 3.32
+    },
+    {
+      "text": "dieselbe Sprache sprechen, wird",
+      "start": 62.0,
+      "duration": 4.119
+    },
+    {
+      "text": "Kommunikation plötzlich einfacher.",
+      "start": 63.48,
+      "duration": 4.24
+    },
+    {
+      "text": "Früher nutzte jeder Hersteller einen",
+      "start": 66.119,
+      "duration": 3.64
+    },
+    {
+      "text": "eigenen oder anderen Standard. Die eine",
+      "start": 67.72,
+      "duration": 3.8
+    },
+    {
+      "text": "Lampe von Hersteller A konnte oft nicht",
+      "start": 69.759,
+      "duration": 3.68
+    },
+    {
+      "text": "mit dem anderen Sensor von Hersteller B",
+      "start": 71.52,
+      "duration": 4.32
+    },
+    {
+      "text": "sprechen. Meta sorgt dafür, dass Geräte",
+      "start": 73.439,
+      "duration": 4.32
+    },
+    {
+      "text": "sich verstehen, egal von wem sie kommen.",
+      "start": 75.84,
+      "duration": 3.24
+    },
+    {
+      "text": "Schauen wir uns zunächst einmal die",
+      "start": 77.759,
+      "duration": 3.601
+    },
+    {
+      "text": "Vorteile von Meta an. Meta sieht von",
+      "start": 79.08,
+      "duration": 4.92
+    },
+    {
+      "text": "vorne rein eine lokale Steuerung vor und",
+      "start": 81.36,
+      "duration": 4.32
+    },
+    {
+      "text": "unterstützt damit vom Design her schon",
+      "start": 84.0,
+      "duration": 3.799
+    },
+    {
+      "text": "den Ansatz, den viele fahren, ihr Smart",
+      "start": 85.68,
+      "duration": 4.479
+    },
+    {
+      "text": "Home auch lokal nutzbar zu machen. Der",
+      "start": 87.799,
+      "duration": 4.0
+    },
+    {
+      "text": "Homi Pro unterstützt das auch. Das",
+      "start": 90.159,
+      "duration": 3.361
+    },
+    {
+      "text": "heißt, man hat hier immer noch die volle",
+      "start": 91.799,
+      "duration": 3.32
+    },
+    {
+      "text": "Kontrolle, auch wenn das Internet",
+      "start": 93.52,
+      "duration": 3.639
+    },
+    {
+      "text": "ausfällt. Das ist jedoch nicht bei allen",
+      "start": 95.119,
+      "duration": 4.0
+    },
+    {
+      "text": "Geräten so. Z.B. Sprachassistenten",
+      "start": 97.159,
+      "duration": 3.561
+    },
+    {
+      "text": "nutzen hier oft eine eigene Cloud und",
+      "start": 99.119,
+      "duration": 4.161
+    },
+    {
+      "text": "geben diese dann weiter an die lokale äh",
+      "start": 100.72,
+      "duration": 4.84
+    },
+    {
+      "text": "äh Smarthomezentrale. Eine lokale",
+      "start": 103.28,
+      "duration": 3.28
+    },
+    {
+      "text": "Kommunikation ist bei diesen",
+      "start": 105.56,
+      "duration": 2.239
+    },
+    {
+      "text": "Sprachasistenten nämlich leider nicht",
+      "start": 106.56,
+      "duration": 3.32
+    },
+    {
+      "text": "vorgesehen. Meta nutzt die Thread",
+      "start": 107.799,
+      "duration": 4.0
+    },
+    {
+      "text": "Funktechnologie. Viele von euch wird das",
+      "start": 109.88,
+      "duration": 3.44
+    },
+    {
+      "text": "sicher noch kein Begriff sein, aber das",
+      "start": 111.799,
+      "duration": 3.36
+    },
+    {
+      "text": "ist natürlich auch ähnlich wie Sigbi zu",
+      "start": 113.32,
+      "duration": 4.6
+    },
+    {
+      "text": "sehen. Thread läuft auf 2,4 GHz",
+      "start": 115.159,
+      "duration": 4.841
+    },
+    {
+      "text": "Rückenzband und kommuniziert mittels",
+      "start": 117.92,
+      "duration": 5.28
+    },
+    {
+      "text": "IP6. Es benötigt wenig Energie und es",
+      "start": 120.0,
+      "duration": 4.399
+    },
+    {
+      "text": "ist deswegen besonders für",
+      "start": 123.2,
+      "duration": 2.879
+    },
+    {
+      "text": "batteriebetriebene Sensoren gut",
+      "start": 124.399,
+      "duration": 4.241
+    },
+    {
+      "text": "geeignet. SED hat die Funktion eines",
+      "start": 126.079,
+      "duration": 4.32
+    },
+    {
+      "text": "Meshnetzwerks. Da werden wir aber später",
+      "start": 128.64,
+      "duration": 3.12
+    },
+    {
+      "text": "noch mal näher drauf eingehen. Ein",
+      "start": 130.399,
+      "duration": 3.321
+    },
+    {
+      "text": "weiterer Vorteil ist der Multiadmin",
+      "start": 131.76,
+      "duration": 3.92
+    },
+    {
+      "text": "Betrieb. Das bedeutet, dass ein",
+      "start": 133.72,
+      "duration": 3.68
+    },
+    {
+      "text": "Mettergerät von mehreren Smart Home",
+      "start": 135.68,
+      "duration": 3.839
+    },
+    {
+      "text": "Zentralen gesteuert werden kann. Das hat",
+      "start": 137.4,
+      "duration": 3.68
+    },
+    {
+      "text": "für den Nutzer den Vorteil, dass er",
+      "start": 139.519,
+      "duration": 3.36
+    },
+    {
+      "text": "unterschiedliche Smarthomezentralen und",
+      "start": 141.08,
+      "duration": 3.92
+    },
+    {
+      "text": "Produkte nutzen kann. Das ist praktisch,",
+      "start": 142.879,
+      "duration": 3.921
+    },
+    {
+      "text": "wenn man sowohl Android als auch Apple",
+      "start": 145.0,
+      "duration": 3.44
+    },
+    {
+      "text": "Nutzer unter einem Dach wohn hat, weil",
+      "start": 146.8,
+      "duration": 3.2
+    },
+    {
+      "text": "das sonst wahrscheinlich bei den Nutzern",
+      "start": 148.44,
+      "duration": 3.56
+    },
+    {
+      "text": "sehr zu Konflikten führen kann. Und ich",
+      "start": 150.0,
+      "duration": 3.319
+    },
+    {
+      "text": "glaube, das ist auf jeden Fall eine",
+      "start": 152.0,
+      "duration": 3.959
+    },
+    {
+      "text": "solide Sache. Metter zu installieren ist",
+      "start": 153.319,
+      "duration": 4.761
+    },
+    {
+      "text": "einfach. Um ein Gerät hinzuzufügen, muss",
+      "start": 155.959,
+      "duration": 3.601
+    },
+    {
+      "text": "man mit dem passenden Smart Home App",
+      "start": 158.08,
+      "duration": 3.6
+    },
+    {
+      "text": "einfach ein QRCode scannen oder den Code",
+      "start": 159.56,
+      "duration": 4.599
+    },
+    {
+      "text": "auf dem Gerät eingeben. Damit kann dann",
+      "start": 161.68,
+      "duration": 4.04
+    },
+    {
+      "text": "eine verschüsszelte Verbindung aufgebaut",
+      "start": 164.159,
+      "duration": 3.201
+    },
+    {
+      "text": "werden. Dieser Prozess funktioniert am",
+      "start": 165.72,
+      "duration": 3.36
+    },
+    {
+      "text": "besten mit Apple Home Cut, weil die",
+      "start": 167.36,
+      "duration": 3.959
+    },
+    {
+      "text": "Scanfunktion z.B. da schon in der Apple",
+      "start": 169.08,
+      "duration": 4.28
+    },
+    {
+      "text": "Home App integriert ist, aber andere",
+      "start": 171.319,
+      "duration": 3.56
+    },
+    {
+      "text": "Hersteller haben diesen Prozess auch",
+      "start": 173.36,
+      "duration": 3.519
+    },
+    {
+      "text": "schon deutlich vereinfacht. Im Smart",
+      "start": 174.879,
+      "duration": 3.561
+    },
+    {
+      "text": "Home ist Datensicherheit natürlich auch",
+      "start": 176.879,
+      "duration": 4.161
+    },
+    {
+      "text": "ein wichtiges Thema. Hier bietet Neta",
+      "start": 178.44,
+      "duration": 4.84
+    },
+    {
+      "text": "Secure by Design. Das heißt, es basiert",
+      "start": 181.04,
+      "duration": 3.8
+    },
+    {
+      "text": "auf drei Säulen. Eine sichere",
+      "start": 183.28,
+      "duration": 3.16
+    },
+    {
+      "text": "Verbindung, eine abhörsichere",
+      "start": 184.84,
+      "duration": 4.039
+    },
+    {
+      "text": "Kommunikation und eine Vertrauens oder",
+      "start": 186.44,
+      "duration": 4.879
+    },
+    {
+      "text": "vertrauenswürdige Geräte. Grundlage ist",
+      "start": 188.879,
+      "duration": 3.601
+    },
+    {
+      "text": "natürlich hier das Thema",
+      "start": 191.319,
+      "duration": 2.961
+    },
+    {
+      "text": "Verschlüsselung. Diese Verschlüsselung",
+      "start": 192.48,
+      "duration": 3.399
+    },
+    {
+      "text": "läuft ähnlich ab wie bei dem Besuch",
+      "start": 194.28,
+      "duration": 3.44
+    },
+    {
+      "text": "einer Webseite, wo der Kleinbrowser den",
+      "start": 195.879,
+      "duration": 3.201
+    },
+    {
+      "text": "Webserver fragt: \"Hey, hast du ein",
+      "start": 197.72,
+      "duration": 3.36
+    },
+    {
+      "text": "gültiges Zertifikat, was natürlich dann",
+      "start": 199.08,
+      "duration": 3.56
+    },
+    {
+      "text": "von einer vertrauenswürdigen Stelle im",
+      "start": 201.08,
+      "duration": 3.76
+    },
+    {
+      "text": "Internet freigegeben wird.\" Ähnlich ist",
+      "start": 202.64,
+      "duration": 4.04
+    },
+    {
+      "text": "es bei Met. Hier verfügt jedes verkaufte",
+      "start": 204.84,
+      "duration": 4.44
+    },
+    {
+      "text": "Gerät über einzigartiges Zertifikat. Ob",
+      "start": 206.68,
+      "duration": 4.919
+    },
+    {
+      "text": "das Herstellerertifikat dann gültig ist,",
+      "start": 209.28,
+      "duration": 3.36
+    },
+    {
+      "text": "lässt sich auch hier von einer",
+      "start": 211.599,
+      "duration": 3.081
+    },
+    {
+      "text": "offiziellen Stelle bestätigen.",
+      "start": 212.64,
+      "duration": 3.959
+    },
+    {
+      "text": "Abschließend gibt es noch eine große",
+      "start": 214.68,
+      "duration": 3.199
+    },
+    {
+      "text": "Auswahl an unterschiedlichen Produkten,",
+      "start": 216.599,
+      "duration": 3.161
+    },
+    {
+      "text": "die Meta nutzen. Ein jüngstes Beispiel",
+      "start": 217.879,
+      "duration": 3.801
+    },
+    {
+      "text": "ist z.B. IKEA, die eine komplett neue",
+      "start": 219.76,
+      "duration": 3.16
+    },
+    {
+      "text": "Produktserie in den Start gebracht",
+      "start": 221.68,
+      "duration": 2.68
+    },
+    {
+      "text": "haben. So ist man nicht auf einen",
+      "start": 222.92,
+      "duration": 3.0
+    },
+    {
+      "text": "Hersteller begrenzt und kann sowohl",
+      "start": 224.36,
+      "duration": 2.84
+    },
+    {
+      "text": "funktionstechnisch als auch",
+      "start": 225.92,
+      "duration": 3.2
+    },
+    {
+      "text": "kostentechnisch genau das Metaggerät",
+      "start": 227.2,
+      "duration": 3.399
+    },
+    {
+      "text": "auswählen, welches für die eigenen",
+      "start": 229.12,
+      "duration": 4.08
+    },
+    {
+      "text": "Bedürfnisse am besten passt. Meta ist",
+      "start": 230.599,
+      "duration": 4.041
+    },
+    {
+      "text": "aber nicht gleich Met. Es gibt",
+      "start": 233.2,
+      "duration": 3.2
+    },
+    {
+      "text": "unterschiedlichste Metaversionen und wir",
+      "start": 234.64,
+      "duration": 2.959
+    },
+    {
+      "text": "schauen uns jetzt mal so ein bisschen",
+      "start": 236.4,
+      "duration": 2.88
+    },
+    {
+      "text": "die historische Entwicklung von Meta an",
+      "start": 237.599,
+      "duration": 3.241
+    },
+    {
+      "text": "mit den einzelnen Versionen, die es",
+      "start": 239.28,
+      "duration": 3.519
+    },
+    {
+      "text": "gibt. Äh vorwg gesagt, es ist nicht so,",
+      "start": 240.84,
+      "duration": 3.479
+    },
+    {
+      "text": "dass alle Plattformen auf der neuesten",
+      "start": 242.799,
+      "duration": 3.241
+    },
+    {
+      "text": "Version sind, sondern viele dümpel dann",
+      "start": 244.319,
+      "duration": 2.64
+    },
+    {
+      "text": "noch rum. Das werden wir uns gleich noch",
+      "start": 246.04,
+      "duration": 2.199
+    },
+    {
+      "text": "mal ein bisschen näher im Detail",
+      "start": 246.959,
+      "duration": 2.761
+    },
+    {
+      "text": "anschauen. Schauen wir, starten wir",
+      "start": 248.239,
+      "duration": 4.881
+    },
+    {
+      "text": "erstmal mit Version 1.0, die ist im Jahr",
+      "start": 249.72,
+      "duration": 5.84
+    },
+    {
+      "text": "2022 erschienen und da wurden erstmal",
+      "start": 253.12,
+      "duration": 4.399
+    },
+    {
+      "text": "grundlegende Geräteklassen definiert wie",
+      "start": 255.56,
+      "duration": 3.88
+    },
+    {
+      "text": "Leuchtmittel, Steckdosen, Tür und",
+      "start": 257.519,
+      "duration": 3.921
+    },
+    {
+      "text": "Fensterkontakte, Thermostate,",
+      "start": 259.44,
+      "duration": 3.96
+    },
+    {
+      "text": "Sicherheitssensoren, Heizung, Klimasuung",
+      "start": 261.44,
+      "duration": 4.36
+    },
+    {
+      "text": "etc. etc. Solltet ihr noch Geräte haben,",
+      "start": 263.4,
+      "duration": 4.84
+    },
+    {
+      "text": "die auf Version 1.0 laufen und die nicht",
+      "start": 265.8,
+      "duration": 3.76
+    },
+    {
+      "text": "updatefähig sind, würde ich euch auf",
+      "start": 268.24,
+      "duration": 3.28
+    },
+    {
+      "text": "jeden Fall raten, diese, ich sag mal, in",
+      "start": 269.56,
+      "duration": 3.639
+    },
+    {
+      "text": "in Ruhestand zu schicken und lieber eine",
+      "start": 271.52,
+      "duration": 3.76
+    },
+    {
+      "text": "neue Version oder Mettergeräte mit einer",
+      "start": 273.199,
+      "duration": 4.121
+    },
+    {
+      "text": "neuen Version zu kaufen, da es da auch",
+      "start": 275.28,
+      "duration": 3.88
+    },
+    {
+      "text": "sicher schon das ein oder andere",
+      "start": 277.32,
+      "duration": 3.92
+    },
+    {
+      "text": "Probleme mit geben könnte, deswegen das",
+      "start": 279.16,
+      "duration": 4.0
+    },
+    {
+      "text": "auf jeden Fall mal beachten. Dann kam",
+      "start": 281.24,
+      "duration": 4.92
+    },
+    {
+      "text": "2023 Version 1.1. Hier gab es ein paar",
+      "start": 283.16,
+      "duration": 4.08
+    },
+    {
+      "text": "kleinere Verbesserungen,",
+      "start": 286.16,
+      "duration": 3.0
+    },
+    {
+      "text": "Fehlerkorrekturen äh und natürlich auch",
+      "start": 287.24,
+      "duration": 3.92
+    },
+    {
+      "text": "Geräteverhalten, aber keine neuen",
+      "start": 289.16,
+      "duration": 4.12
+    },
+    {
+      "text": "Geräteklassen. Die neuen Geräteklassen",
+      "start": 291.16,
+      "duration": 5.12
+    },
+    {
+      "text": "kam mit Version 1.2 ebenfalls im Jahre",
+      "start": 293.28,
+      "duration": 4.68
+    },
+    {
+      "text": "2023, also die haben da fleißig",
+      "start": 296.28,
+      "duration": 3.4
+    },
+    {
+      "text": "entwickelt werden dieses Jahr und",
+      "start": 297.96,
+      "duration": 4.0
+    },
+    {
+      "text": "insgesamt neu Gerätetypen wie z.B.",
+      "start": 299.68,
+      "duration": 3.76
+    },
+    {
+      "text": "Kühlschränken, Waschmaschinen,",
+      "start": 301.96,
+      "duration": 3.959
+    },
+    {
+      "text": "Staubsaugrobotern, Luftqualitätssensoren",
+      "start": 303.44,
+      "duration": 3.72
+    },
+    {
+      "text": "und es war natürlich auch noch",
+      "start": 305.919,
+      "duration": 2.681
+    },
+    {
+      "text": "Überarbeitung der bestehenden",
+      "start": 307.16,
+      "duration": 2.8
+    },
+    {
+      "text": "Kategorien. Also, man merkt ja, dass da",
+      "start": 308.6,
+      "duration": 2.84
+    },
+    {
+      "text": "wirklich auch schon wieder was passiert",
+      "start": 309.96,
+      "duration": 3.2
+    },
+    {
+      "text": "ist, dass die Netzwerkstabilität",
+      "start": 311.44,
+      "duration": 4.039
+    },
+    {
+      "text": "verbessert wurde etc. etc. und es da",
+      "start": 313.16,
+      "duration": 5.24
+    },
+    {
+      "text": "auch natürlich sehr gute Tools gab. Dann",
+      "start": 315.479,
+      "duration": 6.521
+    },
+    {
+      "text": "2024 gab es Version 1.3, da kam weitere",
+      "start": 318.4,
+      "duration": 6.2
+    },
+    {
+      "text": "Gerätypen hinzu, wie z.B. Mikrowellen,",
+      "start": 322.0,
+      "duration": 4.96
+    },
+    {
+      "text": "Kochfelder, Trockner und das Thema",
+      "start": 324.6,
+      "duration": 3.96
+    },
+    {
+      "text": "Energiemanagement, Wassermanagement",
+      "start": 326.96,
+      "duration": 3.32
+    },
+    {
+      "text": "wurde auch entsprechend eingebaut,",
+      "start": 328.56,
+      "duration": 3.4
+    },
+    {
+      "text": "genauso wie verbesserte Szenen",
+      "start": 330.28,
+      "duration": 4.039
+    },
+    {
+      "text": "entsprechend hier an der Stelle. Ähm und",
+      "start": 331.96,
+      "duration": 3.88
+    },
+    {
+      "text": "dann ging es do schon weiter auch in dem",
+      "start": 334.319,
+      "duration": 4.88
+    },
+    {
+      "text": "Jahre 2024 mit der Version 1.4. Da wurde",
+      "start": 335.84,
+      "duration": 5.44
+    },
+    {
+      "text": "das Thema Energiemanagement und noch",
+      "start": 339.199,
+      "duration": 4.081
+    },
+    {
+      "text": "weitere Gerättetypen, z.B.",
+      "start": 341.28,
+      "duration": 4.039
+    },
+    {
+      "text": "Wärmepumpenbatterie äh entsprechend",
+      "start": 343.28,
+      "duration": 3.88
+    },
+    {
+      "text": "integriert. Das hat halt den Vorteil,",
+      "start": 345.319,
+      "duration": 3.681
+    },
+    {
+      "text": "dass jetzt auch das Energiemanagement äh",
+      "start": 347.16,
+      "duration": 4.2
+    },
+    {
+      "text": "mit dynamischen Tarifen klar kommmt,",
+      "start": 349.0,
+      "duration": 4.84
+    },
+    {
+      "text": "dass es ä CO2 Werte gibt, die man",
+      "start": 351.36,
+      "duration": 4.119
+    },
+    {
+      "text": "letztendlich jeder auch über das System",
+      "start": 353.84,
+      "duration": 3.44
+    },
+    {
+      "text": "auslesen kann, sodass man auch wirklich",
+      "start": 355.479,
+      "duration": 3.521
+    },
+    {
+      "text": "seine eigene Energiewende machen kann",
+      "start": 357.28,
+      "duration": 3.84
+    },
+    {
+      "text": "und seinen Strom entsprechend auch so",
+      "start": 359.0,
+      "duration": 3.72
+    },
+    {
+      "text": "nutzen kann, wenn man ihn braucht. Auch",
+      "start": 361.12,
+      "duration": 4.0
+    },
+    {
+      "text": "die Kommunikation z.B. für Netzbetreiber",
+      "start": 362.72,
+      "duration": 3.64
+    },
+    {
+      "text": "war dann hier schon so ein bisschen mit",
+      "start": 365.12,
+      "duration": 3.799
+    },
+    {
+      "text": "integriert. Dann gab es im Jahre 2025",
+      "start": 366.36,
+      "duration": 4.279
+    },
+    {
+      "text": "wieder zwei kleine Updates, Version",
+      "start": 368.919,
+      "duration": 5.761
+    },
+    {
+      "text": "1.4.1 und 1.4.2. 2. Bei 1.4.1 gab es",
+      "start": 370.639,
+      "duration": 6.56
+    },
+    {
+      "text": "noch mal das Thema NFC Onboarding und",
+      "start": 374.68,
+      "duration": 5.04
+    },
+    {
+      "text": "dieses Multiadmin Multigeräte Setup",
+      "start": 377.199,
+      "duration": 4.241
+    },
+    {
+      "text": "sollte dann erleichtert werden, sodass",
+      "start": 379.72,
+      "duration": 3.12
+    },
+    {
+      "text": "man hier auch wirklich sukzessiv dran",
+      "start": 381.44,
+      "duration": 4.24
+    },
+    {
+      "text": "gearbeitet hat und bei 1.4.2 gab es auch",
+      "start": 382.84,
+      "duration": 5.16
+    },
+    {
+      "text": "mal Thema Sicherheitsupdate, dass man",
+      "start": 385.68,
+      "duration": 3.88
+    },
+    {
+      "text": "hier auch zuverlässig quasi",
+      "start": 388.0,
+      "duration": 3.72
+    },
+    {
+      "text": "Netzwerkstabilität herstellt und auch",
+      "start": 389.56,
+      "duration": 2.919
+    },
+    {
+      "text": "die Anforderung an die",
+      "start": 391.72,
+      "duration": 2.12
+    },
+    {
+      "text": "Netzwerkinfrastruktur noch ein bisschen",
+      "start": 392.479,
+      "duration": 3.921
+    },
+    {
+      "text": "ausgebaut hat. Und 2025 war auch das",
+      "start": 393.84,
+      "duration": 4.639
+    },
+    {
+      "text": "große Jahr von Meta. Ähm, da gab es zum",
+      "start": 396.4,
+      "duration": 3.6
+    },
+    {
+      "text": "Ende des Jahres ein sehr bedeutendes",
+      "start": 398.479,
+      "duration": 3.0
+    },
+    {
+      "text": "Update, denn es war jetzt so, dass",
+      "start": 400.0,
+      "duration": 4.68
+    },
+    {
+      "text": "Metaversion 1.5 auch Kameras unterstützt",
+      "start": 401.479,
+      "duration": 4.521
+    },
+    {
+      "text": "und wie gesagt Energie und",
+      "start": 404.68,
+      "duration": 3.4
+    },
+    {
+      "text": "Bewässerungssensorik äh genauso wie",
+      "start": 406.0,
+      "duration": 3.84
+    },
+    {
+      "text": "Türen und sowas und weitere Integration",
+      "start": 408.08,
+      "duration": 3.08
+    },
+    {
+      "text": "von Smart Home Geräten. Also, da sind",
+      "start": 409.84,
+      "duration": 3.4
+    },
+    {
+      "text": "schon viele dazu gekommen und da gibt's",
+      "start": 411.16,
+      "duration": 4.159
+    },
+    {
+      "text": "auf jeden Fall viel zu entdecken. Und",
+      "start": 413.24,
+      "duration": 3.84
+    },
+    {
+      "text": "welche Plattformen jetzt welche",
+      "start": 415.319,
+      "duration": 3.361
+    },
+    {
+      "text": "Integration und welche Metaversion",
+      "start": 417.08,
+      "duration": 2.519
+    },
+    {
+      "text": "bieten, das schauen wir uns jetzt mal",
+      "start": 418.68,
+      "duration": 2.4
+    },
+    {
+      "text": "an. In dieser kleinen Übersicht habe ich",
+      "start": 419.599,
+      "duration": 3.201
+    },
+    {
+      "text": "euch mal zusammengestellt, welche Smart",
+      "start": 421.08,
+      "duration": 3.64
+    },
+    {
+      "text": "Homeplattformen auf welcher Metaversion",
+      "start": 422.8,
+      "duration": 3.839
+    },
+    {
+      "text": "laufen. Hier gibt es viele Unterschiede",
+      "start": 424.72,
+      "duration": 3.36
+    },
+    {
+      "text": "und es war gar nicht so einfach einfach",
+      "start": 426.639,
+      "duration": 3.081
+    },
+    {
+      "text": "rauszufinden, auf welcher Version diese",
+      "start": 428.08,
+      "duration": 3.44
+    },
+    {
+      "text": "jetzt laufen. Die Übersicht ist übrigens",
+      "start": 429.72,
+      "duration": 4.039
+    },
+    {
+      "text": "vom Februar 2026 und wird sich zukünftig",
+      "start": 431.52,
+      "duration": 3.56
+    },
+    {
+      "text": "noch ändern. Also solltet ihr das Video",
+      "start": 433.759,
+      "duration": 2.961
+    },
+    {
+      "text": "später schauen, kann es sein, dass ich",
+      "start": 435.08,
+      "duration": 3.48
+    },
+    {
+      "text": "hier und da schon was verändert hat. Auf",
+      "start": 436.72,
+      "duration": 3.4
+    },
+    {
+      "text": "der Apple Seite habe ich so keine",
+      "start": 438.56,
+      "duration": 2.68
+    },
+    {
+      "text": "Information gefunden, auf welcher",
+      "start": 440.12,
+      "duration": 3.359
+    },
+    {
+      "text": "Metaversion der Homepod und Co. laufen.",
+      "start": 441.24,
+      "duration": 3.32
+    },
+    {
+      "text": "Vielleicht weiß es ja einer von euch,",
+      "start": 443.479,
+      "duration": 2.361
+    },
+    {
+      "text": "dann schreibt das gerne unten in die",
+      "start": 444.56,
+      "duration": 2.359
+    },
+    {
+      "text": "Kommentare unter das Video. Da würde ich",
+      "start": 445.84,
+      "duration": 2.079
+    },
+    {
+      "text": "mich auf jeden Fall drauf freuen, wenn",
+      "start": 446.919,
+      "duration": 2.84
+    },
+    {
+      "text": "man da die Wissenslücke und auch diese",
+      "start": 447.919,
+      "duration": 3.601
+    },
+    {
+      "text": "Information schließen würde. Das",
+      "start": 449.759,
+      "duration": 3.521
+    },
+    {
+      "text": "Schlusslicht in dieser Tabelle ist",
+      "start": 451.52,
+      "duration": 3.84
+    },
+    {
+      "text": "Google mit dem Nestub Geräten, die",
+      "start": 453.28,
+      "duration": 4.4
+    },
+    {
+      "text": "gerade mal auf Metavsion 1.2 laufen,",
+      "start": 455.36,
+      "duration": 4.92
+    },
+    {
+      "text": "also die unterstützen Meta 1.2, so dass",
+      "start": 457.68,
+      "duration": 4.0
+    },
+    {
+      "text": "immerhin Kühlschränke, Waschmaschinen",
+      "start": 460.28,
+      "duration": 3.359
+    },
+    {
+      "text": "oder Staubsäurter unterstützt werden.",
+      "start": 461.68,
+      "duration": 3.72
+    },
+    {
+      "text": "Aber ich sag mal so, da könnte man von",
+      "start": 463.639,
+      "duration": 3.441
+    },
+    {
+      "text": "Google auch ein bisschen mehr erwarten.",
+      "start": 465.4,
+      "duration": 3.32
+    },
+    {
+      "text": "Weiter geht es mit dem Homi oder mit dem",
+      "start": 467.08,
+      "duration": 4.2
+    },
+    {
+      "text": "Homi Pro und Homi Mini. Die Version 1.3",
+      "start": 468.72,
+      "duration": 3.96
+    },
+    {
+      "text": "unterstützen und die neuen",
+      "start": 471.28,
+      "duration": 2.8
+    },
+    {
+      "text": "Gerätteklassen und natürlich das Thema",
+      "start": 472.68,
+      "duration": 3.28
+    },
+    {
+      "text": "Energiemanagement ist natürlich heute",
+      "start": 474.08,
+      "duration": 3.679
+    },
+    {
+      "text": "auch sehr sehr wichtig, sodass das da",
+      "start": 475.96,
+      "duration": 3.16
+    },
+    {
+      "text": "auf jeden Fall auf eine solide Sache",
+      "start": 477.759,
+      "duration": 4.521
+    },
+    {
+      "text": "ist. Amazon sagt in seinem SDK bei Meta",
+      "start": 479.12,
+      "duration": 6.44
+    },
+    {
+      "text": "angeblich, dass sie 1.4 können. Jedoch",
+      "start": 482.28,
+      "duration": 4.96
+    },
+    {
+      "text": "sind die ganzen Funktionen leider in den",
+      "start": 485.56,
+      "duration": 3.28
+    },
+    {
+      "text": "Ecogeräten noch nicht integriert. Ich",
+      "start": 487.24,
+      "duration": 2.6
+    },
+    {
+      "text": "persönlich habe es auf jeden Fall noch",
+      "start": 488.84,
+      "duration": 2.44
+    },
+    {
+      "text": "nicht rausgefunden, wo das geht und wo",
+      "start": 489.84,
+      "duration": 3.359
+    },
+    {
+      "text": "man das sehen kann. Ähm die Spitze des",
+      "start": 491.28,
+      "duration": 4.039
+    },
+    {
+      "text": "MARS führen Samsung, Smart Things und",
+      "start": 493.199,
+      "duration": 4.241
+    },
+    {
+      "text": "Akara. Äh wie ich an mein Netzwerk News",
+      "start": 495.319,
+      "duration": 5.32
+    },
+    {
+      "text": "erwähnt habe, hat Akara CES 2026 einige",
+      "start": 497.44,
+      "duration": 5.159
+    },
+    {
+      "text": "Metageräte vorgestellt. Unter anderem",
+      "start": 500.639,
+      "duration": 3.24
+    },
+    {
+      "text": "natürlich auch eine Kamera, die mit",
+      "start": 502.599,
+      "duration": 3.801
+    },
+    {
+      "text": "Metavion 1.5 läuft. Demnach ist es auch",
+      "start": 503.879,
+      "duration": 4.961
+    },
+    {
+      "text": "logisch, dass hier natürlich auch Meta",
+      "start": 506.4,
+      "duration": 5.239
+    },
+    {
+      "text": "bei Akara wichtige Rolle spielt und der",
+      "start": 508.84,
+      "duration": 5.28
+    },
+    {
+      "text": "Akara M3 Hub da letztendlich auch schon",
+      "start": 511.639,
+      "duration": 5.2
+    },
+    {
+      "text": "Metaversion 1.5 vorsieht. Wenn ihr jetzt",
+      "start": 514.12,
+      "duration": 4.24
+    },
+    {
+      "text": "dazu weitere Informationen haben wollt,",
+      "start": 516.839,
+      "duration": 2.44
+    },
+    {
+      "text": "schaut auch mal gerne in die",
+      "start": 518.36,
+      "duration": 1.96
+    },
+    {
+      "text": "Videoschriebeschreibung. Da habe ich",
+      "start": 519.279,
+      "duration": 2.801
+    },
+    {
+      "text": "immer so ein paar Links eingefügt, wo",
+      "start": 520.32,
+      "duration": 3.12
+    },
+    {
+      "text": "ich so die Information von den",
+      "start": 522.08,
+      "duration": 3.24
+    },
+    {
+      "text": "Herstellerseiten her habe. Falls ihr da",
+      "start": 523.44,
+      "duration": 3.16
+    },
+    {
+      "text": "wie gesagt noch weitere Informationen",
+      "start": 525.32,
+      "duration": 2.56
+    },
+    {
+      "text": "habe oder ihr sagt, nee das ist aber",
+      "start": 526.6,
+      "duration": 2.359
+    },
+    {
+      "text": "falsch oder da musst du hier noch mal",
+      "start": 527.88,
+      "duration": 2.68
+    },
+    {
+      "text": "gucken, da gibt's weitere Informationen,",
+      "start": 528.959,
+      "duration": 2.401
+    },
+    {
+      "text": "dann schreibt es gerne in die",
+      "start": 530.56,
+      "duration": 2.0
+    },
+    {
+      "text": "Kommentare. Ich freue mich natürlich,",
+      "start": 531.36,
+      "duration": 2.72
+    },
+    {
+      "text": "wenn wir dann unter diesem Video hier so",
+      "start": 532.56,
+      "duration": 2.92
+    },
+    {
+      "text": "ein bisschen was sammeln können. Auf",
+      "start": 534.08,
+      "duration": 2.12
+    },
+    {
+      "text": "dieser Folie habe ich mal",
+      "start": 535.48,
+      "duration": 3.12
+    },
+    {
+      "text": "aufgeschrieben, was Meta nicht ist. Und",
+      "start": 536.2,
+      "duration": 3.68
+    },
+    {
+      "text": "hier gibt's vielleicht das ein oder",
+      "start": 538.6,
+      "duration": 2.919
+    },
+    {
+      "text": "andere Missverständnisse, weil viele von",
+      "start": 539.88,
+      "duration": 4.0
+    },
+    {
+      "text": "euch denken, Meta ist WiFi oder Meta ist",
+      "start": 541.519,
+      "duration": 5.281
+    },
+    {
+      "text": "Sweat. Nein, ganz wichtig, Meta funkt",
+      "start": 543.88,
+      "duration": 5.04
+    },
+    {
+      "text": "nicht selbst. Meta setzt mit seiner",
+      "start": 546.8,
+      "duration": 3.68
+    },
+    {
+      "text": "Standardisierung auf verschiedenen",
+      "start": 548.92,
+      "duration": 3.4
+    },
+    {
+      "text": "Ebenen an. Zuallererst handelt es sich",
+      "start": 550.48,
+      "duration": 4.0
+    },
+    {
+      "text": "um ein Verbindungsprotokoll, das regelt,",
+      "start": 552.32,
+      "duration": 4.04
+    },
+    {
+      "text": "wie Geräte miteinander kommunizieren.",
+      "start": 554.48,
+      "duration": 3.44
+    },
+    {
+      "text": "Eine Art Sprache, die für Verständigung",
+      "start": 556.36,
+      "duration": 3.599
+    },
+    {
+      "text": "sorgt und das über die Herstellergrenzen",
+      "start": 557.92,
+      "duration": 3.52
+    },
+    {
+      "text": "hinweg. Um sich das Ganze mal bildlich",
+      "start": 559.959,
+      "duration": 3.0
+    },
+    {
+      "text": "vorzustellen, habe ich hier mal eine",
+      "start": 561.44,
+      "duration": 3.32
+    },
+    {
+      "text": "Kreuzung aufgemalt und man kann sich",
+      "start": 562.959,
+      "duration": 4.481
+    },
+    {
+      "text": "halt vorstellen, dass z.B. die äh die",
+      "start": 564.76,
+      "duration": 5.319
+    },
+    {
+      "text": "Autos, die Pickups äh letztendlich die",
+      "start": 567.44,
+      "duration": 4.56
+    },
+    {
+      "text": "Funktechnologien sind, also WiFi und",
+      "start": 570.079,
+      "duration": 4.081
+    },
+    {
+      "text": "Threat und Meta letztendlich die",
+      "start": 572.0,
+      "duration": 4.04
+    },
+    {
+      "text": "Straßenverkehrsregeln, die Ampeln",
+      "start": 574.16,
+      "duration": 3.88
+    },
+    {
+      "text": "regelt, um genau zu kontrollieren, wer",
+      "start": 576.04,
+      "duration": 3.359
+    },
+    {
+      "text": "darf jetzt wann, wo, mit welchem",
+      "start": 578.04,
+      "duration": 3.16
+    },
+    {
+      "text": "Datenpaket wohinfahren. Das gibt, glaube",
+      "start": 579.399,
+      "duration": 2.88
+    },
+    {
+      "text": "ich, noch so ein bisschen Hinweis",
+      "start": 581.2,
+      "duration": 3.079
+    },
+    {
+      "text": "darüber, warum es halt nicht nur Meta",
+      "start": 582.279,
+      "duration": 4.081
+    },
+    {
+      "text": "ist, sondern Metaover WiFi oder Metaover",
+      "start": 584.279,
+      "duration": 4.841
+    },
+    {
+      "text": "Thass dann ganz wichtig sagen muss, Meta",
+      "start": 586.36,
+      "duration": 4.28
+    },
+    {
+      "text": "funkt nicht selbst. Jetzt fragt ihr euch",
+      "start": 589.12,
+      "duration": 3.159
+    },
+    {
+      "text": "sicher zurecht beim Aufbau eures Smart",
+      "start": 590.64,
+      "duration": 4.4
+    },
+    {
+      "text": "Homeetzes, soll ich jetzt Metaover Th",
+      "start": 592.279,
+      "duration": 4.921
+    },
+    {
+      "text": "metover WiFi nutzen? Genau, dafür habe",
+      "start": 595.04,
+      "duration": 3.239
+    },
+    {
+      "text": "ich euch mal hier so eine kleine",
+      "start": 597.2,
+      "duration": 2.639
+    },
+    {
+      "text": "Vergleichsfolie aufgebaut, wo ihr dann",
+      "start": 598.279,
+      "duration": 3.401
+    },
+    {
+      "text": "mal sehen könnt, was vielleicht für euch",
+      "start": 599.839,
+      "duration": 3.401
+    },
+    {
+      "text": "interessant ist und was die einzelnen",
+      "start": 601.68,
+      "duration": 3.96
+    },
+    {
+      "text": "Funktechnologien für Charakteristiken",
+      "start": 603.24,
+      "duration": 4.2
+    },
+    {
+      "text": "haben. Met kommuniziert, wie gesagt",
+      "start": 605.64,
+      "duration": 3.68
+    },
+    {
+      "text": "entweder über WiFi oder Threat. Und für",
+      "start": 607.44,
+      "duration": 3.16
+    },
+    {
+      "text": "die erste in Betriebnahen setzen",
+      "start": 609.32,
+      "duration": 3.079
+    },
+    {
+      "text": "Hersteller hier teilweise natürlich auch",
+      "start": 610.6,
+      "duration": 3.96
+    },
+    {
+      "text": "zusätzlich noch auf Bluetooth, um eine",
+      "start": 612.399,
+      "duration": 3.56
+    },
+    {
+      "text": "einfache Direktverbindung zwischen",
+      "start": 614.56,
+      "duration": 3.36
+    },
+    {
+      "text": "Smartphone und Metaggerät herzustellen.",
+      "start": 615.959,
+      "duration": 3.481
+    },
+    {
+      "text": "In der Regel bauen die Hersteller beide",
+      "start": 617.92,
+      "duration": 3.599
+    },
+    {
+      "text": "Funktechnologien ein, sodass ihr euch",
+      "start": 619.44,
+      "duration": 4.0
+    },
+    {
+      "text": "nicht entscheiden müsst, entweder oder.",
+      "start": 621.519,
+      "duration": 3.361
+    },
+    {
+      "text": "Aber solltet ihr euch entscheiden müssen",
+      "start": 623.44,
+      "duration": 3.76
+    },
+    {
+      "text": "bzw. Geräte haben, wo dann z.B. nur",
+      "start": 624.88,
+      "duration": 4.399
+    },
+    {
+      "text": "Thread oder nur Wifi eingebaut ist, kann",
+      "start": 627.2,
+      "duration": 3.4
+    },
+    {
+      "text": "man sich diese Tabelle auf jeden Fall",
+      "start": 629.279,
+      "duration": 3.281
+    },
+    {
+      "text": "mal anschauen. Schauen wir uns zunächst",
+      "start": 630.6,
+      "duration": 4.919
+    },
+    {
+      "text": "einmal Thread an. Thell für Smart Home",
+      "start": 632.56,
+      "duration": 5.04
+    },
+    {
+      "text": "Geräte entwickeltes Netzwerk bzw.",
+      "start": 635.519,
+      "duration": 4.041
+    },
+    {
+      "text": "Funktechnologie. Technisch handelt es",
+      "start": 637.6,
+      "duration": 4.28
+    },
+    {
+      "text": "sich um ein Meshnetzwerk, bei dem Geräte",
+      "start": 639.56,
+      "duration": 3.92
+    },
+    {
+      "text": "Daten nicht nur empfangen, sondern auch",
+      "start": 641.88,
+      "duration": 3.72
+    },
+    {
+      "text": "weiterleitnen können. Dadurch entsteht",
+      "start": 643.48,
+      "duration": 4.0
+    },
+    {
+      "text": "ein sehr stabiles Netzwerk, das mit",
+      "start": 645.6,
+      "duration": 3.84
+    },
+    {
+      "text": "jedem zusätzlichen Gerät sogar stärker",
+      "start": 647.48,
+      "duration": 5.28
+    },
+    {
+      "text": "wird. SAT ist vollständig IP basiert und",
+      "start": 649.44,
+      "duration": 6.32
+    },
+    {
+      "text": "nutzt IP6, allerdings in einer besonders",
+      "start": 652.76,
+      "duration": 5.079
+    },
+    {
+      "text": "stromsparenden Version. Genau deshalb",
+      "start": 655.76,
+      "duration": 3.6
+    },
+    {
+      "text": "eignen sich SAT hervorragend für",
+      "start": 657.839,
+      "duration": 3.68
+    },
+    {
+      "text": "batteriebetriebene Geräte wie Sensoren,",
+      "start": 659.36,
+      "duration": 4.24
+    },
+    {
+      "text": "Taster oder Thermostat. Ein ganz",
+      "start": 661.519,
+      "duration": 2.921
+    },
+    {
+      "text": "entscheidender Punkt bei",
+      "start": 663.6,
+      "duration": 2.44
+    },
+    {
+      "text": "Thergieverbrauch.",
+      "start": 664.44,
+      "duration": 3.44
+    },
+    {
+      "text": "Setgeräte sind so ausgelegt, dass sie",
+      "start": 666.04,
+      "duration": 4.239
+    },
+    {
+      "text": "sehr lange mit einer Batterie auskommen.",
+      "start": 667.88,
+      "duration": 4.36
+    },
+    {
+      "text": "Das wäre mit WiFi technisch kaum",
+      "start": 670.279,
+      "duration": 4.321
+    },
+    {
+      "text": "möglich. Außerdem ist nicht direkt vom",
+      "start": 672.24,
+      "duration": 4.399
+    },
+    {
+      "text": "Router abhängig. Die Kommunikation läuft",
+      "start": 674.6,
+      "duration": 4.039
+    },
+    {
+      "text": "wie gesagt innerhalb des Meshnetzwerks",
+      "start": 676.639,
+      "duration": 3.401
+    },
+    {
+      "text": "und nur für die Verbindung für die",
+      "start": 678.639,
+      "duration": 3.2
+    },
+    {
+      "text": "restlichen Heimnetzwerke und Internet",
+      "start": 680.04,
+      "duration": 3.64
+    },
+    {
+      "text": "wird ein sogenannter Threat Borderro",
+      "start": 681.839,
+      "duration": 3.8
+    },
+    {
+      "text": "Router benötigt. Wenn wir uns nun WiFi",
+      "start": 683.68,
+      "duration": 3.8
+    },
+    {
+      "text": "anschauen, sehen wir ein ganz anderes",
+      "start": 685.639,
+      "duration": 3.681
+    },
+    {
+      "text": "Konzept. WiFi ist eine klassisches",
+      "start": 687.48,
+      "duration": 3.84
+    },
+    {
+      "text": "Infrastrukturnetz. Das bedeutet, jedes",
+      "start": 689.32,
+      "duration": 3.48
+    },
+    {
+      "text": "Gerät verbindet sich direkt mit dem",
+      "start": 691.32,
+      "duration": 3.88
+    },
+    {
+      "text": "Router oder dem Accesspoint. Wi-Fifi ist",
+      "start": 692.8,
+      "duration": 4.479
+    },
+    {
+      "text": "auf hohe Datenraten ausgelegt und eignet",
+      "start": 695.2,
+      "duration": 3.759
+    },
+    {
+      "text": "sich deshalb besonders gut für Geräte,",
+      "start": 697.279,
+      "duration": 3.761
+    },
+    {
+      "text": "die viele Daten übertragen und dauerhaft",
+      "start": 698.959,
+      "duration": 4.081
+    },
+    {
+      "text": "Strom haben. Typische Beispiele sind",
+      "start": 701.04,
+      "duration": 4.4
+    },
+    {
+      "text": "Kameras, Displays oder Sprachaistenten.",
+      "start": 703.04,
+      "duration": 3.96
+    },
+    {
+      "text": "Technisch gesehen verbraucht WiFi",
+      "start": 705.44,
+      "duration": 3.8
+    },
+    {
+      "text": "deutlich mehr Energie als Thread.",
+      "start": 707.0,
+      "duration": 3.56
+    },
+    {
+      "text": "Deshalb ist es für kleine",
+      "start": 709.24,
+      "duration": 3.0
+    },
+    {
+      "text": "batteriebetriebene Geräte meist",
+      "start": 710.56,
+      "duration": 3.56
+    },
+    {
+      "text": "ungeeignet. Außerdem nimmt die",
+      "start": 712.24,
+      "duration": 4.56
+    },
+    {
+      "text": "Stabilität eines WLAN ab, je mehr Geräte",
+      "start": 714.12,
+      "duration": 4.56
+    },
+    {
+      "text": "gleichzeitig verbunden sind. Das ist",
+      "start": 716.8,
+      "duration": 3.44
+    },
+    {
+      "text": "einer der Gründe, warum große",
+      "start": 718.68,
+      "duration": 2.959
+    },
+    {
+      "text": "Smartominstallation mit vielen",
+      "start": 720.24,
+      "duration": 3.599
+    },
+    {
+      "text": "WLANeräten oft an ihre Grenzen stoßen.",
+      "start": 721.639,
+      "duration": 3.961
+    },
+    {
+      "text": "Im Kontext von Meta ist wichtig zu",
+      "start": 723.839,
+      "duration": 3.321
+    },
+    {
+      "text": "verstehen, dass beide Technologien",
+      "start": 725.6,
+      "duration": 3.76
+    },
+    {
+      "text": "parallel eingesetzt werden. Meta sorgt",
+      "start": 727.16,
+      "duration": 4.28
+    },
+    {
+      "text": "dafür, dass Geräte über Thread und WiFi",
+      "start": 729.36,
+      "duration": 3.64
+    },
+    {
+      "text": "auf derselben technischen Ebene",
+      "start": 731.44,
+      "duration": 3.44
+    },
+    {
+      "text": "kommunizieren können. Das heißt, ein",
+      "start": 733.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Threadsensor kann problemlos mit einer",
+      "start": 734.88,
+      "duration": 4.079
+    },
+    {
+      "text": "WLANsteckdose zusammenarbeiten, ohne",
+      "start": 737.0,
+      "duration": 3.839
+    },
+    {
+      "text": "dass der Nutzer davon etwas merkt.",
+      "start": 738.959,
+      "duration": 3.521
+    },
+    {
+      "text": "Zusammengefasst kann man sagen,",
+      "start": 740.839,
+      "duration": 3.36
+    },
+    {
+      "text": "Thffizienz, Stabilität und",
+      "start": 742.48,
+      "duration": 3.52
+    },
+    {
+      "text": "Batteriebetrieb optimiert, während WiFi",
+      "start": 744.199,
+      "duration": 3.521
+    },
+    {
+      "text": "für Leistung, hohe Datenmengen und",
+      "start": 746.0,
+      "duration": 3.88
+    },
+    {
+      "text": "dauerhafte Verbindung gedacht ist. Meta",
+      "start": 747.72,
+      "duration": 3.88
+    },
+    {
+      "text": "verbindet beide Welten und sorgt dafür,",
+      "start": 749.88,
+      "duration": 3.48
+    },
+    {
+      "text": "dass sie gemeinsam ein zuverlässiges",
+      "start": 751.6,
+      "duration": 4.2
+    },
+    {
+      "text": "Smart Home System bilden. Doch wie sieht",
+      "start": 753.36,
+      "duration": 5.4
+    },
+    {
+      "text": "jetzt ein Thnetzwerk mit Metageräten",
+      "start": 755.8,
+      "duration": 4.2
+    },
+    {
+      "text": "aus? Und das habe ich jetzt hier mal",
+      "start": 758.76,
+      "duration": 3.199
+    },
+    {
+      "text": "exemplarisch auf dieser Folie für euch",
+      "start": 760.0,
+      "duration": 3.839
+    },
+    {
+      "text": "vorbereitet. Zunächst einmal haben wir",
+      "start": 761.959,
+      "duration": 3.88
+    },
+    {
+      "text": "den Borderrouter. Der Borderrouter",
+      "start": 763.839,
+      "duration": 3.921
+    },
+    {
+      "text": "stellt eine Verbindung zum IP-Netzwerk",
+      "start": 765.839,
+      "duration": 4.36
+    },
+    {
+      "text": "des heimischen WLANRuters her. Damit",
+      "start": 767.76,
+      "duration": 4.24
+    },
+    {
+      "text": "sind die Sweatgeräte auch vom Smartphone",
+      "start": 770.199,
+      "duration": 4.161
+    },
+    {
+      "text": "aus erreichbar und über das Internet. In",
+      "start": 772.0,
+      "duration": 4.56
+    },
+    {
+      "text": "jedem Thushalt gibt es mindestens ein",
+      "start": 774.36,
+      "duration": 3.719
+    },
+    {
+      "text": "Borderrouter. Es können aber auch",
+      "start": 776.56,
+      "duration": 3.48
+    },
+    {
+      "text": "mehrere installiert sein. Sie stören",
+      "start": 778.079,
+      "duration": 3.0
+    },
+    {
+      "text": "sich nicht gegenseitig, weil das",
+      "start": 780.04,
+      "duration": 2.84
+    },
+    {
+      "text": "Netzwerk automatisch davon die",
+      "start": 781.079,
+      "duration": 3.721
+    },
+    {
+      "text": "Verantwortung überträgt. Das nächste",
+      "start": 782.88,
+      "duration": 3.519
+    },
+    {
+      "text": "Element im Threatnetzwerk ist der",
+      "start": 784.8,
+      "duration": 3.719
+    },
+    {
+      "text": "sogenannte Router. Router leitet das",
+      "start": 786.399,
+      "duration": 3.56
+    },
+    {
+      "text": "Funktional an andere Geräte im",
+      "start": 788.519,
+      "duration": 3.88
+    },
+    {
+      "text": "Threatnetzwerk weiter. Dabei verstärken",
+      "start": 789.959,
+      "duration": 4.081
+    },
+    {
+      "text": "sie es gleichzeitig, um die Reichweite",
+      "start": 792.399,
+      "duration": 3.68
+    },
+    {
+      "text": "zu vergrößern. Jede installierte Router",
+      "start": 794.04,
+      "duration": 4.44
+    },
+    {
+      "text": "macht das Mesh robuster und stabiler.",
+      "start": 796.079,
+      "duration": 4.0
+    },
+    {
+      "text": "Damit er diese Aufgaben erfüllen kann,",
+      "start": 798.48,
+      "duration": 3.24
+    },
+    {
+      "text": "muss er jederzeit Sende und",
+      "start": 800.079,
+      "duration": 3.841
+    },
+    {
+      "text": "Empfangsbereit sein. Darum haben Router",
+      "start": 801.72,
+      "duration": 3.84
+    },
+    {
+      "text": "normalerweise einen Stromanschluss.",
+      "start": 803.92,
+      "duration": 3.479
+    },
+    {
+      "text": "Typische Vertreter dieser Gattung sind",
+      "start": 805.56,
+      "duration": 3.6
+    },
+    {
+      "text": "Leuchtmittel wie LED-Lampen oder",
+      "start": 807.399,
+      "duration": 3.401
+    },
+    {
+      "text": "Zwischenstecker für die Steckdose. Dann",
+      "start": 809.16,
+      "duration": 2.96
+    },
+    {
+      "text": "haben wir die dritte Kategorie. Das sind",
+      "start": 810.8,
+      "duration": 3.839
+    },
+    {
+      "text": "die Endgeräte. Und Endgeräte haben keine",
+      "start": 812.12,
+      "duration": 4.079
+    },
+    {
+      "text": "stützenden Funktionen. Sie hängen",
+      "start": 814.639,
+      "duration": 3.521
+    },
+    {
+      "text": "gewissermaßen am losen Ende eines",
+      "start": 816.199,
+      "duration": 3.961
+    },
+    {
+      "text": "Fadens. Meist handelt es sich dabei um",
+      "start": 818.16,
+      "duration": 3.799
+    },
+    {
+      "text": "batterieversorgte Komponenten wie Smart",
+      "start": 820.16,
+      "duration": 4.919
+    },
+    {
+      "text": "Homensoren, Taster oder Regler mitzten",
+      "start": 821.959,
+      "duration": 4.961
+    },
+    {
+      "text": "Energiebedarf. Ein Endgerät sendet und",
+      "start": 825.079,
+      "duration": 3.32
+    },
+    {
+      "text": "fängt nur bei Bedarf, was seine",
+      "start": 826.92,
+      "duration": 2.919
+    },
+    {
+      "text": "Batteriebebensdauer natürlich verlängern",
+      "start": 828.399,
+      "duration": 3.24
+    },
+    {
+      "text": "kann. Jetzt fragt ihr euch sicher, okay,",
+      "start": 829.839,
+      "duration": 2.92
+    },
+    {
+      "text": "wie sieht jetzt so ein Sweat",
+      "start": 831.639,
+      "duration": 2.64
+    },
+    {
+      "text": "Borderrouter eigentlich aus? Und",
+      "start": 832.759,
+      "duration": 2.681
+    },
+    {
+      "text": "vielleicht hat der ein oder andere von",
+      "start": 834.279,
+      "duration": 2.441
+    },
+    {
+      "text": "euch sogar schon einen Sweat",
+      "start": 835.44,
+      "duration": 3.0
+    },
+    {
+      "text": "Borderrouter zu Hause, ohne es zu",
+      "start": 836.72,
+      "duration": 2.96
+    },
+    {
+      "text": "wissen, denn in einigen Smarthome",
+      "start": 838.44,
+      "duration": 2.44
+    },
+    {
+      "text": "Zentralen ist der nämlich schon",
+      "start": 839.68,
+      "duration": 2.64
+    },
+    {
+      "text": "integriert. Z.B. Spiel habe ich jetzt",
+      "start": 840.88,
+      "duration": 2.92
+    },
+    {
+      "text": "hier mal aufgeschrieben, der Apple",
+      "start": 842.32,
+      "duration": 4.16
+    },
+    {
+      "text": "Homepod Mini, aber auch Amazon Eco gener",
+      "start": 843.8,
+      "duration": 4.76
+    },
+    {
+      "text": "der vierten Generation oder auch die",
+      "start": 846.48,
+      "duration": 4.56
+    },
+    {
+      "text": "Lösungen wie Homi Pro oder Hom Pro Mini",
+      "start": 848.56,
+      "duration": 3.839
+    },
+    {
+      "text": "sind natürlich gute Smart Home zu",
+      "start": 851.04,
+      "duration": 3.2
+    },
+    {
+      "text": "trahlen. Es gibt aber auch Hersteller",
+      "start": 852.399,
+      "duration": 4.24
+    },
+    {
+      "text": "wie Akara, die mit ihrem Hub 3 eine",
+      "start": 854.24,
+      "duration": 4.2
+    },
+    {
+      "text": "eigene Steuerungszentrale im Portfolio",
+      "start": 856.639,
+      "duration": 4.2
+    },
+    {
+      "text": "haben. Sollte es mal Probleme mit dem",
+      "start": 858.44,
+      "duration": 4.44
+    },
+    {
+      "text": "Threatnetzwerk geben und vielleicht die",
+      "start": 860.839,
+      "duration": 3.56
+    },
+    {
+      "text": "Verbindung nicht ganz so stabil sein,",
+      "start": 862.88,
+      "duration": 3.44
+    },
+    {
+      "text": "dann gibt's da ein paar Möglichkeiten,",
+      "start": 864.399,
+      "duration": 3.161
+    },
+    {
+      "text": "was man tun kann, um die",
+      "start": 866.32,
+      "duration": 3.12
+    },
+    {
+      "text": "Verbindungsprobleme letztendlich so ein",
+      "start": 867.56,
+      "duration": 3.88
+    },
+    {
+      "text": "bisschen zu lösen. Grundsätzlich ist es",
+      "start": 869.44,
+      "duration": 5.12
+    },
+    {
+      "text": "so, dass ja WiFi, Thread und Sigbi alle",
+      "start": 871.44,
+      "duration": 6.959
+    },
+    {
+      "text": "im 2,4 GHz Frequenzband laufen und diese",
+      "start": 874.56,
+      "duration": 6.399
+    },
+    {
+      "text": "natürlich einiges an Kanälen benötigen.",
+      "start": 878.399,
+      "duration": 4.0
+    },
+    {
+      "text": "Wir sehen ja hier unten in der unteren",
+      "start": 880.959,
+      "duration": 3.8
+    },
+    {
+      "text": "Zeile einmal WiFi, da haben wir Kanal 1",
+      "start": 882.399,
+      "duration": 6.841
+    },
+    {
+      "text": "bei 2412 MHz, Kanal 6 bei 2437",
+      "start": 884.759,
+      "duration": 7.921
+    },
+    {
+      "text": "MHz und Kanal 11 bei 2462",
+      "start": 889.24,
+      "duration": 5.24
+    },
+    {
+      "text": "MHz. Das sind erstmal so die drei",
+      "start": 892.68,
+      "duration": 3.32
+    },
+    {
+      "text": "wichtigen Kanäle, die man letztendlich",
+      "start": 894.48,
+      "duration": 3.279
+    },
+    {
+      "text": "bei WiFi nutzt. Und wir kennen es ja von",
+      "start": 896.0,
+      "duration": 3.519
+    },
+    {
+      "text": "Wifi, da gehen viele Daten rüber. Es",
+      "start": 897.759,
+      "duration": 3.32
+    },
+    {
+      "text": "wird ständig gesendet, empfangen, wir",
+      "start": 899.519,
+      "duration": 3.601
+    },
+    {
+      "text": "haben Smartphones, wir haben Tablets",
+      "start": 901.079,
+      "duration": 5.041
+    },
+    {
+      "text": "etc. Und dann ist es so, dass wir auch",
+      "start": 903.12,
+      "duration": 4.719
+    },
+    {
+      "text": "Sigbi und Threat haben. Das habe ich",
+      "start": 906.12,
+      "duration": 3.24
+    },
+    {
+      "text": "euch da drüber mal eingezeichnet und",
+      "start": 907.839,
+      "duration": 5.041
+    },
+    {
+      "text": "hier sehen wir den Kanal 11 bis 26, der",
+      "start": 909.36,
+      "duration": 5.64
+    },
+    {
+      "text": "hier genutzt wird und da ist es so, dass",
+      "start": 912.88,
+      "duration": 5.6
+    },
+    {
+      "text": "Sigbi die Kanäle 11, 15, 20 und 25",
+      "start": 915.0,
+      "duration": 5.32
+    },
+    {
+      "text": "nutzt. sodass man hier dann letztendlich",
+      "start": 918.48,
+      "duration": 3.599
+    },
+    {
+      "text": "auch ein bisschen die Wahl der Qual der",
+      "start": 920.32,
+      "duration": 2.84
+    },
+    {
+      "text": "Wahl hat, wo man dann letztlich",
+      "start": 922.079,
+      "duration": 3.32
+    },
+    {
+      "text": "unterwegs ist. Z.B. ist es so, dass wir",
+      "start": 923.16,
+      "duration": 4.16
+    },
+    {
+      "text": "hier bei Philips Hu die Möglichkeit",
+      "start": 925.399,
+      "duration": 3.44
+    },
+    {
+      "text": "haben, diese Sachen noch ein bisschen",
+      "start": 927.32,
+      "duration": 3.959
+    },
+    {
+      "text": "einzustellen. Ähm da ist es so, dass die",
+      "start": 928.839,
+      "duration": 5.0
+    },
+    {
+      "text": "Philips HU Bridges meistens auf Sigbi",
+      "start": 931.279,
+      "duration": 5.441
+    },
+    {
+      "text": "Kanal 20 laufen und wir haben dann oben",
+      "start": 933.839,
+      "duration": 5.24
+    },
+    {
+      "text": "on top noch natürlich SAT, sodass wir",
+      "start": 936.72,
+      "duration": 6.119
+    },
+    {
+      "text": "hier SAT auf dem Kanal 25 laufen haben,",
+      "start": 939.079,
+      "duration": 5.0
+    },
+    {
+      "text": "sodass man hier auch gucken muss, wenn",
+      "start": 942.839,
+      "duration": 2.761
+    },
+    {
+      "text": "man z.B. auch ein Sigbi Netzwerk hat,",
+      "start": 944.079,
+      "duration": 2.921
+    },
+    {
+      "text": "sollte man da nicht versuchen alles auf",
+      "start": 945.6,
+      "duration": 4.76
+    },
+    {
+      "text": "25 zu packen, sondern eher Sigbi auf 20.",
+      "start": 947.0,
+      "duration": 5.72
+    },
+    {
+      "text": "Ähm und da ist es auch so, wenn man dann",
+      "start": 950.36,
+      "duration": 3.56
+    },
+    {
+      "text": "Probleme vermeiden möchte in der",
+      "start": 952.72,
+      "duration": 2.72
+    },
+    {
+      "text": "Verbindungsgeschwindigkeit",
+      "start": 953.92,
+      "duration": 3.96
+    },
+    {
+      "text": "und der Verbindungsstärke, dass man dann",
+      "start": 955.44,
+      "duration": 5.6
+    },
+    {
+      "text": "Thread auf 25 lässt und den WiFi Kanal",
+      "start": 957.88,
+      "duration": 4.68
+    },
+    {
+      "text": "möglichst ganz nach unten schiebt. Also",
+      "start": 961.04,
+      "duration": 3.599
+    },
+    {
+      "text": "in diesem Fall auf Kanal 1. Das könnt",
+      "start": 962.56,
+      "duration": 4.0
+    },
+    {
+      "text": "ihr z.B. in eurer Fritzbox fest",
+      "start": 964.639,
+      "duration": 3.64
+    },
+    {
+      "text": "einstellen oder auch bei eurem Unify",
+      "start": 966.56,
+      "duration": 3.199
+    },
+    {
+      "text": "System, dass sagt pass auf, der",
+      "start": 968.279,
+      "duration": 3.36
+    },
+    {
+      "text": "Accesspoint soll auf jeden Fall oder nur",
+      "start": 969.759,
+      "duration": 4.921
+    },
+    {
+      "text": "auf WLAN Kanal 1 funk da möglichst viel",
+      "start": 971.639,
+      "duration": 5.401
+    },
+    {
+      "text": "Abstand zu haben, um Interferenzen und",
+      "start": 974.68,
+      "duration": 4.0
+    },
+    {
+      "text": "Probleme mit dem Netzwerk von Tat zu",
+      "start": 977.04,
+      "duration": 3.159
+    },
+    {
+      "text": "vermeiden. Solltet ihr euch jetzt die",
+      "start": 978.68,
+      "duration": 3.079
+    },
+    {
+      "text": "Frage stellen, ja, okay, Jan ist ja",
+      "start": 980.199,
+      "duration": 3.32
+    },
+    {
+      "text": "schön und gut mit Meta, aber was gibt's",
+      "start": 981.759,
+      "duration": 3.88
+    },
+    {
+      "text": "denn überhaupt für Geräte, die Meta",
+      "start": 983.519,
+      "duration": 3.721
+    },
+    {
+      "text": "können? Gibt's da nicht irgendeine",
+      "start": 985.639,
+      "duration": 3.041
+    },
+    {
+      "text": "Übersicht? Und da kann ich euch auf",
+      "start": 987.24,
+      "duration": 3.8
+    },
+    {
+      "text": "jeden Fall den Blog Meta Smart Home von",
+      "start": 988.68,
+      "duration": 4.44
+    },
+    {
+      "text": "Frank Oliver Grün empfehlen. Der hat da",
+      "start": 991.04,
+      "duration": 4.0
+    },
+    {
+      "text": "wirklich eine sehr sehr coole am Start,",
+      "start": 993.12,
+      "duration": 3.199
+    },
+    {
+      "text": "wo man wirklich eigentlich alles zum",
+      "start": 995.04,
+      "duration": 3.12
+    },
+    {
+      "text": "Thema Meta erfährt, sei es die neuesten",
+      "start": 996.319,
+      "duration": 4.041
+    },
+    {
+      "text": "News von der CES oder auch hier diese",
+      "start": 998.16,
+      "duration": 4.08
+    },
+    {
+      "text": "tolle Geräteübersicht, wo ich wirklich",
+      "start": 1000.36,
+      "duration": 4.08
+    },
+    {
+      "text": "auch Hersteller übergreifend sehen kann,",
+      "start": 1002.24,
+      "duration": 3.44
+    },
+    {
+      "text": "was gibt's für Geräte, was gibt's",
+      "start": 1004.44,
+      "duration": 2.959
+    },
+    {
+      "text": "vielleicht auch für neue Geräte, die",
+      "start": 1005.68,
+      "duration": 3.48
+    },
+    {
+      "text": "jetzt am Start sind. Ich kann z.B. hier",
+      "start": 1007.399,
+      "duration": 3.761
+    },
+    {
+      "text": "sagen, zeigt mir mal alle Borderrouter",
+      "start": 1009.16,
+      "duration": 3.679
+    },
+    {
+      "text": "an, die es so gibt. Da wird hier eine",
+      "start": 1011.16,
+      "duration": 3.599
+    },
+    {
+      "text": "ganz Liste, lange Liste letztendlich",
+      "start": 1012.839,
+      "duration": 3.601
+    },
+    {
+      "text": "aufgeführt, wo man das Ganze super",
+      "start": 1014.759,
+      "duration": 3.961
+    },
+    {
+      "text": "filtern kann. Hier sehen wir z.B. Apple",
+      "start": 1016.44,
+      "duration": 4.959
+    },
+    {
+      "text": "TV oder Akara Hub 3 M3 hatte ich ja",
+      "start": 1018.72,
+      "duration": 3.96
+    },
+    {
+      "text": "gerade gesagt. Oder wenn ihr auch sagt,",
+      "start": 1021.399,
+      "duration": 2.961
+    },
+    {
+      "text": "okay, ich brauche andere Geräte, ich",
+      "start": 1022.68,
+      "duration": 3.8
+    },
+    {
+      "text": "brauche Controller oder ich brauche",
+      "start": 1024.36,
+      "duration": 3.959
+    },
+    {
+      "text": "Devices etc., dann könnt ihr das hier",
+      "start": 1026.48,
+      "duration": 4.24
+    },
+    {
+      "text": "einfach nachgucken. Den Link zu diesem",
+      "start": 1028.319,
+      "duration": 3.441
+    },
+    {
+      "text": "Blog habe ich euch noch mal natürlich",
+      "start": 1030.72,
+      "duration": 2.0
+    },
+    {
+      "text": "unten in die Videobeschreibung",
+      "start": 1031.76,
+      "duration": 2.559
+    },
+    {
+      "text": "eingefügt. Schauen wir uns jetzt mal an,",
+      "start": 1032.72,
+      "duration": 3.719
+    },
+    {
+      "text": "wie ich Metaggeräte in ein bestehendes",
+      "start": 1034.319,
+      "duration": 4.561
+    },
+    {
+      "text": "Smart Home System integriere bzw. Weise",
+      "start": 1036.439,
+      "duration": 3.76
+    },
+    {
+      "text": "hinzufüge und euch mal so ein bisschen",
+      "start": 1038.88,
+      "duration": 3.039
+    },
+    {
+      "text": "den Prozess zeige. Das möchte ich euch",
+      "start": 1040.199,
+      "duration": 4.081
+    },
+    {
+      "text": "zeigen anhand von diesen neuen IKEA",
+      "start": 1041.919,
+      "duration": 4.04
+    },
+    {
+      "text": "Sensoren. Es gibt insgesamt 21",
+      "start": 1044.28,
+      "duration": 3.039
+    },
+    {
+      "text": "unterschiedliche Sensoren, die IKEA",
+      "start": 1045.959,
+      "duration": 3.001
+    },
+    {
+      "text": "rausgebracht hat, die mit Meta",
+      "start": 1047.319,
+      "duration": 4.121
+    },
+    {
+      "text": "funktionieren bzw. also mit Meta over",
+      "start": 1048.96,
+      "duration": 5.2
+    },
+    {
+      "text": "Threat und ich habe hier mein Hom Pro,",
+      "start": 1051.44,
+      "duration": 4.359
+    },
+    {
+      "text": "mein klassisches Smart Home, meine",
+      "start": 1054.16,
+      "duration": 3.519
+    },
+    {
+      "text": "klassische Smart Home Zentrale, der",
+      "start": 1055.799,
+      "duration": 4.321
+    },
+    {
+      "text": "natürlich auch Thricht, sodass ich hier",
+      "start": 1057.679,
+      "duration": 4.161
+    },
+    {
+      "text": "einmal meine Homie App am Start habe.",
+      "start": 1060.12,
+      "duration": 3.28
+    },
+    {
+      "text": "Ich habe jetzt hier mal testweise diesen",
+      "start": 1061.84,
+      "duration": 3.68
+    },
+    {
+      "text": "Luftqualitätssensor schon mal über mein",
+      "start": 1063.4,
+      "duration": 3.399
+    },
+    {
+      "text": "Battery Pack angeschlossen, weil das",
+      "start": 1065.52,
+      "duration": 2.88
+    },
+    {
+      "text": "auch ein Gerät ist, was dauerhaft eine",
+      "start": 1066.799,
+      "duration": 3.401
+    },
+    {
+      "text": "Stromversorgung braucht. Und ich öffne",
+      "start": 1068.4,
+      "duration": 3.639
+    },
+    {
+      "text": "jetzt einfach mal in der Homi Pro App",
+      "start": 1070.2,
+      "duration": 4.28
+    },
+    {
+      "text": "mal den Gerätesetup und sage hier neues",
+      "start": 1072.039,
+      "duration": 3.88
+    },
+    {
+      "text": "Gerät. Ich habe jetzt hier entweder die",
+      "start": 1074.48,
+      "duration": 2.679
+    },
+    {
+      "text": "Möglichkeit zu sagen, okay, ich gehe",
+      "start": 1075.919,
+      "duration": 3.0
+    },
+    {
+      "text": "direkt auf Metter. Äh, ich kann aber",
+      "start": 1077.159,
+      "duration": 3.561
+    },
+    {
+      "text": "hier z.B. auch bei den Apps auswählen.",
+      "start": 1078.919,
+      "duration": 4.081
+    },
+    {
+      "text": "Okay, IKEA Smart Home. Wähl dann einmal",
+      "start": 1080.72,
+      "duration": 4.04
+    },
+    {
+      "text": "runter und gibt dann diesen sucht dann",
+      "start": 1083.0,
+      "duration": 3.6
+    },
+    {
+      "text": "diesen kryptischen Namen, den sowieso",
+      "start": 1084.76,
+      "duration": 3.44
+    },
+    {
+      "text": "keiner aussprechen kann. Dann haben wir",
+      "start": 1086.6,
+      "duration": 3.48
+    },
+    {
+      "text": "hier auch schon diesen Alpas duga und",
+      "start": 1088.2,
+      "duration": 3.28
+    },
+    {
+      "text": "dann klicke ich da einmal drauf. Dann",
+      "start": 1090.08,
+      "duration": 3.2
+    },
+    {
+      "text": "sehen wir hier ein kleines Bild von dem.",
+      "start": 1091.48,
+      "duration": 3.6
+    },
+    {
+      "text": "Da klicke ich dann einmal auf verbinden.",
+      "start": 1093.28,
+      "duration": 2.96
+    },
+    {
+      "text": "Dann sucht ihr einmal so ein bisschen",
+      "start": 1095.08,
+      "duration": 2.719
+    },
+    {
+      "text": "Netzwerk. Was gibt's da? Dann sage ich",
+      "start": 1096.24,
+      "duration": 4.04
+    },
+    {
+      "text": "hier über Homi verbinden. Und dann haben",
+      "start": 1097.799,
+      "duration": 4.681
+    },
+    {
+      "text": "wir hier Luftqualitäts hinzufügen. Dann",
+      "start": 1100.28,
+      "duration": 3.48
+    },
+    {
+      "text": "muss ich einfach hier unten einmal die",
+      "start": 1102.48,
+      "duration": 3.079
+    },
+    {
+      "text": "Taste gedrückt halten. Weil ich den",
+      "start": 1103.76,
+      "duration": 2.76
+    },
+    {
+      "text": "schon mal drin hatte, muss ich den",
+      "start": 1105.559,
+      "duration": 2.961
+    },
+    {
+      "text": "wahrscheinlich einmal resetten bzw. muss",
+      "start": 1106.52,
+      "duration": 3.8
+    },
+    {
+      "text": "der einmal in den Pairing Modus rein.",
+      "start": 1108.52,
+      "duration": 4.72
+    },
+    {
+      "text": "So, jetzt sehen wir hier 4 3 2 1 und",
+      "start": 1110.32,
+      "duration": 5.28
+    },
+    {
+      "text": "dann ist er quasi im Pairing Modus. Dann",
+      "start": 1113.24,
+      "duration": 4.36
+    },
+    {
+      "text": "klicke ich hier auf fortfahren und jetzt",
+      "start": 1115.6,
+      "duration": 3.4
+    },
+    {
+      "text": "kommt dieser Moment, wo wir dann sagen,",
+      "start": 1117.6,
+      "duration": 3.36
+    },
+    {
+      "text": "okay, ich habe hier auf der Unterseite",
+      "start": 1119.0,
+      "duration": 4.08
+    },
+    {
+      "text": "letztendlich den Metacode. Da kann ich",
+      "start": 1120.96,
+      "duration": 3.64
+    },
+    {
+      "text": "entweder den Code selber eingeben, der",
+      "start": 1123.08,
+      "duration": 3.0
+    },
+    {
+      "text": "steht natürlich hier auf dem Gerät auch",
+      "start": 1124.6,
+      "duration": 3.199
+    },
+    {
+      "text": "drauf, oder ich gehe einfach hier auf",
+      "start": 1126.08,
+      "duration": 3.959
+    },
+    {
+      "text": "die Kamera, öffne die und scanne dann",
+      "start": 1127.799,
+      "duration": 4.24
+    },
+    {
+      "text": "letztendlich den Code einmal ein. Dann",
+      "start": 1130.039,
+      "duration": 3.441
+    },
+    {
+      "text": "ist das Ganze wird das Ganze hier im",
+      "start": 1132.039,
+      "duration": 3.481
+    },
+    {
+      "text": "Netzwerk gesucht, wird dann verbunden.",
+      "start": 1133.48,
+      "duration": 3.48
+    },
+    {
+      "text": "Äh wir sehen es wird eine Verbindung",
+      "start": 1135.52,
+      "duration": 3.36
+    },
+    {
+      "text": "über Bluetooth hergestellt. Also die",
+      "start": 1136.96,
+      "duration": 3.56
+    },
+    {
+      "text": "IKEA Geräte haben auch Bluetooth. Und",
+      "start": 1138.88,
+      "duration": 3.36
+    },
+    {
+      "text": "jetzt sehen wir hier das Threadsymbol.",
+      "start": 1140.52,
+      "duration": 3.2
+    },
+    {
+      "text": "Er verbindet sich jetzt mit dem Thread",
+      "start": 1142.24,
+      "duration": 4.439
+    },
+    {
+      "text": "Netzwerk vom meinem Homie Pro. Und wenn",
+      "start": 1143.72,
+      "duration": 4.439
+    },
+    {
+      "text": "dann die Verbindung hergestellt ist,",
+      "start": 1146.679,
+      "duration": 2.921
+    },
+    {
+      "text": "werden die letztendlich die Gerätedaten",
+      "start": 1148.159,
+      "duration": 3.561
+    },
+    {
+      "text": "gelesen. Und das Ganze ist eigentlich",
+      "start": 1149.6,
+      "duration": 3.4
+    },
+    {
+      "text": "soweit schon eingerichtet. Wir sehen",
+      "start": 1151.72,
+      "duration": 2.88
+    },
+    {
+      "text": "jetzt Verbindung ist da. Ich gehe jetzt",
+      "start": 1153.0,
+      "duration": 3.24
+    },
+    {
+      "text": "mal hier auf überspringen und dann sehen",
+      "start": 1154.6,
+      "duration": 3.439
+    },
+    {
+      "text": "wir hier haben wir jetzt den Sensor, da",
+      "start": 1156.24,
+      "duration": 3.36
+    },
+    {
+      "text": "kann ich drauf klicken und dann habe ich",
+      "start": 1158.039,
+      "duration": 2.88
+    },
+    {
+      "text": "hier alle Informationen, die ich jetzt",
+      "start": 1159.6,
+      "duration": 3.28
+    },
+    {
+      "text": "hier vorne drauf auf dem Display habe,",
+      "start": 1160.919,
+      "duration": 3.521
+    },
+    {
+      "text": "natürlich auch noch mal am Start. Kann",
+      "start": 1162.88,
+      "duration": 3.72
+    },
+    {
+      "text": "mir die hier letztendlich angucken und",
+      "start": 1164.44,
+      "duration": 3.32
+    },
+    {
+      "text": "kann die dann so meinem Smart Home",
+      "start": 1166.6,
+      "duration": 3.12
+    },
+    {
+      "text": "System nutzen. Und so einfach ist dieser",
+      "start": 1167.76,
+      "duration": 3.84
+    },
+    {
+      "text": "ganze Prozess vom Einbinden eines",
+      "start": 1169.72,
+      "duration": 4.839
+    },
+    {
+      "text": "Metgeräts in einem Thnetzwerk. Kommen",
+      "start": 1171.6,
+      "duration": 4.36
+    },
+    {
+      "text": "wir jetzt abschließend noch zu meinem",
+      "start": 1174.559,
+      "duration": 3.12
+    },
+    {
+      "text": "persönlichen Fazit und zu meiner",
+      "start": 1175.96,
+      "duration": 3.8
+    },
+    {
+      "text": "Einschätzung. Wie wird sich Meta im",
+      "start": 1177.679,
+      "duration": 4.801
+    },
+    {
+      "text": "Jahre 2026 weiterentwickeln? Wie geht's",
+      "start": 1179.76,
+      "duration": 4.56
+    },
+    {
+      "text": "weiter? Wie sieht die Zukunft aus? Und",
+      "start": 1182.48,
+      "duration": 3.6
+    },
+    {
+      "text": "ich muss sagen, grundsätzlich ist es so,",
+      "start": 1184.32,
+      "duration": 3.88
+    },
+    {
+      "text": "dass Meta jetzt ja mit Version 1.5",
+      "start": 1186.08,
+      "duration": 3.52
+    },
+    {
+      "text": "deutlich erwachsener geworden ist. Wir",
+      "start": 1188.2,
+      "duration": 2.88
+    },
+    {
+      "text": "haben es ja auf der diesjährigen CES",
+      "start": 1189.6,
+      "duration": 4.079
+    },
+    {
+      "text": "schon gesehen. Ganz viele neue Smartome",
+      "start": 1191.08,
+      "duration": 4.52
+    },
+    {
+      "text": "Geräte sind auf dem Markt gekommen. Alle",
+      "start": 1193.679,
+      "duration": 4.401
+    },
+    {
+      "text": "Hersteller versuchen jetzt Richtung Meta",
+      "start": 1195.6,
+      "duration": 4.52
+    },
+    {
+      "text": "zu gehen. Jeder will das machen. Die",
+      "start": 1198.08,
+      "duration": 3.68
+    },
+    {
+      "text": "Akzeptanz steigt im Markt, habe ich so",
+      "start": 1200.12,
+      "duration": 3.4
+    },
+    {
+      "text": "das Gefühl. Und es ist so, dass es jetzt",
+      "start": 1201.76,
+      "duration": 3.68
+    },
+    {
+      "text": "auch wirklich Massenmark geworden ist,",
+      "start": 1203.52,
+      "duration": 3.12
+    },
+    {
+      "text": "spätestens zu dem Zeitpunkt, wo jetzt",
+      "start": 1205.44,
+      "duration": 2.96
+    },
+    {
+      "text": "IKEA sagt: \"Hey, wir machen jetzt auch",
+      "start": 1206.64,
+      "duration": 3.24
+    },
+    {
+      "text": "Geräte mit Metter, um das Ganze",
+      "start": 1208.4,
+      "duration": 3.12
+    },
+    {
+      "text": "einzubinden.\" Und was ich auch sagen",
+      "start": 1209.88,
+      "duration": 3.24
+    },
+    {
+      "text": "muss bei diesen IKEA Geräten, die sind",
+      "start": 1211.52,
+      "duration": 3.36
+    },
+    {
+      "text": "wirklich jetzt so günstig, dass man",
+      "start": 1213.12,
+      "duration": 3.559
+    },
+    {
+      "text": "sagen kann, okay, das lohnt sich auf",
+      "start": 1214.88,
+      "duration": 3.4
+    },
+    {
+      "text": "jeden Fall die auch einzubinden, wenn",
+      "start": 1216.679,
+      "duration": 2.921
+    },
+    {
+      "text": "man dann entsprechenden Sweat",
+      "start": 1218.28,
+      "duration": 3.08
+    },
+    {
+      "text": "Borderroute hat, um das Ganze zu nutzen.",
+      "start": 1219.6,
+      "duration": 3.48
+    },
+    {
+      "text": "Klar hat natürlich IKEA auch seinen",
+      "start": 1221.36,
+      "duration": 3.319
+    },
+    {
+      "text": "eigenen Hub, mit dem man dann",
+      "start": 1223.08,
+      "duration": 3.479
+    },
+    {
+      "text": "letztendlich diese ganzen IKEA Geräte",
+      "start": 1224.679,
+      "duration": 3.601
+    },
+    {
+      "text": "einbinden kann. Ähm, ich muss aber",
+      "start": 1226.559,
+      "duration": 3.521
+    },
+    {
+      "text": "sagen, grundsätzlich Hard Sweat",
+      "start": 1228.28,
+      "duration": 4.32
+    },
+    {
+      "text": "gegenüber Sigbi und WiFi den Vorteil,",
+      "start": 1230.08,
+      "duration": 4.52
+    },
+    {
+      "text": "dass es auf jeden Fall energieeffizient",
+      "start": 1232.6,
+      "duration": 4.52
+    },
+    {
+      "text": "ist und auf IP V6 basiert s, dass man da",
+      "start": 1234.6,
+      "duration": 4.6
+    },
+    {
+      "text": "wirklich auch für die Zukunft gewappnet",
+      "start": 1237.12,
+      "duration": 4.28
+    },
+    {
+      "text": "ist und gerade diese Meshfunktionalität",
+      "start": 1239.2,
+      "duration": 4.08
+    },
+    {
+      "text": "erweitern das Ganze natürlich auch noch",
+      "start": 1241.4,
+      "duration": 3.36
+    },
+    {
+      "text": "enorm. Jetzt würde ich von euch gerne",
+      "start": 1243.28,
+      "duration": 3.24
+    },
+    {
+      "text": "mal wissen, habt ihr schon Erfahrung mit",
+      "start": 1244.76,
+      "duration": 3.36
+    },
+    {
+      "text": "Meta gemacht? Habt ihr schon Metaggeräte",
+      "start": 1246.52,
+      "duration": 3.24
+    },
+    {
+      "text": "am Start? Habt ihr zu Hause vielleicht",
+      "start": 1248.12,
+      "duration": 3.84
+    },
+    {
+      "text": "schon Metaover Thread oder Metaover WiFi",
+      "start": 1249.76,
+      "duration": 3.96
+    },
+    {
+      "text": "am Start? Wie gut funktioniert das bei",
+      "start": 1251.96,
+      "duration": 2.88
+    },
+    {
+      "text": "euch? Oder habt ihr vielleicht noch",
+      "start": 1253.72,
+      "duration": 3.0
+    },
+    {
+      "text": "Sachen äh Tipps oder wo ihr sagt, pass",
+      "start": 1254.84,
+      "duration": 3.12
+    },
+    {
+      "text": "auf, das musst ihr auf jeden Fall noch",
+      "start": 1256.72,
+      "duration": 3.04
+    },
+    {
+      "text": "mal anschauen. Oder das sollte auch ein",
+      "start": 1257.96,
+      "duration": 3.719
+    },
+    {
+      "text": "Anfänger beachten, wenn er in dieses",
+      "start": 1259.76,
+      "duration": 3.64
+    },
+    {
+      "text": "Thema geht oder wenn er sein Smartome",
+      "start": 1261.679,
+      "duration": 4.041
+    },
+    {
+      "text": "mit Metaover WiFi oder Metaover Thread",
+      "start": 1263.4,
+      "duration": 4.159
+    },
+    {
+      "text": "entsprechend ausrüsten will, dann könnt",
+      "start": 1265.72,
+      "duration": 3.24
+    },
+    {
+      "text": "das gerne unter das Video schreiben. Des",
+      "start": 1267.559,
+      "duration": 3.36
+    },
+    {
+      "text": "weiteren gerne auch eure Fragen, die ihr",
+      "start": 1268.96,
+      "duration": 3.48
+    },
+    {
+      "text": "zu dem gesamten Thema noch habt. Und ich",
+      "start": 1270.919,
+      "duration": 2.76
+    },
+    {
+      "text": "werde auch in Zukunft noch mal ein Video",
+      "start": 1272.44,
+      "duration": 2.96
+    },
+    {
+      "text": "zu diesen ganzen IKEA Geräten machen,",
+      "start": 1273.679,
+      "duration": 2.521
+    },
+    {
+      "text": "weil ich da auch noch mal so ein",
+      "start": 1275.4,
+      "duration": 2.0
+    },
+    {
+      "text": "bisschen zeigen will, was gibt's da für",
+      "start": 1276.2,
+      "duration": 2.92
+    },
+    {
+      "text": "ein Produktportfolio, wie kann man die",
+      "start": 1277.4,
+      "duration": 3.2
+    },
+    {
+      "text": "einbinden, was geht vielleicht auch noch",
+      "start": 1279.12,
+      "duration": 2.919
+    },
+    {
+      "text": "nicht. Das zeige ich euch dann im",
+      "start": 1280.6,
+      "duration": 3.319
+    },
+    {
+      "text": "nächsten Video bzw. Weise in dem Video",
+      "start": 1282.039,
+      "duration": 2.921
+    },
+    {
+      "text": "werde ich euch das entsprechend",
+      "start": 1283.919,
+      "duration": 2.841
+    },
+    {
+      "text": "verlinken, wenn es dann online ist. Und",
+      "start": 1284.96,
+      "duration": 2.839
+    },
+    {
+      "text": "dann könnt ihr euch das Ganze auch mal",
+      "start": 1286.76,
+      "duration": 2.64
+    },
+    {
+      "text": "anschauen, falls ihr Interesse an diesen",
+      "start": 1287.799,
+      "duration": 3.281
+    },
+    {
+      "text": "IKEA Sensoren habt. Wenn du jetzt",
+      "start": 1289.4,
+      "duration": 3.759
+    },
+    {
+      "text": "weitere Informationen z.B. auch zu dem",
+      "start": 1291.08,
+      "duration": 4.68
+    },
+    {
+      "text": "Homie Pro oder zu diversen Smart Home",
+      "start": 1293.159,
+      "duration": 4.561
+    },
+    {
+      "text": "Themen haben möchtest oder auch Energie,",
+      "start": 1295.76,
+      "duration": 3.76
+    },
+    {
+      "text": "dann check auch gerne meine Smart Home",
+      "start": 1297.72,
+      "duration": 3.36
+    },
+    {
+      "text": "Playlist aus. Die habe ich euch unten",
+      "start": 1299.52,
+      "duration": 3.279
+    },
+    {
+      "text": "unter der Videobeschreibung verlinkt. Da",
+      "start": 1301.08,
+      "duration": 3.04
+    },
+    {
+      "text": "gibt's noch viele weitere Themen",
+      "start": 1302.799,
+      "duration": 3.841
+    },
+    {
+      "text": "Tutorials zum Homipro, wo ich quasi euch",
+      "start": 1304.12,
+      "duration": 3.72
+    },
+    {
+      "text": "mal erkläre, wie das Ganze so",
+      "start": 1306.64,
+      "duration": 2.68
+    },
+    {
+      "text": "funktioniert, was man für",
+      "start": 1307.84,
+      "duration": 3.439
+    },
+    {
+      "text": "Automatisierung mit dem Homip Pro alles",
+      "start": 1309.32,
+      "duration": 4.12
+    },
+    {
+      "text": "machen kann. kann ich auf jeden Fall nur",
+      "start": 1311.279,
+      "duration": 3.4
+    },
+    {
+      "text": "empfehlen. Wenn du jetzt wissen",
+      "start": 1313.44,
+      "duration": 2.68
+    },
+    {
+      "text": "möchtest, was abseits von diesem",
+      "start": 1314.679,
+      "duration": 3.081
+    },
+    {
+      "text": "YouTube-Kanal so alles in meinem Alltag",
+      "start": 1316.12,
+      "duration": 3.28
+    },
+    {
+      "text": "passiert, welche neuen Produkte ich hier",
+      "start": 1317.76,
+      "duration": 3.56
+    },
+    {
+      "text": "gerade auf dem Tisch zum Testen habe, wo",
+      "start": 1319.4,
+      "duration": 3.12
+    },
+    {
+      "text": "man eine kleine Preview bekommt, was",
+      "start": 1321.32,
+      "duration": 2.76
+    },
+    {
+      "text": "hier bei YouTube als nächstes kommt,",
+      "start": 1322.52,
+      "duration": 3.0
+    },
+    {
+      "text": "dann kann ich dir auf jeden Fall meinen",
+      "start": 1324.08,
+      "duration": 3.24
+    },
+    {
+      "text": "Instagramkanal ans Herz legen. Da nehme",
+      "start": 1325.52,
+      "duration": 2.72
+    },
+    {
+      "text": "ich euch, wie gesagt immer ein bisschen",
+      "start": 1327.32,
+      "duration": 2.52
+    },
+    {
+      "text": "mit in Alltag und da würde ich mich",
+      "start": 1328.24,
+      "duration": 3.12
+    },
+    {
+      "text": "natürlich sehr freuen, wenn ihr da am",
+      "start": 1329.84,
+      "duration": 4.079
+    },
+    {
+      "text": "Start werdet und fleißig kommentiert und",
+      "start": 1331.36,
+      "duration": 4.24
+    },
+    {
+      "text": "mir gerne folgt. Den Link zum",
+      "start": 1333.919,
+      "duration": 3.081
+    },
+    {
+      "text": "Instagramkanal findet ihr unten in der",
+      "start": 1335.6,
+      "duration": 2.679
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir dieses",
+      "start": 1337.0,
+      "duration": 3.32
+    },
+    {
+      "text": "Grundlagen Video zum Thema Meta gefallen",
+      "start": 1338.279,
+      "duration": 3.361
+    },
+    {
+      "text": "hat, würde ich mich mega freuen, wenn du",
+      "start": 1340.32,
+      "duration": 2.64
+    },
+    {
+      "text": "einen Daumen hoch gibst, den Kanal",
+      "start": 1341.64,
+      "duration": 3.159
+    },
+    {
+      "text": "abonnierst und natürlich die Glocke",
+      "start": 1342.96,
+      "duration": 3.48
+    },
+    {
+      "text": "läutest, damit du zukünftig beneigt",
+      "start": 1344.799,
+      "duration": 2.961
+    },
+    {
+      "text": "wirst, sobald ich ein neues Video",
+      "start": 1346.44,
+      "duration": 2.88
+    },
+    {
+      "text": "hochlade. Ich bedanke mich bei dir fürs",
+      "start": 1347.76,
+      "duration": 3.2
+    },
+    {
+      "text": "Zuschauen und sage ciao bis zum nächsten",
+      "start": 1349.32,
+      "duration": 4.64
+    },
+    {
+      "text": "Mal.",
+      "start": 1350.96,
+      "duration": 3.0
+    },
+    {
+      "text": "Oh",
+      "start": 1360.24,
+      "duration": 3.0
+    }
+  ]
+}

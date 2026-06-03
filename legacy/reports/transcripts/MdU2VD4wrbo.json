@@ -1,0 +1,3163 @@
+{
+  "video_id": "MdU2VD4wrbo",
+  "url": "https://www.youtube.com/watch?v=MdU2VD4wrbo",
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "start": 0.52,
+      "duration": 3.72,
+      "text": "In diesem Video schauen wir uns an, wie"
+    },
+    {
+      "start": 1.92,
+      "duration": 4.12,
+      "text": "ich mein WiFi und mein Netzwerk auf"
+    },
+    {
+      "start": 4.24,
+      "duration": 4.56,
+      "text": "meinem Balkon optimiert habe und zwar"
+    },
+    {
+      "start": 6.04,
+      "duration": 5.32,
+      "text": "das mit dem Unify U7 Autor und hier"
+    },
+    {
+      "start": 8.8,
+      "duration": 3.999,
+      "text": "unten einmal mit dem Unify Device Bridge"
+    },
+    {
+      "start": 11.36,
+      "duration": 2.92,
+      "text": "Switch. Wie der funktioniert, was man"
+    },
+    {
+      "start": 12.799,
+      "duration": 2.601,
+      "text": "damit alles beachten kann und welche"
+    },
+    {
+      "start": 14.28,
+      "duration": 4.72,
+      "text": "Möglichkeiten es gibt. Genau das schauen"
+    },
+    {
+      "start": 15.4,
+      "duration": 3.6,
+      "text": "wir uns an in diesem Video."
+    },
+    {
+      "start": 24.32,
+      "duration": 2.48,
+      "text": "Hallo und herzlich willkommen zu diesem"
+    },
+    {
+      "start": 25.68,
+      "duration": 2.4,
+      "text": "neuen Video. Schön, dass du wieder"
+    },
+    {
+      "start": 26.8,
+      "duration": 4.16,
+      "text": "eingeschaltet hast. Wir schauen uns"
+    },
+    {
+      "start": 28.08,
+      "duration": 5.2,
+      "text": "heute von Uniy Unifi"
+    },
+    {
+      "start": 30.96,
+      "duration": 4.279,
+      "text": "Switch an. Was ein Wort. Das ist ein"
+    },
+    {
+      "start": 33.28,
+      "duration": 3.76,
+      "text": "Switch, den ich nutzen kann, um z.B."
+    },
+    {
+      "start": 35.239,
+      "duration": 4.041,
+      "text": "eine WLANbrücke oder ein Mesh"
+    },
+    {
+      "start": 37.04,
+      "duration": 4.24,
+      "text": "aufzubauen. Das heißt, ich kann hier"
+    },
+    {
+      "start": 39.28,
+      "duration": 4.52,
+      "text": "diesen Switch überall da platzieren, wo"
+    },
+    {
+      "start": 41.28,
+      "duration": 4.88,
+      "text": "ich quasi keine direkte Kabelverbindung"
+    },
+    {
+      "start": 43.8,
+      "duration": 4.399,
+      "text": "habe. Das könnte z.B. eine Garage oder"
+    },
+    {
+      "start": 46.16,
+      "duration": 3.2,
+      "text": "auch ein Gartenhaus sein, wo ich jetzt"
+    },
+    {
+      "start": 48.199,
+      "duration": 2.761,
+      "text": "vielleicht nicht den ganzen Garten"
+    },
+    {
+      "start": 49.36,
+      "duration": 3.92,
+      "text": "umgegraben habe, um da Nahnkabel zu"
+    },
+    {
+      "start": 50.96,
+      "duration": 4.239,
+      "text": "legen. Und mit diesem Switch kann ich"
+    },
+    {
+      "start": 53.28,
+      "duration": 4.36,
+      "text": "letztendlich eine WLANbrücke aufbauen."
+    },
+    {
+      "start": 55.199,
+      "duration": 4.601,
+      "text": "Der hat 5 und 6 GHz integriert, sodass"
+    },
+    {
+      "start": 57.64,
+      "duration": 3.84,
+      "text": "ich hier das Ganze gut anbauen kann. Und"
+    },
+    {
+      "start": 59.8,
+      "duration": 3.2,
+      "text": "da ich jetzt auch gerade aktuellen"
+    },
+    {
+      "start": 61.48,
+      "duration": 3.6,
+      "text": "Anwendungsfall habe, weil ich habe auf"
+    },
+    {
+      "start": 63.0,
+      "duration": 4.2,
+      "text": "meinem Balkon nämlich jetzt letztendlich"
+    },
+    {
+      "start": 65.08,
+      "duration": 3.28,
+      "text": "einen Batteriespeicher und den möchte"
+    },
+    {
+      "start": 67.2,
+      "duration": 3.4,
+      "text": "ich natürlich über Netzwerk auch"
+    },
+    {
+      "start": 68.36,
+      "duration": 3.24,
+      "text": "anbinden und der Swiss Army Knife kommt"
+    },
+    {
+      "start": 70.6,
+      "duration": 2.76,
+      "text": "langsam so ein bisschen an seine"
+    },
+    {
+      "start": 71.6,
+      "duration": 3.96,
+      "text": "Grenzen. Deswegen habe ich gedacht, ich"
+    },
+    {
+      "start": 73.36,
+      "duration": 4.28,
+      "text": "tausche diesen äh den den Ultra Switch"
+    },
+    {
+      "start": 75.56,
+      "duration": 4.36,
+      "text": "und den Swiss Armyif gegen diesen Switch"
+    },
+    {
+      "start": 77.64,
+      "duration": 5.04,
+      "text": "aus. Und weil das nicht schon genug ist,"
+    },
+    {
+      "start": 79.92,
+      "duration": 4.519,
+      "text": "werden wir auch noch diesen U6 U7"
+    },
+    {
+      "start": 82.68,
+      "duration": 2.88,
+      "text": "Outdoor damit dran zimmern, um zu"
+    },
+    {
+      "start": 84.439,
+      "duration": 3.0,
+      "text": "gucken, wie der natürlich im"
+    },
+    {
+      "start": 85.56,
+      "duration": 3.239,
+      "text": "Autorbereich gut funktioniert, weil ich"
+    },
+    {
+      "start": 87.439,
+      "duration": 3.32,
+      "text": "mir gedacht habe, komm, wenn schon, dann"
+    },
+    {
+      "start": 88.799,
+      "duration": 2.881,
+      "text": "auch richtig, ne? Und das werden wir uns"
+    },
+    {
+      "start": 90.759,
+      "duration": 3.081,
+      "text": "in diesem Video ein bisschen näher"
+    },
+    {
+      "start": 91.68,
+      "duration": 3.479,
+      "text": "anschauen, wie man den konfiguriert. Wir"
+    },
+    {
+      "start": 93.84,
+      "duration": 2.76,
+      "text": "werden das Ganze uns natürlich auf dem"
+    },
+    {
+      "start": 95.159,
+      "duration": 2.96,
+      "text": "Balkon anschauen, wie wir das Ganze da"
+    },
+    {
+      "start": 96.6,
+      "duration": 3.44,
+      "text": "verkabeln. Ihr kennt ja vielleicht schon"
+    },
+    {
+      "start": 98.119,
+      "duration": 3.081,
+      "text": "mein Video, was ich bisher gemacht habe."
+    },
+    {
+      "start": 100.04,
+      "duration": 2.84,
+      "text": "Das könnt ihr euch gerne mal oben rechts"
+    },
+    {
+      "start": 101.2,
+      "duration": 3.199,
+      "text": "im Eck anschauen, wie wir das Ganze, wie"
+    },
+    {
+      "start": 102.88,
+      "duration": 2.72,
+      "text": "ich diesen Schaltkasten da schon gebaut"
+    },
+    {
+      "start": 104.399,
+      "duration": 2.641,
+      "text": "habe. Den wer wir wir jetzt ein bisschen"
+    },
+    {
+      "start": 105.6,
+      "duration": 2.839,
+      "text": "umbauen und ich würde sagen, wir starten"
+    },
+    {
+      "start": 107.04,
+      "duration": 3.759,
+      "text": "direkt rein Screencast. Schauen wir uns"
+    },
+    {
+      "start": 108.439,
+      "duration": 4.36,
+      "text": "zunächst einmal das Portfolio an der"
+    },
+    {
+      "start": 110.799,
+      "duration": 3.241,
+      "text": "Unifi Device Bridges, denn da gibt's"
+    },
+    {
+      "start": 112.799,
+      "duration": 3.481,
+      "text": "unterschiedliche, die unterschiedliche"
+    },
+    {
+      "start": 114.04,
+      "duration": 3.92,
+      "text": "Funktionen haben und die würde ich hier"
+    },
+    {
+      "start": 116.28,
+      "duration": 3.24,
+      "text": "einmal ganz gerne präsentieren. Ich habe"
+    },
+    {
+      "start": 117.96,
+      "duration": 3.199,
+      "text": "hier so eine Folie vorbereitet. Es ist"
+    },
+    {
+      "start": 119.52,
+      "duration": 3.76,
+      "text": "so, dass Unify auf der Uniy World"
+    },
+    {
+      "start": 121.159,
+      "duration": 4.081,
+      "text": "Conferenz ja auch dieses dieses kleinere"
+    },
+    {
+      "start": 123.28,
+      "duration": 3.759,
+      "text": "Portfolio vorgestellt hat. Es gibt"
+    },
+    {
+      "start": 125.24,
+      "duration": 3.84,
+      "text": "natürlich auch noch ein mal älteres"
+    },
+    {
+      "start": 127.039,
+      "duration": 4.0,
+      "text": "Portfolio, wo noch weitere Device"
+    },
+    {
+      "start": 129.08,
+      "duration": 3.159,
+      "text": "Bridges am Start sind. Die sind meinm"
+    },
+    {
+      "start": 131.039,
+      "duration": 2.961,
+      "text": "noch ein bisschen teuer. Diese Sachen"
+    },
+    {
+      "start": 132.239,
+      "duration": 3.961,
+      "text": "hier sind halbwegs bezahlbar und die"
+    },
+    {
+      "start": 134.0,
+      "duration": 3.68,
+      "text": "kann man gut einsetzen. So, wir starten"
+    },
+    {
+      "start": 136.2,
+      "duration": 2.72,
+      "text": "mit der kleinsten, das ist die Device"
+    },
+    {
+      "start": 137.68,
+      "duration": 3.559,
+      "text": "Bridge IoT. Das ist auch jetzt das"
+    },
+    {
+      "start": 138.92,
+      "duration": 3.8,
+      "text": "neueste Gerät, was Unify vorgestellt"
+    },
+    {
+      "start": 141.239,
+      "duration": 3.561,
+      "text": "hat. Das ist wirklich so ein ganz"
+    },
+    {
+      "start": 142.72,
+      "duration": 4.2,
+      "text": "kompakter Empfänger, den ich nutzen"
+    },
+    {
+      "start": 144.8,
+      "duration": 3.719,
+      "text": "kann, um z.B. mir Orten, wo ich jetzt"
+    },
+    {
+      "start": 146.92,
+      "duration": 3.319,
+      "text": "keinen LANanschluss gelegt habe, einfach"
+    },
+    {
+      "start": 148.519,
+      "duration": 3.521,
+      "text": "LANchuss zu bekommen und einfach eine"
+    },
+    {
+      "start": 150.239,
+      "duration": 3.28,
+      "text": "Netzwerkverbindung herzustellen. Das"
+    },
+    {
+      "start": 152.04,
+      "duration": 3.839,
+      "text": "heißt, ein klassischer Anwendungsfall"
+    },
+    {
+      "start": 153.519,
+      "duration": 4.0,
+      "text": "für so eine Device Bridge IoT wäre z.B."
+    },
+    {
+      "start": 155.879,
+      "duration": 3.08,
+      "text": "keine Ahnung eine Wärmepumpe oder eine"
+    },
+    {
+      "start": 157.519,
+      "duration": 2.64,
+      "text": "Heizung oder irgendwo, wo man"
+    },
+    {
+      "start": 158.959,
+      "duration": 2.721,
+      "text": "letztendlich ein Ort hat, wo man jetzt"
+    },
+    {
+      "start": 160.159,
+      "duration": 3.241,
+      "text": "vielleicht nicht gerade irgendwie ein"
+    },
+    {
+      "start": 161.68,
+      "duration": 4.04,
+      "text": "Netzwerkanschluss hat oder auch z.B. in"
+    },
+    {
+      "start": 163.4,
+      "duration": 3.559,
+      "text": "der Garage äh oder auch z.B. so ein"
+    },
+    {
+      "start": 165.72,
+      "duration": 3.2,
+      "text": "Batteriespeicher für für"
+    },
+    {
+      "start": 166.959,
+      "duration": 3.761,
+      "text": "Balkonkraftwerk, da kann man ja z.B."
+    },
+    {
+      "start": 168.92,
+      "duration": 3.36,
+      "text": "Spel auch mittlerweile LAN anschließen"
+    },
+    {
+      "start": 170.72,
+      "duration": 3.599,
+      "text": "und genau das könnte man halt für so"
+    },
+    {
+      "start": 172.28,
+      "duration": 3.679,
+      "text": "eine Device Bridge IoT nehmen. Die wird"
+    },
+    {
+      "start": 174.319,
+      "duration": 3.401,
+      "text": "ganz normal mit USB-C über Strom"
+    },
+    {
+      "start": 175.959,
+      "duration": 3.36,
+      "text": "versorgt äh und dann kann ich da ganz"
+    },
+    {
+      "start": 177.72,
+      "duration": 3.0,
+      "text": "einfach über Netzwerk reingehen und habe"
+    },
+    {
+      "start": 179.319,
+      "duration": 3.401,
+      "text": "dann somit eine Verbindung zu meinem"
+    },
+    {
+      "start": 180.72,
+      "duration": 4.2,
+      "text": "Unify Netzwerk. Weiter geht es mit der"
+    },
+    {
+      "start": 182.72,
+      "duration": 4.159,
+      "text": "Mitte mit der Device Bridge. Die ist ein"
+    },
+    {
+      "start": 184.92,
+      "duration": 4.08,
+      "text": "bisschen größer. Die hat den Vorteil,"
+    },
+    {
+      "start": 186.879,
+      "duration": 3.681,
+      "text": "dass die auch POE integriert hat. Das"
+    },
+    {
+      "start": 189.0,
+      "duration": 4.599,
+      "text": "heißt, hier könnt ihr letztendlich dann"
+    },
+    {
+      "start": 190.56,
+      "duration": 4.599,
+      "text": "auch POE Geräte anschließen und das"
+    },
+    {
+      "start": 193.599,
+      "duration": 3.481,
+      "text": "ganze nutzen. Von der Funktion her ist"
+    },
+    {
+      "start": 195.159,
+      "duration": 4.521,
+      "text": "sie ähnlich wie die Device Bridge IoT,"
+    },
+    {
+      "start": 197.08,
+      "duration": 4.159,
+      "text": "nur ein bisschen größer. Das größte in"
+    },
+    {
+      "start": 199.68,
+      "duration": 2.559,
+      "text": "der Family und das Gerät, was wir uns"
+    },
+    {
+      "start": 201.239,
+      "duration": 2.64,
+      "text": "jetzt auch in diesem Video anschauen"
+    },
+    {
+      "start": 202.239,
+      "duration": 3.481,
+      "text": "werden, ist die device, der Device"
+    },
+    {
+      "start": 203.879,
+      "duration": 4.44,
+      "text": "Bridge Switch. Das heißt, wir haben hier"
+    },
+    {
+      "start": 205.72,
+      "duration": 4.56,
+      "text": "diese Funkkomponente in einem Switch"
+    },
+    {
+      "start": 208.319,
+      "duration": 3.2,
+      "text": "integriert. Hat halt den Vorteil, dass"
+    },
+    {
+      "start": 210.28,
+      "duration": 2.72,
+      "text": "ich z.B. jetzt auch bei dem"
+    },
+    {
+      "start": 211.519,
+      "duration": 3.44,
+      "text": "Anwendungsfall, den ich jetzt habe,"
+    },
+    {
+      "start": 213.0,
+      "duration": 3.2,
+      "text": "nicht immer zwei einzelne Geräte"
+    },
+    {
+      "start": 214.959,
+      "duration": 3.041,
+      "text": "brauche, sondern dass wirklich alles in"
+    },
+    {
+      "start": 216.2,
+      "duration": 4.119,
+      "text": "einem Gerät drin ist und das dann"
+    },
+    {
+      "start": 218.0,
+      "duration": 3.76,
+      "text": "dediziert für die WLANbrücke zur"
+    },
+    {
+      "start": 220.319,
+      "duration": 3.041,
+      "text": "Verfügung steht und ich darüber dann das"
+    },
+    {
+      "start": 221.76,
+      "duration": 3.199,
+      "text": "Messching vornehmen kann. Nur noch mal"
+    },
+    {
+      "start": 223.36,
+      "duration": 3.36,
+      "text": "kurz zur Einordnung, wie funktioniert"
+    },
+    {
+      "start": 224.959,
+      "duration": 2.881,
+      "text": "das Ganze jetzt technisch? Wir haben"
+    },
+    {
+      "start": 226.72,
+      "duration": 2.68,
+      "text": "hier noch mal eine schöne Abbildung, die"
+    },
+    {
+      "start": 227.84,
+      "duration": 4.88,
+      "text": "Unify so auf der Seite stehen hat von"
+    },
+    {
+      "start": 229.4,
+      "duration": 5.32,
+      "text": "dem UDB Switch. Äh wir sehen ja hier"
+    },
+    {
+      "start": 232.72,
+      "duration": 4.04,
+      "text": "hinten haben wir die zwei großen Cloud"
+    },
+    {
+      "start": 234.72,
+      "duration": 4.519,
+      "text": "Gateway und ein Professional Switch, wo"
+    },
+    {
+      "start": 236.76,
+      "duration": 4.119,
+      "text": "z.B. dann ein normaler Unify Access"
+    },
+    {
+      "start": 239.239,
+      "duration": 3.56,
+      "text": "Point dran hängt und auf der anderen"
+    },
+    {
+      "start": 240.879,
+      "duration": 4.121,
+      "text": "Seite haben wir dann den Device Bridge"
+    },
+    {
+      "start": 242.799,
+      "duration": 4.201,
+      "text": "Switch, den ich einfach dann wirklich"
+    },
+    {
+      "start": 245.0,
+      "duration": 3.4,
+      "text": "Standalone irgendwo aufbauen kann. Das"
+    },
+    {
+      "start": 247.0,
+      "duration": 3.28,
+      "text": "einzige, was ich an dem Ort brauche, ist"
+    },
+    {
+      "start": 248.4,
+      "duration": 3.72,
+      "text": "Strom, aber den hat man ja in der Regel"
+    },
+    {
+      "start": 250.28,
+      "duration": 3.519,
+      "text": "irgendwie immer am Start und darüber"
+    },
+    {
+      "start": 252.12,
+      "duration": 3.44,
+      "text": "kann ich dann letztendlich ein Messching"
+    },
+    {
+      "start": 253.799,
+      "duration": 3.241,
+      "text": "bauen, eine WLANbrücke und kann den"
+    },
+    {
+      "start": 255.56,
+      "duration": 2.919,
+      "text": "überall platzieren, wo ich es möchte. In"
+    },
+    {
+      "start": 257.04,
+      "duration": 2.759,
+      "text": "meinem Fall wird das Ganze jetzt"
+    },
+    {
+      "start": 258.479,
+      "duration": 2.641,
+      "text": "natürlich hier auf dem Balkon"
+    },
+    {
+      "start": 259.799,
+      "duration": 3.041,
+      "text": "installiert. Dann noch ein ganz"
+    },
+    {
+      "start": 261.12,
+      "duration": 3.16,
+      "text": "entscheidender Hinweis, den ich bei der"
+    },
+    {
+      "start": 262.84,
+      "duration": 3.28,
+      "text": "Erstinrichtung oder beim ersten"
+    },
+    {
+      "start": 264.28,
+      "duration": 4.88,
+      "text": "Anschauen des Geräts auch falsch gemacht"
+    },
+    {
+      "start": 266.12,
+      "duration": 5.12,
+      "text": "habe. Es ist immer die Frage, was ihr da"
+    },
+    {
+      "start": 269.16,
+      "duration": 3.56,
+      "text": "für eine Konfiguration haben wollt. Man"
+    },
+    {
+      "start": 271.24,
+      "duration": 3.6,
+      "text": "unterscheidet ja zwischen dem Mesh"
+    },
+    {
+      "start": 272.72,
+      "duration": 4.36,
+      "text": "Connect, also dem, ich sag mal, der"
+    },
+    {
+      "start": 274.84,
+      "duration": 4.199,
+      "text": "Insel, wo man dann letztendlich"
+    },
+    {
+      "start": 277.08,
+      "duration": 4.32,
+      "text": "die Geräte dann über die WLANbrücke"
+    },
+    {
+      "start": 279.039,
+      "duration": 4.521,
+      "text": "connecten kann und der Mesh Parent, also"
+    },
+    {
+      "start": 281.4,
+      "duration": 3.6,
+      "text": "das Gerät, das Master, wo dann"
+    },
+    {
+      "start": 283.56,
+      "duration": 3.359,
+      "text": "letztendlich die Verbindung hergestellt"
+    },
+    {
+      "start": 285.0,
+      "duration": 3.639,
+      "text": "wird, was meistens dann auch mit einer"
+    },
+    {
+      "start": 286.919,
+      "duration": 3.361,
+      "text": "festen Netzwerkverbindung Verbindung am"
+    },
+    {
+      "start": 288.639,
+      "duration": 3.4,
+      "text": "Start ist. So, in der Vergangenheit war"
+    },
+    {
+      "start": 290.28,
+      "duration": 4.16,
+      "text": "es so, dass man bei diesen Meshgeräten"
+    },
+    {
+      "start": 292.039,
+      "duration": 4.121,
+      "text": "es erstmalig beim ersten Einrichten"
+    },
+    {
+      "start": 294.44,
+      "duration": 3.28,
+      "text": "einfach anschließen konnte an den Switch"
+    },
+    {
+      "start": 296.16,
+      "duration": 3.72,
+      "text": "und dann gesagt hat, okay, du bist mesh"
+    },
+    {
+      "start": 297.72,
+      "duration": 3.64,
+      "text": "Connect oder mesh Parent. Das ist jetzt"
+    },
+    {
+      "start": 299.88,
+      "duration": 3.159,
+      "text": "bei Unifir anders. Das haben sie nämlich"
+    },
+    {
+      "start": 301.36,
+      "duration": 3.16,
+      "text": "jetzt umgebaut und in den Fehler bin ich"
+    },
+    {
+      "start": 303.039,
+      "duration": 2.921,
+      "text": "nämlich am Anfang erstmal reingelaufen,"
+    },
+    {
+      "start": 304.52,
+      "duration": 2.72,
+      "text": "dass ich beim ersten Einrichten den"
+    },
+    {
+      "start": 305.96,
+      "duration": 2.92,
+      "text": "Switch einfach angeschlossen habe und"
+    },
+    {
+      "start": 307.24,
+      "duration": 3.239,
+      "text": "gesagt habe, ja, okay, du bist jetzt mal"
+    },
+    {
+      "start": 308.88,
+      "duration": 3.759,
+      "text": "mesh Connect und es ging einfach nicht"
+    },
+    {
+      "start": 310.479,
+      "duration": 4.241,
+      "text": "so. Turns out, man muss einfach den"
+    },
+    {
+      "start": 312.639,
+      "duration": 3.481,
+      "text": "Switch ganz normal am Netzteil an an"
+    },
+    {
+      "start": 314.72,
+      "duration": 3.44,
+      "text": "Start bringen, wenn man ihn erstmalig"
+    },
+    {
+      "start": 316.12,
+      "duration": 3.6,
+      "text": "einrichtet. ähm einfach nur ans Netzteil"
+    },
+    {
+      "start": 318.16,
+      "duration": 2.92,
+      "text": "anschließen und dann kriegt man"
+    },
+    {
+      "start": 319.72,
+      "duration": 3.64,
+      "text": "automatisch in seinem Unify in seiner"
+    },
+    {
+      "start": 321.08,
+      "duration": 4.48,
+      "text": "Konfiguration angezeigt. Hier ist ein"
+    },
+    {
+      "start": 323.36,
+      "duration": 4.8,
+      "text": "Mesh Connect Gerät. Möchtest du das in"
+    },
+    {
+      "start": 325.56,
+      "duration": 5.079,
+      "text": "dein Rain Unify Umgebung integrieren und"
+    },
+    {
+      "start": 328.16,
+      "duration": 3.72,
+      "text": "zock zack war es quasi in meinem Uniy"
+    },
+    {
+      "start": 330.639,
+      "duration": 2.161,
+      "text": "drin. Das werden wir uns aber gleich"
+    },
+    {
+      "start": 331.88,
+      "duration": 2.84,
+      "text": "auch noch mal genauer im Detail"
+    },
+    {
+      "start": 332.8,
+      "duration": 3.839,
+      "text": "anschauen. Aber das ganz ganz wichtig,"
+    },
+    {
+      "start": 334.72,
+      "duration": 4.72,
+      "text": "habe ich auch nur durch googlen und"
+    },
+    {
+      "start": 336.639,
+      "duration": 4.441,
+      "text": "diverse Unify Community Beiträge dann"
+    },
+    {
+      "start": 339.44,
+      "duration": 3.16,
+      "text": "gesehen, dass das so funktioniert. Hat"
+    },
+    {
+      "start": 341.08,
+      "duration": 3.0,
+      "text": "Unify so still und heimlich gemacht. Wie"
+    },
+    {
+      "start": 342.6,
+      "duration": 3.0,
+      "text": "gesagt, früher war es anders, aber das"
+    },
+    {
+      "start": 344.08,
+      "duration": 3.239,
+      "text": "schon mal als ganz wichtiger Hinweis,"
+    },
+    {
+      "start": 345.6,
+      "duration": 3.76,
+      "text": "wenn ihr euch überlegt, so eine Device"
+    },
+    {
+      "start": 347.319,
+      "duration": 3.561,
+      "text": "Bridge oder ein Device Bridge Switch an"
+    },
+    {
+      "start": 349.36,
+      "duration": 3.92,
+      "text": "Start zu bringen. Schauen wir uns einmal"
+    },
+    {
+      "start": 350.88,
+      "duration": 5.4,
+      "text": "ganz kurz den Lieferumfang des Unify"
+    },
+    {
+      "start": 353.28,
+      "duration": 4.039,
+      "text": "Device Bridge Switch an, was ein Name."
+    },
+    {
+      "start": 356.28,
+      "duration": 2.88,
+      "text": "Wir haben zum einen einmal hier so eine"
+    },
+    {
+      "start": 357.319,
+      "duration": 3.481,
+      "text": "Schablone, mit der ich dann anzeichnen"
+    },
+    {
+      "start": 359.16,
+      "duration": 3.12,
+      "text": "kann und wie weiß, wie groß dieser"
+    },
+    {
+      "start": 360.8,
+      "duration": 2.399,
+      "text": "Switch ist, wie viel Platz er einnimmt"
+    },
+    {
+      "start": 362.28,
+      "duration": 2.16,
+      "text": "und dann gibt's hier noch so eine"
+    },
+    {
+      "start": 363.199,
+      "duration": 2.801,
+      "text": "Halterung, die kann ich z.B. an der"
+    },
+    {
+      "start": 364.44,
+      "duration": 3.12,
+      "text": "Wandchrauben oder irgendwo da, wo ich es"
+    },
+    {
+      "start": 366.0,
+      "duration": 2.88,
+      "text": "gerade befestigen möchte. Und an der"
+    },
+    {
+      "start": 367.56,
+      "duration": 3.079,
+      "text": "Unterseite des Switches habe ich hier"
+    },
+    {
+      "start": 368.88,
+      "duration": 4.64,
+      "text": "die Möglichkeit, das Ganze einmal so"
+    },
+    {
+      "start": 370.639,
+      "duration": 4.041,
+      "text": "festzumachen und dann kann ich den hier"
+    },
+    {
+      "start": 373.52,
+      "duration": 2.44,
+      "text": "arretieren, entweder in diese Richtung"
+    },
+    {
+      "start": 374.68,
+      "duration": 2.639,
+      "text": "oder in die andere Richtung, je nachdem"
+    },
+    {
+      "start": 375.96,
+      "duration": 3.04,
+      "text": "wieum ich das ganze haben möchte. Es"
+    },
+    {
+      "start": 377.319,
+      "duration": 3.6,
+      "text": "funktioniert in beide Richtungen. Und"
+    },
+    {
+      "start": 379.0,
+      "duration": 3.28,
+      "text": "was auch dabei ist, ist ein Netzteil."
+    },
+    {
+      "start": 380.919,
+      "duration": 3.641,
+      "text": "Und zwar haben wir hier die Möglichkeit"
+    },
+    {
+      "start": 382.28,
+      "duration": 4.16,
+      "text": "mit diesem Netzteil 35 Watt POE Power"
+    },
+    {
+      "start": 384.56,
+      "duration": 3.44,
+      "text": "aus diesem Switch rauszubekommen. Das"
+    },
+    {
+      "start": 386.44,
+      "duration": 3.479,
+      "text": "heißt, es ist nicht so wie bei den"
+    },
+    {
+      "start": 388.0,
+      "duration": 3.24,
+      "text": "anderen Switchen, dass man hier kein"
+    },
+    {
+      "start": 389.919,
+      "duration": 2.801,
+      "text": "Netzteil mitgeliefert hat, sondern dass"
+    },
+    {
+      "start": 391.24,
+      "duration": 3.04,
+      "text": "man wirklich das auch im Lieferumfang"
+    },
+    {
+      "start": 392.72,
+      "duration": 3.479,
+      "text": "mit reingepackt hat. Ich würde mal"
+    },
+    {
+      "start": 394.28,
+      "duration": 3.56,
+      "text": "vermuten, dass Unify das Feedback der"
+    },
+    {
+      "start": 396.199,
+      "duration": 3.321,
+      "text": "Community ernst genommen hat, als sie"
+    },
+    {
+      "start": 397.84,
+      "duration": 2.799,
+      "text": "beim Flex Switch gesagt haben, wir"
+    },
+    {
+      "start": 399.52,
+      "duration": 2.799,
+      "text": "lassen das einfach mal weg, dass sie"
+    },
+    {
+      "start": 400.639,
+      "duration": 3.921,
+      "text": "hier mindestens ein kleines Netztezeil"
+    },
+    {
+      "start": 402.319,
+      "duration": 4.44,
+      "text": "an Start bringen mussten, sodass man"
+    },
+    {
+      "start": 404.56,
+      "duration": 4.52,
+      "text": "hier mit 35 Watt POE Power aus den Ports"
+    },
+    {
+      "start": 406.759,
+      "duration": 4.201,
+      "text": "rausgehen kann und da dann weitere POE"
+    },
+    {
+      "start": 409.08,
+      "duration": 3.8,
+      "text": "Geräte mit Strom versorgen kann. Wenn"
+    },
+    {
+      "start": 410.96,
+      "duration": 3.72,
+      "text": "ihr jetzt sagt, boah 35 Watt Power ist"
+    },
+    {
+      "start": 412.88,
+      "duration": 3.52,
+      "text": "ja echt wenig das, ich brauche auf jeden"
+    },
+    {
+      "start": 414.68,
+      "duration": 4.0,
+      "text": "Fall mehr. Dann könnt ihr euch natürlich"
+    },
+    {
+      "start": 416.4,
+      "duration": 3.76,
+      "text": "optional dieses 210 Watt Nnetzteil"
+    },
+    {
+      "start": 418.68,
+      "duration": 2.6,
+      "text": "kaufen und das dann hier anschließen und"
+    },
+    {
+      "start": 420.16,
+      "duration": 3.719,
+      "text": "dann habt ihr natürlich die volle"
+    },
+    {
+      "start": 421.28,
+      "duration": 3.88,
+      "text": "Bandbreite äh die vollen POE Power, die"
+    },
+    {
+      "start": 423.879,
+      "duration": 2.88,
+      "text": "man natürlich jetzt hier für diesen"
+    },
+    {
+      "start": 425.16,
+      "duration": 3.56,
+      "text": "Switch benötigt. Schauen wir uns jetzt"
+    },
+    {
+      "start": 426.759,
+      "duration": 3.361,
+      "text": "einmal den Switch im Detail an. Wir"
+    },
+    {
+      "start": 428.72,
+      "duration": 3.0,
+      "text": "haben alle Anschlüsse auf der"
+    },
+    {
+      "start": 430.12,
+      "duration": 2.96,
+      "text": "Vorderseite. Das finde ich richtig gut,"
+    },
+    {
+      "start": 431.72,
+      "duration": 2.52,
+      "text": "weil man dann wirklich den irgendwo"
+    },
+    {
+      "start": 433.08,
+      "duration": 2.6,
+      "text": "reinbauen kann und nicht irgendwie"
+    },
+    {
+      "start": 434.24,
+      "duration": 3.56,
+      "text": "gucken muss, wie komme ich da jetzt von"
+    },
+    {
+      "start": 435.68,
+      "duration": 3.799,
+      "text": "hinten an irgendwelche Anschüsse ran."
+    },
+    {
+      "start": 437.8,
+      "duration": 3.16,
+      "text": "Wir starten ganz links, da haben wir"
+    },
+    {
+      "start": 439.479,
+      "duration": 2.601,
+      "text": "einmal ein ganz kleines Display. Ich"
+    },
+    {
+      "start": 440.96,
+      "duration": 2.88,
+      "text": "denke mal, das ist wahrscheinlich genau"
+    },
+    {
+      "start": 442.08,
+      "duration": 3.799,
+      "text": "das gleiche Display, was auch bei allen"
+    },
+    {
+      "start": 443.84,
+      "duration": 3.4,
+      "text": "Gateways, Cloud Gateway Ultra etc."
+    },
+    {
+      "start": 445.879,
+      "duration": 3.32,
+      "text": "verwendet wird. Also meiner Meinung nach"
+    },
+    {
+      "start": 447.24,
+      "duration": 3.0,
+      "text": "ein Standardikel und da werden dann"
+    },
+    {
+      "start": 449.199,
+      "duration": 2.321,
+      "text": "unterschiedliche Informationen"
+    },
+    {
+      "start": 450.24,
+      "duration": 2.799,
+      "text": "angezeigt. Ich habe ihn jetzt gerade"
+    },
+    {
+      "start": 451.52,
+      "duration": 2.76,
+      "text": "einmal zurückgesetzt, s, dass hier"
+    },
+    {
+      "start": 453.039,
+      "duration": 2.84,
+      "text": "natürlich jetzt hier steht ready for"
+    },
+    {
+      "start": 454.28,
+      "duration": 3.4,
+      "text": "adopt und könnte den jetzt letztendlich"
+    },
+    {
+      "start": 455.879,
+      "duration": 3.281,
+      "text": "bei Unifer einbauen. Das machen wir aber"
+    },
+    {
+      "start": 457.68,
+      "duration": 2.76,
+      "text": "gleich, aber in der Regel, wenn er jetzt"
+    },
+    {
+      "start": 459.16,
+      "duration": 3.64,
+      "text": "verbunden ist, zeigt er einem da auch"
+    },
+    {
+      "start": 460.44,
+      "duration": 4.52,
+      "text": "dann immer die Meshstärke an, also wie"
+    },
+    {
+      "start": 462.8,
+      "duration": 3.839,
+      "text": "stark die Verbindung zwischen dem Switch"
+    },
+    {
+      "start": 464.96,
+      "duration": 3.56,
+      "text": "und dem Accesspoint ist, der dann"
+    },
+    {
+      "start": 466.639,
+      "duration": 4.68,
+      "text": "letztendlich der Mesh Parent ist. Und"
+    },
+    {
+      "start": 468.52,
+      "duration": 5.76,
+      "text": "dann haben wir da insgesamt sieben"
+    },
+    {
+      "start": 471.319,
+      "duration": 4.88,
+      "text": "LANPorts mit jeweils 2,5g"
+    },
+    {
+      "start": 474.28,
+      "duration": 4.28,
+      "text": "Geschwindigkeit, also Datensendurchsatz"
+    },
+    {
+      "start": 476.199,
+      "duration": 3.44,
+      "text": "und ein hier entsprechend POE Plus. Das"
+    },
+    {
+      "start": 478.56,
+      "duration": 3.68,
+      "text": "sehen wir ja auch an den ganz kleinen"
+    },
+    {
+      "start": 479.639,
+      "duration": 5.161,
+      "text": "Symbolen unten drunter. Und ganz rechts,"
+    },
+    {
+      "start": 482.24,
+      "duration": 4.399,
+      "text": "der Port ist sogar ein 10G Port. Das"
+    },
+    {
+      "start": 484.8,
+      "duration": 4.239,
+      "text": "heißt, hier könntet ihr theoretisch eine"
+    },
+    {
+      "start": 486.639,
+      "duration": 4.201,
+      "text": "Nass oder andere große Geräte"
+    },
+    {
+      "start": 489.039,
+      "duration": 3.521,
+      "text": "anschließen, die viel Datensurchsatz"
+    },
+    {
+      "start": 490.84,
+      "duration": 3.639,
+      "text": "brauchen. Und rechts daneben haben wir"
+    },
+    {
+      "start": 492.56,
+      "duration": 3.88,
+      "text": "einmal den Poweranschluss, wo ich das"
+    },
+    {
+      "start": 494.479,
+      "duration": 3.4,
+      "text": "Standnetzell angeschlossen habe und ganz"
+    },
+    {
+      "start": 496.44,
+      "duration": 3.599,
+      "text": "rechts einmal der Reset Button. und da"
+    },
+    {
+      "start": 497.879,
+      "duration": 4.081,
+      "text": "kann ich mit einer Büroklammer das Gerät"
+    },
+    {
+      "start": 500.039,
+      "duration": 4.321,
+      "text": "entsprechend presetten. Der UDW Switch"
+    },
+    {
+      "start": 501.96,
+      "duration": 4.84,
+      "text": "wurde jetzt erfolgreich adaptiert hier"
+    },
+    {
+      "start": 504.36,
+      "duration": 4.239,
+      "text": "im Unify und es ist so, dass wir auch"
+    },
+    {
+      "start": 506.8,
+      "duration": 2.92,
+      "text": "sehen, der macht jetzt schon Masching."
+    },
+    {
+      "start": 508.599,
+      "duration": 2.761,
+      "text": "Das hat wunderbar funktioniert. Das"
+    },
+    {
+      "start": 509.72,
+      "duration": 2.92,
+      "text": "erste, was bei Unify Geräten, wenn ihr"
+    },
+    {
+      "start": 511.36,
+      "duration": 2.84,
+      "text": "sie anschließ eigentlich machen müsst,"
+    },
+    {
+      "start": 512.64,
+      "duration": 3.0,
+      "text": "sie machen erstmal ein Firmware Update"
+    },
+    {
+      "start": 514.2,
+      "duration": 3.079,
+      "text": "bei Unify dann vielleicht neue Features"
+    },
+    {
+      "start": 515.64,
+      "duration": 2.839,
+      "text": "oder entsprechende Bugs gefixt habt,"
+    },
+    {
+      "start": 517.279,
+      "duration": 3.2,
+      "text": "sodass ihr da auch immer auf dem"
+    },
+    {
+      "start": 518.479,
+      "duration": 3.36,
+      "text": "neuesten Stand seid. So, wenn wir uns"
+    },
+    {
+      "start": 520.479,
+      "duration": 3.92,
+      "text": "jetzt hier auf der rechten Seite einmal"
+    },
+    {
+      "start": 521.839,
+      "duration": 4.881,
+      "text": "das angucken, ähm da ist es so, ihr seht"
+    },
+    {
+      "start": 524.399,
+      "duration": 4.12,
+      "text": "jetzt z.B. hier nur 5 und 6 GHz. Warum"
+    },
+    {
+      "start": 526.72,
+      "duration": 3.52,
+      "text": "ist das so? Grundsätzlich ist die sind"
+    },
+    {
+      "start": 528.519,
+      "duration": 4.721,
+      "text": "diese Device Bridges eigentlich nur"
+    },
+    {
+      "start": 530.24,
+      "duration": 4.44,
+      "text": "dafür da, um zwischen zwei Punkten eine"
+    },
+    {
+      "start": 533.24,
+      "duration": 3.32,
+      "text": "Masching ein Mesching zu betreiben oder"
+    },
+    {
+      "start": 534.68,
+      "duration": 3.399,
+      "text": "eine WLANbrücke zu bauen. Das heißt, ihr"
+    },
+    {
+      "start": 536.56,
+      "duration": 3.48,
+      "text": "habt z.B. ein Gartenhaus, wo ihr sagt,"
+    },
+    {
+      "start": 538.079,
+      "duration": 3.921,
+      "text": "okay, da liegt kein Ladkabel, nichts."
+    },
+    {
+      "start": 540.04,
+      "duration": 3.68,
+      "text": "Das heißt, da habe ich letztendlich dann"
+    },
+    {
+      "start": 542.0,
+      "duration": 3.48,
+      "text": "meinen UDB Switch, den ich dann in mein"
+    },
+    {
+      "start": 543.72,
+      "duration": 3.6,
+      "text": "Gartenhaus reinzimmer und von da aus"
+    },
+    {
+      "start": 545.48,
+      "duration": 3.88,
+      "text": "gehe ich dann weiter. Was diese ganzen"
+    },
+    {
+      "start": 547.32,
+      "duration": 3.639,
+      "text": "Device Bridges nicht können, ist dann"
+    },
+    {
+      "start": 549.36,
+      "duration": 3.719,
+      "text": "zusätzlich darüber hinaus ein eigenes"
+    },
+    {
+      "start": 550.959,
+      "duration": 3.12,
+      "text": "WLAN aufzubauen. Dafür müsstet ihr dann"
+    },
+    {
+      "start": 553.079,
+      "duration": 2.721,
+      "text": "letztendlich einen ganz normalen"
+    },
+    {
+      "start": 554.079,
+      "duration": 3.561,
+      "text": "Accesspoint von Unify nehmen, der kann"
+    },
+    {
+      "start": 555.8,
+      "duration": 3.64,
+      "text": "das auch. Ich bin aber der Meinung, es"
+    },
+    {
+      "start": 557.64,
+      "duration": 4.0,
+      "text": "ist natürlich sauberer, wenn du zwei"
+    },
+    {
+      "start": 559.44,
+      "duration": 3.639,
+      "text": "dedizierte Geräte hast, die jeweils eine"
+    },
+    {
+      "start": 561.64,
+      "duration": 3.04,
+      "text": "Funktion haben. Klar, man könnte das"
+    },
+    {
+      "start": 563.079,
+      "duration": 2.921,
+      "text": "jetzt alles in einem Accesspoint machen,"
+    },
+    {
+      "start": 564.68,
+      "duration": 3.159,
+      "text": "das funktioniert auch. hat auch bei mir"
+    },
+    {
+      "start": 566.0,
+      "duration": 4.12,
+      "text": "hier sehr gut funktioniert mit dem SS"
+    },
+    {
+      "start": 567.839,
+      "duration": 3.641,
+      "text": "Army Knife. Ähm, aber ich finde es auch"
+    },
+    {
+      "start": 570.12,
+      "duration": 3.0,
+      "text": "cooler, wenn man das Ganze getrennt hat,"
+    },
+    {
+      "start": 571.48,
+      "duration": 4.08,
+      "text": "weil dann wirklich die Device Bridge"
+    },
+    {
+      "start": 573.12,
+      "duration": 4.399,
+      "text": "wirklich nur für die WLANbrücke oder das"
+    },
+    {
+      "start": 575.56,
+      "duration": 3.2,
+      "text": "Masching zuständig ist zwischen diesen"
+    },
+    {
+      "start": 577.519,
+      "duration": 2.801,
+      "text": "beiden Punkten und dahinter dann ein"
+    },
+    {
+      "start": 578.76,
+      "duration": 3.56,
+      "text": "zweiter Access Point, der wirklich nur"
+    },
+    {
+      "start": 580.32,
+      "duration": 3.72,
+      "text": "das WLAN macht, um da wirklich auch die"
+    },
+    {
+      "start": 582.32,
+      "duration": 3.68,
+      "text": "Datensendurchsatzraten vollkommen"
+    },
+    {
+      "start": 584.04,
+      "duration": 4.16,
+      "text": "auszumärzen. So, wir haben jetzt hier 5"
+    },
+    {
+      "start": 586.0,
+      "duration": 3.48,
+      "text": "und 6 GHz verbaut in dem Switch. Das"
+    },
+    {
+      "start": 588.2,
+      "duration": 3.759,
+      "text": "heißt, wir können hier auch theoretisch"
+    },
+    {
+      "start": 589.48,
+      "duration": 4.16,
+      "text": "WiFi 7 und da ich den Switch bei den"
+    },
+    {
+      "start": 591.959,
+      "duration": 3.401,
+      "text": "Außenbereich hängen werde, äh wird das"
+    },
+    {
+      "start": 593.64,
+      "duration": 3.24,
+      "text": "so sein, dass ich da 6 GHz deaktivieren"
+    },
+    {
+      "start": 595.36,
+      "duration": 3.68,
+      "text": "werde und das Ganze über 5 GHz"
+    },
+    {
+      "start": 596.88,
+      "duration": 3.199,
+      "text": "realisieren werde. Die ganzen Mashing"
+    },
+    {
+      "start": 599.04,
+      "duration": 2.64,
+      "text": "und diese ganzen WLANbrücken"
+    },
+    {
+      "start": 600.079,
+      "duration": 4.76,
+      "text": "funktionieren grundsätzlich bei Unify"
+    },
+    {
+      "start": 601.68,
+      "duration": 4.68,
+      "text": "auch nur über den 5 GHz Kanal, um das"
+    },
+    {
+      "start": 604.839,
+      "duration": 3.641,
+      "text": "Ganze dann auch ein bisschen auch, ich"
+    },
+    {
+      "start": 606.36,
+      "duration": 3.4,
+      "text": "sag mal performanemäßig hinzubekommen."
+    },
+    {
+      "start": 608.48,
+      "duration": 4.4,
+      "text": "Man könnte hier performanmäßig auch"
+    },
+    {
+      "start": 609.76,
+      "duration": 4.759,
+      "text": "dieses Mesh MLO strinzufügen oder"
+    },
+    {
+      "start": 612.88,
+      "duration": 3.959,
+      "text": "aktivieren. Das ist dann letztendlich"
+    },
+    {
+      "start": 614.519,
+      "duration": 4.161,
+      "text": "dieses Multilink Operation. Das heißt,"
+    },
+    {
+      "start": 616.839,
+      "duration": 4.721,
+      "text": "ich könnte dann zwei Frequenzen nutzen,"
+    },
+    {
+      "start": 618.68,
+      "duration": 3.839,
+      "text": "also 5 GHz und 6 GHz kombin kombiniert,"
+    },
+    {
+      "start": 621.56,
+      "duration": 3.24,
+      "text": "um dann noch schnellere"
+    },
+    {
+      "start": 622.519,
+      "duration": 3.56,
+      "text": "Datensurchsatzraten liefern zu können."
+    },
+    {
+      "start": 624.8,
+      "duration": 3.56,
+      "text": "Für meine Anwendung reicht aber ganz"
+    },
+    {
+      "start": 626.079,
+      "duration": 3.88,
+      "text": "ehrlich, wenn ich nur 5 GHz aktiviere,"
+    },
+    {
+      "start": 628.36,
+      "duration": 2.919,
+      "text": "weil so viel hängt da jetzt auch wieder"
+    },
+    {
+      "start": 629.959,
+      "duration": 3.161,
+      "text": "nicht dran. So, dann haben wir hier die"
+    },
+    {
+      "start": 631.279,
+      "duration": 4.041,
+      "text": "Möglichkeit Import Manager wie ein"
+    },
+    {
+      "start": 633.12,
+      "duration": 3.48,
+      "text": "normalen Switch auch die einzelnen Ports"
+    },
+    {
+      "start": 635.32,
+      "duration": 2.44,
+      "text": "auszuwählen. Man könnte sich die jetzt"
+    },
+    {
+      "start": 636.6,
+      "duration": 3.6,
+      "text": "hier anschauen und er zeigt auch einmal"
+    },
+    {
+      "start": 637.76,
+      "duration": 4.079,
+      "text": "an mit wie viel Gigabit letztendlich"
+    },
+    {
+      "start": 640.2,
+      "duration": 3.92,
+      "text": "hier die ganzen Geräte angeschlossen"
+    },
+    {
+      "start": 641.839,
+      "duration": 4.201,
+      "text": "sind und mit welcher Frequenz er gerade"
+    },
+    {
+      "start": 644.12,
+      "duration": 3.68,
+      "text": "mesht. Und hier oben sehen wir noch mal"
+    },
+    {
+      "start": 646.04,
+      "duration": 3.479,
+      "text": "-35 dBm ist letztendlich die"
+    },
+    {
+      "start": 647.8,
+      "duration": 3.8,
+      "text": "Empfangsstärke. Die ist natürlich"
+    },
+    {
+      "start": 649.519,
+      "duration": 4.32,
+      "text": "aktuell richtig super, weil der Access"
+    },
+    {
+      "start": 651.6,
+      "duration": 4.239,
+      "text": "Point quasi 1 m entfernt steht hier im"
+    },
+    {
+      "start": 653.839,
+      "duration": 4.201,
+      "text": "Büro. Ähm das läuft aktuell über meinen"
+    },
+    {
+      "start": 655.839,
+      "duration": 3.961,
+      "text": "U7 Pro XG. Die habe ich jetzt auch"
+    },
+    {
+      "start": 658.04,
+      "duration": 3.799,
+      "text": "letztens in meiner Wohnung mal komplett"
+    },
+    {
+      "start": 659.8,
+      "duration": 4.719,
+      "text": "geupgradet. Genau. Und hier sehen wir"
+    },
+    {
+      "start": 661.839,
+      "duration": 4.921,
+      "text": "dann z.B. kann ich jetzt die 35 Watt POE"
+    },
+    {
+      "start": 664.519,
+      "duration": 3.56,
+      "text": "Power rausziehen. Und hier habe ich dann"
+    },
+    {
+      "start": 666.76,
+      "duration": 2.96,
+      "text": "noch Statistiken, wo ich dann sehe, was"
+    },
+    {
+      "start": 668.079,
+      "duration": 4.161,
+      "text": "ist passiert. Ich sehe Systemstatistik,"
+    },
+    {
+      "start": 669.72,
+      "duration": 3.72,
+      "text": "wie ist das Ganze ausgelastet und unter"
+    },
+    {
+      "start": 672.24,
+      "duration": 2.88,
+      "text": "Settings habe ich hier auch noch mal die"
+    },
+    {
+      "start": 673.44,
+      "duration": 3.28,
+      "text": "Möglichkeit Mesh Connect zu"
+    },
+    {
+      "start": 675.12,
+      "duration": 4.08,
+      "text": "deaktivieren. Das wäre aber an der"
+    },
+    {
+      "start": 676.72,
+      "duration": 4.2,
+      "text": "Stelle nicht sinnvoll. Äh und was es"
+    },
+    {
+      "start": 679.2,
+      "duration": 2.96,
+      "text": "auch noch gibt, ist dieser Mesh Parent,"
+    },
+    {
+      "start": 680.92,
+      "duration": 3.28,
+      "text": "weil aktuell ist es so, dass der einfach"
+    },
+    {
+      "start": 682.16,
+      "duration": 3.88,
+      "text": "auf Auto steht. Das heißt, der UDB"
+    },
+    {
+      "start": 684.2,
+      "duration": 3.36,
+      "text": "Switch guckt halt, okay, welcher Access"
+    },
+    {
+      "start": 686.04,
+      "duration": 3.96,
+      "text": "Point ist wirklich am nächsten hat die"
+    },
+    {
+      "start": 687.56,
+      "duration": 4.079,
+      "text": "beste Empfangs Stärke und den wählt er"
+    },
+    {
+      "start": 690.0,
+      "duration": 3.88,
+      "text": "dann automatisch aus. Ihr könnt aber"
+    },
+    {
+      "start": 691.639,
+      "duration": 3.76,
+      "text": "hier auch jederzeit andere Access Points"
+    },
+    {
+      "start": 693.88,
+      "duration": 3.079,
+      "text": "auswählen, die ihr dann letztendlich"
+    },
+    {
+      "start": 695.399,
+      "duration": 3.081,
+      "text": "fest definiert habt. Das werde ich"
+    },
+    {
+      "start": 696.959,
+      "duration": 3.161,
+      "text": "wahrscheinlich so machen, weil dann der"
+    },
+    {
+      "start": 698.48,
+      "duration": 2.96,
+      "text": "Accesspint im Wohnzimmer primär am"
+    },
+    {
+      "start": 700.12,
+      "duration": 3.279,
+      "text": "nächsten dran ist und da wahrscheinlich"
+    },
+    {
+      "start": 701.44,
+      "duration": 3.48,
+      "text": "auch die beste Performance liefert. Dann"
+    },
+    {
+      "start": 703.399,
+      "duration": 3.56,
+      "text": "habt ihr hier die Möglichkeit auch noch,"
+    },
+    {
+      "start": 704.92,
+      "duration": 4.0,
+      "text": "wenn ihr jetzt z.B. den 200 das 210"
+    },
+    {
+      "start": 706.959,
+      "duration": 3.56,
+      "text": "Wattnetzteil angeschlossen habt, das zu"
+    },
+    {
+      "start": 708.92,
+      "duration": 4.32,
+      "text": "wechseln, damit dann letztendlich auch"
+    },
+    {
+      "start": 710.519,
+      "duration": 3.961,
+      "text": "die POE, das POE BG dan nach oben geht."
+    },
+    {
+      "start": 713.24,
+      "duration": 2.32,
+      "text": "Ja, und das sind eigentlich so alle"
+    },
+    {
+      "start": 714.48,
+      "duration": 2.359,
+      "text": "Einstellungen, die ich vornehmen kann."
+    },
+    {
+      "start": 715.56,
+      "duration": 3.0,
+      "text": "Display könnt ihr natürlich auch noch"
+    },
+    {
+      "start": 716.839,
+      "duration": 3.361,
+      "text": "einstellen, die Helligkeit oder wann das"
+    },
+    {
+      "start": 718.56,
+      "duration": 3.12,
+      "text": "ausgehen soll. Ich denke mal, ich werde"
+    },
+    {
+      "start": 720.2,
+      "duration": 3.24,
+      "text": "es wahrscheinlich komplett deaktivieren,"
+    },
+    {
+      "start": 721.68,
+      "duration": 3.76,
+      "text": "da ja sowieso bei mir das Ding die ganze"
+    },
+    {
+      "start": 723.44,
+      "duration": 3.519,
+      "text": "Zeit im äh Balkon auf dem Balkon in"
+    },
+    {
+      "start": 725.44,
+      "duration": 2.72,
+      "text": "einem kleinen Schalschrank hängen wird."
+    },
+    {
+      "start": 726.959,
+      "duration": 3.0,
+      "text": "Deswegen brauche ich das auch nicht"
+    },
+    {
+      "start": 728.16,
+      "duration": 4.0,
+      "text": "zwangsläufig. Aber wenn man es z.B. im"
+    },
+    {
+      "start": 729.959,
+      "duration": 3.281,
+      "text": "Reartenhaus stehen hat, dann ist ja"
+    },
+    {
+      "start": 732.16,
+      "duration": 2.4,
+      "text": "vielleicht sinnvoll zu wissen, dass man"
+    },
+    {
+      "start": 733.24,
+      "duration": 2.92,
+      "text": "auch weiß, okay, wie gut ist denn jetzt"
+    },
+    {
+      "start": 734.56,
+      "duration": 2.639,
+      "text": "gerade die Empfangstärke oder warum"
+    },
+    {
+      "start": 736.16,
+      "duration": 2.44,
+      "text": "läuft das Netflix jetzt hier in der"
+    },
+    {
+      "start": 737.199,
+      "duration": 2.961,
+      "text": "Gartenhütte gerade nicht gut? Dann kann"
+    },
+    {
+      "start": 738.6,
+      "duration": 3.52,
+      "text": "man das darüber natürlich ganz einfach"
+    },
+    {
+      "start": 740.16,
+      "duration": 3.119,
+      "text": "nachvollziehen."
+    },
+    {
+      "start": 742.12,
+      "duration": 2.399,
+      "text": "Wo wir gerade auch schon beim Thema"
+    },
+    {
+      "start": 743.279,
+      "duration": 3.481,
+      "text": "Access Point sind, ich wollte euch auch"
+    },
+    {
+      "start": 744.519,
+      "duration": 3.721,
+      "text": "noch mal ganz kurz hier die O7 Pro XG"
+    },
+    {
+      "start": 746.76,
+      "duration": 3.96,
+      "text": "zeigen. Die habe ich ja jetzt hier bei"
+    },
+    {
+      "start": 748.24,
+      "duration": 4.08,
+      "text": "mir in der Wohnung. auch installiert und"
+    },
+    {
+      "start": 750.72,
+      "duration": 3.4,
+      "text": "da haben wir natürlich ganz viele"
+    },
+    {
+      "start": 752.32,
+      "duration": 2.84,
+      "text": "Möglichkeiten jetzt. Äh was ich ganz"
+    },
+    {
+      "start": 754.12,
+      "duration": 3.36,
+      "text": "cool finde, wir haben hier unter den"
+    },
+    {
+      "start": 755.16,
+      "duration": 4.0,
+      "text": "Insides jetzt wirklich äh auch quasi"
+    },
+    {
+      "start": 757.48,
+      "duration": 3.08,
+      "text": "Live Statistiken, wo ich sehen kann,"
+    },
+    {
+      "start": 759.16,
+      "duration": 4.0,
+      "text": "okay, wie gut ist denn wirklich jetzt"
+    },
+    {
+      "start": 760.56,
+      "duration": 3.639,
+      "text": "hier die klein Performance und wie gut"
+    },
+    {
+      "start": 763.16,
+      "duration": 2.56,
+      "text": "sind denn hier wirklich auch die"
+    },
+    {
+      "start": 764.199,
+      "duration": 3.401,
+      "text": "einzelnen Kanäle. Kann ich auch sehen,"
+    },
+    {
+      "start": 765.72,
+      "duration": 3.679,
+      "text": "okay, wie ausgelastet ist jetzt auch"
+    },
+    {
+      "start": 767.6,
+      "duration": 3.799,
+      "text": "wirklich das Frequenzband oder auf Kanal"
+    },
+    {
+      "start": 769.399,
+      "duration": 3.321,
+      "text": "1, wie viel passiert denn da? Das ist"
+    },
+    {
+      "start": 771.399,
+      "duration": 3.601,
+      "text": "auf jeden Fall auch ein Feature, was ich"
+    },
+    {
+      "start": 772.72,
+      "duration": 4.16,
+      "text": "jetzt bei den anderen U6 und U7 so an"
+    },
+    {
+      "start": 775.0,
+      "duration": 3.32,
+      "text": "der Stelle nicht gesehen habe. Sonst"
+    },
+    {
+      "start": 776.88,
+      "duration": 3.44,
+      "text": "muss ich sagen, bin ich mit den Access"
+    },
+    {
+      "start": 778.32,
+      "duration": 3.759,
+      "text": "Points super zufrieden. Äh gerade"
+    },
+    {
+      "start": 780.32,
+      "duration": 3.92,
+      "text": "natürlich, wenn man jetzt hier alles auf"
+    },
+    {
+      "start": 782.079,
+      "duration": 4.0,
+      "text": "6 GHz noch hat und dann auch da wirklich"
+    },
+    {
+      "start": 784.24,
+      "duration": 3.719,
+      "text": "die volle Datensurchsatzrate bauen kann."
+    },
+    {
+      "start": 786.079,
+      "duration": 3.041,
+      "text": "Also, da haben die wirklich äh die die"
+    },
+    {
+      "start": 787.959,
+      "duration": 2.641,
+      "text": "Access Points langweilen sich jetzt"
+    },
+    {
+      "start": 789.12,
+      "duration": 3.36,
+      "text": "eigentlich mittlerweile, aber ich muss"
+    },
+    {
+      "start": 790.6,
+      "duration": 3.56,
+      "text": "sagen, also das auf jeden Fall äh"
+    },
+    {
+      "start": 792.48,
+      "duration": 3.08,
+      "text": "vollkommen ausreichend, wahrscheinlich"
+    },
+    {
+      "start": 794.16,
+      "duration": 2.56,
+      "text": "sogar auch ein bisschen oversized, aber"
+    },
+    {
+      "start": 795.56,
+      "duration": 3.2,
+      "text": "ich muss sagen, grundsätzlich bin ich"
+    },
+    {
+      "start": 796.72,
+      "duration": 3.84,
+      "text": "dann mit der WLAN Performance deutlich"
+    },
+    {
+      "start": 798.76,
+      "duration": 3.879,
+      "text": "besser zufrieden als vorher, wo ich dann"
+    },
+    {
+      "start": 800.56,
+      "duration": 3.92,
+      "text": "wirklich nur den U6 Long Range und den"
+    },
+    {
+      "start": 802.639,
+      "duration": 3.2,
+      "text": "U6 Pro hatte. Also, da haben wir auf"
+    },
+    {
+      "start": 804.48,
+      "duration": 2.799,
+      "text": "jeden Fall jetzt ein gutes Upgrade"
+    },
+    {
+      "start": 805.839,
+      "duration": 3.321,
+      "text": "gemacht und wie gesagt, jetzt geht's"
+    },
+    {
+      "start": 807.279,
+      "duration": 3.8,
+      "text": "weiter auf dem Balkon und da werden dann"
+    },
+    {
+      "start": 809.16,
+      "duration": 3.679,
+      "text": "letztendlich die nächsten Geräte und das"
+    },
+    {
+      "start": 811.079,
+      "duration": 2.681,
+      "text": "nächste WiFi entsprechend installiert."
+    },
+    {
+      "start": 812.839,
+      "duration": 3.12,
+      "text": "Dann würde ich sagen, legen wir einfach"
+    },
+    {
+      "start": 813.76,
+      "duration": 4.639,
+      "text": "mal los. Und hier dieses Bild kennt ihr"
+    },
+    {
+      "start": 815.959,
+      "duration": 5.24,
+      "text": "ja schon, das ist ja, hier ist mein"
+    },
+    {
+      "start": 818.399,
+      "duration": 3.921,
+      "text": "Batteriespeicher drin und hier rechts"
+    },
+    {
+      "start": 821.199,
+      "duration": 2.921,
+      "text": "ist jetzt letztendlich dieser"
+    },
+    {
+      "start": 822.32,
+      "duration": 3.04,
+      "text": "Schaltschrank, wo der Ultra Switch"
+    },
+    {
+      "start": 824.12,
+      "duration": 2.959,
+      "text": "aktuell drin händ und oben noch so"
+    },
+    {
+      "start": 825.36,
+      "duration": 3.88,
+      "text": "Steckdosen am Start sind. Das werde ich"
+    },
+    {
+      "start": 827.079,
+      "duration": 3.76,
+      "text": "jetzt erstmal umbauen und ihr seht auch"
+    },
+    {
+      "start": 829.24,
+      "duration": 3.599,
+      "text": "hier an der Seite sind auch noch zwei"
+    },
+    {
+      "start": 830.839,
+      "duration": 3.24,
+      "text": "weitere PVP, die werde ich auch noch"
+    },
+    {
+      "start": 832.839,
+      "duration": 2.961,
+      "text": "installieren. Auch dazu wird es noch ein"
+    },
+    {
+      "start": 834.079,
+      "duration": 3.401,
+      "text": "paar Videos geben. Könnt euch auch schon"
+    },
+    {
+      "start": 835.8,
+      "duration": 2.8,
+      "text": "drauf freuen, aber erstmal installieren"
+    },
+    {
+      "start": 837.48,
+      "duration": 1.919,
+      "text": "wir jetzt hier die Hardware und ich"
+    },
+    {
+      "start": 838.6,
+      "duration": 2.159,
+      "text": "würde sagen, dann sehen wir uns gleich"
+    },
+    {
+      "start": 839.399,
+      "duration": 3.081,
+      "text": "wieder. Das finde ich auch das Tolle an"
+    },
+    {
+      "start": 840.759,
+      "duration": 3.52,
+      "text": "diesen Schränken, dass die so modular"
+    },
+    {
+      "start": 842.48,
+      "duration": 4.24,
+      "text": "sind. Ich hatte jetzt ja hier links eher"
+    },
+    {
+      "start": 844.279,
+      "duration": 3.36,
+      "text": "das 210 Watt Netzteil dran gebaut. Das"
+    },
+    {
+      "start": 846.72,
+      "duration": 3.44,
+      "text": "brauche ich jetzt aber nicht und"
+    },
+    {
+      "start": 847.639,
+      "duration": 3.721,
+      "text": "deswegen baue ich jetzt hier den Switch"
+    },
+    {
+      "start": 850.16,
+      "duration": 2.72,
+      "text": "an die Seite. Dann habe ich nämlich hier"
+    },
+    {
+      "start": 851.36,
+      "duration": 3.56,
+      "text": "an der Seite noch Platz für die ganzen"
+    },
+    {
+      "start": 852.88,
+      "duration": 3.84,
+      "text": "Kabel und dann passt das. Und ich denke"
+    },
+    {
+      "start": 854.92,
+      "duration": 3.44,
+      "text": "mal, hier reicht auch ganz klar das"
+    },
+    {
+      "start": 856.72,
+      "duration": 3.0,
+      "text": "kleinere Netzteil, weil so viel werde"
+    },
+    {
+      "start": 858.36,
+      "duration": 3.0,
+      "text": "ich hier dann noch nicht anschließen,"
+    },
+    {
+      "start": 859.72,
+      "duration": 3.0,
+      "text": "aber so hat man auf jeden Fall hier dann"
+    },
+    {
+      "start": 861.36,
+      "duration": 2.88,
+      "text": "noch mehr Platz. Man könnte natürlich"
+    },
+    {
+      "start": 862.72,
+      "duration": 3.359,
+      "text": "das Ganze jetzt noch weiter umbauen."
+    },
+    {
+      "start": 864.24,
+      "duration": 3.519,
+      "text": "Ähm, wenn ihr den Schaltschrank auch mal"
+    },
+    {
+      "start": 866.079,
+      "duration": 2.68,
+      "text": "haben wollt für eure Außenchen, schaut"
+    },
+    {
+      "start": 867.759,
+      "duration": 2.401,
+      "text": "einfach in die Videobeschreibung. Da"
+    },
+    {
+      "start": 868.759,
+      "duration": 3.401,
+      "text": "habe ich euch entsprechend auch den Link"
+    },
+    {
+      "start": 870.16,
+      "duration": 3.0,
+      "text": "zu diesem Schrank eingefügt und äh da"
+    },
+    {
+      "start": 872.16,
+      "duration": 2.479,
+      "text": "kann das kann ich auf jeden Fall nur"
+    },
+    {
+      "start": 873.16,
+      "duration": 2.64,
+      "text": "empfehlen. Was ich nicht so gut finde,"
+    },
+    {
+      "start": 874.639,
+      "duration": 2.921,
+      "text": "das hat Unif wieder ein bisschen dran"
+    },
+    {
+      "start": 875.8,
+      "duration": 3.8,
+      "text": "gespart, ist hier diese Halterung, weil"
+    },
+    {
+      "start": 877.56,
+      "duration": 3.88,
+      "text": "bei dem Ultra z.B. ist die sogar noch"
+    },
+    {
+      "start": 879.6,
+      "duration": 3.039,
+      "text": "magnetisch. Das Gute ist, es ist alles"
+    },
+    {
+      "start": 881.44,
+      "duration": 2.6,
+      "text": "noch genormt. Das heißt, ich kann jetzt"
+    },
+    {
+      "start": 882.639,
+      "duration": 3.921,
+      "text": "einfach die magnetische Halterung vom"
+    },
+    {
+      "start": 884.04,
+      "duration": 4.719,
+      "text": "Ultra nehmen und die einfach hier an die"
+    },
+    {
+      "start": 886.56,
+      "duration": 3.719,
+      "text": "Device Bridge Switch anschließen. Hat"
+    },
+    {
+      "start": 888.759,
+      "duration": 3.961,
+      "text": "halt den Vorteil, ich kann das Ding halt"
+    },
+    {
+      "start": 890.279,
+      "duration": 4.441,
+      "text": "wirklich den Switch ganz einfach hier"
+    },
+    {
+      "start": 892.72,
+      "duration": 3.72,
+      "text": "dran bauen und dann hält er magnetisch,"
+    },
+    {
+      "start": 894.72,
+      "duration": 3.72,
+      "text": "dann rutscht da nichts weg und ich kann"
+    },
+    {
+      "start": 896.44,
+      "duration": 3.639,
+      "text": "den auch temporär mal rausnehmen. Das"
+    },
+    {
+      "start": 898.44,
+      "duration": 3.199,
+      "text": "hätte ich mir gewünscht, wenn Unify das"
+    },
+    {
+      "start": 900.079,
+      "duration": 3.161,
+      "text": "noch in dem Device Bridge Switch"
+    },
+    {
+      "start": 901.639,
+      "duration": 2.721,
+      "text": "integriert hätte, um genauso"
+    },
+    {
+      "start": 903.24,
+      "duration": 3.039,
+      "text": "Anwendungsfälle, wie ich sie euch jetzt"
+    },
+    {
+      "start": 904.36,
+      "duration": 3.159,
+      "text": "hier zeige, abdecken zu können. Kommen"
+    },
+    {
+      "start": 906.279,
+      "duration": 3.641,
+      "text": "wir jetzt abschließend noch zu meinem"
+    },
+    {
+      "start": 907.519,
+      "duration": 4.521,
+      "text": "persönlichen Fazit, zum Uni Device"
+    },
+    {
+      "start": 909.92,
+      "duration": 4.08,
+      "text": "Bridge Switch. Grundsätzlich muss ich"
+    },
+    {
+      "start": 912.04,
+      "duration": 3.919,
+      "text": "sagen, finde ich super, dass Unify hier"
+    },
+    {
+      "start": 914.0,
+      "duration": 4.079,
+      "text": "das Netzteil mitgeliefert hat und wir"
+    },
+    {
+      "start": 915.959,
+      "duration": 3.56,
+      "text": "nicht ein extra Netzteil kaufen müssen,"
+    },
+    {
+      "start": 918.079,
+      "duration": 3.481,
+      "text": "was die Kosten natürlich auf jeden Fall"
+    },
+    {
+      "start": 919.519,
+      "duration": 3.921,
+      "text": "in die Höhe treibt. Was ich gut finde"
+    },
+    {
+      "start": 921.56,
+      "duration": 4.16,
+      "text": "ist, dass mit dieser Device Bridge"
+    },
+    {
+      "start": 923.44,
+      "duration": 3.88,
+      "text": "Switch oder Device Bridge Serie an sich"
+    },
+    {
+      "start": 925.72,
+      "duration": 3.76,
+      "text": "man letztendlich eine dedizierte"
+    },
+    {
+      "start": 927.32,
+      "duration": 3.959,
+      "text": "Verbindung zwischen zwei Punkten hat,"
+    },
+    {
+      "start": 929.48,
+      "duration": 4.2,
+      "text": "sodass ich wirklich mein, ich sag mal,"
+    },
+    {
+      "start": 931.279,
+      "duration": 4.281,
+      "text": "mein Haus habe und meine Garage oder"
+    },
+    {
+      "start": 933.68,
+      "duration": 3.959,
+      "text": "mein Gartenhaus, wo ich dann"
+    },
+    {
+      "start": 935.56,
+      "duration": 3.56,
+      "text": "letztendlich Außenstandorte habe und da"
+    },
+    {
+      "start": 937.639,
+      "duration": 2.721,
+      "text": "dann einen zweiten Punkt habe, um die"
+    },
+    {
+      "start": 939.12,
+      "duration": 4.279,
+      "text": "Verbindung hinzubekommen, sodass ich"
+    },
+    {
+      "start": 940.36,
+      "duration": 4.599,
+      "text": "hier eine schöne WLANbrücke über 5 GHz"
+    },
+    {
+      "start": 943.399,
+      "duration": 2.68,
+      "text": "bauen kann, um mir dann dahinter"
+    },
+    {
+      "start": 944.959,
+      "duration": 3.44,
+      "text": "überlegen kann, ob ich dann an den"
+    },
+    {
+      "start": 946.079,
+      "duration": 4.161,
+      "text": "Switch keine Ahnung Apple TV anschließe"
+    },
+    {
+      "start": 948.399,
+      "duration": 3.601,
+      "text": "oder mein Batteriespeicher oder andere"
+    },
+    {
+      "start": 950.24,
+      "duration": 3.599,
+      "text": "Geräte brauchen oder wie jetzt in meinem"
+    },
+    {
+      "start": 952.0,
+      "duration": 3.8,
+      "text": "Fall z.B. einfach noch einen weiteren"
+    },
+    {
+      "start": 953.839,
+      "duration": 4.161,
+      "text": "Accesspoint, der für den Außenbereich"
+    },
+    {
+      "start": 955.8,
+      "duration": 3.719,
+      "text": "dann letztendlich das WLAN baut. Das ist"
+    },
+    {
+      "start": 958.0,
+      "duration": 3.759,
+      "text": "grundsätzlich so, dass man ja hier dann"
+    },
+    {
+      "start": 959.519,
+      "duration": 4.0,
+      "text": "5 GHz und 6 GHz in dem Switch verbaut"
+    },
+    {
+      "start": 961.759,
+      "duration": 3.2,
+      "text": "haben und das dann auch entsprechend"
+    },
+    {
+      "start": 963.519,
+      "duration": 3.76,
+      "text": "nutzen kann. Wir haben hier die neueste"
+    },
+    {
+      "start": 964.959,
+      "duration": 4.36,
+      "text": "WiFi Technologie, also WiFi 7, kann ich"
+    },
+    {
+      "start": 967.279,
+      "duration": 3.281,
+      "text": "hier natürlich dann entsprechend nutzen."
+    },
+    {
+      "start": 969.319,
+      "duration": 2.32,
+      "text": "Und Anwendungsfall, habe ich ja gerade"
+    },
+    {
+      "start": 970.56,
+      "duration": 2.56,
+      "text": "schon gesagt, sehe ich eigentlich"
+    },
+    {
+      "start": 971.639,
+      "duration": 3.12,
+      "text": "überall, wo man letztendlich ein"
+    },
+    {
+      "start": 973.12,
+      "duration": 3.56,
+      "text": "Außenstand dort auf seinem Grundstück"
+    },
+    {
+      "start": 974.759,
+      "duration": 4.121,
+      "text": "hat. Da kann man letztendlich dann eine"
+    },
+    {
+      "start": 976.68,
+      "duration": 3.48,
+      "text": "Funkverbindung hinbauen und hat dann vor"
+    },
+    {
+      "start": 978.88,
+      "duration": 3.6,
+      "text": "Ort wieder ein bisschen Netzwerkkabel,"
+    },
+    {
+      "start": 980.16,
+      "duration": 4.72,
+      "text": "um dann lokal da letztendlich die"
+    },
+    {
+      "start": 982.48,
+      "duration": 4.32,
+      "text": "Netzwerkverbindung herzustellen. Was ich"
+    },
+    {
+      "start": 984.88,
+      "duration": 4.04,
+      "text": "grundsätzlich ein bisschen schwierig"
+    },
+    {
+      "start": 986.8,
+      "duration": 4.08,
+      "text": "finde, ist zum einen der ist natürlich"
+    },
+    {
+      "start": 988.92,
+      "duration": 3.719,
+      "text": "jetzt auch nicht gerade kalt, also der"
+    },
+    {
+      "start": 990.88,
+      "duration": 3.0,
+      "text": "wird auch schon ordentlich warm, wenn"
+    },
+    {
+      "start": 992.639,
+      "duration": 3.041,
+      "text": "man die Hand drauf legt, dann wird auch"
+    },
+    {
+      "start": 993.88,
+      "duration": 2.959,
+      "text": "die Verbindungsqualität ein bisschen"
+    },
+    {
+      "start": 995.68,
+      "duration": 3.599,
+      "text": "geht ein bisschen nach unten, aber das"
+    },
+    {
+      "start": 996.839,
+      "duration": 4.201,
+      "text": "hat einfach, ich sag mal, die Gründe auf"
+    },
+    {
+      "start": 999.279,
+      "duration": 3.321,
+      "text": "dass man letztendlich da irgendwie ja"
+    },
+    {
+      "start": 1001.04,
+      "duration": 3.919,
+      "text": "mit seinem Körper ein gewisse gewisse"
+    },
+    {
+      "start": 1002.6,
+      "duration": 3.96,
+      "text": "Schimmung hat. Ähm und es ist so, dass"
+    },
+    {
+      "start": 1004.959,
+      "duration": 2.721,
+      "text": "er beim Starten ziemlich langsam ist."
+    },
+    {
+      "start": 1006.56,
+      "duration": 2.6,
+      "text": "Also ihr müsst dann schon ein bisschen"
+    },
+    {
+      "start": 1007.68,
+      "duration": 2.839,
+      "text": "Zeit anplanen, gerade die bis er"
+    },
+    {
+      "start": 1009.16,
+      "duration": 3.0,
+      "text": "hochgefahren ist, bis dann wirklich"
+    },
+    {
+      "start": 1010.519,
+      "duration": 3.361,
+      "text": "alles an Start ist. Das dauert immer ein"
+    },
+    {
+      "start": 1012.16,
+      "duration": 3.28,
+      "text": "bisschen, aber wenn er läuft, dann läuft"
+    },
+    {
+      "start": 1013.88,
+      "duration": 3.56,
+      "text": "er. Ich muss auch sagen, bisher mein"
+    },
+    {
+      "start": 1015.44,
+      "duration": 3.36,
+      "text": "anderer Switch, der draußen jetzt bei"
+    },
+    {
+      "start": 1017.44,
+      "duration": 3.28,
+      "text": "Wind und Wetter in diesem Schaltschrank"
+    },
+    {
+      "start": 1018.8,
+      "duration": 3.2,
+      "text": "hing, der Ultra, der hat auch wirklich"
+    },
+    {
+      "start": 1020.72,
+      "duration": 2.76,
+      "text": "sehr gute Dienste geleistet. Es gab"
+    },
+    {
+      "start": 1022.0,
+      "duration": 3.24,
+      "text": "keine Ausfälle, der ist auch nie zu heiß"
+    },
+    {
+      "start": 1023.48,
+      "duration": 3.319,
+      "text": "geworden. Also von daher passt das"
+    },
+    {
+      "start": 1025.24,
+      "duration": 3.4,
+      "text": "wirklich und da hat Unifire auf jeden"
+    },
+    {
+      "start": 1026.799,
+      "duration": 3.481,
+      "text": "Fall was Solides gebaut. Was man"
+    },
+    {
+      "start": 1028.64,
+      "duration": 3.319,
+      "text": "natürlich beachten muss, ist natürlich"
+    },
+    {
+      "start": 1030.28,
+      "duration": 3.919,
+      "text": "Punkto Stromverbrauch. Also der Switch"
+    },
+    {
+      "start": 1031.959,
+      "duration": 3.84,
+      "text": "hier braucht auf jeden Fall 25 Watt an"
+    },
+    {
+      "start": 1034.199,
+      "duration": 2.84,
+      "text": "Strom, was natürlich jetzt auch schon"
+    },
+    {
+      "start": 1035.799,
+      "duration": 2.88,
+      "text": "ordentlich ist. Und wenn man dann noch"
+    },
+    {
+      "start": 1037.039,
+      "duration": 3.241,
+      "text": "zusätzlich ein Access Point dran hängt,"
+    },
+    {
+      "start": 1038.679,
+      "duration": 3.52,
+      "text": "da muss man natürlich entscheiden, okay,"
+    },
+    {
+      "start": 1040.28,
+      "duration": 3.759,
+      "text": "will ich das wirklich der die dauerhaft"
+    },
+    {
+      "start": 1042.199,
+      "duration": 3.12,
+      "text": "diese, ich sag mal, 25 Watt zu haben"
+    },
+    {
+      "start": 1044.039,
+      "duration": 2.441,
+      "text": "oder vielleicht baut man sich hier und"
+    },
+    {
+      "start": 1045.319,
+      "duration": 2.64,
+      "text": "da auch einfach eine schaltbare"
+    },
+    {
+      "start": 1046.48,
+      "duration": 3.12,
+      "text": "Steckdose dran und sagt, okay, im"
+    },
+    {
+      "start": 1047.959,
+      "duration": 3.401,
+      "text": "Außenbereich brauche ich z.B. nachts"
+    },
+    {
+      "start": 1049.6,
+      "duration": 3.24,
+      "text": "jetzt keinen WLAN. Dann kann ich dann"
+    },
+    {
+      "start": 1051.36,
+      "duration": 2.72,
+      "text": "den Switch einfach komplett abschalten"
+    },
+    {
+      "start": 1052.84,
+      "duration": 2.8,
+      "text": "und da letztendlich dann alles"
+    },
+    {
+      "start": 1054.08,
+      "duration": 3.16,
+      "text": "deaktivieren. Das könnt ihr natürlich"
+    },
+    {
+      "start": 1055.64,
+      "duration": 2.8,
+      "text": "für euch selber entscheiden. Jetzt würde"
+    },
+    {
+      "start": 1057.24,
+      "duration": 3.6,
+      "text": "ich von dir gerne mal wissen, hast du"
+    },
+    {
+      "start": 1058.44,
+      "duration": 5.119,
+      "text": "schon irgendwelche Unify Device Bridge"
+    },
+    {
+      "start": 1060.84,
+      "duration": 4.199,
+      "text": "Switche oder den Pro oder den IoT am"
+    },
+    {
+      "start": 1063.559,
+      "duration": 2.761,
+      "text": "Start? Wie sind deine Erfahrung damit"
+    },
+    {
+      "start": 1065.039,
+      "duration": 2.601,
+      "text": "und was ich mich auf jeden Fall"
+    },
+    {
+      "start": 1066.32,
+      "duration": 3.4,
+      "text": "interessieren würde, bei welchen"
+    },
+    {
+      "start": 1067.64,
+      "duration": 4.12,
+      "text": "Einsatzzwecken oder für welche Szenario"
+    },
+    {
+      "start": 1069.72,
+      "duration": 3.56,
+      "text": "und Anwendung hast du diese Geräte schon"
+    },
+    {
+      "start": 1071.76,
+      "duration": 3.279,
+      "text": "im Einsatz? Schreibt gerne Kommentar"
+    },
+    {
+      "start": 1073.28,
+      "duration": 3.519,
+      "text": "unter das Video und ihr könnt natürlich"
+    },
+    {
+      "start": 1075.039,
+      "duration": 3.361,
+      "text": "auch gerne weitere Fragen stellen. Wenn"
+    },
+    {
+      "start": 1076.799,
+      "duration": 2.721,
+      "text": "euch da noch was unklar ist und sagt:"
+    },
+    {
+      "start": 1078.4,
+      "duration": 2.36,
+      "text": "\"Hey Jan, das habe ich noch nicht ganz"
+    },
+    {
+      "start": 1079.52,
+      "duration": 2.32,
+      "text": "verstanden.\" Dann auch gerne in die"
+    },
+    {
+      "start": 1080.76,
+      "duration": 2.919,
+      "text": "Kommentare und dann freue ich mich da"
+    },
+    {
+      "start": 1081.84,
+      "duration": 3.24,
+      "text": "auf eine regiskussion. Wenn du wissen"
+    },
+    {
+      "start": 1083.679,
+      "duration": 2.801,
+      "text": "möchtest, was abseits von diesem"
+    },
+    {
+      "start": 1085.08,
+      "duration": 2.76,
+      "text": "YouTube-Kanal in meinem Alltag so alles"
+    },
+    {
+      "start": 1086.48,
+      "duration": 3.72,
+      "text": "passiert, dann abonniere auch gerne"
+    },
+    {
+      "start": 1087.84,
+      "duration": 3.839,
+      "text": "meinen Instagramkanal. Da gibt's viele"
+    },
+    {
+      "start": 1090.2,
+      "duration": 3.24,
+      "text": "fleißige Themen, welche neue Produkte"
+    },
+    {
+      "start": 1091.679,
+      "duration": 3.601,
+      "text": "hier am Start sind, was ich hier auch so"
+    },
+    {
+      "start": 1093.44,
+      "duration": 2.92,
+      "text": "aus dem Alltag poste, wo ich auch jetzt"
+    },
+    {
+      "start": 1095.28,
+      "duration": 2.519,
+      "text": "gerade bei YouTube nicht so ein Platz"
+    },
+    {
+      "start": 1096.36,
+      "duration": 2.64,
+      "text": "für habe. Das könnt ihr da alles"
+    },
+    {
+      "start": 1097.799,
+      "duration": 2.641,
+      "text": "erfahren. Den Link zu meinem"
+    },
+    {
+      "start": 1099.0,
+      "duration": 3.24,
+      "text": "Instagramkanal findet ihr unten in der"
+    },
+    {
+      "start": 1100.44,
+      "duration": 4.2,
+      "text": "Videobeschreibung. Wenn euch das Video"
+    },
+    {
+      "start": 1102.24,
+      "duration": 3.84,
+      "text": "zum Uni Device Bridge Switch gefallen"
+    },
+    {
+      "start": 1104.64,
+      "duration": 2.64,
+      "text": "hat, würde ich mich mega freuen, wenn du"
+    },
+    {
+      "start": 1106.08,
+      "duration": 2.479,
+      "text": "einen Daumen hoch gibst, den Kanal"
+    },
+    {
+      "start": 1107.28,
+      "duration": 2.399,
+      "text": "abonnierst und natürlich die Glocke"
+    },
+    {
+      "start": 1108.559,
+      "duration": 2.441,
+      "text": "läutest, damit du zukünftig"
+    },
+    {
+      "start": 1109.679,
+      "duration": 2.921,
+      "text": "benachrichtigt wirst, sobald ich ein"
+    },
+    {
+      "start": 1111.0,
+      "duration": 3.24,
+      "text": "neues Video hochlade. Ich bedanke mich"
+    },
+    {
+      "start": 1112.6,
+      "duration": 5.0,
+      "text": "bei dir fürs Zuschauen und sage ciao bis"
+    },
+    {
+      "start": 1114.24,
+      "duration": 3.36,
+      "text": "zum nächsten Mal."
+    },
+    {
+      "start": 1125.44,
+      "duration": 3.0,
+      "text": "โ"
+    }
+  ]
+}

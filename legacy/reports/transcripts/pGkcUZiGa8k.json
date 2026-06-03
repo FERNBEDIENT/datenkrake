@@ -1,0 +1,2456 @@
+{
+  "video_id": "pGkcUZiGa8k",
+  "title": "UniFi InnerSpace Application | Create interactive building floor plans! | UniFi Portal App",
+  "url": "https://www.youtube.com/watch?v=pGkcUZiGa8k",
+  "upload_date": null,
+  "duration": 851.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hier seht ihr den Grundriss von unserem",
+      "start": 0.08,
+      "duration": 4.4
+    },
+    {
+      "text": "Büro erstellt mit der Innererspace App",
+      "start": 2.08,
+      "duration": 4.6
+    },
+    {
+      "text": "von Unify. Welche Möglichkeiten ich mit",
+      "start": 4.48,
+      "duration": 3.84
+    },
+    {
+      "text": "der Inerspace App habe und wie ich so",
+      "start": 6.68,
+      "duration": 3.24
+    },
+    {
+      "text": "einen coolen Grundriss selber erstellen",
+      "start": 8.32,
+      "duration": 2.96
+    },
+    {
+      "text": "kann. Genau das schauen wir uns an in",
+      "start": 9.92,
+      "duration": 2.67
+    },
+    {
+      "text": "diesem Video.",
+      "start": 11.28,
+      "duration": 6.91
+    },
+    {
+      "text": "[Musik]",
+      "start": 12.59,
+      "duration": 5.6
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 18.64,
+      "duration": 2.559
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 20.0,
+      "duration": 2.8
+    },
+    {
+      "text": "eingeschaltet hast. Heute geht es um das",
+      "start": 21.199,
+      "duration": 3.601
+    },
+    {
+      "text": "Thema Unify, genauer gesagt und eine",
+      "start": 22.8,
+      "duration": 3.6
+    },
+    {
+      "text": "Uniy App, die vielleicht der ein oder",
+      "start": 24.8,
+      "duration": 3.239
+    },
+    {
+      "text": "andere von euch noch nicht kennt. Die",
+      "start": 26.4,
+      "duration": 4.279
+    },
+    {
+      "text": "Rede ist von der UniFi Innererspace App.",
+      "start": 28.039,
+      "duration": 4.56
+    },
+    {
+      "text": "Das ist eine App, mit der kann ich quasi",
+      "start": 30.679,
+      "duration": 4.081
+    },
+    {
+      "text": "Grundrisse einscannen. Das ganze geht",
+      "start": 32.599,
+      "duration": 4.081
+    },
+    {
+      "text": "ganz einfach übers iPhone und wie das",
+      "start": 34.76,
+      "duration": 3.16
+    },
+    {
+      "text": "Ganze funktioniert, das habe ich euch",
+      "start": 36.68,
+      "duration": 3.16
+    },
+    {
+      "text": "jetzt mal praxis nah versucht an unserem",
+      "start": 37.92,
+      "duration": 3.76
+    },
+    {
+      "text": "Büro zu zeigen. Wir werden jetzt einmal",
+      "start": 39.84,
+      "duration": 4.08
+    },
+    {
+      "text": "zusammen das Büro einscannen, das Ganze",
+      "start": 41.68,
+      "duration": 4.039
+    },
+    {
+      "text": "einmal uns anschauen und danach direkt",
+      "start": 43.92,
+      "duration": 3.68
+    },
+    {
+      "text": "in die Innerspace App im Unify Gateway",
+      "start": 45.719,
+      "duration": 3.201
+    },
+    {
+      "text": "reinspringen und das Ganze mal angucken",
+      "start": 47.6,
+      "duration": 2.52
+    },
+    {
+      "text": "und ich würde sagen, los geht's. Wir",
+      "start": 48.92,
+      "duration": 2.799
+    },
+    {
+      "text": "befinden uns jetzt hier bei uns im Büro.",
+      "start": 50.12,
+      "duration": 2.68
+    },
+    {
+      "text": "Und wir starten jetzt mal so ein",
+      "start": 51.719,
+      "duration": 2.16
+    },
+    {
+      "text": "bisschen einen kleinen Rundgang. Wir",
+      "start": 52.8,
+      "duration": 2.48
+    },
+    {
+      "text": "scannen mal zusammen das BR ein, damit",
+      "start": 53.879,
+      "duration": 3.16
+    },
+    {
+      "text": "wir es später in der Innerspace App",
+      "start": 55.28,
+      "duration": 3.56
+    },
+    {
+      "text": "entsprechend sehen können. Dazu brauchen",
+      "start": 57.039,
+      "duration": 3.561
+    },
+    {
+      "text": "wir einfach ein Handy, am besten ein",
+      "start": 58.84,
+      "duration": 4.12
+    },
+    {
+      "text": "iPhone, wo ihr quasi die Portalapp von",
+      "start": 60.6,
+      "duration": 4.48
+    },
+    {
+      "text": "Unify runterladen könnt. Das ist eine",
+      "start": 62.96,
+      "duration": 3.56
+    },
+    {
+      "text": "ganz coole App, wo man viele Funktionen",
+      "start": 65.08,
+      "duration": 2.719
+    },
+    {
+      "text": "hat. Werde ich euch vielleicht auch noch",
+      "start": 66.52,
+      "duration": 3.36
+    },
+    {
+      "text": "mal extra Video vorstellen. Hier ist",
+      "start": 67.799,
+      "duration": 3.761
+    },
+    {
+      "text": "ganz wichtig, dass ihr auf jeden Fall",
+      "start": 69.88,
+      "duration": 3.64
+    },
+    {
+      "text": "ein iPhone nutzt, weil das aktuell nur",
+      "start": 71.56,
+      "duration": 4.32
+    },
+    {
+      "text": "für iOS funktioniert mit diesem 3DSAN.",
+      "start": 73.52,
+      "duration": 3.72
+    },
+    {
+      "text": "Bei Android weiß ich leider nicht, wann",
+      "start": 75.88,
+      "duration": 2.76
+    },
+    {
+      "text": "da was kommt, aber wenn da was kommen",
+      "start": 77.24,
+      "duration": 2.32
+    },
+    {
+      "text": "sollte, würde ich euch natürlich",
+      "start": 78.64,
+      "duration": 2.479
+    },
+    {
+      "text": "entsprechend informieren. Das erste, was",
+      "start": 79.56,
+      "duration": 3.4
+    },
+    {
+      "text": "wir machen müssen, ist quasi hier in der",
+      "start": 81.119,
+      "duration": 3.881
+    },
+    {
+      "text": "App 3D Scan auswählen. Dann haben wir",
+      "start": 82.96,
+      "duration": 3.799
+    },
+    {
+      "text": "hier die Auflüstung, bei welchen",
+      "start": 85.0,
+      "duration": 4.2
+    },
+    {
+      "text": "entsprechenden Gateways ich dann das",
+      "start": 86.759,
+      "duration": 3.481
+    },
+    {
+      "text": "anlegen will. Ich klicke jetzt hier",
+      "start": 89.2,
+      "duration": 3.0
+    },
+    {
+      "text": "unten einfach auf Create new floor plan",
+      "start": 90.24,
+      "duration": 3.36
+    },
+    {
+      "text": "und dann geht auch schon direkt die",
+      "start": 92.2,
+      "duration": 3.76
+    },
+    {
+      "text": "Kameraapp auf und kann quasi direkt",
+      "start": 93.6,
+      "duration": 3.64
+    },
+    {
+      "text": "loslegen. Wir sehen jetzt hier einmal so",
+      "start": 95.96,
+      "duration": 3.08
+    },
+    {
+      "text": "ein bisschen äh das Büro und ich klicke",
+      "start": 97.24,
+      "duration": 3.36
+    },
+    {
+      "text": "hier unten in der Mitte einmal auf Start",
+      "start": 99.04,
+      "duration": 3.6
+    },
+    {
+      "text": "Scan und dann sagt er, wir sollen oben",
+      "start": 100.6,
+      "duration": 3.96
+    },
+    {
+      "text": "anfangen und das Gerät so ein bisschen",
+      "start": 102.64,
+      "duration": 3.88
+    },
+    {
+      "text": "nach oben und unten bewegen. Sood dass",
+      "start": 104.56,
+      "duration": 3.44
+    },
+    {
+      "text": "man auch immer was sehen kann. Ich",
+      "start": 106.52,
+      "duration": 3.0
+    },
+    {
+      "text": "bewege das jetzt einmal und da zack",
+      "start": 108.0,
+      "duration": 3.28
+    },
+    {
+      "text": "sehen wir schon erkennt diese weißen",
+      "start": 109.52,
+      "duration": 3.44
+    },
+    {
+      "text": "Linien hier entsprechend auch schon im",
+      "start": 111.28,
+      "duration": 3.159
+    },
+    {
+      "text": "Raum und unten sehen wir immer schon,",
+      "start": 112.96,
+      "duration": 3.32
+    },
+    {
+      "text": "was er aktuell scan scannt. Und er",
+      "start": 114.439,
+      "duration": 3.801
+    },
+    {
+      "text": "kennt. Das coole hierbei ist, er kennt",
+      "start": 116.28,
+      "duration": 3.439
+    },
+    {
+      "text": "auch so Objekte, ne? Wir sehen jetzt da",
+      "start": 118.24,
+      "duration": 2.36
+    },
+    {
+      "text": "rechts in der Ecke unseren",
+      "start": 119.719,
+      "duration": 2.841
+    },
+    {
+      "text": "Netzwerkschrank oder hier entsprechend",
+      "start": 120.6,
+      "duration": 5.439
+    },
+    {
+      "text": "unseren äh unser unser TV äh oder auch",
+      "start": 122.56,
+      "duration": 5.08
+    },
+    {
+      "text": "da den Kühlschrank. Das erkennt ihr",
+      "start": 126.039,
+      "duration": 2.84
+    },
+    {
+      "text": "alles. Gibt dem ganzen ein bisschen",
+      "start": 127.64,
+      "duration": 2.8
+    },
+    {
+      "text": "Zeit. Das dauert immer ein 2 Sekunden,",
+      "start": 128.879,
+      "duration": 3.041
+    },
+    {
+      "text": "bis der so alle Elemente so ein bisschen",
+      "start": 130.44,
+      "duration": 3.04
+    },
+    {
+      "text": "erkannt hat. Das hilft euch natürlich",
+      "start": 131.92,
+      "duration": 3.44
+    },
+    {
+      "text": "dann auch hinterher in dem Floorplan.",
+      "start": 133.48,
+      "duration": 2.88
+    },
+    {
+      "text": "Äh, also nimmt euch da ruhig ein",
+      "start": 135.36,
+      "duration": 1.879
+    },
+    {
+      "text": "bisschen Zeit, das Ganze hier",
+      "start": 136.36,
+      "duration": 1.92
+    },
+    {
+      "text": "einzuscannen. Ich mache das jetzt",
+      "start": 137.239,
+      "duration": 3.161
+    },
+    {
+      "text": "erstmal so ein bisschen exemplarisch. Äh",
+      "start": 138.28,
+      "duration": 3.679
+    },
+    {
+      "text": "sowas wie Fenster erkennt ihr natürlich",
+      "start": 140.4,
+      "duration": 3.44
+    },
+    {
+      "text": "auch sofort. Da können wir einfach hier",
+      "start": 141.959,
+      "duration": 4.56
+    },
+    {
+      "text": "mal die Fenster einscannen. So. Zack.",
+      "start": 143.84,
+      "duration": 4.119
+    },
+    {
+      "text": "Dann hat er das schon erkennt. Und am",
+      "start": 146.519,
+      "duration": 2.841
+    },
+    {
+      "text": "besten immer einmal kurz noch mal",
+      "start": 147.959,
+      "duration": 3.241
+    },
+    {
+      "text": "gucken, ob ihr im gesamten Raum auch",
+      "start": 149.36,
+      "duration": 3.32
+    },
+    {
+      "text": "dann überall diese weißen Linien habt.",
+      "start": 151.2,
+      "duration": 2.759
+    },
+    {
+      "text": "Manchmal verschiebt sich das Ganze noch",
+      "start": 152.68,
+      "duration": 2.919
+    },
+    {
+      "text": "ein bisschen oder es dauert wie gesagt",
+      "start": 153.959,
+      "duration": 2.801
+    },
+    {
+      "text": "ein Z Sekunden. Wir gehen jetzt hier",
+      "start": 155.599,
+      "duration": 2.72
+    },
+    {
+      "text": "einfach mal weiter. Dann erkennt ihr",
+      "start": 156.76,
+      "duration": 3.68
+    },
+    {
+      "text": "natürlich auch unsere Traverse. Hier,",
+      "start": 158.319,
+      "duration": 3.801
+    },
+    {
+      "text": "unser kleines Studio für unseren anderen",
+      "start": 160.44,
+      "duration": 3.76
+    },
+    {
+      "text": "Kanal und auch die sowas wie die",
+      "start": 162.12,
+      "duration": 4.96
+    },
+    {
+      "text": "Barhocker oder der TV. Das wird dann",
+      "start": 164.2,
+      "duration": 3.959
+    },
+    {
+      "text": "auch gleich hoffentlich alles noch",
+      "start": 167.08,
+      "duration": 2.879
+    },
+    {
+      "text": "erkannt werden. Und wie gesagt, da unten",
+      "start": 168.159,
+      "duration": 4.561
+    },
+    {
+      "text": "ist das Ganze quasi dann soweit fertig.",
+      "start": 169.959,
+      "duration": 4.761
+    },
+    {
+      "text": "Haben wir hier auch die Tür, schließen",
+      "start": 172.72,
+      "duration": 3.92
+    },
+    {
+      "text": "die Wand hier noch einmal ab. Also, das",
+      "start": 174.72,
+      "duration": 3.92
+    },
+    {
+      "text": "klappt auch extrem gut und wir sehen",
+      "start": 176.64,
+      "duration": 4.08
+    },
+    {
+      "text": "auch hier z.B. auch durch den äh",
+      "start": 178.64,
+      "duration": 3.72
+    },
+    {
+      "text": "Vorhang, was ihr jetzt quasi dahinter",
+      "start": 180.72,
+      "duration": 3.079
+    },
+    {
+      "text": "erkannt hat, aber ihr erkennt unten auch",
+      "start": 182.36,
+      "duration": 3.599
+    },
+    {
+      "text": "noch in der App ganz einfach wie das",
+      "start": 183.799,
+      "duration": 3.8
+    },
+    {
+      "text": "ganze funktioniert. Da hinten seht ihr",
+      "start": 185.959,
+      "duration": 2.961
+    },
+    {
+      "text": "jetzt gerade den Flur. Ich drücke jetzt",
+      "start": 187.599,
+      "duration": 3.601
+    },
+    {
+      "text": "hier unten einmal auf Stopp. Ähm und",
+      "start": 188.92,
+      "duration": 4.08
+    },
+    {
+      "text": "dann haben wir quasi diesen Raum schon",
+      "start": 191.2,
+      "duration": 3.28
+    },
+    {
+      "text": "abgeschlossen. Und jetzt würde ich",
+      "start": 193.0,
+      "duration": 3.519
+    },
+    {
+      "text": "sagen, gehen wir einmal rüber zu uns ins",
+      "start": 194.48,
+      "duration": 3.24
+    },
+    {
+      "text": "Lager, weil den Raum müssen wir auch",
+      "start": 196.519,
+      "duration": 2.64
+    },
+    {
+      "text": "noch einscannen und dann sehen wir uns",
+      "start": 197.72,
+      "duration": 2.72
+    },
+    {
+      "text": "da gleich wieder. Wir stehen jetzt hier",
+      "start": 199.159,
+      "duration": 3.281
+    },
+    {
+      "text": "vom Lager und auch da gehe ich quasi",
+      "start": 200.44,
+      "duration": 3.28
+    },
+    {
+      "text": "unten wieder auf den Button mit",
+      "start": 202.44,
+      "duration": 2.92
+    },
+    {
+      "text": "Scanaserom und dann gehe ich hier einmal",
+      "start": 203.72,
+      "duration": 3.56
+    },
+    {
+      "text": "rein. Äh muss dann wieder einmal das",
+      "start": 205.36,
+      "duration": 4.32
+    },
+    {
+      "text": "ganze oben äh quasi und unten auf dem",
+      "start": 207.28,
+      "duration": 4.44
+    },
+    {
+      "text": "Boden zeigen. Und auch hier erkennt er",
+      "start": 209.68,
+      "duration": 5.119
+    },
+    {
+      "text": "in unserem kleinen äh kom feinen Lager",
+      "start": 211.72,
+      "duration": 4.599
+    },
+    {
+      "text": "auch die entsprechenden Linien, die",
+      "start": 214.799,
+      "duration": 3.72
+    },
+    {
+      "text": "Konturen äh die ganzen Regale, die hier",
+      "start": 216.319,
+      "duration": 4.521
+    },
+    {
+      "text": "alle stehen. Äh dann hinten noch unsere",
+      "start": 218.519,
+      "duration": 4.28
+    },
+    {
+      "text": "Getränkeecke. Äh und auch hier ist",
+      "start": 220.84,
+      "duration": 3.679
+    },
+    {
+      "text": "einmal alles quasi soweit erkannt. Jetzt",
+      "start": 222.799,
+      "duration": 3.201
+    },
+    {
+      "text": "müssen wir hier noch die Wand noch",
+      "start": 224.519,
+      "duration": 3.321
+    },
+    {
+      "text": "abschließen. Und wenn wir uns da jetzt",
+      "start": 226.0,
+      "duration": 3.84
+    },
+    {
+      "text": "so ein bisschen entsprechend im Kreis",
+      "start": 227.84,
+      "duration": 3.52
+    },
+    {
+      "text": "drehen, dann sehen wir hier haben wir",
+      "start": 229.84,
+      "duration": 3.28
+    },
+    {
+      "text": "jetzt den Raum soweit auch schon",
+      "start": 231.36,
+      "duration": 3.32
+    },
+    {
+      "text": "eingescannt.",
+      "start": 233.12,
+      "duration": 2.759
+    },
+    {
+      "text": "Manchmal ist es auch ganz hilfreich,",
+      "start": 234.68,
+      "duration": 2.119
+    },
+    {
+      "text": "wenn man einfach noch ein Stückchen",
+      "start": 235.879,
+      "duration": 3.041
+    },
+    {
+      "text": "zurückgeht. Dann sehen wir nämlich kann",
+      "start": 236.799,
+      "duration": 4.561
+    },
+    {
+      "text": "er auch dann die ganzen Boxen und auch",
+      "start": 238.92,
+      "duration": 3.959
+    },
+    {
+      "text": "Regale besser noch einscannen, dass man",
+      "start": 241.36,
+      "duration": 2.84
+    },
+    {
+      "text": "ihm noch so ein bisschen was gibt. Ich",
+      "start": 242.879,
+      "duration": 2.481
+    },
+    {
+      "text": "werde würde es mir hier wünschen, wenn",
+      "start": 244.2,
+      "duration": 4.239
+    },
+    {
+      "text": "man einfach auch z.B. die 0,5er Kamera",
+      "start": 245.36,
+      "duration": 4.799
+    },
+    {
+      "text": "von dem iPhone nutzen könnte, weil du da",
+      "start": 248.439,
+      "duration": 4.201
+    },
+    {
+      "text": "natürlich viel mehr die ganzen Sachen",
+      "start": 250.159,
+      "duration": 4.36
+    },
+    {
+      "text": "sehen kannst. So und damit haben wir",
+      "start": 252.64,
+      "duration": 2.879
+    },
+    {
+      "text": "jetzt eigentlich soweit hier alles",
+      "start": 254.519,
+      "duration": 2.481
+    },
+    {
+      "text": "abgeschlossen. Ist einfach alles",
+      "start": 255.519,
+      "duration": 3.201
+    },
+    {
+      "text": "eingescannt. Genau. Und dann klicke ich",
+      "start": 257.0,
+      "duration": 3.799
+    },
+    {
+      "text": "hier unten wieder auf diesen Button und",
+      "start": 258.72,
+      "duration": 3.96
+    },
+    {
+      "text": "dann ist das soweit fertig. Und ich",
+      "start": 260.799,
+      "duration": 3.001
+    },
+    {
+      "text": "könnte das jetzt so lange machen, bis",
+      "start": 262.68,
+      "duration": 3.48
+    },
+    {
+      "text": "ich quasi alle Räume fertig habe. Kann",
+      "start": 263.8,
+      "duration": 3.88
+    },
+    {
+      "text": "aber hier jetzt einfach auf Finish gehen",
+      "start": 266.16,
+      "duration": 3.72
+    },
+    {
+      "text": "und sag dann einfach finish. Und dann",
+      "start": 267.68,
+      "duration": 4.32
+    },
+    {
+      "text": "ist quasi der Florplan abgeschlossen.",
+      "start": 269.88,
+      "duration": 3.44
+    },
+    {
+      "text": "Dann könnte ich das jetzt quasi direkt",
+      "start": 272.0,
+      "duration": 3.12
+    },
+    {
+      "text": "zu einer Unify Konsole linken. Das",
+      "start": 273.32,
+      "duration": 3.719
+    },
+    {
+      "text": "heißt, ich gehe hier auf die Unify US",
+      "start": 275.12,
+      "duration": 4.799
+    },
+    {
+      "text": "consolist sagt dann welche welches",
+      "start": 277.039,
+      "duration": 4.561
+    },
+    {
+      "text": "Gateway ich haben will. Das wählen wir",
+      "start": 279.919,
+      "duration": 3.801
+    },
+    {
+      "text": "natürlich unser Büro hier aus. Dann sage",
+      "start": 281.6,
+      "duration": 4.36
+    },
+    {
+      "text": "ich hier Link floor Plan und dann wird",
+      "start": 283.72,
+      "duration": 3.759
+    },
+    {
+      "text": "das quasi automatisch mit dem Gateway",
+      "start": 285.96,
+      "duration": 2.64
+    },
+    {
+      "text": "verbunden und dann habt ihr am Ende",
+      "start": 287.479,
+      "duration": 2.881
+    },
+    {
+      "text": "eigentlich eine richtig coole Übersicht",
+      "start": 288.6,
+      "duration": 3.439
+    },
+    {
+      "text": "äh von den beiden Räumen. Man kann sich",
+      "start": 290.36,
+      "duration": 2.679
+    },
+    {
+      "text": "es hier auch noch mal schön anzeigen",
+      "start": 292.039,
+      "duration": 2.961
+    },
+    {
+      "text": "lassen, noch ein bisschen durchscrollen",
+      "start": 293.039,
+      "duration": 3.681
+    },
+    {
+      "text": "ähm und hat dann letztendlich so eine",
+      "start": 295.0,
+      "duration": 3.08
+    },
+    {
+      "text": "gute Übersicht und kann dann so mit",
+      "start": 296.72,
+      "duration": 2.88
+    },
+    {
+      "text": "seinem WLAN und mit seiner Planung",
+      "start": 298.08,
+      "duration": 2.88
+    },
+    {
+      "text": "weiterfahren. Schauen wir uns das Ganze",
+      "start": 299.6,
+      "duration": 3.879
+    },
+    {
+      "text": "jetzt mal in der Innerspace App an. Und",
+      "start": 300.96,
+      "duration": 3.76
+    },
+    {
+      "text": "wenn ihr die noch nicht installiert",
+      "start": 303.479,
+      "duration": 2.641
+    },
+    {
+      "text": "haben solltet, könnt ihr die einfach",
+      "start": 304.72,
+      "duration": 2.8
+    },
+    {
+      "text": "über ein Control Panel über un",
+      "start": 306.12,
+      "duration": 3.44
+    },
+    {
+      "text": "Applikationen hinzufügen und dann taucht",
+      "start": 307.52,
+      "duration": 3.84
+    },
+    {
+      "text": "hier unten dieser Button Innnerpace auf",
+      "start": 309.56,
+      "duration": 3.76
+    },
+    {
+      "text": "und dann landet ihr quasi in dieser",
+      "start": 311.36,
+      "duration": 3.679
+    },
+    {
+      "text": "Übersicht. Das coole hierbei ist, wir",
+      "start": 313.32,
+      "duration": 2.96
+    },
+    {
+      "text": "haben jetzt hier diesen Grundriss. Ich",
+      "start": 315.039,
+      "duration": 2.561
+    },
+    {
+      "text": "habe das Ganze jetzt noch mal neu",
+      "start": 316.28,
+      "duration": 3.199
+    },
+    {
+      "text": "eingescannt, damit man auch wirklich den",
+      "start": 317.6,
+      "duration": 3.56
+    },
+    {
+      "text": "Flur mit drauf hat, weil wir haben hier",
+      "start": 319.479,
+      "duration": 3.641
+    },
+    {
+      "text": "auf der linken Seite unser Büro und hier",
+      "start": 321.16,
+      "duration": 4.0
+    },
+    {
+      "text": "rechts ist das Lager und es gibt keine",
+      "start": 323.12,
+      "duration": 3.44
+    },
+    {
+      "text": "physische Verbindung zwischen diesen",
+      "start": 325.16,
+      "duration": 3.159
+    },
+    {
+      "text": "zwei Räumen, deswegen wir dann hier mit",
+      "start": 326.56,
+      "duration": 3.759
+    },
+    {
+      "text": "einer WLANbrücke arbeiten. Auch dazu",
+      "start": 328.319,
+      "duration": 3.081
+    },
+    {
+      "text": "habe ich mal ein Video gemacht, wie das",
+      "start": 330.319,
+      "duration": 2.521
+    },
+    {
+      "text": "Ganze funktioniert. Also sollte euch das",
+      "start": 331.4,
+      "duration": 2.96
+    },
+    {
+      "text": "interessieren, gerne mal in der",
+      "start": 332.84,
+      "duration": 2.639
+    },
+    {
+      "text": "Videobeschreibung schauen. Da habe ich",
+      "start": 334.36,
+      "duration": 2.76
+    },
+    {
+      "text": "das entsprechend dann abgelegt. So, wir",
+      "start": 335.479,
+      "duration": 2.84
+    },
+    {
+      "text": "haben jetzt hier diesen diesen",
+      "start": 337.12,
+      "duration": 2.799
+    },
+    {
+      "text": "Grundriss, den habe ich, wie gesagt, nur",
+      "start": 338.319,
+      "duration": 3.681
+    },
+    {
+      "text": "mit meinem iPhone komplett eingescannt.",
+      "start": 339.919,
+      "duration": 3.761
+    },
+    {
+      "text": "Das coole ist hierbei, man kann sogar",
+      "start": 342.0,
+      "duration": 3.28
+    },
+    {
+      "text": "auch sehen, wie groß hier die einzelnen",
+      "start": 343.68,
+      "duration": 4.68
+    },
+    {
+      "text": "Wände sind, 4,8 m s, dass man auch",
+      "start": 345.28,
+      "duration": 4.4
+    },
+    {
+      "text": "wirklich mal so ein bisschen ein Gefühl",
+      "start": 348.36,
+      "duration": 3.119
+    },
+    {
+      "text": "dafür kriegt, wie",
+      "start": 349.68,
+      "duration": 4.04
+    },
+    {
+      "text": "wie groß ist der Raum wirklich und dass",
+      "start": 351.479,
+      "duration": 4.56
+    },
+    {
+      "text": "die später angezeigten",
+      "start": 353.72,
+      "duration": 4.479
+    },
+    {
+      "text": "Abdeckungsdaten vom von der Signalstärke",
+      "start": 356.039,
+      "duration": 3.88
+    },
+    {
+      "text": "auch wirklich realistisch sind. Was ich",
+      "start": 358.199,
+      "duration": 3.201
+    },
+    {
+      "text": "persönlich bei dieser bei dieser",
+      "start": 359.919,
+      "duration": 3.12
+    },
+    {
+      "text": "Innererspace App wirklich am coolsten",
+      "start": 361.4,
+      "duration": 3.16
+    },
+    {
+      "text": "finde, ist, wenn ich hier auf 3D",
+      "start": 363.039,
+      "duration": 3.16
+    },
+    {
+      "text": "wechsle, haben wir einfach einen",
+      "start": 364.56,
+      "duration": 4.32
+    },
+    {
+      "text": "kompletten 3D Grundriss von unserem",
+      "start": 366.199,
+      "duration": 5.0
+    },
+    {
+      "text": "Gebäude bzw. von unserem Büro. Und wenn",
+      "start": 368.88,
+      "duration": 3.319
+    },
+    {
+      "text": "man hier mal so ein bisschen näher",
+      "start": 371.199,
+      "duration": 3.28
+    },
+    {
+      "text": "ranzoomt, sieht man hier z.B. auch, wenn",
+      "start": 372.199,
+      "duration": 5.28
+    },
+    {
+      "text": "ich jetzt mal hier auf unser Lager gehe,",
+      "start": 374.479,
+      "duration": 4.321
+    },
+    {
+      "text": "sieht man hier auch wirklich, der hat",
+      "start": 377.479,
+      "duration": 2.401
+    },
+    {
+      "text": "dann auch wirklich erkannt, dass da",
+      "start": 378.8,
+      "duration": 2.519
+    },
+    {
+      "text": "hinten z.B. Schüel stehen, dass hier",
+      "start": 379.88,
+      "duration": 3.599
+    },
+    {
+      "text": "einen Regal steht. Äh hier vorne steht",
+      "start": 381.319,
+      "duration": 3.72
+    },
+    {
+      "text": "noch ein Schreibtisch oder wir sehen es",
+      "start": 383.479,
+      "duration": 3.401
+    },
+    {
+      "text": "auch z. z.B. hinten bei uns im Roh, da",
+      "start": 385.039,
+      "duration": 3.16
+    },
+    {
+      "text": "hat er den Netzwerkschrank erkannt, die",
+      "start": 386.88,
+      "duration": 2.84
+    },
+    {
+      "text": "Schreibtische mit den beiden Stühlen.",
+      "start": 388.199,
+      "duration": 3.321
+    },
+    {
+      "text": "Also, das ist schon echt richtig cool",
+      "start": 389.72,
+      "duration": 3.44
+    },
+    {
+      "text": "und klar, so Sachen wie Fenster und so",
+      "start": 391.52,
+      "duration": 2.88
+    },
+    {
+      "text": "werden dann da auch erkannt. Das",
+      "start": 393.16,
+      "duration": 3.24
+    },
+    {
+      "text": "funktioniert mal weniger gut, mal",
+      "start": 394.4,
+      "duration": 4.079
+    },
+    {
+      "text": "besser. Ähm hier in der an der Wand z.B.",
+      "start": 396.4,
+      "duration": 3.76
+    },
+    {
+      "text": "ist gar kein Fenster. Da ist es",
+      "start": 398.479,
+      "duration": 2.72
+    },
+    {
+      "text": "wahrscheinlich einfach, weil wir da",
+      "start": 400.16,
+      "duration": 2.92
+    },
+    {
+      "text": "unseren Greencreen hängen hatten,",
+      "start": 401.199,
+      "duration": 3.12
+    },
+    {
+      "text": "deswegen hat er wahrscheinlich das da",
+      "start": 403.08,
+      "duration": 2.72
+    },
+    {
+      "text": "erkannt. Ähm, aber das muss ich sagen,",
+      "start": 404.319,
+      "duration": 2.961
+    },
+    {
+      "text": "ist schon erstmal eine eine coole",
+      "start": 405.8,
+      "duration": 2.92
+    },
+    {
+      "text": "Ansicht. Wir wechseln jetzt noch einmal",
+      "start": 407.28,
+      "duration": 3.359
+    },
+    {
+      "text": "zurück in die 2D-Ansicht, weil ich kann",
+      "start": 408.72,
+      "duration": 3.759
+    },
+    {
+      "text": "jetzt nicht nur wie beim Design Center",
+      "start": 410.639,
+      "duration": 3.721
+    },
+    {
+      "text": "ein Grundriss planen, sondern ich kann",
+      "start": 412.479,
+      "duration": 4.201
+    },
+    {
+      "text": "auch aktiv meine Geräte jetzt in diese",
+      "start": 414.36,
+      "duration": 3.76
+    },
+    {
+      "text": "diesen Grundriss einzeichnen. Das heißt,",
+      "start": 416.68,
+      "duration": 2.799
+    },
+    {
+      "text": "wenn ich jetzt hier z.B. wir mal unseren",
+      "start": 418.12,
+      "duration": 2.799
+    },
+    {
+      "text": "Switch mit einzeiche, der liegt hier",
+      "start": 419.479,
+      "duration": 3.081
+    },
+    {
+      "text": "unten im Schrank, dann kann ich die",
+      "start": 420.919,
+      "duration": 3.72
+    },
+    {
+      "text": "quasi zuordnen, genauso wie dieses UPS",
+      "start": 422.56,
+      "duration": 4.16
+    },
+    {
+      "text": "RPS, was ja letztendlich die äh",
+      "start": 424.639,
+      "duration": 4.721
+    },
+    {
+      "text": "Redundanz für das Thema ähm für das",
+      "start": 426.72,
+      "duration": 5.159
+    },
+    {
+      "text": "Thema Netz Netzteil ist beim beim äh",
+      "start": 429.36,
+      "duration": 4.16
+    },
+    {
+      "text": "beim beim Schrank. Und das kann ich",
+      "start": 431.879,
+      "duration": 3.6
+    },
+    {
+      "text": "alles zuordnen. Wo es natürlich jetzt",
+      "start": 433.52,
+      "duration": 3.84
+    },
+    {
+      "text": "richtig spannend wird, ist bei dem Thema",
+      "start": 435.479,
+      "duration": 3.201
+    },
+    {
+      "text": "Access Points. So und jetzt kann ich",
+      "start": 437.36,
+      "duration": 3.04
+    },
+    {
+      "text": "hier meine Access Points auswählen. Wir",
+      "start": 438.68,
+      "duration": 3.72
+    },
+    {
+      "text": "haben z.B. jetzt hier den U7 Pro Max.",
+      "start": 440.4,
+      "duration": 3.96
+    },
+    {
+      "text": "Den kann ich jetzt hier einfach mittig",
+      "start": 442.4,
+      "duration": 3.359
+    },
+    {
+      "text": "ins Bruch hängen und wir sehen jetzt",
+      "start": 444.36,
+      "duration": 3.0
+    },
+    {
+      "text": "schon hier, er zeigt mir wirklich auch",
+      "start": 445.759,
+      "duration": 3.88
+    },
+    {
+      "text": "aus in Echtzeit jetzt die einzelnen ähm",
+      "start": 447.36,
+      "duration": 4.399
+    },
+    {
+      "text": "Channels der einzelnen WLANfrequenzen",
+      "start": 449.639,
+      "duration": 4.4
+    },
+    {
+      "text": "an. Also wir hier z.B. bei Channel 6 und",
+      "start": 451.759,
+      "duration": 3.921
+    },
+    {
+      "text": "sagt zeigt mir auch, wie die Utilization",
+      "start": 454.039,
+      "duration": 3.961
+    },
+    {
+      "text": "Rate ist, also wie ausgelastet wirklich",
+      "start": 455.68,
+      "duration": 4.799
+    },
+    {
+      "text": "dieser einzelne Channel ist. Das sehe",
+      "start": 458.0,
+      "duration": 4.08
+    },
+    {
+      "text": "ich jetzt hier quasi in Echtzeit und das",
+      "start": 460.479,
+      "duration": 3.201
+    },
+    {
+      "text": "natürlich eine coole Sache. Man kann",
+      "start": 462.08,
+      "duration": 2.559
+    },
+    {
+      "text": "jetzt hier auch noch mal auf den",
+      "start": 463.68,
+      "duration": 2.519
+    },
+    {
+      "text": "Accesspoint drauf klicken und sagen:",
+      "start": 464.639,
+      "duration": 3.881
+    },
+    {
+      "text": "\"Okay, äh ich will z.B. zu Wallmount",
+      "start": 466.199,
+      "duration": 3.68
+    },
+    {
+      "text": "switchen. Das heißt, wenn man den an der",
+      "start": 468.52,
+      "duration": 4.04
+    },
+    {
+      "text": "Wand äh montiert, kann man das umändern",
+      "start": 469.879,
+      "duration": 4.201
+    },
+    {
+      "text": "oder jetzt in diesem Fall ist ja ist er",
+      "start": 472.56,
+      "duration": 3.039
+    },
+    {
+      "text": "ja an der Decker befestigt. Das heißt,",
+      "start": 474.08,
+      "duration": 3.079
+    },
+    {
+      "text": "ich habe den hier mittig im Raum",
+      "start": 475.599,
+      "duration": 3.32
+    },
+    {
+      "text": "platziert und wir sehen jetzt hier schon",
+      "start": 477.159,
+      "duration": 4.241
+    },
+    {
+      "text": "ganz genau, wie letztendlich die",
+      "start": 478.919,
+      "duration": 4.601
+    },
+    {
+      "text": "Abdeckung des Ganzen ist. Und wenn ich",
+      "start": 481.4,
+      "duration": 3.519
+    },
+    {
+      "text": "das Ganze jetzt auch noch mal mit dem U6",
+      "start": 483.52,
+      "duration": 2.84
+    },
+    {
+      "text": "Pro mache, dann klicke ich hier hinten",
+      "start": 484.919,
+      "duration": 3.201
+    },
+    {
+      "text": "einmal drauf, dann ist der dazu ist ein",
+      "start": 486.36,
+      "duration": 3.44
+    },
+    {
+      "text": "bisschen mehr an der Tür. Ähm und dann",
+      "start": 488.12,
+      "duration": 3.359
+    },
+    {
+      "text": "ist das quasi hier schon so festgelegt",
+      "start": 489.8,
+      "duration": 3.399
+    },
+    {
+      "text": "und ich kann mir dann jetzt hier 2,4",
+      "start": 491.479,
+      "duration": 5.041
+    },
+    {
+      "text": "GHz, 5 GHz und 6 GHz anzeigen und sehe",
+      "start": 493.199,
+      "duration": 4.72
+    },
+    {
+      "text": "dann auch ganz genau, okay, wo habe ich",
+      "start": 496.52,
+      "duration": 2.76
+    },
+    {
+      "text": "jetzt hier z.B. Lücken? Hier sehen wir",
+      "start": 497.919,
+      "duration": 3.68
+    },
+    {
+      "text": "z.B. da in dem Flur ist es ein bisschen",
+      "start": 499.28,
+      "duration": 3.56
+    },
+    {
+      "text": "ein bisschen Mau. Ich kann aber so viel",
+      "start": 501.599,
+      "duration": 2.72
+    },
+    {
+      "text": "sagen, die Verbindung zwischen dem U7",
+      "start": 502.84,
+      "duration": 4.039
+    },
+    {
+      "text": "Pro Max und dem U6 Pro funktioniert auf",
+      "start": 504.319,
+      "duration": 3.6
+    },
+    {
+      "text": "jeden Fall. Da ist auch eine",
+      "start": 506.879,
+      "duration": 2.88
+    },
+    {
+      "text": "Datenverbindung hergestellt. Und wenn",
+      "start": 507.919,
+      "duration": 3.68
+    },
+    {
+      "text": "ich jetzt z.B. auf 3D wechsel, habe ich",
+      "start": 509.759,
+      "duration": 3.321
+    },
+    {
+      "text": "hier auch noch mal das Ganze wirklich",
+      "start": 511.599,
+      "duration": 4.36
+    },
+    {
+      "text": "richtig schön als 3D Ansicht am Start.",
+      "start": 513.08,
+      "duration": 4.199
+    },
+    {
+      "text": "kann mir das Ganze dann entsprechend",
+      "start": 515.959,
+      "duration": 3.281
+    },
+    {
+      "text": "anzeigen lassen und hab wirklich eine",
+      "start": 517.279,
+      "duration": 3.521
+    },
+    {
+      "text": "richtig coole Visualisierung, wie ich",
+      "start": 519.24,
+      "duration": 3.0
+    },
+    {
+      "text": "finde. Wir können uns natürlich hier",
+      "start": 520.8,
+      "duration": 2.4
+    },
+    {
+      "text": "jetzt auch noch bei den Einstellungen",
+      "start": 522.24,
+      "duration": 2.56
+    },
+    {
+      "text": "bisschen durch äh klicken und auch",
+      "start": 523.2,
+      "duration": 2.84
+    },
+    {
+      "text": "sagen, okay, ich will, dass die Wände",
+      "start": 524.8,
+      "duration": 3.2
+    },
+    {
+      "text": "z.B. weg sind. Äh kann mir natürlich",
+      "start": 526.04,
+      "duration": 3.52
+    },
+    {
+      "text": "auch noch anzeigen, dass die die Möbel",
+      "start": 528.0,
+      "duration": 3.2
+    },
+    {
+      "text": "weggemacht werden. Also, das kann man",
+      "start": 529.56,
+      "duration": 3.68
+    },
+    {
+      "text": "sich wirklich sehr sehr cool einstellen",
+      "start": 531.2,
+      "duration": 3.68
+    },
+    {
+      "text": "an der Stelle und das könnt ihr euch",
+      "start": 533.24,
+      "duration": 3.159
+    },
+    {
+      "text": "dann überlegen, wie das für euch am",
+      "start": 534.88,
+      "duration": 3.04
+    },
+    {
+      "text": "besten passt. Ähm, also da gibt's",
+      "start": 536.399,
+      "duration": 3.12
+    },
+    {
+      "text": "wirklich ganz ganz viele Möglichkeiten,",
+      "start": 537.92,
+      "duration": 3.84
+    },
+    {
+      "text": "die ich hier konfigurieren kann. Ähm ja",
+      "start": 539.519,
+      "duration": 4.161
+    },
+    {
+      "text": "und das ist wirklich ein cooles Feature,",
+      "start": 541.76,
+      "duration": 4.04
+    },
+    {
+      "text": "wo ich sage, das kann man sehr gut äh",
+      "start": 543.68,
+      "duration": 3.599
+    },
+    {
+      "text": "nutzen, um letztendlich auch seine",
+      "start": 545.8,
+      "duration": 3.0
+    },
+    {
+      "text": "WLANPung oder auch seinen aktuellen",
+      "start": 547.279,
+      "duration": 3.401
+    },
+    {
+      "text": "Istzustand sehr gut zu erfassen. Was",
+      "start": 548.8,
+      "duration": 3.36
+    },
+    {
+      "text": "jetzt noch interessant ist für alle",
+      "start": 550.68,
+      "duration": 3.839
+    },
+    {
+      "text": "Leute von euch, die z.B. auch Unify",
+      "start": 552.16,
+      "duration": 4.04
+    },
+    {
+      "text": "Kameras haben und sagen, okay, ich habe",
+      "start": 554.519,
+      "duration": 3.161
+    },
+    {
+      "text": "jetzt auch meine Kameras, kann ich die",
+      "start": 556.2,
+      "duration": 3.12
+    },
+    {
+      "text": "denn auch platzieren? Und ja, das ist",
+      "start": 557.68,
+      "duration": 2.76
+    },
+    {
+      "text": "möglich. Das schauen wir uns jetzt auch",
+      "start": 559.32,
+      "duration": 2.48
+    },
+    {
+      "text": "einmal ganz genau an. Wir haben ja hier",
+      "start": 560.44,
+      "duration": 2.76
+    },
+    {
+      "text": "jetzt die Access Points platziert und",
+      "start": 561.8,
+      "duration": 2.96
+    },
+    {
+      "text": "ich kann jetzt hier über diese",
+      "start": 563.2,
+      "duration": 3.36
+    },
+    {
+      "text": "Schieberegler auch hier oben sagen Show",
+      "start": 564.76,
+      "duration": 4.079
+    },
+    {
+      "text": "devices und kann dann hier meine Kameras",
+      "start": 566.56,
+      "duration": 4.399
+    },
+    {
+      "text": "sogar aktivieren und auch diese Kameras",
+      "start": 568.839,
+      "duration": 4.921
+    },
+    {
+      "text": "kann ich jetzt hier z.B. äh in mein äh",
+      "start": 570.959,
+      "duration": 5.161
+    },
+    {
+      "text": "mein Grundriss mit einzeichnen. Und wir",
+      "start": 573.76,
+      "duration": 3.4
+    },
+    {
+      "text": "sehen auch hier, es wird auch immer",
+      "start": 576.12,
+      "duration": 2.52
+    },
+    {
+      "text": "aktuell ein Livebild angezeigt. Also,",
+      "start": 577.16,
+      "duration": 2.96
+    },
+    {
+      "text": "wenn ich jetzt hier z.B. mal auf Eingang",
+      "start": 578.64,
+      "duration": 3.439
+    },
+    {
+      "text": "Büro klicke, kann ich die jetzt hier",
+      "start": 580.12,
+      "duration": 3.32
+    },
+    {
+      "text": "ganz einfach platzieren. Ich mache das",
+      "start": 582.079,
+      "duration": 2.241
+    },
+    {
+      "text": "Ganze noch mal ein bisschen größer,",
+      "start": 583.44,
+      "duration": 2.399
+    },
+    {
+      "text": "damit ihr ein bisschen besser was seht.",
+      "start": 584.32,
+      "duration": 2.639
+    },
+    {
+      "text": "Schieben wir uns das Ganze mal hier so",
+      "start": 585.839,
+      "duration": 2.24
+    },
+    {
+      "text": "ein bisschen zurecht. So, dann haben wir",
+      "start": 586.959,
+      "duration": 2.32
+    },
+    {
+      "text": "jetzt hier eine Kamera z.B. Spiel",
+      "start": 588.079,
+      "duration": 2.721
+    },
+    {
+      "text": "hängen, die kann ich anklicken und dann",
+      "start": 589.279,
+      "duration": 3.161
+    },
+    {
+      "text": "sehen wir hier auch schon äh kann ich",
+      "start": 590.8,
+      "duration": 3.08
+    },
+    {
+      "text": "den Bereich auch definieren. Also ich",
+      "start": 592.44,
+      "duration": 2.92
+    },
+    {
+      "text": "kann sagen, okay, wie weit ist die jetzt",
+      "start": 593.88,
+      "duration": 2.84
+    },
+    {
+      "text": "da entfernt? Klick da einmal drauf und",
+      "start": 595.36,
+      "duration": 3.039
+    },
+    {
+      "text": "kann dann hier wirklich das Ganze auch",
+      "start": 596.72,
+      "duration": 3.6
+    },
+    {
+      "text": "so einstellen, welchen Bereich decke ich",
+      "start": 598.399,
+      "duration": 3.281
+    },
+    {
+      "text": "ab und ich würde mal so behaupten, dass",
+      "start": 600.32,
+      "duration": 3.04
+    },
+    {
+      "text": "wir ungefähr diesen Bereich abdecken und",
+      "start": 601.68,
+      "duration": 3.32
+    },
+    {
+      "text": "dann sehen wir schon, welchen welcher",
+      "start": 603.36,
+      "duration": 3.36
+    },
+    {
+      "text": "welcher welchen Raum wird oder welche",
+      "start": 605.0,
+      "duration": 3.04
+    },
+    {
+      "text": "welche Fläche wird dann wirklich",
+      "start": 606.72,
+      "duration": 2.72
+    },
+    {
+      "text": "erfasst. Wir können aber zusätzlich hier",
+      "start": 608.04,
+      "duration": 2.919
+    },
+    {
+      "text": "auch noch mal auf das Eigen klicken. Da",
+      "start": 609.44,
+      "duration": 2.6
+    },
+    {
+      "text": "steht dann nämlich drauf, dass wir das",
+      "start": 610.959,
+      "duration": 2.401
+    },
+    {
+      "text": "Ganze noch kalibrieren müssen. Wenn wir",
+      "start": 612.04,
+      "duration": 2.72
+    },
+    {
+      "text": "dann hier auf Calibrate klicken, haben",
+      "start": 613.36,
+      "duration": 3.32
+    },
+    {
+      "text": "wir dann hier letztendlich das aktuelle",
+      "start": 614.76,
+      "duration": 3.8
+    },
+    {
+      "text": "Videobild, den Video und sehen ja hier",
+      "start": 616.68,
+      "duration": 4.64
+    },
+    {
+      "text": "oben so Zahlen 1 2 3 4 und dann können",
+      "start": 618.56,
+      "duration": 5.719
+    },
+    {
+      "text": "wir hier z.B. auch ins reingucken und",
+      "start": 621.32,
+      "duration": 4.28
+    },
+    {
+      "text": "dann sehen wir hier auch z.B. auf der",
+      "start": 624.279,
+      "duration": 3.641
+    },
+    {
+      "text": "Karte unten, wo aktuell sich das Ganze",
+      "start": 625.6,
+      "duration": 4.04
+    },
+    {
+      "text": "befindet. Was wir jetzt natürlich machen",
+      "start": 627.92,
+      "duration": 3.159
+    },
+    {
+      "text": "müssen, ist das Ganze noch einmal",
+      "start": 629.64,
+      "duration": 3.4
+    },
+    {
+      "text": "konfigurieren. Das heißt, wir schieben",
+      "start": 631.079,
+      "duration": 3.281
+    },
+    {
+      "text": "jetzt mal diese einzelnen Punkte in die",
+      "start": 633.04,
+      "duration": 3.359
+    },
+    {
+      "text": "Ecken, wo sie hin sollen. Also z.B. Vier",
+      "start": 634.36,
+      "duration": 3.719
+    },
+    {
+      "text": "ist hier ganz unten. Das passt auch an",
+      "start": 636.399,
+      "duration": 4.44
+    },
+    {
+      "text": "der Stelle. Äh 3 wäre quasi dann hier",
+      "start": 638.079,
+      "duration": 4.56
+    },
+    {
+      "text": "eher bei Punkt 3. Also schieben wir das",
+      "start": 640.839,
+      "duration": 3.081
+    },
+    {
+      "text": "Ganze mal bis hierhin. Wenn ich jetzt",
+      "start": 642.639,
+      "duration": 3.0
+    },
+    {
+      "text": "hier hingehe, sehen wir alles klar, da",
+      "start": 643.92,
+      "duration": 3.68
+    },
+    {
+      "text": "ist so ein Sideboard von uns. Ähm die",
+      "start": 645.639,
+      "duration": 4.281
+    },
+    {
+      "text": "zwei ist quasi ganz hinten in der Ecke.",
+      "start": 647.6,
+      "duration": 3.84
+    },
+    {
+      "text": "Also, wenn ich da jetzt so bin, dann",
+      "start": 649.92,
+      "duration": 3.2
+    },
+    {
+      "text": "kommen wir da ungefähr hin. Und als",
+      "start": 651.44,
+      "duration": 3.16
+    },
+    {
+      "text": "letztes haben wir dann noch den ersten",
+      "start": 653.12,
+      "duration": 2.519
+    },
+    {
+      "text": "Punkt. Da muss ich mal ein bisschen",
+      "start": 654.6,
+      "duration": 2.28
+    },
+    {
+      "text": "rauszoomen, weil das mal ein bisschen",
+      "start": 655.639,
+      "duration": 2.401
+    },
+    {
+      "text": "schwierig ist, das hier zu",
+      "start": 656.88,
+      "duration": 2.92
+    },
+    {
+      "text": "hinzubekommen. Das will er noch nicht so",
+      "start": 658.04,
+      "duration": 2.919
+    },
+    {
+      "text": "ganz. Dann müssen wir mal gucken, dass",
+      "start": 659.8,
+      "duration": 3.039
+    },
+    {
+      "text": "wir da bisschen nach oben fahren. So",
+      "start": 660.959,
+      "duration": 3.56
+    },
+    {
+      "text": "genau. Und dann schiebe ich die eins",
+      "start": 662.839,
+      "duration": 3.201
+    },
+    {
+      "text": "letztendlich hier oben in die Ecke und",
+      "start": 664.519,
+      "duration": 2.721
+    },
+    {
+      "text": "wenn dann sehe ich hier, wenn ich da",
+      "start": 666.04,
+      "duration": 3.0
+    },
+    {
+      "text": "bin, ist der genau da hinten. Also das",
+      "start": 667.24,
+      "duration": 3.0
+    },
+    {
+      "text": "passt auch soweit. Dann klicke ich hier",
+      "start": 669.04,
+      "duration": 2.56
+    },
+    {
+      "text": "auf dann und dann habe ich hier wirklich",
+      "start": 670.24,
+      "duration": 3.039
+    },
+    {
+      "text": "dann auch die Möglichkeit, mir das Ganze",
+      "start": 671.6,
+      "duration": 4.08
+    },
+    {
+      "text": "entsprechend anzuzeigen und kann z.B.",
+      "start": 673.279,
+      "duration": 4.0
+    },
+    {
+      "text": "das ausstellen und habe dann hier die",
+      "start": 675.68,
+      "duration": 3.32
+    },
+    {
+      "text": "Möglichkeit diesen Bereich zu erfassen.",
+      "start": 677.279,
+      "duration": 3.24
+    },
+    {
+      "text": "Und da muss ich sagen, das natürlich",
+      "start": 679.0,
+      "duration": 3.519
+    },
+    {
+      "text": "jetzt auch richtig richtig cool und dass",
+      "start": 680.519,
+      "duration": 3.961
+    },
+    {
+      "text": "man dann hier auf diesem Plan dann auch",
+      "start": 682.519,
+      "duration": 3.361
+    },
+    {
+      "text": "letztendlich die Kameras einzeichnen",
+      "start": 684.48,
+      "duration": 3.08
+    },
+    {
+      "text": "kann und ganz genau weiß, okay, wo",
+      "start": 685.88,
+      "duration": 3.199
+    },
+    {
+      "text": "welchen Bereich erfasse ich jetzt hier,",
+      "start": 687.56,
+      "duration": 3.399
+    },
+    {
+      "text": "wo habe ich z.B. Lücken. Äh das kann man",
+      "start": 689.079,
+      "duration": 3.56
+    },
+    {
+      "text": "natürlich dann hier auch wunderbar mit",
+      "start": 690.959,
+      "duration": 3.081
+    },
+    {
+      "text": "realisieren. Ich muss sagen, ich bin",
+      "start": 692.639,
+      "duration": 3.481
+    },
+    {
+      "text": "echt begeistert von der Uniyerspace App",
+      "start": 694.04,
+      "duration": 3.359
+    },
+    {
+      "text": "und wusste gar nicht, dass man da so",
+      "start": 696.12,
+      "duration": 2.719
+    },
+    {
+      "text": "viele Möglichkeiten hab. Also, ich habe",
+      "start": 697.399,
+      "duration": 2.921
+    },
+    {
+      "text": "auch wieder was dazu gelernt. Vielleicht",
+      "start": 698.839,
+      "duration": 2.641
+    },
+    {
+      "text": "muss man auch so vom Hintergrund noch",
+      "start": 700.32,
+      "duration": 3.04
+    },
+    {
+      "text": "mal so ein bisschen die Evolution sehen.",
+      "start": 701.48,
+      "duration": 3.96
+    },
+    {
+      "text": "Es gibt ja auch das Unify Design Center.",
+      "start": 703.36,
+      "duration": 3.96
+    },
+    {
+      "text": "Damit könnt ihr letztendlich eure ganzen",
+      "start": 705.44,
+      "duration": 4.6
+    },
+    {
+      "text": "Planung auch quasi ohne große Unify",
+      "start": 707.32,
+      "duration": 4.72
+    },
+    {
+      "text": "Equipment bauen. Das heißt, ihr fügt",
+      "start": 710.04,
+      "duration": 3.799
+    },
+    {
+      "text": "fügt da euren Grundriss hinzu, könnt",
+      "start": 712.04,
+      "duration": 3.12
+    },
+    {
+      "text": "dann auch Wände einzeichnen, seht dann",
+      "start": 713.839,
+      "duration": 2.401
+    },
+    {
+      "text": "auch so ein bisschen, wie die WLAN",
+      "start": 715.16,
+      "duration": 2.44
+    },
+    {
+      "text": "Signal Abdeckung ist und die",
+      "start": 716.24,
+      "duration": 3.159
+    },
+    {
+      "text": "Signalstärke. Das wurde wahrscheinlich",
+      "start": 717.6,
+      "duration": 3.16
+    },
+    {
+      "text": "als Grundlage genommen, um diese",
+      "start": 719.399,
+      "duration": 3.0
+    },
+    {
+      "text": "Innererspace App zu installieren oder zu",
+      "start": 720.76,
+      "duration": 3.56
+    },
+    {
+      "text": "zu bauen. Und es ist ja so, dass man",
+      "start": 722.399,
+      "duration": 3.801
+    },
+    {
+      "text": "quasi im Design Center dann sein sein",
+      "start": 724.32,
+      "duration": 3.6
+    },
+    {
+      "text": "sein Planungsstand hat und in der",
+      "start": 726.2,
+      "duration": 3.36
+    },
+    {
+      "text": "Innererspace App wirklich denstand",
+      "start": 727.92,
+      "duration": 3.4
+    },
+    {
+      "text": "Stand, sodass ich jederzeit auch mal",
+      "start": 729.56,
+      "duration": 3.24
+    },
+    {
+      "text": "während des Laufen des Betriebs gucken",
+      "start": 731.32,
+      "duration": 3.04
+    },
+    {
+      "text": "kann, ah okay, sind hier alle",
+      "start": 732.8,
+      "duration": 3.56
+    },
+    {
+      "text": "WLANfrequenzen noch auf der richtigen,",
+      "start": 734.36,
+      "duration": 4.0
+    },
+    {
+      "text": "also sind die nicht ausgelastet oder",
+      "start": 736.36,
+      "duration": 2.88
+    },
+    {
+      "text": "habe ich da irgendwie vielleicht ein",
+      "start": 738.36,
+      "duration": 2.44
+    },
+    {
+      "text": "Gap? Das kann man ja wunderbar dann auch",
+      "start": 739.24,
+      "duration": 2.719
+    },
+    {
+      "text": "sehen. Und wie ist vielleicht auch die",
+      "start": 740.8,
+      "duration": 2.839
+    },
+    {
+      "text": "Signalstärke, weil sich ja vielleicht",
+      "start": 741.959,
+      "duration": 3.32
+    },
+    {
+      "text": "auch die Signalstärke verändern kann, je",
+      "start": 743.639,
+      "duration": 3.361
+    },
+    {
+      "text": "nachdem was für andere WLAN in der",
+      "start": 745.279,
+      "duration": 3.321
+    },
+    {
+      "text": "Umgebung dazu kommen, so dass ich hier",
+      "start": 747.0,
+      "duration": 3.399
+    },
+    {
+      "text": "wirklich jederzeit so ein Cockpit habe,",
+      "start": 748.6,
+      "duration": 3.4
+    },
+    {
+      "text": "wo ich sehen kann, ah okay, da muss ich",
+      "start": 750.399,
+      "duration": 2.641
+    },
+    {
+      "text": "vielleicht noch mal noch mit dem",
+      "start": 752.0,
+      "duration": 2.8
+    },
+    {
+      "text": "weiteren Accesspoint arbeiten und auch",
+      "start": 753.04,
+      "duration": 3.44
+    },
+    {
+      "text": "da diese Geschichten mit dem mit dem",
+      "start": 754.8,
+      "duration": 3.279
+    },
+    {
+      "text": "Protect, dass ich die Kameras ausrichten",
+      "start": 756.48,
+      "duration": 2.68
+    },
+    {
+      "text": "kann. Ich glaube auch, dass da",
+      "start": 758.079,
+      "duration": 2.88
+    },
+    {
+      "text": "wahrscheinlich Unify noch viel viel mehr",
+      "start": 759.16,
+      "duration": 3.76
+    },
+    {
+      "text": "integrieren würde. Äh was mir jetzt dann",
+      "start": 760.959,
+      "duration": 2.841
+    },
+    {
+      "text": "noch so ein bisschen fehlt, ist, dass",
+      "start": 762.92,
+      "duration": 2.0
+    },
+    {
+      "text": "ich z.B. wie das Gateway auch",
+      "start": 763.8,
+      "duration": 2.56
+    },
+    {
+      "text": "einzeichnen kann und auch das ist",
+      "start": 764.92,
+      "duration": 3.2
+    },
+    {
+      "text": "manchmal so ein bisschen schwierig mit",
+      "start": 766.36,
+      "duration": 3.24
+    },
+    {
+      "text": "der Ausrichtung, dass das noch nicht",
+      "start": 768.12,
+      "duration": 3.079
+    },
+    {
+      "text": "hundertprozentig funktioniert. Und ich",
+      "start": 769.6,
+      "duration": 3.44
+    },
+    {
+      "text": "würde mir wünschen, wenn es diese App,",
+      "start": 771.199,
+      "duration": 4.521
+    },
+    {
+      "text": "dieses Unify Portal App auch für die",
+      "start": 773.04,
+      "duration": 4.72
+    },
+    {
+      "text": "Android Handys gibt, sodass ich da dann",
+      "start": 775.72,
+      "duration": 4.52
+    },
+    {
+      "text": "entsprechend auch die den Scanvorgang",
+      "start": 777.76,
+      "duration": 4.0
+    },
+    {
+      "text": "starten kann. Also das auf jeden Fall",
+      "start": 780.24,
+      "duration": 2.92
+    },
+    {
+      "text": "ganz wichtig zu wissen. Ich glaube, das",
+      "start": 781.76,
+      "duration": 2.92
+    },
+    {
+      "text": "Video hat wirklich sehr gut gezeigt, was",
+      "start": 783.16,
+      "duration": 3.4
+    },
+    {
+      "text": "mit Unify alles möglich ist und wie gut",
+      "start": 784.68,
+      "duration": 3.719
+    },
+    {
+      "text": "gut man Uniy skal. Solltest du jetzt",
+      "start": 786.56,
+      "duration": 3.6
+    },
+    {
+      "text": "noch weitere Fragen zur Innerspace App",
+      "start": 788.399,
+      "duration": 2.961
+    },
+    {
+      "text": "von Unifer haben, dann schreibe die",
+      "start": 790.16,
+      "duration": 3.0
+    },
+    {
+      "text": "gerne unter das Video in die Kommentare.",
+      "start": 791.36,
+      "duration": 3.44
+    },
+    {
+      "text": "Des weiteren check auch gerne meine",
+      "start": 793.16,
+      "duration": 3.6
+    },
+    {
+      "text": "Playlist ab, mein Unifa Playlist, weil",
+      "start": 794.8,
+      "duration": 3.599
+    },
+    {
+      "text": "ich öfters Fragen unter Videos bekomme,",
+      "start": 796.76,
+      "duration": 3.0
+    },
+    {
+      "text": "wo ich sage, ja, das habe ich schon in",
+      "start": 798.399,
+      "duration": 2.8
+    },
+    {
+      "text": "dem Video beantwortet. Deswegen erst",
+      "start": 799.76,
+      "duration": 3.12
+    },
+    {
+      "text": "oben die Playlist abchecken. Wenn ihr",
+      "start": 801.199,
+      "duration": 3.481
+    },
+    {
+      "text": "dann da kein passendes Thema für findet",
+      "start": 802.88,
+      "duration": 3.44
+    },
+    {
+      "text": "äh oder das nicht beantwortet wird, dann",
+      "start": 804.68,
+      "duration": 3.24
+    },
+    {
+      "text": "gerne hier unten die Fragen in die",
+      "start": 806.32,
+      "duration": 2.8
+    },
+    {
+      "text": "Kommentare stellen und dann können wir",
+      "start": 807.92,
+      "duration": 2.4
+    },
+    {
+      "text": "da gerne diskutieren. Wenn du wissen",
+      "start": 809.12,
+      "duration": 2.399
+    },
+    {
+      "text": "möchtest, was abseits von diesem",
+      "start": 810.32,
+      "duration": 2.879
+    },
+    {
+      "text": "YouTube-Kanal so alles passiert, was ich",
+      "start": 811.519,
+      "duration": 3.281
+    },
+    {
+      "text": "gerade für neue aktuelle Produkte auf",
+      "start": 813.199,
+      "duration": 2.88
+    },
+    {
+      "text": "dem Tisch liegen habe oder was in meinem",
+      "start": 814.8,
+      "duration": 3.039
+    },
+    {
+      "text": "Alltag passiert, dann folge mir gerne",
+      "start": 816.079,
+      "duration": 3.161
+    },
+    {
+      "text": "auf Instagram. Den Link zu meinem",
+      "start": 817.839,
+      "duration": 2.921
+    },
+    {
+      "text": "Instagramkanal gibt's unten in der",
+      "start": 819.24,
+      "duration": 3.08
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir das Video zu",
+      "start": 820.76,
+      "duration": 3.4
+    },
+    {
+      "text": "Unify Innerspace App gefallen hat, würde",
+      "start": 822.32,
+      "duration": 2.84
+    },
+    {
+      "text": "ich mich mega freuen, wenn du einen",
+      "start": 824.16,
+      "duration": 2.56
+    },
+    {
+      "text": "Daumen hoch gibst, den Kanal abonnierst",
+      "start": 825.16,
+      "duration": 3.28
+    },
+    {
+      "text": "und natürlich die Glocke läutest, damit",
+      "start": 826.72,
+      "duration": 2.919
+    },
+    {
+      "text": "du zukünftig benachrichtigt wirst,",
+      "start": 828.44,
+      "duration": 2.68
+    },
+    {
+      "text": "sobald ich ein neues Video hochlade.",
+      "start": 829.639,
+      "duration": 2.681
+    },
+    {
+      "text": "Bedanke mich bei dir fürs Zuschauen und",
+      "start": 831.12,
+      "duration": 4.44
+    },
+    {
+      "text": "sage ciao bis zum nächsten Mal.",
+      "start": 832.32,
+      "duration": 10.36
+    },
+    {
+      "text": "[Musik]",
+      "start": 835.56,
+      "duration": 10.06
+    },
+    {
+      "text": "Oh.",
+      "start": 842.68,
+      "duration": 5.999
+    },
+    {
+      "text": "[Musik]",
+      "start": 845.62,
+      "duration": 3.059
+    }
+  ]
+}

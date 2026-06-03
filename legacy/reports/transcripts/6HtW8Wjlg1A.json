@@ -1,0 +1,1801 @@
+{
+  "video_id": "6HtW8Wjlg1A",
+  "title": "Matter Update 1.4, electricity price exchange, 1600 Apple TV remotes, UniFi UPSs | Jan's Network ...",
+  "url": "https://www.youtube.com/watch?v=6HtW8Wjlg1A",
+  "upload_date": null,
+  "duration": 633.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hallo und herzlich willkommen zu einer",
+      "start": 0.0,
+      "duration": 3.919
+    },
+    {
+      "text": "neuen Ausgabe von Jans Netzwerk News.",
+      "start": 1.319,
+      "duration": 4.681
+    },
+    {
+      "text": "Heute sogar in der Büroedition, weil ihr",
+      "start": 3.919,
+      "duration": 3.121
+    },
+    {
+      "text": "seht schon, ich sitze in einem anderen",
+      "start": 6.0,
+      "duration": 2.679
+    },
+    {
+      "text": "Umfeld. Wir sind gerade hier bei uns im",
+      "start": 7.04,
+      "duration": 2.92
+    },
+    {
+      "text": "Büro so ein bisschen was am drehen und",
+      "start": 8.679,
+      "duration": 2.801
+    },
+    {
+      "text": "da habe ich gedacht, es sind so viele",
+      "start": 9.96,
+      "duration": 2.92
+    },
+    {
+      "text": "neue News reingekommen, dass ich jetzt",
+      "start": 11.48,
+      "duration": 3.079
+    },
+    {
+      "text": "mal eine Netzwerknews zwischendurch",
+      "start": 12.88,
+      "duration": 3.12
+    },
+    {
+      "text": "mache und die schauen wir uns jetzt ein",
+      "start": 14.559,
+      "duration": 3.361
+    },
+    {
+      "text": "bisschen nauer genauer an. Es geht unter",
+      "start": 16.0,
+      "duration": 3.56
+    },
+    {
+      "text": "anderem darum, warum auf einmal Apple",
+      "start": 17.92,
+      "duration": 4.56
+    },
+    {
+      "text": "1600 Remotes zu irgendeinem Entrepreneur",
+      "start": 19.56,
+      "duration": 4.52
+    },
+    {
+      "text": "geschickt hat. Ähm, es gibt natürlich",
+      "start": 22.48,
+      "duration": 3.52
+    },
+    {
+      "text": "wieder Updates von Unify. Es geht auch",
+      "start": 24.08,
+      "duration": 3.599
+    },
+    {
+      "text": "ein bisschen um Snology, es geht um den",
+      "start": 26.0,
+      "duration": 3.8
+    },
+    {
+      "text": "aktuellen Strompreis und auch da wieder",
+      "start": 27.679,
+      "duration": 3.961
+    },
+    {
+      "text": "den Börsenstrompreis sich da verändert",
+      "start": 29.8,
+      "duration": 3.32
+    },
+    {
+      "text": "und auch noch was von VW haben wir auch",
+      "start": 31.64,
+      "duration": 2.48
+    },
+    {
+      "text": "am Start und ich würde sagen, wir",
+      "start": 33.12,
+      "duration": 5.119
+    },
+    {
+      "text": "starten rein in die Netzwerk News.",
+      "start": 34.12,
+      "duration": 4.119
+    },
+    {
+      "text": "Starten wir also rein und hier direkt",
+      "start": 42.239,
+      "duration": 3.121
+    },
+    {
+      "text": "die erste News, die ich habe, die wollte",
+      "start": 44.0,
+      "duration": 2.12
+    },
+    {
+      "text": "ich letztes Mal eigentlich schon",
+      "start": 45.36,
+      "duration": 2.4
+    },
+    {
+      "text": "reinbringen und diesmal geht es um den",
+      "start": 46.12,
+      "duration": 3.84
+    },
+    {
+      "text": "Smart Home Standard Meta. Da wurde am",
+      "start": 47.76,
+      "duration": 4.88
+    },
+    {
+      "text": "11.08. was rausgehauen und zwar hat Meta",
+      "start": 49.96,
+      "duration": 6.119
+    },
+    {
+      "text": "bzw. die CSA die Connectivity Standard",
+      "start": 52.64,
+      "duration": 5.52
+    },
+    {
+      "text": "Alliance letztendlich ein neues Update",
+      "start": 56.079,
+      "duration": 3.721
+    },
+    {
+      "text": "rausgehauen für Meta in der Version",
+      "start": 58.16,
+      "duration": 4.84
+    },
+    {
+      "text": "1.4.2 und damit werden Sicherheitslücken",
+      "start": 59.8,
+      "duration": 4.88
+    },
+    {
+      "text": "geschlossen. Das ist auf jeden Fall sehr",
+      "start": 63.0,
+      "duration": 3.439
+    },
+    {
+      "text": "wichtig heutzutage, dass Cyber Security",
+      "start": 64.68,
+      "duration": 3.52
+    },
+    {
+      "text": "immer groß geschrieben wird. Das heißt,",
+      "start": 66.439,
+      "duration": 2.921
+    },
+    {
+      "text": "es ist jetzt hier nicht mehr möglich,",
+      "start": 68.2,
+      "duration": 2.959
+    },
+    {
+      "text": "dass man irgendwelche Fake Hardware im",
+      "start": 69.36,
+      "duration": 3.56
+    },
+    {
+      "text": "Netzwerk platzieren kann und die dann",
+      "start": 71.159,
+      "duration": 3.681
+    },
+    {
+      "text": "letztendlich einfach ja letztendlich das",
+      "start": 72.92,
+      "duration": 3.559
+    },
+    {
+      "text": "Netzwerk übernehmen kann. Äh, da hat",
+      "start": 74.84,
+      "duration": 3.599
+    },
+    {
+      "text": "jetzt so ein bisschen Meta den Riegel",
+      "start": 76.479,
+      "duration": 3.6
+    },
+    {
+      "text": "vorgeschlogen mit dem neuesten Update.",
+      "start": 78.439,
+      "duration": 2.64
+    },
+    {
+      "text": "Die Frage, die sich mir hier halt",
+      "start": 80.079,
+      "duration": 2.601
+    },
+    {
+      "text": "stellt, es dauert wahrscheinlich, bis",
+      "start": 81.079,
+      "duration": 3.281
+    },
+    {
+      "text": "alle Smart Home Anbieter wirklich hier",
+      "start": 82.68,
+      "duration": 3.36
+    },
+    {
+      "text": "auf die neuesten Standard geupdatet",
+      "start": 84.36,
+      "duration": 3.36
+    },
+    {
+      "text": "sind. Ähm, das ist ja immer so eine",
+      "start": 86.04,
+      "duration": 2.84
+    },
+    {
+      "text": "Frage, wie lange das wirklich so ein",
+      "start": 87.72,
+      "duration": 3.039
+    },
+    {
+      "text": "Produkt Lebenszyklus dauert, bis dann",
+      "start": 88.88,
+      "duration": 3.04
+    },
+    {
+      "text": "wirklich alle auf den neuesten",
+      "start": 90.759,
+      "duration": 3.521
+    },
+    {
+      "text": "Metstandard ähm hochgegangen sind oder",
+      "start": 91.92,
+      "duration": 4.04
+    },
+    {
+      "text": "geupgradet haben. Aber ich muss sagen,",
+      "start": 94.28,
+      "duration": 2.72
+    },
+    {
+      "text": "ich finde es gut, dass sie jetzt hier in",
+      "start": 95.96,
+      "duration": 3.04
+    },
+    {
+      "text": "diese Richtung gehen und da letztendlich",
+      "start": 97.0,
+      "duration": 4.72
+    },
+    {
+      "text": "auch die neuesten Sicherheitsfeatures",
+      "start": 99.0,
+      "duration": 4.84
+    },
+    {
+      "text": "aktivieren, weil es ist ganz wichtig,",
+      "start": 101.72,
+      "duration": 3.52
+    },
+    {
+      "text": "dass man hier im Smarthomebereich",
+      "start": 103.84,
+      "duration": 3.44
+    },
+    {
+      "text": "wirklich auch Cybersicherheit ganz groß",
+      "start": 105.24,
+      "duration": 3.76
+    },
+    {
+      "text": "schreibt. Die nächste News kommt von",
+      "start": 107.28,
+      "duration": 3.519
+    },
+    {
+      "text": "Syology. Es gab ja einen großen",
+      "start": 109.0,
+      "duration": 3.479
+    },
+    {
+      "text": "Aufschrei in der Community, als Holi",
+      "start": 110.799,
+      "duration": 3.0
+    },
+    {
+      "text": "gesagt habe, so, ihr müsst jetzt nur",
+      "start": 112.479,
+      "duration": 3.32
+    },
+    {
+      "text": "noch Festplatten einbauen dürfen, die",
+      "start": 113.799,
+      "duration": 3.36
+    },
+    {
+      "text": "irgendwie von uns zertifiziert sind. Und",
+      "start": 115.799,
+      "duration": 2.841
+    },
+    {
+      "text": "das waren nur ganz wenige. Da gab es",
+      "start": 117.159,
+      "duration": 3.521
+    },
+    {
+      "text": "glaube ich sehr, sehr viele Videos auf",
+      "start": 118.64,
+      "duration": 3.6
+    },
+    {
+      "text": "YouTube, wo sich jeder drüber beschwert",
+      "start": 120.68,
+      "duration": 4.399
+    },
+    {
+      "text": "hat, jetzt ist Solology zurückgerudert",
+      "start": 122.24,
+      "duration": 3.76
+    },
+    {
+      "text": "und hebt letztendlich diese",
+      "start": 125.079,
+      "duration": 2.841
+    },
+    {
+      "text": "Laufwerksbeschränkung auf. Finde ich",
+      "start": 126.0,
+      "duration": 3.16
+    },
+    {
+      "text": "eine gute Sache. Vielleicht haben sie",
+      "start": 127.92,
+      "duration": 2.44
+    },
+    {
+      "text": "jetzt auch mal intern gemerkt, hey, das",
+      "start": 129.16,
+      "duration": 2.6
+    },
+    {
+      "text": "vielleicht keine so gute Idee, wenn wir",
+      "start": 130.36,
+      "duration": 2.56
+    },
+    {
+      "text": "jetzt hier irgendwie die Daumenschrauben",
+      "start": 131.76,
+      "duration": 4.119
+    },
+    {
+      "text": "anziehen und niemand mehr seine Wunsch",
+      "start": 132.92,
+      "duration": 4.8
+    },
+    {
+      "text": "Festplatte in die Nass einbauen kann.",
+      "start": 135.879,
+      "duration": 2.841
+    },
+    {
+      "text": "Ich glaube, das werden die",
+      "start": 137.72,
+      "duration": 1.96
+    },
+    {
+      "text": "wahrscheinlich auch so ein bisschen im",
+      "start": 138.72,
+      "duration": 2.4
+    },
+    {
+      "text": "Sales gesehen haben, dass auf einmal die",
+      "start": 139.68,
+      "duration": 3.52
+    },
+    {
+      "text": "Verkäufe eingebrochen sind. Ähm, sodass",
+      "start": 141.12,
+      "duration": 3.44
+    },
+    {
+      "text": "ich da das gut finde, dass sie jetzt",
+      "start": 143.2,
+      "duration": 3.24
+    },
+    {
+      "text": "hier zurückrudern. Den Link auch zu",
+      "start": 144.56,
+      "duration": 2.84
+    },
+    {
+      "text": "dieser News findet ihr in der",
+      "start": 146.44,
+      "duration": 2.4
+    },
+    {
+      "text": "Videobeschreibung. Dann noch eine",
+      "start": 147.4,
+      "duration": 3.68
+    },
+    {
+      "text": "weitere News aus dem Bereich Energie,",
+      "start": 148.84,
+      "duration": 4.6
+    },
+    {
+      "text": "genauer gesagt von der Strombörse. Da",
+      "start": 151.08,
+      "duration": 4.32
+    },
+    {
+      "text": "ist es ja so, dass man in 60 Minuten",
+      "start": 153.44,
+      "duration": 4.36
+    },
+    {
+      "text": "Tagt immer den Strompreis definiert. Äh",
+      "start": 155.4,
+      "duration": 3.919
+    },
+    {
+      "text": "und jetzt ist es so, dass diese",
+      "start": 157.8,
+      "duration": 2.88
+    },
+    {
+      "text": "Strompreisbörse auf den",
+      "start": 159.319,
+      "duration": 3.121
+    },
+    {
+      "text": "Viertelstundentakt erhöht wurde. Das",
+      "start": 160.68,
+      "duration": 4.0
+    },
+    {
+      "text": "heißt, man hat noch viel granularer äh",
+      "start": 162.44,
+      "duration": 4.12
+    },
+    {
+      "text": "Preis und kann hier letztendlich dann da",
+      "start": 164.68,
+      "duration": 4.4
+    },
+    {
+      "text": "auch seinen seinen 15 Minuten Taktpre",
+      "start": 166.56,
+      "duration": 5.12
+    },
+    {
+      "text": "Preis abrufen. Es gibt schon so ein paar",
+      "start": 169.08,
+      "duration": 4.28
+    },
+    {
+      "text": "äh Anbieter, die das haben. Ich habe",
+      "start": 171.68,
+      "duration": 3.04
+    },
+    {
+      "text": "z.B. bei mir in der Tibber App jetzt",
+      "start": 173.36,
+      "duration": 3.12
+    },
+    {
+      "text": "gesehen, dass man das auch umstellen",
+      "start": 174.72,
+      "duration": 3.68
+    },
+    {
+      "text": "kann. sieht auch ganz wild aus. Auf",
+      "start": 176.48,
+      "duration": 3.24
+    },
+    {
+      "text": "jeden Fall, was ich mir jetzt hier noch",
+      "start": 178.4,
+      "duration": 2.96
+    },
+    {
+      "text": "wünschen würde, wenn man diese Ansicht",
+      "start": 179.72,
+      "duration": 2.84
+    },
+    {
+      "text": "so ein bisschen noch äh",
+      "start": 181.36,
+      "duration": 2.48
+    },
+    {
+      "text": "auseinanderziehen könnte, weil wenn man",
+      "start": 182.56,
+      "duration": 3.44
+    },
+    {
+      "text": "dann wirklich ein 15 Minutenakt in einer",
+      "start": 183.84,
+      "duration": 3.84
+    },
+    {
+      "text": "Stunde hat, dann wirkt das schon sehr,",
+      "start": 186.0,
+      "duration": 3.159
+    },
+    {
+      "text": "sehr kleinteilig, aber man kann",
+      "start": 187.68,
+      "duration": 3.479
+    },
+    {
+      "text": "natürlich jetzt viel genauer noch den",
+      "start": 189.159,
+      "duration": 4.121
+    },
+    {
+      "text": "Strompreis besser nutzen. Ähm, das hat",
+      "start": 191.159,
+      "duration": 3.681
+    },
+    {
+      "text": "auf jeden Fall auch sehr positive",
+      "start": 193.28,
+      "duration": 2.959
+    },
+    {
+      "text": "Auswirkungen. Hier sehen wir z.B. auch",
+      "start": 194.84,
+      "duration": 3.56
+    },
+    {
+      "text": "noch, dass da der letztendlich die",
+      "start": 196.239,
+      "duration": 3.601
+    },
+    {
+      "text": "völlige Stromlassen Deutschland über",
+      "start": 198.4,
+      "duration": 3.559
+    },
+    {
+      "text": "erneuerbare Energien lief in der KW40.",
+      "start": 199.84,
+      "duration": 3.8
+    },
+    {
+      "text": "Da haben wir hier eine schöne Übersicht.",
+      "start": 201.959,
+      "duration": 3.121
+    },
+    {
+      "text": "Also, das geht auf jeden Fall in die",
+      "start": 203.64,
+      "duration": 2.879
+    },
+    {
+      "text": "richtige Richtung. Wenn man jetzt",
+      "start": 205.08,
+      "duration": 2.64
+    },
+    {
+      "text": "natürlich dann noch die Systeme dafür",
+      "start": 206.519,
+      "duration": 3.241
+    },
+    {
+      "text": "hat, die dann auch wirklich diesen äh",
+      "start": 207.72,
+      "duration": 3.92
+    },
+    {
+      "text": "super günstigen Energiepreis dann auch",
+      "start": 209.76,
+      "duration": 3.199
+    },
+    {
+      "text": "ausnutzen, dann ist das, glaube ich,",
+      "start": 211.64,
+      "duration": 2.519
+    },
+    {
+      "text": "eine runde Sache. Falls ihr noch nicht",
+      "start": 212.959,
+      "duration": 2.721
+    },
+    {
+      "text": "wisst, was Tibber ist, checkt auch gerne",
+      "start": 214.159,
+      "duration": 3.401
+    },
+    {
+      "text": "meine weiteren Videos aus. Da habe ich",
+      "start": 215.68,
+      "duration": 3.16
+    },
+    {
+      "text": "auch mal Tibber schon getestet und",
+      "start": 217.56,
+      "duration": 3.039
+    },
+    {
+      "text": "vorgestellt. Also ist auf jeden Fall",
+      "start": 218.84,
+      "duration": 3.119
+    },
+    {
+      "text": "eine coole Sache, wenn ihr einen neuen",
+      "start": 220.599,
+      "duration": 2.84
+    },
+    {
+      "text": "Stromanbieter sucht. Dann kommen wir",
+      "start": 221.959,
+      "duration": 3.241
+    },
+    {
+      "text": "jetzt zu den Unify News in meiner",
+      "start": 223.439,
+      "duration": 3.8
+    },
+    {
+      "text": "Netzwerk News und da geht's wieder",
+      "start": 225.2,
+      "duration": 4.28
+    },
+    {
+      "text": "weiter mit den diversen Produkt",
+      "start": 227.239,
+      "duration": 4.961
+    },
+    {
+      "text": "Ankündigungen bzw. neuen Produkten. Wir",
+      "start": 229.48,
+      "duration": 4.88
+    },
+    {
+      "text": "starten rein mit der UNas. habe ich euch",
+      "start": 232.2,
+      "duration": 3.56
+    },
+    {
+      "text": "ja schon vorgestellt hier auf dem Kanal,",
+      "start": 234.36,
+      "duration": 3.599
+    },
+    {
+      "text": "die UN 2, aber Unify hat ein ganz",
+      "start": 235.76,
+      "duration": 3.839
+    },
+    {
+      "text": "komplett neues Portfolio rausgehauen mit",
+      "start": 237.959,
+      "duration": 4.881
+    },
+    {
+      "text": "der UNas Pro 8, Unas Pro 4 äh Unas und",
+      "start": 239.599,
+      "duration": 5.2
+    },
+    {
+      "text": "der UN, also da gibt's auch wirklich",
+      "start": 242.84,
+      "duration": 4.36
+    },
+    {
+      "text": "jetzt super viele Möglichkeiten für alle",
+      "start": 244.799,
+      "duration": 3.52
+    },
+    {
+      "text": "Leute, die sagen, okay, ich brauche",
+      "start": 247.2,
+      "duration": 3.039
+    },
+    {
+      "text": "wirklich einfach nur eine NAS, wo ich",
+      "start": 248.319,
+      "duration": 3.441
+    },
+    {
+      "text": "meine Dateien abspeichern kann, ohne",
+      "start": 250.239,
+      "duration": 3.481
+    },
+    {
+      "text": "jetzt groß irgendwelche, ich sag mal,",
+      "start": 251.76,
+      "duration": 3.399
+    },
+    {
+      "text": "Anwendungen und Apps drauf laufen zu",
+      "start": 253.72,
+      "duration": 3.16
+    },
+    {
+      "text": "lassen, dann ist auf jeden Fall die UNAS",
+      "start": 255.159,
+      "duration": 3.721
+    },
+    {
+      "text": "das Richtige. Es gibt da ja schon Videos",
+      "start": 256.88,
+      "duration": 3.84
+    },
+    {
+      "text": "von mir. Zum einen einmal das zum Uniy",
+      "start": 258.88,
+      "duration": 3.52
+    },
+    {
+      "text": "Drive der Applikation, die auf der UNAS",
+      "start": 260.72,
+      "duration": 3.8
+    },
+    {
+      "text": "läuft und zum anderen einmal zu UNas 2",
+      "start": 262.4,
+      "duration": 3.239
+    },
+    {
+      "text": "habe ich euch entsprechend natürlich",
+      "start": 264.52,
+      "duration": 2.239
+    },
+    {
+      "text": "verlinkt s, dass ihr dann hier auch noch",
+      "start": 265.639,
+      "duration": 3.0
+    },
+    {
+      "text": "mal euch das Video anschauen könnt. Ein",
+      "start": 266.759,
+      "duration": 3.44
+    },
+    {
+      "text": "weiteres Themengebiet, was Unify sich",
+      "start": 268.639,
+      "duration": 3.161
+    },
+    {
+      "text": "jetzt angenommen hat, ist das Thema",
+      "start": 270.199,
+      "duration": 3.56
+    },
+    {
+      "text": "unterbrechungsfreie Stromversorgung oder",
+      "start": 271.8,
+      "duration": 4.679
+    },
+    {
+      "text": "kurz US. Auch da haben Sie jetzt schon",
+      "start": 273.759,
+      "duration": 5.121
+    },
+    {
+      "text": "zwei neue Produkte an Start gebracht.",
+      "start": 276.479,
+      "duration": 4.961
+    },
+    {
+      "text": "Die UPS 2U, das ist die RCK Mounted",
+      "start": 278.88,
+      "duration": 4.56
+    },
+    {
+      "text": "Variante und die Tower Variante der",
+      "start": 281.44,
+      "duration": 4.24
+    },
+    {
+      "text": "Unify UPS Tower. Äh, da habe ich dann",
+      "start": 283.44,
+      "duration": 3.759
+    },
+    {
+      "text": "die Möglichkeit äh letztendlich eine",
+      "start": 285.68,
+      "duration": 2.72
+    },
+    {
+      "text": "unterbrechungsfreie Stromversorgung",
+      "start": 287.199,
+      "duration": 3.0
+    },
+    {
+      "text": "herzustellen, sodass ich von äh",
+      "start": 288.4,
+      "duration": 3.639
+    },
+    {
+      "text": "Stromausfällen geschützt bin und meine",
+      "start": 290.199,
+      "duration": 3.241
+    },
+    {
+      "text": "Hardware im Zweifelsfall dann sauber",
+      "start": 292.039,
+      "duration": 3.521
+    },
+    {
+      "text": "runterfahren kann und eine gewisse Zeit",
+      "start": 293.44,
+      "duration": 3.759
+    },
+    {
+      "text": "überbricken kann, bevor wirklich der",
+      "start": 295.56,
+      "duration": 3.32
+    },
+    {
+      "text": "Strom wieder da ist. Das finde ich ist",
+      "start": 297.199,
+      "duration": 3.521
+    },
+    {
+      "text": "cool. Es wurde super integriert wieder.",
+      "start": 298.88,
+      "duration": 3.159
+    },
+    {
+      "text": "Ähm es gibt auch da mehrere",
+      "start": 300.72,
+      "duration": 3.4
+    },
+    {
+      "text": "Möglichkeiten, die ich haben kann. Also",
+      "start": 302.039,
+      "duration": 3.761
+    },
+    {
+      "text": "wieder richtig geil, dass Unify das in",
+      "start": 304.12,
+      "duration": 3.4
+    },
+    {
+      "text": "sein Ekosystem einbaut. Das ist",
+      "start": 305.8,
+      "duration": 3.04
+    },
+    {
+      "text": "natürlich erstmal der Anfang. Es gibt da",
+      "start": 307.52,
+      "duration": 2.56
+    },
+    {
+      "text": "noch weitere Produkte, die kommen. Sie",
+      "start": 308.84,
+      "duration": 2.32
+    },
+    {
+      "text": "haben ja hier unten so ein bisschen auch",
+      "start": 310.08,
+      "duration": 3.36
+    },
+    {
+      "text": "die Pro Series angeteasert, aber da ist",
+      "start": 311.16,
+      "duration": 4.0
+    },
+    {
+      "text": "noch nichts bekannt. Aber man sieht halt",
+      "start": 313.44,
+      "duration": 3.319
+    },
+    {
+      "text": "auch vom Preis her ist das auf jeden",
+      "start": 315.16,
+      "duration": 3.28
+    },
+    {
+      "text": "Fall sehr attraktiv und ich glaube, da",
+      "start": 316.759,
+      "duration": 3.321
+    },
+    {
+      "text": "muss der ein oder andere Hersteller von",
+      "start": 318.44,
+      "duration": 4.16
+    },
+    {
+      "text": "der US warm anziehen. Die Frage ist, was",
+      "start": 320.08,
+      "duration": 4.04
+    },
+    {
+      "text": "sie natürlich dann im Pro und Enterprise",
+      "start": 322.6,
+      "duration": 3.36
+    },
+    {
+      "text": "Bereich machen werden, weil es wird ja",
+      "start": 324.12,
+      "duration": 3.079
+    },
+    {
+      "text": "immer mehr jetzt bei Unify auch so",
+      "start": 325.96,
+      "duration": 3.2
+    },
+    {
+      "text": "dieser Fokus auf diesen Enterprise Markt",
+      "start": 327.199,
+      "duration": 3.72
+    },
+    {
+      "text": "gelegt und da ist natürlich, glaube ich,",
+      "start": 329.16,
+      "duration": 3.479
+    },
+    {
+      "text": "sehr, sehr viel Potenzial für Unifi da.",
+      "start": 330.919,
+      "duration": 4.0
+    },
+    {
+      "text": "Die letzte News von Unify ist die neue",
+      "start": 332.639,
+      "duration": 5.321
+    },
+    {
+      "text": "Network Applikation 9.5.21.",
+      "start": 334.919,
+      "duration": 4.481
+    },
+    {
+      "text": "Da hat Unify auch schon wieder was Neues",
+      "start": 337.96,
+      "duration": 3.0
+    },
+    {
+      "text": "rausgehauen. Vielleicht mache ich dazu",
+      "start": 339.4,
+      "duration": 2.84
+    },
+    {
+      "text": "auch noch mal eine extra ein extra",
+      "start": 340.96,
+      "duration": 2.359
+    },
+    {
+      "text": "Video, wo ich das Ganze noch mal",
+      "start": 342.24,
+      "duration": 2.56
+    },
+    {
+      "text": "vorstellen werde. Wir haben hier",
+      "start": 343.319,
+      "duration": 3.681
+    },
+    {
+      "text": "unterschiedliche Channel AI, das heißt,",
+      "start": 344.8,
+      "duration": 3.56
+    },
+    {
+      "text": "man geht hier noch immer mehr in diese",
+      "start": 347.0,
+      "duration": 3.4
+    },
+    {
+      "text": "Richtung. Äh, was ist jetzt wirklich auf",
+      "start": 348.36,
+      "duration": 3.839
+    },
+    {
+      "text": "welchem Access Point los? Wo habe ich",
+      "start": 350.4,
+      "duration": 3.56
+    },
+    {
+      "text": "irgendwie Kanäle, die vielleicht noch",
+      "start": 352.199,
+      "duration": 3.361
+    },
+    {
+      "text": "optimiert werden können. Da kann man",
+      "start": 353.96,
+      "duration": 3.48
+    },
+    {
+      "text": "letztendlich hier let alles letztendlich",
+      "start": 355.56,
+      "duration": 3.96
+    },
+    {
+      "text": "gut an Start bringen. Das weiteren haben",
+      "start": 357.44,
+      "duration": 3.8
+    },
+    {
+      "text": "wir hier noch Multicast Filtering und",
+      "start": 359.52,
+      "duration": 3.64
+    },
+    {
+      "text": "VLAN Bridging. Äh, das könnt ihr euch ja",
+      "start": 361.24,
+      "duration": 2.88
+    },
+    {
+      "text": "gerne mal so ein bisschen im Detail",
+      "start": 363.16,
+      "duration": 2.0
+    },
+    {
+      "text": "anschauen. Es gibt noch weitere",
+      "start": 364.12,
+      "duration": 2.28
+    },
+    {
+      "text": "Änderungen, die jetzt hier verbessert",
+      "start": 365.16,
+      "duration": 3.36
+    },
+    {
+      "text": "worden sind. Also, da ist auf jeden Fall",
+      "start": 366.4,
+      "duration": 3.519
+    },
+    {
+      "text": "eine runde Sache wieder am Start.",
+      "start": 368.52,
+      "duration": 3.48
+    },
+    {
+      "text": "Wichtig ist hier, Unify sagt jetzt hier,",
+      "start": 369.919,
+      "duration": 3.12
+    },
+    {
+      "text": "dass man auf jeden Fall vorher ein",
+      "start": 372.0,
+      "duration": 2.88
+    },
+    {
+      "text": "Backup machen soll und hier gucken muss,",
+      "start": 373.039,
+      "duration": 3.401
+    },
+    {
+      "text": "von welcher Version man kommt. Das",
+      "start": 374.88,
+      "duration": 2.84
+    },
+    {
+      "text": "sollte man auf jeden Fall beachten, dass",
+      "start": 376.44,
+      "duration": 2.36
+    },
+    {
+      "text": "ihr da auf jeden Fall ein Backup von",
+      "start": 377.72,
+      "duration": 2.479
+    },
+    {
+      "text": "eurem Gateway habt und euch da nicht",
+      "start": 378.8,
+      "duration": 2.76
+    },
+    {
+      "text": "irgendwie alles um die Ohren fliegt. Das",
+      "start": 380.199,
+      "duration": 2.72
+    },
+    {
+      "text": "solltet ihr auf jeden Fall noch wissen.",
+      "start": 381.56,
+      "duration": 2.759
+    },
+    {
+      "text": "Dann noch eine News aus dem",
+      "start": 382.919,
+      "duration": 3.041
+    },
+    {
+      "text": "Automobilsektor. Das fand ich auch ganz",
+      "start": 384.319,
+      "duration": 3.401
+    },
+    {
+      "text": "interessant bzw. eigentlich aus eher aus",
+      "start": 385.96,
+      "duration": 3.16
+    },
+    {
+      "text": "dem Software, was ja auch so ein",
+      "start": 387.72,
+      "duration": 2.879
+    },
+    {
+      "text": "bisschen hier in diesem Kanal Thema",
+      "start": 389.12,
+      "duration": 4.04
+    },
+    {
+      "text": "reinpasst. Die VW Tochter Catride hat",
+      "start": 390.599,
+      "duration": 3.6
+    },
+    {
+      "text": "letztendlich seine eigene",
+      "start": 393.16,
+      "duration": 2.599
+    },
+    {
+      "text": "Softwareentwicklung eingestellt. Es",
+      "start": 394.199,
+      "duration": 3.241
+    },
+    {
+      "text": "wurde ja vor Jahren mal groß",
+      "start": 395.759,
+      "duration": 3.361
+    },
+    {
+      "text": "angekündigt, wir machen jetzt mit 2000",
+      "start": 397.44,
+      "duration": 3.8
+    },
+    {
+      "text": "Entwickler Software für Autos. Jetzt",
+      "start": 399.12,
+      "duration": 3.44
+    },
+    {
+      "text": "werden sie nur noch sind sie nur noch",
+      "start": 401.24,
+      "duration": 3.519
+    },
+    {
+      "text": "Integrator von COD und Partner wie",
+      "start": 402.56,
+      "duration": 4.079
+    },
+    {
+      "text": "Rivian und Xpeng liefern dann jetzt",
+      "start": 404.759,
+      "duration": 4.481
+    },
+    {
+      "text": "zukünftig die Software für die Autos im",
+      "start": 406.639,
+      "duration": 4.641
+    },
+    {
+      "text": "VW Konzern. Ich bin gespannt, wie sich",
+      "start": 409.24,
+      "duration": 3.72
+    },
+    {
+      "text": "das am Ende auswirken wird. Ich hoffe",
+      "start": 411.28,
+      "duration": 3.12
+    },
+    {
+      "text": "ja, dass es vielleicht an der anderen",
+      "start": 412.96,
+      "duration": 3.32
+    },
+    {
+      "text": "Stelle ein bisschen besser wird. Äh, ihr",
+      "start": 414.4,
+      "duration": 2.639
+    },
+    {
+      "text": "könnt ja vielleicht auch mal in die",
+      "start": 416.28,
+      "duration": 1.759
+    },
+    {
+      "text": "Kommentare schreiben, vielleicht fahrt",
+      "start": 417.039,
+      "duration": 2.521
+    },
+    {
+      "text": "ihr ja auch schon ein Volkswagen und",
+      "start": 418.039,
+      "duration": 2.641
+    },
+    {
+      "text": "habt dann auch vielleicht schon Probleme",
+      "start": 419.56,
+      "duration": 3.16
+    },
+    {
+      "text": "gehabt mit der Software vom äh vom",
+      "start": 420.68,
+      "duration": 3.799
+    },
+    {
+      "text": "Volkswagen. Könnt ihr ja mal abchecken.",
+      "start": 422.72,
+      "duration": 3.199
+    },
+    {
+      "text": "Ich persönlich finde es aber keine gute",
+      "start": 424.479,
+      "duration": 3.041
+    },
+    {
+      "text": "Entscheidung zu sagen, wir geben jetzt",
+      "start": 425.919,
+      "duration": 4.201
+    },
+    {
+      "text": "die komplette Hoheit der Software anen",
+      "start": 427.52,
+      "duration": 4.64
+    },
+    {
+      "text": "externen Partner ab, sondern lassen das",
+      "start": 430.12,
+      "duration": 3.28
+    },
+    {
+      "text": "eigentlich müsste das ja eigentlich im",
+      "start": 432.16,
+      "duration": 3.28
+    },
+    {
+      "text": "Haus bleiben. Aber das ist vielleicht",
+      "start": 433.4,
+      "duration": 3.479
+    },
+    {
+      "text": "auch aus Management Grunden irgendwie",
+      "start": 435.44,
+      "duration": 3.08
+    },
+    {
+      "text": "eine Entscheidung gewesen. Äh ich bin",
+      "start": 436.879,
+      "duration": 3.16
+    },
+    {
+      "text": "mal gespannt, wie sie es hinkriegen",
+      "start": 438.52,
+      "duration": 3.399
+    },
+    {
+      "text": "werden. Am Ende äh zählt natürlich dann",
+      "start": 440.039,
+      "duration": 3.84
+    },
+    {
+      "text": "auch, was der Kunde sagt. Und wenn man",
+      "start": 441.919,
+      "duration": 3.521
+    },
+    {
+      "text": "natürlich dann jetzt z.B. Vergleich",
+      "start": 443.879,
+      "duration": 3.241
+    },
+    {
+      "text": "software zu Tesla hat oder auch zu",
+      "start": 445.44,
+      "duration": 4.52
+    },
+    {
+      "text": "anderen äh sei es Byd oder XP oder so,",
+      "start": 447.12,
+      "duration": 4.199
+    },
+    {
+      "text": "dann ist das schon an der ein oder",
+      "start": 449.96,
+      "duration": 2.519
+    },
+    {
+      "text": "anderen Stelle echt ein krasser",
+      "start": 451.319,
+      "duration": 3.401
+    },
+    {
+      "text": "Unterschied, was wie andere Firmen",
+      "start": 452.479,
+      "duration": 3.761
+    },
+    {
+      "text": "außerhalb von von Deutschland dieses",
+      "start": 454.72,
+      "duration": 3.159
+    },
+    {
+      "text": "Software Thema halt denken. Ich find es",
+      "start": 456.24,
+      "duration": 3.0
+    },
+    {
+      "text": "schade, dass man hier nicht noch",
+      "start": 457.879,
+      "duration": 3.04
+    },
+    {
+      "text": "versucht, das irgendwie die Kuh vom Eis",
+      "start": 459.24,
+      "duration": 3.679
+    },
+    {
+      "text": "zu bekommen. Äh muss man aber mal selber",
+      "start": 460.919,
+      "duration": 3.601
+    },
+    {
+      "text": "entscheiden, wie das am Ende passt. Und",
+      "start": 462.919,
+      "duration": 2.68
+    },
+    {
+      "text": "ich würde mich mal interessieren oder",
+      "start": 464.52,
+      "duration": 2.119
+    },
+    {
+      "text": "mich würde mal interessieren, was ihr",
+      "start": 465.599,
+      "duration": 3.801
+    },
+    {
+      "text": "davon haltet, was zu dieser Ankündigung",
+      "start": 466.639,
+      "duration": 4.321
+    },
+    {
+      "text": "und den Link zu dieser News gibt's auch",
+      "start": 469.4,
+      "duration": 3.079
+    },
+    {
+      "text": "unten in der Videobeschreibung. Last but",
+      "start": 470.96,
+      "duration": 3.16
+    },
+    {
+      "text": "not least habe ich noch einen lustigen",
+      "start": 472.479,
+      "duration": 3.641
+    },
+    {
+      "text": "LinkedI Post gefunden und zwar von dem",
+      "start": 474.12,
+      "duration": 5.359
+    },
+    {
+      "text": "Couner von Blend, der einfach mal 1600",
+      "start": 476.12,
+      "duration": 5.199
+    },
+    {
+      "text": "Apple TV Fernbedienung geschickt",
+      "start": 479.479,
+      "duration": 3.44
+    },
+    {
+      "text": "bekommen hat von Apple, warum auch",
+      "start": 481.319,
+      "duration": 3.28
+    },
+    {
+      "text": "immer, wofür er aber nicht bezahlen",
+      "start": 482.919,
+      "duration": 3.441
+    },
+    {
+      "text": "musste und Apple sagt auch, nee, das",
+      "start": 484.599,
+      "duration": 4.081
+    },
+    {
+      "text": "wollen wir nicht wieder haben. Also hier",
+      "start": 486.36,
+      "duration": 4.72
+    },
+    {
+      "text": "hast du deine 1600 Apple Remote",
+      "start": 488.68,
+      "duration": 5.0
+    },
+    {
+      "text": "Fernbedienung. Sieht dann so aus. Ich",
+      "start": 491.08,
+      "duration": 4.119
+    },
+    {
+      "text": "frag mich auch, was man damit machen",
+      "start": 493.68,
+      "duration": 2.959
+    },
+    {
+      "text": "kann. Also, verschrotten ist ja auch",
+      "start": 495.199,
+      "duration": 2.68
+    },
+    {
+      "text": "irgendwie schade, weil da ja auch",
+      "start": 496.639,
+      "duration": 2.56
+    },
+    {
+      "text": "Batterien drin sind. Also müsste man",
+      "start": 497.879,
+      "duration": 3.0
+    },
+    {
+      "text": "auch Entsorgung bezahlen, wenn man die",
+      "start": 499.199,
+      "duration": 3.481
+    },
+    {
+      "text": "jetzt alle verkauft. Ist auch eine",
+      "start": 500.879,
+      "duration": 3.961
+    },
+    {
+      "text": "Frage, macht man kriegt man dafür was?",
+      "start": 502.68,
+      "duration": 4.199
+    },
+    {
+      "text": "Weiß ich auch nicht. Ähm also ist es auf",
+      "start": 504.84,
+      "duration": 4.6
+    },
+    {
+      "text": "jeden Fall äh was man eine Challenge,",
+      "start": 506.879,
+      "duration": 3.841
+    },
+    {
+      "text": "die man auf jeden Fall mal hat als",
+      "start": 509.44,
+      "duration": 3.0
+    },
+    {
+      "text": "Unternehmer müsste man halt mal sich",
+      "start": 510.72,
+      "duration": 3.28
+    },
+    {
+      "text": "überlegen, was da irgendwie sinnvoll",
+      "start": 512.44,
+      "duration": 2.44
+    },
+    {
+      "text": "ist. Also ich finde es schon",
+      "start": 514.0,
+      "duration": 2.2
+    },
+    {
+      "text": "interessant, dass Apple das einfach so",
+      "start": 514.88,
+      "duration": 3.0
+    },
+    {
+      "text": "rausschickt und dann auch sagt, nee, das",
+      "start": 516.2,
+      "duration": 3.399
+    },
+    {
+      "text": "nehmen wir auch nicht wieder zurück. Ähm",
+      "start": 517.88,
+      "duration": 3.279
+    },
+    {
+      "text": "ich, mir ist auch nicht ersichtlich, wie",
+      "start": 519.599,
+      "duration": 3.481
+    },
+    {
+      "text": "das ausgelöst werden konnte. Die einzige",
+      "start": 521.159,
+      "duration": 3.721
+    },
+    {
+      "text": "logische Erklärung für mich wäre halt,",
+      "start": 523.08,
+      "duration": 3.28
+    },
+    {
+      "text": "dass die Apple Fernbedienung eigentlich",
+      "start": 524.88,
+      "duration": 2.88
+    },
+    {
+      "text": "für ein Apple Store gedacht waren und",
+      "start": 526.36,
+      "duration": 2.84
+    },
+    {
+      "text": "die da einfach dann letztendlich",
+      "start": 527.76,
+      "duration": 3.519
+    },
+    {
+      "text": "verkauft werden sollten. Ähm oder halt",
+      "start": 529.2,
+      "duration": 3.52
+    },
+    {
+      "text": "irgendwo vielleicht auch zu irgendeinem",
+      "start": 531.279,
+      "duration": 2.801
+    },
+    {
+      "text": "Distributor gehen, der vielleicht auch",
+      "start": 532.72,
+      "duration": 2.92
+    },
+    {
+      "text": "irgendwas baut. Würde mich mal",
+      "start": 534.08,
+      "duration": 3.08
+    },
+    {
+      "text": "interessieren, was ihr davon haltet. Ich",
+      "start": 535.64,
+      "duration": 3.0
+    },
+    {
+      "text": "habe euch den Link zu diesem LinkedIn",
+      "start": 537.16,
+      "duration": 2.96
+    },
+    {
+      "text": "Post auch mal unten eingefügt und ich",
+      "start": 538.64,
+      "duration": 3.08
+    },
+    {
+      "text": "freue mich auf eure Meinung. Das waren",
+      "start": 540.12,
+      "duration": 3.76
+    },
+    {
+      "text": "die Netzwerkne für diesen Monat. Ich",
+      "start": 541.72,
+      "duration": 3.32
+    },
+    {
+      "text": "hoffe, es hat euch gefallen und ich",
+      "start": 543.88,
+      "duration": 2.56
+    },
+    {
+      "text": "würde von euch gerne mal wissen, welches",
+      "start": 545.04,
+      "duration": 3.44
+    },
+    {
+      "text": "der Themen interessiert euch am meisten?",
+      "start": 546.44,
+      "duration": 3.36
+    },
+    {
+      "text": "Wo habt ihr noch Fragen oder wie ist",
+      "start": 548.48,
+      "duration": 2.76
+    },
+    {
+      "text": "auch eure Meinung zu den einzelnen",
+      "start": 549.8,
+      "duration": 2.44
+    },
+    {
+      "text": "Themen? dann schreibt mir das gerne",
+      "start": 551.24,
+      "duration": 3.2
+    },
+    {
+      "text": "unter das Video in die Kommentare. Des",
+      "start": 552.24,
+      "duration": 3.279
+    },
+    {
+      "text": "weiteren könnt ihr mir auch gerne",
+      "start": 554.44,
+      "duration": 2.959
+    },
+    {
+      "text": "jederzeit bei Instagram folgen. Da nehme",
+      "start": 555.519,
+      "duration": 2.961
+    },
+    {
+      "text": "ich euch so ein bisschen mit hinter die",
+      "start": 557.399,
+      "duration": 2.88
+    },
+    {
+      "text": "Kulissen von diesem YouTube-Kanal zeige",
+      "start": 558.48,
+      "duration": 2.919
+    },
+    {
+      "text": "euch so ein bisschen, was als nächstes",
+      "start": 560.279,
+      "duration": 2.68
+    },
+    {
+      "text": "hier ansteht. Da gibt's auch schon",
+      "start": 561.399,
+      "duration": 3.281
+    },
+    {
+      "text": "wieder ganz ganz viele Neuigkeiten. Also",
+      "start": 562.959,
+      "duration": 3.601
+    },
+    {
+      "text": "checkt gerne den Instagramkanal ab, den",
+      "start": 564.68,
+      "duration": 2.68
+    },
+    {
+      "text": "Link dazu unten in der",
+      "start": 566.56,
+      "duration": 2.279
+    },
+    {
+      "text": "Videobeschreibung. Für alle von euch,",
+      "start": 567.36,
+      "duration": 2.599
+    },
+    {
+      "text": "die gerade mitten in der",
+      "start": 568.839,
+      "duration": 3.0
+    },
+    {
+      "text": "Renovierungsphase des Hauses sind und",
+      "start": 569.959,
+      "duration": 2.88
+    },
+    {
+      "text": "sagen: \"Hey, ich brauche noch eine",
+      "start": 571.839,
+      "duration": 2.721
+    },
+    {
+      "text": "vernünftige Netzwerkplanung, weiß aber",
+      "start": 572.839,
+      "duration": 3.56
+    },
+    {
+      "text": "nicht, wie ich das Ganze anstellen soll,",
+      "start": 574.56,
+      "duration": 3.36
+    },
+    {
+      "text": "dann kann ich dir auch mein neuestes",
+      "start": 576.399,
+      "duration": 3.44
+    },
+    {
+      "text": "Ebook empfehlen. Da geht's rund um die",
+      "start": 577.92,
+      "duration": 3.84
+    },
+    {
+      "text": "Netzwerkplanung vom Eigenheim. Was muss",
+      "start": 579.839,
+      "duration": 3.401
+    },
+    {
+      "text": "ich beachten? Wie viele Access Points",
+      "start": 581.76,
+      "duration": 3.6
+    },
+    {
+      "text": "brauche ich? Welche welche WLAN sind",
+      "start": 583.24,
+      "duration": 3.56
+    },
+    {
+      "text": "sinnvoll oder wo brauche ich überhaupt",
+      "start": 585.36,
+      "duration": 3.159
+    },
+    {
+      "text": "Netzwerkdosen? Was ist sinnvoll? Das",
+      "start": 586.8,
+      "duration": 3.32
+    },
+    {
+      "text": "habe ich alles zusammengeschrieben, auch",
+      "start": 588.519,
+      "duration": 3.121
+    },
+    {
+      "text": "meine Erfahrung der letzten Jahre, das",
+      "start": 590.12,
+      "duration": 3.56
+    },
+    {
+      "text": "alles kompakt im Ebook. Das könnt ihr",
+      "start": 591.64,
+      "duration": 3.639
+    },
+    {
+      "text": "euch gerne mal abchecken. Den Link dazu",
+      "start": 593.68,
+      "duration": 3.24
+    },
+    {
+      "text": "unten in der Videobeschreibung. Und mit",
+      "start": 595.279,
+      "duration": 3.641
+    },
+    {
+      "text": "dem Gutscheincode Bonus 10 kriegt ihr",
+      "start": 596.92,
+      "duration": 4.0
+    },
+    {
+      "text": "noch mal 10 % Rabatt auf den Ebook",
+      "start": 598.92,
+      "duration": 3.599
+    },
+    {
+      "text": "Preis. Könnt ihr gerne mal abchecken und",
+      "start": 600.92,
+      "duration": 3.24
+    },
+    {
+      "text": "anschauen. Wenn dir diese Netzwerk News",
+      "start": 602.519,
+      "duration": 2.801
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 604.16,
+      "duration": 2.56
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 605.32,
+      "duration": 3.079
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 606.72,
+      "duration": 3.08
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 608.399,
+      "duration": 2.801
+    },
+    {
+      "text": "beneidigt wirst, sobald ich ein neues",
+      "start": 609.8,
+      "duration": 2.84
+    },
+    {
+      "text": "Video hochlade. Ich bedanke mich bei dir",
+      "start": 611.2,
+      "duration": 2.96
+    },
+    {
+      "text": "fürs Zuschauen und sage ciao bis zum",
+      "start": 612.64,
+      "duration": 4.759
+    },
+    {
+      "text": "nächsten Mal.",
+      "start": 614.16,
+      "duration": 3.239
+    },
+    {
+      "text": "Oh.",
+      "start": 618.92,
+      "duration": 3.0
+    }
+  ]
+}

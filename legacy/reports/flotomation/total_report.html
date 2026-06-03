@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Flotomation — Gesamtanalyse</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel-2: #1f232c;
+    --text: #e8ecf1; --muted: #8b95a5;
+    --accent: #f5a524; --accent-2: #4cc9f0; --border: #2a2f3a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  header { padding: 26px 32px 14px; border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0 0 4px; font-size: 24px; }
+  header .meta { color: var(--muted); font-size: 13px; }
+  header a { color: var(--accent-2); text-decoration: none; }
+  header a:hover { text-decoration: underline; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px; padding: 18px 32px; border-bottom: 1px solid var(--border); }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .stat .v { font-size: 20px; font-weight: 600; color: var(--accent); }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: var(--bg);
+    border-bottom: 1px solid var(--border); padding: 10px 32px;
+    display: flex; flex-wrap: wrap; gap: 6px; }
+  nav button { background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  nav button.active { background: var(--accent); color: #1a1a1a;
+    border-color: var(--accent); font-weight: 600; }
+
+  main { padding: 24px 32px 80px; max-width: 1400px; }
+  section { display: none; }
+  section.active { display: block; }
+  section h2 { margin: 0 0 14px; font-size: 18px; color: var(--accent-2); }
+  section .hint { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+
+  .cloud { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; line-height: 1.5; }
+  .cloud .item { display: inline-flex; align-items: baseline; gap: 6px;
+    padding: 4px 10px; border-radius: 8px;
+    background: var(--panel); border: 1px solid var(--border); }
+  .cloud .item .count { color: var(--muted); font-size: 11px; }
+  .cloud .item .vids { color: var(--accent); font-size: 10px; }
+
+  .bars { display: grid; gap: 4px; }
+  .bar { display: grid; grid-template-columns: 56px 1fr 70px;
+    align-items: center; gap: 10px; padding: 6px 10px; border-radius: 6px;
+    background: var(--panel); border: 1px solid var(--border); }
+  .bar .num { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; font-size: 13px; }
+  .bar .label { font-size: 14px; }
+  .bar .vid { color: var(--muted); font-size: 11px; text-align: right; }
+  .bar .track { grid-column: 1 / -1; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 2px; margin-top: 2px; }
+
+  table.cmp { width: 100%; border-collapse: collapse; }
+  table.cmp th, table.cmp td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border);
+    text-align: right; font-variant-numeric: tabular-nums; font-size: 13px;
+  }
+  table.cmp th { background: var(--panel); color: var(--muted); font-weight: 500;
+    cursor: pointer; user-select: none; position: sticky; top: 50px; }
+  table.cmp th.sorted { color: var(--accent); }
+  table.cmp td.t, table.cmp th.t { text-align: left; }
+  table.cmp td.t a { color: var(--accent-2); text-decoration: none; font-size: 12px; }
+  table.cmp tr:hover td { background: var(--panel-2); }
+
+  .quote { background: var(--panel); border-left: 3px solid var(--accent);
+    padding: 12px 16px; border-radius: 6px; margin: 0 0 8px;
+    font-size: 13px; line-height: 1.5; }
+  .quote .q-meta { color: var(--muted); font-size: 11px; margin-bottom: 4px;
+    text-transform: uppercase; letter-spacing: .5px; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Flotomation — Gesamtanalyse</h1>
+  <div class="meta">
+    <a href="index.html">← Übersicht</a>
+    · 10 Videos
+    · 30,858 Wörter
+    · 4,442 unique
+    · gesamt 3:09:51
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+const DATA = {"video_count": 10, "total_words": 30858, "total_duration": 11391.116999999998, "total_duration_human": "3:09:51", "overall_unique": 4442, "avg_wpm": 162.5, "per_video": [{"id": "0kc9Ix2xarg", "title": "Smart Home on the go: Reolink cameras in the Greece test", "url": "https://www.youtube.com/watch?v=0kc9Ix2xarg", "duration": 887.36, "duration_human": "14:47", "words": 2451, "unique": 798, "ttr": 0.326, "wpm": 165.7, "sentences": 141, "avg_sent_len": 17.5, "lang": "de"}, {"id": "4quhXN9Ts-8", "title": "Thanks to the Bambulab P2S I now have a rack", "url": "https://www.youtube.com/watch?v=4quhXN9Ts-8", "duration": 540.24, "duration_human": "9:00", "words": 1523, "unique": 538, "ttr": 0.353, "wpm": 169.1, "sentences": 98, "avg_sent_len": 15.6, "lang": "de"}, {"id": "7yKURjYf0cU", "title": "Reolink cameras in Home Assistant – Installation, tips & automation", "url": "https://www.youtube.com/watch?v=7yKURjYf0cU", "duration": 1010.5999999999999, "duration_human": "16:50", "words": 2755, "unique": 735, "ttr": 0.267, "wpm": 163.6, "sentences": 193, "avg_sent_len": 14.4, "lang": "de"}, {"id": "_2KeoT4H5yg", "title": "3D Druck im Smart Home: Die Zukunft der Personalisierung", "url": "https://www.youtube.com/watch?v=_2KeoT4H5yg", "duration": 1606.52, "duration_human": "26:46", "words": 4488, "unique": 1151, "ttr": 0.256, "wpm": 167.6, "sentences": 14, "avg_sent_len": 322.4, "lang": "de"}, {"id": "GpDbqWRvq_w", "title": "No more apps: How to control your Roborock completely via Home Assistant!", "url": "https://www.youtube.com/watch?v=GpDbqWRvq_w", "duration": 1068.24, "duration_human": "17:48", "words": 2945, "unique": 802, "ttr": 0.272, "wpm": 165.4, "sentences": 166, "avg_sent_len": 17.8, "lang": "de"}, {"id": "iYQcEH93qaU", "title": "Mein Griechenland-Smart Home Recap 2025", "url": "https://www.youtube.com/watch?v=iYQcEH93qaU", "duration": 1145.679, "duration_human": "19:05", "words": 2960, "unique": 864, "ttr": 0.292, "wpm": 155.0, "sentences": 150, "avg_sent_len": 19.8, "lang": "de"}, {"id": "kglCDBTdb_Y", "title": "Das Ultimative Desk Setup mit Home Assistant integriert! Yaasa Desk Expert", "url": "https://www.youtube.com/watch?v=kglCDBTdb_Y", "duration": 1244.3999999999999, "duration_human": "20:44", "words": 3307, "unique": 948, "ttr": 0.287, "wpm": 159.5, "sentences": 4, "avg_sent_len": 830.8, "lang": "de"}, {"id": "QEP4ityJJgg", "title": "Bye bye Synology? So nutze ich das UGREEN NAS inkl. Home Assistant!", "url": "https://www.youtube.com/watch?v=QEP4ityJJgg", "duration": 1657.08, "duration_human": "27:37", "words": 4507, "unique": 1196, "ttr": 0.265, "wpm": 163.2, "sentences": 284, "avg_sent_len": 15.9, "lang": "de"}, {"id": "s4cWnIPoc4c", "title": "The Switchbot S20 in Home Assistant and the endurance test in the garage", "url": "https://www.youtube.com/watch?v=s4cWnIPoc4c", "duration": 831.079, "duration_human": "13:51", "words": 2206, "unique": 680, "ttr": 0.308, "wpm": 159.3, "sentences": 143, "avg_sent_len": 15.5, "lang": "de"}, {"id": "xM4EJopi1zM", "title": "Dreame – the best vacuum cleaner for Home Assistant? Installation and overview", "url": "https://www.youtube.com/watch?v=xM4EJopi1zM", "duration": 1399.9189999999999, "duration_human": "23:19", "words": 3716, "unique": 962, "ttr": 0.259, "wpm": 159.3, "sentences": 235, "avg_sent_len": 15.9, "lang": "de"}], "top_content_words": [{"word": "einmal", "count": 282, "videos": 10}, {"word": "haben", "count": 181, "videos": 10}, {"word": "tatsächlich", "count": 158, "videos": 10}, {"word": "ganze", "count": 146, "videos": 10}, {"word": "home", "count": 135, "videos": 9}, {"word": "heißt", "count": 132, "videos": 10}, {"word": "kannst", "count": 126, "videos": 9}, {"word": "mir", "count": 111, "videos": 10}, {"word": "sich", "count": 109, "videos": 9}, {"word": "einfach", "count": 103, "videos": 10}, {"word": "gerade", "count": 98, "videos": 10}, {"word": "quasi", "count": 95, "videos": 10}, {"word": "also", "count": 94, "videos": 10}, {"word": "wieder", "count": 89, "videos": 10}, {"word": "assistant", "count": 89, "videos": 9}, {"word": "dir", "count": 87, "videos": 10}, {"word": "bisschen", "count": 85, "videos": 10}, {"word": "direkt", "count": 81, "videos": 10}, {"word": "natürlich", "count": 80, "videos": 10}, {"word": "gerne", "count": 79, "videos": 10}, {"word": "video", "count": 75, "videos": 10}, {"word": "kamera", "count": 63, "videos": 6}, {"word": "wirklich", "count": 60, "videos": 9}, {"word": "damit", "count": 58, "videos": 10}, {"word": "man", "count": 57, "videos": 10}, {"word": "fall", "count": 56, "videos": 10}, {"word": "gut", "count": 55, "videos": 10}, {"word": "hast", "count": 53, "videos": 10}, {"word": "gucken", "count": 52, "videos": 9}, {"word": "nämlich", "count": 50, "videos": 10}, {"word": "jeden", "count": 50, "videos": 10}, {"word": "erstmal", "count": 49, "videos": 10}, {"word": "kameras", "count": 48, "videos": 4}, {"word": "eigentlich", "count": 48, "videos": 10}, {"word": "würde", "count": 45, "videos": 9}, {"word": "schreibtisch", "count": 45, "videos": 3}, {"word": "gehen", "count": 44, "videos": 10}, {"word": "per", "count": 41, "videos": 10}, {"word": "gerät", "count": 41, "videos": 7}, {"word": "meinem", "count": 40, "videos": 8}, {"word": "funktioniert", "count": 40, "videos": 10}, {"word": "kommt", "count": 38, "videos": 9}, {"word": "staubsauger", "count": 37, "videos": 5}, {"word": "app", "count": 36, "videos": 8}, {"word": "sehen", "count": 36, "videos": 8}, {"word": "lassen", "count": 35, "videos": 8}, {"word": "vielleicht", "count": 34, "videos": 9}, {"word": "entsprechend", "count": 33, "videos": 7}, {"word": "allerdings", "count": 31, "videos": 10}, {"word": "bis", "count": 31, "videos": 9}, {"word": "kurz", "count": 30, "videos": 9}, {"word": "dazu", "count": 30, "videos": 9}, {"word": "bzw", "count": 29, "videos": 10}, {"word": "wollte", "count": 29, "videos": 9}, {"word": "lässt", "count": 29, "videos": 8}, {"word": "gleich", "count": 29, "videos": 8}, {"word": "finde", "count": 29, "videos": 9}, {"word": "drucker", "count": 29, "videos": 2}, {"word": "nass", "count": 29, "videos": 3}, {"word": "griechenland", "count": 28, "videos": 4}, {"word": "kleinen", "count": 28, "videos": 9}, {"word": "drucken", "count": 27, "videos": 2}, {"word": "kleine", "count": 26, "videos": 8}, {"word": "integration", "count": 26, "videos": 8}, {"word": "zwar", "count": 26, "videos": 9}, {"word": "dreamy", "count": 26, "videos": 1}, {"word": "recht", "count": 25, "videos": 10}, {"word": "gemacht", "count": 25, "videos": 9}, {"word": "zwei", "count": 25, "videos": 8}, {"word": "steht", "count": 25, "videos": 9}, {"word": "paar", "count": 24, "videos": 10}, {"word": "installieren", "count": 24, "videos": 6}, {"word": "meiner", "count": 24, "videos": 6}, {"word": "geräte", "count": 24, "videos": 9}, {"word": "dafür", "count": 24, "videos": 9}, {"word": "möchtest", "count": 24, "videos": 9}, {"word": "mini", "count": 24, "videos": 4}, {"word": "weg", "count": 23, "videos": 9}, {"word": "prinzip", "count": 23, "videos": 9}, {"word": "selber", "count": 23, "videos": 9}, {"word": "möglichkeit", "count": 23, "videos": 9}, {"word": "gesagt", "count": 23, "videos": 8}, {"word": "esp", "count": 23, "videos": 4}, {"word": "siehst", "count": 22, "videos": 8}, {"word": "gar", "count": 22, "videos": 10}, {"word": "meinen", "count": 21, "videos": 7}, {"word": "sondern", "count": 21, "videos": 10}, {"word": "zumindest", "count": 21, "videos": 9}, {"word": "haus", "count": 20, "videos": 4}, {"word": "kommen", "count": 20, "videos": 9}, {"word": "drin", "count": 20, "videos": 9}, {"word": "küche", "count": 20, "videos": 5}, {"word": "hoffe", "count": 20, "videos": 9}, {"word": "gedruckt", "count": 20, "videos": 3}, {"word": "thema", "count": 20, "videos": 4}, {"word": "allen", "count": 20, "videos": 8}, {"word": "dingen", "count": 20, "videos": 7}, {"word": "station", "count": 20, "videos": 3}, {"word": "gesehen", "count": 19, "videos": 8}, {"word": "läuft", "count": 19, "videos": 7}, {"word": "jahr", "count": 18, "videos": 6}, {"word": "oben", "count": 18, "videos": 8}, {"word": "nächsten", "count": 18, "videos": 8}, {"word": "wahrscheinlich", "count": 18, "videos": 9}, {"word": "stelle", "count": 18, "videos": 7}, {"word": "bekommen", "count": 18, "videos": 8}, {"word": "relativ", "count": 18, "videos": 7}, {"word": "ding", "count": 18, "videos": 7}, {"word": "integriert", "count": 18, "videos": 7}, {"word": "ebenfalls", "count": 18, "videos": 6}, {"word": "gefunden", "count": 18, "videos": 7}, {"word": "raum", "count": 18, "videos": 6}, {"word": "staubsaugroboter", "count": 18, "videos": 3}, {"word": "räume", "count": 18, "videos": 3}, {"word": "platten", "count": 18, "videos": 1}, {"word": "neuen", "count": 17, "videos": 10}, {"word": "gibt's", "count": 17, "videos": 6}, {"word": "beiden", "count": 17, "videos": 9}, {"word": "nun", "count": 17, "videos": 7}, {"word": "schnell", "count": 17, "videos": 8}], "ngrams": {"2": [{"phrase": "das ganze", "count": 130, "videos": 10}, {"phrase": "das heißt", "count": 124, "videos": 10}, {"phrase": "ein bisschen", "count": 83, "videos": 10}, {"phrase": "auf jeden", "count": 42, "videos": 10}, {"phrase": "jeden fall", "count": 42, "videos": 10}, {"phrase": "diesem video", "count": 20, "videos": 10}, {"phrase": "herzlich willkommen", "count": 11, "videos": 10}, {"phrase": "willkommen zu", "count": 10, "videos": 10}, {"phrase": "diesem neuen", "count": 10, "videos": 10}, {"phrase": "neuen video", "count": 10, "videos": 10}, {"phrase": "home assistant", "count": 83, "videos": 9}, {"phrase": "haben wir", "count": 60, "videos": 9}, {"phrase": "wir haben", "count": 52, "videos": 9}, {"phrase": "in home", "count": 47, "videos": 9}, {"phrase": "du kannst", "count": 43, "videos": 9}, {"phrase": "z b", "count": 35, "videos": 9}, {"phrase": "natürlich auch", "count": 26, "videos": 9}, {"phrase": "ich dir", "count": 26, "videos": 9}, {"phrase": "ein paar", "count": 23, "videos": 9}, {"phrase": "im prinzip", "count": 23, "videos": 9}, {"phrase": "die möglichkeit", "count": 19, "videos": 9}, {"phrase": "ich hoffe", "count": 19, "videos": 9}, {"phrase": "tatsächlich auch", "count": 17, "videos": 9}, {"phrase": "einmal in", "count": 17, "videos": 9}, {"phrase": "am besten", "count": 14, "videos": 9}, {"phrase": "kannst du", "count": 42, "videos": 8}, {"phrase": "ich würde", "count": 24, "videos": 8}, {"phrase": "gucken wir", "count": 23, "videos": 8}, {"phrase": "hier einmal", "count": 23, "videos": 8}, {"phrase": "dann quasi", "count": 20, "videos": 8}, {"phrase": "finde ich", "count": 18, "videos": 8}, {"phrase": "bei mir", "count": 17, "videos": 8}, {"phrase": "und zwar", "count": 16, "videos": 8}, {"phrase": "ich wollte", "count": 15, "videos": 8}, {"phrase": "gerne mal", "count": 12, "videos": 8}, {"phrase": "video gefallen", "count": 8, "videos": 8}, {"phrase": "gerne noch", "count": 8, "videos": 8}, {"phrase": "das gerät", "count": 28, "videos": 7}, {"phrase": "jetzt gerade", "count": 28, "videos": 7}, {"phrase": "ich tatsächlich", "count": 25, "videos": 7}, {"phrase": "lässt sich", "count": 24, "videos": 7}, {"phrase": "du hast", "count": 23, "videos": 7}, {"phrase": "heißt wir", "count": 22, "videos": 7}, {"phrase": "allen dingen", "count": 19, "videos": 7}, {"phrase": "in meinem", "count": 17, "videos": 7}, {"phrase": "gar nicht", "count": 17, "videos": 7}, {"phrase": "mal kurz", "count": 17, "videos": 7}, {"phrase": "mal wieder", "count": 17, "videos": 7}, {"phrase": "und kannst", "count": 14, "videos": 7}, {"phrase": "heißt die", "count": 13, "videos": 7}, {"phrase": "eine kleine", "count": 13, "videos": 7}, {"phrase": "ich mir", "count": 12, "videos": 7}, {"phrase": "sehr gut", "count": 12, "videos": 7}, {"phrase": "einen kleinen", "count": 11, "videos": 7}, {"phrase": "auf instagram", "count": 11, "videos": 7}, {"phrase": "funktioniert das", "count": 10, "videos": 7}, {"phrase": "da haben", "count": 10, "videos": 7}, {"phrase": "einfach mal", "count": 10, "videos": 7}, {"phrase": "quasi einmal", "count": 10, "videos": 7}, {"phrase": "video soll", "count": 9, "videos": 7}], "3": [{"phrase": "auf jeden fall", "count": 42, "videos": 10}, {"phrase": "in diesem video", "count": 19, "videos": 10}, {"phrase": "herzlich willkommen zu", "count": 10, "videos": 10}, {"phrase": "willkommen zu diesem", "count": 10, "videos": 10}, {"phrase": "zu diesem neuen", "count": 10, "videos": 10}, {"phrase": "diesem neuen video", "count": 10, "videos": 10}, {"phrase": "in home assistant", "count": 37, "videos": 9}, {"phrase": "das heißt wir", "count": 22, "videos": 7}, {"phrase": "mal ein bisschen", "count": 14, "videos": 7}, {"phrase": "das heißt die", "count": 12, "videos": 7}, {"phrase": "so ein bisschen", "count": 9, "videos": 7}, {"phrase": "heißt wir haben", "count": 9, "videos": 7}, {"phrase": "diesem video soll", "count": 8, "videos": 7}, {"phrase": "ich hoffe dir", "count": 8, "videos": 7}, {"phrase": "video in diesem", "count": 8, "videos": 7}, {"phrase": "neuen video in", "count": 7, "videos": 7}, {"phrase": "ich würde sagen", "count": 19, "videos": 6}, {"phrase": "vor allen dingen", "count": 18, "videos": 6}, {"phrase": "haben wir hier", "count": 17, "videos": 6}, {"phrase": "wir haben hier", "count": 15, "videos": 6}, {"phrase": "ich das ganze", "count": 15, "videos": 6}, {"phrase": "das ganze auch", "count": 14, "videos": 6}, {"phrase": "und das ganze", "count": 11, "videos": 6}, {"phrase": "immer mal wieder", "count": 11, "videos": 6}, {"phrase": "das heißt das", "count": 10, "videos": 6}, {"phrase": "hier haben wir", "count": 10, "videos": 6}, {"phrase": "gucken wir uns", "count": 10, "videos": 6}, {"phrase": "tatsächlich sehr sehr", "count": 9, "videos": 6}, {"phrase": "da haben wir", "count": 8, "videos": 6}, {"phrase": "video soll es", "count": 7, "videos": 6}, {"phrase": "auch in home", "count": 7, "videos": 6}, {"phrase": "kannst du dann", "count": 7, "videos": 6}, {"phrase": "vielen dank fürs", "count": 7, "videos": 6}, {"phrase": "das video gefallen", "count": 6, "videos": 6}, {"phrase": "das heißt ich", "count": 14, "videos": 5}, {"phrase": "wir haben jetzt", "count": 9, "videos": 5}, {"phrase": "das heißt du", "count": 8, "videos": 5}, {"phrase": "habe ich mir", "count": 8, "videos": 5}, {"phrase": "das heißt wenn", "count": 8, "videos": 5}, {"phrase": "das ganze jetzt", "count": 8, "videos": 5}, {"phrase": "wir gucken mal", "count": 8, "videos": 5}, {"phrase": "haben jetzt hier", "count": 8, "videos": 5}, {"phrase": "finde ich tatsächlich", "count": 8, "videos": 5}, {"phrase": "sehr sehr gut", "count": 8, "videos": 5}, {"phrase": "in der videobeschreibung", "count": 8, "videos": 5}, {"phrase": "auch ein bisschen", "count": 8, "videos": 5}, {"phrase": "natürlich auch noch", "count": 7, "videos": 5}, {"phrase": "das ganze funktioniert", "count": 7, "videos": 5}, {"phrase": "in meinem fall", "count": 6, "videos": 5}, {"phrase": "das heißt der", "count": 6, "videos": 5}, {"phrase": "dann quasi hier", "count": 6, "videos": 5}, {"phrase": "wir das ganze", "count": 5, "videos": 5}, {"phrase": "bis zum nächsten", "count": 5, "videos": 5}, {"phrase": "zum nächsten video", "count": 5, "videos": 5}, {"phrase": "bleib also gerne", "count": 5, "videos": 5}, {"phrase": "kannst du hier", "count": 5, "videos": 5}, {"phrase": "tatsächlich ein bisschen", "count": 5, "videos": 5}, {"phrase": "home assistant integrieren", "count": 5, "videos": 5}, {"phrase": "gerne noch mal", "count": 5, "videos": 5}, {"phrase": "home assistant integriert", "count": 5, "videos": 5}], "4": [{"phrase": "herzlich willkommen zu diesem", "count": 10, "videos": 10}, {"phrase": "willkommen zu diesem neuen", "count": 10, "videos": 10}, {"phrase": "zu diesem neuen video", "count": 10, "videos": 10}, {"phrase": "das heißt wir haben", "count": 9, "videos": 7}, {"phrase": "in diesem video soll", "count": 8, "videos": 7}, {"phrase": "diesem neuen video in", "count": 7, "videos": 7}, {"phrase": "neuen video in diesem", "count": 7, "videos": 7}, {"phrase": "video in diesem video", "count": 7, "videos": 7}, {"phrase": "diesem video soll es", "count": 7, "videos": 6}, {"phrase": "noch mal ein bisschen", "count": 8, "videos": 5}, {"phrase": "wir haben jetzt hier", "count": 7, "videos": 5}, {"phrase": "in home assistant integriert", "count": 5, "videos": 5}, {"phrase": "vielen dank fürs zuschauen", "count": 5, "videos": 5}, {"phrase": "und vor allen dingen", "count": 8, "videos": 4}, {"phrase": "ich würde sagen wir", "count": 8, "videos": 4}, {"phrase": "auf jeden fall sehr", "count": 6, "videos": 4}, {"phrase": "habe ich das ganze", "count": 6, "videos": 4}, {"phrase": "ich hoffe dir hat", "count": 5, "videos": 4}, {"phrase": "dir hat das video", "count": 4, "videos": 4}, {"phrase": "hat das video gefallen", "count": 4, "videos": 4}, {"phrase": "bis zum nächsten video", "count": 4, "videos": 4}, {"phrase": "bleib also gerne dran", "count": 4, "videos": 4}, {"phrase": "auch in home assistant", "count": 4, "videos": 4}, {"phrase": "in home assistant integrieren", "count": 4, "videos": 4}, {"phrase": "und ich würde sagen", "count": 4, "videos": 4}, {"phrase": "heißt wir haben hier", "count": 4, "videos": 4}, {"phrase": "dann haben wir hier", "count": 8, "videos": 3}, {"phrase": "das heißt wir gehen", "count": 7, "videos": 3}, {"phrase": "würde sagen wir gucken", "count": 5, "videos": 3}, {"phrase": "das heißt ich habe", "count": 5, "videos": 3}, {"phrase": "das ganze habe ich", "count": 5, "videos": 3}, {"phrase": "das heißt du kannst", "count": 4, "videos": 3}, {"phrase": "ich habe das ganze", "count": 4, "videos": 3}, {"phrase": "und hier haben wir", "count": 4, "videos": 3}, {"phrase": "das heißt wenn du", "count": 4, "videos": 3}, {"phrase": "und dann kannst du", "count": 4, "videos": 3}, {"phrase": "wir gehen jetzt einmal", "count": 4, "videos": 3}, {"phrase": "heißt wir haben jetzt", "count": 4, "videos": 3}, {"phrase": "das ganze ist ein", "count": 4, "videos": 3}, {"phrase": "das heißt du hast", "count": 3, "videos": 3}, {"phrase": "integration in home assistant", "count": 3, "videos": 3}, {"phrase": "und wie du siehst", "count": 3, "videos": 3}, {"phrase": "hoffe dir hat das", "count": 3, "videos": 3}, {"phrase": "das video gefallen ich", "count": 3, "videos": 3}, {"phrase": "video gefallen ich hoffe", "count": 3, "videos": 3}, {"phrase": "auf meinen anderen social", "count": 3, "videos": 3}, {"phrase": "meinen anderen social media", "count": 3, "videos": 3}, {"phrase": "video soll es mal", "count": 3, "videos": 3}, {"phrase": "wie ich das ganze", "count": 3, "videos": 3}, {"phrase": "dann kannst du das", "count": 3, "videos": 3}, {"phrase": "auf jeden fall ein", "count": 3, "videos": 3}, {"phrase": "auf instagram und tiktok", "count": 3, "videos": 3}, {"phrase": "wir gucken mal eben", "count": 3, "videos": 3}, {"phrase": "direkt in home assistant", "count": 3, "videos": 3}, {"phrase": "jeden fall sehr sehr", "count": 3, "videos": 3}, {"phrase": "und hier siehst du", "count": 3, "videos": 3}, {"phrase": "immer so ein bisschen", "count": 3, "videos": 3}, {"phrase": "und das funktioniert tatsächlich", "count": 3, "videos": 3}, {"phrase": "und zwar habe ich", "count": 3, "videos": 3}, {"phrase": "sehr sehr gut und", "count": 3, "videos": 3}], "5": [{"phrase": "herzlich willkommen zu diesem neuen", "count": 10, "videos": 10}, {"phrase": "willkommen zu diesem neuen video", "count": 10, "videos": 10}, {"phrase": "zu diesem neuen video in", "count": 7, "videos": 7}, {"phrase": "diesem neuen video in diesem", "count": 7, "videos": 7}, {"phrase": "neuen video in diesem video", "count": 7, "videos": 7}, {"phrase": "in diesem video soll es", "count": 7, "videos": 6}, {"phrase": "video in diesem video soll", "count": 6, "videos": 6}, {"phrase": "dir hat das video gefallen", "count": 4, "videos": 4}, {"phrase": "das heißt wir haben hier", "count": 4, "videos": 4}, {"phrase": "ich würde sagen wir gucken", "count": 4, "videos": 3}, {"phrase": "das heißt wir haben jetzt", "count": 4, "videos": 3}, {"phrase": "ich hoffe dir hat das", "count": 3, "videos": 3}, {"phrase": "hoffe dir hat das video", "count": 3, "videos": 3}, {"phrase": "auf meinen anderen social media", "count": 3, "videos": 3}, {"phrase": "diesem video soll es mal", "count": 3, "videos": 3}, {"phrase": "video soll es mal um", "count": 3, "videos": 3}, {"phrase": "auf jeden fall sehr sehr", "count": 3, "videos": 3}, {"phrase": "und ich würde sagen wir", "count": 3, "videos": 3}, {"phrase": "heißt wir haben jetzt hier", "count": 3, "videos": 3}, {"phrase": "dann haben wir hier noch", "count": 3, "videos": 2}, {"phrase": "das heißt wir gehen jetzt", "count": 3, "videos": 2}, {"phrase": "heißt wir gehen jetzt einmal", "count": 3, "videos": 2}, {"phrase": "wir gehen jetzt einmal hier", "count": 3, "videos": 2}, {"phrase": "das ganze habe ich dann", "count": 3, "videos": 2}, {"phrase": "das heißt wir gehen hier", "count": 3, "videos": 2}, {"phrase": "wie du siehst habe ich", "count": 2, "videos": 2}, {"phrase": "auch gar nicht mehr so", "count": 2, "videos": 2}, {"phrase": "hat das video gefallen ich", "count": 2, "videos": 2}, {"phrase": "das video gefallen ich hoffe", "count": 2, "videos": 2}, {"phrase": "ich hoffe du hast ein", "count": 2, "videos": 2}, {"phrase": "hoffe du hast ein gefühl", "count": 2, "videos": 2}, {"phrase": "du hast ein gefühl dafür", "count": 2, "videos": 2}, {"phrase": "hast ein gefühl dafür bekommen", "count": 2, "videos": 2}, {"phrase": "und bis zum nächsten video", "count": 2, "videos": 2}, {"phrase": "folg mir gerne noch auf", "count": 2, "videos": 2}, {"phrase": "mir gerne noch auf meinen", "count": 2, "videos": 2}, {"phrase": "gerne noch auf meinen anderen", "count": 2, "videos": 2}, {"phrase": "noch auf meinen anderen social", "count": 2, "videos": 2}, {"phrase": "meinen anderen social media kanälen", "count": 2, "videos": 2}, {"phrase": "da habe ich jetzt einfach", "count": 2, "videos": 2}, {"phrase": "was tatsächlich noch mal ein", "count": 2, "videos": 2}, {"phrase": "auch noch mal ein bisschen", "count": 2, "videos": 2}, {"phrase": "ich das ganze jetzt in", "count": 2, "videos": 2}, {"phrase": "ich bin auf jeden fall", "count": 2, "videos": 2}, {"phrase": "ich hoffe dir das video", "count": 2, "videos": 2}, {"phrase": "hoffe dir das video gefallen", "count": 2, "videos": 2}, {"phrase": "sehen möchtest folg mir gerne", "count": 2, "videos": 2}, {"phrase": "in home assistant integrieren das", "count": 2, "videos": 2}, {"phrase": "das heißt wir gucken mal", "count": 2, "videos": 2}, {"phrase": "du hast die möglichkeit die", "count": 2, "videos": 2}, {"phrase": "gucken wir uns am besten", "count": 2, "videos": 2}, {"phrase": "wir uns am besten mal", "count": 2, "videos": 2}, {"phrase": "das ist eine kamera die", "count": 2, "videos": 2}, {"phrase": "das ganze auch noch mal", "count": 2, "videos": 2}, {"phrase": "das heißt wenn du ein", "count": 2, "videos": 2}, {"phrase": "würde sagen wir gucken uns", "count": 2, "videos": 2}, {"phrase": "auf jeden fall eine sehr", "count": 2, "videos": 2}, {"phrase": "jeden fall eine sehr sehr", "count": 2, "videos": 2}, {"phrase": "diesem video soll es heute", "count": 2, "videos": 2}, {"phrase": "video soll es heute mal", "count": 2, "videos": 2}], "6": [{"phrase": "herzlich willkommen zu diesem neuen video", "count": 10, "videos": 10}, {"phrase": "willkommen zu diesem neuen video in", "count": 7, "videos": 7}, {"phrase": "zu diesem neuen video in diesem", "count": 7, "videos": 7}, {"phrase": "diesem neuen video in diesem video", "count": 7, "videos": 7}, {"phrase": "neuen video in diesem video soll", "count": 6, "videos": 6}, {"phrase": "video in diesem video soll es", "count": 6, "videos": 6}, {"phrase": "ich hoffe dir hat das video", "count": 3, "videos": 3}, {"phrase": "hoffe dir hat das video gefallen", "count": 3, "videos": 3}, {"phrase": "in diesem video soll es mal", "count": 3, "videos": 3}, {"phrase": "diesem video soll es mal um", "count": 3, "videos": 3}, {"phrase": "das heißt wir haben jetzt hier", "count": 3, "videos": 3}, {"phrase": "das heißt wir gehen jetzt einmal", "count": 3, "videos": 2}, {"phrase": "heißt wir gehen jetzt einmal hier", "count": 3, "videos": 2}, {"phrase": "dir hat das video gefallen ich", "count": 2, "videos": 2}, {"phrase": "hat das video gefallen ich hoffe", "count": 2, "videos": 2}, {"phrase": "ich hoffe du hast ein gefühl", "count": 2, "videos": 2}, {"phrase": "hoffe du hast ein gefühl dafür", "count": 2, "videos": 2}, {"phrase": "du hast ein gefühl dafür bekommen", "count": 2, "videos": 2}, {"phrase": "folg mir gerne noch auf meinen", "count": 2, "videos": 2}, {"phrase": "mir gerne noch auf meinen anderen", "count": 2, "videos": 2}, {"phrase": "gerne noch auf meinen anderen social", "count": 2, "videos": 2}, {"phrase": "noch auf meinen anderen social media", "count": 2, "videos": 2}, {"phrase": "auf meinen anderen social media kanälen", "count": 2, "videos": 2}, {"phrase": "ich hoffe dir das video gefallen", "count": 2, "videos": 2}, {"phrase": "gucken wir uns am besten mal", "count": 2, "videos": 2}, {"phrase": "und ich würde sagen wir gucken", "count": 2, "videos": 2}, {"phrase": "auf jeden fall eine sehr sehr", "count": 2, "videos": 2}, {"phrase": "in diesem video soll es heute", "count": 2, "videos": 2}, {"phrase": "diesem video soll es heute mal", "count": 2, "videos": 2}, {"phrase": "video soll es heute mal um", "count": 2, "videos": 2}, {"phrase": "und hier sehen wir auch schon", "count": 2, "videos": 2}, {"phrase": "und dann haben wir hier noch", "count": 2, "videos": 2}, {"phrase": "vielen dank fürs zuschauen bis zum", "count": 2, "videos": 2}, {"phrase": "dank fürs zuschauen bis zum nächsten", "count": 2, "videos": 2}, {"phrase": "heißt wir haben jetzt hier die", "count": 2, "videos": 2}, {"phrase": "wir gehen jetzt einmal hier in", "count": 2, "videos": 2}, {"phrase": "das ganze habe ich dann auch", "count": 2, "videos": 2}, {"phrase": "ganze habe ich dann auch in", "count": 2, "videos": 2}]}, "opener_ngrams": [{"phrase": "herzlich willkommen zu", "count": 10}, {"phrase": "willkommen zu diesem", "count": 10}, {"phrase": "zu diesem neuen", "count": 10}, {"phrase": "diesem neuen video", "count": 10}, {"phrase": "herzlich willkommen zu diesem", "count": 10}, {"phrase": "willkommen zu diesem neuen", "count": 10}, {"phrase": "zu diesem neuen video", "count": 10}, {"phrase": "herzlich willkommen zu diesem neuen", "count": 10}, {"phrase": "willkommen zu diesem neuen video", "count": 10}, {"phrase": "neuen video in", "count": 7}, {"phrase": "video in diesem", "count": 7}, {"phrase": "in diesem video", "count": 7}, {"phrase": "diesem neuen video in", "count": 7}, {"phrase": "neuen video in diesem", "count": 7}, {"phrase": "video in diesem video", "count": 7}, {"phrase": "zu diesem neuen video in", "count": 7}, {"phrase": "diesem neuen video in diesem", "count": 7}, {"phrase": "neuen video in diesem video", "count": 7}, {"phrase": "diesem video soll", "count": 6}, {"phrase": "video soll es", "count": 6}, {"phrase": "in diesem video soll", "count": 6}, {"phrase": "diesem video soll es", "count": 6}, {"phrase": "video in diesem video soll", "count": 6}, {"phrase": "in diesem video soll es", "count": 6}, {"phrase": "soll es mal", "count": 4}, {"phrase": "es mal um", "count": 4}, {"phrase": "soll es mal um", "count": 4}, {"phrase": "video soll es mal", "count": 3}, {"phrase": "diesem video soll es mal", "count": 3}, {"phrase": "video soll es mal um", "count": 3}, {"phrase": "wie ich das", "count": 2}, {"phrase": "ich das ganze", "count": 2}, {"phrase": "wie ich das ganze", "count": 2}, {"phrase": "soll es heute", "count": 2}, {"phrase": "es heute mal", "count": 2}, {"phrase": "heute mal um", "count": 2}, {"phrase": "video soll es heute", "count": 2}, {"phrase": "soll es heute mal", "count": 2}, {"phrase": "es heute mal um", "count": 2}, {"phrase": "diesem video soll es heute", "count": 2}], "closer_ngrams": [{"phrase": "zum nächsten video", "count": 4}, {"phrase": "bis zum nächsten", "count": 4}, {"phrase": "vielen dank fürs", "count": 4}, {"phrase": "dank fürs zuschauen", "count": 4}, {"phrase": "vielen dank fürs zuschauen", "count": 4}, {"phrase": "bis zum nächsten video", "count": 3}, {"phrase": "folg mir gerne", "count": 2}, {"phrase": "wir sehen uns", "count": 2}, {"phrase": "ich hoffe dir", "count": 2}, {"phrase": "das video gefallen", "count": 2}, {"phrase": "und bis dahin", "count": 2}, {"phrase": "fürs zuschauen bis", "count": 2}, {"phrase": "zuschauen bis zum", "count": 2}, {"phrase": "dank fürs zuschauen bis", "count": 2}, {"phrase": "fürs zuschauen bis zum", "count": 2}, {"phrase": "zuschauen bis zum nächsten", "count": 2}, {"phrase": "vielen dank fürs zuschauen bis", "count": 2}, {"phrase": "dank fürs zuschauen bis zum", "count": 2}, {"phrase": "fürs zuschauen bis zum nächsten", "count": 2}], "verbatim_openers": [], "verbatim_closers": [], "fillers": [["mal", 333], ["so", 151], ["eben", 123], ["ja", 114], ["quasi", 95], ["also", 94], ["ähm", 77], ["äh", 38], ["halt", 11], ["wohl", 4], ["ah", 1]]};
+
+const STAT_CARDS = [
+  { v: DATA.video_count, l: 'Videos' },
+  { v: DATA.total_words.toLocaleString('de-DE'), l: 'Wörter gesamt' },
+  { v: DATA.overall_unique.toLocaleString('de-DE'), l: 'Unique Wörter' },
+  { v: DATA.avg_wpm.toFixed(0), l: 'Ø Wörter/Min' },
+  { v: DATA.total_duration_human, l: 'Gesamt-Dauer' },
+];
+const statsEl = document.getElementById('stats');
+STAT_CARDS.forEach(s => {
+  const d = document.createElement('div'); d.className = 'stat';
+  d.innerHTML = `<div class="v">${s.v}</div><div class="l">${s.l}</div>`;
+  statsEl.appendChild(d);
+});
+
+const TABS = [
+  { id: 'cmp',     label: 'Video-Vergleich' },
+  { id: 'words',   label: 'Aggregat Wörter' },
+  { id: 'reach',   label: 'Wort-Reichweite' },
+  { id: 'n2',      label: '2-Gramme' },
+  { id: 'n3',      label: '3-Gramme' },
+  { id: 'n4',      label: '4-Gramme' },
+  { id: 'n5',      label: '5-Gramme' },
+  { id: 'n6',      label: '6-Gramme' },
+  { id: 'frame',   label: 'Intro / Outro' },
+  { id: 'fillers', label: 'Füllwörter' },
+];
+
+const nav = document.getElementById('nav');
+const main = document.getElementById('main');
+TABS.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.textContent = t.label;
+  if (i === 0) b.classList.add('active');
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('section').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('sec-' + t.id).classList.add('active');
+  };
+  nav.appendChild(b);
+});
+
+function makeSection(id, title, hint, active=false) {
+  const s = document.createElement('section');
+  s.id = 'sec-' + id;
+  if (active) s.classList.add('active');
+  const h = document.createElement('h2'); h.textContent = title; s.appendChild(h);
+  if (hint) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = hint; s.appendChild(p); }
+  main.appendChild(s);
+  return s;
+}
+function escape(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+// ---- video comparison table ----
+{
+  const sec = makeSection('cmp', 'Video-Vergleich', 'Klick auf eine Spalte zum Sortieren. Klick auf den Titel öffnet den Pro-Video Report.', true);
+  const COLS = [
+    { k: 'title',     l: 'Titel', t: true },
+    { k: 'duration',  l: 'Dauer',     fmt: (v, r) => r.duration_human },
+    { k: 'words',     l: 'Wörter',    fmt: v => v.toLocaleString('de-DE') },
+    { k: 'unique',    l: 'Unique',    fmt: v => v.toLocaleString('de-DE') },
+    { k: 'ttr',       l: 'TTR',       fmt: v => v.toFixed(3) },
+    { k: 'wpm',       l: 'wpm',       fmt: v => v.toFixed(0) },
+    { k: 'sentences', l: 'Sätze',     fmt: v => v.toLocaleString('de-DE') },
+    { k: 'avg_sent_len', l: 'Ø Wörter/Satz', fmt: v => v.toFixed(1) },
+  ];
+  const table = document.createElement('table'); table.className = 'cmp';
+  const thead = document.createElement('thead');
+  const trh = document.createElement('tr');
+  COLS.forEach(c => {
+    const th = document.createElement('th');
+    th.textContent = c.l;
+    if (c.t) th.className = 't';
+    th.dataset.k = c.k;
+    th.onclick = () => sortBy(c.k);
+    trh.appendChild(th);
+  });
+  thead.appendChild(trh); table.appendChild(thead);
+  const tbody = document.createElement('tbody');
+  table.appendChild(tbody);
+  sec.appendChild(table);
+
+  let sortKey = 'duration', sortDesc = true;
+  function sortBy(k) {
+    if (sortKey === k) sortDesc = !sortDesc;
+    else { sortKey = k; sortDesc = true; }
+    render();
+  }
+  function render() {
+    document.querySelectorAll('table.cmp th').forEach(th => th.classList.toggle('sorted', th.dataset.k === sortKey));
+    const rows = DATA.per_video.slice().sort((a, b) => {
+      const va = a[sortKey], vb = b[sortKey];
+      if (typeof va === 'string') return sortDesc ? vb.localeCompare(va) : va.localeCompare(vb);
+      return sortDesc ? vb - va : va - vb;
+    });
+    tbody.innerHTML = '';
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      COLS.forEach(c => {
+        const td = document.createElement('td');
+        if (c.t) {
+          td.className = 't';
+          td.innerHTML = `<div>${escape(r.title)}</div><a href="single_report_${escape(r.id)}.html">Report</a> · <a href="${escape(r.url)}" target="_blank">YouTube</a>`;
+        } else {
+          td.textContent = c.fmt ? c.fmt(r[c.k], r) : r[c.k];
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+  render();
+}
+
+// ---- words cloud ----
+{
+  const sec = makeSection('words', 'Top Inhaltswörter (aggregiert)', 'Schriftgröße ∝ √Häufigkeit. Stoppwörter & Worte ≤ 2 Zeichen ausgeschlossen.');
+  const cloud = document.createElement('div'); cloud.className = 'cloud';
+  const max = DATA.top_content_words[0]?.count || 1;
+  DATA.top_content_words.forEach(item => {
+    const size = 12 + 28 * Math.sqrt(item.count / max);
+    const el = document.createElement('span'); el.className = 'item';
+    el.style.fontSize = size.toFixed(1) + 'px';
+    el.innerHTML = `<span>${escape(item.word)}</span><span class="count">${item.count}</span><span class="vids">${item.videos} vids</span>`;
+    cloud.appendChild(el);
+  });
+  sec.appendChild(cloud);
+}
+
+// ---- word reach (in how many videos) ----
+{
+  const sec = makeSection('reach', 'Wort-Reichweite', 'Wörter sortiert nach: in wie vielen Videos sie vorkommen, dann Häufigkeit.');
+  const items = DATA.top_content_words.slice().sort((a, b) => (b.videos - a.videos) || (b.count - a.count)).slice(0, 60);
+  const wrap = document.createElement('div'); wrap.className = 'bars';
+  const max = items[0]?.count || 1;
+  items.forEach(it => {
+    const row = document.createElement('div'); row.className = 'bar';
+    row.innerHTML = `
+      <div class="num">${it.count}</div>
+      <div class="label">${escape(it.word)}</div>
+      <div class="vid">${it.videos} / ${DATA.video_count} vids</div>
+      <div class="track" style="width:${(it.count/max*100).toFixed(1)}%"></div>
+    `;
+    wrap.appendChild(row);
+  });
+  sec.appendChild(wrap);
+}
+
+// ---- n-grams ----
+[2,3,4,5,6].forEach(n => {
+  const list = DATA.ngrams[n] || [];
+  const sec = makeSection('n' + n, `Top ${n}-Gramme`,
+    list.length ? 'Sortiert nach Anzahl Videos, dann Gesamthäufigkeit.' : 'Keine wiederkehrenden Phrasen.');
+  if (!list.length) return;
+  const wrap = document.createElement('div'); wrap.className = 'bars';
+  const max = list[0].count;
+  list.forEach(r => {
+    const row = document.createElement('div'); row.className = 'bar';
+    row.innerHTML = `
+      <div class="num">${r.count}</div>
+      <div class="label">${escape(r.phrase)}</div>
+      <div class="vid">${r.videos} / ${DATA.video_count} vids</div>
+      <div class="track" style="width:${(r.count/max*100).toFixed(1)}%"></div>
+    `;
+    wrap.appendChild(row);
+  });
+  sec.appendChild(wrap);
+});
+
+// ---- intro / outro ----
+{
+  const sec = makeSection('frame', 'Intros & Outros', 'Wiederkehrende Phrasen am Anfang/Ende und wörtliche Wiederholungen.');
+  const grid = document.createElement('div'); grid.className = 'grid2';
+
+  function side(title, ngs, verbatim) {
+    const col = document.createElement('div');
+    const h = document.createElement('h3'); h.textContent = title;
+    h.style.cssText = 'font-size:14px;color:var(--muted);margin:0 0 8px;font-weight:500;';
+    col.appendChild(h);
+
+    if (ngs.length) {
+      const wrap = document.createElement('div'); wrap.className = 'bars';
+      const max = ngs[0].count;
+      ngs.forEach(r => {
+        const row = document.createElement('div'); row.className = 'bar';
+        row.innerHTML = `<div class="num">${r.count}</div><div class="label">${escape(r.phrase)}</div><div class="vid"></div><div class="track" style="width:${(r.count/max*100).toFixed(1)}%"></div>`;
+        wrap.appendChild(row);
+      });
+      col.appendChild(wrap);
+    } else {
+      const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Keine wiederkehrenden Phrasen.';
+      col.appendChild(p);
+    }
+
+    if (verbatim.length) {
+      const vh = document.createElement('h3'); vh.textContent = 'Wörtliche Wiederholungen';
+      vh.style.cssText = 'font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:500;';
+      col.appendChild(vh);
+      verbatim.forEach(([phrase, count]) => {
+        const q = document.createElement('div'); q.className = 'quote';
+        q.innerHTML = `<div class="q-meta">${count}× wiederholt</div>${escape(phrase)}`;
+        col.appendChild(q);
+      });
+    }
+    return col;
+  }
+
+  grid.append(
+    side('Intros (n-Gramme, erste 8 s)', DATA.opener_ngrams, DATA.verbatim_openers),
+    side('Outros (n-Gramme, letzte 12 s)', DATA.closer_ngrams, DATA.verbatim_closers),
+  );
+  sec.appendChild(grid);
+}
+
+// ---- fillers ----
+{
+  const sec = makeSection('fillers', 'Füllwörter (aggregiert)', 'Über alle Videos summiert.');
+  if (!DATA.fillers.length) {
+    const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Keine erkannt.';
+    sec.appendChild(p);
+  } else {
+    const wrap = document.createElement('div'); wrap.className = 'bars';
+    const max = DATA.fillers[0][1];
+    DATA.fillers.forEach(([w, c]) => {
+      const row = document.createElement('div'); row.className = 'bar';
+      row.innerHTML = `<div class="num">${c}</div><div class="label">${escape(w)}</div><div class="vid"></div><div class="track" style="width:${(c/max*100).toFixed(1)}%"></div>`;
+      wrap.appendChild(row);
+    });
+    sec.appendChild(wrap);
+  }
+}
+</script>
+</body>
+</html>

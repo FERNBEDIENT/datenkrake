@@ -1,0 +1,3291 @@
+{
+  "video_id": "PBeNvc7ezow",
+  "title": "Building a Mobile Network Rack with UniFi 2/2 | Network Configuration",
+  "url": "https://www.youtube.com/watch?v=PBeNvc7ezow",
+  "upload_date": null,
+  "duration": 1146.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "wie man die Softwarekonfiguration von",
+      "start": 0.12,
+      "duration": 4.199
+    },
+    {
+      "text": "dem mobilen Unifir hinter mir vornimmt",
+      "start": 2.28,
+      "duration": 3.479
+    },
+    {
+      "text": "und was man da beachten muss und wie man",
+      "start": 4.319,
+      "duration": 2.6
+    },
+    {
+      "text": "es vielleicht strukturieren kann. Genau,",
+      "start": 5.759,
+      "duration": 3.271
+    },
+    {
+      "text": "das schauen wir uns an in diesem Video.",
+      "start": 6.919,
+      "duration": 7.711
+    },
+    {
+      "text": "[Musik]",
+      "start": 9.03,
+      "duration": 5.6
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu Teil 2",
+      "start": 15.04,
+      "duration": 3.72
+    },
+    {
+      "text": "von meinem mobilen Unifireck. Ihr seht's",
+      "start": 17.119,
+      "duration": 3.201
+    },
+    {
+      "text": "da im Hintergrund, im ersten Teil haben",
+      "start": 18.76,
+      "duration": 3.16
+    },
+    {
+      "text": "wir das Ganze ja zusammengeschraubt,",
+      "start": 20.32,
+      "duration": 3.08
+    },
+    {
+      "text": "alle Schrauben festgezogen, alles so ein",
+      "start": 21.92,
+      "duration": 3.199
+    },
+    {
+      "text": "bisschen reingebaut, sass das am Ende",
+      "start": 23.4,
+      "duration": 3.039
+    },
+    {
+      "text": "des Tages auch passt, aber wir haben es",
+      "start": 25.119,
+      "duration": 2.761
+    },
+    {
+      "text": "nicht konfiguriert und genau das machen",
+      "start": 26.439,
+      "duration": 3.121
+    },
+    {
+      "text": "wir jetzt in diesem Teil. Falls ihr den",
+      "start": 27.88,
+      "duration": 2.92
+    },
+    {
+      "text": "ersten Teil verpasst haben solltet,",
+      "start": 29.56,
+      "duration": 2.679
+    },
+    {
+      "text": "checkt gerne oben rechts im Eck die",
+      "start": 30.8,
+      "duration": 2.4
+    },
+    {
+      "text": "Verlinkung oder unten in der",
+      "start": 32.239,
+      "duration": 2.281
+    },
+    {
+      "text": "Videobeschreibung ab. Dann könnt ihr da",
+      "start": 33.2,
+      "duration": 2.76
+    },
+    {
+      "text": "natürlich entsprechend reinschauen. Auch",
+      "start": 34.52,
+      "duration": 2.879
+    },
+    {
+      "text": "da gibt's natürlich die ausführliche",
+      "start": 35.96,
+      "duration": 2.759
+    },
+    {
+      "text": "Produktliste, falls ihr das irgendwie",
+      "start": 37.399,
+      "duration": 2.881
+    },
+    {
+      "text": "nachbauen wollt oder falls ihr sagt, ach",
+      "start": 38.719,
+      "duration": 3.281
+    },
+    {
+      "text": "Jan, diese Reckwanne brauche ich auch",
+      "start": 40.28,
+      "duration": 3.4
+    },
+    {
+      "text": "oder dieses Reck ist irgendwie cool,",
+      "start": 42.0,
+      "duration": 2.84
+    },
+    {
+      "text": "dann könnt ihr das natürlich unten in",
+      "start": 43.68,
+      "duration": 2.32
+    },
+    {
+      "text": "der Videobeschreibung tun. Da gibt's",
+      "start": 44.84,
+      "duration": 2.96
+    },
+    {
+      "text": "eine kleine Liste von Thoman und Amazon,",
+      "start": 46.0,
+      "duration": 2.84
+    },
+    {
+      "text": "wo ihr dann entsprechend die Sachen",
+      "start": 47.8,
+      "duration": 2.56
+    },
+    {
+      "text": "findet. Und ich würde sagen, wir starten",
+      "start": 48.84,
+      "duration": 2.64
+    },
+    {
+      "text": "rein. Wir konfigurieren jetzt ein",
+      "start": 50.36,
+      "duration": 3.24
+    },
+    {
+      "text": "bisschen ein paar Sachen in dem Unify Re",
+      "start": 51.48,
+      "duration": 3.879
+    },
+    {
+      "text": "und ich würde sagen, los geht's. Starten",
+      "start": 53.6,
+      "duration": 3.279
+    },
+    {
+      "text": "wir also rein. Ich habe das Cloud",
+      "start": 55.359,
+      "duration": 3.321
+    },
+    {
+      "text": "Gateway Max jetzt schon mal an Start",
+      "start": 56.879,
+      "duration": 3.64
+    },
+    {
+      "text": "gebracht. Habe das einmal über die Unify",
+      "start": 58.68,
+      "duration": 4.0
+    },
+    {
+      "text": "App initialisiert. Einmalig, das ist ja",
+      "start": 60.519,
+      "duration": 3.561
+    },
+    {
+      "text": "ein Standerprozess. Ihr kennt das Ganze",
+      "start": 62.68,
+      "duration": 3.119
+    },
+    {
+      "text": "ja schon von diversen anderen Videos.",
+      "start": 64.08,
+      "duration": 2.92
+    },
+    {
+      "text": "Ich habe das nur noch mal umbenannt in",
+      "start": 65.799,
+      "duration": 4.121
+    },
+    {
+      "text": "SA Production Reateway und habe",
+      "start": 67.0,
+      "duration": 4.2
+    },
+    {
+      "text": "letztendlich einmal alles mit Strom",
+      "start": 69.92,
+      "duration": 2.68
+    },
+    {
+      "text": "verbunden. Das einzige, was ich noch",
+      "start": 71.2,
+      "duration": 3.12
+    },
+    {
+      "text": "nicht angeschlossen habe, ist den den",
+      "start": 72.6,
+      "duration": 3.08
+    },
+    {
+      "text": "Access Point und die Kamera. Das werden",
+      "start": 74.32,
+      "duration": 3.32
+    },
+    {
+      "text": "wir jetzt sukzessiv alle zusammen einmal",
+      "start": 75.68,
+      "duration": 3.759
+    },
+    {
+      "text": "konfigurieren. Dann würde ich sagen,",
+      "start": 77.64,
+      "duration": 3.76
+    },
+    {
+      "text": "starten wir einmal rein. Und als erstes",
+      "start": 79.439,
+      "duration": 3.521
+    },
+    {
+      "text": "würde ich mal sagen, wir definieren",
+      "start": 81.4,
+      "duration": 3.96
+    },
+    {
+      "text": "jetzt einmal kurz den Faoverladen. Dazu",
+      "start": 82.96,
+      "duration": 4.64
+    },
+    {
+      "text": "gehe ich hier auf die Settings. Ähm und",
+      "start": 85.36,
+      "duration": 4.36
+    },
+    {
+      "text": "dann können wir hier quasi bei Internet",
+      "start": 87.6,
+      "duration": 3.92
+    },
+    {
+      "text": "eine zweite Warnverbindung, natürlich",
+      "start": 89.72,
+      "duration": 2.92
+    },
+    {
+      "text": "nicht laden, eine Warnverbindung",
+      "start": 91.52,
+      "duration": 2.639
+    },
+    {
+      "text": "definieren. So, jetzt habe ich hier den",
+      "start": 92.64,
+      "duration": 3.92
+    },
+    {
+      "text": "Secondary. Es ist so, dass man ja bei",
+      "start": 94.159,
+      "duration": 4.881
+    },
+    {
+      "text": "den möglichen Locations, wo wir sind,",
+      "start": 96.56,
+      "duration": 4.08
+    },
+    {
+      "text": "haben wir meistens entweder eine direkt",
+      "start": 99.04,
+      "duration": 3.439
+    },
+    {
+      "text": "eine feste Leitung, Netzwerkkabel, wo",
+      "start": 100.64,
+      "duration": 3.839
+    },
+    {
+      "text": "wir quasi uns direkt dranstecken können",
+      "start": 102.479,
+      "duration": 3.6
+    },
+    {
+      "text": "oder wir haben halt dann nur die",
+      "start": 104.479,
+      "duration": 3.041
+    },
+    {
+      "text": "Möglichkeit über unseren LTE Router zu",
+      "start": 106.079,
+      "duration": 2.64
+    },
+    {
+      "text": "gehen. Wenn wir aber die erste",
+      "start": 107.52,
+      "duration": 2.959
+    },
+    {
+      "text": "Möglichkeit haben, also einen normales",
+      "start": 108.719,
+      "duration": 3.201
+    },
+    {
+      "text": "LANKabel, was wir anstecken können, dann",
+      "start": 110.479,
+      "duration": 2.96
+    },
+    {
+      "text": "wäre es ja cool, wenn wir quasi den LTE",
+      "start": 111.92,
+      "duration": 2.64
+    },
+    {
+      "text": "Router auch als so ein bisschen als",
+      "start": 113.439,
+      "duration": 3.32
+    },
+    {
+      "text": "Backup hätten. Dazu gehen wir quasi hier",
+      "start": 114.56,
+      "duration": 4.239
+    },
+    {
+      "text": "einmal auf den Namen und haben dann hier",
+      "start": 116.759,
+      "duration": 3.64
+    },
+    {
+      "text": "die Möglichkeit das einzugeben. Ich",
+      "start": 118.799,
+      "duration": 3.6
+    },
+    {
+      "text": "würde jetzt hier sagen LTE Router und",
+      "start": 120.399,
+      "duration": 3.481
+    },
+    {
+      "text": "dann können wir den letztendlich auf",
+      "start": 122.399,
+      "duration": 2.72
+    },
+    {
+      "text": "einen Port assign. Ich würde jetzt in",
+      "start": 123.88,
+      "duration": 2.96
+    },
+    {
+      "text": "dem Fall Port 4 einmal nehmen. Da sagt",
+      "start": 125.119,
+      "duration": 4.321
+    },
+    {
+      "text": "er mir natürlich hier Portimale",
+      "start": 126.84,
+      "duration": 4.6
+    },
+    {
+      "text": "Performance. Aber ich sag mal als Backup",
+      "start": 129.44,
+      "duration": 3.72
+    },
+    {
+      "text": "reicht das erstmal. Dann stehen wir hier",
+      "start": 131.44,
+      "duration": 5.12
+    },
+    {
+      "text": "noch die Internetspeed ein Download 50",
+      "start": 133.16,
+      "duration": 5.4
+    },
+    {
+      "text": "und Upload von 25. Klick dann hier",
+      "start": 136.56,
+      "duration": 3.84
+    },
+    {
+      "text": "einmal auf Apply changes und dann ist",
+      "start": 138.56,
+      "duration": 3.12
+    },
+    {
+      "text": "letztendlich das Ganze soweit",
+      "start": 140.4,
+      "duration": 2.76
+    },
+    {
+      "text": "konfiguriert. Das hat den großen",
+      "start": 141.68,
+      "duration": 3.36
+    },
+    {
+      "text": "Vorteil, wenn ich jetzt z.B. im LDE",
+      "start": 143.16,
+      "duration": 3.28
+    },
+    {
+      "text": "Router, da habe ich ja auch ein DHCPS",
+      "start": 145.04,
+      "duration": 3.24
+    },
+    {
+      "text": "Server integriert. Ähm, da gibt's dann",
+      "start": 146.44,
+      "duration": 3.12
+    },
+    {
+      "text": "halt keine Probleme, wenn ich den jetzt",
+      "start": 148.28,
+      "duration": 4.16
+    },
+    {
+      "text": "auf einmal den DCPS vom LTE Router mit",
+      "start": 149.56,
+      "duration": 4.759
+    },
+    {
+      "text": "auf das Gateway drauf stecke, normal in",
+      "start": 152.44,
+      "duration": 3.04
+    },
+    {
+      "text": "den Lbereich, weil die",
+      "start": 154.319,
+      "duration": 3.401
+    },
+    {
+      "text": "Warnschnittstellen quasi losgelöst sind",
+      "start": 155.48,
+      "duration": 3.64
+    },
+    {
+      "text": "von den Ladenschnittstellen, sodass",
+      "start": 157.72,
+      "duration": 3.239
+    },
+    {
+      "text": "wirklich da auch ein DHCPS Server aktiv",
+      "start": 159.12,
+      "duration": 3.399
+    },
+    {
+      "text": "werden kann, ohne dass es jetzt",
+      "start": 160.959,
+      "duration": 3.601
+    },
+    {
+      "text": "irgendwie den anderen DHCP Server so ein",
+      "start": 162.519,
+      "duration": 3.72
+    },
+    {
+      "text": "bisschen behindert. Ähm und es ist",
+      "start": 164.56,
+      "duration": 3.08
+    },
+    {
+      "text": "sowieso eine andere IP Range, also von",
+      "start": 166.239,
+      "duration": 3.481
+    },
+    {
+      "text": "daher würde das sowieso nicht auffallen.",
+      "start": 167.64,
+      "duration": 3.36
+    },
+    {
+      "text": "Ähm aber damit es halt zu keinen",
+      "start": 169.72,
+      "duration": 2.799
+    },
+    {
+      "text": "Konflikten kommt, äh sollte man das",
+      "start": 171.0,
+      "duration": 2.72
+    },
+    {
+      "text": "schon machen. Ich würde sagen, ich steck",
+      "start": 172.519,
+      "duration": 2.841
+    },
+    {
+      "text": "mal kurz den Router, den LT Routerer",
+      "start": 173.72,
+      "duration": 3.239
+    },
+    {
+      "text": "dran auf Port und dann schauen wir uns",
+      "start": 175.36,
+      "duration": 2.879
+    },
+    {
+      "text": "mal an, was er jetzt sagt. Jetzt sehen",
+      "start": 176.959,
+      "duration": 3.801
+    },
+    {
+      "text": "wir hier LTE Router ist auf rot, liegt",
+      "start": 178.239,
+      "duration": 3.601
+    },
+    {
+      "text": "daran, dass ich da jetzt gerade keine",
+      "start": 180.76,
+      "duration": 2.96
+    },
+    {
+      "text": "SIMKarte reingebaut habe, aber er gibt",
+      "start": 181.84,
+      "duration": 4.08
+    },
+    {
+      "text": "uns dann hier die 2011. Das ist quasi",
+      "start": 183.72,
+      "duration": 5.0
+    },
+    {
+      "text": "die IP Range vom LTE Router ähm, die wir",
+      "start": 185.92,
+      "duration": 3.959
+    },
+    {
+      "text": "dann hier letztlich nutzen können. Wir",
+      "start": 188.72,
+      "duration": 3.32
+    },
+    {
+      "text": "sehen hier alles klar 4 und F laow läuft",
+      "start": 189.879,
+      "duration": 3.36
+    },
+    {
+      "text": "und hier könnte ich dann sagen, will ich",
+      "start": 192.04,
+      "duration": 2.4
+    },
+    {
+      "text": "ein Load Balancing oder will ich ein",
+      "start": 193.239,
+      "duration": 2.56
+    },
+    {
+      "text": "Filover. In diesem Fall ist es einfach",
+      "start": 194.44,
+      "duration": 3.0
+    },
+    {
+      "text": "ein Failover und dann haben wir das",
+      "start": 195.799,
+      "duration": 2.961
+    },
+    {
+      "text": "quasi an der Stelle schon konfiguriert",
+      "start": 197.44,
+      "duration": 2.6
+    },
+    {
+      "text": "und können das dann auch nutzen. Schauen",
+      "start": 198.76,
+      "duration": 3.399
+    },
+    {
+      "text": "wir uns als nächstes jetzt die VLAN an.",
+      "start": 200.04,
+      "duration": 3.72
+    },
+    {
+      "text": "Das habe ich ja in diversen Videos auch",
+      "start": 202.159,
+      "duration": 2.521
+    },
+    {
+      "text": "schon mal gezeigt, wie man das",
+      "start": 203.76,
+      "duration": 2.44
+    },
+    {
+      "text": "konfiguriert, aber der Vollständigkeit",
+      "start": 204.68,
+      "duration": 2.8
+    },
+    {
+      "text": "halbe will ich es euch hier noch einmal",
+      "start": 206.2,
+      "duration": 3.28
+    },
+    {
+      "text": "zeigen. Das hier ist jetzt quasi das",
+      "start": 207.48,
+      "duration": 3.56
+    },
+    {
+      "text": "Standard, die Standard Setting, die",
+      "start": 209.48,
+      "duration": 2.28
+    },
+    {
+      "text": "würde ich jetzt noch ein bisschen",
+      "start": 211.04,
+      "duration": 1.8
+    },
+    {
+      "text": "verändern. Dann gehe ich jetzt einmal",
+      "start": 211.76,
+      "duration": 2.759
+    },
+    {
+      "text": "auf das Default WLAN. Wir nennen das",
+      "start": 212.84,
+      "duration": 5.64
+    },
+    {
+      "text": "erstmal um in sh-",
+      "start": 214.519,
+      "duration": 6.761
+    },
+    {
+      "text": "der VLAN und dann könnte ich hier",
+      "start": 218.48,
+      "duration": 4.8
+    },
+    {
+      "text": "Autoscale Network würde ich dann die",
+      "start": 221.28,
+      "duration": 4.0
+    },
+    {
+      "text": "IP-Adresse noch ändern im dritten Octet",
+      "start": 223.28,
+      "duration": 6.56
+    },
+    {
+      "text": "auf die 10, also 192 168 10.1 und dann",
+      "start": 225.28,
+      "duration": 7.879
+    },
+    {
+      "text": "haben wir hier 249 IPs verfügbar. Die",
+      "start": 229.84,
+      "duration": 4.72
+    },
+    {
+      "text": "Einstellung würde ich jetzt hier einfach",
+      "start": 233.159,
+      "duration": 3.201
+    },
+    {
+      "text": "auf Auto stellen, da es wirklich ein",
+      "start": 234.56,
+      "duration": 3.28
+    },
+    {
+      "text": "Standardnetzwerk ist und wir da jetzt",
+      "start": 236.36,
+      "duration": 3.48
+    },
+    {
+      "text": "gar nicht groß viel uns überlegen müssen",
+      "start": 237.84,
+      "duration": 3.08
+    },
+    {
+      "text": "und dann würde ich hier einmal für Play",
+      "start": 239.84,
+      "duration": 2.479
+    },
+    {
+      "text": "Changes klicken und dann ist das",
+      "start": 240.92,
+      "duration": 3.039
+    },
+    {
+      "text": "letztendlich schon hinzugefügt. Dann",
+      "start": 242.319,
+      "duration": 3.441
+    },
+    {
+      "text": "legen wir als zweites noch ein weiteres",
+      "start": 243.959,
+      "duration": 4.36
+    },
+    {
+      "text": "VLAN an. Das nenne ich z.B. jetzt mal SH",
+      "start": 245.76,
+      "duration": 3.92
+    },
+    {
+      "text": "Gast. Wenn man dann wirklich",
+      "start": 248.319,
+      "duration": 3.441
+    },
+    {
+      "text": "irgendwelche Gastnutzer hat, da legen",
+      "start": 249.68,
+      "duration": 3.24
+    },
+    {
+      "text": "wir gleich auch noch ein passendes WLAN",
+      "start": 251.76,
+      "duration": 2.8
+    },
+    {
+      "text": "zu an. Da würde ich jetzt hier z.B. mal",
+      "start": 252.92,
+      "duration": 4.76
+    },
+    {
+      "text": "die 20 nehmen, das ganze auf manuell",
+      "start": 254.56,
+      "duration": 5.76
+    },
+    {
+      "text": "stellen und hier auch den Punkt",
+      "start": 257.68,
+      "duration": 4.6
+    },
+    {
+      "text": "Gestnetwork auswählen. Das heißt, das",
+      "start": 260.32,
+      "duration": 3.72
+    },
+    {
+      "text": "dann auch ganz klar ist, dass es sich",
+      "start": 262.28,
+      "duration": 3.68
+    },
+    {
+      "text": "hier um Gastnetzwerk handelt und dann",
+      "start": 264.04,
+      "duration": 3.52
+    },
+    {
+      "text": "letztendlich diese IP-Adresse vergeben",
+      "start": 265.96,
+      "duration": 3.239
+    },
+    {
+      "text": "werden. Alles andere könnt ihr genauso",
+      "start": 267.56,
+      "duration": 3.0
+    },
+    {
+      "text": "lassen, wie es eingestellt ist und dann",
+      "start": 269.199,
+      "duration": 2.801
+    },
+    {
+      "text": "klickt ihr einfach hier auf add. Jetzt",
+      "start": 270.56,
+      "duration": 3.56
+    },
+    {
+      "text": "geht's weiter mit dem WLAN. Dazu habe",
+      "start": 272.0,
+      "duration": 3.4
+    },
+    {
+      "text": "ich jetzt den U6 Lite einmal",
+      "start": 274.12,
+      "duration": 3.359
+    },
+    {
+      "text": "angeschlossen und auch da ganz wichtig,",
+      "start": 275.4,
+      "duration": 3.76
+    },
+    {
+      "text": "da ich den U6 Lite schon bei diversen",
+      "start": 277.479,
+      "duration": 3.881
+    },
+    {
+      "text": "anderen Installationen zum Einsatz",
+      "start": 279.16,
+      "duration": 3.56
+    },
+    {
+      "text": "bekommen habe und der schon adaptiert,",
+      "start": 281.36,
+      "duration": 2.72
+    },
+    {
+      "text": "weil bei anderen müsst ihr den einmal",
+      "start": 282.72,
+      "duration": 2.72
+    },
+    {
+      "text": "quasi zurücksetzen. Da gibt's auf der",
+      "start": 284.08,
+      "duration": 2.8
+    },
+    {
+      "text": "Rückseite von dem Access Point so einen",
+      "start": 285.44,
+      "duration": 2.84
+    },
+    {
+      "text": "ganz kleinen Reset Knopf. Da könnt ihr",
+      "start": 286.88,
+      "duration": 2.8
+    },
+    {
+      "text": "dann mit einer Büroklammer einmal lang",
+      "start": 288.28,
+      "duration": 2.639
+    },
+    {
+      "text": "gedrückt halten und wenn der dann der",
+      "start": 289.68,
+      "duration": 3.04
+    },
+    {
+      "text": "blau blinkt äh oder blau leuchtet, dann",
+      "start": 290.919,
+      "duration": 3.241
+    },
+    {
+      "text": "ist der qu zurückgesetzt und dann könnt",
+      "start": 292.72,
+      "duration": 3.039
+    },
+    {
+      "text": "ihr den ganz einfach hier adaptieren.",
+      "start": 294.16,
+      "duration": 3.0
+    },
+    {
+      "text": "Ich klick jetzt erstmal auf Click to",
+      "start": 295.759,
+      "duration": 3.081
+    },
+    {
+      "text": "Adopt äh und dann wird er letztendlich",
+      "start": 297.16,
+      "duration": 2.879
+    },
+    {
+      "text": "hier adaptiert, damit wir dann im",
+      "start": 298.84,
+      "duration": 3.28
+    },
+    {
+      "text": "nächsten Step unsere WLAN definieren",
+      "start": 300.039,
+      "duration": 3.241
+    },
+    {
+      "text": "können. Hier seht ihr jetzt den",
+      "start": 302.12,
+      "duration": 2.96
+    },
+    {
+      "text": "Einstellungspunkt WFi, der ist nur",
+      "start": 303.28,
+      "duration": 3.68
+    },
+    {
+      "text": "verfügbar, wenn ein Accesspoint",
+      "start": 305.08,
+      "duration": 4.0
+    },
+    {
+      "text": "angeschlossen und verbunden ist. Das hat",
+      "start": 306.96,
+      "duration": 3.48
+    },
+    {
+      "text": "ja jetzt gerade funktioniert und wir",
+      "start": 309.08,
+      "duration": 2.8
+    },
+    {
+      "text": "erstellen jetzt noch mal entsprechend",
+      "start": 310.44,
+      "duration": 4.199
+    },
+    {
+      "text": "zwei WLAN, ein WLAN für die Produktion,",
+      "start": 311.88,
+      "duration": 4.159
+    },
+    {
+      "text": "also wenn wir dann mit unseren Handys",
+      "start": 314.639,
+      "duration": 3.161
+    },
+    {
+      "text": "irgendwas posten müssen und einfach ein",
+      "start": 316.039,
+      "duration": 3.6
+    },
+    {
+      "text": "Gastwan, just in case. Was ich jetzt",
+      "start": 317.8,
+      "duration": 2.8
+    },
+    {
+      "text": "auch mal grundsätzlich hier noch",
+      "start": 319.639,
+      "duration": 3.441
+    },
+    {
+      "text": "eingestellt habe, ist Maximum Speed und",
+      "start": 320.6,
+      "duration": 4.039
+    },
+    {
+      "text": "werde das auch so einstellen, dass der",
+      "start": 323.08,
+      "duration": 3.44
+    },
+    {
+      "text": "je jedes Mal einmal gucken muss und",
+      "start": 324.639,
+      "duration": 3.921
+    },
+    {
+      "text": "optimiert, ob das auch von passt von den",
+      "start": 326.52,
+      "duration": 3.64
+    },
+    {
+      "text": "von den Kanälen her. Ich werde auch den",
+      "start": 328.56,
+      "duration": 3.84
+    },
+    {
+      "text": "Accesspoint quasi auf Auto lassen. Das",
+      "start": 330.16,
+      "duration": 3.12
+    },
+    {
+      "text": "heißt, wenn wir jetzt hier noch einmal",
+      "start": 332.4,
+      "duration": 3.079
+    },
+    {
+      "text": "ganz kurz in den U6 Lite reingehen unter",
+      "start": 333.28,
+      "duration": 4.16
+    },
+    {
+      "text": "die Einstellungen, dann wird der steht",
+      "start": 335.479,
+      "duration": 4.241
+    },
+    {
+      "text": "ja hier quasi auf Auto bei 2,4 GHz und",
+      "start": 337.44,
+      "duration": 4.64
+    },
+    {
+      "text": "bei 5 GHz und auch Transmit Power soll",
+      "start": 339.72,
+      "duration": 4.12
+    },
+    {
+      "text": "quasi alles auf Auto sein, weil wir",
+      "start": 342.08,
+      "duration": 3.559
+    },
+    {
+      "text": "immer in unterschiedlichen Messegeländen",
+      "start": 343.84,
+      "duration": 3.639
+    },
+    {
+      "text": "sind, wo dann sowieso die Wifi Situation",
+      "start": 345.639,
+      "duration": 3.28
+    },
+    {
+      "text": "wieder eine ganz andere ist und deswegen",
+      "start": 347.479,
+      "duration": 2.681
+    },
+    {
+      "text": "werde ich ihm auf jeden Fall sagen, dass",
+      "start": 348.919,
+      "duration": 3.081
+    },
+    {
+      "text": "er das automatisch durchführen soll. Wir",
+      "start": 350.16,
+      "duration": 5.08
+    },
+    {
+      "text": "klicken jetzt hier auf Create New",
+      "start": 352.0,
+      "duration": 5.84
+    },
+    {
+      "text": "Netzwerk an, bzw. ein neues WiFi. Äh wir",
+      "start": 355.24,
+      "duration": 4.399
+    },
+    {
+      "text": "wählen hier als Network Native Network",
+      "start": 357.84,
+      "duration": 4.0
+    },
+    {
+      "text": "aus äh und geben einmal kurz ein Namen",
+      "start": 359.639,
+      "duration": 3.761
+    },
+    {
+      "text": "ein und Passwort und dann sehen wir uns",
+      "start": 361.84,
+      "duration": 2.84
+    },
+    {
+      "text": "gleich wieder. Nameen und Passwort habe",
+      "start": 363.4,
+      "duration": 2.96
+    },
+    {
+      "text": "ich jetzt definiert. Auch da muss man",
+      "start": 364.68,
+      "duration": 3.0
+    },
+    {
+      "text": "immer gucken, dass man Sonderzeichen",
+      "start": 366.36,
+      "duration": 2.92
+    },
+    {
+      "text": "groß, kleinbuchstaben etc. Ihr kennt das",
+      "start": 367.68,
+      "duration": 3.359
+    },
+    {
+      "text": "Spiel schon. Ähm und natürlich auch",
+      "start": 369.28,
+      "duration": 4.359
+    },
+    {
+      "text": "möglichst lang. Dann haben wir hier als",
+      "start": 371.039,
+      "duration": 4.761
+    },
+    {
+      "text": "Network hier wählen wir quasi das VLAN",
+      "start": 373.639,
+      "duration": 3.881
+    },
+    {
+      "text": "aus, also welche IP-Adresse der bekommt.",
+      "start": 375.8,
+      "duration": 3.04
+    },
+    {
+      "text": "Da ist jetzt hier Native Network",
+      "start": 377.52,
+      "duration": 2.56
+    },
+    {
+      "text": "ausgewählt. Das ist quasi dieses",
+      "start": 378.84,
+      "duration": 2.24
+    },
+    {
+      "text": "Standardnetzwerk, was ich vorhin",
+      "start": 380.08,
+      "duration": 2.559
+    },
+    {
+      "text": "umbenannt habe. Das wird hier als Native",
+      "start": 381.08,
+      "duration": 3.08
+    },
+    {
+      "text": "Network angezeigt. ist halt schade, dass",
+      "start": 382.639,
+      "duration": 3.361
+    },
+    {
+      "text": "ihr mir hier nicht den Namen von dem von",
+      "start": 384.16,
+      "duration": 3.159
+    },
+    {
+      "text": "dem VLAN selber, was ich jetzt quasi",
+      "start": 386.0,
+      "duration": 2.72
+    },
+    {
+      "text": "definiert habe, anzeigt, aber wenn ihr",
+      "start": 387.319,
+      "duration": 2.481
+    },
+    {
+      "text": "das einmal wisst, dann ist es auf jeden",
+      "start": 388.72,
+      "duration": 2.52
+    },
+    {
+      "text": "Fall auch okay. Dann können wir hier",
+      "start": 389.8,
+      "duration": 3.399
+    },
+    {
+      "text": "noch sagen Broadcasting Access Points,",
+      "start": 391.24,
+      "duration": 3.239
+    },
+    {
+      "text": "wenn ich jetzt mehrere habe, dann könnte",
+      "start": 393.199,
+      "duration": 3.681
+    },
+    {
+      "text": "ich das hier quasi in in spezifischen",
+      "start": 394.479,
+      "duration": 3.961
+    },
+    {
+      "text": "oder Groups aufbauen. Das brauchen wir",
+      "start": 396.88,
+      "duration": 2.68
+    },
+    {
+      "text": "aber nicht, weil wir hier wirklich nur",
+      "start": 398.44,
+      "duration": 2.8
+    },
+    {
+      "text": "ein Accesspoint dran haben. Ich kann",
+      "start": 399.56,
+      "duration": 3.079
+    },
+    {
+      "text": "hier einmal eine Manual unter Manual",
+      "start": 401.24,
+      "duration": 3.0
+    },
+    {
+      "text": "gucken, was wir hier noch einstellen",
+      "start": 402.639,
+      "duration": 2.56
+    },
+    {
+      "text": "können. Hier würde ich vielleicht das",
+      "start": 404.24,
+      "duration": 4.04
+    },
+    {
+      "text": "Security Protocol auf WPA2 und WPA3",
+      "start": 405.199,
+      "duration": 4.601
+    },
+    {
+      "text": "stellen, dass das ein bisschen sicherer",
+      "start": 408.28,
+      "duration": 3.639
+    },
+    {
+      "text": "ist. Ähm, genau. Und könnte hier auch",
+      "start": 409.8,
+      "duration": 4.679
+    },
+    {
+      "text": "z.B. Wir sagen WiFi Blackout. Das würde",
+      "start": 411.919,
+      "duration": 4.201
+    },
+    {
+      "text": "ich vielleicht auch mal einstellen und",
+      "start": 414.479,
+      "duration": 4.4
+    },
+    {
+      "text": "sagen, dass quasi das WLAN dann immer",
+      "start": 416.12,
+      "duration": 4.28
+    },
+    {
+      "text": "nachts einmal ausgehen soll, weil es",
+      "start": 418.879,
+      "duration": 2.6
+    },
+    {
+      "text": "muss ja nicht die ganze Nacht da",
+      "start": 420.4,
+      "duration": 2.6
+    },
+    {
+      "text": "irgendwie durchballern. Wenn wir jetzt",
+      "start": 421.479,
+      "duration": 5.28
+    },
+    {
+      "text": "z.B. sagen von 12 Uhr abends bis äh 6",
+      "start": 423.0,
+      "duration": 7.199
+    },
+    {
+      "text": "Uhr bis 7 Uhr und das ganze dann quasi",
+      "start": 426.759,
+      "duration": 5.761
+    },
+    {
+      "text": "für alle Tage, weil wissen ja auch nicht",
+      "start": 430.199,
+      "duration": 4.0
+    },
+    {
+      "text": "immer an welchem Tag man jetzt wirklich",
+      "start": 432.52,
+      "duration": 3.2
+    },
+    {
+      "text": "auf Messe ist. Deswegen definieren wir",
+      "start": 434.199,
+      "duration": 4.241
+    },
+    {
+      "text": "das einmal hier in den einzelnen Tagen.",
+      "start": 435.72,
+      "duration": 3.68
+    },
+    {
+      "text": "Das ist eigentlich auch eine sehr coole",
+      "start": 438.44,
+      "duration": 2.24
+    },
+    {
+      "text": "Ansicht. Also auch wenn ihr selber mal",
+      "start": 439.4,
+      "duration": 3.199
+    },
+    {
+      "text": "irgendwie WLAN nachts deaktivieren",
+      "start": 440.68,
+      "duration": 3.239
+    },
+    {
+      "text": "wollt, dann könnt ihr das hier drüber",
+      "start": 442.599,
+      "duration": 2.841
+    },
+    {
+      "text": "ganz einfach tun. Genau. Dann haben wir",
+      "start": 443.919,
+      "duration": 3.241
+    },
+    {
+      "text": "das hier definiert und dann klicke ich",
+      "start": 445.44,
+      "duration": 3.84
+    },
+    {
+      "text": "hier auf WiFi Network und dann ist das",
+      "start": 447.16,
+      "duration": 3.92
+    },
+    {
+      "text": "hinzugefügt. Jetzt geht's weiter. Wir",
+      "start": 449.28,
+      "duration": 3.24
+    },
+    {
+      "text": "klicken hier auf Create New und legen",
+      "start": 451.08,
+      "duration": 3.6
+    },
+    {
+      "text": "noch ein weiteres Netzwerk an. Hier",
+      "start": 452.52,
+      "duration": 4.48
+    },
+    {
+      "text": "wähle ich jetzt natürlich SH Gast aus,",
+      "start": 454.68,
+      "duration": 4.239
+    },
+    {
+      "text": "damit das richtige WLAN genutzt wird.",
+      "start": 457.0,
+      "duration": 3.56
+    },
+    {
+      "text": "Und hier unter Manual können wir hier",
+      "start": 458.919,
+      "duration": 4.161
+    },
+    {
+      "text": "letztendlich entsprechend auch die das",
+      "start": 460.56,
+      "duration": 4.639
+    },
+    {
+      "text": "Hotspot Portal hinzufügen. Das ist jetzt",
+      "start": 463.08,
+      "duration": 3.16
+    },
+    {
+      "text": "nämlich auch so, dass das jetzt auch",
+      "start": 465.199,
+      "duration": 2.72
+    },
+    {
+      "text": "wieder verfügbar ist. Also auch bei den",
+      "start": 466.24,
+      "duration": 3.16
+    },
+    {
+      "text": "Cloud Gateways habe ich jetzt die",
+      "start": 467.919,
+      "duration": 3.481
+    },
+    {
+      "text": "Möglichkeit hier so ein schönes Gast äh",
+      "start": 469.4,
+      "duration": 4.16
+    },
+    {
+      "text": "Gastportal zu bauen. Ähm dann wird hier,",
+      "start": 471.4,
+      "duration": 4.16
+    },
+    {
+      "text": "wenn ich dieses Capetitive Portal",
+      "start": 473.56,
+      "duration": 5.12
+    },
+    {
+      "text": "einschalte, automatisch äh das ähm das",
+      "start": 475.56,
+      "duration": 4.68
+    },
+    {
+      "text": "Passwort weggenommen. Das würde ich",
+      "start": 478.68,
+      "duration": 2.56
+    },
+    {
+      "text": "jetzt aber mal nicht machen, sondern",
+      "start": 480.24,
+      "duration": 2.16
+    },
+    {
+      "text": "würde jetzt hier, weil es ja wirklich",
+      "start": 481.24,
+      "duration": 2.6
+    },
+    {
+      "text": "nur ein Rahmen vom Messen ist, das Ganze",
+      "start": 482.4,
+      "duration": 3.84
+    },
+    {
+      "text": "noch mal wieder auf WPA2 und WPA3",
+      "start": 483.84,
+      "duration": 4.079
+    },
+    {
+      "text": "einstellen, damit da nicht jeder quasi",
+      "start": 486.24,
+      "duration": 3.399
+    },
+    {
+      "text": "drauf zugreifen kann. Und wenn wir jetzt",
+      "start": 487.919,
+      "duration": 3.28
+    },
+    {
+      "text": "hier auf Insides klicken, können wir",
+      "start": 489.639,
+      "duration": 3.801
+    },
+    {
+      "text": "quasi hier auch komplett uns dieses",
+      "start": 491.199,
+      "duration": 5.12
+    },
+    {
+      "text": "Portal letztendlich bauen, das Design äh",
+      "start": 493.44,
+      "duration": 5.599
+    },
+    {
+      "text": "quasi nach unseren äh Möglichkeiten. Das",
+      "start": 496.319,
+      "duration": 3.6
+    },
+    {
+      "text": "könnt ihr euch mal anschauen, da habe",
+      "start": 499.039,
+      "duration": 2.16
+    },
+    {
+      "text": "ich auch schon Video zu gemacht. Also,",
+      "start": 499.919,
+      "duration": 2.921
+    },
+    {
+      "text": "das ist wirklich eine coole Sache und",
+      "start": 501.199,
+      "duration": 2.881
+    },
+    {
+      "text": "früher war es so, dass das nicht bei",
+      "start": 502.84,
+      "duration": 3.4
+    },
+    {
+      "text": "allen Gateways geht. Mittlerweile hat",
+      "start": 504.08,
+      "duration": 4.0
+    },
+    {
+      "text": "Unifires aber schon so ausgerollt, dass",
+      "start": 506.24,
+      "duration": 3.519
+    },
+    {
+      "text": "es wirklich, wie gesagt, bei allen Cloud",
+      "start": 508.08,
+      "duration": 3.6
+    },
+    {
+      "text": "Gateways entsprechend auch funktioniert.",
+      "start": 509.759,
+      "duration": 2.921
+    },
+    {
+      "text": "Also das könnt euch auf jeden Fall auch",
+      "start": 511.68,
+      "duration": 2.2
+    },
+    {
+      "text": "mal anschauen. Ein Haken, den ihr auf",
+      "start": 512.68,
+      "duration": 2.479
+    },
+    {
+      "text": "jeden Fall setzen solltet, ist hier",
+      "start": 513.88,
+      "duration": 3.36
+    },
+    {
+      "text": "dieses Klein Device Isolation. Das hat",
+      "start": 515.159,
+      "duration": 3.68
+    },
+    {
+      "text": "den Vorteil, dass wirklich die Clients",
+      "start": 517.24,
+      "duration": 3.84
+    },
+    {
+      "text": "sich untereinander in dem WLAN nicht",
+      "start": 518.839,
+      "duration": 3.721
+    },
+    {
+      "text": "sehen können. Also, wenn die quasi",
+      "start": 521.08,
+      "duration": 3.24
+    },
+    {
+      "text": "verbunden sind über WLAN, dann könnt die",
+      "start": 522.56,
+      "duration": 2.56
+    },
+    {
+      "text": "kriegen die wirklich nur eine",
+      "start": 524.32,
+      "duration": 2.0
+    },
+    {
+      "text": "Internetverbindung und können dann nicht",
+      "start": 525.12,
+      "duration": 4.08
+    },
+    {
+      "text": "mit anderen Geräten oder Diensten im äh",
+      "start": 526.32,
+      "duration": 5.44
+    },
+    {
+      "text": "Netzwerk oder im WLAN letztendlich dann",
+      "start": 529.2,
+      "duration": 4.04
+    },
+    {
+      "text": "kommunizieren. Äh das solltet ihr auf",
+      "start": 531.76,
+      "duration": 3.079
+    },
+    {
+      "text": "jeden Fall aktivieren. Ihr könnt das",
+      "start": 533.24,
+      "duration": 3.4
+    },
+    {
+      "text": "Ganze natürlich noch verfeinern mit",
+      "start": 534.839,
+      "duration": 3.68
+    },
+    {
+      "text": "Policy Fireball Regeln und könnt sagen,",
+      "start": 536.64,
+      "duration": 3.439
+    },
+    {
+      "text": "wer darf was. Das könntet ihr natürlich",
+      "start": 538.519,
+      "duration": 3.361
+    },
+    {
+      "text": "dann noch mal konfigurieren. Dazu habe",
+      "start": 540.079,
+      "duration": 3.121
+    },
+    {
+      "text": "ich ja auch schon mal ein Video gemacht.",
+      "start": 541.88,
+      "duration": 2.72
+    },
+    {
+      "text": "Äh was man sich noch angucken könnte,",
+      "start": 543.2,
+      "duration": 4.12
+    },
+    {
+      "text": "wäre z.B. auch die Geschichte WFi Speed",
+      "start": 544.6,
+      "duration": 4.239
+    },
+    {
+      "text": "Limit. Da könntet ihr hier unter",
+      "start": 547.32,
+      "duration": 3.519
+    },
+    {
+      "text": "Profiles einfach ein Speed Limit Profil",
+      "start": 548.839,
+      "duration": 3.56
+    },
+    {
+      "text": "anlegen, also wie schnell die Leute",
+      "start": 550.839,
+      "duration": 3.161
+    },
+    {
+      "text": "damit surfen dürfen und das Ganze hier",
+      "start": 552.399,
+      "duration": 3.161
+    },
+    {
+      "text": "limitieren. Bei unserem Fall ist es so,",
+      "start": 554.0,
+      "duration": 3.36
+    },
+    {
+      "text": "dass wahrscheinlich der der Fall sehr",
+      "start": 555.56,
+      "duration": 3.16
+    },
+    {
+      "text": "selten sein wird, dass irgendjemand das",
+      "start": 557.36,
+      "duration": 3.28
+    },
+    {
+      "text": "Gastwan bei uns nutzt. Deswegen würde",
+      "start": 558.72,
+      "duration": 3.6
+    },
+    {
+      "text": "ich das einfach hier offen lassen und",
+      "start": 560.64,
+      "duration": 3.16
+    },
+    {
+      "text": "dann passt das. Wie gesagt, Security",
+      "start": 562.32,
+      "duration": 3.519
+    },
+    {
+      "text": "Protokoll hatte ich ja WPA2, WPA3",
+      "start": 563.8,
+      "duration": 4.92
+    },
+    {
+      "text": "ausgewählt und deswegen tragen wir hier",
+      "start": 565.839,
+      "duration": 4.081
+    },
+    {
+      "text": "oben auch ein Passwort ein. Ich habe",
+      "start": 568.72,
+      "duration": 3.32
+    },
+    {
+      "text": "auch in dem Hotspot Portal letztendlich",
+      "start": 569.92,
+      "duration": 3.24
+    },
+    {
+      "text": "da auch noch mal das Passwort",
+      "start": 572.04,
+      "duration": 2.56
+    },
+    {
+      "text": "hinterlegt. Ähm ich kann ja vielleicht",
+      "start": 573.16,
+      "duration": 2.48
+    },
+    {
+      "text": "noch mal ganz kurz einmal reingehen,",
+      "start": 574.6,
+      "duration": 2.72
+    },
+    {
+      "text": "euch mal zeigen, wie die fertige Seite",
+      "start": 575.64,
+      "duration": 3.8
+    },
+    {
+      "text": "jetzt aussieht. ähm sass man hier auch",
+      "start": 577.32,
+      "duration": 3.8
+    },
+    {
+      "text": "so ein bisschen Gefühl dafür bekommt. Äh",
+      "start": 579.44,
+      "duration": 3.24
+    },
+    {
+      "text": "haben natürlich dann hier unser Branding",
+      "start": 581.12,
+      "duration": 2.719
+    },
+    {
+      "text": "genommen, haben dann letztendlich hier",
+      "start": 582.68,
+      "duration": 2.36
+    },
+    {
+      "text": "auch noch mal Passwort definiert. Das",
+      "start": 583.839,
+      "duration": 2.56
+    },
+    {
+      "text": "könnt ihr, wenn ihr hier auf Settings",
+      "start": 585.04,
+      "duration": 3.919
+    },
+    {
+      "text": "geht, äh könnt ihr quasi hier unter, ne,",
+      "start": 586.399,
+      "duration": 4.521
+    },
+    {
+      "text": "unter könnt ihr hier quasi Passwort",
+      "start": 588.959,
+      "duration": 3.88
+    },
+    {
+      "text": "definieren, ähm und da dann auch das",
+      "start": 590.92,
+      "duration": 3.28
+    },
+    {
+      "text": "gleiche Passwort eintragen, s dass die",
+      "start": 592.839,
+      "duration": 2.841
+    },
+    {
+      "text": "Leute, wenn sich verbinden, automatisch",
+      "start": 594.2,
+      "duration": 3.079
+    },
+    {
+      "text": "auf die Seite kommen und dann da das",
+      "start": 595.68,
+      "duration": 2.88
+    },
+    {
+      "text": "Passwort eingeben können. Aber sie",
+      "start": 597.279,
+      "duration": 2.281
+    },
+    {
+      "text": "können natürlich auch über die",
+      "start": 598.56,
+      "duration": 2.519
+    },
+    {
+      "text": "Einstellung im Handy direkt sagen, hier,",
+      "start": 599.56,
+      "duration": 2.68
+    },
+    {
+      "text": "ich möchte mich damit verbinden.",
+      "start": 601.079,
+      "duration": 2.561
+    },
+    {
+      "text": "Deswegen muss man das an zwei Stellen",
+      "start": 602.24,
+      "duration": 2.76
+    },
+    {
+      "text": "entsprechend konfigurieren. So, wir",
+      "start": 603.64,
+      "duration": 2.68
+    },
+    {
+      "text": "springen einmal zurück. Dann habe ich",
+      "start": 605.0,
+      "duration": 3.64
+    },
+    {
+      "text": "hier auch noch äh wieder mal den äh das",
+      "start": 606.32,
+      "duration": 4.44
+    },
+    {
+      "text": "Wi-Fi so eingestellt, dass das quasi von",
+      "start": 608.64,
+      "duration": 4.56
+    },
+    {
+      "text": "12 Uhr nachts bis 7 Uhr morgens äh",
+      "start": 610.76,
+      "duration": 4.16
+    },
+    {
+      "text": "entsprechend angeht. Äh hier muss ich",
+      "start": 613.2,
+      "duration": 2.8
+    },
+    {
+      "text": "auf jeden Fall gleich das andere noch",
+      "start": 614.92,
+      "duration": 2.52
+    },
+    {
+      "text": "mal korrigieren, weil das nämlich von 12",
+      "start": 616.0,
+      "duration": 3.24
+    },
+    {
+      "text": "Uhr mittags bis 7 Uhr abends äh quasi",
+      "start": 617.44,
+      "duration": 2.959
+    },
+    {
+      "text": "deaktiviert wäre, also zu den",
+      "start": 619.24,
+      "duration": 2.64
+    },
+    {
+      "text": "Hauptzeiten, wo wir letztendlich dann im",
+      "start": 620.399,
+      "duration": 2.721
+    },
+    {
+      "text": "Büro sitzen und arbeiten. Das muss ich",
+      "start": 621.88,
+      "duration": 2.44
+    },
+    {
+      "text": "gleich noch mal ändern und dann klicke",
+      "start": 623.12,
+      "duration": 3.0
+    },
+    {
+      "text": "ich hier einfach auf Ad WiFi Network und",
+      "start": 624.32,
+      "duration": 3.28
+    },
+    {
+      "text": "dann ist das auch ein Zuf. Als nächstes",
+      "start": 626.12,
+      "duration": 2.64
+    },
+    {
+      "text": "kümmern wir uns noch um das Thema",
+      "start": 627.6,
+      "duration": 3.239
+    },
+    {
+      "text": "Sicherheit. Äh da gibt's ja jetzt hier",
+      "start": 628.76,
+      "duration": 3.759
+    },
+    {
+      "text": "Policy Engine. Da drunter seht ihr jetzt",
+      "start": 630.839,
+      "duration": 3.361
+    },
+    {
+      "text": "ja quasi die Zonebased Firewall. Wie",
+      "start": 632.519,
+      "duration": 3.041
+    },
+    {
+      "text": "gesagt, da habe ja schon habe ich ja",
+      "start": 634.2,
+      "duration": 2.759
+    },
+    {
+      "text": "schon ein Video zu gemacht und wir sehen",
+      "start": 635.56,
+      "duration": 4.16
+    },
+    {
+      "text": "z.B. hier dieses äh Gast VLAN ist jetzt",
+      "start": 636.959,
+      "duration": 4.88
+    },
+    {
+      "text": "hier in der Sohn Zone Hotspot. Das",
+      "start": 639.72,
+      "duration": 3.6
+    },
+    {
+      "text": "heißt, da darf auf jeden Fall auch nicht",
+      "start": 641.839,
+      "duration": 3.361
+    },
+    {
+      "text": "alles getan werden. Das coole ist",
+      "start": 643.32,
+      "duration": 3.84
+    },
+    {
+      "text": "hierbei, dass hier quasi er hier quasi",
+      "start": 645.2,
+      "duration": 3.6
+    },
+    {
+      "text": "die Source und Destination sieht, also",
+      "start": 647.16,
+      "duration": 4.0
+    },
+    {
+      "text": "das die Quelle und das Ziel. Und hier",
+      "start": 648.8,
+      "duration": 3.92
+    },
+    {
+      "text": "sehen wir ja beim Bereich Hotspot, dass",
+      "start": 651.16,
+      "duration": 3.119
+    },
+    {
+      "text": "z.B.",
+      "start": 652.72,
+      "duration": 4.48
+    },
+    {
+      "text": "Zugriff nur von Internal quasi gegeben",
+      "start": 654.279,
+      "duration": 4.961
+    },
+    {
+      "text": "werden kann. Also es kann keine kein",
+      "start": 657.2,
+      "duration": 4.84
+    },
+    {
+      "text": "Client eine Verbindung vom Hotspot Zone",
+      "start": 659.24,
+      "duration": 4.76
+    },
+    {
+      "text": "von der Hotspot Zone zur Internal",
+      "start": 662.04,
+      "duration": 4.08
+    },
+    {
+      "text": "aufbauen, außer jemand von Internal",
+      "start": 664.0,
+      "duration": 4.44
+    },
+    {
+      "text": "fragt Hotspot an und dann wird das quasi",
+      "start": 666.12,
+      "duration": 4.24
+    },
+    {
+      "text": "auf allow Return. Also er kann dann",
+      "start": 668.44,
+      "duration": 3.399
+    },
+    {
+      "text": "drauf antworten, aktiviert. Wenn man da",
+      "start": 670.36,
+      "duration": 2.44
+    },
+    {
+      "text": "drauf klickt, sieht man dann auch",
+      "start": 671.839,
+      "duration": 2.761
+    },
+    {
+      "text": "entsprechend die ganzen",
+      "start": 672.8,
+      "duration": 3.479
+    },
+    {
+      "text": "Traffic Rules oder die ganzen Regeln.",
+      "start": 674.6,
+      "duration": 3.6
+    },
+    {
+      "text": "Hier sehen wir z.B. Block all Traffic",
+      "start": 676.279,
+      "duration": 3.881
+    },
+    {
+      "text": "sodass man dann hier sagt, okay, allowet",
+      "start": 678.2,
+      "duration": 3.12
+    },
+    {
+      "text": "traffic s, dass man das dann",
+      "start": 680.16,
+      "duration": 2.84
+    },
+    {
+      "text": "letztendlich sehr gut eingestellt hat.",
+      "start": 681.32,
+      "duration": 3.319
+    },
+    {
+      "text": "Das ist quasi der eine Part. Das könnt",
+      "start": 683.0,
+      "duration": 2.92
+    },
+    {
+      "text": "ihr euch mal angucken. Wie gesagt, dazu",
+      "start": 684.639,
+      "duration": 2.601
+    },
+    {
+      "text": "gibt's auch ein ausführliches Video, was",
+      "start": 685.92,
+      "duration": 2.52
+    },
+    {
+      "text": "ich mal gemacht habe. Und der nächste",
+      "start": 687.24,
+      "duration": 2.839
+    },
+    {
+      "text": "Part ist Cybersecure. Das ist",
+      "start": 688.44,
+      "duration": 4.16
+    },
+    {
+      "text": "letztendlich äh die Geschichte mit der",
+      "start": 690.079,
+      "duration": 4.241
+    },
+    {
+      "text": "Sicher mit Sicherheitseinstellung und",
+      "start": 692.6,
+      "duration": 4.679
+    },
+    {
+      "text": "hier können wir z.B. ganz einfache Apps",
+      "start": 694.32,
+      "duration": 4.24
+    },
+    {
+      "text": "blockieren. Da könnten wir was",
+      "start": 697.279,
+      "duration": 2.24
+    },
+    {
+      "text": "einstellen, das machen wir jetzt an der",
+      "start": 698.56,
+      "duration": 2.399
+    },
+    {
+      "text": "Stelle aber nicht. Ähm ich würde noch",
+      "start": 699.519,
+      "duration": 2.921
+    },
+    {
+      "text": "mal ein paar Regionen blocken, einfach",
+      "start": 700.959,
+      "duration": 3.44
+    },
+    {
+      "text": "damit man so ein bisschen äh das sicher",
+      "start": 702.44,
+      "duration": 5.839
+    },
+    {
+      "text": "hat. Ähm da würde ich z.B. North Greer",
+      "start": 704.399,
+      "duration": 9.041
+    },
+    {
+      "text": "taggen und ähm z.B. Brasilien und",
+      "start": 708.279,
+      "duration": 7.841
+    },
+    {
+      "text": "Russland natürlich. So, dann haben wir",
+      "start": 713.44,
+      "duration": 4.639
+    },
+    {
+      "text": "quasi das da eingerichtet und jetzt",
+      "start": 716.12,
+      "duration": 3.36
+    },
+    {
+      "text": "geht's weiter",
+      "start": 718.079,
+      "duration": 3.161
+    },
+    {
+      "text": "beim nächsten Punkt encrypted DNS. Den",
+      "start": 719.48,
+      "duration": 2.76
+    },
+    {
+      "text": "würde ich auf jeden Fall auf Auto",
+      "start": 721.24,
+      "duration": 3.64
+    },
+    {
+      "text": "stellen. Da holt sich dann Unify quasi",
+      "start": 722.24,
+      "duration": 5.92
+    },
+    {
+      "text": "von Cloudfare und Google den DNS. Wie",
+      "start": 724.88,
+      "duration": 5.36
+    },
+    {
+      "text": "gesagt, ihr könnt auch diese Cyberseure",
+      "start": 728.16,
+      "duration": 4.119
+    },
+    {
+      "text": "aktivieren, das ist halt Proofpoint und",
+      "start": 730.24,
+      "duration": 3.48
+    },
+    {
+      "text": "Cloudfare. Cloudfare ist letztendlich",
+      "start": 732.279,
+      "duration": 3.201
+    },
+    {
+      "text": "ein Anbieter, der",
+      "start": 733.72,
+      "duration": 4.04
+    },
+    {
+      "text": "im Internet Cash Server zur Verfügung",
+      "start": 735.48,
+      "duration": 3.599
+    },
+    {
+      "text": "stellt, also ein Content Delivery",
+      "start": 737.76,
+      "duration": 3.639
+    },
+    {
+      "text": "Network. Aber die machen z.B. z.B. auch",
+      "start": 739.079,
+      "duration": 4.44
+    },
+    {
+      "text": "Cyburity und schützen so natürlich eure",
+      "start": 741.399,
+      "duration": 4.68
+    },
+    {
+      "text": "Webseiten vor möglichen Angriffen. Das",
+      "start": 743.519,
+      "duration": 3.88
+    },
+    {
+      "text": "würde ich hier auf jeden Fall auch",
+      "start": 746.079,
+      "duration": 3.2
+    },
+    {
+      "text": "aktivieren, weil es ist ja auch mit",
+      "start": 747.399,
+      "duration": 4.281
+    },
+    {
+      "text": "inkludiert. Dann haben wir hier noch den",
+      "start": 749.279,
+      "duration": 4.201
+    },
+    {
+      "text": "Punkt Identification. Da würde ich auf",
+      "start": 751.68,
+      "duration": 3.48
+    },
+    {
+      "text": "jeden Fall auf Device und Traffic gehen.",
+      "start": 753.48,
+      "duration": 3.88
+    },
+    {
+      "text": "Das heißt, hier wird ganz klar gesagt,",
+      "start": 755.16,
+      "duration": 3.96
+    },
+    {
+      "text": "dass man letztendlich sehen kann, auf",
+      "start": 757.36,
+      "duration": 3.96
+    },
+    {
+      "text": "welchen Seiten wer surf, welcher Traffic",
+      "start": 759.12,
+      "duration": 4.48
+    },
+    {
+      "text": "etc. wo bei rumkommt. Und der wichtigste",
+      "start": 761.32,
+      "duration": 4.16
+    },
+    {
+      "text": "Punkt ist Intrusion Prevention. Das",
+      "start": 763.6,
+      "duration": 3.64
+    },
+    {
+      "text": "müssen wir auf an einstellen und dann",
+      "start": 765.48,
+      "duration": 3.24
+    },
+    {
+      "text": "sehen wir hier können wir hier",
+      "start": 767.24,
+      "duration": 3.52
+    },
+    {
+      "text": "unterschiedliche VLAN auswählen. In",
+      "start": 768.72,
+      "duration": 3.44
+    },
+    {
+      "text": "diesem Fall sind auf jeden Fall beide",
+      "start": 770.76,
+      "duration": 3.84
+    },
+    {
+      "text": "VLAN sollt man beide VLAN eintragen. Und",
+      "start": 772.16,
+      "duration": 4.119
+    },
+    {
+      "text": "ich würde hier auch direkt auf Notify",
+      "start": 774.6,
+      "duration": 3.32
+    },
+    {
+      "text": "and Block stellen und hier seht ihr dann",
+      "start": 776.279,
+      "duration": 4.161
+    },
+    {
+      "text": "auf wo drauf dann letztendlich die äh",
+      "start": 777.92,
+      "duration": 4.68
+    },
+    {
+      "text": "die Firewall anspringt. Ich würde an der",
+      "start": 780.44,
+      "duration": 3.32
+    },
+    {
+      "text": "Stelle auch immer gucken, dass ihr hier",
+      "start": 782.6,
+      "duration": 2.84
+    },
+    {
+      "text": "alles aktiviert habt. Hier ist z.B. wir",
+      "start": 783.76,
+      "duration": 3.079
+    },
+    {
+      "text": "noch ICMP, das können wir auch noch mit",
+      "start": 785.44,
+      "duration": 3.199
+    },
+    {
+      "text": "aktivieren und bei dem anderen Online",
+      "start": 786.839,
+      "duration": 3.201
+    },
+    {
+      "text": "Games können wir auch mal machen, äh",
+      "start": 788.639,
+      "duration": 3.401
+    },
+    {
+      "text": "sass das wirklich hier auch komplett",
+      "start": 790.04,
+      "duration": 3.359
+    },
+    {
+      "text": "funktioniert und damit habt ihr",
+      "start": 792.04,
+      "duration": 2.159
+    },
+    {
+      "text": "eigentlich letztendlich so die",
+      "start": 793.399,
+      "duration": 2.321
+    },
+    {
+      "text": "wichtigsten Security Sachen hier",
+      "start": 794.199,
+      "duration": 2.681
+    },
+    {
+      "text": "eingestellt. Ein Punkt könnt ihr auch",
+      "start": 795.72,
+      "duration": 2.919
+    },
+    {
+      "text": "noch einstellen unter Contentfilter, da",
+      "start": 796.88,
+      "duration": 2.639
+    },
+    {
+      "text": "habt ihr auch theoretisch die",
+      "start": 798.639,
+      "duration": 3.161
+    },
+    {
+      "text": "Möglichkeit hier die beiden Networks",
+      "start": 799.519,
+      "duration": 4.12
+    },
+    {
+      "text": "auszuwählen und da dann hier",
+      "start": 801.8,
+      "duration": 3.2
+    },
+    {
+      "text": "letztendlich auch noch ein Content",
+      "start": 803.639,
+      "duration": 3.081
+    },
+    {
+      "text": "Filter einzubauen. Da müsst ihr",
+      "start": 805.0,
+      "duration": 2.959
+    },
+    {
+      "text": "natürlich dann selber entscheiden, was",
+      "start": 806.72,
+      "duration": 3.08
+    },
+    {
+      "text": "dafür sinnvoll ist. Ich würde z.B. hier",
+      "start": 807.959,
+      "duration": 3.801
+    },
+    {
+      "text": "Safe Search bei Google und Bing mal",
+      "start": 809.8,
+      "duration": 4.64
+    },
+    {
+      "text": "aktivieren und diese Basis die Basis",
+      "start": 811.76,
+      "duration": 4.84
+    },
+    {
+      "text": "Filterung s, dass hier nicht alle Seiten",
+      "start": 814.44,
+      "duration": 3.72
+    },
+    {
+      "text": "äh angesurved werden können. Das ist",
+      "start": 816.6,
+      "duration": 3.12
+    },
+    {
+      "text": "jetzt für unser Fall eigentlich nicht",
+      "start": 818.16,
+      "duration": 3.0
+    },
+    {
+      "text": "von nöten. Ich aktiviere es aber",
+      "start": 819.72,
+      "duration": 3.239
+    },
+    {
+      "text": "trotzdem mal. Ähm und wie gesagt, ihr",
+      "start": 821.16,
+      "duration": 2.96
+    },
+    {
+      "text": "könnt euch das selber entscheiden, ob",
+      "start": 822.959,
+      "duration": 2.32
+    },
+    {
+      "text": "ihr das haben wollt. Das ist hier alles",
+      "start": 824.12,
+      "duration": 2.88
+    },
+    {
+      "text": "noch kostenlos, alles mit im Gateway",
+      "start": 825.279,
+      "duration": 3.12
+    },
+    {
+      "text": "inkludiert. Das einzige, wo ihr",
+      "start": 827.0,
+      "duration": 3.44
+    },
+    {
+      "text": "letztendlich äh noch ein bisschen äh",
+      "start": 828.399,
+      "duration": 4.521
+    },
+    {
+      "text": "monatlich jährliche Vie bezahlen müsst,",
+      "start": 830.44,
+      "duration": 4.079
+    },
+    {
+      "text": "ist letztendlich bei CybCe. Wenn ihr",
+      "start": 832.92,
+      "duration": 4.2
+    },
+    {
+      "text": "wirklich dieses äh erweiterte Cybure",
+      "start": 834.519,
+      "duration": 4.56
+    },
+    {
+      "text": "Enhanced aktivieren wollt, dann hättet",
+      "start": 837.12,
+      "duration": 3.159
+    },
+    {
+      "text": "ihr beim Content Filtering die",
+      "start": 839.079,
+      "duration": 3.041
+    },
+    {
+      "text": "Möglichkeit, hier noch viel viel mehr",
+      "start": 840.279,
+      "duration": 3.48
+    },
+    {
+      "text": "Sachen zu definieren. Müsst ihr wissen,",
+      "start": 842.12,
+      "duration": 3.639
+    },
+    {
+      "text": "ob das für euch okay ist. Ähm, ich bin",
+      "start": 843.759,
+      "duration": 3.361
+    },
+    {
+      "text": "der Meinung, das kann man machen, wenn",
+      "start": 845.759,
+      "duration": 3.32
+    },
+    {
+      "text": "man wirklich zu Hause Gateway hat. Für",
+      "start": 847.12,
+      "duration": 3.32
+    },
+    {
+      "text": "unseren Fall ist das jetzt dann aber",
+      "start": 849.079,
+      "duration": 2.76
+    },
+    {
+      "text": "nicht vernüttend. Als letztes müssen wir",
+      "start": 850.44,
+      "duration": 2.8
+    },
+    {
+      "text": "noch die Kamera hinzufügen. Die habe ich",
+      "start": 851.839,
+      "duration": 2.761
+    },
+    {
+      "text": "jetzt gerade an Strom angeschlossen. Die",
+      "start": 853.24,
+      "duration": 3.039
+    },
+    {
+      "text": "läuft ja über Wi-Fi und dann taucht die",
+      "start": 854.6,
+      "duration": 3.08
+    },
+    {
+      "text": "hier sogar schon auf und dann klicke ich",
+      "start": 856.279,
+      "duration": 3.081
+    },
+    {
+      "text": "hier auf Add, um sie entsprechend dann",
+      "start": 857.68,
+      "duration": 3.36
+    },
+    {
+      "text": "hinzufügen zu können. Das dauert mal ein",
+      "start": 859.36,
+      "duration": 3.2
+    },
+    {
+      "text": "zwe Minütchen, weil die sich ja erst mit",
+      "start": 861.04,
+      "duration": 3.08
+    },
+    {
+      "text": "dem WLAN verbinden muss. Also, das ist",
+      "start": 862.56,
+      "duration": 2.959
+    },
+    {
+      "text": "richten wir jetzt mal zusammen ein. Dazu",
+      "start": 864.12,
+      "duration": 2.76
+    },
+    {
+      "text": "klicken wir hier oben jetzt auf das",
+      "start": 865.519,
+      "duration": 2.76
+    },
+    {
+      "text": "Protect Symbol. Das ist ja quasi dann",
+      "start": 866.88,
+      "duration": 3.0
+    },
+    {
+      "text": "die andere ab Anwendung und hier klicke",
+      "start": 868.279,
+      "duration": 3.281
+    },
+    {
+      "text": "ich auf Click to Adopt und dann wird die",
+      "start": 869.88,
+      "duration": 3.04
+    },
+    {
+      "text": "hinzugefügt. Es kann jetzt sein, dass",
+      "start": 871.56,
+      "duration": 2.199
+    },
+    {
+      "text": "die erstmal ein kleines",
+      "start": 872.92,
+      "duration": 2.2
+    },
+    {
+      "text": "Firmwareuprupdate machen muss, weil die",
+      "start": 873.759,
+      "duration": 2.76
+    },
+    {
+      "text": "wahrscheinlich länger im Strand stand",
+      "start": 875.12,
+      "duration": 3.0
+    },
+    {
+      "text": "und es da wieder einiges an Firmware",
+      "start": 876.519,
+      "duration": 3.24
+    },
+    {
+      "text": "Updates gibt. Das ist ja bei Unify",
+      "start": 878.12,
+      "duration": 3.399
+    },
+    {
+      "text": "normal und zeigt ja auch, dass die",
+      "start": 879.759,
+      "duration": 4.2
+    },
+    {
+      "text": "wirklich jeden Tag daran arbeiten und",
+      "start": 881.519,
+      "duration": 3.721
+    },
+    {
+      "text": "das Ganze weiterentwickeln. Jetzt haben",
+      "start": 883.959,
+      "duration": 2.88
+    },
+    {
+      "text": "wir hier die G4 Insent, da kann ich ein",
+      "start": 885.24,
+      "duration": 3.12
+    },
+    {
+      "text": "mal drauf klicken und dann sieht man",
+      "start": 886.839,
+      "duration": 3.12
+    },
+    {
+      "text": "quasi hier auch das Livebild. Wenn ich",
+      "start": 888.36,
+      "duration": 2.839
+    },
+    {
+      "text": "da ein mal drauf klicke und dann hier",
+      "start": 889.959,
+      "duration": 3.521
+    },
+    {
+      "text": "einmal winke, dann seht ihr mich quasi.",
+      "start": 891.199,
+      "duration": 3.361
+    },
+    {
+      "text": "Das nehmen wir dann letztendlich oder",
+      "start": 893.48,
+      "duration": 1.919
+    },
+    {
+      "text": "diese Kamera nehmen wir dann",
+      "start": 894.56,
+      "duration": 3.079
+    },
+    {
+      "text": "letztendlich, um die dann im Büro",
+      "start": 895.399,
+      "duration": 3.481
+    },
+    {
+      "text": "einfach zu stellen, damit man da eine",
+      "start": 897.639,
+      "duration": 2.76
+    },
+    {
+      "text": "gewisse Überwachung drin hat, wenn da",
+      "start": 898.88,
+      "duration": 3.6
+    },
+    {
+      "text": "irgendwelche teuren Sachen drin liegen,",
+      "start": 900.399,
+      "duration": 3.56
+    },
+    {
+      "text": "dass das auf jeden Fall dann auch nachts",
+      "start": 902.48,
+      "duration": 3.159
+    },
+    {
+      "text": "überwacht ist. Ähm was wir noch hier",
+      "start": 903.959,
+      "duration": 3.401
+    },
+    {
+      "text": "einstellen können, Recording Settings.",
+      "start": 905.639,
+      "duration": 3.681
+    },
+    {
+      "text": "Wir können hier z.B. für Recording Mode",
+      "start": 907.36,
+      "duration": 3.32
+    },
+    {
+      "text": "Adaptive machen. Das ist ein neuer",
+      "start": 909.32,
+      "duration": 3.199
+    },
+    {
+      "text": "Modus, den jetzt Unifer eingeführt hat,",
+      "start": 910.68,
+      "duration": 3.32
+    },
+    {
+      "text": "dass man quasi",
+      "start": 912.519,
+      "duration": 4.76
+    },
+    {
+      "text": "dauerhaft aufnimmt, aber nur niedriger",
+      "start": 914.0,
+      "duration": 5.199
+    },
+    {
+      "text": "Bitrate, wenn das quasi gerade nichts",
+      "start": 917.279,
+      "duration": 3.56
+    },
+    {
+      "text": "passiert und wenn es dann wenn was ist,",
+      "start": 919.199,
+      "duration": 3.041
+    },
+    {
+      "text": "dann wird das Ganze letztendlich dann",
+      "start": 920.839,
+      "duration": 3.201
+    },
+    {
+      "text": "hochgeschraubt. Und wir können hier",
+      "start": 922.24,
+      "duration": 3.599
+    },
+    {
+      "text": "sagen Record Motion events, also wenn",
+      "start": 924.04,
+      "duration": 3.039
+    },
+    {
+      "text": "irgendwas sich irgendwas bewegt, können",
+      "start": 925.839,
+      "duration": 3.36
+    },
+    {
+      "text": "wir hier sagen, okay, 2 Sekunden vorm",
+      "start": 927.079,
+      "duration": 4.361
+    },
+    {
+      "text": "Event, 2 Sekunden danach. Und wir haben",
+      "start": 929.199,
+      "duration": 4.041
+    },
+    {
+      "text": "hier die üblichen Einstellungen. Audio",
+      "start": 931.44,
+      "duration": 3.839
+    },
+    {
+      "text": "Detections können wir einstellen. Ähm",
+      "start": 933.24,
+      "duration": 4.719
+    },
+    {
+      "text": "genauso wie FPS und die encoding etc.",
+      "start": 935.279,
+      "duration": 4.401
+    },
+    {
+      "text": "Was wir hier rausnehmen würden noch ist",
+      "start": 937.959,
+      "duration": 3.24
+    },
+    {
+      "text": "Logo und was ich auf jeden Fall noch",
+      "start": 939.68,
+      "duration": 3.44
+    },
+    {
+      "text": "einbauen würde ist die Time, so dass man",
+      "start": 941.199,
+      "duration": 3.481
+    },
+    {
+      "text": "oben links in der Ecke auch weiß, um wie",
+      "start": 943.12,
+      "duration": 4.0
+    },
+    {
+      "text": "viel Uhr war die Aufnahme und dann haben",
+      "start": 944.68,
+      "duration": 3.519
+    },
+    {
+      "text": "wir letztendlich das Ganze schon so",
+      "start": 947.12,
+      "duration": 2.56
+    },
+    {
+      "text": "abgeschlossen. Dann klicke ich hier",
+      "start": 948.199,
+      "duration": 3.481
+    },
+    {
+      "text": "einmal auf Apply Changes, damit die",
+      "start": 949.68,
+      "duration": 3.88
+    },
+    {
+      "text": "Anänderung übernommen werden. Was haben",
+      "start": 951.68,
+      "duration": 3.279
+    },
+    {
+      "text": "wir hier noch unter Settings, da könnte",
+      "start": 953.56,
+      "duration": 3.32
+    },
+    {
+      "text": "ich dann z.B. auch Mikrofon einstellen.",
+      "start": 954.959,
+      "duration": 4.721
+    },
+    {
+      "text": "Das mache ich meistens auf Disable, weil",
+      "start": 956.88,
+      "duration": 4.12
+    },
+    {
+      "text": "ich finde, man braucht nicht unbedingt",
+      "start": 959.68,
+      "duration": 3.24
+    },
+    {
+      "text": "zwangsläufig Ton. Äh Night Vision auf",
+      "start": 961.0,
+      "duration": 3.72
+    },
+    {
+      "text": "jeden Fall eine gute Sache, wenn wir das",
+      "start": 962.92,
+      "duration": 4.039
+    },
+    {
+      "text": "ganze quasi im",
+      "start": 964.72,
+      "duration": 4.08
+    },
+    {
+      "text": "Dunkeln haben. Also wenn das von Licht",
+      "start": 966.959,
+      "duration": 3.761
+    },
+    {
+      "text": "aus ist, dann ist gut, dass man eher LED",
+      "start": 968.8,
+      "duration": 3.399
+    },
+    {
+      "text": "hat. Ich würde dann die Status Light",
+      "start": 970.72,
+      "duration": 3.2
+    },
+    {
+      "text": "noch ausstellen, damit man nicht sieht,",
+      "start": 972.199,
+      "duration": 3.361
+    },
+    {
+      "text": "dass da irgendwas in der Ecke leuchtet.",
+      "start": 973.92,
+      "duration": 2.919
+    },
+    {
+      "text": "Ähm, genau. Und dann haben wir quasi",
+      "start": 975.56,
+      "duration": 2.6
+    },
+    {
+      "text": "hier die Einstellung auch soweit",
+      "start": 976.839,
+      "duration": 2.641
+    },
+    {
+      "text": "vorgenommen. Dann gibt's noch einen",
+      "start": 978.16,
+      "duration": 3.4
+    },
+    {
+      "text": "wichtigen Punkt, den ihr auf jeden Fall",
+      "start": 979.48,
+      "duration": 3.799
+    },
+    {
+      "text": "aktivieren sollt, hier die WiFi",
+      "start": 981.56,
+      "duration": 2.92
+    },
+    {
+      "text": "Settings. Da solltet ihr dann",
+      "start": 983.279,
+      "duration": 3.761
+    },
+    {
+      "text": "entsprechend auch das ähm passende WLAN",
+      "start": 984.48,
+      "duration": 4.0
+    },
+    {
+      "text": "auswählen, das eingeben, damit er sich",
+      "start": 987.04,
+      "duration": 3.12
+    },
+    {
+      "text": "dann auch mit dem WLAN verknüpft, weil",
+      "start": 988.48,
+      "duration": 3.719
+    },
+    {
+      "text": "Unify hier quasi sein eigenes WiFi",
+      "start": 990.16,
+      "duration": 3.84
+    },
+    {
+      "text": "aufgebaut hat zwischen der G4 Instant",
+      "start": 992.199,
+      "duration": 4.32
+    },
+    {
+      "text": "und dem Cloud Gateway. Das solltet ihr",
+      "start": 994.0,
+      "duration": 3.8
+    },
+    {
+      "text": "natürlich dann ändern, damit das in den",
+      "start": 996.519,
+      "duration": 3.281
+    },
+    {
+      "text": "WiFi Settings auch vernünftig verbunden",
+      "start": 997.8,
+      "duration": 3.36
+    },
+    {
+      "text": "ist und damit das auch vernünftig",
+      "start": 999.8,
+      "duration": 2.56
+    },
+    {
+      "text": "funktioniert. Hier trage ich jetzt noch",
+      "start": 1001.16,
+      "duration": 2.72
+    },
+    {
+      "text": "einmal das Passwort ein und dann sehen",
+      "start": 1002.36,
+      "duration": 2.399
+    },
+    {
+      "text": "wir uns gleich wieder. Hier sehen wir",
+      "start": 1003.88,
+      "duration": 2.959
+    },
+    {
+      "text": "noch mal die Übersicht von allen Unify",
+      "start": 1004.759,
+      "duration": 3.361
+    },
+    {
+      "text": "Geräten. Was jetzt auch neu dazu",
+      "start": 1006.839,
+      "duration": 2.56
+    },
+    {
+      "text": "gekommen ist, dass wir hier in dieser",
+      "start": 1008.12,
+      "duration": 3.279
+    },
+    {
+      "text": "Leiste oder in der Spalte auch die",
+      "start": 1009.399,
+      "duration": 3.24
+    },
+    {
+      "text": "Applikation haben. Jetzt sehen wir hier",
+      "start": 1011.399,
+      "duration": 3.721
+    },
+    {
+      "text": "z.B. G4 Instant Protect äh oder so, dass",
+      "start": 1012.639,
+      "duration": 3.68
+    },
+    {
+      "text": "man quasi sehen kann, okay, welche",
+      "start": 1015.12,
+      "duration": 3.04
+    },
+    {
+      "text": "Applikation ist die drin. Und in der",
+      "start": 1016.319,
+      "duration": 3.281
+    },
+    {
+      "text": "Übersicht haben wir dann letztendlich",
+      "start": 1018.16,
+      "duration": 3.679
+    },
+    {
+      "text": "auch alles quasi noch mal Überblick, was",
+      "start": 1019.6,
+      "duration": 4.159
+    },
+    {
+      "text": "wir jetzt hier genutzt haben. Äh, wie",
+      "start": 1021.839,
+      "duration": 3.36
+    },
+    {
+      "text": "das ganze konfiguriert ist, was ich auch",
+      "start": 1023.759,
+      "duration": 2.601
+    },
+    {
+      "text": "sehr cool finde, das war mir auch gar",
+      "start": 1025.199,
+      "duration": 2.321
+    },
+    {
+      "text": "nicht so bewusst, dass wir jetzt hier,",
+      "start": 1026.36,
+      "duration": 2.28
+    },
+    {
+      "text": "wenn wir Waren 1 und Waren 2",
+      "start": 1027.52,
+      "duration": 2.399
+    },
+    {
+      "text": "konfiguriert haben, jeweils auch",
+      "start": 1028.64,
+      "duration": 2.679
+    },
+    {
+      "text": "unterschiedlich sehen können, wie gerade",
+      "start": 1029.919,
+      "duration": 3.88
+    },
+    {
+      "text": "die Internet Verfügbarkeit ist. Klar,",
+      "start": 1031.319,
+      "duration": 4.161
+    },
+    {
+      "text": "wie gesagt, an Warnport 2 hängt ja",
+      "start": 1033.799,
+      "duration": 3.24
+    },
+    {
+      "text": "gerade der LTER dran, aber der ist nicht",
+      "start": 1035.48,
+      "duration": 2.76
+    },
+    {
+      "text": "mit dem Internet verbinden, weil ich da",
+      "start": 1037.039,
+      "duration": 2.961
+    },
+    {
+      "text": "keine SIM-Karte reingebaut habe. Aber",
+      "start": 1038.24,
+      "duration": 2.64
+    },
+    {
+      "text": "das ist auf jeden Fall jetzt, glaube",
+      "start": 1040.0,
+      "duration": 2.439
+    },
+    {
+      "text": "ich, eine solide Sache hier mit diesem",
+      "start": 1040.88,
+      "duration": 3.36
+    },
+    {
+      "text": "Production Rack und bin gespannt, was",
+      "start": 1042.439,
+      "duration": 3.721
+    },
+    {
+      "text": "ihr davon umsetzen könnt. Ich denke, die",
+      "start": 1044.24,
+      "duration": 3.559
+    },
+    {
+      "text": "Softwarekonfiguration von diesem mobilen",
+      "start": 1046.16,
+      "duration": 2.84
+    },
+    {
+      "text": "Unifire Reck hat auch noch mal so ein",
+      "start": 1047.799,
+      "duration": 3.441
+    },
+    {
+      "text": "bisschen gezeigt, wie modular Unify",
+      "start": 1049.0,
+      "duration": 3.64
+    },
+    {
+      "text": "eigentlich einsetzbar ist und was man",
+      "start": 1051.24,
+      "duration": 3.16
+    },
+    {
+      "text": "damit alles machen kann. allein schon",
+      "start": 1052.64,
+      "duration": 3.279
+    },
+    {
+      "text": "diese Sachen mit dem WLAN oder auch mit",
+      "start": 1054.4,
+      "duration": 3.04
+    },
+    {
+      "text": "der Kamera. Das sind natürlich so",
+      "start": 1055.919,
+      "duration": 3.521
+    },
+    {
+      "text": "Usases, die man wirklich im All-in-one",
+      "start": 1057.44,
+      "duration": 3.44
+    },
+    {
+      "text": "drin hat. Was ich mir natürlich noch",
+      "start": 1059.44,
+      "duration": 3.2
+    },
+    {
+      "text": "wünschen würde, wenn Unify endlich auch",
+      "start": 1060.88,
+      "duration": 3.56
+    },
+    {
+      "text": "mal ein 5G Router am Start hätte, weil",
+      "start": 1062.64,
+      "duration": 3.039
+    },
+    {
+      "text": "dann könnte ich natürlich diesen TPL",
+      "start": 1064.44,
+      "duration": 2.68
+    },
+    {
+      "text": "Link dann auch noch durch ein Unify",
+      "start": 1065.679,
+      "duration": 3.201
+    },
+    {
+      "text": "Gerät austauschen und das Ganze würde",
+      "start": 1067.12,
+      "duration": 4.2
+    },
+    {
+      "text": "natürlich noch nativer im Ökosystem",
+      "start": 1068.88,
+      "duration": 3.919
+    },
+    {
+      "text": "laufen, aber man darf ja noch träumen.",
+      "start": 1071.32,
+      "duration": 2.8
+    },
+    {
+      "text": "Ich hoffe, dass bald dieser Router",
+      "start": 1072.799,
+      "duration": 2.521
+    },
+    {
+      "text": "rauskommt, dass man das dann vielleicht",
+      "start": 1074.12,
+      "duration": 2.679
+    },
+    {
+      "text": "ersetzen könnt. Wenn ihr jetzt noch",
+      "start": 1075.32,
+      "duration": 3.16
+    },
+    {
+      "text": "weitere Fragen zu diesem ganzen mobilen",
+      "start": 1076.799,
+      "duration": 3.961
+    },
+    {
+      "text": "Unifire habt oder wissen wollt, wie ich",
+      "start": 1078.48,
+      "duration": 3.76
+    },
+    {
+      "text": "das Ganze gebaut habe, dann checkt auch",
+      "start": 1080.76,
+      "duration": 3.0
+    },
+    {
+      "text": "gerne mein erstes Video ab. Da findet",
+      "start": 1082.24,
+      "duration": 2.64
+    },
+    {
+      "text": "ihr noch mal alle Informationen, das",
+      "start": 1083.76,
+      "duration": 2.36
+    },
+    {
+      "text": "habe ich euch entsprechend verlinkt.",
+      "start": 1084.88,
+      "duration": 2.56
+    },
+    {
+      "text": "Oder falls ihr wissen wollt, welche",
+      "start": 1086.12,
+      "duration": 3.559
+    },
+    {
+      "text": "Produkte und welche Stücklisten es da",
+      "start": 1087.44,
+      "duration": 3.76
+    },
+    {
+      "text": "gibt, was man dafür alles braucht, um so",
+      "start": 1089.679,
+      "duration": 2.88
+    },
+    {
+      "text": "ein Dreck zu bauen, dann checkt auch",
+      "start": 1091.2,
+      "duration": 2.76
+    },
+    {
+      "text": "gerne die Videobeschreibung ab und ihr",
+      "start": 1092.559,
+      "duration": 2.841
+    },
+    {
+      "text": "könnt natürlich auch gerne eure Fragen",
+      "start": 1093.96,
+      "duration": 2.48
+    },
+    {
+      "text": "stellen. Dazu einfach hier drunter",
+      "start": 1095.4,
+      "duration": 2.399
+    },
+    {
+      "text": "kommentieren und dann freue ich mich auf",
+      "start": 1096.44,
+      "duration": 3.0
+    },
+    {
+      "text": "eure Diskussion. Wenn du noch wissen",
+      "start": 1097.799,
+      "duration": 2.921
+    },
+    {
+      "text": "möchtest, was abseits von diesem",
+      "start": 1099.44,
+      "duration": 2.64
+    },
+    {
+      "text": "YouTube-Kanal hier so alles passiert,",
+      "start": 1100.72,
+      "duration": 2.88
+    },
+    {
+      "text": "dann kann ich dir wärmstens meinem",
+      "start": 1102.08,
+      "duration": 3.16
+    },
+    {
+      "text": "Instagramkanal empfehlen. Da gibt's",
+      "start": 1103.6,
+      "duration": 2.92
+    },
+    {
+      "text": "immer so ein bisschen behind the scenes,",
+      "start": 1105.24,
+      "duration": 2.64
+    },
+    {
+      "text": "welche Produkte als nächstes auf dem",
+      "start": 1106.52,
+      "duration": 2.68
+    },
+    {
+      "text": "Tisch liegen oder was ich gerade so im",
+      "start": 1107.88,
+      "duration": 2.88
+    },
+    {
+      "text": "Alltag erlebe, was ich mit euch teilen",
+      "start": 1109.2,
+      "duration": 3.56
+    },
+    {
+      "text": "möchte. Also checkt den gerne ab. Link",
+      "start": 1110.76,
+      "duration": 2.88
+    },
+    {
+      "text": "dazu gibt's unten in der",
+      "start": 1112.76,
+      "duration": 2.72
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir dieses Video",
+      "start": 1113.64,
+      "duration": 3.72
+    },
+    {
+      "text": "zur Konfiguration von dem mobilen Unify",
+      "start": 1115.48,
+      "duration": 3.36
+    },
+    {
+      "text": "Recke gefallen hat, dann würde ich mich",
+      "start": 1117.36,
+      "duration": 2.679
+    },
+    {
+      "text": "mega freuen, wenn du einen Daumen hoch",
+      "start": 1118.84,
+      "duration": 2.56
+    },
+    {
+      "text": "gibst, den Kanal abonnierst und",
+      "start": 1120.039,
+      "duration": 2.961
+    },
+    {
+      "text": "natürlich die Glocke läutest, damit du",
+      "start": 1121.4,
+      "duration": 3.08
+    },
+    {
+      "text": "zukünftig beneidigt wirst, sobald ich",
+      "start": 1123.0,
+      "duration": 3.159
+    },
+    {
+      "text": "ein neues Video hochlade. Ich bedanke",
+      "start": 1124.48,
+      "duration": 2.92
+    },
+    {
+      "text": "mich bei dir fürs Zuschauen und sage",
+      "start": 1126.159,
+      "duration": 4.361
+    },
+    {
+      "text": "ciao bis zum nächsten Mal.",
+      "start": 1127.4,
+      "duration": 11.68
+    },
+    {
+      "text": "[Musik]",
+      "start": 1130.52,
+      "duration": 10.06
+    },
+    {
+      "text": "โ",
+      "start": 1139.08,
+      "duration": 4.55
+    },
+    {
+      "text": "[Musik]",
+      "start": 1140.58,
+      "duration": 3.05
+    }
+  ]
+}

@@ -1,0 +1,4191 @@
+{
+  "video_id": "G1IEbF3rg0w",
+  "title": "The new IKEA Smart Home devices with Matter over Thread | Smart Home for beginners",
+  "url": "https://www.youtube.com/watch?v=G1IEbF3rg0w",
+  "upload_date": null,
+  "duration": 1517.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "IKEA ist in dem Smart Home Markt dieses",
+      "start": 0.12,
+      "duration": 4.239
+    },
+    {
+      "text": "Jahr vollkommen durchgestartet und hat",
+      "start": 2.0,
+      "duration": 4.919
+    },
+    {
+      "text": "ganz viele neue IKEA Sensoren, Taster",
+      "start": 4.359,
+      "duration": 4.481
+    },
+    {
+      "text": "etc. da rausgehauen und die werden wir",
+      "start": 6.919,
+      "duration": 3.081
+    },
+    {
+      "text": "uns jetzt mal in diesem Video genauer",
+      "start": 8.84,
+      "duration": 3.44
+    },
+    {
+      "text": "anschauen, was mit Metaover alles",
+      "start": 10.0,
+      "duration": 3.96
+    },
+    {
+      "text": "möglich ist, wie man das Ganze in sein",
+      "start": 12.28,
+      "duration": 3.599
+    },
+    {
+      "text": "Smart Home Syystem einbaut und welche",
+      "start": 13.96,
+      "duration": 3.04
+    },
+    {
+      "text": "Funktionen vielleicht noch nicht",
+      "start": 15.879,
+      "duration": 2.281
+    },
+    {
+      "text": "funktionieren und was so ein bisschen",
+      "start": 17.0,
+      "duration": 2.72
+    },
+    {
+      "text": "nach im Vorteile sind, das schauen wir",
+      "start": 18.16,
+      "duration": 5.44
+    },
+    {
+      "text": "uns genauer an in diesem Video.",
+      "start": 19.72,
+      "duration": 3.88
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 28.519,
+      "duration": 2.561
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 29.92,
+      "duration": 2.88
+    },
+    {
+      "text": "eingeschaltet hast. Nachdem ich ja ein",
+      "start": 31.08,
+      "duration": 3.88
+    },
+    {
+      "text": "cooles Video zum Thema Meta Grundlagen",
+      "start": 32.8,
+      "duration": 3.52
+    },
+    {
+      "text": "gemacht habe, habe ich gedacht, komm, es",
+      "start": 34.96,
+      "duration": 2.96
+    },
+    {
+      "text": "ist doch cool, wenn man jetzt auch mal",
+      "start": 36.32,
+      "duration": 4.2
+    },
+    {
+      "text": "passende Metgeräte testet. Und da hat",
+      "start": 37.92,
+      "duration": 5.36
+    },
+    {
+      "text": "IKEA ja eine große Hülle und Fülle von",
+      "start": 40.52,
+      "duration": 5.28
+    },
+    {
+      "text": "Metaover Thread und Metover WFi Geräten",
+      "start": 43.28,
+      "duration": 4.88
+    },
+    {
+      "text": "rausgehauen. Z.B. hier so Timmerflotte",
+      "start": 45.8,
+      "duration": 3.52
+    },
+    {
+      "text": "ist so ein kleines ein kleiner",
+      "start": 48.16,
+      "duration": 3.039
+    },
+    {
+      "text": "Temperatursensor, der ein die Temperatur",
+      "start": 49.32,
+      "duration": 4.0
+    },
+    {
+      "text": "anzeigt oder die Luftfeuchte. Den werden",
+      "start": 51.199,
+      "duration": 3.281
+    },
+    {
+      "text": "wir uns dann z.B. Spel auch im Video",
+      "start": 53.32,
+      "duration": 2.48
+    },
+    {
+      "text": "anschauen und natürlich noch viele",
+      "start": 54.48,
+      "duration": 2.96
+    },
+    {
+      "text": "weitere und wir werden uns anschauen,",
+      "start": 55.8,
+      "duration": 3.96
+    },
+    {
+      "text": "welche Möglichkeiten diese Geräte",
+      "start": 57.44,
+      "duration": 3.52
+    },
+    {
+      "text": "bieten, wie schnell auch die",
+      "start": 59.76,
+      "duration": 2.759
+    },
+    {
+      "text": "Konfiguration funktioniert, was",
+      "start": 60.96,
+      "duration": 2.8
+    },
+    {
+      "text": "vielleicht für Funktionen noch nicht",
+      "start": 62.519,
+      "duration": 3.0
+    },
+    {
+      "text": "funktionieren und worauf vielleicht man",
+      "start": 63.76,
+      "duration": 3.8
+    },
+    {
+      "text": "beim Kauf von den IKEA Geräten achten",
+      "start": 65.519,
+      "duration": 3.24
+    },
+    {
+      "text": "muss. Und ich werde euch noch mal",
+      "start": 67.56,
+      "duration": 2.72
+    },
+    {
+      "text": "verraten, wo man auch mal nachschauen",
+      "start": 68.759,
+      "duration": 3.161
+    },
+    {
+      "text": "kann, welche Metaggeräte zukünftig",
+      "start": 70.28,
+      "duration": 2.64
+    },
+    {
+      "text": "vielleicht auf dem Markt kommen. Da",
+      "start": 71.92,
+      "duration": 2.48
+    },
+    {
+      "text": "gibt's nämlich eine Quelle, die man sich",
+      "start": 72.92,
+      "duration": 3.199
+    },
+    {
+      "text": "anschauen kann, eine Webseite, wo das",
+      "start": 74.4,
+      "duration": 3.16
+    },
+    {
+      "text": "öffentlich so steht und da schauen wir",
+      "start": 76.119,
+      "duration": 2.881
+    },
+    {
+      "text": "mal rein. Vielleicht hat IKEA da noch",
+      "start": 77.56,
+      "duration": 2.8
+    },
+    {
+      "text": "was im Plan. Und ich würde sagen, wir",
+      "start": 79.0,
+      "duration": 2.759
+    },
+    {
+      "text": "starten direkt rein. Bevor wir uns die",
+      "start": 80.36,
+      "duration": 3.16
+    },
+    {
+      "text": "Geräte von IKEA mal anschauen, ein ganz",
+      "start": 81.759,
+      "duration": 4.761
+    },
+    {
+      "text": "kurzer Exkurs bzw. kurzer Hop in meinem",
+      "start": 83.52,
+      "duration": 5.2
+    },
+    {
+      "text": "Video zum Thema Meta Grundlagen und",
+      "start": 86.52,
+      "duration": 3.44
+    },
+    {
+      "text": "damit ihr vielleicht versteht, was sind",
+      "start": 88.72,
+      "duration": 3.12
+    },
+    {
+      "text": "eigentlich die Vorteile von Meta. Meta",
+      "start": 89.96,
+      "duration": 3.6
+    },
+    {
+      "text": "ist grundsätzlich ja ein Standard, auf",
+      "start": 91.84,
+      "duration": 3.52
+    },
+    {
+      "text": "den sich Hersteller geeinigt haben im",
+      "start": 93.56,
+      "duration": 4.08
+    },
+    {
+      "text": "Smarthombereich. Ähm und Meta ist",
+      "start": 95.36,
+      "duration": 3.64
+    },
+    {
+      "text": "sozusagen sind sozusagen die",
+      "start": 97.64,
+      "duration": 4.08
+    },
+    {
+      "text": "Verkehrsregeln äh wie hier entsprechend",
+      "start": 99.0,
+      "duration": 4.36
+    },
+    {
+      "text": "kommuniziert wird und die der",
+      "start": 101.72,
+      "duration": 3.079
+    },
+    {
+      "text": "Datentransfer läuft hier entweder über",
+      "start": 103.36,
+      "duration": 3.359
+    },
+    {
+      "text": "WiFi oder über Thread. Und Threat ist",
+      "start": 104.799,
+      "duration": 3.561
+    },
+    {
+      "text": "letztendlich nichts anderes als auch",
+      "start": 106.719,
+      "duration": 3.281
+    },
+    {
+      "text": "eine Funktechnologie, die wirklich",
+      "start": 108.36,
+      "duration": 3.6
+    },
+    {
+      "text": "energieeffizient ist und die hat IKEA",
+      "start": 110.0,
+      "duration": 3.6
+    },
+    {
+      "text": "auch Sweat gesetzt, da es ja viele",
+      "start": 111.96,
+      "duration": 3.56
+    },
+    {
+      "text": "batteriebetriebene Geräte sind. Wir",
+      "start": 113.6,
+      "duration": 3.4
+    },
+    {
+      "text": "sehen hier die Folie, wo so ein paar",
+      "start": 115.52,
+      "duration": 2.879
+    },
+    {
+      "text": "paar Facts drauf stehen. Wir haben eine",
+      "start": 117.0,
+      "duration": 3.32
+    },
+    {
+      "text": "lokale Verbindung. Das heißt, wenn das",
+      "start": 118.399,
+      "duration": 3.36
+    },
+    {
+      "text": "Internet ausfällt, könnt ihr das Ganze",
+      "start": 120.32,
+      "duration": 3.36
+    },
+    {
+      "text": "auch so nutzen. Es ist eine einfache",
+      "start": 121.759,
+      "duration": 3.761
+    },
+    {
+      "text": "Installation. Äh, wir haben hier eine",
+      "start": 123.68,
+      "duration": 3.6
+    },
+    {
+      "text": "hohe Sicherheit und es ist Hersteller",
+      "start": 125.52,
+      "duration": 3.2
+    },
+    {
+      "text": "unabhängig. Das heißt, ihr braucht nicht",
+      "start": 127.28,
+      "duration": 3.36
+    },
+    {
+      "text": "zwangsläufig den IKEA ab, sondern könnt",
+      "start": 128.72,
+      "duration": 3.68
+    },
+    {
+      "text": "z.B. auch ein Homepod Mini oder ein",
+      "start": 130.64,
+      "duration": 4.28
+    },
+    {
+      "text": "Apple TV 4K oder weitere Geräte nehmen,",
+      "start": 132.4,
+      "duration": 3.919
+    },
+    {
+      "text": "die einen Thread Border Router",
+      "start": 134.92,
+      "duration": 2.92
+    },
+    {
+      "text": "integriert haben. Da gibt's auch eine",
+      "start": 136.319,
+      "duration": 3.28
+    },
+    {
+      "text": "sehr sehr gute Übersicht auf Meta Smart",
+      "start": 137.84,
+      "duration": 3.479
+    },
+    {
+      "text": "Home, wo ihr dann sehen könnt, welche",
+      "start": 139.599,
+      "duration": 4.92
+    },
+    {
+      "text": "Geräte diese Thread Border Technologie",
+      "start": 141.319,
+      "duration": 4.761
+    },
+    {
+      "text": "letztendlich beinhalten. Das wollte ich",
+      "start": 144.519,
+      "duration": 2.561
+    },
+    {
+      "text": "an der Stelle noch mal ganz kurz",
+      "start": 146.08,
+      "duration": 2.32
+    },
+    {
+      "text": "erwähnen. Wie gesagt, wenn ihr noch ein",
+      "start": 147.08,
+      "duration": 2.72
+    },
+    {
+      "text": "Deepype wollt zum Thema Met und nicht",
+      "start": 148.4,
+      "duration": 3.08
+    },
+    {
+      "text": "wisst, was es da für Grundlagen gibt,",
+      "start": 149.8,
+      "duration": 3.24
+    },
+    {
+      "text": "dann schaut auch gerne mein Meta",
+      "start": 151.48,
+      "duration": 3.28
+    },
+    {
+      "text": "Grundlagen Video an. Hier vor mir seht",
+      "start": 153.04,
+      "duration": 4.52
+    },
+    {
+      "text": "ihr die Übersicht der IKEA Metgeräte und",
+      "start": 154.76,
+      "duration": 4.04
+    },
+    {
+      "text": "wir schauen uns jetzt einmal ganz kurz",
+      "start": 157.56,
+      "duration": 3.2
+    },
+    {
+      "text": "an, welche Funktionen diese einzelnen",
+      "start": 158.8,
+      "duration": 4.56
+    },
+    {
+      "text": "Geräte haben und was es da für Features",
+      "start": 160.76,
+      "duration": 4.28
+    },
+    {
+      "text": "gibt. Kurzer Disclaimer an dieser",
+      "start": 163.36,
+      "duration": 3.64
+    },
+    {
+      "text": "Stelle, ich sag jetzt schon, hoffe, dass",
+      "start": 165.04,
+      "duration": 3.16
+    },
+    {
+      "text": "ich die ganzen Namen alle aussprechen",
+      "start": 167.0,
+      "duration": 3.239
+    },
+    {
+      "text": "kann. Teilweise ist das ja ein bisschen",
+      "start": 168.2,
+      "duration": 3.52
+    },
+    {
+      "text": "schwierig, aber das kriegen wir schon",
+      "start": 170.239,
+      "duration": 3.08
+    },
+    {
+      "text": "hin. Wir starten ganz links. Da haben",
+      "start": 171.72,
+      "duration": 3.519
+    },
+    {
+      "text": "wir hier einmal Biller. Da gibt's zwei",
+      "start": 173.319,
+      "duration": 3.321
+    },
+    {
+      "text": "Stück an der Zahl. Wir haben hier einmal",
+      "start": 175.239,
+      "duration": 3.161
+    },
+    {
+      "text": "so einen Schalter, den ich mit so einem",
+      "start": 176.64,
+      "duration": 3.64
+    },
+    {
+      "text": "Toggle letztendlich drehen kann. habe",
+      "start": 178.4,
+      "duration": 2.919
+    },
+    {
+      "text": "ich so auch noch nicht gesehen. Ich kann",
+      "start": 180.28,
+      "duration": 2.76
+    },
+    {
+      "text": "drauf drücken und habe hier unten auch",
+      "start": 181.319,
+      "duration": 2.92
+    },
+    {
+      "text": "noch einen Schalter. Also hier unten ist",
+      "start": 183.04,
+      "duration": 2.279
+    },
+    {
+      "text": "ein Schalter, in der Mitte ist ein",
+      "start": 184.239,
+      "duration": 3.28
+    },
+    {
+      "text": "Schalter und halt diese Drehfunktion.",
+      "start": 185.319,
+      "duration": 3.521
+    },
+    {
+      "text": "Also das sieht auf jeden Fall klein und",
+      "start": 187.519,
+      "duration": 3.121
+    },
+    {
+      "text": "kompakt und handlich aus. Grundsätzlich",
+      "start": 188.84,
+      "duration": 4.44
+    },
+    {
+      "text": "kann man sagen, dass alle Geräte bis auf",
+      "start": 190.64,
+      "duration": 4.599
+    },
+    {
+      "text": "der hier letztendlich Batteriebetrieben",
+      "start": 193.28,
+      "duration": 3.319
+    },
+    {
+      "text": "sind. Das heißt, ihr braucht da einfach",
+      "start": 195.239,
+      "duration": 4.441
+    },
+    {
+      "text": "nur ganz einfache AA oder AAA Batterien,",
+      "start": 196.599,
+      "duration": 4.92
+    },
+    {
+      "text": "die ihr da einsetzt und dann läuft das.",
+      "start": 199.68,
+      "duration": 3.6
+    },
+    {
+      "text": "Weiter geht's mit dem zweiten Bildreser.",
+      "start": 201.519,
+      "duration": 3.64
+    },
+    {
+      "text": "Das ist auch wieder ein normaler Taster",
+      "start": 203.28,
+      "duration": 3.12
+    },
+    {
+      "text": "oder Schalter, den ich so anbringen",
+      "start": 205.159,
+      "duration": 2.64
+    },
+    {
+      "text": "kann. Ich habe hier oben und unten einen",
+      "start": 206.4,
+      "duration": 3.08
+    },
+    {
+      "text": "und einen in der Mitte, sodass ich hier",
+      "start": 207.799,
+      "duration": 3.64
+    },
+    {
+      "text": "theoretisch drei Schaltervarianten hab.",
+      "start": 209.48,
+      "duration": 3.16
+    },
+    {
+      "text": "Und ihr seht ja, wie kompakt und",
+      "start": 211.439,
+      "duration": 2.88
+    },
+    {
+      "text": "handlich die sind und wie einfach das",
+      "start": 212.64,
+      "duration": 3.48
+    },
+    {
+      "text": "geht. Dann geht's weiter mit dem",
+      "start": 214.319,
+      "duration": 3.48
+    },
+    {
+      "text": "Clipbock und zwar der Clipbock ist",
+      "start": 216.12,
+      "duration": 3.64
+    },
+    {
+      "text": "nichts anderes als ein Wassersensor. Das",
+      "start": 217.799,
+      "duration": 3.761
+    },
+    {
+      "text": "heißt, wir haben hier auf der Unterseite",
+      "start": 219.76,
+      "duration": 3.839
+    },
+    {
+      "text": "äh zwei so kleine Kontakte. Das heißt,",
+      "start": 221.56,
+      "duration": 3.879
+    },
+    {
+      "text": "wenn ihr das unter die Waschmaschine",
+      "start": 223.599,
+      "duration": 3.92
+    },
+    {
+      "text": "oder Spülmaschine legt, dann löst sofort",
+      "start": 225.439,
+      "duration": 4.0
+    },
+    {
+      "text": "Alarm aus, wenn da irgendwie ein Leck",
+      "start": 227.519,
+      "duration": 3.321
+    },
+    {
+      "text": "unter der Wasser unter der Waschmaschine",
+      "start": 229.439,
+      "duration": 2.681
+    },
+    {
+      "text": "steht oder Wasser unter der",
+      "start": 230.84,
+      "duration": 2.72
+    },
+    {
+      "text": "Waschmaschine steht. Also das ist auf",
+      "start": 232.12,
+      "duration": 2.959
+    },
+    {
+      "text": "jeden Fall eine solide Sache. Kann man",
+      "start": 233.56,
+      "duration": 2.92
+    },
+    {
+      "text": "sich auf jeden Fall mal anschauen. Dann",
+      "start": 235.079,
+      "duration": 3.681
+    },
+    {
+      "text": "geht's weiter mit Timmerflotte. Das ist",
+      "start": 236.48,
+      "duration": 4.16
+    },
+    {
+      "text": "ein kleines Display bzw. ein",
+      "start": 238.76,
+      "duration": 4.119
+    },
+    {
+      "text": "Temperatursensor, wo mir dann die",
+      "start": 240.64,
+      "duration": 3.879
+    },
+    {
+      "text": "Temperatur angezeigt wird. Das schauen",
+      "start": 242.879,
+      "duration": 3.08
+    },
+    {
+      "text": "wir uns gleich noch mal genau im Detail",
+      "start": 244.519,
+      "duration": 3.72
+    },
+    {
+      "text": "an. Äh kompakt und handlich kann man so",
+      "start": 245.959,
+      "duration": 3.241
+    },
+    {
+      "text": "an die Wand kleben in der",
+      "start": 248.239,
+      "duration": 2.601
+    },
+    {
+      "text": "Batteriewariante. Und dann gibt's den",
+      "start": 249.2,
+      "duration": 5.08
+    },
+    {
+      "text": "größeren Budha, den Alp Stga, der vorne",
+      "start": 250.84,
+      "duration": 4.64
+    },
+    {
+      "text": "auch ein Display hat. Auch das schauen",
+      "start": 254.28,
+      "duration": 2.56
+    },
+    {
+      "text": "wir uns gleich mal kurz an. Der hat ein",
+      "start": 255.48,
+      "duration": 2.96
+    },
+    {
+      "text": "paar mehr Funktionen und den kann ich",
+      "start": 256.84,
+      "duration": 2.919
+    },
+    {
+      "text": "auch ganz einfach in mein Smart Home",
+      "start": 258.44,
+      "duration": 2.96
+    },
+    {
+      "text": "einbinden. Jetzt geht's noch rechts",
+      "start": 259.759,
+      "duration": 3.0
+    },
+    {
+      "text": "Richtung Bewegung. Wir haben hier einen",
+      "start": 261.4,
+      "duration": 3.96
+    },
+    {
+      "text": "großen Bewegungssensor, den ich nutzen",
+      "start": 262.759,
+      "duration": 4.761
+    },
+    {
+      "text": "kann, auch natürlich Batteriebetrieben,",
+      "start": 265.36,
+      "duration": 5.2
+    },
+    {
+      "text": "den Myiga Spray heißt der, glaube ich.",
+      "start": 267.52,
+      "duration": 6.44
+    },
+    {
+      "text": "Und passend dazu noch das My Bett. Das",
+      "start": 270.56,
+      "duration": 6.28
+    },
+    {
+      "text": "ist hier dieser äh Kontaktsensor, den",
+      "start": 273.96,
+      "duration": 4.92
+    },
+    {
+      "text": "ich nutzen kann, um letztendlich äh",
+      "start": 276.84,
+      "duration": 4.28
+    },
+    {
+      "text": "Türkontakte zu erstellen. Auch der ist",
+      "start": 278.88,
+      "duration": 4.0
+    },
+    {
+      "text": "natürlich ber Batteriebetrieben. Schauen",
+      "start": 281.12,
+      "duration": 3.32
+    },
+    {
+      "text": "wir uns jetzt mal an, wie wir die beiden",
+      "start": 282.88,
+      "duration": 3.92
+    },
+    {
+      "text": "Bilder und den Clipbock im Betrieb",
+      "start": 284.44,
+      "duration": 4.039
+    },
+    {
+      "text": "nehmen, was man dafür physisch beachten",
+      "start": 286.8,
+      "duration": 3.119
+    },
+    {
+      "text": "muss. Hier kann auf jeden Fall",
+      "start": 288.479,
+      "duration": 2.921
+    },
+    {
+      "text": "empfehlen, setzt da auf jeden Fall auch",
+      "start": 289.919,
+      "duration": 3.041
+    },
+    {
+      "text": "auf Akkus, da gibt's hier von IKEA auch",
+      "start": 291.4,
+      "duration": 3.56
+    },
+    {
+      "text": "die passenden Lader heißen die glaube",
+      "start": 292.96,
+      "duration": 4.519
+    },
+    {
+      "text": "ich 750, die man letztendlich als AA",
+      "start": 294.96,
+      "duration": 4.36
+    },
+    {
+      "text": "Batterien oder auch als normale AA",
+      "start": 297.479,
+      "duration": 3.601
+    },
+    {
+      "text": "Batterien kaufen kann. äh ist halt ein",
+      "start": 299.32,
+      "duration": 3.159
+    },
+    {
+      "text": "bisschen nachhaltiger und man muss nicht",
+      "start": 301.08,
+      "duration": 3.32
+    },
+    {
+      "text": "immer so viel Einwegbatterien kaufen.",
+      "start": 302.479,
+      "duration": 3.041
+    },
+    {
+      "text": "Grundsätzlich ist es so, dass man hier",
+      "start": 304.4,
+      "duration": 2.799
+    },
+    {
+      "text": "den Clipbock einfach z.B. nehmen könnte",
+      "start": 305.52,
+      "duration": 2.76
+    },
+    {
+      "text": "und hat man hier muss man hier ein",
+      "start": 307.199,
+      "duration": 2.401
+    },
+    {
+      "text": "kleinen Schraubendreher nehmen und hat",
+      "start": 308.28,
+      "duration": 3.12
+    },
+    {
+      "text": "hier auf der Unterseite so ein kleine so",
+      "start": 309.6,
+      "duration": 3.159
+    },
+    {
+      "text": "eine kleine Eimkabung, da muss man",
+      "start": 311.4,
+      "duration": 3.079
+    },
+    {
+      "text": "einfach Schraubendreher rein und dann",
+      "start": 312.759,
+      "duration": 3.041
+    },
+    {
+      "text": "öffnet sich hier auch schon das",
+      "start": 314.479,
+      "duration": 2.961
+    },
+    {
+      "text": "Batteriefach, sodass ich hier das Ganze",
+      "start": 315.8,
+      "duration": 3.839
+    },
+    {
+      "text": "dann entsprechend der Markierung so",
+      "start": 317.44,
+      "duration": 3.96
+    },
+    {
+      "text": "einsetzen kann. Das ist überhaupt kein",
+      "start": 319.639,
+      "duration": 3.201
+    },
+    {
+      "text": "Problem. Hier hätten wir sogar auch noch",
+      "start": 321.4,
+      "duration": 3.28
+    },
+    {
+      "text": "einen kleinen Reset Knopf zum für den",
+      "start": 322.84,
+      "duration": 3.76
+    },
+    {
+      "text": "Pairing Modus. Ähm und dann sehen wir",
+      "start": 324.68,
+      "duration": 3.44
+    },
+    {
+      "text": "hier schon auf der Vorderseite leuchtet",
+      "start": 326.6,
+      "duration": 3.159
+    },
+    {
+      "text": "der auch schon und dann könn ich jetzt",
+      "start": 328.12,
+      "duration": 4.4
+    },
+    {
+      "text": "quasi damit beginnen, den in mein Meta",
+      "start": 329.759,
+      "duration": 4.841
+    },
+    {
+      "text": "und mein Smart Home System einzubinden.",
+      "start": 332.52,
+      "duration": 4.16
+    },
+    {
+      "text": "Beim Mresa ist es das gleiche Spiel. Wir",
+      "start": 334.6,
+      "duration": 3.36
+    },
+    {
+      "text": "haben hier auf der Seite auch einen",
+      "start": 336.68,
+      "duration": 3.519
+    },
+    {
+      "text": "kleinen äh Button, wo ich das Ganze dann",
+      "start": 337.96,
+      "duration": 3.6
+    },
+    {
+      "text": "letztendlich hier einfach aufmachen",
+      "start": 340.199,
+      "duration": 2.921
+    },
+    {
+      "text": "kann. Wir haben hier auf der Unterseite",
+      "start": 341.56,
+      "duration": 2.84
+    },
+    {
+      "text": "übrigens auch noch, was ich sehr cool",
+      "start": 343.12,
+      "duration": 2.799
+    },
+    {
+      "text": "finde, eine kleine ein kleines",
+      "start": 344.4,
+      "duration": 3.04
+    },
+    {
+      "text": "Metallstück. Das heißt, die Unterseite",
+      "start": 345.919,
+      "duration": 3.681
+    },
+    {
+      "text": "ist magnetisch und wir sehen hier dieses",
+      "start": 347.44,
+      "duration": 3.28
+    },
+    {
+      "text": "Ding könnte ich jetzt einfach irgendwo",
+      "start": 349.6,
+      "duration": 2.28
+    },
+    {
+      "text": "dran kleben und den einfach so",
+      "start": 350.72,
+      "duration": 3.319
+    },
+    {
+      "text": "magnetisch da dran machen und den",
+      "start": 351.88,
+      "duration": 3.92
+    },
+    {
+      "text": "letztendlich überall platzieren. Auch",
+      "start": 354.039,
+      "duration": 3.961
+    },
+    {
+      "text": "hier haben wir zwei Möglichkeiten äh die",
+      "start": 355.8,
+      "duration": 4.679
+    },
+    {
+      "text": "A Batterien einzusetzen bzw. einfach",
+      "start": 358.0,
+      "duration": 4.28
+    },
+    {
+      "text": "zwei A Batterien, die wir reinsetzen.",
+      "start": 360.479,
+      "duration": 3.081
+    },
+    {
+      "text": "Dann machen wir die einmal rein und dann",
+      "start": 362.28,
+      "duration": 2.68
+    },
+    {
+      "text": "sehen wir hier schon auf der Vorderseite",
+      "start": 363.56,
+      "duration": 3.359
+    },
+    {
+      "text": "fängt ihr dann schon an so richtig schön",
+      "start": 364.96,
+      "duration": 3.56
+    },
+    {
+      "text": "orange zu blinken. Das heißt, der ist in",
+      "start": 366.919,
+      "duration": 3.68
+    },
+    {
+      "text": "der Fall in dem Fall auch im Pairing",
+      "start": 368.52,
+      "duration": 3.88
+    },
+    {
+      "text": "Modus und sollte das nicht der Fall",
+      "start": 370.599,
+      "duration": 2.921
+    },
+    {
+      "text": "sein, gibt's hier auf der Innenseite",
+      "start": 372.4,
+      "duration": 3.4
+    },
+    {
+      "text": "genauso wie beim Clipwork auch ein",
+      "start": 373.52,
+      "duration": 4.04
+    },
+    {
+      "text": "Reset. ein Taster, wo ich dann drauf",
+      "start": 375.8,
+      "duration": 3.64
+    },
+    {
+      "text": "drücken kann und den 12 Sekunden lang",
+      "start": 377.56,
+      "duration": 3.4
+    },
+    {
+      "text": "gedrückt halten muss und dann",
+      "start": 379.44,
+      "duration": 3.4
+    },
+    {
+      "text": "letztendlich hier im Pairing Modus geht.",
+      "start": 380.96,
+      "duration": 3.0
+    },
+    {
+      "text": "Aber in der Regel ist es so, dass die",
+      "start": 382.84,
+      "duration": 2.68
+    },
+    {
+      "text": "Geräte, wenn man sie einschaltet, das",
+      "start": 383.96,
+      "duration": 3.28
+    },
+    {
+      "text": "erste Mal sofort im Pairing Modus gehen",
+      "start": 385.52,
+      "duration": 3.079
+    },
+    {
+      "text": "und ich dann direkt auch hinzufügen",
+      "start": 387.24,
+      "duration": 2.76
+    },
+    {
+      "text": "kann. Die Batterieinstallation beim",
+      "start": 388.599,
+      "duration": 3.921
+    },
+    {
+      "text": "dritten Gerät beim Mer, schenke ich euch",
+      "start": 390.0,
+      "duration": 4.0
+    },
+    {
+      "text": "jetzt mal, weil das am Ende des Tages",
+      "start": 392.52,
+      "duration": 3.399
+    },
+    {
+      "text": "genau das gleiche ist wie beim zweiten.",
+      "start": 394.0,
+      "duration": 3.16
+    },
+    {
+      "text": "Ich würde sagen, wir installieren jetzt",
+      "start": 395.919,
+      "duration": 3.68
+    },
+    {
+      "text": "einmal den Clipbox im einem Smart Home",
+      "start": 397.16,
+      "duration": 4.84
+    },
+    {
+      "text": "System. Das könnt ihr natürlich in eurem",
+      "start": 399.599,
+      "duration": 4.121
+    },
+    {
+      "text": "Smarthom System eurer Wahl machen.",
+      "start": 402.0,
+      "duration": 3.24
+    },
+    {
+      "text": "Wichtige ist natürlich, dass ihr einen",
+      "start": 403.72,
+      "duration": 3.64
+    },
+    {
+      "text": "Thread Border Router habt und auch ein",
+      "start": 405.24,
+      "duration": 3.44
+    },
+    {
+      "text": "Smart Home System, was letztendlich",
+      "start": 407.36,
+      "duration": 4.04
+    },
+    {
+      "text": "Metaover Thread unterstützt. Sollte das",
+      "start": 408.68,
+      "duration": 4.32
+    },
+    {
+      "text": "nicht der Fall sein, könnt ihr z.B. hier",
+      "start": 411.4,
+      "duration": 3.639
+    },
+    {
+      "text": "so ein Homi Pro kaufen. Das ist",
+      "start": 413.0,
+      "duration": 3.24
+    },
+    {
+      "text": "eigentlich eine ganz coole Smart Home",
+      "start": 415.039,
+      "duration": 2.961
+    },
+    {
+      "text": "Zentrale, die diese ganzen gängigen",
+      "start": 416.24,
+      "duration": 3.88
+    },
+    {
+      "text": "Smart Home Standards, sei es Zigby, sei",
+      "start": 418.0,
+      "duration": 4.56
+    },
+    {
+      "text": "es Metaover Thread oder Metaover WiFi",
+      "start": 420.12,
+      "duration": 4.24
+    },
+    {
+      "text": "spricht, und die ich dann letztendlich",
+      "start": 422.56,
+      "duration": 3.359
+    },
+    {
+      "text": "ganz einfach verwalten kann. Ich habe",
+      "start": 424.36,
+      "duration": 3.16
+    },
+    {
+      "text": "jetzt hier mal die App am Start. Da geht",
+      "start": 425.919,
+      "duration": 3.481
+    },
+    {
+      "text": "ihr einfach oben rechts in der Ecke auf",
+      "start": 427.52,
+      "duration": 4.44
+    },
+    {
+      "text": "das Plus klickt neues Gerät hinzufügen",
+      "start": 429.4,
+      "duration": 4.359
+    },
+    {
+      "text": "und dann könnt ihr hier neues Gerät",
+      "start": 431.96,
+      "duration": 3.639
+    },
+    {
+      "text": "suchen oder direkt hier über die Apps",
+      "start": 433.759,
+      "duration": 3.72
+    },
+    {
+      "text": "gehen und da letztendlich die IKEA",
+      "start": 435.599,
+      "duration": 4.921
+    },
+    {
+      "text": "Appwählen, die auf dem Homie Pro läuft.",
+      "start": 437.479,
+      "duration": 4.481
+    },
+    {
+      "text": "Äh, da gibt's in den ganzen kleinen App",
+      "start": 440.52,
+      "duration": 3.44
+    },
+    {
+      "text": "Store für dies für diesen Homie Pro und",
+      "start": 441.96,
+      "duration": 3.6
+    },
+    {
+      "text": "dann könnt ihr das auswählen. So, wenn",
+      "start": 443.96,
+      "duration": 2.799
+    },
+    {
+      "text": "ich jetzt hier mal runter scrolle, dann",
+      "start": 445.56,
+      "duration": 2.96
+    },
+    {
+      "text": "kann ich hier letztendlich die ganzen",
+      "start": 446.759,
+      "duration": 3.041
+    },
+    {
+      "text": "Geräte sehen und hier gibt's unter",
+      "start": 448.52,
+      "duration": 4.519
+    },
+    {
+      "text": "Sensoren einmal Clipbock Wassersensor.",
+      "start": 449.8,
+      "duration": 4.399
+    },
+    {
+      "text": "Den kann ich dann einmal auf verbinden",
+      "start": 453.039,
+      "duration": 2.84
+    },
+    {
+      "text": "klicken und in der Regel sagt die App",
+      "start": 454.199,
+      "duration": 3.321
+    },
+    {
+      "text": "einmal auch direkt: \"Okay, hier mit",
+      "start": 455.879,
+      "duration": 3.72
+    },
+    {
+      "text": "Homip Pro verbinden und hier steht jetzt",
+      "start": 457.52,
+      "duration": 3.44
+    },
+    {
+      "text": "schon: \"Halten Sie die Paintingtaste 12",
+      "start": 459.599,
+      "duration": 3.16
+    },
+    {
+      "text": "Sekunden langedrückt, bis die LED weiß",
+      "start": 460.96,
+      "duration": 3.359
+    },
+    {
+      "text": "zu blinken angeht.\" Da das hier jetzt",
+      "start": 462.759,
+      "duration": 3.44
+    },
+    {
+      "text": "schon der Fall ist und wir hier ja schon",
+      "start": 464.319,
+      "duration": 3.481
+    },
+    {
+      "text": "eine weiße LED blinkend haben, kann ich",
+      "start": 466.199,
+      "duration": 2.801
+    },
+    {
+      "text": "jetzt hier einfach auf fortfahren",
+      "start": 467.8,
+      "duration": 3.28
+    },
+    {
+      "text": "klicken und muss im nächsten Schritt",
+      "start": 469.0,
+      "duration": 3.599
+    },
+    {
+      "text": "dann einmal den Metacode einscannen. Das",
+      "start": 471.08,
+      "duration": 3.76
+    },
+    {
+      "text": "ist dieser kleine QR-Code oder diese",
+      "start": 472.599,
+      "duration": 3.801
+    },
+    {
+      "text": "Zahl, die ihr hier eintippen könnt. Ihr",
+      "start": 474.84,
+      "duration": 4.24
+    },
+    {
+      "text": "sehen jetzt hier auf der Rückseite oder",
+      "start": 476.4,
+      "duration": 4.759
+    },
+    {
+      "text": "auf der Seite des des Gerätes. Dann kann",
+      "start": 479.08,
+      "duration": 3.76
+    },
+    {
+      "text": "ich hier in der App einmal auf den auf",
+      "start": 481.159,
+      "duration": 3.76
+    },
+    {
+      "text": "die Kamera gehen und versuchen diesen",
+      "start": 482.84,
+      "duration": 4.759
+    },
+    {
+      "text": "einzuscannen, sodass wir hier dann den",
+      "start": 484.919,
+      "duration": 5.081
+    },
+    {
+      "text": "äh QR-Code eingescannt haben. Und jetzt",
+      "start": 487.599,
+      "duration": 4.361
+    },
+    {
+      "text": "wird das Gerät gesucht, wird automatisch",
+      "start": 490.0,
+      "duration": 3.52
+    },
+    {
+      "text": "verbunden. Ganz ganz wichtig, wenn ihr",
+      "start": 491.96,
+      "duration": 4.4
+    },
+    {
+      "text": "dieses Pairing macht, versucht möglichst",
+      "start": 493.52,
+      "duration": 4.76
+    },
+    {
+      "text": "eine nahe Verbindung zwischen dem Gerät",
+      "start": 496.36,
+      "duration": 4.08
+    },
+    {
+      "text": "und dem der Smart Homestation",
+      "start": 498.28,
+      "duration": 3.919
+    },
+    {
+      "text": "herzustellen, damit das Ganze dann auch",
+      "start": 500.44,
+      "duration": 3.4
+    },
+    {
+      "text": "schnell funktioniert. Und wir sehen,",
+      "start": 502.199,
+      "duration": 3.4
+    },
+    {
+      "text": "hier werden die Daten auch schon",
+      "start": 503.84,
+      "duration": 3.799
+    },
+    {
+      "text": "gelesen. Es wird hinzugefügt und der",
+      "start": 505.599,
+      "duration": 4.201
+    },
+    {
+      "text": "Wassersensor ist schon drin. Ich könnte",
+      "start": 507.639,
+      "duration": 3.321
+    },
+    {
+      "text": "ich jetzt hier noch mal genauer",
+      "start": 509.8,
+      "duration": 2.599
+    },
+    {
+      "text": "einrichten, wo der stehen soll. Die",
+      "start": 510.96,
+      "duration": 2.999
+    },
+    {
+      "text": "überspringen das ganze mal und jetzt",
+      "start": 512.399,
+      "duration": 3.401
+    },
+    {
+      "text": "sehen wir hier haben wir hier Clipbock",
+      "start": 513.959,
+      "duration": 4.08
+    },
+    {
+      "text": "Wassersensor und der sagt einfach nur",
+      "start": 515.8,
+      "duration": 4.039
+    },
+    {
+      "text": "okay Wasser ja nein und wenn man jetzt",
+      "start": 518.039,
+      "duration": 2.961
+    },
+    {
+      "text": "hier die beiden Kontakte schließen",
+      "start": 519.839,
+      "duration": 3.32
+    },
+    {
+      "text": "würde, würde er sagen Wasseralarm. Sehen",
+      "start": 521.0,
+      "duration": 3.88
+    },
+    {
+      "text": "wir schon und er sagt auch hier sofort",
+      "start": 523.159,
+      "duration": 3.481
+    },
+    {
+      "text": "ja. Also das hat wirklich jetzt instant",
+      "start": 524.88,
+      "duration": 2.92
+    },
+    {
+      "text": "funktioniert. Ich habe das vorher auch",
+      "start": 526.64,
+      "duration": 3.04
+    },
+    {
+      "text": "nicht getestet. Also das klappt echt gut",
+      "start": 527.8,
+      "duration": 4.039
+    },
+    {
+      "text": "und ich muss sagen Hut ab IKEA die",
+      "start": 529.68,
+      "duration": 3.64
+    },
+    {
+      "text": "Verbindungsauf bei Verbindungsaufbau hat",
+      "start": 531.839,
+      "duration": 3.401
+    },
+    {
+      "text": "super geklappt. Also von daher richtig",
+      "start": 533.32,
+      "duration": 4.24
+    },
+    {
+      "text": "coole Geschichte. Weiter geht es mit den",
+      "start": 535.24,
+      "duration": 4.159
+    },
+    {
+      "text": "Temperatursensoren und den kleinen",
+      "start": 537.56,
+      "duration": 3.399
+    },
+    {
+      "text": "Displays. Das ist in diesem Fall",
+      "start": 539.399,
+      "duration": 4.081
+    },
+    {
+      "text": "Timmerflotte und Alpasuga. Wie gesagt,",
+      "start": 540.959,
+      "duration": 4.44
+    },
+    {
+      "text": "Alpastuga ist der einzige, der jetzt",
+      "start": 543.48,
+      "duration": 4.479
+    },
+    {
+      "text": "hier eine USB-C Verbindung braucht. Und",
+      "start": 545.399,
+      "duration": 4.641
+    },
+    {
+      "text": "wir starten mit der Timmerflotte. L",
+      "start": 547.959,
+      "duration": 3.32
+    },
+    {
+      "text": "übrigens lustiger Name, wie ich finde.",
+      "start": 550.04,
+      "duration": 2.359
+    },
+    {
+      "text": "Dann haben wir hier auf der Rückseite",
+      "start": 551.279,
+      "duration": 2.281
+    },
+    {
+      "text": "die Möglichkeit, die Batterie wieder",
+      "start": 552.399,
+      "duration": 2.921
+    },
+    {
+      "text": "einzusetzen. Hier am Schraubenher",
+      "start": 553.56,
+      "duration": 2.8
+    },
+    {
+      "text": "rangehen, dann könnt ihr das Ganze so",
+      "start": 555.32,
+      "duration": 2.48
+    },
+    {
+      "text": "ein bisschen aufhebeln, dann fällt das",
+      "start": 556.36,
+      "duration": 3.159
+    },
+    {
+      "text": "ganze schon raus. So sieht das Ganze von",
+      "start": 557.8,
+      "duration": 3.279
+    },
+    {
+      "text": "der Innenseite aus. Ihr habt hier unten",
+      "start": 559.519,
+      "duration": 3.281
+    },
+    {
+      "text": "auch die Möglichkeit zwischen Fahenheit",
+      "start": 561.079,
+      "duration": 3.641
+    },
+    {
+      "text": "und Celsius zu wechseln, je nachdem was",
+      "start": 562.8,
+      "duration": 3.88
+    },
+    {
+      "text": "er anzeigt. Hier wieder die Reset Taste.",
+      "start": 564.72,
+      "duration": 3.32
+    },
+    {
+      "text": "Das kennt ihr ja gerade schon von den",
+      "start": 566.68,
+      "duration": 3.52
+    },
+    {
+      "text": "anderen drei Geräten. Ich setze hier",
+      "start": 568.04,
+      "duration": 3.76
+    },
+    {
+      "text": "einfach jetzt mal wieder die Batterien",
+      "start": 570.2,
+      "duration": 3.72
+    },
+    {
+      "text": "entsprechend ein, um das Ganze hier an",
+      "start": 571.8,
+      "duration": 3.599
+    },
+    {
+      "text": "Start zu bringen. So, dann dauert das",
+      "start": 573.92,
+      "duration": 2.64
+    },
+    {
+      "text": "immer ein zwei Sekundchen und dann sehen",
+      "start": 575.399,
+      "duration": 2.801
+    },
+    {
+      "text": "wir hier auf der Vorderseite haben wir",
+      "start": 576.56,
+      "duration": 3.44
+    },
+    {
+      "text": "hier schon eine Temperatur. Äh, zeigt",
+      "start": 578.2,
+      "duration": 3.8
+    },
+    {
+      "text": "das schon an, die Luftfeuchtigkeit, wo",
+      "start": 580.0,
+      "duration": 3.16
+    },
+    {
+      "text": "ich nicht unbedingt weiß, ob das jetzt",
+      "start": 582.0,
+      "duration": 2.16
+    },
+    {
+      "text": "gerade so stimmt, wenn man es gerade",
+      "start": 583.16,
+      "duration": 2.679
+    },
+    {
+      "text": "einschaltet. Und hier unten sehen wir,",
+      "start": 584.16,
+      "duration": 3.6
+    },
+    {
+      "text": "es leuchtet. Ähm, ich habe hier dann die",
+      "start": 585.839,
+      "duration": 4.24
+    },
+    {
+      "text": "Möglichkeit, das Ganze einzuscannen. Äh,",
+      "start": 587.76,
+      "duration": 4.4
+    },
+    {
+      "text": "ganz normal über die Homie App, weil ich",
+      "start": 590.079,
+      "duration": 3.76
+    },
+    {
+      "text": "mache ich das an der Stelle auch wieder",
+      "start": 592.16,
+      "duration": 3.84
+    },
+    {
+      "text": "einmal, ich starte hier einmal noch mal",
+      "start": 593.839,
+      "duration": 3.68
+    },
+    {
+      "text": "und zeige euch das Ganze noch mal. Dann",
+      "start": 596.0,
+      "duration": 2.88
+    },
+    {
+      "text": "kann man das hier auch noch entsprechend",
+      "start": 597.519,
+      "duration": 3.161
+    },
+    {
+      "text": "hinzufügen. Das hat halt den Vorteil,",
+      "start": 598.88,
+      "duration": 3.399
+    },
+    {
+      "text": "dass ich im Homi das ganze hier dann",
+      "start": 600.68,
+      "duration": 3.76
+    },
+    {
+      "text": "jetzt auch sehen kann und sehen kann,",
+      "start": 602.279,
+      "duration": 3.361
+    },
+    {
+      "text": "was denn hier überhaupt für",
+      "start": 604.44,
+      "duration": 2.88
+    },
+    {
+      "text": "Temperaturdaten rankommen. Wenn ich",
+      "start": 605.64,
+      "duration": 3.84
+    },
+    {
+      "text": "jetzt hier einmal nach Sensoren suche,",
+      "start": 607.32,
+      "duration": 4.24
+    },
+    {
+      "text": "das scroll ich einmal runter und dann",
+      "start": 609.48,
+      "duration": 4.12
+    },
+    {
+      "text": "haben wir hier die Möglichkeit, das",
+      "start": 611.56,
+      "duration": 4.6
+    },
+    {
+      "text": "Ganze dann einzustellen. Temperature",
+      "start": 613.6,
+      "duration": 4.84
+    },
+    {
+      "text": "verbinden und kann dann hier auf der",
+      "start": 616.16,
+      "duration": 3.919
+    },
+    {
+      "text": "Rückseite wieder den Metacode eingeben.",
+      "start": 618.44,
+      "duration": 3.04
+    },
+    {
+      "text": "Ihr kennt das Spiel, wenn ihr es",
+      "start": 620.079,
+      "duration": 4.041
+    },
+    {
+      "text": "zurücksetzen müsstet, dann ist es halt",
+      "start": 621.48,
+      "duration": 4.56
+    },
+    {
+      "text": "wie gesagt die Taste drücken. gehe ich",
+      "start": 624.12,
+      "duration": 3.719
+    },
+    {
+      "text": "hier auch fortfahren. Äh und ihr seht",
+      "start": 626.04,
+      "duration": 3.56
+    },
+    {
+      "text": "schon, dieser Einrichtungsprozess und",
+      "start": 627.839,
+      "duration": 3.401
+    },
+    {
+      "text": "dieses hinzufügen, das ist jetzt hier",
+      "start": 629.6,
+      "duration": 3.479
+    },
+    {
+      "text": "auch wirklich ein Echtzeit. Also ich äh",
+      "start": 631.24,
+      "duration": 3.08
+    },
+    {
+      "text": "mache da jetzt schneid das jetzt auch",
+      "start": 633.079,
+      "duration": 2.44
+    },
+    {
+      "text": "nicht. Also, das funktioniert hier",
+      "start": 634.32,
+      "duration": 2.8
+    },
+    {
+      "text": "wirklich echt gut. Wie gesagt, da",
+      "start": 635.519,
+      "duration": 3.601
+    },
+    {
+      "text": "einfach die Verbindung möglichst kurz",
+      "start": 637.12,
+      "duration": 4.839
+    },
+    {
+      "text": "halten zwischen dem Threat Border Router",
+      "start": 639.12,
+      "duration": 5.92
+    },
+    {
+      "text": "und dem eigentlichen Gerät, damit da",
+      "start": 641.959,
+      "duration": 4.841
+    },
+    {
+      "text": "eine Verbindung hergestellt werden kann.",
+      "start": 645.04,
+      "duration": 3.239
+    },
+    {
+      "text": "Und jetzt sehen wir hier, Gerätedaten",
+      "start": 646.8,
+      "duration": 3.8
+    },
+    {
+      "text": "werden gelesen und dann ist das Ganze",
+      "start": 648.279,
+      "duration": 3.961
+    },
+    {
+      "text": "gleich schon hinzugefügt. Gehe hier auf",
+      "start": 650.6,
+      "duration": 3.84
+    },
+    {
+      "text": "überspringen und was ich cool finde, man",
+      "start": 652.24,
+      "duration": 3.839
+    },
+    {
+      "text": "sieht hierofort sofort zack, es sind",
+      "start": 654.44,
+      "duration": 3.36
+    },
+    {
+      "text": "alle Daten da. Ich klicke hier drauf.",
+      "start": 656.079,
+      "duration": 2.841
+    },
+    {
+      "text": "Wir haben hier Temperatur und",
+      "start": 657.8,
+      "duration": 2.92
+    },
+    {
+      "text": "Luftfeuchtigkeit sodass der jetzt hier",
+      "start": 658.92,
+      "duration": 3.24
+    },
+    {
+      "text": "am Start ist. Wenn man hier jetzt aufs",
+      "start": 660.72,
+      "duration": 2.6
+    },
+    {
+      "text": "Display drauf drückt, dann kriegt man",
+      "start": 662.16,
+      "duration": 2.56
+    },
+    {
+      "text": "einmal Temperatur angezeigt und dann",
+      "start": 663.32,
+      "duration": 2.959
+    },
+    {
+      "text": "fängt er halt an die ganzen Werte",
+      "start": 664.72,
+      "duration": 2.88
+    },
+    {
+      "text": "anzuzeigen, die auch hier in der App",
+      "start": 666.279,
+      "duration": 3.161
+    },
+    {
+      "text": "drin sind und die kann ich dann im Homip",
+      "start": 667.6,
+      "duration": 4.16
+    },
+    {
+      "text": "Pro weiter verarbeiten.",
+      "start": 669.44,
+      "duration": 5.28
+    },
+    {
+      "text": "Weiter geht es mit dem Alpa, wenn ich es",
+      "start": 671.76,
+      "duration": 4.56
+    },
+    {
+      "text": "richtig ausspreche und das ist wie",
+      "start": 674.72,
+      "duration": 3.4
+    },
+    {
+      "text": "gesagt der einzige Sensor, der USB-C",
+      "start": 676.32,
+      "duration": 3.16
+    },
+    {
+      "text": "hat. Äh, das heißt, ich habe jetzt hier",
+      "start": 678.12,
+      "duration": 3.36
+    },
+    {
+      "text": "mein USBC Kabel am Start. Äh hier auf",
+      "start": 679.48,
+      "duration": 3.479
+    },
+    {
+      "text": "der Rückseite sehen wir das",
+      "start": 681.48,
+      "duration": 2.84
+    },
+    {
+      "text": "USBC-Anschluss und wir haben hier auf",
+      "start": 682.959,
+      "duration": 3.361
+    },
+    {
+      "text": "der Unterseite mehrere Möglichkeiten",
+      "start": 684.32,
+      "duration": 3.8
+    },
+    {
+      "text": "Sachen einzustellen. Äh das werden wir",
+      "start": 686.32,
+      "duration": 3.44
+    },
+    {
+      "text": "uns gleich noch mal ganz kurz im Detail",
+      "start": 688.12,
+      "duration": 3.32
+    },
+    {
+      "text": "anschauen. Ich stopse den einmal dran.",
+      "start": 689.76,
+      "duration": 3.24
+    },
+    {
+      "text": "Dann sehen wir hier haben wir zeigt",
+      "start": 691.44,
+      "duration": 4.32
+    },
+    {
+      "text": "einem direkt schon die Werte an CO2 etc.",
+      "start": 693.0,
+      "duration": 4.16
+    },
+    {
+      "text": "Und dann würde ich sagen, füge ich den",
+      "start": 695.76,
+      "duration": 3.12
+    },
+    {
+      "text": "einmal ganz kurz hier mit dem Homie App",
+      "start": 697.16,
+      "duration": 3.44
+    },
+    {
+      "text": "wieder hinzu. Ihr kennt das Spiel ja,",
+      "start": 698.88,
+      "duration": 3.88
+    },
+    {
+      "text": "wie gesagt, äh neues Gerät hinzufügen",
+      "start": 700.6,
+      "duration": 4.88
+    },
+    {
+      "text": "und dann füge ich den hier einmal ein.",
+      "start": 702.76,
+      "duration": 5.0
+    },
+    {
+      "text": "Ähm, das coole ist halt, dass IKEA und",
+      "start": 705.48,
+      "duration": 4.84
+    },
+    {
+      "text": "auch Homipr zusammenarbeiten, s dass",
+      "start": 707.76,
+      "duration": 4.44
+    },
+    {
+      "text": "hier diese Integration wirklich sehr,",
+      "start": 710.32,
+      "duration": 3.84
+    },
+    {
+      "text": "sehr gut funktioniert. Äh, das müsst ihr",
+      "start": 712.2,
+      "duration": 3.28
+    },
+    {
+      "text": "natürlich für euer Smart Home System",
+      "start": 714.16,
+      "duration": 3.239
+    },
+    {
+      "text": "immer mal checken, ob das auch der Fall",
+      "start": 715.48,
+      "duration": 4.08
+    },
+    {
+      "text": "ist, aber es ist in der Regel so, dass",
+      "start": 717.399,
+      "duration": 3.841
+    },
+    {
+      "text": "das eigentlich passt. So, jetzt sagt ihr",
+      "start": 719.56,
+      "duration": 3.56
+    },
+    {
+      "text": "hier die wieder 12 12 Sekunden lang",
+      "start": 721.24,
+      "duration": 3.48
+    },
+    {
+      "text": "gedrückt hal bis indikator Punkt weiß",
+      "start": 723.12,
+      "duration": 2.68
+    },
+    {
+      "text": "blinkt. Das sehen wir jetzt an dieser",
+      "start": 724.72,
+      "duration": 3.76
+    },
+    {
+      "text": "Stelle hier auch schon. Ähm und dann",
+      "start": 725.8,
+      "duration": 3.68
+    },
+    {
+      "text": "passt das. Dann klicke ich hier einmal",
+      "start": 728.48,
+      "duration": 2.24
+    },
+    {
+      "text": "auf fortfahren. Muss dann wieder einmal",
+      "start": 729.48,
+      "duration": 4.12
+    },
+    {
+      "text": "den Metacode einscannen. Ähm, genau. Und",
+      "start": 730.72,
+      "duration": 4.4
+    },
+    {
+      "text": "dann passt das an der Stelle. Das ist",
+      "start": 733.6,
+      "duration": 2.96
+    },
+    {
+      "text": "echt cool. Wenn das nicht funktionieren",
+      "start": 735.12,
+      "duration": 2.6
+    },
+    {
+      "text": "sollte mit dem Einscannen, könnt ihr",
+      "start": 736.56,
+      "duration": 3.48
+    },
+    {
+      "text": "auch den Code, den Zahlencode so",
+      "start": 737.72,
+      "duration": 4.72
+    },
+    {
+      "text": "eingeben und dann läuft es jetzt hier",
+      "start": 740.04,
+      "duration": 4.08
+    },
+    {
+      "text": "einmal und dann klicke ich einmal auf",
+      "start": 742.44,
+      "duration": 3.92
+    },
+    {
+      "text": "überspringen. Und hier ist es jetzt so,",
+      "start": 744.12,
+      "duration": 4.159
+    },
+    {
+      "text": "dass die Verbindung nicht über Thread",
+      "start": 746.36,
+      "duration": 3.76
+    },
+    {
+      "text": "hergestellt worden ist, sondern über",
+      "start": 748.279,
+      "duration": 4.281
+    },
+    {
+      "text": "WFi. Warum ist das der Fall? Weil alle",
+      "start": 750.12,
+      "duration": 4.12
+    },
+    {
+      "text": "anderen Geräte Batteriebetrieben sind",
+      "start": 752.56,
+      "duration": 3.36
+    },
+    {
+      "text": "und thread natürlich deutlich",
+      "start": 754.24,
+      "duration": 4.32
+    },
+    {
+      "text": "energiesparender ist als WiFi. Und äh",
+      "start": 755.92,
+      "duration": 4.159
+    },
+    {
+      "text": "jetzt hier ist ja eine eine",
+      "start": 758.56,
+      "duration": 3.24
+    },
+    {
+      "text": "Stromversorgung mit dabei, bzw. Weise",
+      "start": 760.079,
+      "duration": 3.481
+    },
+    {
+      "text": "habe ich ja ein USB-Kabel, über dass ich",
+      "start": 761.8,
+      "duration": 3.8
+    },
+    {
+      "text": "das laufen lasse. Das heißt, hier habe",
+      "start": 763.56,
+      "duration": 4.079
+    },
+    {
+      "text": "ich die Möglichkeit, das Ganze auch ein",
+      "start": 765.6,
+      "duration": 4.28
+    },
+    {
+      "text": "bisschen äh Energie äh nicht so",
+      "start": 767.639,
+      "duration": 3.721
+    },
+    {
+      "text": "energieffizient zu machen. Und wenn ich",
+      "start": 769.88,
+      "duration": 2.92
+    },
+    {
+      "text": "jetzt hier in die App mal reingucke,",
+      "start": 771.36,
+      "duration": 2.96
+    },
+    {
+      "text": "sehe ich hier schon habe ich hier den",
+      "start": 772.8,
+      "duration": 2.64
+    },
+    {
+      "text": "Sensor, den kann ich sogar an und",
+      "start": 774.32,
+      "duration": 2.72
+    },
+    {
+      "text": "ausschalten. Wenn ich hier einmal drauf",
+      "start": 775.44,
+      "duration": 3.36
+    },
+    {
+      "text": "drücke, sehen wir jetzt ja hier so ein",
+      "start": 777.04,
+      "duration": 3.4
+    },
+    {
+      "text": "bisschen. Und wenn ich da ganz lange",
+      "start": 778.8,
+      "duration": 3.52
+    },
+    {
+      "text": "gedrückt halte, dann sehe ich hier auch",
+      "start": 780.44,
+      "duration": 3.48
+    },
+    {
+      "text": "mehr Werte als jetzt beim bei der",
+      "start": 782.32,
+      "duration": 3.16
+    },
+    {
+      "text": "Timmerflotte. Also, wenn ihr sagt, okay,",
+      "start": 783.92,
+      "duration": 3.08
+    },
+    {
+      "text": "ich will noch ein paar mehr Sachen",
+      "start": 785.48,
+      "duration": 5.039
+    },
+    {
+      "text": "haben, wie z.B. äh CO2 oder auch diesen",
+      "start": 787.0,
+      "duration": 7.0
+    },
+    {
+      "text": "P2 äh PM 2.5 oder Luftqualität, dann",
+      "start": 790.519,
+      "duration": 4.68
+    },
+    {
+      "text": "würde ich den auf jeden Fall empfehlen.",
+      "start": 794.0,
+      "duration": 2.6
+    },
+    {
+      "text": "Den könnte ich auch äh würde ich auch",
+      "start": 795.199,
+      "duration": 4.0
+    },
+    {
+      "text": "sehen beim im Badezimmer z.B. oder auch",
+      "start": 796.6,
+      "duration": 4.039
+    },
+    {
+      "text": "sogar im Wohnzimmer, die man sich dann",
+      "start": 799.199,
+      "duration": 2.961
+    },
+    {
+      "text": "schick irgendwo in Schrank stellen kann,",
+      "start": 800.639,
+      "duration": 2.921
+    },
+    {
+      "text": "wo man dann zwischendurch dann hier auch",
+      "start": 802.16,
+      "duration": 3.239
+    },
+    {
+      "text": "mal durch wechseln kann und sich das",
+      "start": 803.56,
+      "duration": 4.0
+    },
+    {
+      "text": "ganze anzeigen lassen kann. Äh genau.",
+      "start": 805.399,
+      "duration": 3.401
+    },
+    {
+      "text": "Also das ist auf jeden Fall auch eine",
+      "start": 807.56,
+      "duration": 3.12
+    },
+    {
+      "text": "solide Sache und kann man auf jeden Fall",
+      "start": 808.8,
+      "duration": 3.68
+    },
+    {
+      "text": "sehr gut konfigurieren. Hier auf der",
+      "start": 810.68,
+      "duration": 2.959
+    },
+    {
+      "text": "Unterseite habe ich dann noch mehrere",
+      "start": 812.48,
+      "duration": 3.039
+    },
+    {
+      "text": "Möglichkeiten äh die ich einstellen",
+      "start": 813.639,
+      "duration": 3.76
+    },
+    {
+      "text": "kann. Äh hier kann ich dann z.B. auch",
+      "start": 815.519,
+      "duration": 3.961
+    },
+    {
+      "text": "noch äh die Uhrzeit entsprechend",
+      "start": 817.399,
+      "duration": 4.401
+    },
+    {
+      "text": "einstellen. Ähm genau und diese Sachen",
+      "start": 819.48,
+      "duration": 3.64
+    },
+    {
+      "text": "kann ich dann nutzen, wenn ich das ganze",
+      "start": 821.8,
+      "duration": 2.68
+    },
+    {
+      "text": "Gerät dann auch entsprechend noch weiter",
+      "start": 823.12,
+      "duration": 3.32
+    },
+    {
+      "text": "konfigurieren möchte. Die letzten zwei",
+      "start": 824.48,
+      "duration": 3.799
+    },
+    {
+      "text": "Sensoren im Bunde ist einmal der",
+      "start": 826.44,
+      "duration": 3.68
+    },
+    {
+      "text": "Bewegungsmelder. Den kann ich auch",
+      "start": 828.279,
+      "duration": 4.321
+    },
+    {
+      "text": "nutzen für Bewegung, um gewisse Sachen",
+      "start": 830.12,
+      "duration": 3.719
+    },
+    {
+      "text": "zu erkennen zu lassen. Hilft da",
+      "start": 832.6,
+      "duration": 3.359
+    },
+    {
+      "text": "natürlich gerade z.B. im Flur. Ich mache",
+      "start": 833.839,
+      "duration": 3.281
+    },
+    {
+      "text": "hier oben das Ganze einmal auf. Dann",
+      "start": 835.959,
+      "duration": 2.32
+    },
+    {
+      "text": "haben wir hier diese Klappe, die wir",
+      "start": 837.12,
+      "duration": 3.0
+    },
+    {
+      "text": "abnehmen können. Äh und hier sehen wir,",
+      "start": 838.279,
+      "duration": 3.281
+    },
+    {
+      "text": "diese Klappe kann ich halt letztendlich",
+      "start": 840.12,
+      "duration": 2.92
+    },
+    {
+      "text": "überall anbringen, wo ich das gerne",
+      "start": 841.56,
+      "duration": 2.839
+    },
+    {
+      "text": "haben möchte. Und hier auf der",
+      "start": 843.04,
+      "duration": 3.32
+    },
+    {
+      "text": "Unterseite ist dann das Batteriefach. Da",
+      "start": 844.399,
+      "duration": 2.761
+    },
+    {
+      "text": "muss ich einmal hier mit dem",
+      "start": 846.36,
+      "duration": 2.279
+    },
+    {
+      "text": "Schraubendreher unten rein. Das ganze",
+      "start": 847.16,
+      "duration": 3.88
+    },
+    {
+      "text": "ist IP67. Das heißt, äh auch da kann man",
+      "start": 848.639,
+      "duration": 4.481
+    },
+    {
+      "text": "das auch theoretisch im Außenbereich äh",
+      "start": 851.04,
+      "duration": 4.159
+    },
+    {
+      "text": "nutzen. Und dann kann ich hier",
+      "start": 853.12,
+      "duration": 3.76
+    },
+    {
+      "text": "letztendlich wieder meine Batterien",
+      "start": 855.199,
+      "duration": 4.0
+    },
+    {
+      "text": "einsetzen. In dem Fall sind es wieder",
+      "start": 856.88,
+      "duration": 4.56
+    },
+    {
+      "text": "AAAA Batterien und die setze ich hier",
+      "start": 859.199,
+      "duration": 4.2
+    },
+    {
+      "text": "einmal kurz ein. Äh da könnt ihr auch,",
+      "start": 861.44,
+      "duration": 3.28
+    },
+    {
+      "text": "wie gesagt gucken, was da für euch am",
+      "start": 863.399,
+      "duration": 2.921
+    },
+    {
+      "text": "besten passt. Dann machen wir das Ganze",
+      "start": 864.72,
+      "duration": 4.0
+    },
+    {
+      "text": "hier zu und dann ist das letztendlich",
+      "start": 866.32,
+      "duration": 4.8
+    },
+    {
+      "text": "schon fertig. Auch hier füge ich es dann",
+      "start": 868.72,
+      "duration": 4.88
+    },
+    {
+      "text": "wieder in der Homie App hinzu. Dazu",
+      "start": 871.12,
+      "duration": 4.0
+    },
+    {
+      "text": "starte ich einmal wieder die App. Genau",
+      "start": 873.6,
+      "duration": 3.64
+    },
+    {
+      "text": "hier in der App wähle ich dann äh das",
+      "start": 875.12,
+      "duration": 3.92
+    },
+    {
+      "text": "letztendlich wieder aus. Das ist auch",
+      "start": 877.24,
+      "duration": 3.2
+    },
+    {
+      "text": "eigentlich ganz gut sortiert. Das ist",
+      "start": 879.04,
+      "duration": 2.799
+    },
+    {
+      "text": "unter Sensoren. Da haben wir hier den",
+      "start": 880.44,
+      "duration": 3.56
+    },
+    {
+      "text": "Bewegungsmelder Bewegungssensor und dann",
+      "start": 881.839,
+      "duration": 4.0
+    },
+    {
+      "text": "gehe ich hier auf verbinden. Äh warte",
+      "start": 884.0,
+      "duration": 3.36
+    },
+    {
+      "text": "einmal in zwei Sekündchen und dann kann",
+      "start": 885.839,
+      "duration": 3.881
+    },
+    {
+      "text": "ich sie hier über über verbinden sagen",
+      "start": 887.36,
+      "duration": 3.839
+    },
+    {
+      "text": "und dann hier wieder 12 Sekunden",
+      "start": 889.72,
+      "duration": 3.44
+    },
+    {
+      "text": "drücken. Aber wie gesagt, alle Geräte",
+      "start": 891.199,
+      "duration": 3.041
+    },
+    {
+      "text": "sind eigentlich standardmäßig, wie man",
+      "start": 893.16,
+      "duration": 2.72
+    },
+    {
+      "text": "sie einschaltet, das erste Mal im Perry",
+      "start": 894.24,
+      "duration": 3.8
+    },
+    {
+      "text": "Modus. Da einmal auf fortbahn klicken.",
+      "start": 895.88,
+      "duration": 4.28
+    },
+    {
+      "text": "Jetzt scanne ich wieder den Meta Code.",
+      "start": 898.04,
+      "duration": 3.4
+    },
+    {
+      "text": "Der ist in diesem Fall hier auf der",
+      "start": 900.16,
+      "duration": 3.08
+    },
+    {
+      "text": "Seite. Dann scanne ich einmal hier",
+      "start": 901.44,
+      "duration": 3.16
+    },
+    {
+      "text": "wieder ein. Das dauert immer ein zwei",
+      "start": 903.24,
+      "duration": 3.24
+    },
+    {
+      "text": "Sekünden, bis er den gefunden hat. So,",
+      "start": 904.6,
+      "duration": 3.479
+    },
+    {
+      "text": "und jetzt wird wieder eine Verbindung",
+      "start": 906.48,
+      "duration": 4.919
+    },
+    {
+      "text": "über Thread hergestellt und dann ist das",
+      "start": 908.079,
+      "duration": 5.401
+    },
+    {
+      "text": "Gerät gleich auch schon hinzugefügt und",
+      "start": 911.399,
+      "duration": 3.56
+    },
+    {
+      "text": "dann können wir mal gucken, was es da",
+      "start": 913.48,
+      "duration": 3.52
+    },
+    {
+      "text": "für Optionen gibt, was ich denn hier",
+      "start": 914.959,
+      "duration": 4.481
+    },
+    {
+      "text": "einstellen kann und ihr seht ja schon,",
+      "start": 917.0,
+      "duration": 3.68
+    },
+    {
+      "text": "wie schnell das hier wirklich jetzt mit",
+      "start": 919.44,
+      "duration": 3.959
+    },
+    {
+      "text": "der Verbindung funktioniert.",
+      "start": 920.68,
+      "duration": 3.8
+    },
+    {
+      "text": "Jetzt ist der Bewegungsmelder",
+      "start": 923.399,
+      "duration": 2.44
+    },
+    {
+      "text": "hinzugefügt. Ich klicke hier auch wieder",
+      "start": 924.48,
+      "duration": 3.68
+    },
+    {
+      "text": "auf Einrichtung überspringen. Ähm, und",
+      "start": 925.839,
+      "duration": 4.521
+    },
+    {
+      "text": "sehe dann hier unten äh da schon die",
+      "start": 928.16,
+      "duration": 3.2
+    },
+    {
+      "text": "Bewegung und wir haben hier",
+      "start": 930.36,
+      "duration": 2.76
+    },
+    {
+      "text": "Bewegungsanladen. Und was auch mit dabei",
+      "start": 931.36,
+      "duration": 3.68
+    },
+    {
+      "text": "ist, wir haben hier auch ein Helligkeit.",
+      "start": 933.12,
+      "duration": 3.44
+    },
+    {
+      "text": "Das heißt, ich habe hier die Möglichkeit",
+      "start": 935.04,
+      "duration": 2.88
+    },
+    {
+      "text": "dann auch zu sehen, wie die Luxwerte",
+      "start": 936.56,
+      "duration": 2.92
+    },
+    {
+      "text": "sind. Das hilft mir natürlich, wenn ich",
+      "start": 937.92,
+      "duration": 4.08
+    },
+    {
+      "text": "gewisse äh Automationen über Luxwerte",
+      "start": 939.48,
+      "duration": 3.96
+    },
+    {
+      "text": "machen möchte und sagen möchte, wenn",
+      "start": 942.0,
+      "duration": 3.24
+    },
+    {
+      "text": "z.B.",
+      "start": 943.44,
+      "duration": 3.8
+    },
+    {
+      "text": "Bewegungsmelder draußen hängt und die",
+      "start": 945.24,
+      "duration": 4.0
+    },
+    {
+      "text": "Luxanzahl zu gering ist, dann schaltet",
+      "start": 947.24,
+      "duration": 4.24
+    },
+    {
+      "text": "z.B. die Außenbeleuchtung mal ein. Das",
+      "start": 949.24,
+      "duration": 3.64
+    },
+    {
+      "text": "ist ja immer auch ein klassisches",
+      "start": 951.48,
+      "duration": 3.479
+    },
+    {
+      "text": "Beispiel, wofür man das Ganze dann auch",
+      "start": 952.88,
+      "duration": 4.68
+    },
+    {
+      "text": "nutzen kann. Weiter geht es mit dem",
+      "start": 954.959,
+      "duration": 5.961
+    },
+    {
+      "text": "anderen Türschlosssensor bzw. dem äh dem",
+      "start": 957.56,
+      "duration": 5.12
+    },
+    {
+      "text": "nicht dem Türschlusssensor, sondern dem",
+      "start": 960.92,
+      "duration": 3.76
+    },
+    {
+      "text": "äh Kontaktsensor. Auch hier kann ich das",
+      "start": 962.68,
+      "duration": 3.48
+    },
+    {
+      "text": "Ganze einmal aufmachen. Das ist der",
+      "start": 964.68,
+      "duration": 3.04
+    },
+    {
+      "text": "einzige Sensor, der glaube ich ein",
+      "start": 966.16,
+      "duration": 3.76
+    },
+    {
+      "text": "bisschen größere Batterien benötigt. Ich",
+      "start": 967.72,
+      "duration": 3.88
+    },
+    {
+      "text": "mache h das Ganze einmal auf. Ihr seht",
+      "start": 969.92,
+      "duration": 3.76
+    },
+    {
+      "text": "das hier schon. Und dann kommt das Ganze",
+      "start": 971.6,
+      "duration": 3.64
+    },
+    {
+      "text": "da raus. Ich lasse das hier einmal",
+      "start": 973.68,
+      "duration": 4.2
+    },
+    {
+      "text": "laufen. Auch da wieder AAAA Batterien.",
+      "start": 975.24,
+      "duration": 3.959
+    },
+    {
+      "text": "Äh und dann können wir das ganze hier",
+      "start": 977.88,
+      "duration": 3.399
+    },
+    {
+      "text": "einsetzen. Dann leuchtet der auch so",
+      "start": 979.199,
+      "duration": 3.76
+    },
+    {
+      "text": "orange. Dann würde ich auch sagen, sehen",
+      "start": 981.279,
+      "duration": 3.12
+    },
+    {
+      "text": "wir mal zu, dass wir das hier direkt",
+      "start": 982.959,
+      "duration": 3.201
+    },
+    {
+      "text": "auch wieder in die App mit reinbekommen,",
+      "start": 984.399,
+      "duration": 3.24
+    },
+    {
+      "text": "damit wir alle Geräte dann auch einmal",
+      "start": 986.16,
+      "duration": 3.32
+    },
+    {
+      "text": "hinzugefügt haben. Auch hier scol ich",
+      "start": 987.639,
+      "duration": 4.401
+    },
+    {
+      "text": "wieder runter zu den Sensoren. Und dann",
+      "start": 989.48,
+      "duration": 6.159
+    },
+    {
+      "text": "haben wir hier den äh My äh wo haben wir",
+      "start": 992.04,
+      "duration": 5.52
+    },
+    {
+      "text": "ihn? Da ist er noch nicht da. Wo haben",
+      "start": 995.639,
+      "duration": 2.88
+    },
+    {
+      "text": "wir ihn? Wo haben wir ihn? Wo haben wir",
+      "start": 997.56,
+      "duration": 5.12
+    },
+    {
+      "text": "ihn? Da ist er doch. Mike Dings",
+      "start": 998.519,
+      "duration": 6.201
+    },
+    {
+      "text": "so einmal hinzufügen. Da ist er drin.",
+      "start": 1002.68,
+      "duration": 4.76
+    },
+    {
+      "text": "Verbinden.",
+      "start": 1004.72,
+      "duration": 4.44
+    },
+    {
+      "text": "Über hinzufügen. Auch hier wieder das",
+      "start": 1007.44,
+      "duration": 3.12
+    },
+    {
+      "text": "gleiche Spiel mit 12 Sekunden lang",
+      "start": 1009.16,
+      "duration": 3.919
+    },
+    {
+      "text": "drücken. Den Metacode. Mittlerweile ist",
+      "start": 1010.56,
+      "duration": 4.6
+    },
+    {
+      "text": "das ja hier jetzt schon gelernte Praxis.",
+      "start": 1013.079,
+      "duration": 4.081
+    },
+    {
+      "text": "Das einmal hier einscannen und dann",
+      "start": 1015.16,
+      "duration": 3.799
+    },
+    {
+      "text": "verbindet der sich auch. Und dann habe",
+      "start": 1017.16,
+      "duration": 3.679
+    },
+    {
+      "text": "ich hier auch die Möglichkeit zu",
+      "start": 1018.959,
+      "duration": 4.521
+    },
+    {
+      "text": "tracken, ob die Tür auf oder zu ist. Das",
+      "start": 1020.839,
+      "duration": 5.041
+    },
+    {
+      "text": "ist natürlich auch gerade sehr sinnvoll,",
+      "start": 1023.48,
+      "duration": 3.92
+    },
+    {
+      "text": "diese Türsensoren. Ich habe es bei mir",
+      "start": 1025.88,
+      "duration": 3.0
+    },
+    {
+      "text": "auch überall hier in der Wohnung",
+      "start": 1027.4,
+      "duration": 3.799
+    },
+    {
+      "text": "installiert. äh so so Kontaktsensoren,",
+      "start": 1028.88,
+      "duration": 4.199
+    },
+    {
+      "text": "um auch einfach zu checken, okay, steht",
+      "start": 1031.199,
+      "duration": 3.64
+    },
+    {
+      "text": "gerade irgendeine Tür auf? Äh ist auch",
+      "start": 1033.079,
+      "duration": 4.161
+    },
+    {
+      "text": "die Wohnungstür geschlossen? Äh damit",
+      "start": 1034.839,
+      "duration": 3.521
+    },
+    {
+      "text": "kann man dann ja auch gewisse",
+      "start": 1037.24,
+      "duration": 3.64
+    },
+    {
+      "text": "Automationen triggern. Und jetzt schauen",
+      "start": 1038.36,
+      "duration": 3.679
+    },
+    {
+      "text": "wir einmal ganz kurz. In der",
+      "start": 1040.88,
+      "duration": 2.76
+    },
+    {
+      "text": "Zwischenzeit kann ich das Ganze ja ist",
+      "start": 1042.039,
+      "duration": 2.92
+    },
+    {
+      "text": "schon eingerichtet. Wie gesagt, jetzt",
+      "start": 1043.64,
+      "duration": 3.36
+    },
+    {
+      "text": "geht hier Ratzi fatzi. Und dann haben",
+      "start": 1044.959,
+      "duration": 4.001
+    },
+    {
+      "text": "wir hier den Sensor. Dann sehen wir hier",
+      "start": 1047.0,
+      "duration": 4.28
+    },
+    {
+      "text": "Kontaktalarm ist an. Und jetzt können",
+      "start": 1048.96,
+      "duration": 4.079
+    },
+    {
+      "text": "wir mal einmal checken, äh wie das genau",
+      "start": 1051.28,
+      "duration": 2.92
+    },
+    {
+      "text": "funktioniert. Ich leg das Handy einmal",
+      "start": 1053.039,
+      "duration": 3.0
+    },
+    {
+      "text": "hin, damit man sehen kann. Genau. Also",
+      "start": 1054.2,
+      "duration": 3.8
+    },
+    {
+      "text": "wichtig hier unten die beiden Sachen",
+      "start": 1056.039,
+      "duration": 3.241
+    },
+    {
+      "text": "zusammenhalten, dass die Striche",
+      "start": 1058.0,
+      "duration": 2.88
+    },
+    {
+      "text": "übereinstimmen und dann sehen wir hier",
+      "start": 1059.28,
+      "duration": 3.399
+    },
+    {
+      "text": "in der App habe ich jetzt, wenn ich in",
+      "start": 1060.88,
+      "duration": 4.32
+    },
+    {
+      "text": "loslasse, ja, nein. Und ich finde auch",
+      "start": 1062.679,
+      "duration": 4.281
+    },
+    {
+      "text": "von der Reaktionsgeschwindigkeit her ist",
+      "start": 1065.2,
+      "duration": 4.08
+    },
+    {
+      "text": "das wirklich sehr schnell. Äh, also kann",
+      "start": 1066.96,
+      "duration": 3.839
+    },
+    {
+      "text": "man auf jeden Fall sagen, da hat IKEA",
+      "start": 1069.28,
+      "duration": 3.519
+    },
+    {
+      "text": "wieder ein richtig guten Job gemacht,",
+      "start": 1070.799,
+      "duration": 3.521
+    },
+    {
+      "text": "gerade bei diesen Smarthoneräten.",
+      "start": 1072.799,
+      "duration": 3.161
+    },
+    {
+      "text": "Schauen wir uns jetzt einmal grob im",
+      "start": 1074.32,
+      "duration": 3.2
+    },
+    {
+      "text": "Üblick noch mal an, wie gut hat das",
+      "start": 1075.96,
+      "duration": 3.48
+    },
+    {
+      "text": "jetzt funktioniert mit den IKEA",
+      "start": 1077.52,
+      "duration": 3.399
+    },
+    {
+      "text": "Sensoren. Die habe ich ja jetzt alle in",
+      "start": 1079.44,
+      "duration": 3.16
+    },
+    {
+      "text": "den Homipro eingebunden. Und was",
+      "start": 1080.919,
+      "duration": 3.201
+    },
+    {
+      "text": "funktioniert gut und was funktioniert",
+      "start": 1082.6,
+      "duration": 2.559
+    },
+    {
+      "text": "nicht so gut, das will ich euch einmal",
+      "start": 1084.12,
+      "duration": 2.919
+    },
+    {
+      "text": "ganz kurz noch mal hier erklären und",
+      "start": 1085.159,
+      "duration": 4.0
+    },
+    {
+      "text": "zeigen. Zunächst einmal der die das",
+      "start": 1087.039,
+      "duration": 3.601
+    },
+    {
+      "text": "hinzufügen aller Geräte hat ohne",
+      "start": 1089.159,
+      "duration": 2.64
+    },
+    {
+      "text": "Probleme funktioniert. Ihr habt's ja",
+      "start": 1090.64,
+      "duration": 2.6
+    },
+    {
+      "text": "gerade teilweise auch gesehen, wie",
+      "start": 1091.799,
+      "duration": 2.481
+    },
+    {
+      "text": "schnell das dann wirklich mit mit mir",
+      "start": 1093.24,
+      "duration": 3.36
+    },
+    {
+      "text": "zuufügen geht. Also, da ist man wirklich",
+      "start": 1094.28,
+      "duration": 4.24
+    },
+    {
+      "text": "äh ist innerhalb von 30 Sekunden",
+      "start": 1096.6,
+      "duration": 3.88
+    },
+    {
+      "text": "komplett verbunden und ich kann da nicht",
+      "start": 1098.52,
+      "duration": 3.56
+    },
+    {
+      "text": "verstehen, wieso es beinander nicht so",
+      "start": 1100.48,
+      "duration": 2.96
+    },
+    {
+      "text": "gut funktioniert, aber das hängt auch",
+      "start": 1102.08,
+      "duration": 3.12
+    },
+    {
+      "text": "immer davon ab, wie gut euer WLAN auch",
+      "start": 1103.44,
+      "duration": 3.56
+    },
+    {
+      "text": "ausgebaut ist und wie gut das Ganze dann",
+      "start": 1105.2,
+      "duration": 3.32
+    },
+    {
+      "text": "auch verbunden ist. So, da haben wir",
+      "start": 1107.0,
+      "duration": 4.0
+    },
+    {
+      "text": "hier die ganzen Sensoren und Geräte. Was",
+      "start": 1108.52,
+      "duration": 3.96
+    },
+    {
+      "text": "ich cool finde, wir haben h z.B. im",
+      "start": 1111.0,
+      "duration": 3.4
+    },
+    {
+      "text": "Alpas duga habe ich die Möglichkeit ihn",
+      "start": 1112.48,
+      "duration": 3.319
+    },
+    {
+      "text": "sogar noch an und auszuschalten. Also,",
+      "start": 1114.4,
+      "duration": 2.759
+    },
+    {
+      "text": "wenn ich hier an und ausschalte, kann",
+      "start": 1115.799,
+      "duration": 3.921
+    },
+    {
+      "text": "ich das Display an und ausmachen. Ist",
+      "start": 1117.159,
+      "duration": 3.64
+    },
+    {
+      "text": "natürlich eine coole Geschichte, wenn",
+      "start": 1119.72,
+      "duration": 3.28
+    },
+    {
+      "text": "ich das Ganze z.B. den Bad installiert",
+      "start": 1120.799,
+      "duration": 4.12
+    },
+    {
+      "text": "habe und so ein Timer mir baue, so eine",
+      "start": 1123.0,
+      "duration": 5.039
+    },
+    {
+      "text": "Automation, die sagt: \"Okay, äh von 12",
+      "start": 1124.919,
+      "duration": 4.801
+    },
+    {
+      "text": "Uhr nachts bis 6 Uhr morgens soll das",
+      "start": 1128.039,
+      "duration": 3.041
+    },
+    {
+      "text": "Display nicht die ganze Zeit an sein.",
+      "start": 1129.72,
+      "duration": 2.6
+    },
+    {
+      "text": "Dann könnte man das hier einstellen, die",
+      "start": 1131.08,
+      "duration": 2.32
+    },
+    {
+      "text": "ganzen Werte, mit denen kann ich",
+      "start": 1132.32,
+      "duration": 2.239
+    },
+    {
+      "text": "arbeiten, mit denen kann ich mir",
+      "start": 1133.4,
+      "duration": 3.88
+    },
+    {
+      "text": "Automation bauen etc. etc. Dann haben",
+      "start": 1134.559,
+      "duration": 4.641
+    },
+    {
+      "text": "wir die beiden Sensoren Bilresa Dual",
+      "start": 1137.28,
+      "duration": 3.72
+    },
+    {
+      "text": "Button und Bilresa Scroll Wheel. Da muss",
+      "start": 1139.2,
+      "duration": 3.959
+    },
+    {
+      "text": "ich sagen, ist bei beiden leider kein",
+      "start": 1141.0,
+      "duration": 4.08
+    },
+    {
+      "text": "Scroll Button und auch kein Button, den",
+      "start": 1143.159,
+      "duration": 3.281
+    },
+    {
+      "text": "ich irgendwie nutzen kann. Also, die",
+      "start": 1145.08,
+      "duration": 3.839
+    },
+    {
+      "text": "sind aktuell in der Homipro App nicht",
+      "start": 1146.44,
+      "duration": 4.52
+    },
+    {
+      "text": "möglich zu nutzen. Mir ist auch nicht",
+      "start": 1148.919,
+      "duration": 3.24
+    },
+    {
+      "text": "bekannt, dass es irgendwie so ein",
+      "start": 1150.96,
+      "duration": 2.68
+    },
+    {
+      "text": "Scrollrad irgendwo in der",
+      "start": 1152.159,
+      "duration": 3.241
+    },
+    {
+      "text": "Metakonfiguration oder Spezifikation",
+      "start": 1153.64,
+      "duration": 3.8
+    },
+    {
+      "text": "gibt. Äh, das ist auch ein neues Gerät,",
+      "start": 1155.4,
+      "duration": 2.92
+    },
+    {
+      "text": "was vielleicht dann irgendwann auch noch",
+      "start": 1157.44,
+      "duration": 2.44
+    },
+    {
+      "text": "mal hinzugefügt wird. Ich weiß auch",
+      "start": 1158.32,
+      "duration": 2.88
+    },
+    {
+      "text": "ehrlich gesagt gerade nicht, ob das",
+      "start": 1159.88,
+      "duration": 2.72
+    },
+    {
+      "text": "sogar auch bei IKEA aktuell noch nicht",
+      "start": 1161.2,
+      "duration": 2.479
+    },
+    {
+      "text": "geht, ob sie das auch noch gerade",
+      "start": 1162.6,
+      "duration": 2.68
+    },
+    {
+      "text": "weiterentwickeln. Das könnt ihr ja auch",
+      "start": 1163.679,
+      "duration": 2.681
+    },
+    {
+      "text": "gerne mal in die Kommentare schreiben,",
+      "start": 1165.28,
+      "duration": 3.08
+    },
+    {
+      "text": "falls ihr das wissen solltet. Aber das",
+      "start": 1166.36,
+      "duration": 3.08
+    },
+    {
+      "text": "natürlich sehr schade, dass ich diese",
+      "start": 1168.36,
+      "duration": 2.04
+    },
+    {
+      "text": "beiden",
+      "start": 1169.44,
+      "duration": 3.16
+    },
+    {
+      "text": "Buttons oder diese beiden Schalter",
+      "start": 1170.4,
+      "duration": 3.96
+    },
+    {
+      "text": "letztendlich hier bei Homip Pro aktuell",
+      "start": 1172.6,
+      "duration": 3.6
+    },
+    {
+      "text": "so nicht nutzen kann. Ich hoffe, dass es",
+      "start": 1174.36,
+      "duration": 3.319
+    },
+    {
+      "text": "dann bald da ein Update gibt und dass",
+      "start": 1176.2,
+      "duration": 3.479
+    },
+    {
+      "text": "das Ganze dann auch funktioniert. Alles",
+      "start": 1177.679,
+      "duration": 3.921
+    },
+    {
+      "text": "andere Clipwork funktioniert ohne",
+      "start": 1179.679,
+      "duration": 3.041
+    },
+    {
+      "text": "Problem, habe ich euch ja gerade schon",
+      "start": 1181.6,
+      "duration": 3.84
+    },
+    {
+      "text": "gezeigt. Ähm, dann auch hier der Door",
+      "start": 1182.72,
+      "duration": 4.56
+    },
+    {
+      "text": "Window, der Kontaktsensor klappt auch",
+      "start": 1185.44,
+      "duration": 4.16
+    },
+    {
+      "text": "ohne Probleme. Und es ist auch wirklich",
+      "start": 1187.28,
+      "duration": 4.12
+    },
+    {
+      "text": "wirklich fast in Echtzeit, dass ich hier",
+      "start": 1189.6,
+      "duration": 4.16
+    },
+    {
+      "text": "den Alarm bekomme. Also, das klappt",
+      "start": 1191.4,
+      "duration": 4.399
+    },
+    {
+      "text": "wirklich sehr, sehr gut. Ähm,",
+      "start": 1193.76,
+      "duration": 3.88
+    },
+    {
+      "text": "Bewegungssensor ist auch am Start, das",
+      "start": 1195.799,
+      "duration": 3.12
+    },
+    {
+      "text": "klappt auch sehr gut. oder auch",
+      "start": 1197.64,
+      "duration": 2.8
+    },
+    {
+      "text": "Zimmerflotte habe ich hier auch die",
+      "start": 1198.919,
+      "duration": 3.201
+    },
+    {
+      "text": "Möglichkeit mir anzuzeigen und kann dann",
+      "start": 1200.44,
+      "duration": 3.44
+    },
+    {
+      "text": "ja hier auch noch mal drauf drücken und",
+      "start": 1202.12,
+      "duration": 3.039
+    },
+    {
+      "text": "mir das Ganze auch so anzeigen lassen.",
+      "start": 1203.88,
+      "duration": 2.64
+    },
+    {
+      "text": "Also groß großen und ganzen muss man",
+      "start": 1205.159,
+      "duration": 3.441
+    },
+    {
+      "text": "sagen, hat das echt gut funktioniert.",
+      "start": 1206.52,
+      "duration": 3.68
+    },
+    {
+      "text": "Jetzt zeige ich euch mal, wie ihr",
+      "start": 1208.6,
+      "duration": 4.0
+    },
+    {
+      "text": "nachgucken könnt, welche Metgeräte IKEA",
+      "start": 1210.2,
+      "duration": 4.16
+    },
+    {
+      "text": "vielleicht noch in Planung hat und wie",
+      "start": 1212.6,
+      "duration": 3.439
+    },
+    {
+      "text": "das Ganze funktioniert. Grundsätzlich",
+      "start": 1214.36,
+      "duration": 3.36
+    },
+    {
+      "text": "muss man wissen, dass die der",
+      "start": 1216.039,
+      "duration": 4.0
+    },
+    {
+      "text": "Metaststandard von der CSA Lines",
+      "start": 1217.72,
+      "duration": 4.24
+    },
+    {
+      "text": "letztendlich verwaltet wird und da ist",
+      "start": 1220.039,
+      "duration": 3.601
+    },
+    {
+      "text": "es so, dass man um eine Zertifizierung",
+      "start": 1221.96,
+      "duration": 4.04
+    },
+    {
+      "text": "zu bekommen sich da einmal registrieren",
+      "start": 1223.64,
+      "duration": 4.44
+    },
+    {
+      "text": "muss bzw. seine Produkte da anmelden",
+      "start": 1226.0,
+      "duration": 4.0
+    },
+    {
+      "text": "musst, damit man dieses Metalogo auf",
+      "start": 1228.08,
+      "duration": 3.76
+    },
+    {
+      "text": "seine Produkte drauf drücken kann. So",
+      "start": 1230.0,
+      "duration": 3.64
+    },
+    {
+      "text": "und hier ist es jetzt so, ich habe jetzt",
+      "start": 1231.84,
+      "duration": 3.44
+    },
+    {
+      "text": "hier die Webseite aufgerufen. Den Link",
+      "start": 1233.64,
+      "duration": 2.84
+    },
+    {
+      "text": "dazu habe ich euch natürlich unten in",
+      "start": 1235.28,
+      "duration": 2.639
+    },
+    {
+      "text": "die Videobeschreibung eingefügt. Da",
+      "start": 1236.48,
+      "duration": 2.88
+    },
+    {
+      "text": "könnt ihr selber mal gucken. Und als",
+      "start": 1237.919,
+      "duration": 3.081
+    },
+    {
+      "text": "erstes müssen wir hier einmal auf Vendor",
+      "start": 1239.36,
+      "duration": 4.84
+    },
+    {
+      "text": "Info klicken und dann nach IKEA suchen.",
+      "start": 1241.0,
+      "duration": 4.2
+    },
+    {
+      "text": "Dann geben wir das mal ein und dann",
+      "start": 1244.2,
+      "duration": 2.76
+    },
+    {
+      "text": "haben wir hier die Vendor ID. Die müssen",
+      "start": 1245.2,
+      "duration": 4.44
+    },
+    {
+      "text": "wir uns einmal merken. Das ist die 4476.",
+      "start": 1246.96,
+      "duration": 3.959
+    },
+    {
+      "text": "Ihr seht schon, es gibt auch viele",
+      "start": 1249.64,
+      "duration": 2.56
+    },
+    {
+      "text": "weitere",
+      "start": 1250.919,
+      "duration": 2.561
+    },
+    {
+      "text": "Hersteller, die hier drin sind. Also,",
+      "start": 1252.2,
+      "duration": 2.28
+    },
+    {
+      "text": "ihr könnt das letztendlich für jeden",
+      "start": 1253.48,
+      "duration": 2.6
+    },
+    {
+      "text": "Hersteller machen. Ich zeig's jetzt mal",
+      "start": 1254.48,
+      "duration": 3.8
+    },
+    {
+      "text": "hier. beispielhaft bei an Beispiel von",
+      "start": 1256.08,
+      "duration": 4.2
+    },
+    {
+      "text": "IKEA. Dann klicken wir im nächsten Step",
+      "start": 1258.28,
+      "duration": 4.6
+    },
+    {
+      "text": "hier einmal auf Modell und dann müssen",
+      "start": 1260.28,
+      "duration": 4.12
+    },
+    {
+      "text": "wir hier einmal unter Search die Nummer",
+      "start": 1262.88,
+      "duration": 4.52
+    },
+    {
+      "text": "eingeben 4476 und dann sehen wir hier",
+      "start": 1264.4,
+      "duration": 5.84
+    },
+    {
+      "text": "schon die Vendo IDs von IKEA und sehen",
+      "start": 1267.4,
+      "duration": 5.279
+    },
+    {
+      "text": "hier was hier alles noch am Start ist.",
+      "start": 1270.24,
+      "duration": 3.76
+    },
+    {
+      "text": "Äh ich wie gesagt bei so vielen",
+      "start": 1272.679,
+      "duration": 2.441
+    },
+    {
+      "text": "Produkten weiß ich jetzt ehrlich gesagt",
+      "start": 1274.0,
+      "duration": 2.44
+    },
+    {
+      "text": "auch gar nicht was davon jetzt raus ist",
+      "start": 1275.12,
+      "duration": 2.88
+    },
+    {
+      "text": "und was noch nicht, aber hier kann man",
+      "start": 1276.44,
+      "duration": 3.359
+    },
+    {
+      "text": "sehen, z.B. Timmerflotter ist jetzt hier",
+      "start": 1278.0,
+      "duration": 3.4
+    },
+    {
+      "text": "am Start. Teilweise schreiben sie hier",
+      "start": 1279.799,
+      "duration": 2.961
+    },
+    {
+      "text": "den Produktnamen und das Produktlabel",
+      "start": 1281.4,
+      "duration": 2.879
+    },
+    {
+      "text": "rein, teilweise auch nicht, aber hier",
+      "start": 1282.76,
+      "duration": 3.36
+    },
+    {
+      "text": "kann man schon mal sehr gut nachgucken,",
+      "start": 1284.279,
+      "duration": 3.4
+    },
+    {
+      "text": "welche Geräte vielleicht noch kommen,",
+      "start": 1286.12,
+      "duration": 3.48
+    },
+    {
+      "text": "was es da noch für Neuigkeiten gibt,",
+      "start": 1287.679,
+      "duration": 3.441
+    },
+    {
+      "text": "wann die Sachen rauskommen, das weiß man",
+      "start": 1289.6,
+      "duration": 3.199
+    },
+    {
+      "text": "natürlich nie so genau, aber hier hat",
+      "start": 1291.12,
+      "duration": 2.96
+    },
+    {
+      "text": "man nach dem guten Anhaltspunkt und",
+      "start": 1292.799,
+      "duration": 4.041
+    },
+    {
+      "text": "weiß, okay, das sind die Produkte, die",
+      "start": 1294.08,
+      "duration": 5.0
+    },
+    {
+      "text": "letztendlich metafähig sind, die geplant",
+      "start": 1296.84,
+      "duration": 3.4
+    },
+    {
+      "text": "sind und die vielleicht dann noch auf",
+      "start": 1299.08,
+      "duration": 2.76
+    },
+    {
+      "text": "dem Markt kommen. Wie gesagt, viel davon",
+      "start": 1300.24,
+      "duration": 3.6
+    },
+    {
+      "text": "ist schon online, aber Link dazu findet",
+      "start": 1301.84,
+      "duration": 3.04
+    },
+    {
+      "text": "ihr unten in der Videobeschreibung und",
+      "start": 1303.84,
+      "duration": 2.36
+    },
+    {
+      "text": "dann könnt ihr selber mal beim",
+      "start": 1304.88,
+      "duration": 2.84
+    },
+    {
+      "text": "Hersteller, den ihr mal nachschauen",
+      "start": 1306.2,
+      "duration": 3.079
+    },
+    {
+      "text": "wollt, nachschauen und gucken, was der",
+      "start": 1307.72,
+      "duration": 3.28
+    },
+    {
+      "text": "so im Programm hat. Ich hoffe, dieses",
+      "start": 1309.279,
+      "duration": 3.081
+    },
+    {
+      "text": "Video hat euch einen ganz kurzen",
+      "start": 1311.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Einblick gegeben, wie die IKEA Metäte",
+      "start": 1312.36,
+      "duration": 4.199
+    },
+    {
+      "text": "funktionieren und welche Möglichkeiten",
+      "start": 1315.0,
+      "duration": 2.96
+    },
+    {
+      "text": "ihr da habt. Grundsätzlich will ich an",
+      "start": 1316.559,
+      "duration": 2.521
+    },
+    {
+      "text": "dieser Stelle noch mal ein ganz kleines",
+      "start": 1317.96,
+      "duration": 3.839
+    },
+    {
+      "text": "Fazit zu den Geräten abgeben. Für alle",
+      "start": 1319.08,
+      "duration": 4.04
+    },
+    {
+      "text": "Leute, die vielleicht sagen, okay, ist",
+      "start": 1321.799,
+      "duration": 3.48
+    },
+    {
+      "text": "es jetzt wirklich das, was ich kaufen",
+      "start": 1323.12,
+      "duration": 3.76
+    },
+    {
+      "text": "sollte. Grundsätzlich muss ich sagen,",
+      "start": 1325.279,
+      "duration": 3.841
+    },
+    {
+      "text": "hat IKEA hier wirklich ein sehr solides",
+      "start": 1326.88,
+      "duration": 4.279
+    },
+    {
+      "text": "und vor allen Dingen günstiges Portfolio",
+      "start": 1329.12,
+      "duration": 3.64
+    },
+    {
+      "text": "an Start gebracht. Wenn man überlegt,",
+      "start": 1331.159,
+      "duration": 3.12
+    },
+    {
+      "text": "dass so ein Sensor irgendwie 7,99",
+      "start": 1332.76,
+      "duration": 3.159
+    },
+    {
+      "text": "kostet, da muss man glaube ich beim IKEA",
+      "start": 1334.279,
+      "duration": 2.76
+    },
+    {
+      "text": "Einkauf in der Markt nicht lange",
+      "start": 1335.919,
+      "duration": 2.841
+    },
+    {
+      "text": "überlegen, ob man den einfach mitnimmt.",
+      "start": 1337.039,
+      "duration": 3.64
+    },
+    {
+      "text": "Und ich kann so viel verraten, wenn man",
+      "start": 1338.76,
+      "duration": 3.159
+    },
+    {
+      "text": "einmal anfängt ein bisschen was zu",
+      "start": 1340.679,
+      "duration": 2.6
+    },
+    {
+      "text": "automatisieren oder irgendwelche Sachen",
+      "start": 1341.919,
+      "duration": 3.0
+    },
+    {
+      "text": "smart zu machen, dann will man natürlich",
+      "start": 1343.279,
+      "duration": 3.481
+    },
+    {
+      "text": "immer mehr und mehr. Das coole ist, dass",
+      "start": 1344.919,
+      "duration": 4.12
+    },
+    {
+      "text": "IKEA hier ganz klar auf Thread setzt,",
+      "start": 1346.76,
+      "duration": 3.88
+    },
+    {
+      "text": "sodass wir hier auch Metaover Thread",
+      "start": 1349.039,
+      "duration": 3.041
+    },
+    {
+      "text": "haben und das Ganze schön",
+      "start": 1350.64,
+      "duration": 3.68
+    },
+    {
+      "text": "energieeffizient ist und ihr das Ganze",
+      "start": 1352.08,
+      "duration": 4.4
+    },
+    {
+      "text": "in bestehende Smart Home Systeme",
+      "start": 1354.32,
+      "duration": 3.599
+    },
+    {
+      "text": "einbauen könnt, s dass ihr wirklich",
+      "start": 1356.48,
+      "duration": 3.439
+    },
+    {
+      "text": "maximale Kompatibilität habt und nicht",
+      "start": 1357.919,
+      "duration": 3.081
+    },
+    {
+      "text": "sagen müsst, ah, jetzt muss ich mir noch",
+      "start": 1359.919,
+      "duration": 2.681
+    },
+    {
+      "text": "den IKEA Hub kaufen, den Philips Hu hab",
+      "start": 1361.0,
+      "duration": 2.96
+    },
+    {
+      "text": "und das alles in einem System irgendwie",
+      "start": 1362.6,
+      "duration": 3.199
+    },
+    {
+      "text": "über fünf Apps zu verwalten. Das ist",
+      "start": 1363.96,
+      "duration": 2.92
+    },
+    {
+      "text": "natürlich nicht Sinn und Zweck der",
+      "start": 1365.799,
+      "duration": 2.641
+    },
+    {
+      "text": "Sache. Deswegen habe ich z.B. mich für",
+      "start": 1366.88,
+      "duration": 3.36
+    },
+    {
+      "text": "Homie Pro entschieden, das ganze hier zu",
+      "start": 1368.44,
+      "duration": 3.52
+    },
+    {
+      "text": "steuern aus meinem Smarthome und das",
+      "start": 1370.24,
+      "duration": 4.039
+    },
+    {
+      "text": "funktioniert echt gut. Was man natürlich",
+      "start": 1371.96,
+      "duration": 3.76
+    },
+    {
+      "text": "noch beachten muss, ist, dass",
+      "start": 1374.279,
+      "duration": 3.041
+    },
+    {
+      "text": "unterschiedliche Smarthome zuen auf",
+      "start": 1375.72,
+      "duration": 3.959
+    },
+    {
+      "text": "unterschiedlichen Metaversionen laufen",
+      "start": 1377.32,
+      "duration": 4.16
+    },
+    {
+      "text": "und diese Metaversion unterschiedliche",
+      "start": 1379.679,
+      "duration": 4.081
+    },
+    {
+      "text": "Funktionsvielfalt bieten. Ähm, ich habe",
+      "start": 1381.48,
+      "duration": 4.16
+    },
+    {
+      "text": "dazu in meinem Grundlagen Video zum",
+      "start": 1383.76,
+      "duration": 4.08
+    },
+    {
+      "text": "Thema Meta schon was erklärt und euch",
+      "start": 1385.64,
+      "duration": 3.76
+    },
+    {
+      "text": "gezeigt, welche Möglichkeiten die",
+      "start": 1387.84,
+      "duration": 2.88
+    },
+    {
+      "text": "einzelnen Metaversion bieten und auch",
+      "start": 1389.4,
+      "duration": 3.519
+    },
+    {
+      "text": "welche Ökosysteme was bieten. Das müsst",
+      "start": 1390.72,
+      "duration": 4.4
+    },
+    {
+      "text": "ihr natürlich bei dem Kauf der Geräte",
+      "start": 1392.919,
+      "duration": 3.401
+    },
+    {
+      "text": "beachten und vielleicht vorher mal ein",
+      "start": 1395.12,
+      "duration": 2.919
+    },
+    {
+      "text": "mal nachgucken, okay, hat mein Apple",
+      "start": 1396.32,
+      "duration": 3.64
+    },
+    {
+      "text": "Homepod z.B. jetzt schon die aktuelle",
+      "start": 1398.039,
+      "duration": 4.0
+    },
+    {
+      "text": "Metaversion oder ist jetzt z.B. hier wie",
+      "start": 1399.96,
+      "duration": 3.88
+    },
+    {
+      "text": "im Falle von meinem Homi Pro, der leider",
+      "start": 1402.039,
+      "duration": 4.52
+    },
+    {
+      "text": "noch auf Meta 1.3 ist und 1.5 ist",
+      "start": 1403.84,
+      "duration": 4.439
+    },
+    {
+      "text": "aktuell der aktuellste Standard und",
+      "start": 1406.559,
+      "duration": 2.841
+    },
+    {
+      "text": "viele Sachen leider noch nicht",
+      "start": 1408.279,
+      "duration": 2.841
+    },
+    {
+      "text": "unterstützt. Also das ist auf jeden Fall",
+      "start": 1409.4,
+      "duration": 2.96
+    },
+    {
+      "text": "wichtig, dass ihr euch das noch mal",
+      "start": 1411.12,
+      "duration": 3.679
+    },
+    {
+      "text": "anschauen solltet und da ist es so ähm",
+      "start": 1412.36,
+      "duration": 3.96
+    },
+    {
+      "text": "ich finde auch gut, dass das IKEA jetzt",
+      "start": 1414.799,
+      "duration": 3.24
+    },
+    {
+      "text": "hier gesagt hat, okay, wir machen alles",
+      "start": 1416.32,
+      "duration": 3.599
+    },
+    {
+      "text": "auf Batterie bis auf diesen einen",
+      "start": 1418.039,
+      "duration": 4.041
+    },
+    {
+      "text": "Sensor, der dann am Start ist, der dann",
+      "start": 1419.919,
+      "duration": 4.681
+    },
+    {
+      "text": "über USB-Ciert. Da ist das Display dann",
+      "start": 1422.08,
+      "duration": 3.8
+    },
+    {
+      "text": "dauerhaft an, was ich aber dann auch",
+      "start": 1424.6,
+      "duration": 2.679
+    },
+    {
+      "text": "ausschalten kann. Also ich glaube, da",
+      "start": 1425.88,
+      "duration": 3.279
+    },
+    {
+      "text": "kriegt man ein sehr gutes ein sehr gute",
+      "start": 1427.279,
+      "duration": 3.961
+    },
+    {
+      "text": "sehr gutes Gesamtportfolio eigentlich an",
+      "start": 1429.159,
+      "duration": 3.921
+    },
+    {
+      "text": "Sensoren und ja, ich bin gespannt, was",
+      "start": 1431.24,
+      "duration": 3.2
+    },
+    {
+      "text": "IKEA dann noch rausbringt. Wir haben ja",
+      "start": 1433.08,
+      "duration": 3.079
+    },
+    {
+      "text": "schon in der Datenbank nachgeschaut, was",
+      "start": 1434.44,
+      "duration": 3.839
+    },
+    {
+      "text": "es da für vielleicht mögliche zukünftige",
+      "start": 1436.159,
+      "duration": 3.721
+    },
+    {
+      "text": "Produkte gibt und so könnt ihr natürlich",
+      "start": 1438.279,
+      "duration": 3.0
+    },
+    {
+      "text": "jederzeit dann auch nachschauen, was",
+      "start": 1439.88,
+      "duration": 3.24
+    },
+    {
+      "text": "andere Hersteller im Bereich Meta auf",
+      "start": 1441.279,
+      "duration": 3.64
+    },
+    {
+      "text": "dem Marktbrech haben. Jetzt würde ich",
+      "start": 1443.12,
+      "duration": 3.559
+    },
+    {
+      "text": "von dir gerne mal wissen, welche Smart",
+      "start": 1444.919,
+      "duration": 3.281
+    },
+    {
+      "text": "Home Geräte hast du am Start, welches",
+      "start": 1446.679,
+      "duration": 3.681
+    },
+    {
+      "text": "Smarthome Ökosystem nutzt du und hast du",
+      "start": 1448.2,
+      "duration": 2.959
+    },
+    {
+      "text": "vielleicht auch schon die ersten",
+      "start": 1450.36,
+      "duration": 2.559
+    },
+    {
+      "text": "Erfahrung mit den IKEA Geräten gemacht?",
+      "start": 1451.159,
+      "duration": 3.52
+    },
+    {
+      "text": "Ich glaube, denke bei dem Preis wird der",
+      "start": 1452.919,
+      "duration": 3.281
+    },
+    {
+      "text": "ein oder andere von euch sicher schon so",
+      "start": 1454.679,
+      "duration": 3.721
+    },
+    {
+      "text": "ein paar IKEA MetGä am Start haben. Ich",
+      "start": 1456.2,
+      "duration": 3.32
+    },
+    {
+      "text": "freue mich da auf jeden Fall auf eure",
+      "start": 1458.4,
+      "duration": 2.759
+    },
+    {
+      "text": "Erfahrung und auch gerne eure Fragen,",
+      "start": 1459.52,
+      "duration": 3.159
+    },
+    {
+      "text": "die gerne unter die unter das Video in",
+      "start": 1461.159,
+      "duration": 2.961
+    },
+    {
+      "text": "die Kommentare schreiben und dann können",
+      "start": 1462.679,
+      "duration": 3.521
+    },
+    {
+      "text": "wir da gerne zusammen diskutieren. Wenn",
+      "start": 1464.12,
+      "duration": 3.36
+    },
+    {
+      "text": "du abseits von diesem Kanal ein bisschen",
+      "start": 1466.2,
+      "duration": 2.76
+    },
+    {
+      "text": "hinter die Kulissen gucken möchtest und",
+      "start": 1467.48,
+      "duration": 3.04
+    },
+    {
+      "text": "wissen möchtest, welche Produkte bei mir",
+      "start": 1468.96,
+      "duration": 3.56
+    },
+    {
+      "text": "als nächstes am Start sind und was in",
+      "start": 1470.52,
+      "duration": 3.32
+    },
+    {
+      "text": "auf diesem YouTube-Kanal als nächstes",
+      "start": 1472.52,
+      "duration": 2.8
+    },
+    {
+      "text": "kommt, dann kann ich dir auch meinen",
+      "start": 1473.84,
+      "duration": 2.959
+    },
+    {
+      "text": "Instagramkanal empfehlen. Da gibt es wie",
+      "start": 1475.32,
+      "duration": 3.44
+    },
+    {
+      "text": "gesagt ganz viele tolle coole Sachen aus",
+      "start": 1476.799,
+      "duration": 3.24
+    },
+    {
+      "text": "meinem Alltag. Den Link zum",
+      "start": 1478.76,
+      "duration": 2.72
+    },
+    {
+      "text": "Instagramkanal findet ihr unten in der",
+      "start": 1480.039,
+      "duration": 3.161
+    },
+    {
+      "text": "Videobeschreibung. Wenn euch dieses",
+      "start": 1481.48,
+      "duration": 3.679
+    },
+    {
+      "text": "Video zu den IKEA Smart Home Geräten",
+      "start": 1483.2,
+      "duration": 3.12
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 1485.159,
+      "duration": 2.64
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 1486.32,
+      "duration": 3.0
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 1487.799,
+      "duration": 2.921
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 1489.32,
+      "duration": 2.92
+    },
+    {
+      "text": "beneigt wirst, sobald ich ein neues",
+      "start": 1490.72,
+      "duration": 3.16
+    },
+    {
+      "text": "Video hochlade. Ich bedanke mich bei dir",
+      "start": 1492.24,
+      "duration": 3.2
+    },
+    {
+      "text": "fürs Zuschauen und sage ciao bis zum",
+      "start": 1493.88,
+      "duration": 4.799
+    },
+    {
+      "text": "nächsten Mal.",
+      "start": 1495.44,
+      "duration": 3.239
+    },
+    {
+      "text": "โ",
+      "start": 1507.24,
+      "duration": 3.0
+    }
+  ]
+}

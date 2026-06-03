@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Flotomation — Text-Analyse Übersicht</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1f232c;
+    --text: #e8ecf1;
+    --muted: #8b95a5;
+    --accent: #f5a524;
+    --accent-2: #4cc9f0;
+    --border: #2a2f3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg); color: var(--text);
+    font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  header { padding: 28px 32px 16px; border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0 0 4px; font-size: 24px; }
+  header .meta { color: var(--muted); font-size: 13px; }
+
+  .agg-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; padding: 18px 32px; border-bottom: 1px solid var(--border);
+  }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .stat .v { font-size: 20px; font-weight: 600; color: var(--accent); }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  main { padding: 24px 32px 80px; max-width: 1200px; }
+  main h2 { font-size: 16px; color: var(--accent-2); margin: 0 0 14px; }
+
+  .vlist { display: grid; gap: 10px; }
+  .vrow {
+    display: grid; grid-template-columns: 60px 1fr 90px 90px 90px;
+    gap: 14px; align-items: center;
+    padding: 12px 16px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none; color: var(--text);
+    transition: border-color .12s, transform .12s;
+  }
+  .vrow:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .vrow .idx { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .vrow .title { font-size: 14px; }
+  .vrow .title .id { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .vrow .num { text-align: right; }
+  .vrow .num .v { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .vrow .num .l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Flotomation — Text-Analyse</h1>
+  <div class="meta">10 Videos · 30,858 Wörter analysiert · gesamt 3:09:51</div>
+</header>
+
+<div class="agg-stats"><div class="stat"><div class="v">10</div><div class="l">Videos</div></div><div class="stat"><div class="v">30,858</div><div class="l">Wörter gesamt</div></div><div class="stat"><div class="v">3:09:51</div><div class="l">Gesamt-Dauer</div></div><div class="stat"><div class="v">163</div><div class="l">Ø wpm</div></div></div>
+
+<main>
+  <h2 style="display:flex;align-items:center;gap:14px;">Gesamtanalyse
+    <a href="total_report.html" style="font-size:13px;font-weight:normal;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:5px 12px;border-radius:999px;">→ total_report.html</a>
+  </h2>
+  <p style="color:var(--muted);font-size:13px;margin:0 0 24px;">Aggregierte Wörter, n-Gramme über alle Videos, Video-Vergleich, Intro/Outro-Muster.</p>
+
+  <h2>Pro-Video Reports</h2>
+  <div class="vlist">
+        <a class="vrow" href="single_report_0kc9Ix2xarg.html">
+      <div class="idx">#01</div>
+      <div class="title">Smart Home on the go: Reolink cameras in the Greece test<span class="id">0kc9Ix2xarg</span></div>
+      <div class="num"><div class="v">14:47</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,451</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">166</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_4quhXN9Ts-8.html">
+      <div class="idx">#02</div>
+      <div class="title">Thanks to the Bambulab P2S I now have a rack<span class="id">4quhXN9Ts-8</span></div>
+      <div class="num"><div class="v">9:00</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">1,523</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">169</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_7yKURjYf0cU.html">
+      <div class="idx">#03</div>
+      <div class="title">Reolink cameras in Home Assistant – Installation, tips &amp; automation<span class="id">7yKURjYf0cU</span></div>
+      <div class="num"><div class="v">16:50</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,755</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">164</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report__2KeoT4H5yg.html">
+      <div class="idx">#04</div>
+      <div class="title">3D Druck im Smart Home: Die Zukunft der Personalisierung<span class="id">_2KeoT4H5yg</span></div>
+      <div class="num"><div class="v">26:46</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">4,488</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">168</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_GpDbqWRvq_w.html">
+      <div class="idx">#05</div>
+      <div class="title">No more apps: How to control your Roborock completely via Home Assistant!<span class="id">GpDbqWRvq_w</span></div>
+      <div class="num"><div class="v">17:48</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,945</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">165</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_iYQcEH93qaU.html">
+      <div class="idx">#06</div>
+      <div class="title">Mein Griechenland-Smart Home Recap 2025<span class="id">iYQcEH93qaU</span></div>
+      <div class="num"><div class="v">19:05</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,960</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">155</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_kglCDBTdb_Y.html">
+      <div class="idx">#07</div>
+      <div class="title">Das Ultimative Desk Setup mit Home Assistant integriert! Yaasa Desk Expert<span class="id">kglCDBTdb_Y</span></div>
+      <div class="num"><div class="v">20:44</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">3,307</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">160</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_QEP4ityJJgg.html">
+      <div class="idx">#08</div>
+      <div class="title">Bye bye Synology? So nutze ich das UGREEN NAS inkl. Home Assistant!<span class="id">QEP4ityJJgg</span></div>
+      <div class="num"><div class="v">27:37</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">4,507</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">163</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_s4cWnIPoc4c.html">
+      <div class="idx">#09</div>
+      <div class="title">The Switchbot S20 in Home Assistant and the endurance test in the garage<span class="id">s4cWnIPoc4c</span></div>
+      <div class="num"><div class="v">13:51</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,206</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">159</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_xM4EJopi1zM.html">
+      <div class="idx">#10</div>
+      <div class="title">Dreame – the best vacuum cleaner for Home Assistant? Installation and overview<span class="id">xM4EJopi1zM</span></div>
+      <div class="num"><div class="v">23:19</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">3,716</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">159</div><div class="l">wpm</div></div>
+    </a>
+  </div>
+</main>
+</body>
+</html>

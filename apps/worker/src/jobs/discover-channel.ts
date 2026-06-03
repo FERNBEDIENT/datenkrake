@@ -1,0 +1,141 @@
+import { createDb, channels, videos, channelStats, videoTitles, eq, sql, inArray } from "@datenkrake/db";
+import { fetchChannelMeta, listChannelVideos, listChannelStreams, type DiscoveredVideo } from "@datenkrake/yt";
+import { createLogger, env } from "@datenkrake/shared";
+
+const log = createLogger("discover-channel");
+
+/** Decide a video's polling tier from YouTube's relative-time string.
+ * Handles both German ("vor 3 Stunden", "vor 2 Tagen") and English
+ * ("3 hours ago", "2 days ago"). Anything ≤48 h old is HOT (5-min poll),
+ * anything ≤30 d is WARM (1-h poll), anything ≤6 mo is COOL (6-h), older
+ * is COLD (daily). Returns null if the text doesn't parse — caller defaults
+ * to "warm". */
+function tierFromPublishedTimeText(text: string | null | undefined): "hot" | "warm" | "cool" | "cold" | null {
+  if (!text) return null;
+  const m = text.match(/(\d+)\s*(sek(?:und)?|sec(?:ond)?|min(?:ut)?|stund|hour|hr|tag|day|woche|week|monat|month|jahr|year)/i);
+  if (!m) {
+    // catch "gerade eben", "just now"
+    if (/gerade|just/i.test(text)) return "hot";
+    return null;
+  }
+  const n = parseInt(m[1] ?? "0", 10);
+  const u = (m[2] ?? "").toLowerCase();
+  let hours = 0;
+  if (u.startsWith("sek") || u.startsWith("sec")) hours = n / 3600;
+  else if (u.startsWith("min")) hours = n / 60;
+  else if (u.startsWith("stund") || u.startsWith("hour") || u.startsWith("hr")) hours = n;
+  else if (u.startsWith("tag") || u.startsWith("day")) hours = n * 24;
+  else if (u.startsWith("woche") || u.startsWith("week")) hours = n * 24 * 7;
+  else if (u.startsWith("monat") || u.startsWith("month")) hours = n * 24 * 30;
+  else if (u.startsWith("jahr") || u.startsWith("year")) hours = n * 24 * 365;
+  else return null;
+  if (hours <= 48) return "hot";
+  if (hours <= 30 * 24) return "warm";
+  if (hours <= 180 * 24) return "cool";
+  return "cold";
+}
+
+/** Discover a channel's videos. Returns the IDs of videos not previously seen,
+ * so the caller can fast-track stats + variant capture for fresh uploads. */
+export async function discoverChannel(db: ReturnType<typeof createDb>, channelId: string): Promise<string[]> {
+  const meta = await fetchChannelMeta(channelId);
+  log.info(`channel ${channelId} ${meta.title ?? "?"} subs=${meta.subscribers ?? "?"}`);
+
+  await db
+    .insert(channels)
+    .values({
+      id: channelId,
+      handle: meta.handle,
+      title: meta.title,
+      description: meta.description,
+    })
+    .onConflictDoUpdate({
+      target: channels.id,
+      set: {
+        handle: meta.handle,
+        title: meta.title,
+        description: meta.description,
+      },
+    });
+
+  if (meta.subscribers !== null || meta.totalViews !== null || meta.videoCount !== null) {
+    await db.insert(channelStats).values({
+      channelId,
+      observedAt: new Date(),
+      subscribers: meta.subscribers ?? null,
+      totalViews: meta.totalViews ?? null,
+      videoCount: meta.videoCount ?? null,
+    });
+  }
+
+  const cap = env.MAX_VIDEOS_PER_CHANNEL();
+  const [uploads, streams] = await Promise.all([
+    listChannelVideos(channelId, cap),
+    // Ended livestreams live in a separate tab and are often absent from Videos.
+    listChannelStreams(channelId, cap),
+  ]);
+  // Merge, tagging Streams-tab entries as livestreams. If a video shows up in both
+  // tabs, the livestream flag wins (the Videos tab carries no such marker).
+  const merged = new Map<string, { v: DiscoveredVideo; wasLivestream: boolean }>();
+  for (const v of uploads) merged.set(v.id, { v, wasLivestream: false });
+  for (const v of streams) merged.set(v.id, { v, wasLivestream: true });
+  const list = [...merged.values()];
+  log.info(`channel ${channelId} got ${uploads.length} videos + ${streams.length} streams = ${list.length} unique`);
+
+  // Anything we haven't recorded yet is a brand-new upload to fast-track.
+  const listedIds = list.map(({ v }) => v.id);
+  const known = listedIds.length
+    ? await db.select({ id: videos.id }).from(videos).where(inArray(videos.id, listedIds))
+    : [];
+  const knownIds = new Set(known.map((r) => r.id));
+  const newVideoIds: string[] = [];
+
+  for (const { v, wasLivestream } of list) {
+    if (!knownIds.has(v.id)) newVideoIds.push(v.id);
+    const query = `${meta.title ?? ""} ${v.title}`.trim().slice(0, 120);
+    const tier = tierFromPublishedTimeText(v.publishedTimeText) ?? "warm";
+    await db
+      .insert(videos)
+      .values({
+        id: v.id,
+        channelId,
+        durationS: v.durationS ?? null,
+        // A livestream archive is never a Short, regardless of its duration badge.
+        isShort: !wasLivestream && (v.durationS ?? 0) > 0 && (v.durationS ?? 0) <= 60,
+        wasLivestream,
+        searchQuery: query,
+        tier,
+      })
+      .onConflictDoUpdate({
+        target: videos.id,
+        set: {
+          searchQuery: query,
+          durationS: v.durationS ?? sql`${videos.durationS}`,
+          // Only ever promote to livestream; a later Videos-tab sighting must not
+          // clear a flag an earlier Streams-tab sighting set.
+          wasLivestream: sql`${videos.wasLivestream} OR ${wasLivestream}`,
+          // refresh tier — keeps freshly-uploaded videos in HOT, demotes
+          // aging hot videos to warm/cool/cold as their relative-time
+          // string crosses thresholds on each rediscovery pass.
+          tier,
+        },
+      });
+
+    if (v.title) {
+      await db
+        .insert(videoTitles)
+        .values({ videoId: v.id, title: v.title, isCanonical: true })
+        .onConflictDoUpdate({
+          target: [videoTitles.videoId, videoTitles.title],
+          set: {
+            lastSeenAt: new Date(),
+            observationN: sql`${videoTitles.observationN} + 1`,
+            isCanonical: sql`true`,
+          },
+        });
+    }
+  }
+
+  if (newVideoIds.length) log.info(`channel ${channelId} ${newVideoIds.length} new video(s)`);
+  return newVideoIds;
+}

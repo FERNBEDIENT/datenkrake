@@ -1,0 +1,1661 @@
+{
+  "video_id": "-4_sFnTgB-Y",
+  "title": "UniFi Network Application 9.5.21 | 3 new network features!",
+  "url": "https://www.youtube.com/watch?v=-4_sFnTgB-Y",
+  "upload_date": null,
+  "duration": 618.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 0.08,
+      "duration": 2.68
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 1.52,
+      "duration": 2.839
+    },
+    {
+      "text": "eingeschaltet hast. Es ist wieder mal",
+      "start": 2.76,
+      "duration": 3.76
+    },
+    {
+      "text": "Unify Updatezeit. Das heißt, Unify hat",
+      "start": 4.359,
+      "duration": 4.36
+    },
+    {
+      "text": "die nächste Network Applikation 9.5",
+      "start": 6.52,
+      "duration": 3.999
+    },
+    {
+      "text": "rausgebracht. Ich kann gar nicht so",
+      "start": 8.719,
+      "duration": 3.401
+    },
+    {
+      "text": "schnell neue Videos drehen, wie die",
+      "start": 10.519,
+      "duration": 3.0
+    },
+    {
+      "text": "neuen Version rauskommt. Ich habe jetzt",
+      "start": 12.12,
+      "duration": 2.679
+    },
+    {
+      "text": "gesehen, Version 10 ist auch schon",
+      "start": 13.519,
+      "duration": 3.041
+    },
+    {
+      "text": "irgendwie in den Startlöchern, aber",
+      "start": 14.799,
+      "duration": 3.681
+    },
+    {
+      "text": "erstmal 9.5. Die werden wir uns jetzt",
+      "start": 16.56,
+      "duration": 2.76
+    },
+    {
+      "text": "mal in diesem Video ein bisschen",
+      "start": 18.48,
+      "duration": 3.0
+    },
+    {
+      "text": "zusammen anschauen, was es da für Erne",
+      "start": 19.32,
+      "duration": 3.36
+    },
+    {
+      "text": "Neuerungen gibt. Wir werden mal ein",
+      "start": 21.48,
+      "duration": 2.639
+    },
+    {
+      "text": "bisschen reinschauen, was es da für",
+      "start": 22.68,
+      "duration": 2.88
+    },
+    {
+      "text": "Sachen gibt, die man sich anschauen",
+      "start": 24.119,
+      "duration": 3.16
+    },
+    {
+      "text": "sollte, die vielleicht wichtig sind.",
+      "start": 25.56,
+      "duration": 2.959
+    },
+    {
+      "text": "Also alles wichtige in diesem Video und",
+      "start": 27.279,
+      "duration": 2.48
+    },
+    {
+      "text": "ich würde sagen, los geht's und rein in",
+      "start": 28.519,
+      "duration": 4.321
+    },
+    {
+      "text": "den Screencast.",
+      "start": 29.759,
+      "duration": 3.081
+    },
+    {
+      "text": "Starten wir direkt rein und schauen uns",
+      "start": 37.399,
+      "duration": 3.281
+    },
+    {
+      "text": "zunächst einmal die Unify Network",
+      "start": 39.16,
+      "duration": 3.2
+    },
+    {
+      "text": "Application Release Notes von der",
+      "start": 40.68,
+      "duration": 4.039
+    },
+    {
+      "text": "Version 9.5.21",
+      "start": 42.36,
+      "duration": 3.64
+    },
+    {
+      "text": "an. Den Link dazu habe ich euch",
+      "start": 44.719,
+      "duration": 2.401
+    },
+    {
+      "text": "natürlich auch unten in die",
+      "start": 46.0,
+      "duration": 3.079
+    },
+    {
+      "text": "Videobeschreibung eingefügt, sodass ihr",
+      "start": 47.12,
+      "duration": 3.56
+    },
+    {
+      "text": "dann noch sehen könnt, was es dann noch",
+      "start": 49.079,
+      "duration": 2.681
+    },
+    {
+      "text": "für Änderung gibt. Ich werde jetzt hier",
+      "start": 50.68,
+      "duration": 2.399
+    },
+    {
+      "text": "so ein paar Sachen raussuchen, wo ich",
+      "start": 51.76,
+      "duration": 3.04
+    },
+    {
+      "text": "meine, dass die ganz interessant sind",
+      "start": 53.079,
+      "duration": 3.041
+    },
+    {
+      "text": "und euch das so ein bisschen zeigen und",
+      "start": 54.8,
+      "duration": 3.52
+    },
+    {
+      "text": "Update geben, was man wo einstellen",
+      "start": 56.12,
+      "duration": 3.759
+    },
+    {
+      "text": "kann, weil ich muss sagen, Unify hat",
+      "start": 58.32,
+      "duration": 3.16
+    },
+    {
+      "text": "extrem viel wieder umgebaut. Es wird",
+      "start": 59.879,
+      "duration": 3.081
+    },
+    {
+      "text": "ständig irgendwas Neues gebaut und jedes",
+      "start": 61.48,
+      "duration": 2.88
+    },
+    {
+      "text": "Mal, wenn man gefühlt die Unify",
+      "start": 62.96,
+      "duration": 2.72
+    },
+    {
+      "text": "Oberfläche aufmacht, ist wieder eine",
+      "start": 64.36,
+      "duration": 3.079
+    },
+    {
+      "text": "Option irgendwo anders. Mittlerweile bin",
+      "start": 65.68,
+      "duration": 2.92
+    },
+    {
+      "text": "ich auch schon über dazu übergangen,",
+      "start": 67.439,
+      "duration": 2.961
+    },
+    {
+      "text": "einfach immer in der Konsole so zu",
+      "start": 68.6,
+      "duration": 3.6
+    },
+    {
+      "text": "suchen und das Ganze auch entsprechend",
+      "start": 70.4,
+      "duration": 3.359
+    },
+    {
+      "text": "zu finden. Wir starten mit dem ersten",
+      "start": 72.2,
+      "duration": 4.279
+    },
+    {
+      "text": "Punkt und das ist Channel AI und das hat",
+      "start": 73.759,
+      "duration": 5.081
+    },
+    {
+      "text": "mit dem Thema WiFi zu tun. Dazu bin ich",
+      "start": 76.479,
+      "duration": 4.361
+    },
+    {
+      "text": "jetzt mal bei uns im Büro in der Dream",
+      "start": 78.84,
+      "duration": 3.88
+    },
+    {
+      "text": "Machine Pro und ihr seht ja schon hier",
+      "start": 80.84,
+      "duration": 3.68
+    },
+    {
+      "text": "diese Übersicht. Unter WiFi sehe ich",
+      "start": 82.72,
+      "duration": 5.719
+    },
+    {
+      "text": "hier z.B. wo die einzelnen äh Frequenzen",
+      "start": 84.52,
+      "duration": 5.959
+    },
+    {
+      "text": "dann senden oder auf welchen Kanälen,",
+      "start": 88.439,
+      "duration": 3.601
+    },
+    {
+      "text": "auf welchen WLAN Kanälen und dann haben",
+      "start": 90.479,
+      "duration": 4.441
+    },
+    {
+      "text": "wir hier 2,4 GHz, 5 GHz und 6 GHz, weil",
+      "start": 92.04,
+      "duration": 4.92
+    },
+    {
+      "text": "wir haben auch jetzt da auch ein U7 Pro",
+      "start": 94.92,
+      "duration": 4.72
+    },
+    {
+      "text": "Max am Start, mit dem man dann auch WiFi",
+      "start": 96.96,
+      "duration": 4.28
+    },
+    {
+      "text": "6 machen kann. So, was ist jetzt hier",
+      "start": 99.64,
+      "duration": 3.36
+    },
+    {
+      "text": "neu? Ähm, diese Sachen kennt ihr ja",
+      "start": 101.24,
+      "duration": 3.159
+    },
+    {
+      "text": "auch, dass man sagt, okay, ich kann hier",
+      "start": 103.0,
+      "duration": 4.04
+    },
+    {
+      "text": "Maximum Speed, Conservative oder Custom",
+      "start": 104.399,
+      "duration": 4.481
+    },
+    {
+      "text": "einstellen, wo ich dann Kanalbreiten",
+      "start": 107.04,
+      "duration": 4.0
+    },
+    {
+      "text": "etc. selber konfigurieren kann. Und hier",
+      "start": 108.88,
+      "duration": 4.239
+    },
+    {
+      "text": "dieser Punkt Channel AI, der ist jetzt",
+      "start": 111.04,
+      "duration": 3.399
+    },
+    {
+      "text": "neu dazu gekommen und da kann ich hier",
+      "start": 113.119,
+      "duration": 3.0
+    },
+    {
+      "text": "drauf klicken, klick to configer und",
+      "start": 114.439,
+      "duration": 3.481
+    },
+    {
+      "text": "dann sehe ich hier z.B. meine",
+      "start": 116.119,
+      "duration": 3.841
+    },
+    {
+      "text": "unterschiedlichen Möglichkeiten. Das",
+      "start": 117.92,
+      "duration": 3.32
+    },
+    {
+      "text": "coole hierbei ist, ich kann hier oben",
+      "start": 119.96,
+      "duration": 4.799
+    },
+    {
+      "text": "zwischen 2,4 GHz wechseln, 5 GHz und",
+      "start": 121.24,
+      "duration": 6.239
+    },
+    {
+      "text": "natürlich auch 6 GHz. Wenn man z.B. sich",
+      "start": 124.759,
+      "duration": 4.521
+    },
+    {
+      "text": "jetzt mal hier 2,4 GHz anschaut, dann",
+      "start": 127.479,
+      "duration": 3.681
+    },
+    {
+      "text": "sieht man hier alles klar, der eine ist",
+      "start": 129.28,
+      "duration": 4.4
+    },
+    {
+      "text": "auf Kanal 6 und der andere ist z.B. auf",
+      "start": 131.16,
+      "duration": 4.6
+    },
+    {
+      "text": "Kanal 11 aktiv. Äh, hier sieht man auch",
+      "start": 133.68,
+      "duration": 3.76
+    },
+    {
+      "text": "so ein bisschen die TX Retries, die",
+      "start": 135.76,
+      "duration": 3.119
+    },
+    {
+      "text": "sollten natürlich möglichst gering sein.",
+      "start": 137.44,
+      "duration": 2.96
+    },
+    {
+      "text": "Hier ist es ein bisschen höher. äh",
+      "start": 138.879,
+      "duration": 2.681
+    },
+    {
+      "text": "wahrscheinlich, weil da auch irgendwo",
+      "start": 140.4,
+      "duration": 3.0
+    },
+    {
+      "text": "noch ein paar Interferenzen äh am Start",
+      "start": 141.56,
+      "duration": 3.56
+    },
+    {
+      "text": "sind. Ähm dann gibt's hier noch die",
+      "start": 143.4,
+      "duration": 3.32
+    },
+    {
+      "text": "Möglichkeit, das Ganze auf 5 GHz sich",
+      "start": 145.12,
+      "duration": 2.72
+    },
+    {
+      "text": "anzuschauen. Und wir sehen auch hier in",
+      "start": 146.72,
+      "duration": 2.159
+    },
+    {
+      "text": "der linken Seite finde ich auch ganz",
+      "start": 147.84,
+      "duration": 2.84
+    },
+    {
+      "text": "gut, dass man so sieht, wie das Ganze",
+      "start": 148.879,
+      "duration": 3.961
+    },
+    {
+      "text": "denn auch gut funktioniert. Das kann ich",
+      "start": 150.68,
+      "duration": 4.8
+    },
+    {
+      "text": "halt jederzeit optimieren. Ähm das coole",
+      "start": 152.84,
+      "duration": 4.399
+    },
+    {
+      "text": "hierbei ist, wir können hier z.B. auch",
+      "start": 155.48,
+      "duration": 3.8
+    },
+    {
+      "text": "auf Environmental gehen. Dann sehen wir",
+      "start": 157.239,
+      "duration": 4.601
+    },
+    {
+      "text": "jetzt hier z.B. beim U7 Pro Max haben",
+      "start": 159.28,
+      "duration": 3.84
+    },
+    {
+      "text": "wir hier diese W diesen",
+      "start": 161.84,
+      "duration": 2.8
+    },
+    {
+      "text": "Spektrumanalyser, wo ich wirklich dann",
+      "start": 163.12,
+      "duration": 3.44
+    },
+    {
+      "text": "in Echtzeit sehen kann, was passiert",
+      "start": 164.64,
+      "duration": 3.519
+    },
+    {
+      "text": "denn jetzt hier gerade? Wo haben wir",
+      "start": 166.56,
+      "duration": 4.08
+    },
+    {
+      "text": "denn jetzt hier irgendwie Netzwerk oder",
+      "start": 168.159,
+      "duration": 4.401
+    },
+    {
+      "text": "WiFis in der Nähe? Und hier sieht man",
+      "start": 170.64,
+      "duration": 3.56
+    },
+    {
+      "text": "ganz genau, wo der sich gerade unter wo",
+      "start": 172.56,
+      "duration": 3.16
+    },
+    {
+      "text": "der gerade unterwegs ist. Äh das kann",
+      "start": 174.2,
+      "duration": 3.92
+    },
+    {
+      "text": "ich z.B. dann auch hier für 2,4 GHz",
+      "start": 175.72,
+      "duration": 4.32
+    },
+    {
+      "text": "machen. Und seht dann auch, okay, ist da",
+      "start": 178.12,
+      "duration": 3.88
+    },
+    {
+      "text": "viel, passiert da viel. Hier sehen wir",
+      "start": 180.04,
+      "duration": 4.04
+    },
+    {
+      "text": "es irgendwie auf zwischen 9 und 10 ist",
+      "start": 182.0,
+      "duration": 4.04
+    },
+    {
+      "text": "da irgendwie was, deswegen ist das hier",
+      "start": 184.08,
+      "duration": 4.2
+    },
+    {
+      "text": "rot. Das sollte man da z.B. mal gucken.",
+      "start": 186.04,
+      "duration": 3.16
+    },
+    {
+      "text": "Das dauert natürlich auch so ein",
+      "start": 188.28,
+      "duration": 2.319
+    },
+    {
+      "text": "bisschen bis das jetzt analysiert. Das",
+      "start": 189.2,
+      "duration": 2.88
+    },
+    {
+      "text": "ist normalerweise auch in Echtzeit, aber",
+      "start": 190.599,
+      "duration": 3.0
+    },
+    {
+      "text": "da jetzt ja eine Remote Location ist,",
+      "start": 192.08,
+      "duration": 3.239
+    },
+    {
+      "text": "kann es immer so ein zwei Sekündchen",
+      "start": 193.599,
+      "duration": 3.441
+    },
+    {
+      "text": "dauern. Aber so kriegt man natürlich",
+      "start": 195.319,
+      "duration": 3.28
+    },
+    {
+      "text": "einen sehr, sehr guten Überblick über",
+      "start": 197.04,
+      "duration": 3.479
+    },
+    {
+      "text": "diese Channel AI und kann letztendlich",
+      "start": 198.599,
+      "duration": 3.841
+    },
+    {
+      "text": "auch äh alles selber optimieren lassen",
+      "start": 200.519,
+      "duration": 3.321
+    },
+    {
+      "text": "von Unify. Das finde ich eine gute so",
+      "start": 202.44,
+      "duration": 2.92
+    },
+    {
+      "text": "gute Sache, weil vielleicht nicht jeder",
+      "start": 203.84,
+      "duration": 3.72
+    },
+    {
+      "text": "sich jeden Tag mit der Analyse seines",
+      "start": 205.36,
+      "duration": 4.4
+    },
+    {
+      "text": "WLAN beschäftigt und sich denkt, okay,",
+      "start": 207.56,
+      "duration": 3.36
+    },
+    {
+      "text": "wo habe ich denn jetzt hier irgendwie",
+      "start": 209.76,
+      "duration": 3.92
+    },
+    {
+      "text": "noch ein Potenzial zur Verbesserung? Das",
+      "start": 210.92,
+      "duration": 4.399
+    },
+    {
+      "text": "macht halt Unify mittlerweile komplett",
+      "start": 213.68,
+      "duration": 3.919
+    },
+    {
+      "text": "automatisch. Der nächste Punkt ist Adit",
+      "start": 215.319,
+      "duration": 4.761
+    },
+    {
+      "text": "WiFi Multicar Filtering und VLAN",
+      "start": 217.599,
+      "duration": 4.161
+    },
+    {
+      "text": "Bridging. In der Vergangenheit ist es ja",
+      "start": 220.08,
+      "duration": 4.0
+    },
+    {
+      "text": "so, dass man gewisse Dienste über",
+      "start": 221.76,
+      "duration": 4.28
+    },
+    {
+      "text": "unterschiedliche Netzwerke nutzen wollte",
+      "start": 224.08,
+      "duration": 4.96
+    },
+    {
+      "text": "und hat dafür dieses Gateway MDNS Proxy",
+      "start": 226.04,
+      "duration": 4.64
+    },
+    {
+      "text": "aktiviert. Das heißt, da wird dann",
+      "start": 229.04,
+      "duration": 4.119
+    },
+    {
+      "text": "letztendlich alles durchgelassen und",
+      "start": 230.68,
+      "duration": 3.559
+    },
+    {
+      "text": "hier kann man dann letztendlich",
+      "start": 233.159,
+      "duration": 3.36
+    },
+    {
+      "text": "definieren, wenn man z.B. dem einen VLAN",
+      "start": 234.239,
+      "duration": 4.56
+    },
+    {
+      "text": "dann irgendwie einen Apple TV stehen hat",
+      "start": 236.519,
+      "duration": 4.121
+    },
+    {
+      "text": "oder Android TV oder sonst irgendwas und",
+      "start": 238.799,
+      "duration": 4.401
+    },
+    {
+      "text": "diese Dienste natürlich VLAN übergreifen",
+      "start": 240.64,
+      "duration": 4.0
+    },
+    {
+      "text": "sprechen müssen, weil man jetzt z.B. bin",
+      "start": 243.2,
+      "duration": 3.64
+    },
+    {
+      "text": "im einen VLAN dann seine sein Apple TV",
+      "start": 244.64,
+      "duration": 3.879
+    },
+    {
+      "text": "drin hat im IoT VLAN und seinem",
+      "start": 246.84,
+      "duration": 3.959
+    },
+    {
+      "text": "Hauptproduktiv VLAN dann sein Client",
+      "start": 248.519,
+      "duration": 5.241
+    },
+    {
+      "text": "oder sein sein sein iPhone z.B. Und das",
+      "start": 250.799,
+      "duration": 4.8
+    },
+    {
+      "text": "kann man hier jetzt noch spezifischer",
+      "start": 253.76,
+      "duration": 4.039
+    },
+    {
+      "text": "definieren. Da geht man einfach hier in",
+      "start": 255.599,
+      "duration": 3.64
+    },
+    {
+      "text": "die Networkinstellung und dann gibt's",
+      "start": 257.799,
+      "duration": 3.881
+    },
+    {
+      "text": "hier dieses Gateway MDNS Proxy. Dann",
+      "start": 259.239,
+      "duration": 4.841
+    },
+    {
+      "text": "kann ich hier unter Custom letztendlich",
+      "start": 261.68,
+      "duration": 4.68
+    },
+    {
+      "text": "den VLAN Scope definieren, welche VLAN",
+      "start": 264.08,
+      "duration": 4.32
+    },
+    {
+      "text": "davon betreffenoffen sind und kann dann",
+      "start": 266.36,
+      "duration": 4.16
+    },
+    {
+      "text": "hier das ganze spezifizieren und kann",
+      "start": 268.4,
+      "duration": 4.32
+    },
+    {
+      "text": "sagen, okay, sollen nur gewisse Services",
+      "start": 270.52,
+      "duration": 3.399
+    },
+    {
+      "text": "jetzt hier",
+      "start": 272.72,
+      "duration": 3.039
+    },
+    {
+      "text": "aktiviert werden. Warum macht man das",
+      "start": 273.919,
+      "duration": 3.56
+    },
+    {
+      "text": "Ganze? Ähm, hier steht ja auch schon,",
+      "start": 275.759,
+      "duration": 4.121
+    },
+    {
+      "text": "das hilft natürlich die WiFi Airtime zu",
+      "start": 277.479,
+      "duration": 3.801
+    },
+    {
+      "text": "minimieren. Das heißt, es ist nicht so",
+      "start": 279.88,
+      "duration": 3.48
+    },
+    {
+      "text": "viel Indifferenzen. Das führt dazu, dass",
+      "start": 281.28,
+      "duration": 3.8
+    },
+    {
+      "text": "euer WLAN dann auch deutlich schneller",
+      "start": 283.36,
+      "duration": 3.679
+    },
+    {
+      "text": "ist und vielleicht nicht alle Services",
+      "start": 285.08,
+      "duration": 3.92
+    },
+    {
+      "text": "quasi davon blockiert werden und man",
+      "start": 287.039,
+      "duration": 3.88
+    },
+    {
+      "text": "wirklich nur das aktivieren kann, was",
+      "start": 289.0,
+      "duration": 3.36
+    },
+    {
+      "text": "man wirklich selber auch nutzt und dann",
+      "start": 290.919,
+      "duration": 2.681
+    },
+    {
+      "text": "wo man sagt, hier, nee, das brauche ich",
+      "start": 292.36,
+      "duration": 2.6
+    },
+    {
+      "text": "sowieso nicht, dann kann ich das auch",
+      "start": 293.6,
+      "duration": 3.0
+    },
+    {
+      "text": "deaktivieren. Das könnt ihr hier machen.",
+      "start": 294.96,
+      "duration": 3.32
+    },
+    {
+      "text": "Das ist die eine Variante, die neu dazu",
+      "start": 296.6,
+      "duration": 3.52
+    },
+    {
+      "text": "gekommen ist. Ähm und die zweite",
+      "start": 298.28,
+      "duration": 4.359
+    },
+    {
+      "text": "Variante ist das Thema VLAN Bridging.",
+      "start": 300.12,
+      "duration": 3.88
+    },
+    {
+      "text": "Das heißt, wenn ich hier auf WiFi",
+      "start": 302.639,
+      "duration": 5.0
+    },
+    {
+      "text": "klicke, ähm und dann z.B. mir ein IoT",
+      "start": 304.0,
+      "duration": 6.08
+    },
+    {
+      "text": "WLAN mal anwähle, kann ich hier in dem",
+      "start": 307.639,
+      "duration": 4.721
+    },
+    {
+      "text": "Punkt Manual dann das Ganze einstellen",
+      "start": 310.08,
+      "duration": 3.8
+    },
+    {
+      "text": "mit Multicast Filtering kann dann hier",
+      "start": 312.36,
+      "duration": 4.16
+    },
+    {
+      "text": "auf Custom klicken. Wichtig ist auch da,",
+      "start": 313.88,
+      "duration": 4.48
+    },
+    {
+      "text": "dass man hier z.B. auch dann die Access",
+      "start": 316.52,
+      "duration": 3.36
+    },
+    {
+      "text": "Points auf dem aktuellen Stand hat.",
+      "start": 318.36,
+      "duration": 3.679
+    },
+    {
+      "text": "Aktuell ist hier der U6 Pro nicht auf",
+      "start": 319.88,
+      "duration": 3.159
+    },
+    {
+      "text": "dem aktuellen Stand. Da müsste man",
+      "start": 322.039,
+      "duration": 2.481
+    },
+    {
+      "text": "einmal ein Firmware Update machen. Das",
+      "start": 323.039,
+      "duration": 3.521
+    },
+    {
+      "text": "ist aber überhaupt kein Problem. Der U7",
+      "start": 324.52,
+      "duration": 3.959
+    },
+    {
+      "text": "Pro Max kann das Ganze schon so, wie das",
+      "start": 326.56,
+      "duration": 4.079
+    },
+    {
+      "text": "hier definiert ist. Und ich habe hier",
+      "start": 328.479,
+      "duration": 4.801
+    },
+    {
+      "text": "jetzt die Möglichkeit über Create New",
+      "start": 330.639,
+      "duration": 4.241
+    },
+    {
+      "text": "Access Point Scope auszuwählen. Also ich",
+      "start": 333.28,
+      "duration": 4.199
+    },
+    {
+      "text": "kann dann hier z.B. zb Max auswählen,",
+      "start": 334.88,
+      "duration": 4.36
+    },
+    {
+      "text": "kann dann hier sagen, welche Services",
+      "start": 337.479,
+      "duration": 3.081
+    },
+    {
+      "text": "und ihr seht, hier sind ja schon genau",
+      "start": 339.24,
+      "duration": 3.0
+    },
+    {
+      "text": "die gleichen Services. Und wenn ich",
+      "start": 340.56,
+      "duration": 4.0
+    },
+    {
+      "text": "jetzt hier dieses MDNS deaktiviert",
+      "start": 342.24,
+      "duration": 3.32
+    },
+    {
+      "text": "hätte, könnte ich hier auch VLAN",
+      "start": 344.56,
+      "duration": 2.16
+    },
+    {
+      "text": "Bridging machen. Das heißt, ich könnte",
+      "start": 345.56,
+      "duration": 3.44
+    },
+    {
+      "text": "hier auch sagen, okay, mit welchen VLAN",
+      "start": 346.72,
+      "duration": 5.68
+    },
+    {
+      "text": "kann der denn dieses WLAN sprechen und",
+      "start": 349.0,
+      "duration": 4.4
+    },
+    {
+      "text": "welche Dienste können denn hier",
+      "start": 352.4,
+      "duration": 2.6
+    },
+    {
+      "text": "ausgetauscht werden, sodass ich das hier",
+      "start": 353.4,
+      "duration": 3.48
+    },
+    {
+      "text": "wirklich auch ganz einfach anhaken kann",
+      "start": 355.0,
+      "duration": 3.72
+    },
+    {
+      "text": "und das Ganze dann viel mehr",
+      "start": 356.88,
+      "duration": 3.24
+    },
+    {
+      "text": "spezifizieren kann. Und ich glaube, das",
+      "start": 358.72,
+      "duration": 2.84
+    },
+    {
+      "text": "ist auf jeden Fall schon mal noch ein",
+      "start": 360.12,
+      "duration": 3.199
+    },
+    {
+      "text": "guter Vorteil, den Unify jetzt hier mit",
+      "start": 361.56,
+      "duration": 4.6
+    },
+    {
+      "text": "der neuen äh neuen Version 9.5 auch",
+      "start": 363.319,
+      "duration": 4.841
+    },
+    {
+      "text": "bietet. Weiter geht es mit dem dritten",
+      "start": 366.16,
+      "duration": 3.8
+    },
+    {
+      "text": "Punkt und das ist der Port Manager. Hier",
+      "start": 368.16,
+      "duration": 3.4
+    },
+    {
+      "text": "geht Unify immer mehr in diesen",
+      "start": 369.96,
+      "duration": 3.92
+    },
+    {
+      "text": "Enterprise weg, sage ich mal so, um halt",
+      "start": 371.56,
+      "duration": 4.359
+    },
+    {
+      "text": "irgendwie auch äh die möglichst viele",
+      "start": 373.88,
+      "duration": 3.84
+    },
+    {
+      "text": "Ports verwalten zu können, das Ganze",
+      "start": 375.919,
+      "duration": 3.56
+    },
+    {
+      "text": "noch möglichst noch übersichtlich zu",
+      "start": 377.72,
+      "duration": 3.599
+    },
+    {
+      "text": "gestalten. Und da haben sie jetzt auch",
+      "start": 379.479,
+      "duration": 4.681
+    },
+    {
+      "text": "so eine Port AI mit reingebaut. Äh ist",
+      "start": 381.319,
+      "duration": 4.361
+    },
+    {
+      "text": "auf jeden Fall auch ein ganz spannendes",
+      "start": 384.16,
+      "duration": 3.64
+    },
+    {
+      "text": "Thema. Ähm, da ist es so, dass ihr dann",
+      "start": 385.68,
+      "duration": 4.12
+    },
+    {
+      "text": "hier euch über diesen über diese Ports",
+      "start": 387.8,
+      "duration": 3.56
+    },
+    {
+      "text": "letztendlich dann das Ganze aufrufen",
+      "start": 389.8,
+      "duration": 3.16
+    },
+    {
+      "text": "könnt. Hier oben links habt ihr dann die",
+      "start": 391.36,
+      "duration": 3.36
+    },
+    {
+      "text": "Möglichkeit, alle Ports auszuwählen. Ihr",
+      "start": 392.96,
+      "duration": 3.76
+    },
+    {
+      "text": "könnt aber dann hier auch spezifische",
+      "start": 394.72,
+      "duration": 4.0
+    },
+    {
+      "text": "Ports anschauen von z.B. jetzt hier",
+      "start": 396.72,
+      "duration": 5.0
+    },
+    {
+      "text": "unserem USB Pro Max 24 POE oder auch dem",
+      "start": 398.72,
+      "duration": 5.24
+    },
+    {
+      "text": "USB8 aus dem Lager. Äh das kann man sich",
+      "start": 401.72,
+      "duration": 3.879
+    },
+    {
+      "text": "dann anschauen, wie man das haben",
+      "start": 403.96,
+      "duration": 3.28
+    },
+    {
+      "text": "möchte. Und dann links kann ich dann",
+      "start": 405.599,
+      "duration": 3.561
+    },
+    {
+      "text": "hier letztendlich auch noch mal",
+      "start": 407.24,
+      "duration": 4.519
+    },
+    {
+      "text": "spezifizieren. Okay, äh zeig mir bitte",
+      "start": 409.16,
+      "duration": 4.96
+    },
+    {
+      "text": "nur die Ports an, die in use sind oder",
+      "start": 411.759,
+      "duration": 4.321
+    },
+    {
+      "text": "zeigt mir nur an die POE Plus Ports an,",
+      "start": 414.12,
+      "duration": 3.519
+    },
+    {
+      "text": "Geschwindigkeit etc. Das kann man sich",
+      "start": 416.08,
+      "duration": 3.08
+    },
+    {
+      "text": "dann ganz schnell zusammenfiltern, finde",
+      "start": 417.639,
+      "duration": 3.56
+    },
+    {
+      "text": "ich haben sie eigentlich ganz solide",
+      "start": 419.16,
+      "duration": 3.759
+    },
+    {
+      "text": "gemacht. Ähm, was ich jetzt hier noch",
+      "start": 421.199,
+      "duration": 3.44
+    },
+    {
+      "text": "mal euch zeigen wollte, ist dieser",
+      "start": 422.919,
+      "duration": 4.041
+    },
+    {
+      "text": "dieser Anomalie Score. Den kann man hier",
+      "start": 424.639,
+      "duration": 4.361
+    },
+    {
+      "text": "ja einstellen. Das ist diese AI. Äh,",
+      "start": 426.96,
+      "duration": 3.359
+    },
+    {
+      "text": "muss ich sagen, ist eine ganz coole",
+      "start": 429.0,
+      "duration": 2.599
+    },
+    {
+      "text": "Geschichte, weil ich dann hier einmal",
+      "start": 430.319,
+      "duration": 2.681
+    },
+    {
+      "text": "drauf klicken kann und das Ganze mal",
+      "start": 431.599,
+      "duration": 2.521
+    },
+    {
+      "text": "sortieren kann. Und dann sehe ich hier",
+      "start": 433.0,
+      "duration": 4.199
+    },
+    {
+      "text": "z.B. ist bei dem U7 Pro Max an dem",
+      "start": 434.12,
+      "duration": 5.479
+    },
+    {
+      "text": "Switch ist steht hier 70, das heißt, da",
+      "start": 437.199,
+      "duration": 4.041
+    },
+    {
+      "text": "ist irgendwas nicht richtig. Da kann ich",
+      "start": 439.599,
+      "duration": 3.32
+    },
+    {
+      "text": "dann hier drauf klicken und dann habe",
+      "start": 441.24,
+      "duration": 3.399
+    },
+    {
+      "text": "ich hier oben die Möglichkeit über diese",
+      "start": 442.919,
+      "duration": 3.201
+    },
+    {
+      "text": "Verwaltung dann letztendlich mir das",
+      "start": 444.639,
+      "duration": 3.24
+    },
+    {
+      "text": "anzuzeigen. Dann sehen wir hier, ah,",
+      "start": 446.12,
+      "duration": 3.84
+    },
+    {
+      "text": "okay, hier ist irgendwas nicht richtig.",
+      "start": 447.879,
+      "duration": 5.0
+    },
+    {
+      "text": "Da ist nämlich der STP äh die STP falsch",
+      "start": 449.96,
+      "duration": 5.04
+    },
+    {
+      "text": "gesetzt von dem Switch. Die STP",
+      "start": 452.879,
+      "duration": 4.0
+    },
+    {
+      "text": "Priorität, die muss ich z.B. jetzt hier",
+      "start": 455.0,
+      "duration": 3.8
+    },
+    {
+      "text": "noch mal umändern und dann sehe ich das",
+      "start": 456.879,
+      "duration": 4.201
+    },
+    {
+      "text": "Ganze hier auch. Lustigerweise hatte ich",
+      "start": 458.8,
+      "duration": 4.04
+    },
+    {
+      "text": "das gestern mit meinem Schwager",
+      "start": 461.08,
+      "duration": 3.44
+    },
+    {
+      "text": "zusammen, weil der auch Unify am Start",
+      "start": 462.84,
+      "duration": 3.28
+    },
+    {
+      "text": "hatte und bei ihm das WLAN irgendwie",
+      "start": 464.52,
+      "duration": 3.519
+    },
+    {
+      "text": "nicht so gut ging und wir dann auch mal",
+      "start": 466.12,
+      "duration": 3.199
+    },
+    {
+      "text": "hier reingeschaut haben. Ja, und dann",
+      "start": 468.039,
+      "duration": 3.241
+    },
+    {
+      "text": "hat halt hier auch die AI gesagt oder",
+      "start": 469.319,
+      "duration": 4.0
+    },
+    {
+      "text": "diese Übersicht: \"Hey, irgendwas ist mit",
+      "start": 471.28,
+      "duration": 3.56
+    },
+    {
+      "text": "dem Kabel nicht in Ordnung.\" So und",
+      "start": 473.319,
+      "duration": 2.921
+    },
+    {
+      "text": "siehe da, wir haben das Kabel getauscht",
+      "start": 474.84,
+      "duration": 3.0
+    },
+    {
+      "text": "und danach lief das WLAN wieder. Das",
+      "start": 476.24,
+      "duration": 2.679
+    },
+    {
+      "text": "sind natürlich so Sachen, wo man",
+      "start": 477.84,
+      "duration": 2.28
+    },
+    {
+      "text": "wirklich dann auch ganz schnell",
+      "start": 478.919,
+      "duration": 3.12
+    },
+    {
+      "text": "irgendwie auf Fehlersuche gehen kann und",
+      "start": 480.12,
+      "duration": 3.24
+    },
+    {
+      "text": "sich das hier auch schön sortieren kann.",
+      "start": 482.039,
+      "duration": 2.921
+    },
+    {
+      "text": "Also, das muss ich sagen, hat Unify echt",
+      "start": 483.36,
+      "duration": 3.36
+    },
+    {
+      "text": "gut diesmal gelöst. Ist auf jeden Fall",
+      "start": 484.96,
+      "duration": 4.12
+    },
+    {
+      "text": "alles sehr, sehr übersichtlich und zeigt",
+      "start": 486.72,
+      "duration": 4.039
+    },
+    {
+      "text": "auch wieder in welche Richtung da Unifer",
+      "start": 489.08,
+      "duration": 3.119
+    },
+    {
+      "text": "geht. Klar, es ist natürlich für den",
+      "start": 490.759,
+      "duration": 3.201
+    },
+    {
+      "text": "Enterprise äh für die Enterprise",
+      "start": 492.199,
+      "duration": 3.641
+    },
+    {
+      "text": "Zielgruppe gedacht, aber wenn ihr zu",
+      "start": 493.96,
+      "duration": 3.12
+    },
+    {
+      "text": "Hause auch ein paar Ports habt, könnt",
+      "start": 495.84,
+      "duration": 2.84
+    },
+    {
+      "text": "ihr dann hier ganz einfach einsehen, was",
+      "start": 497.08,
+      "duration": 3.44
+    },
+    {
+      "text": "damit abgeht. Dann gibt's hier noch so",
+      "start": 498.68,
+      "duration": 3.68
+    },
+    {
+      "text": "ein paar kleinere Verbesserungen und so",
+      "start": 500.52,
+      "duration": 3.519
+    },
+    {
+      "text": "ein paar Bugfixes. Das ist ja bei jeder",
+      "start": 502.36,
+      "duration": 2.72
+    },
+    {
+      "text": "Version immer so, dass da ein bisschen",
+      "start": 504.039,
+      "duration": 3.401
+    },
+    {
+      "text": "was hinzugefügt wird. Hier z.B. dass ein",
+      "start": 505.08,
+      "duration": 4.799
+    },
+    {
+      "text": "Banner beim Apple TV hinzugefügt wird,",
+      "start": 507.44,
+      "duration": 4.28
+    },
+    {
+      "text": "wenn es Probleme mit der Firmware gibt",
+      "start": 509.879,
+      "duration": 3.321
+    },
+    {
+      "text": "s, dass man dann vielleicht auch den",
+      "start": 511.72,
+      "duration": 2.92
+    },
+    {
+      "text": "Apple TV mal updaten kann, um das Ganze",
+      "start": 513.2,
+      "duration": 3.04
+    },
+    {
+      "text": "hinzubekommen und noch so ein paar",
+      "start": 514.64,
+      "duration": 3.44
+    },
+    {
+      "text": "kleinere Bugfixes, was ich auch cool",
+      "start": 516.24,
+      "duration": 3.56
+    },
+    {
+      "text": "finde, hier rechts sehen wir ja schon",
+      "start": 518.08,
+      "duration": 4.319
+    },
+    {
+      "text": "Version 10.0140, also da kommt schon die",
+      "start": 519.8,
+      "duration": 4.28
+    },
+    {
+      "text": "nächste Version reingeflogen. Die kann",
+      "start": 522.399,
+      "duration": 2.961
+    },
+    {
+      "text": "man im Early Access auch schon auf",
+      "start": 524.08,
+      "duration": 3.08
+    },
+    {
+      "text": "seinem Gateway installieren. Ich habe",
+      "start": 525.36,
+      "duration": 3.56
+    },
+    {
+      "text": "hier schon mal so ein bisschen äh was",
+      "start": 527.16,
+      "duration": 3.56
+    },
+    {
+      "text": "quasi aufgemacht und hab das auch schon",
+      "start": 528.92,
+      "duration": 3.52
+    },
+    {
+      "text": "auf meinem Gateway hier installiert. Äh",
+      "start": 530.72,
+      "duration": 2.6
+    },
+    {
+      "text": "das wird aber wahrscheinlich noch ein",
+      "start": 532.44,
+      "duration": 2.68
+    },
+    {
+      "text": "bisschen dauern, weil ja gerade 9.5 erst",
+      "start": 533.32,
+      "duration": 3.32
+    },
+    {
+      "text": "raus ist. Äh und die müssen ja auch",
+      "start": 535.12,
+      "duration": 2.399
+    },
+    {
+      "text": "erstmal gucken, dass sie wieder ein",
+      "start": 536.64,
+      "duration": 1.879
+    },
+    {
+      "text": "bisschen was finden, was sie jetzt noch",
+      "start": 537.519,
+      "duration": 2.681
+    },
+    {
+      "text": "verbessern können. Aber auch da werde",
+      "start": 538.519,
+      "duration": 2.801
+    },
+    {
+      "text": "ich euch natürlich beim aufnehmen laufen",
+      "start": 540.2,
+      "duration": 2.52
+    },
+    {
+      "text": "hineiden. Jetzt würde ich von dir gerne",
+      "start": 541.32,
+      "duration": 3.04
+    },
+    {
+      "text": "mal wissen, was hältst du von der neuen",
+      "start": 542.72,
+      "duration": 4.239
+    },
+    {
+      "text": "Unify Network Applikation 9.5? Hast du",
+      "start": 544.36,
+      "duration": 3.919
+    },
+    {
+      "text": "da vielleicht schon mit gearbeitet oder",
+      "start": 546.959,
+      "duration": 3.201
+    },
+    {
+      "text": "bist gerade dabei, dich da reinzufuchsen",
+      "start": 548.279,
+      "duration": 3.481
+    },
+    {
+      "text": "oder hast vielleicht auch noch Fragen?",
+      "start": 550.16,
+      "duration": 2.88
+    },
+    {
+      "text": "Dann schreib die gerne unter das Video",
+      "start": 551.76,
+      "duration": 2.84
+    },
+    {
+      "text": "in die Kommentare. Des weiteren bin ich",
+      "start": 553.04,
+      "duration": 3.32
+    },
+    {
+      "text": "auch über deine Meinung gespannt, was du",
+      "start": 554.6,
+      "duration": 3.08
+    },
+    {
+      "text": "da vielleicht schon eingesetzt hast,",
+      "start": 556.36,
+      "duration": 2.08
+    },
+    {
+      "text": "weil der ein oder andere",
+      "start": 557.68,
+      "duration": 2.64
+    },
+    {
+      "text": "Technikversierte Zuschauer ist ja hier",
+      "start": 558.44,
+      "duration": 3.04
+    },
+    {
+      "text": "auch am Start. Vielleicht habt ihr noch",
+      "start": 560.32,
+      "duration": 2.519
+    },
+    {
+      "text": "was rausgefunden, wo du sagst: \"Hey,",
+      "start": 561.48,
+      "duration": 2.479
+    },
+    {
+      "text": "Jan, das solltest du auf jeden Fall noch",
+      "start": 562.839,
+      "duration": 2.201
+    },
+    {
+      "text": "wissen.\" Dann schreibt das auch gerne",
+      "start": 563.959,
+      "duration": 2.601
+    },
+    {
+      "text": "unten in die Kommentare. Ich freue mich",
+      "start": 565.04,
+      "duration": 2.919
+    },
+    {
+      "text": "natürlich da auf eine reg Diskussion.",
+      "start": 566.56,
+      "duration": 3.08
+    },
+    {
+      "text": "Wenn du jetzt mehr über das Thema Uniy",
+      "start": 567.959,
+      "duration": 2.961
+    },
+    {
+      "text": "wissen möchtest, dann schick auch gerne",
+      "start": 569.64,
+      "duration": 3.199
+    },
+    {
+      "text": "meine ausführliche Unifi Tutorial",
+      "start": 570.92,
+      "duration": 3.479
+    },
+    {
+      "text": "Playlist ab. Da sind mittlerweile über",
+      "start": 572.839,
+      "duration": 4.801
+    },
+    {
+      "text": "70 Videos am Start. Sei es Kaufberatung,",
+      "start": 574.399,
+      "duration": 5.56
+    },
+    {
+      "text": "sei es Gateway Tutorials, sei es Switch",
+      "start": 577.64,
+      "duration": 4.8
+    },
+    {
+      "text": "Tutorials, Vorstellung von Hardware etc.",
+      "start": 579.959,
+      "duration": 3.761
+    },
+    {
+      "text": "Also, da ist, glaube ich, für jeden was",
+      "start": 582.44,
+      "duration": 3.04
+    },
+    {
+      "text": "dabei und da kannst du dich auf jeden",
+      "start": 583.72,
+      "duration": 3.08
+    },
+    {
+      "text": "Fall auch sehr gut informieren. Wenn dir",
+      "start": 585.48,
+      "duration": 3.16
+    },
+    {
+      "text": "das Video zu Unify Network Applikation",
+      "start": 586.8,
+      "duration": 3.76
+    },
+    {
+      "text": "9.5 5 gefallen hat, würde ich mich mega",
+      "start": 588.64,
+      "duration": 3.199
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 590.56,
+      "duration": 2.8
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 591.839,
+      "duration": 3.0
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 593.36,
+      "duration": 2.52
+    },
+    {
+      "text": "benachrichtigt wirst, [musik] sobald ich",
+      "start": 594.839,
+      "duration": 2.68
+    },
+    {
+      "text": "ein neues Video hochlade. Bedanke mich",
+      "start": 595.88,
+      "duration": 3.32
+    },
+    {
+      "text": "bei dir fürs Zuschauen und sage ciao bis",
+      "start": 597.519,
+      "duration": 5.041
+    },
+    {
+      "text": "zum nächsten Mal.",
+      "start": 599.2,
+      "duration": 3.36
+    },
+    {
+      "text": "Oh.",
+      "start": 608.8,
+      "duration": 3.0
+    }
+  ]
+}

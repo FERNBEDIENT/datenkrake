@@ -1,0 +1,2926 @@
+{
+  "video_id": "mb2l22rMHd0",
+  "title": "UniFi 5G Max Modem | Beginner's Tutorial for the UniFi U5G Max | 5G Upgrade for UniFi",
+  "url": "https://www.youtube.com/watch?v=mb2l22rMHd0",
+  "upload_date": null,
+  "duration": 1017.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "welche Möglichkeiten das neue Unifi Max",
+      "start": 0.199,
+      "duration": 4.681
+    },
+    {
+      "text": "Modem bietet, wie man es konfiguriert",
+      "start": 2.919,
+      "duration": 4.081
+    },
+    {
+      "text": "und welche Internetoptionen man hat auch",
+      "start": 4.88,
+      "duration": 3.48
+    },
+    {
+      "text": "mit den SIM-Karten. Genau, das schauen",
+      "start": 7.0,
+      "duration": 5.08
+    },
+    {
+      "text": "wir uns an in diesem Video.",
+      "start": 8.36,
+      "duration": 3.72
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 16.16,
+      "duration": 2.48
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 17.52,
+      "duration": 2.759
+    },
+    {
+      "text": "eingeschaltet hast. Heute geht es wieder",
+      "start": 18.64,
+      "duration": 3.799
+    },
+    {
+      "text": "um Unify. Genauer gesagt um diesen Uni",
+      "start": 20.279,
+      "duration": 4.961
+    },
+    {
+      "text": "5G Max. Das ist ein Modem, mit dem ich",
+      "start": 22.439,
+      "duration": 4.801
+    },
+    {
+      "text": "einfach Unify Konfiguration",
+      "start": 25.24,
+      "duration": 3.48
+    },
+    {
+      "text": "internetfähig machen kann über",
+      "start": 27.24,
+      "duration": 3.359
+    },
+    {
+      "text": "Mobilfunk. Endlich ist es da. Ich habe",
+      "start": 28.72,
+      "duration": 3.559
+    },
+    {
+      "text": "es auf der Unify World Konfigurenz im",
+      "start": 30.599,
+      "duration": 3.361
+    },
+    {
+      "text": "Sommer schon gesehen, das Gerät und",
+      "start": 32.279,
+      "duration": 3.12
+    },
+    {
+      "text": "jetzt hat's Unify endlich geschafft, das",
+      "start": 33.96,
+      "duration": 3.2
+    },
+    {
+      "text": "Ganze in der Indoor und in der Autor",
+      "start": 35.399,
+      "duration": 3.68
+    },
+    {
+      "text": "Variante rauszubringen. Also 5G ist",
+      "start": 37.16,
+      "duration": 3.36
+    },
+    {
+      "text": "jetzt auch endlich bei Unify angekommen",
+      "start": 39.079,
+      "duration": 2.441
+    },
+    {
+      "text": "und wir werden uns in diesem Video mal",
+      "start": 40.52,
+      "duration": 3.0
+    },
+    {
+      "text": "anschauen, was dieses Modem kann, wie",
+      "start": 41.52,
+      "duration": 3.48
+    },
+    {
+      "text": "man es konfiguriert, welche",
+      "start": 43.52,
+      "duration": 3.16
+    },
+    {
+      "text": "Einstellmöglichkeiten es gibt, welche",
+      "start": 45.0,
+      "duration": 3.68
+    },
+    {
+      "text": "Einstellmöglichkeiten noch am Gerät. Das",
+      "start": 46.68,
+      "duration": 2.879
+    },
+    {
+      "text": "schauen wir uns jetzt an und ich würde",
+      "start": 48.68,
+      "duration": 2.039
+    },
+    {
+      "text": "sagen, wir legen direkt los. Schauen wir",
+      "start": 49.559,
+      "duration": 3.201
+    },
+    {
+      "text": "uns zunächst einmal den Lieferumfang vom",
+      "start": 50.719,
+      "duration": 4.68
+    },
+    {
+      "text": "Unify 5G Max an. Da sind ein paar Sachen",
+      "start": 52.76,
+      "duration": 3.76
+    },
+    {
+      "text": "dabei, die sind wirklich ganz",
+      "start": 55.399,
+      "duration": 2.68
+    },
+    {
+      "text": "interessant. Zunächst einmal haben wir",
+      "start": 56.52,
+      "duration": 3.879
+    },
+    {
+      "text": "ganz klar natürlich einmal den 5G Max",
+      "start": 58.079,
+      "duration": 3.44
+    },
+    {
+      "text": "hier am Start. Den schauen wir uns",
+      "start": 60.399,
+      "duration": 2.721
+    },
+    {
+      "text": "gleich noch ein bisschen näher im Detail",
+      "start": 61.519,
+      "duration": 3.441
+    },
+    {
+      "text": "an. Das coole ist, das Ganze steht hier",
+      "start": 63.12,
+      "duration": 2.88
+    },
+    {
+      "text": "auch schon auf so einer schönen",
+      "start": 64.96,
+      "duration": 2.88
+    },
+    {
+      "text": "Desktophalterung, die man wunderbar für",
+      "start": 66.0,
+      "duration": 3.08
+    },
+    {
+      "text": "den Schreibtisch nehmen kann oder an",
+      "start": 67.84,
+      "duration": 2.88
+    },
+    {
+      "text": "Stellen, wo man es aufstellen möchte.",
+      "start": 69.08,
+      "duration": 3.2
+    },
+    {
+      "text": "Das passt ganz gut. Hier auf der",
+      "start": 70.72,
+      "duration": 2.96
+    },
+    {
+      "text": "Unterseite sehen wir, können wir hier",
+      "start": 72.28,
+      "duration": 3.04
+    },
+    {
+      "text": "das Netzwerkkabel einfach durchführen.",
+      "start": 73.68,
+      "duration": 3.119
+    },
+    {
+      "text": "Das heißt, wir können hier ganz einfach",
+      "start": 75.32,
+      "duration": 3.159
+    },
+    {
+      "text": "das Netzwerkkabel hinstellen, können den",
+      "start": 76.799,
+      "duration": 2.881
+    },
+    {
+      "text": "so auf den Tisch bauen und dann sieht",
+      "start": 78.479,
+      "duration": 2.481
+    },
+    {
+      "text": "der auch ganz schick aus und es",
+      "start": 79.68,
+      "duration": 3.119
+    },
+    {
+      "text": "erleichtert mir enorm hier das",
+      "start": 80.96,
+      "duration": 3.68
+    },
+    {
+      "text": "vorstellen von dem Unifi Max, weil er",
+      "start": 82.799,
+      "duration": 2.921
+    },
+    {
+      "text": "nicht irgendwie, weil ich nicht wieder",
+      "start": 84.64,
+      "duration": 2.24
+    },
+    {
+      "text": "irgendwie gucken muss, wie ich das Ganze",
+      "start": 85.72,
+      "duration": 2.84
+    },
+    {
+      "text": "dann aufgebaut kriege. Dann hier auf der",
+      "start": 86.88,
+      "duration": 3.36
+    },
+    {
+      "text": "linken Seite kennen wir auch von Unify",
+      "start": 88.56,
+      "duration": 3.599
+    },
+    {
+      "text": "diese Bohrschablonen, wo ich das ganze",
+      "start": 90.24,
+      "duration": 3.32
+    },
+    {
+      "text": "an die Wand halten kann, meine zwei",
+      "start": 92.159,
+      "duration": 2.761
+    },
+    {
+      "text": "Löcher habe und ganz genau weiß, wo die",
+      "start": 93.56,
+      "duration": 2.96
+    },
+    {
+      "text": "Löcher zu setzen sind. Dann haben wir",
+      "start": 94.92,
+      "duration": 4.36
+    },
+    {
+      "text": "hier noch so eine ganz kleine Nadel, man",
+      "start": 96.52,
+      "duration": 4.48
+    },
+    {
+      "text": "kennt es ja von den diversen Handys. Das",
+      "start": 99.28,
+      "duration": 2.879
+    },
+    {
+      "text": "ist ja so eine so eine Nadel, mit der",
+      "start": 101.0,
+      "duration": 2.439
+    },
+    {
+      "text": "ich einfach die SIM-Karten, den",
+      "start": 102.159,
+      "duration": 3.24
+    },
+    {
+      "text": "SIM-Kartenslot aufmachen kann, um da die",
+      "start": 103.439,
+      "duration": 3.72
+    },
+    {
+      "text": "SIM-MKarte reinzustecken. Äh, dann",
+      "start": 105.399,
+      "duration": 3.201
+    },
+    {
+      "text": "gibt's noch weitere Halterungen. Einmal",
+      "start": 107.159,
+      "duration": 3.521
+    },
+    {
+      "text": "diese Halterung hier. Die ist so mit",
+      "start": 108.6,
+      "duration": 3.72
+    },
+    {
+      "text": "doppelseitigem Klebeband. Da ist auch",
+      "start": 110.68,
+      "duration": 3.439
+    },
+    {
+      "text": "noch ein Backup Klebeband mit dabei. Das",
+      "start": 112.32,
+      "duration": 3.159
+    },
+    {
+      "text": "heißt, ich habe hier auf der Rückseite",
+      "start": 114.119,
+      "duration": 3.121
+    },
+    {
+      "text": "die Möglichkeit, das Ganze reinzumachen.",
+      "start": 115.479,
+      "duration": 3.041
+    },
+    {
+      "text": "Wir sehen hier, da gibt's so eine so",
+      "start": 117.24,
+      "duration": 2.479
+    },
+    {
+      "text": "eine Halterung, die schiebe ich einfach",
+      "start": 118.52,
+      "duration": 2.599
+    },
+    {
+      "text": "nur hier rein und dann könnte ich den",
+      "start": 119.719,
+      "duration": 4.241
+    },
+    {
+      "text": "z.B. so einfach hinten an ans Fenster",
+      "start": 121.119,
+      "duration": 4.721
+    },
+    {
+      "text": "dran machen und wä dann auf jeden Fall",
+      "start": 123.96,
+      "duration": 3.88
+    },
+    {
+      "text": "ja ganz gut aufgestellt damit kann das",
+      "start": 125.84,
+      "duration": 3.639
+    },
+    {
+      "text": "ganze so runterschieben. Eine weitere",
+      "start": 127.84,
+      "duration": 3.16
+    },
+    {
+      "text": "Variante, die wir hier haben, ist auch",
+      "start": 129.479,
+      "duration": 3.321
+    },
+    {
+      "text": "noch das ganze mit so einer kleinen",
+      "start": 131.0,
+      "duration": 3.2
+    },
+    {
+      "text": "Schablone, die dann letztendlich einfach",
+      "start": 132.8,
+      "duration": 2.799
+    },
+    {
+      "text": "irgendwo dran geschraubt werden kann und",
+      "start": 134.2,
+      "duration": 3.64
+    },
+    {
+      "text": "die man genauso hinten auf der Rückseite",
+      "start": 135.599,
+      "duration": 4.521
+    },
+    {
+      "text": "von 5G Max einfach anbringen kann. Dann",
+      "start": 137.84,
+      "duration": 3.679
+    },
+    {
+      "text": "ist noch Bedienungsanleitung mit dabei",
+      "start": 140.12,
+      "duration": 2.32
+    },
+    {
+      "text": "und das ist eigentlich so der",
+      "start": 141.519,
+      "duration": 3.0
+    },
+    {
+      "text": "Lieferumfang vom 5G Max. Schauen wir uns",
+      "start": 142.44,
+      "duration": 4.0
+    },
+    {
+      "text": "jetzt den 5G Max mal ein bisschen näher",
+      "start": 144.519,
+      "duration": 3.481
+    },
+    {
+      "text": "im Detail an. Dazu habe ich ihn noch mal",
+      "start": 146.44,
+      "duration": 2.96
+    },
+    {
+      "text": "ein bisschen rangeholt. Wir haben hier",
+      "start": 148.0,
+      "duration": 4.2
+    },
+    {
+      "text": "auf der Vorderseite ein 1,3 Zoll großes",
+      "start": 149.4,
+      "duration": 4.479
+    },
+    {
+      "text": "großes Touchscreen, mit dem ich den auch",
+      "start": 152.2,
+      "duration": 3.119
+    },
+    {
+      "text": "entsprechend bedienen kann. Ich denke",
+      "start": 153.879,
+      "duration": 2.761
+    },
+    {
+      "text": "mal, es wird das ähnliche Display sein,",
+      "start": 155.319,
+      "duration": 3.28
+    },
+    {
+      "text": "wie bei Dream Machine oder bei weiteren",
+      "start": 156.64,
+      "duration": 3.879
+    },
+    {
+      "text": "Unify Geräten. Dann die Unterseite ist",
+      "start": 158.599,
+      "duration": 3.201
+    },
+    {
+      "text": "eigentlich am spannendsten. Dann haben",
+      "start": 160.519,
+      "duration": 3.72
+    },
+    {
+      "text": "wir hier die zwei Slots für einmal Nano",
+      "start": 161.8,
+      "duration": 4.6
+    },
+    {
+      "text": "SIM 1 und einmal Nano SIM 2, weil ich",
+      "start": 164.239,
+      "duration": 3.64
+    },
+    {
+      "text": "kann hier sogar zwei SIM-Karten",
+      "start": 166.4,
+      "duration": 3.08
+    },
+    {
+      "text": "einbauen, s dass ich hier sogar einen",
+      "start": 167.879,
+      "duration": 3.241
+    },
+    {
+      "text": "Failover bauen kann und unterschiedliche",
+      "start": 169.48,
+      "duration": 3.08
+    },
+    {
+      "text": "Netze ansteuern kann. Dann haben wir",
+      "start": 171.12,
+      "duration": 3.68
+    },
+    {
+      "text": "hier in der Mitte einmal noch den POE",
+      "start": 172.56,
+      "duration": 4.24
+    },
+    {
+      "text": "Anschluss bzw. Netzwerkanschluss mit",
+      "start": 174.8,
+      "duration": 4.96
+    },
+    {
+      "text": "2,5G und rechts daneben ist einfach ein",
+      "start": 176.8,
+      "duration": 5.4
+    },
+    {
+      "text": "Reset Knopf. Wenn wirklich softwareitig",
+      "start": 179.76,
+      "duration": 3.68
+    },
+    {
+      "text": "da nichts mehr möglich ist, man keinen",
+      "start": 182.2,
+      "duration": 2.56
+    },
+    {
+      "text": "Zugriff mehr hat, dann kann man das ganz",
+      "start": 183.44,
+      "duration": 2.799
+    },
+    {
+      "text": "einfach hiermit resetten. Auf der",
+      "start": 184.76,
+      "duration": 2.52
+    },
+    {
+      "text": "Rückseite sehen wir eigentlich",
+      "start": 186.239,
+      "duration": 2.08
+    },
+    {
+      "text": "eigentlich nichts anderes. Hier haben",
+      "start": 187.28,
+      "duration": 2.039
+    },
+    {
+      "text": "wir noch eine Halterung und hier oben",
+      "start": 188.319,
+      "duration": 2.761
+    },
+    {
+      "text": "und unten ist jeweils eine Lüftung,",
+      "start": 189.319,
+      "duration": 4.0
+    },
+    {
+      "text": "damit das ein bisschen passiv gekühlt",
+      "start": 191.08,
+      "duration": 4.4
+    },
+    {
+      "text": "ist. Lüfter haben wir hier nicht. Also",
+      "start": 193.319,
+      "duration": 3.361
+    },
+    {
+      "text": "das war es eigentlich auch schon. Was es",
+      "start": 195.48,
+      "duration": 2.28
+    },
+    {
+      "text": "hier so gibt. Ist eigentlich wirklich",
+      "start": 196.68,
+      "duration": 3.32
+    },
+    {
+      "text": "kompakt und handlich. Ähm ist auf jeden",
+      "start": 197.76,
+      "duration": 3.88
+    },
+    {
+      "text": "Fall von der Größe ja auch sehr cool und",
+      "start": 200.0,
+      "duration": 3.159
+    },
+    {
+      "text": "kann man so auf jeden Fall gut nutzen.",
+      "start": 201.64,
+      "duration": 2.879
+    },
+    {
+      "text": "Jetzt würde ich sagen, bauen wir doch",
+      "start": 203.159,
+      "duration": 2.921
+    },
+    {
+      "text": "mal die SIM-Karte einmal ein, damit ihr",
+      "start": 204.519,
+      "duration": 2.841
+    },
+    {
+      "text": "wisst, wie das funktioniert. Dazu nehme",
+      "start": 206.08,
+      "duration": 2.92
+    },
+    {
+      "text": "ich den 5G Max wieder einmal runter. Ich",
+      "start": 207.36,
+      "duration": 2.879
+    },
+    {
+      "text": "hoffe, das könnt ihr halbweg so",
+      "start": 209.0,
+      "duration": 2.4
+    },
+    {
+      "text": "erkennen. Und dann haben wir hier ja",
+      "start": 210.239,
+      "duration": 3.2
+    },
+    {
+      "text": "Nano SIM 1. Äh da nehme ich jetzt",
+      "start": 211.4,
+      "duration": 3.72
+    },
+    {
+      "text": "einfach dieses kleine Tool, drück da",
+      "start": 213.439,
+      "duration": 2.921
+    },
+    {
+      "text": "einmal rein und dann kommt das",
+      "start": 215.12,
+      "duration": 2.72
+    },
+    {
+      "text": "entsprechend raus. Dann habe ich hier",
+      "start": 216.36,
+      "duration": 2.76
+    },
+    {
+      "text": "die Möglichkeit, das rauszuziehen. Es",
+      "start": 217.84,
+      "duration": 3.24
+    },
+    {
+      "text": "ist genauso wie beim Handy. Äh hier sind",
+      "start": 219.12,
+      "duration": 4.28
+    },
+    {
+      "text": "jetzt einfach so so Dummy ähäh Dinger",
+      "start": 221.08,
+      "duration": 4.28
+    },
+    {
+      "text": "drin von Unify. Und da mache ich jetzt",
+      "start": 223.4,
+      "duration": 3.6
+    },
+    {
+      "text": "so, dass ich das einmal rausnehme und",
+      "start": 225.36,
+      "duration": 3.959
+    },
+    {
+      "text": "habe hier entsprechend auch meine Nano",
+      "start": 227.0,
+      "duration": 4.08
+    },
+    {
+      "text": "SIM. Müsst ihr gucken, welchen Anbieter",
+      "start": 229.319,
+      "duration": 4.12
+    },
+    {
+      "text": "da was was da am besten passt. Ähm und",
+      "start": 231.08,
+      "duration": 3.719
+    },
+    {
+      "text": "dann kann man das hier so und können das",
+      "start": 233.439,
+      "duration": 2.88
+    },
+    {
+      "text": "einfach nur so reinschieben und dann ist",
+      "start": 234.799,
+      "duration": 2.961
+    },
+    {
+      "text": "das eigentlich schon ganz schnell",
+      "start": 236.319,
+      "duration": 3.361
+    },
+    {
+      "text": "installiert. Zack, ist drin. Ihr seht",
+      "start": 237.76,
+      "duration": 3.479
+    },
+    {
+      "text": "schon, wie schnell und einfach das geht.",
+      "start": 239.68,
+      "duration": 2.559
+    },
+    {
+      "text": "Und dann würde ich sagen, können wir",
+      "start": 241.239,
+      "duration": 2.28
+    },
+    {
+      "text": "jetzt starten. Jetzt fragt ihr euch",
+      "start": 242.239,
+      "duration": 2.72
+    },
+    {
+      "text": "sicher, okay, wie kann ich denn jetzt",
+      "start": 243.519,
+      "duration": 4.36
+    },
+    {
+      "text": "den Unify 5G Max Modem an meine",
+      "start": 244.959,
+      "duration": 4.601
+    },
+    {
+      "text": "bestehendes Cloud Gateway oder meinem",
+      "start": 247.879,
+      "duration": 2.961
+    },
+    {
+      "text": "Gateway anschließen? Welche",
+      "start": 249.56,
+      "duration": 2.64
+    },
+    {
+      "text": "Möglichkeiten habe ich da? Das zeige ich",
+      "start": 250.84,
+      "duration": 2.52
+    },
+    {
+      "text": "euch heute jetzt mal hier ein bisschen",
+      "start": 252.2,
+      "duration": 3.08
+    },
+    {
+      "text": "hands-on mäßig. Zunächst einmal haben",
+      "start": 253.36,
+      "duration": 3.48
+    },
+    {
+      "text": "wir hier wieder meinen Test Gateway, das",
+      "start": 255.28,
+      "duration": 3.44
+    },
+    {
+      "text": "Cloud Gateway Max. Da haben wir auf der",
+      "start": 256.84,
+      "duration": 4.359
+    },
+    {
+      "text": "Rückseite ja einmal die vier LANPorts",
+      "start": 258.72,
+      "duration": 4.72
+    },
+    {
+      "text": "und einmal den Warnport. Und da ist es",
+      "start": 261.199,
+      "duration": 4.681
+    },
+    {
+      "text": "so, dass ja, dass der 5G Max ein PoE",
+      "start": 263.44,
+      "duration": 4.28
+    },
+    {
+      "text": "braucht, also Power over Easet, das hat",
+      "start": 265.88,
+      "duration": 3.84
+    },
+    {
+      "text": "natürlich dieses Gateway nicht, aber es",
+      "start": 267.72,
+      "duration": 3.4
+    },
+    {
+      "text": "gibt da von Unifi ein sehr sehr cooles",
+      "start": 269.72,
+      "duration": 2.96
+    },
+    {
+      "text": "Netzteil, das seht ihr hier schon auf",
+      "start": 271.12,
+      "duration": 3.12
+    },
+    {
+      "text": "dem Tisch liegen. Das hat zwei",
+      "start": 272.68,
+      "duration": 3.56
+    },
+    {
+      "text": "Anschlüsse, einmal USB-C-Anschluss und",
+      "start": 274.24,
+      "duration": 3.959
+    },
+    {
+      "text": "einmal normalen Netzwerkanschluss. Den",
+      "start": 276.24,
+      "duration": 3.799
+    },
+    {
+      "text": "kann ich z.B. jetzt hier einmal hinten",
+      "start": 278.199,
+      "duration": 3.081
+    },
+    {
+      "text": "reinstecken. Z.B. wir einmal das",
+      "start": 280.039,
+      "duration": 3.961
+    },
+    {
+      "text": "USB-Cabel für den Strom fürs Gateway und",
+      "start": 281.28,
+      "duration": 4.72
+    },
+    {
+      "text": "dann als nächstes haben wir hier den",
+      "start": 284.0,
+      "duration": 3.919
+    },
+    {
+      "text": "LAN, das LANKabel, was ich hier in den",
+      "start": 286.0,
+      "duration": 5.199
+    },
+    {
+      "text": "Warnport vom Unify Gateway einstecke und",
+      "start": 287.919,
+      "duration": 5.761
+    },
+    {
+      "text": "dann kann ich hier am Gateway selber",
+      "start": 291.199,
+      "duration": 4.881
+    },
+    {
+      "text": "bzw. am Netzteil einfach das ganze hier",
+      "start": 293.68,
+      "duration": 5.239
+    },
+    {
+      "text": "dann anschließen. Und dann das Ganze",
+      "start": 296.08,
+      "duration": 6.6
+    },
+    {
+      "text": "dann am Ende hier mit dem Unify 5G Max",
+      "start": 298.919,
+      "duration": 5.441
+    },
+    {
+      "text": "verbinden. So, das wäre jetzt die",
+      "start": 302.68,
+      "duration": 3.2
+    },
+    {
+      "text": "Variante, die erste Variante, wenn ihr",
+      "start": 304.36,
+      "duration": 4.04
+    },
+    {
+      "text": "wirklich stand alone alles verkabeln",
+      "start": 305.88,
+      "duration": 3.72
+    },
+    {
+      "text": "möchtet und sagt, okay, pass auf, ich",
+      "start": 308.4,
+      "duration": 3.519
+    },
+    {
+      "text": "habe sowieso nur das Gateway plus das 5",
+      "start": 309.6,
+      "duration": 3.92
+    },
+    {
+      "text": "Max für Internet. Wenn ihr jetzt aber",
+      "start": 311.919,
+      "duration": 3.041
+    },
+    {
+      "text": "die Variante habt zu sagen, okay, ich",
+      "start": 313.52,
+      "duration": 3.08
+    },
+    {
+      "text": "habe jetzt z.B. normaleizierte",
+      "start": 314.96,
+      "duration": 3.56
+    },
+    {
+      "text": "Internetleitung und möchte den 5G Max",
+      "start": 316.6,
+      "duration": 4.36
+    },
+    {
+      "text": "als Backup Leitung nutzen, dann habe ich",
+      "start": 318.52,
+      "duration": 4.399
+    },
+    {
+      "text": "hier z.B. die Möglichkeit, das Ganze",
+      "start": 320.96,
+      "duration": 3.239
+    },
+    {
+      "text": "einfach anzuschließen. Das heißt, ich",
+      "start": 322.919,
+      "duration": 3.601
+    },
+    {
+      "text": "würde dann hier am Warnport den wieder",
+      "start": 324.199,
+      "duration": 4.72
+    },
+    {
+      "text": "rausziehen und den ganz normal am",
+      "start": 326.52,
+      "duration": 4.799
+    },
+    {
+      "text": "Portschließen und dann hier ganz normal",
+      "start": 328.919,
+      "duration": 4.081
+    },
+    {
+      "text": "meine Internetleitung dranstecken. Das",
+      "start": 331.319,
+      "duration": 3.241
+    },
+    {
+      "text": "heißt, wir haben hier auf dem ersten",
+      "start": 333.0,
+      "duration": 3.039
+    },
+    {
+      "text": "waren dann letztendlich mein normales",
+      "start": 334.56,
+      "duration": 3.919
+    },
+    {
+      "text": "Internet und auf dem vierten Port z.B.",
+      "start": 336.039,
+      "duration": 4.0
+    },
+    {
+      "text": "dann den 5G Max. Das schauen wir uns",
+      "start": 338.479,
+      "duration": 2.881
+    },
+    {
+      "text": "aber gleich noch mal an, wie das dann",
+      "start": 340.039,
+      "duration": 3.241
+    },
+    {
+      "text": "konfigurationstechnisch aussieht. Das",
+      "start": 341.36,
+      "duration": 3.2
+    },
+    {
+      "text": "wäre die Variante, die man hier jetzt",
+      "start": 343.28,
+      "duration": 3.32
+    },
+    {
+      "text": "mit Gateway machen könnte. Äh was man",
+      "start": 344.56,
+      "duration": 3.639
+    },
+    {
+      "text": "auch machen könnte, wäre natürlich das",
+      "start": 346.6,
+      "duration": 3.36
+    },
+    {
+      "text": "Ganze auch dann hier an so ein Switch",
+      "start": 348.199,
+      "duration": 2.881
+    },
+    {
+      "text": "anzuschließen. Das heißt hier haben wir",
+      "start": 349.96,
+      "duration": 4.359
+    },
+    {
+      "text": "jetzt z.B. für so ein 5G, so ein 2,5G",
+      "start": 351.08,
+      "duration": 4.92
+    },
+    {
+      "text": "Flex Switch, mit dem ich dann",
+      "start": 354.319,
+      "duration": 3.44
+    },
+    {
+      "text": "letztendlich schon Power over Eet habe.",
+      "start": 356.0,
+      "duration": 3.24
+    },
+    {
+      "text": "Das heißt, auch hier könnte ich dann das",
+      "start": 357.759,
+      "duration": 2.961
+    },
+    {
+      "text": "Ganze einfach nutzen, könnte dann",
+      "start": 359.24,
+      "duration": 3.44
+    },
+    {
+      "text": "letztendlich mein Gateway, was wir hier",
+      "start": 360.72,
+      "duration": 3.479
+    },
+    {
+      "text": "unten sehen, einfach mit dem Switch",
+      "start": 362.68,
+      "duration": 3.28
+    },
+    {
+      "text": "anschließen, könnte dann hier mein",
+      "start": 364.199,
+      "duration": 3.801
+    },
+    {
+      "text": "Netzwerkkabel drauf stecken und das",
+      "start": 365.96,
+      "duration": 4.32
+    },
+    {
+      "text": "Ganze dann einfach wieder hier an den 5G",
+      "start": 368.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Max dran machen. Und dann habe ich",
+      "start": 370.28,
+      "duration": 3.0
+    },
+    {
+      "text": "letztendlich auch darüber eine",
+      "start": 372.0,
+      "duration": 3.039
+    },
+    {
+      "text": "Möglichkeit, den 5G Max mit Strom zu",
+      "start": 373.28,
+      "duration": 3.24
+    },
+    {
+      "text": "versorgen und da auch eine Verbindung",
+      "start": 375.039,
+      "duration": 2.72
+    },
+    {
+      "text": "herzustellen. Das Gateway ist",
+      "start": 376.52,
+      "duration": 2.84
+    },
+    {
+      "text": "hochgefahren und ich würde sagen, wir",
+      "start": 377.759,
+      "duration": 3.041
+    },
+    {
+      "text": "starten jetzt mal mit der Konfiguration.",
+      "start": 379.36,
+      "duration": 2.64
+    },
+    {
+      "text": "Ich habe mich jetzt dafür entschieden,",
+      "start": 380.8,
+      "duration": 4.04
+    },
+    {
+      "text": "dass ich äh den 5G Max als zusätzliche",
+      "start": 382.0,
+      "duration": 4.96
+    },
+    {
+      "text": "Internetquelle mit einspeise, also über",
+      "start": 384.84,
+      "duration": 3.68
+    },
+    {
+      "text": "ein ganz normalen Netzwerkort. Ich habe",
+      "start": 386.96,
+      "duration": 3.079
+    },
+    {
+      "text": "hier schon das Kabel durchgeführt äh und",
+      "start": 388.52,
+      "duration": 2.56
+    },
+    {
+      "text": "werde das jetzt hier hinten mal",
+      "start": 390.039,
+      "duration": 3.16
+    },
+    {
+      "text": "anstecken und dann starten wir direkt",
+      "start": 391.08,
+      "duration": 4.64
+    },
+    {
+      "text": "rein hier mit dem äh mit der",
+      "start": 393.199,
+      "duration": 4.601
+    },
+    {
+      "text": "Konfiguration von dem 5G Max. Sie sehen",
+      "start": 395.72,
+      "duration": 4.319
+    },
+    {
+      "text": "auch hier schon direkt Starting und dann",
+      "start": 397.8,
+      "duration": 3.6
+    },
+    {
+      "text": "sehen wir uns gleich in der Oberfläche",
+      "start": 400.039,
+      "duration": 2.761
+    },
+    {
+      "text": "wieder und konfigurieren das zusammen.",
+      "start": 401.4,
+      "duration": 3.76
+    },
+    {
+      "text": "Der 5G Max ist jetzt mit meinem Cloud",
+      "start": 402.8,
+      "duration": 4.48
+    },
+    {
+      "text": "Gateway Max verbunden und wir sehen",
+      "start": 405.16,
+      "duration": 2.92
+    },
+    {
+      "text": "jetzt ja auch schon hier in der",
+      "start": 407.28,
+      "duration": 2.319
+    },
+    {
+      "text": "Oberfläche sagt er hier schon Add new",
+      "start": 408.08,
+      "duration": 3.839
+    },
+    {
+      "text": "device und dann sagt er u 5G Max",
+      "start": 409.599,
+      "duration": 4.241
+    },
+    {
+      "text": "detected und dann klicke ich hier einmal",
+      "start": 411.919,
+      "duration": 3.241
+    },
+    {
+      "text": "auf add und dann wird das Ganze",
+      "start": 413.84,
+      "duration": 3.4
+    },
+    {
+      "text": "hinzugefügt. Das kennen wir ja schon von",
+      "start": 415.16,
+      "duration": 3.719
+    },
+    {
+      "text": "den diversen Unify Geräten, dass das",
+      "start": 417.24,
+      "duration": 3.639
+    },
+    {
+      "text": "Ganze adaptiert wird und in der Regel",
+      "start": 418.879,
+      "duration": 3.481
+    },
+    {
+      "text": "ist es so, dass als erstes erstmal ein",
+      "start": 420.879,
+      "duration": 3.32
+    },
+    {
+      "text": "kurzes Firmware Update gemacht wird. man",
+      "start": 422.36,
+      "duration": 3.6
+    },
+    {
+      "text": "erstmal gucken muss, okay, äh was ist",
+      "start": 424.199,
+      "duration": 3.12
+    },
+    {
+      "text": "denn jetzt die aktuelle Firm, die drauf",
+      "start": 425.96,
+      "duration": 3.359
+    },
+    {
+      "text": "ist, weil Unify da wirklich auch schon",
+      "start": 427.319,
+      "duration": 4.041
+    },
+    {
+      "text": "viel macht und viel am Start ist. Und",
+      "start": 429.319,
+      "duration": 3.16
+    },
+    {
+      "text": "wir schauen uns jetzt mal ganz kurz an.",
+      "start": 431.36,
+      "duration": 2.32
+    },
+    {
+      "text": "Ich warte kurz, bis der durchgelaufen",
+      "start": 432.479,
+      "duration": 1.961
+    },
+    {
+      "text": "ist und dann sehen wir uns gleich",
+      "start": 433.68,
+      "duration": 2.799
+    },
+    {
+      "text": "wieder. Die Initialisierungsphase und",
+      "start": 434.44,
+      "duration": 3.479
+    },
+    {
+      "text": "die Firmware Update Phase ist jetzt",
+      "start": 436.479,
+      "duration": 3.081
+    },
+    {
+      "text": "durchgelaufen. Das hat ungefähr so 3 bis",
+      "start": 437.919,
+      "duration": 3.4
+    },
+    {
+      "text": "5 Minuten gedauert und jetzt ist alles",
+      "start": 439.56,
+      "duration": 3.479
+    },
+    {
+      "text": "up to date, alles online und alles cool",
+      "start": 441.319,
+      "duration": 3.361
+    },
+    {
+      "text": "und wir schauen uns das Ganze jetzt mal",
+      "start": 443.039,
+      "duration": 3.44
+    },
+    {
+      "text": "so ein bisschen im Detail an. Wenn ich",
+      "start": 444.68,
+      "duration": 4.48
+    },
+    {
+      "text": "den U5G Max anklicke, sehen wir hier auf",
+      "start": 446.479,
+      "duration": 3.84
+    },
+    {
+      "text": "der rechten Seite so ein paar",
+      "start": 449.16,
+      "duration": 3.319
+    },
+    {
+      "text": "Informationen. Ich habe ja hier meine",
+      "start": 450.319,
+      "duration": 4.761
+    },
+    {
+      "text": "Aldi Talk SIM Testkarte mal reingebaut",
+      "start": 452.479,
+      "duration": 5.44
+    },
+    {
+      "text": "und wir sehen hier, der hat -102 dB oder",
+      "start": 455.08,
+      "duration": 5.399
+    },
+    {
+      "text": "DBM an Signalstärke, sodass ich hier",
+      "start": 457.919,
+      "duration": 4.56
+    },
+    {
+      "text": "auch wirklich vernünftige Ausleuchtung",
+      "start": 460.479,
+      "duration": 4.601
+    },
+    {
+      "text": "habe und dann hier auch mit 5G surfen",
+      "start": 462.479,
+      "duration": 4.4
+    },
+    {
+      "text": "kann theoretisch. Dann gibt's hier noch",
+      "start": 465.08,
+      "duration": 2.88
+    },
+    {
+      "text": "die SIM 2, also wenn ich dann eine",
+      "start": 466.879,
+      "duration": 2.681
+    },
+    {
+      "text": "zweite SIM installieren möchte und",
+      "start": 467.96,
+      "duration": 3.639
+    },
+    {
+      "text": "einmal eine ESSIM. Bei der ESM ist es",
+      "start": 469.56,
+      "duration": 3.8
+    },
+    {
+      "text": "so, dass ich schon in den ein anderen",
+      "start": 471.599,
+      "duration": 3.641
+    },
+    {
+      "text": "Forum gelesen habe, dass es da wohl in",
+      "start": 473.36,
+      "duration": 3.88
+    },
+    {
+      "text": "USA Probleme gibt mit der ESIM, weil",
+      "start": 475.24,
+      "duration": 3.16
+    },
+    {
+      "text": "dann irgendwie da das nicht",
+      "start": 477.24,
+      "duration": 3.28
+    },
+    {
+      "text": "funktioniert, auf einmal die Aktivierung",
+      "start": 478.4,
+      "duration": 4.239
+    },
+    {
+      "text": "verliert etc. etc. Ein Kumpel von mir,",
+      "start": 480.52,
+      "duration": 4.359
+    },
+    {
+      "text": "der hat sich schon den 5G Max Outdoor",
+      "start": 482.639,
+      "duration": 3.601
+    },
+    {
+      "text": "geholt und der hat das auch schon",
+      "start": 484.879,
+      "duration": 3.04
+    },
+    {
+      "text": "erfolgreich getestet mit der ESIM. Also",
+      "start": 486.24,
+      "duration": 3.799
+    },
+    {
+      "text": "da klappt das ohne Probleme bei ihm.",
+      "start": 487.919,
+      "duration": 3.84
+    },
+    {
+      "text": "Also da gibt's überhaupt keine keine",
+      "start": 490.039,
+      "duration": 3.28
+    },
+    {
+      "text": "Schwierigkeiten. Ihr müsst mir mal",
+      "start": 491.759,
+      "duration": 2.56
+    },
+    {
+      "text": "selber entscheiden, was natürlich bei",
+      "start": 493.319,
+      "duration": 2.641
+    },
+    {
+      "text": "euch gerade am Start ist. Ich persönlich",
+      "start": 494.319,
+      "duration": 2.72
+    },
+    {
+      "text": "finde es immer cooler, wenn man einfach",
+      "start": 495.96,
+      "duration": 2.72
+    },
+    {
+      "text": "so eine Nanosim hat, die physisch da",
+      "start": 497.039,
+      "duration": 2.961
+    },
+    {
+      "text": "ist, die man da reinsteckt und dann ist",
+      "start": 498.68,
+      "duration": 2.6
+    },
+    {
+      "text": "gut. Aber manchmal gibt's ja auch",
+      "start": 500.0,
+      "duration": 2.52
+    },
+    {
+      "text": "Situation, wo man sagt, okay, ich habe",
+      "start": 501.28,
+      "duration": 3.8
+    },
+    {
+      "text": "jetzt keine Zeit irgendwie mir jetzt",
+      "start": 502.52,
+      "duration": 3.84
+    },
+    {
+      "text": "eine neue SIM-Karte zu bestellen,",
+      "start": 505.08,
+      "duration": 2.36
+    },
+    {
+      "text": "sondern will direkt mit der ESIM",
+      "start": 506.36,
+      "duration": 2.92
+    },
+    {
+      "text": "loslegen, dann kann man das hier drüber",
+      "start": 507.44,
+      "duration": 3.319
+    },
+    {
+      "text": "machen. Wir können ja einmal drauf",
+      "start": 509.28,
+      "duration": 3.36
+    },
+    {
+      "text": "klicken, wenn ich auf Activate Esim",
+      "start": 510.759,
+      "duration": 3.2
+    },
+    {
+      "text": "gehe, haben wir hier den Activation Code",
+      "start": 512.64,
+      "duration": 2.839
+    },
+    {
+      "text": "und den Confirmation Code und dann",
+      "start": 513.959,
+      "duration": 2.88
+    },
+    {
+      "text": "könnte ich das Ganze hinzufügen und dann",
+      "start": 515.479,
+      "duration": 2.881
+    },
+    {
+      "text": "sehe ich es letztendlich wie eine ganz",
+      "start": 516.839,
+      "duration": 3.2
+    },
+    {
+      "text": "normale SIM-Karte hier auch, wenn wir",
+      "start": 518.36,
+      "duration": 3.599
+    },
+    {
+      "text": "hier auf dem Reiter Settings gehen oder",
+      "start": 520.039,
+      "duration": 4.041
+    },
+    {
+      "text": "ich kann hier z.B. bei SIM 1 noch das",
+      "start": 521.959,
+      "duration": 3.801
+    },
+    {
+      "text": "Thema Roaming, DataLimit etc.",
+      "start": 524.08,
+      "duration": 3.84
+    },
+    {
+      "text": "einstellen. Ähm, wenn wir die Übersicht",
+      "start": 525.76,
+      "duration": 3.32
+    },
+    {
+      "text": "weiter mal anschauen, sind hier",
+      "start": 527.92,
+      "duration": 3.12
+    },
+    {
+      "text": "allgemeine Informationen wie Macadresse",
+      "start": 529.08,
+      "duration": 4.319
+    },
+    {
+      "text": "etc. Ähm, und dann auch Informationen",
+      "start": 531.04,
+      "duration": 4.239
+    },
+    {
+      "text": "zur SIM 1. Da sehen wir jetzt hier,",
+      "start": 533.399,
+      "duration": 4.361
+    },
+    {
+      "text": "welcher MAbieter das ist, Medium Mobile.",
+      "start": 535.279,
+      "duration": 4.281
+    },
+    {
+      "text": "Übers E+ Netz läuft das Ganze und hier",
+      "start": 537.76,
+      "duration": 3.68
+    },
+    {
+      "text": "auch noch mal, was das, ich sag mal,",
+      "start": 539.56,
+      "duration": 3.44
+    },
+    {
+      "text": "Elterngerät ist und wie da die",
+      "start": 541.44,
+      "duration": 3.12
+    },
+    {
+      "text": "Datendurchsetzrate läuft. Wir haben auch",
+      "start": 543.0,
+      "duration": 4.56
+    },
+    {
+      "text": "hier 2,5G, weil beide Geräte 2,5G können",
+      "start": 544.56,
+      "duration": 4.839
+    },
+    {
+      "text": "im lokalen Netzwerk, also von daher",
+      "start": 547.56,
+      "duration": 3.16
+    },
+    {
+      "text": "passt das. Dann gibt's hier noch",
+      "start": 549.399,
+      "duration": 2.761
+    },
+    {
+      "text": "Insides, wo ein bisschen History und",
+      "start": 550.72,
+      "duration": 3.679
+    },
+    {
+      "text": "System Auslastung sind und das ist",
+      "start": 552.16,
+      "duration": 4.119
+    },
+    {
+      "text": "eigentlich erstmal an der Stelle soweit",
+      "start": 554.399,
+      "duration": 3.321
+    },
+    {
+      "text": "die Information, was man hier sehen",
+      "start": 556.279,
+      "duration": 3.161
+    },
+    {
+      "text": "kann. Wenn wir jetzt hier mal auf die",
+      "start": 557.72,
+      "duration": 3.679
+    },
+    {
+      "text": "Oberfläche aufs Dashboard vom Gateway",
+      "start": 559.44,
+      "duration": 3.24
+    },
+    {
+      "text": "schauen, dann sehen wir, hier ist jetzt",
+      "start": 561.399,
+      "duration": 3.201
+    },
+    {
+      "text": "auf einmal automatisch der Warn 3",
+      "start": 562.68,
+      "duration": 4.279
+    },
+    {
+      "text": "hinzugekommen und das ist das der U5G",
+      "start": 564.6,
+      "duration": 4.72
+    },
+    {
+      "text": "Max der Modem, was ich hier was",
+      "start": 566.959,
+      "duration": 3.801
+    },
+    {
+      "text": "automatisch erkannt worden ist. Also",
+      "start": 569.32,
+      "duration": 2.84
+    },
+    {
+      "text": "das, ich habe das wie gesagt ganz normal",
+      "start": 570.76,
+      "duration": 3.28
+    },
+    {
+      "text": "an ganz normalen Netzwerkwort vom",
+      "start": 572.16,
+      "duration": 3.84
+    },
+    {
+      "text": "Gateway angeschlossen. Ihr habt aber",
+      "start": 574.04,
+      "duration": 3.2
+    },
+    {
+      "text": "zusätzlich natürlich auch noch die",
+      "start": 576.0,
+      "duration": 3.44
+    },
+    {
+      "text": "Möglichkeit hier unter Einstellung bei",
+      "start": 577.24,
+      "duration": 4.039
+    },
+    {
+      "text": "Internet ähm dann letztendlich auch noch",
+      "start": 579.44,
+      "duration": 3.68
+    },
+    {
+      "text": "zu definieren, was damit passieren soll,",
+      "start": 581.279,
+      "duration": 3.921
+    },
+    {
+      "text": "was mit was als primäres Internet und",
+      "start": 583.12,
+      "duration": 3.959
+    },
+    {
+      "text": "welches als Secondary genutzt werden",
+      "start": 585.2,
+      "duration": 3.36
+    },
+    {
+      "text": "soll. Da gibt's hier unten diese",
+      "start": 587.079,
+      "duration": 3.32
+    },
+    {
+      "text": "Warnmöglichkeiten. Wir haben jetzt hier",
+      "start": 588.56,
+      "duration": 4.2
+    },
+    {
+      "text": "z.B. Warn 3, dann könnte ich jetzt hier",
+      "start": 590.399,
+      "duration": 4.12
+    },
+    {
+      "text": "das nach oben ziehen und sagen, okay,",
+      "start": 592.76,
+      "duration": 4.079
+    },
+    {
+      "text": "der erste Failover soll waren 3, also",
+      "start": 594.519,
+      "duration": 4.841
+    },
+    {
+      "text": "das Modem oder das der 5G Max sein. Dann",
+      "start": 596.839,
+      "duration": 3.881
+    },
+    {
+      "text": "würde ich jetzt hier auf Apply Changes",
+      "start": 599.36,
+      "duration": 3.52
+    },
+    {
+      "text": "klicken und das könnte ich als eine",
+      "start": 600.72,
+      "duration": 3.6
+    },
+    {
+      "text": "Variante nehmen. Ich könnte aber auch",
+      "start": 602.88,
+      "duration": 3.519
+    },
+    {
+      "text": "sagen, okay, wenn ich z.B. zu Hause nur",
+      "start": 604.32,
+      "duration": 3.759
+    },
+    {
+      "text": "keine Ahnung eine 16 000er Leitung habe,",
+      "start": 606.399,
+      "duration": 3.761
+    },
+    {
+      "text": "aber sag ey, ich habe 5G volle Cotte",
+      "start": 608.079,
+      "duration": 3.641
+    },
+    {
+      "text": "Internet, könnte ich z.B. hier auch ein",
+      "start": 610.16,
+      "duration": 3.64
+    },
+    {
+      "text": "Lobbalancing einstellen und sagen, okay,",
+      "start": 611.72,
+      "duration": 5.0
+    },
+    {
+      "text": "er soll jetzt z.B. 5050 das eine",
+      "start": 613.8,
+      "duration": 4.76
+    },
+    {
+      "text": "Internet machen und 50% das andere",
+      "start": 616.72,
+      "duration": 3.32
+    },
+    {
+      "text": "Internet. Äh, das muss natürlich immer",
+      "start": 618.56,
+      "duration": 3.16
+    },
+    {
+      "text": "100% geben, sodass das dann sich",
+      "start": 620.04,
+      "duration": 2.919
+    },
+    {
+      "text": "wirklich ausgleicht und der sich von",
+      "start": 621.72,
+      "duration": 2.76
+    },
+    {
+      "text": "beiden so ein bisschen was zieht. Das",
+      "start": 622.959,
+      "duration": 3.521
+    },
+    {
+      "text": "könnt ihr natürlich so einstellen. Äh,",
+      "start": 624.48,
+      "duration": 3.24
+    },
+    {
+      "text": "das coole hierbei ist, wie gesagt, es",
+      "start": 626.48,
+      "duration": 2.56
+    },
+    {
+      "text": "ist alles Plug und Play. Ich habe hier",
+      "start": 627.72,
+      "duration": 3.16
+    },
+    {
+      "text": "nichts verändert. Ähm, man könnte jetzt",
+      "start": 629.04,
+      "duration": 3.6
+    },
+    {
+      "text": "hier z.B. noch dieses Waren Assignment",
+      "start": 630.88,
+      "duration": 3.32
+    },
+    {
+      "text": "machen. Äh, muss man aber eigentlich",
+      "start": 632.64,
+      "duration": 4.199
+    },
+    {
+      "text": "nicht, weil der das der U5G Max sofort",
+      "start": 634.2,
+      "duration": 4.639
+    },
+    {
+      "text": "erkennt, alles klar, ich bin hier einen",
+      "start": 636.839,
+      "duration": 3.961
+    },
+    {
+      "text": "Modem und der das Gateway sagt, alles",
+      "start": 638.839,
+      "duration": 3.281
+    },
+    {
+      "text": "klar, perfekt, dann kann ich dich hier",
+      "start": 640.8,
+      "duration": 3.279
+    },
+    {
+      "text": "einbinden. Äh, und dann läuft das",
+      "start": 642.12,
+      "duration": 3.159
+    },
+    {
+      "text": "eigentlich auch soweit. Also, da braucht",
+      "start": 644.079,
+      "duration": 2.481
+    },
+    {
+      "text": "man eigentlich gar nichts machen. Wie",
+      "start": 645.279,
+      "duration": 3.081
+    },
+    {
+      "text": "gesagt, ist Plug und Play und das ist",
+      "start": 646.56,
+      "duration": 3.0
+    },
+    {
+      "text": "auf jeden Fall eine gute Sache.",
+      "start": 648.36,
+      "duration": 2.2
+    },
+    {
+      "text": "Jetzt will ich euch noch ganz kurz",
+      "start": 649.56,
+      "duration": 2.64
+    },
+    {
+      "text": "zeigen, welche Möglichkeiten man auf dem",
+      "start": 650.56,
+      "duration": 3.0
+    },
+    {
+      "text": "Touchscreen vorne hat, damit ihr auch so",
+      "start": 652.2,
+      "duration": 2.879
+    },
+    {
+      "text": "ein bisschen wisst, was da so möglich",
+      "start": 653.56,
+      "duration": 3.16
+    },
+    {
+      "text": "ist. Aber ich denke mal, viele von euch,",
+      "start": 655.079,
+      "duration": 3.88
+    },
+    {
+      "text": "die vielleicht Uniy schon nutzen, wissen",
+      "start": 656.72,
+      "duration": 3.6
+    },
+    {
+      "text": "eigentlich, wie das Ganze funktioniert",
+      "start": 658.959,
+      "duration": 2.601
+    },
+    {
+      "text": "und werden gleich viele Parallelen",
+      "start": 660.32,
+      "duration": 2.8
+    },
+    {
+      "text": "erkennen. Zunächst einmal haben wir hier",
+      "start": 661.56,
+      "duration": 2.88
+    },
+    {
+      "text": "den Startscreen, wo man so alle",
+      "start": 663.12,
+      "duration": 2.6
+    },
+    {
+      "text": "wichtigen Informationen angezeigt",
+      "start": 664.44,
+      "duration": 2.959
+    },
+    {
+      "text": "bekommt. Z.B. welche SIMKarte",
+      "start": 665.72,
+      "duration": 4.48
+    },
+    {
+      "text": "installiert ist, welcher welcher",
+      "start": 667.399,
+      "duration": 5.041
+    },
+    {
+      "text": "Betreiber, wie die Signalstärke ist und",
+      "start": 670.2,
+      "duration": 4.84
+    },
+    {
+      "text": "wie viel MB schon verbraucht worden ist.",
+      "start": 672.44,
+      "duration": 4.04
+    },
+    {
+      "text": "Wenn ich jetzt hier einmal drauf klicke,",
+      "start": 675.04,
+      "duration": 2.56
+    },
+    {
+      "text": "dann kommen wir in das ganz normale",
+      "start": 676.48,
+      "duration": 2.24
+    },
+    {
+      "text": "Unify Menü. Das kennt ihr",
+      "start": 677.6,
+      "duration": 2.08
+    },
+    {
+      "text": "wahrscheinlich. Wir haben hier oben",
+      "start": 678.72,
+      "duration": 2.76
+    },
+    {
+      "text": "links einmal die Möglichkeit uns das",
+      "start": 679.68,
+      "duration": 2.959
+    },
+    {
+      "text": "anzuschauen und ich kann hier, wenn ich",
+      "start": 681.48,
+      "duration": 3.72
+    },
+    {
+      "text": "nach rechts gehe, auch die einzelnen",
+      "start": 682.639,
+      "duration": 4.721
+    },
+    {
+      "text": "einzelnen Anbieter mir anschauen. Kann",
+      "start": 685.2,
+      "duration": 3.319
+    },
+    {
+      "text": "mir das halt so durchswipen. Wenn ich",
+      "start": 687.36,
+      "duration": 3.08
+    },
+    {
+      "text": "nach oben gehe, komme ich wieder ins",
+      "start": 688.519,
+      "duration": 3.361
+    },
+    {
+      "text": "Menü zurück. Dann haben wir hier rechts",
+      "start": 690.44,
+      "duration": 2.92
+    },
+    {
+      "text": "auf der rechten Seite noch den Thot.",
+      "start": 691.88,
+      "duration": 3.28
+    },
+    {
+      "text": "Hier sehe ich dann z.B. gerade, wie viel",
+      "start": 693.36,
+      "duration": 3.56
+    },
+    {
+      "text": "Daten gehen da gerade durch? Äh passt",
+      "start": 695.16,
+      "duration": 4.239
+    },
+    {
+      "text": "das soweit? Äh wie ist das Internet etc.",
+      "start": 696.92,
+      "duration": 3.719
+    },
+    {
+      "text": "Äh dann hier unten links noch die",
+      "start": 699.399,
+      "duration": 3.321
+    },
+    {
+      "text": "Information zum Warenport, welche",
+      "start": 700.639,
+      "duration": 4.2
+    },
+    {
+      "text": "IP-Adresse, lokal und dann noch",
+      "start": 702.72,
+      "duration": 3.919
+    },
+    {
+      "text": "unterschiedliche Informationen für die",
+      "start": 704.839,
+      "duration": 3.521
+    },
+    {
+      "text": "von der SIM-Karte. Das kann ich mir hier",
+      "start": 706.639,
+      "duration": 3.561
+    },
+    {
+      "text": "anzeigen lassen. Und hier haben wir dann",
+      "start": 708.36,
+      "duration": 3.68
+    },
+    {
+      "text": "noch die Einstellmöglichkeiten wie",
+      "start": 710.2,
+      "duration": 3.92
+    },
+    {
+      "text": "Helligkeit oder was hier entsprechend",
+      "start": 712.04,
+      "duration": 3.28
+    },
+    {
+      "text": "disable soll. Oder ich kann ja auch",
+      "start": 714.12,
+      "duration": 2.719
+    },
+    {
+      "text": "meine Farben, meine Hintergrundfarben",
+      "start": 715.32,
+      "duration": 3.199
+    },
+    {
+      "text": "definieren, äh kann das Gerät neu",
+      "start": 716.839,
+      "duration": 3.281
+    },
+    {
+      "text": "starten etc. Wenn ich hier in der Mitte",
+      "start": 718.519,
+      "duration": 2.76
+    },
+    {
+      "text": "drauf gehe, lande ich wieder im",
+      "start": 720.12,
+      "duration": 2.92
+    },
+    {
+      "text": "Hauptmenü. Also eigentlich ganz",
+      "start": 721.279,
+      "duration": 3.481
+    },
+    {
+      "text": "intuitiv, aber ich find's gut, dass man",
+      "start": 723.04,
+      "duration": 2.76
+    },
+    {
+      "text": "hier auch mit dem Touchscreen die",
+      "start": 724.76,
+      "duration": 2.639
+    },
+    {
+      "text": "Möglichkeit hat, am Gerät selber noch",
+      "start": 725.8,
+      "duration": 2.96
+    },
+    {
+      "text": "mal ein bisschen was zu konfigurieren,",
+      "start": 727.399,
+      "duration": 2.641
+    },
+    {
+      "text": "weil es ja vielleicht nicht immer so der",
+      "start": 728.76,
+      "duration": 2.759
+    },
+    {
+      "text": "Fall ist, dass man sofort von dem",
+      "start": 730.04,
+      "duration": 3.64
+    },
+    {
+      "text": "Rechner oder von äh von dem äh",
+      "start": 731.519,
+      "duration": 3.241
+    },
+    {
+      "text": "Smartphone sitzt, wo man dann",
+      "start": 733.68,
+      "duration": 2.599
+    },
+    {
+      "text": "letztendlich diese ganzen Sachen auch",
+      "start": 734.76,
+      "duration": 3.079
+    },
+    {
+      "text": "einstellen kann. Also das nur mal als",
+      "start": 736.279,
+      "duration": 2.68
+    },
+    {
+      "text": "Überblick, dass das hier auch möglich",
+      "start": 737.839,
+      "duration": 2.961
+    },
+    {
+      "text": "ist und ich sag mal wie gesagt, die",
+      "start": 738.959,
+      "duration": 3.761
+    },
+    {
+      "text": "Unifer Leute, die unter euch, die kennen",
+      "start": 740.8,
+      "duration": 3.88
+    },
+    {
+      "text": "das ganze und ist auf jeden Fall eine",
+      "start": 742.72,
+      "duration": 3.4
+    },
+    {
+      "text": "super Sache. Kommen wir abschließend",
+      "start": 744.68,
+      "duration": 3.279
+    },
+    {
+      "text": "noch zu meinem persönlichen Fazit zum",
+      "start": 746.12,
+      "duration": 4.719
+    },
+    {
+      "text": "Uniy 5G Max. Ich muss sagen, ich find's",
+      "start": 747.959,
+      "duration": 4.841
+    },
+    {
+      "text": "er super, dass Unify das Ganze endlich",
+      "start": 750.839,
+      "duration": 3.56
+    },
+    {
+      "text": "an Start gebracht hat. Es hat lange",
+      "start": 752.8,
+      "duration": 4.159
+    },
+    {
+      "text": "gedauert, bis Uniy wirklich das Thema 5G",
+      "start": 754.399,
+      "duration": 4.921
+    },
+    {
+      "text": "angegangen ist. Ich habe es ja im Sommer",
+      "start": 756.959,
+      "duration": 3.841
+    },
+    {
+      "text": "letzten Jahres auf der Uni World",
+      "start": 759.32,
+      "duration": 3.16
+    },
+    {
+      "text": "Konferenz schon gesehen, das Gerät",
+      "start": 760.8,
+      "duration": 2.68
+    },
+    {
+      "text": "konnte es da so ein bisschen mir auch",
+      "start": 762.48,
+      "duration": 2.44
+    },
+    {
+      "text": "schon handson anschauen, aber es hat",
+      "start": 763.48,
+      "duration": 2.719
+    },
+    {
+      "text": "jetzt wirklich echt lange gedauert, bis",
+      "start": 764.92,
+      "duration": 2.76
+    },
+    {
+      "text": "das ganze auf dem Markt ist, weil sind",
+      "start": 766.199,
+      "duration": 2.841
+    },
+    {
+      "text": "wir mal ehrlich, 5G ist eigentlich",
+      "start": 767.68,
+      "duration": 3.24
+    },
+    {
+      "text": "mittlerweile State of the Art und bei so",
+      "start": 769.04,
+      "duration": 3.599
+    },
+    {
+      "text": "einem Internet oder bei so einer so",
+      "start": 770.92,
+      "duration": 3.44
+    },
+    {
+      "text": "einer Firma wie Unify, die wirklich sehr",
+      "start": 772.639,
+      "duration": 3.721
+    },
+    {
+      "text": "innovativ bei IT unterwegs ist, die",
+      "start": 774.36,
+      "duration": 3.039
+    },
+    {
+      "text": "sollten das eigentlich meiner Me nach",
+      "start": 776.36,
+      "duration": 2.52
+    },
+    {
+      "text": "ein bisschen schneller hinkriegen, so",
+      "start": 777.399,
+      "duration": 3.56
+    },
+    {
+      "text": "ein 5G hier an Start zu bringen. so ein",
+      "start": 778.88,
+      "duration": 3.519
+    },
+    {
+      "text": "Router, wenn man überlegt, dass man von",
+      "start": 780.959,
+      "duration": 3.361
+    },
+    {
+      "text": "TPL Link oder anderen Herstellern dann",
+      "start": 782.399,
+      "duration": 3.24
+    },
+    {
+      "text": "irgendwie für 80 € so einen kompletten",
+      "start": 784.32,
+      "duration": 3.12
+    },
+    {
+      "text": "Router bekommt, dann sollte Unify das",
+      "start": 785.639,
+      "duration": 3.361
+    },
+    {
+      "text": "auch hinbekommen. Grundsätzlich zu den",
+      "start": 787.44,
+      "duration": 2.8
+    },
+    {
+      "text": "Funktion muss ich sagen, es ist wie",
+      "start": 789.0,
+      "duration": 3.519
+    },
+    {
+      "text": "immer Plug and Play bei Unify. Ich habe",
+      "start": 790.24,
+      "duration": 3.399
+    },
+    {
+      "text": "wirklich nichts gefunden, wo ich sage,",
+      "start": 792.519,
+      "duration": 2.481
+    },
+    {
+      "text": "boah, das geht aber gar nicht. Das",
+      "start": 793.639,
+      "duration": 2.64
+    },
+    {
+      "text": "einzige, was ein bisschen nervt, dass",
+      "start": 795.0,
+      "duration": 2.76
+    },
+    {
+      "text": "bei der Halterung das Kabel, wenn man",
+      "start": 796.279,
+      "duration": 2.721
+    },
+    {
+      "text": "das irgendwie dran macht, also diese",
+      "start": 797.76,
+      "duration": 3.36
+    },
+    {
+      "text": "Halterung hier im Hintergrund das Kabel",
+      "start": 799.0,
+      "duration": 3.399
+    },
+    {
+      "text": "nicht ganz durch ist. Also muss man noch",
+      "start": 801.12,
+      "duration": 3.0
+    },
+    {
+      "text": "gucken, dass man ein gutes Netzwerkkabel",
+      "start": 802.399,
+      "duration": 3.361
+    },
+    {
+      "text": "hat, was man irgendwie gut knicken kann.",
+      "start": 804.12,
+      "duration": 2.76
+    },
+    {
+      "text": "Äh, das hat bei mir nicht ganz so gut",
+      "start": 805.76,
+      "duration": 2.319
+    },
+    {
+      "text": "funktioniert. Das ist aber wirklich das",
+      "start": 806.88,
+      "duration": 2.6
+    },
+    {
+      "text": "einzige, was ich so ein bisschen, wo ich",
+      "start": 808.079,
+      "duration": 2.56
+    },
+    {
+      "text": "sage, das könnte man noch ein bisschen",
+      "start": 809.48,
+      "duration": 3.68
+    },
+    {
+      "text": "verbessern. Und wie gesagt, diese ESIM",
+      "start": 810.639,
+      "duration": 4.161
+    },
+    {
+      "text": "Thematik, weiß ich nicht, kann ich noch",
+      "start": 813.16,
+      "duration": 2.96
+    },
+    {
+      "text": "nicht so ganz nachvollziehen. Ich denke",
+      "start": 814.8,
+      "duration": 2.88
+    },
+    {
+      "text": "mal, das wird wahrscheinlich eher auch",
+      "start": 816.12,
+      "duration": 3.719
+    },
+    {
+      "text": "ein Problem in USA sein. Ähm, ihr könnt",
+      "start": 817.68,
+      "duration": 3.519
+    },
+    {
+      "text": "ja mal gerne unter das Video schreiben,",
+      "start": 819.839,
+      "duration": 3.161
+    },
+    {
+      "text": "ob ihr vielleicht den 5G Max auch schon",
+      "start": 821.199,
+      "duration": 3.521
+    },
+    {
+      "text": "im Einsatz habt und den vielleicht auch",
+      "start": 823.0,
+      "duration": 3.24
+    },
+    {
+      "text": "schon irgendwie erste Erfahrung damit",
+      "start": 824.72,
+      "duration": 3.479
+    },
+    {
+      "text": "gesammelt habt und wie gut der bei euch",
+      "start": 826.24,
+      "duration": 3.52
+    },
+    {
+      "text": "funktioniert. Grundsätzlich muss ich",
+      "start": 828.199,
+      "duration": 2.961
+    },
+    {
+      "text": "aber auch sagen, es ist gut, dass man",
+      "start": 829.76,
+      "duration": 3.24
+    },
+    {
+      "text": "das äh das Gerät letztendlich überall",
+      "start": 831.16,
+      "duration": 3.44
+    },
+    {
+      "text": "anschließen kann. ganz normal auf dem",
+      "start": 833.0,
+      "duration": 3.32
+    },
+    {
+      "text": "Switch stecken und das Gateway kennt",
+      "start": 834.6,
+      "duration": 3.599
+    },
+    {
+      "text": "automatisch. Hey, cool, da ist das 5G",
+      "start": 836.32,
+      "duration": 3.48
+    },
+    {
+      "text": "Max im Netzwerk. Ich baue direkt eine",
+      "start": 838.199,
+      "duration": 3.241
+    },
+    {
+      "text": "Verbindung auf, füge das direkt als",
+      "start": 839.8,
+      "duration": 4.44
+    },
+    {
+      "text": "Warnport oder als Warn im Dashboard",
+      "start": 841.44,
+      "duration": 4.56
+    },
+    {
+      "text": "hinzu. Also, das ist wirklich eine coole",
+      "start": 844.24,
+      "duration": 3.44
+    },
+    {
+      "text": "Plug and Play Lösung und ich denke,",
+      "start": 846.0,
+      "duration": 3.12
+    },
+    {
+      "text": "viele von euch haben da auch schon drauf",
+      "start": 847.68,
+      "duration": 3.12
+    },
+    {
+      "text": "gewartet. Da will ich von euch gerne mal",
+      "start": 849.12,
+      "duration": 3.959
+    },
+    {
+      "text": "wissen, was wollt ihr mit diesem 5G Max",
+      "start": 850.8,
+      "duration": 3.2
+    },
+    {
+      "text": "anfangen? Habt ihr da schon",
+      "start": 853.079,
+      "duration": 2.281
+    },
+    {
+      "text": "Möglichkeiten? Vielleicht auch in der",
+      "start": 854.0,
+      "duration": 3.199
+    },
+    {
+      "text": "Finhus Installation? Das könnt ihr gerne",
+      "start": 855.36,
+      "duration": 3.159
+    },
+    {
+      "text": "mal unten unter das Video in die",
+      "start": 857.199,
+      "duration": 2.841
+    },
+    {
+      "text": "Kommentare schreiben. Da bin ich echt",
+      "start": 858.519,
+      "duration": 2.841
+    },
+    {
+      "text": "mal gespannt und ich glaube, der ein",
+      "start": 860.04,
+      "duration": 2.479
+    },
+    {
+      "text": "oder andere von euch wird jetzt auch",
+      "start": 861.36,
+      "duration": 3.36
+    },
+    {
+      "text": "gleich bestellen. Das coole ist hierbei",
+      "start": 862.519,
+      "duration": 4.041
+    },
+    {
+      "text": "beim 5G Max, es gibt den in zwei",
+      "start": 864.72,
+      "duration": 4.08
+    },
+    {
+      "text": "Varianten. Einmal in der Autovariante",
+      "start": 866.56,
+      "duration": 3.68
+    },
+    {
+      "text": "und einmal in der Indovariante, wie ich",
+      "start": 868.8,
+      "duration": 3.08
+    },
+    {
+      "text": "ih jetzt hier habe. Äh, das coole ist",
+      "start": 870.24,
+      "duration": 3.599
+    },
+    {
+      "text": "auch dabei, Unify hat seine Preispolitik",
+      "start": 871.88,
+      "duration": 3.519
+    },
+    {
+      "text": "noch ein bisschen angepasst, weil erst",
+      "start": 873.839,
+      "duration": 2.841
+    },
+    {
+      "text": "war es so, als das Ding gelaunchted",
+      "start": 875.399,
+      "duration": 3.761
+    },
+    {
+      "text": "wurde, also der 5G Max, als man den",
+      "start": 876.68,
+      "duration": 4.76
+    },
+    {
+      "text": "quasi kaufen konnte für Indoor, war der",
+      "start": 879.16,
+      "duration": 3.919
+    },
+    {
+      "text": "Outdoor noch deutlich teurer. Jetzt",
+      "start": 881.44,
+      "duration": 2.639
+    },
+    {
+      "text": "haben sie es aber so gemacht, dass",
+      "start": 883.079,
+      "duration": 2.721
+    },
+    {
+      "text": "beides das gleiche kostet. Das heißt,",
+      "start": 884.079,
+      "duration": 3.12
+    },
+    {
+      "text": "wenn ihr sagt, okay, ich brauche jetzt",
+      "start": 885.8,
+      "duration": 3.719
+    },
+    {
+      "text": "eh eigentlich kein Outdoor, äh aber es",
+      "start": 887.199,
+      "duration": 3.601
+    },
+    {
+      "text": "kostet dasselbe. Könnt ihr überlegen, ob",
+      "start": 889.519,
+      "duration": 3.0
+    },
+    {
+      "text": "er direkt den Outdoor kauft, weil dann",
+      "start": 890.8,
+      "duration": 3.12
+    },
+    {
+      "text": "könnt ihr den z.B. auch zum Not dann",
+      "start": 892.519,
+      "duration": 3.401
+    },
+    {
+      "text": "draußen anbringen. Ich starte jetzt mit",
+      "start": 893.92,
+      "duration": 3.4
+    },
+    {
+      "text": "dem 5G Max in einen gewissen",
+      "start": 895.92,
+      "duration": 3.24
+    },
+    {
+      "text": "Langzeittest. Das heißt, wir werden den",
+      "start": 897.32,
+      "duration": 4.439
+    },
+    {
+      "text": "bei uns im Büro in Köln installieren. Da",
+      "start": 899.16,
+      "duration": 4.0
+    },
+    {
+      "text": "ist es aktuell so, dass das komplette",
+      "start": 901.759,
+      "duration": 3.041
+    },
+    {
+      "text": "Internet einfach nur über so ein ganz",
+      "start": 903.16,
+      "duration": 3.799
+    },
+    {
+      "text": "normalen TP-Link Internetrouter läuft",
+      "start": 904.8,
+      "duration": 3.599
+    },
+    {
+      "text": "und das an der ein oder anderen Stelle",
+      "start": 906.959,
+      "duration": 2.721
+    },
+    {
+      "text": "leider nicht so gut funktioniert, wie",
+      "start": 908.399,
+      "duration": 2.481
+    },
+    {
+      "text": "wir es gerne hätten. Da haben wir",
+      "start": 909.68,
+      "duration": 2.92
+    },
+    {
+      "text": "natürlich jetzt hier mit dem 5G Max die",
+      "start": 910.88,
+      "duration": 3.199
+    },
+    {
+      "text": "ultimative Lösung, weil es ja wirklich",
+      "start": 912.6,
+      "duration": 3.4
+    },
+    {
+      "text": "alles jetzt in einem Ökosystem ist, alle",
+      "start": 914.079,
+      "duration": 3.521
+    },
+    {
+      "text": "Geräte vom gleichen Hersteller und dann",
+      "start": 916.0,
+      "duration": 3.279
+    },
+    {
+      "text": "hoffentlich das Ganze gut spielt. Ich",
+      "start": 917.6,
+      "duration": 3.08
+    },
+    {
+      "text": "werde auf jeden Fall berichten, sei es",
+      "start": 919.279,
+      "duration": 2.601
+    },
+    {
+      "text": "in der Story oder vielleicht sogar in",
+      "start": 920.68,
+      "duration": 3.159
+    },
+    {
+      "text": "einem Update Video, wie gut das Ganze",
+      "start": 921.88,
+      "duration": 3.639
+    },
+    {
+      "text": "funktioniert und auch da die Geschichte",
+      "start": 923.839,
+      "duration": 3.761
+    },
+    {
+      "text": "mit den zwei SIMkarten. Auf jeden Fall",
+      "start": 925.519,
+      "duration": 3.401
+    },
+    {
+      "text": "eine tolle Sache. Da hat man wirklich",
+      "start": 927.6,
+      "duration": 2.919
+    },
+    {
+      "text": "ganz ganz viele Möglichkeiten, da",
+      "start": 928.92,
+      "duration": 3.08
+    },
+    {
+      "text": "wirklich ein gutes Internet zu bekommen.",
+      "start": 930.519,
+      "duration": 2.481
+    },
+    {
+      "text": "Vielleicht werde ich es auch noch mal",
+      "start": 932.0,
+      "duration": 3.399
+    },
+    {
+      "text": "ein zweites in das mobile Unify Reck",
+      "start": 933.0,
+      "duration": 3.92
+    },
+    {
+      "text": "einbauen. Muss ich mal gucken, wie das",
+      "start": 935.399,
+      "duration": 3.321
+    },
+    {
+      "text": "dann an der anderen Stelle passt. Äh",
+      "start": 936.92,
+      "duration": 2.96
+    },
+    {
+      "text": "dann noch ein ganz wichtiger Hinweis an",
+      "start": 938.72,
+      "duration": 2.2
+    },
+    {
+      "text": "dieser Stelle. Das habe ich mir hier",
+      "start": 939.88,
+      "duration": 2.24
+    },
+    {
+      "text": "alles selber gekauft. Das wurde mir",
+      "start": 940.92,
+      "duration": 2.88
+    },
+    {
+      "text": "nicht von Uniy zur Verfügung gestellt,",
+      "start": 942.12,
+      "duration": 2.92
+    },
+    {
+      "text": "äh weil ich es auch wirklich so spannend",
+      "start": 943.8,
+      "duration": 3.279
+    },
+    {
+      "text": "finde und es ist wie bei Unify auch ein",
+      "start": 945.04,
+      "duration": 3.2
+    },
+    {
+      "text": "bisschen so wie bei Apple, wenn man",
+      "start": 947.079,
+      "duration": 2.44
+    },
+    {
+      "text": "irgendwie einmal anfängt damit, dann wür",
+      "start": 948.24,
+      "duration": 2.24
+    },
+    {
+      "text": "man sagen, ja, das brauche ich auch noch",
+      "start": 949.519,
+      "duration": 2.281
+    },
+    {
+      "text": "und das ist auch ein cooles Produkt.",
+      "start": 950.48,
+      "duration": 2.44
+    },
+    {
+      "text": "Also, die machen das eigentlich schon",
+      "start": 951.8,
+      "duration": 2.92
+    },
+    {
+      "text": "ziemlich gut. Wenn du jetzt weitere",
+      "start": 952.92,
+      "duration": 3.76
+    },
+    {
+      "text": "coole Unifi Tutorials sehen möchtest,",
+      "start": 954.72,
+      "duration": 3.72
+    },
+    {
+      "text": "dann check auch gerne meine ausführliche",
+      "start": 956.68,
+      "duration": 4.079
+    },
+    {
+      "text": "Unifi ab. Da habe ich über 70 Videos",
+      "start": 958.44,
+      "duration": 3.8
+    },
+    {
+      "text": "mittlerweile zu unterschiedlichen",
+      "start": 960.759,
+      "duration": 3.0
+    },
+    {
+      "text": "Themen. Da ist wie konfiguriert man ein",
+      "start": 962.24,
+      "duration": 3.399
+    },
+    {
+      "text": "Gateway oder auch welches Gateway ist",
+      "start": 963.759,
+      "duration": 3.681
+    },
+    {
+      "text": "für mich am besten geeignet? Das könnt",
+      "start": 965.639,
+      "duration": 3.161
+    },
+    {
+      "text": "ihr gerne mal abchecken. Den Link zu",
+      "start": 967.44,
+      "duration": 2.68
+    },
+    {
+      "text": "dieser Playlist findet ihr unten in der",
+      "start": 968.8,
+      "duration": 2.76
+    },
+    {
+      "text": "Videobeschreibung. Wenn ihr wissen",
+      "start": 970.12,
+      "duration": 2.88
+    },
+    {
+      "text": "möchtet, was abseits von diesem",
+      "start": 971.56,
+      "duration": 3.12
+    },
+    {
+      "text": "YouTube-Kanal alles so passiert, dann",
+      "start": 973.0,
+      "duration": 3.319
+    },
+    {
+      "text": "folgt mir doch gerne auf Instagram. Da",
+      "start": 974.68,
+      "duration": 2.519
+    },
+    {
+      "text": "nehme ich euch so ein bisschen mit",
+      "start": 976.319,
+      "duration": 2.281
+    },
+    {
+      "text": "hinter die Kulissen, zeig so ein",
+      "start": 977.199,
+      "duration": 2.841
+    },
+    {
+      "text": "bisschen schon vorab, was liegt bei mir",
+      "start": 978.6,
+      "duration": 2.96
+    },
+    {
+      "text": "auf dem Tisch, was steht bei mir gerade",
+      "start": 980.04,
+      "duration": 2.64
+    },
+    {
+      "text": "an, vielleicht auch Dinge aus dem",
+      "start": 981.56,
+      "duration": 2.839
+    },
+    {
+      "text": "Alltag. Da könnt ihr mir gerne folgen.",
+      "start": 982.68,
+      "duration": 3.56
+    },
+    {
+      "text": "Auch den Link dazu findet ihr unten in",
+      "start": 984.399,
+      "duration": 3.24
+    },
+    {
+      "text": "der Videobeschreibung. Wenn euch das",
+      "start": 986.24,
+      "duration": 3.76
+    },
+    {
+      "text": "Video zum 5G Max von Uni gefallen hat,",
+      "start": 987.639,
+      "duration": 3.44
+    },
+    {
+      "text": "würde ich mich mega freuen, wenn du",
+      "start": 990.0,
+      "duration": 2.199
+    },
+    {
+      "text": "einen Daumen hoch gibst, den Kanal",
+      "start": 991.079,
+      "duration": 2.521
+    },
+    {
+      "text": "abonnierst und natürlich die Glocke",
+      "start": 992.199,
+      "duration": 3.08
+    },
+    {
+      "text": "läutest, damit du zukünftig bene wirst,",
+      "start": 993.6,
+      "duration": 3.44
+    },
+    {
+      "text": "sobald ich ein neues Video hochlade. Ich",
+      "start": 995.279,
+      "duration": 3.04
+    },
+    {
+      "text": "bedanke mich bei dir fürs Zuschauen und",
+      "start": 997.04,
+      "duration": 5.0
+    },
+    {
+      "text": "sage ciao bis zum nächsten Mal.",
+      "start": 998.319,
+      "duration": 3.721
+    },
+    {
+      "text": "โ",
+      "start": 1003.959,
+      "duration": 3.0
+    }
+  ]
+}

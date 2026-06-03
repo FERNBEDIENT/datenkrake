@@ -1,0 +1,1027 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "text": "down"
+                },
+                "1": {
+                  "color": "green",
+                  "text": "up"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "up{job=\"datenkrake\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "API up",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 4,
+        "y": 0
+      },
+      "id": 2,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "time() - datenkrake_process_start_time_seconds",
+          "refId": "A"
+        }
+      ],
+      "title": "Uptime API",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "rate(datenkrake_process_cpu_seconds_total[5m])",
+          "refId": "A"
+        }
+      ],
+      "title": "CPU API (rate 5m)",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_process_resident_memory_bytes",
+          "refId": "A"
+        }
+      ],
+      "title": "RSS API",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_nodejs_heap_size_used_bytes",
+          "refId": "A"
+        }
+      ],
+      "title": "Heap genutzt",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "scrape_duration_seconds{job=\"datenkrake\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "Scrape-Latenz",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 10,
+            "lineWidth": 1
+          },
+          "unit": "percentunit"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 3
+      },
+      "id": 10,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last",
+            "mean"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "rate(datenkrake_process_cpu_user_seconds_total[5m])",
+          "legendFormat": "user",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "rate(datenkrake_process_cpu_system_seconds_total[5m])",
+          "legendFormat": "system",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "rate(datenkrake_process_cpu_seconds_total[5m])",
+          "legendFormat": "gesamt",
+          "refId": "C"
+        }
+      ],
+      "title": "CPU — Prozess-Rate (5m)",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 10,
+            "lineWidth": 1
+          },
+          "unit": "bytes"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 3
+      },
+      "id": 11,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_process_resident_memory_bytes",
+          "legendFormat": "RSS",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_nodejs_heap_size_total_bytes",
+          "legendFormat": "Heap total",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_nodejs_heap_size_used_bytes",
+          "legendFormat": "Heap genutzt",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_nodejs_external_memory_bytes",
+          "legendFormat": "extern",
+          "refId": "D"
+        }
+      ],
+      "title": "Speicher",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 5,
+            "lineWidth": 1
+          },
+          "unit": "s"
+        }
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 11
+      },
+      "id": 20,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_nodejs_eventloop_lag_mean_seconds",
+          "legendFormat": "mean",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_nodejs_eventloop_lag_p99_seconds",
+          "legendFormat": "p99",
+          "refId": "B"
+        }
+      ],
+      "title": "Event-Loop-Lag",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 10,
+            "lineWidth": 1
+          },
+          "unit": "s"
+        }
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 11
+      },
+      "id": 21,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "rate(datenkrake_nodejs_gc_duration_seconds_sum[5m])",
+          "legendFormat": "{{kind}}",
+          "refId": "A"
+        }
+      ],
+      "title": "GC-Zeit (Rate 5m)",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 5,
+            "lineWidth": 1
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 11
+      },
+      "id": 22,
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_nodejs_active_handles_total",
+          "legendFormat": "handles",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_nodejs_active_requests_total",
+          "legendFormat": "requests",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_process_open_fds",
+          "legendFormat": "open FDs",
+          "refId": "C"
+        }
+      ],
+      "title": "Active Handles + Requests + Open FDs",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#cfb88c",
+            "mode": "fixed"
+          },
+          "unit": "bytes"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 18
+      },
+      "id": 30,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT pg_database_size('datenkrake') AS bytes",
+          "refId": "A"
+        }
+      ],
+      "title": "Postgres DB-Größe",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#cfb88c",
+            "mode": "fixed"
+          },
+          "unit": "bytes"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 18
+      },
+      "id": 31,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT COALESCE(SUM(bytes), 0)::bigint FROM thumbnails",
+          "refId": "A"
+        }
+      ],
+      "title": "Thumbnail-Bytes (DB)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 18
+      },
+      "id": 32,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT SUM(n_live_tup)::bigint FROM pg_stat_user_tables",
+          "refId": "A"
+        }
+      ],
+      "title": "Zeilen gesamt",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#888",
+            "mode": "fixed"
+          },
+          "unit": "dateTimeAsIso"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 18
+      },
+      "id": 33,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT now() AT TIME ZONE 'UTC' AS server_time",
+          "refId": "A"
+        }
+      ],
+      "title": "Server-Zeit (UTC)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Zeilen"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-greens"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Gesamt-Größe"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-BlPu"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Daten"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Indizes + TOAST"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 16,
+        "x": 0,
+        "y": 22
+      },
+      "id": 40,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT\n  c.relname AS \"Tabelle\",\n  s.n_live_tup AS \"Zeilen\",\n  pg_total_relation_size(c.oid) AS \"Gesamt-Größe\",\n  pg_relation_size(c.oid) AS \"Daten\",\n  pg_total_relation_size(c.oid) - pg_relation_size(c.oid) AS \"Indizes + TOAST\"\nFROM pg_class c\nJOIN pg_namespace n ON n.oid = c.relnamespace\nLEFT JOIN pg_stat_user_tables s ON s.relid = c.oid\nWHERE n.nspname = 'public' AND c.relkind = 'r'\nORDER BY pg_total_relation_size(c.oid) DESC",
+          "refId": "A"
+        }
+      ],
+      "title": "Tabellen — Größe & Zeilen",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        }
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 8,
+        "x": 16,
+        "y": 22
+      },
+      "id": 41,
+      "options": {
+        "displayLabels": [
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT c.relname AS metric, pg_total_relation_size(c.oid)::bigint AS value FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' ORDER BY value DESC LIMIT 10",
+          "refId": "A"
+        }
+      ],
+      "title": "Datenverteilung (DB-Bytes)",
+      "type": "piechart"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 5,
+            "lineWidth": 1
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 36
+      },
+      "id": 50,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last",
+            "mean"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_video_stats_total[1h]) * 3600",
+          "legendFormat": "video_stats",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_titles_total[1h]) * 3600",
+          "legendFormat": "video_titles",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_thumbnails_total[1h]) * 3600",
+          "legendFormat": "thumbnails",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_variants_total[1h]) * 3600",
+          "legendFormat": "variants",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_comments_total[1h]) * 3600",
+          "legendFormat": "comments",
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_transcripts_total[1h]) * 3600",
+          "legendFormat": "transcripts",
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "deriv(datenkrake_videos_total[1h]) * 3600",
+          "legendFormat": "videos",
+          "refId": "G"
+        }
+      ],
+      "title": "Inserts pro Stunde (Schreibrate)",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 5,
+            "lineWidth": 1,
+            "stacking": {
+              "mode": "none"
+            }
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 44
+      },
+      "id": 60,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_queue_jobs{state=\"waiting\"}",
+          "legendFormat": "{{queue}} waiting",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_queue_jobs{state=\"active\"}",
+          "legendFormat": "{{queue}} active",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_queue_jobs{state=\"failed\"}",
+          "legendFormat": "{{queue}} failed",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_queue_jobs{state=\"delayed\"}",
+          "legendFormat": "{{queue}} delayed",
+          "refId": "D"
+        }
+      ],
+      "title": "Worker — Warteschlangen",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Zeilen|Zähler"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 52
+      },
+      "id": 70,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT\n  relname AS \"Tabelle\",\n  n_live_tup AS \"Zeilen (aktiv)\",\n  n_dead_tup AS \"Zeilen (tot)\",\n  n_tup_ins AS \"INSERT-Zähler\",\n  n_tup_upd AS \"UPDATE-Zähler\",\n  n_tup_del AS \"DELETE-Zähler\",\n  COALESCE(last_autovacuum::text, '-') AS \"letztes Autovacuum\"\nFROM pg_stat_user_tables\nORDER BY n_live_tup DESC",
+          "refId": "A"
+        }
+      ],
+      "title": "Datenbank-Aktivität",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Verbindungen|Commits|Rollbacks|Reads|Hits|Cache-Hit|Temp"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cache-Hit %"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 52
+      },
+      "id": 71,
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT\n  datname AS \"DB\",\n  numbackends AS \"aktive Verbindungen\",\n  xact_commit AS \"Commits\",\n  xact_rollback AS \"Rollbacks\",\n  blks_read AS \"Disk-Reads\",\n  blks_hit AS \"Cache-Hits\",\n  ROUND(blks_hit::numeric * 100 / NULLIF(blks_hit + blks_read, 0), 2) AS \"Cache-Hit %\",\n  ROUND(temp_bytes / 1024.0 / 1024.0, 1) AS \"Temp-MB\"\nFROM pg_stat_database\nWHERE datname = 'datenkrake'",
+          "refId": "A"
+        }
+      ],
+      "title": "Postgres Connection-Stats",
+      "type": "table"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": [
+    "datenkrake"
+  ],
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Datenkrake — Technik",
+  "uid": "datenkrake-tech"
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>SmartRev — Text-Analyse Übersicht</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1f232c;
+    --text: #e8ecf1;
+    --muted: #8b95a5;
+    --accent: #f5a524;
+    --accent-2: #4cc9f0;
+    --border: #2a2f3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg); color: var(--text);
+    font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  header { padding: 28px 32px 16px; border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0 0 4px; font-size: 24px; }
+  header .meta { color: var(--muted); font-size: 13px; }
+
+  .agg-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; padding: 18px 32px; border-bottom: 1px solid var(--border);
+  }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .stat .v { font-size: 20px; font-weight: 600; color: var(--accent); }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  main { padding: 24px 32px 80px; max-width: 1200px; }
+  main h2 { font-size: 16px; color: var(--accent-2); margin: 0 0 14px; }
+
+  .vlist { display: grid; gap: 10px; }
+  .vrow {
+    display: grid; grid-template-columns: 60px 1fr 90px 90px 90px;
+    gap: 14px; align-items: center;
+    padding: 12px 16px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none; color: var(--text);
+    transition: border-color .12s, transform .12s;
+  }
+  .vrow:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .vrow .idx { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .vrow .title { font-size: 14px; }
+  .vrow .title .id { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .vrow .num { text-align: right; }
+  .vrow .num .v { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .vrow .num .l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SmartRev — Text-Analyse</h1>
+  <div class="meta">10 Videos · 26,647 Wörter analysiert · gesamt 3:02:53</div>
+</header>
+
+<div class="agg-stats"><div class="stat"><div class="v">10</div><div class="l">Videos</div></div><div class="stat"><div class="v">26,647</div><div class="l">Wörter gesamt</div></div><div class="stat"><div class="v">3:02:53</div><div class="l">Gesamt-Dauer</div></div><div class="stat"><div class="v">146</div><div class="l">Ø wpm</div></div></div>
+
+<main>
+  <h2 style="display:flex;align-items:center;gap:14px;">Gesamtanalyse
+    <a href="total_report.html" style="font-size:13px;font-weight:normal;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:5px 12px;border-radius:999px;">→ total_report.html</a>
+  </h2>
+  <p style="color:var(--muted);font-size:13px;margin:0 0 24px;">Aggregierte Wörter, n-Gramme über alle Videos, Video-Vergleich, Intro/Outro-Muster.</p>
+
+  <h2>Pro-Video Reports</h2>
+  <div class="vlist">
+        <a class="vrow" href="single_report_-JTAZDvzw3s.html">
+      <div class="idx">#01</div>
+      <div class="title">Shelly devices now with Thread? IoT disaster in the garden and new favorite HACS find for Home As...<span class="id">-JTAZDvzw3s</span></div>
+      <div class="num"><div class="v">16:29</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,518</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">153</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_3WPxN5Tphss.html">
+      <div class="idx">#02</div>
+      <div class="title">Apps on the Shelly Wall Display! Presence overhead? Seco HMI for Home Assistant? The Aqara FP400 ...<span class="id">3WPxN5Tphss</span></div>
+      <div class="num"><div class="v">21:51</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">3,262</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">149</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_472pxlSfByk.html">
+      <div class="idx">#03</div>
+      <div class="title">Home Assistant 2026.5 Beta - out with the old, in with the new! So much new stuff is rare - amazing!<span class="id">472pxlSfByk</span></div>
+      <div class="num"><div class="v">17:21</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,454</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">141</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_bCkA8ib8iKE.html">
+      <div class="idx">#04</div>
+      <div class="title">Finally – the Shelly Presence Gen4 – is it any good? Including Matter (Apple), Zigbee and Home As...<span class="id">bCkA8ib8iKE</span></div>
+      <div class="num"><div class="v">11:31</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">1,642</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">143</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_jj4xKzkj2DE.html">
+      <div class="idx">#05</div>
+      <div class="title">DREO TurboCool™ Mist Fan 765S with Home Assistant Integration – Bring on Summer!<span class="id">jj4xKzkj2DE</span></div>
+      <div class="num"><div class="v">10:59</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">1,631</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">148</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_ncTgVoS3ldg.html">
+      <div class="idx">#06</div>
+      <div class="title">Naming conventions and consistency? What does that mean? Home Assistant 2026.4 Beta<span class="id">ncTgVoS3ldg</span></div>
+      <div class="num"><div class="v">18:49</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,671</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">142</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_OjJm1Z7f1vM.html">
+      <div class="idx">#07</div>
+      <div class="title">For Home Assistant - Third Reality Voice &amp; Music plus new FutureProof speaker review<span class="id">OjJm1Z7f1vM</span></div>
+      <div class="num"><div class="v">14:19</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,188</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">153</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_qxsLx1oWu50.html">
+      <div class="idx">#08</div>
+      <div class="title">Your smart homes - many affordable setups - a loft! Win a Reolink Trackflex!<span class="id">qxsLx1oWu50</span></div>
+      <div class="num"><div class="v">36:54</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">5,249</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">142</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_tMJ4mB7ri3k.html">
+      <div class="idx">#09</div>
+      <div class="title">Spring at Shelly and new devices, Ikea Thread Gateway tip, Ring subscription now recognizes more...<span class="id">tMJ4mB7ri3k</span></div>
+      <div class="num"><div class="v">17:58</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,671</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">149</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_xAtRdBDRoMc.html">
+      <div class="idx">#10</div>
+      <div class="title">Matter is getting serious! Finally - the Shelly mmWave is here, cool stuff from Aqara and more sm...<span class="id">xAtRdBDRoMc</span></div>
+      <div class="num"><div class="v">16:37</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,361</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">142</div><div class="l">wpm</div></div>
+    </a>
+  </div>
+</main>
+</body>
+</html>

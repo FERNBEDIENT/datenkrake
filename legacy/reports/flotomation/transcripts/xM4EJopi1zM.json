@@ -1,0 +1,3086 @@
+{
+  "video_id": "xM4EJopi1zM",
+  "title": "Dreame – the best vacuum cleaner for Home Assistant? Installation and overview",
+  "url": "https://www.youtube.com/watch?v=xM4EJopi1zM",
+  "upload_date": null,
+  "duration": 1399.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Herzlich willkommen zu diesem neuen",
+      "start": 0.0,
+      "duration": 3.56
+    },
+    {
+      "text": "Video. In diesem Video soll es mal um",
+      "start": 1.36,
+      "duration": 4.68
+    },
+    {
+      "text": "Dreamy gehen und zwar wie sich Dreamy in",
+      "start": 3.56,
+      "duration": 4.48
+    },
+    {
+      "text": "Home Assistant integrieren lässt, ob das",
+      "start": 6.04,
+      "duration": 4.2
+    },
+    {
+      "text": "eine gute Option ist oder nicht und was",
+      "start": 8.04,
+      "duration": 4.88
+    },
+    {
+      "text": "die Ansage 200 Entitäten für diesen",
+      "start": 10.24,
+      "duration": 5.439
+    },
+    {
+      "text": "Staubsauger denn so zu wirken hat. Bleib",
+      "start": 12.92,
+      "duration": 4.24
+    },
+    {
+      "text": "also gerne dran. Wir klicken uns einmal",
+      "start": 15.679,
+      "duration": 3.44
+    },
+    {
+      "text": "durch und dann integrieren wir dieses",
+      "start": 17.16,
+      "duration": 3.8
+    },
+    {
+      "text": "Schätzchen hier einmal in Home",
+      "start": 19.119,
+      "duration": 3.24
+    },
+    {
+      "text": "Assistant. In diesem Video wird's dann",
+      "start": 20.96,
+      "duration": 3.239
+    },
+    {
+      "text": "um die Hacksintegration gehen und wie",
+      "start": 22.359,
+      "duration": 5.32
+    },
+    {
+      "text": "wir hier beispielhaft den L10S Ultra Gen",
+      "start": 24.199,
+      "duration": 6.56
+    },
+    {
+      "text": "3 einmal in Home integrieren. Und Gen 3",
+      "start": 27.679,
+      "duration": 4.76
+    },
+    {
+      "text": "ist auch das richtige Stichwort, warum",
+      "start": 30.759,
+      "duration": 5.881
+    },
+    {
+      "text": "ich z.B. die Haxintegration relativ",
+      "start": 32.439,
+      "duration": 5.721
+    },
+    {
+      "text": "schlecht finde. Schlecht ist natürlich",
+      "start": 36.64,
+      "duration": 3.28
+    },
+    {
+      "text": "hart gesagt, die Haxintegration hat",
+      "start": 38.16,
+      "duration": 5.04
+    },
+    {
+      "text": "einen klaren Nachteil, denn sie arbeitet",
+      "start": 39.92,
+      "duration": 5.52
+    },
+    {
+      "text": "mit einer Device Whiteliste. Das heißt",
+      "start": 43.2,
+      "duration": 4.72
+    },
+    {
+      "text": "nur supportete Geräte werden auch in",
+      "start": 45.44,
+      "duration": 4.36
+    },
+    {
+      "text": "Home Assistent angelegt und können",
+      "start": 47.92,
+      "duration": 3.959
+    },
+    {
+      "text": "dementsprechend auch gesteuert werden.",
+      "start": 49.8,
+      "duration": 4.48
+    },
+    {
+      "text": "Und der LCNS Ultragen 3, der mir",
+      "start": 51.879,
+      "duration": 3.801
+    },
+    {
+      "text": "netterweise von Dreamy zur Verfügung",
+      "start": 54.28,
+      "duration": 4.56
+    },
+    {
+      "text": "gestellt wurde seit Marktstart, der",
+      "start": 55.68,
+      "duration": 5.559
+    },
+    {
+      "text": "musste halt auf die Supportliste warten",
+      "start": 58.84,
+      "duration": 5.44
+    },
+    {
+      "text": "und das war natürlich ein Knackpunkt.",
+      "start": 61.239,
+      "duration": 4.601
+    },
+    {
+      "text": "Ich habe es selber nicht hinbekommen im",
+      "start": 64.28,
+      "duration": 3.32
+    },
+    {
+      "text": "Code und musste dann entsprechend",
+      "start": 65.84,
+      "duration": 3.68
+    },
+    {
+      "text": "wirklich einmal zum Entwickler gehen und",
+      "start": 67.6,
+      "duration": 3.199
+    },
+    {
+      "text": "sagen: \"Hallo, ich bräuchte bitte einmal",
+      "start": 69.52,
+      "duration": 3.76
+    },
+    {
+      "text": "gerne Device Support für dieses neue",
+      "start": 70.799,
+      "duration": 4.761
+    },
+    {
+      "text": "Modell.\" Dann kriegst du einmal hier den",
+      "start": 73.28,
+      "duration": 5.32
+    },
+    {
+      "text": "Device String raus und lieferst den",
+      "start": 75.56,
+      "duration": 6.16
+    },
+    {
+      "text": "einmal ab. Und beim nächsten Update dann",
+      "start": 78.6,
+      "duration": 4.68
+    },
+    {
+      "text": "ist das Ganze auch dann verfügbar und",
+      "start": 81.72,
+      "duration": 3.6
+    },
+    {
+      "text": "kann noch genutzt werden, aber es ist",
+      "start": 83.28,
+      "duration": 4.44
+    },
+    {
+      "text": "eben nicht so, dass sämtliche Geräte von",
+      "start": 85.32,
+      "duration": 5.04
+    },
+    {
+      "text": "Dreamy unterstützt werden und das ist",
+      "start": 87.72,
+      "duration": 4.56
+    },
+    {
+      "text": "tatsächlich ein kleineres Problem. Das",
+      "start": 90.36,
+      "duration": 3.36
+    },
+    {
+      "text": "heißt, wenn du ein Staubsauger hast,",
+      "start": 92.28,
+      "duration": 3.56
+    },
+    {
+      "text": "solltest du oder zumindest im Auge hast,",
+      "start": 93.72,
+      "duration": 3.32
+    },
+    {
+      "text": "solltest du auf jeden Fall noch mal kurz",
+      "start": 95.84,
+      "duration": 3.04
+    },
+    {
+      "text": "checken, ob dieser Staubsauger denn",
+      "start": 97.04,
+      "duration": 3.439
+    },
+    {
+      "text": "schon auf der Supportliste vom",
+      "start": 98.88,
+      "duration": 3.519
+    },
+    {
+      "text": "Entwickler steht und das ist tatsächlich",
+      "start": 100.479,
+      "duration": 3.92
+    },
+    {
+      "text": "etwas, was zu beachten gilt. Aber genug",
+      "start": 102.399,
+      "duration": 3.961
+    },
+    {
+      "text": "der Disclaimer, ich würde sagen, wir",
+      "start": 104.399,
+      "duration": 3.121
+    },
+    {
+      "text": "springen jetzt mal direkt in Home",
+      "start": 106.36,
+      "duration": 3.399
+    },
+    {
+      "text": "Assistant in mein Testsystem und klicken",
+      "start": 107.52,
+      "duration": 4.4
+    },
+    {
+      "text": "uns da jetzt mal zurecht und schauen",
+      "start": 109.759,
+      "duration": 5.0
+    },
+    {
+      "text": "mal, was ich denn damit meine, denn",
+      "start": 111.92,
+      "duration": 5.0
+    },
+    {
+      "text": "erstmal müssen wir uns Hacks",
+      "start": 114.759,
+      "duration": 4.28
+    },
+    {
+      "text": "bereitstellen. Hacks gibt's genügend",
+      "start": 116.92,
+      "duration": 4.799
+    },
+    {
+      "text": "Anleitungen hier auf YouTube. Der",
+      "start": 119.039,
+      "duration": 4.881
+    },
+    {
+      "text": "sämtliche bunte Blumenstrauß, der",
+      "start": 121.719,
+      "duration": 3.76
+    },
+    {
+      "text": "YouTube Creator rund um Home Assisten",
+      "start": 123.92,
+      "duration": 3.159
+    },
+    {
+      "text": "haben sich ja darum schon mal gekümmert.",
+      "start": 125.479,
+      "duration": 3.12
+    },
+    {
+      "text": "Das heiß, greif einfach auf irgendeine",
+      "start": 127.079,
+      "duration": 3.721
+    },
+    {
+      "text": "Anleitung zurück. Ich setze jetzt Hacks",
+      "start": 128.599,
+      "duration": 4.921
+    },
+    {
+      "text": "als Voraussetzung und wir gucken jetzt",
+      "start": 130.8,
+      "duration": 4.2
+    },
+    {
+      "text": "genau, wie wir Dreamy einmal hier",
+      "start": 133.52,
+      "duration": 2.64
+    },
+    {
+      "text": "reinbekommen. Unser Startpunkt ist",
+      "start": 135.0,
+      "duration": 4.4
+    },
+    {
+      "text": "erstmal GitHub, nämlich Test Hack Dreamy",
+      "start": 136.16,
+      "duration": 6.04
+    },
+    {
+      "text": "Vum mit einer wirklich ausführlichen",
+      "start": 139.4,
+      "duration": 4.28
+    },
+    {
+      "text": "Dokumentation und vor allen Dingen",
+      "start": 142.2,
+      "duration": 2.96
+    },
+    {
+      "text": "kommen wir hier auch schon direkt zum",
+      "start": 143.68,
+      "duration": 4.32
+    },
+    {
+      "text": "ersten Punkt zur Installation und wir",
+      "start": 145.16,
+      "duration": 5.88
+    },
+    {
+      "text": "müssen das Repository erstmal in Hax",
+      "start": 148.0,
+      "duration": 4.92
+    },
+    {
+      "text": "integrieren. Das ist relativ bequem",
+      "start": 151.04,
+      "duration": 3.76
+    },
+    {
+      "text": "gelöst. Wir starten hier einmal über den",
+      "start": 152.92,
+      "duration": 5.2
+    },
+    {
+      "text": "Button den Link. Eventuell müsstest du",
+      "start": 154.8,
+      "duration": 5.88
+    },
+    {
+      "text": "hier deine URL noch mal anpassen. Ich",
+      "start": 158.12,
+      "duration": 4.119
+    },
+    {
+      "text": "muss es auch machen, denn bei mir heißt",
+      "start": 160.68,
+      "duration": 3.559
+    },
+    {
+      "text": "das Ganze jetzt Test Assistant, aber den",
+      "start": 162.239,
+      "duration": 3.201
+    },
+    {
+      "text": "Schritt überspringe ich jetzt einmal",
+      "start": 164.239,
+      "duration": 2.961
+    },
+    {
+      "text": "kurz und löse das Ganze mit einem",
+      "start": 165.44,
+      "duration": 3.24
+    },
+    {
+      "text": "Schnitt. Und anschließend kannst du dann",
+      "start": 167.2,
+      "duration": 5.16
+    },
+    {
+      "text": "in der Suche über Dreamy hier den Dreamy",
+      "start": 168.68,
+      "duration": 6.24
+    },
+    {
+      "text": "Vacum auch finden. Jetzt gibt's eine",
+      "start": 172.36,
+      "duration": 4.84
+    },
+    {
+      "text": "Besonderheit. Ähm, die Beta Version,",
+      "start": 174.92,
+      "duration": 5.239
+    },
+    {
+      "text": "also spricht die kommende 2.0 Version,",
+      "start": 177.2,
+      "duration": 5.16
+    },
+    {
+      "text": "nur die unterstützt die neuen Login Art",
+      "start": 180.159,
+      "duration": 5.121
+    },
+    {
+      "text": "und Weisen, unter anderem den MOVA",
+      "start": 182.36,
+      "duration": 5.64
+    },
+    {
+      "text": "Zugang und den Dreamy Home Zugang. Das",
+      "start": 185.28,
+      "duration": 4.959
+    },
+    {
+      "text": "heißt, da hat sich im Hintergrund im",
+      "start": 188.0,
+      "duration": 5.319
+    },
+    {
+      "text": "Backend tatsächlich das Anmeldeverfahren",
+      "start": 190.239,
+      "duration": 5.72
+    },
+    {
+      "text": "geändert und die alte Version, die",
+      "start": 193.319,
+      "duration": 4.721
+    },
+    {
+      "text": "Einserversion funktioniert da im Prinzip",
+      "start": 195.959,
+      "duration": 3.721
+    },
+    {
+      "text": "nicht mehr. Das heißt, wir gehen hier",
+      "start": 198.04,
+      "duration": 4.36
+    },
+    {
+      "text": "über die drei Punkte und sagen jetzt",
+      "start": 199.68,
+      "duration": 5.479
+    },
+    {
+      "text": "hier Download.",
+      "start": 202.4,
+      "duration": 5.24
+    },
+    {
+      "text": "Und wir wollen aber eine besondere",
+      "start": 205.159,
+      "duration": 5.521
+    },
+    {
+      "text": "Version haben, nämlich das Release. Am",
+      "start": 207.64,
+      "duration": 4.799
+    },
+    {
+      "text": "besten gehst du in das höchste, in das",
+      "start": 210.68,
+      "duration": 4.0
+    },
+    {
+      "text": "Prerelease. Jetzt in meinem Fall vor 3",
+      "start": 212.439,
+      "duration": 6.241
+    },
+    {
+      "text": "Wochen die B21, also die 21 Beta. Wir",
+      "start": 214.68,
+      "duration": 5.4
+    },
+    {
+      "text": "müssen ganz gleich, nachdem der Download",
+      "start": 218.68,
+      "duration": 3.559
+    },
+    {
+      "text": "dann vollständig durchgelaufen ist,",
+      "start": 220.08,
+      "duration": 4.079
+    },
+    {
+      "text": "einmal neu startarten. Wir dürften h",
+      "start": 222.239,
+      "duration": 4.041
+    },
+    {
+      "text": "schon eine Meldung haben, wir wollen den",
+      "start": 224.159,
+      "duration": 4.36
+    },
+    {
+      "text": "Restart, damit wir das Ganze dann auch",
+      "start": 226.28,
+      "duration": 3.959
+    },
+    {
+      "text": "über",
+      "start": 228.519,
+      "duration": 4.161
+    },
+    {
+      "text": "es den verwenden können. Und werden den",
+      "start": 230.239,
+      "duration": 4.08
+    },
+    {
+      "text": "Server neu startet, schauen wir doch mal",
+      "start": 232.68,
+      "duration": 6.32
+    },
+    {
+      "text": "kurz auf den neuen L10S Ultra Gen 3. Ich",
+      "start": 234.319,
+      "duration": 6.161
+    },
+    {
+      "text": "habe vor ungefähr einem Jahr hier",
+      "start": 239.0,
+      "duration": 3.239
+    },
+    {
+      "text": "gesessen mit einem Flagschiff",
+      "start": 240.48,
+      "duration": 3.839
+    },
+    {
+      "text": "Staubsauger, der eigentlich alle",
+      "start": 242.239,
+      "duration": 4.121
+    },
+    {
+      "text": "Features hatte, der dieser kleine Kerl",
+      "start": 244.319,
+      "duration": 5.041
+    },
+    {
+      "text": "auch hat. Zum einen den Leiderturm oben,",
+      "start": 246.36,
+      "duration": 4.12
+    },
+    {
+      "text": "der ja mittlerweile gar nichts mehr",
+      "start": 249.36,
+      "duration": 3.799
+    },
+    {
+      "text": "besonderes ist, aber Kameranavigation",
+      "start": 250.48,
+      "duration": 4.759
+    },
+    {
+      "text": "mit Hinderniserkennung. Wir haben hier",
+      "start": 253.159,
+      "duration": 5.881
+    },
+    {
+      "text": "die beiden Wishpads, wovon auch eines",
+      "start": 255.239,
+      "duration": 6.641
+    },
+    {
+      "text": "ausfahrbar ist, nämlich dieses hier. Das",
+      "start": 259.04,
+      "duration": 5.24
+    },
+    {
+      "text": "heißt, das fährt tatsächlich",
+      "start": 261.88,
+      "duration": 5.52
+    },
+    {
+      "text": "entfernt. Der kann auch Deutsch reden.",
+      "start": 264.28,
+      "duration": 4.96
+    },
+    {
+      "text": "Äh einmal nach außen, damit er auch an",
+      "start": 267.4,
+      "duration": 6.56
+    },
+    {
+      "text": "die Abstände kommt. Die Antitangle ähm",
+      "start": 269.24,
+      "duration": 7.2
+    },
+    {
+      "text": "Rolle, die keine Haare mehr aufsammelt.",
+      "start": 273.96,
+      "duration": 5.84
+    },
+    {
+      "text": "Das heißt, äh auch hier mittlerweile",
+      "start": 276.44,
+      "duration": 5.479
+    },
+    {
+      "text": "vierhaarige Mitbawohner",
+      "start": 279.8,
+      "duration": 4.679
+    },
+    {
+      "text": "die Haare lassen, die aber tatsächlich",
+      "start": 281.919,
+      "duration": 4.041
+    },
+    {
+      "text": "hier nicht drin landen, sondern direkt",
+      "start": 284.479,
+      "duration": 4.401
+    },
+    {
+      "text": "weggesaugt werden. Auch die Bürste hier",
+      "start": 285.96,
+      "duration": 6.12
+    },
+    {
+      "text": "fährt aus bis zum Rand und in die Ecken.",
+      "start": 288.88,
+      "duration": 5.159
+    },
+    {
+      "text": "Von der Navigation her ist das Gerät",
+      "start": 292.08,
+      "duration": 3.72
+    },
+    {
+      "text": "wirklich zufriedenstellend und für ein",
+      "start": 294.039,
+      "duration": 4.841
+    },
+    {
+      "text": "Preispunkt von aktuell um die 400 €",
+      "start": 295.8,
+      "duration": 5.239
+    },
+    {
+      "text": "wirklich wirklich hervorragend. Ich zeig",
+      "start": 298.88,
+      "duration": 3.64
+    },
+    {
+      "text": "dir gleich noch mal die Station im",
+      "start": 301.039,
+      "duration": 3.401
+    },
+    {
+      "text": "Detail und auch mit der Integration,",
+      "start": 302.52,
+      "duration": 3.88
+    },
+    {
+      "text": "wenn wir gleich mal uns das Doc auch",
+      "start": 304.44,
+      "duration": 5.759
+    },
+    {
+      "text": "noch mal genauer anschauen.",
+      "start": 306.4,
+      "duration": 3.799
+    },
+    {
+      "text": "Wirklich nettes Teil. Das mal kurz mit",
+      "start": 310.96,
+      "duration": 5.84
+    },
+    {
+      "text": "der Hardware sein. Wir gucken in Home",
+      "start": 313.44,
+      "duration": 5.319
+    },
+    {
+      "text": "Assistant wieder zurück und zwar geht's",
+      "start": 316.8,
+      "duration": 4.32
+    },
+    {
+      "text": "jetzt hier weiter. Wir klicken einmal",
+      "start": 318.759,
+      "duration": 4.401
+    },
+    {
+      "text": "auf Devices und klicken jetzt einmal",
+      "start": 321.12,
+      "duration": 4.88
+    },
+    {
+      "text": "hier auf add Integration. Mein System",
+      "start": 323.16,
+      "duration": 4.24
+    },
+    {
+      "text": "ist hier auf Englisch eingestellt, damit",
+      "start": 326.0,
+      "duration": 2.8
+    },
+    {
+      "text": "ich immer ein bisschen den Unterschied",
+      "start": 327.4,
+      "duration": 2.76
+    },
+    {
+      "text": "zwischen Test und Produktivsystem",
+      "start": 328.8,
+      "duration": 3.32
+    },
+    {
+      "text": "unterscheiden kann. Und zwar gehen wir",
+      "start": 330.16,
+      "duration": 5.159
+    },
+    {
+      "text": "jetzt hier einmal den Dreamy Vacum ein",
+      "start": 332.12,
+      "duration": 5.519
+    },
+    {
+      "text": "und sind jetzt hier einmal in dem Config",
+      "start": 335.319,
+      "duration": 4.801
+    },
+    {
+      "text": "Flow angekommen, der uns jetzt einmal",
+      "start": 337.639,
+      "duration": 5.721
+    },
+    {
+      "text": "durch den Logt. Du kriegst verschiedene",
+      "start": 340.12,
+      "duration": 5.44
+    },
+    {
+      "text": "Optionen zum Angebot. einmal Dreamy",
+      "start": 343.36,
+      "duration": 4.32
+    },
+    {
+      "text": "Home, was wir jetzt hier mit Dreamy",
+      "start": 345.56,
+      "duration": 4.24
+    },
+    {
+      "text": "Hardwareestaubsauger nun mal haben. Du",
+      "start": 347.68,
+      "duration": 4.639
+    },
+    {
+      "text": "kannst auch noch auf die Xiaomi Home",
+      "start": 349.8,
+      "duration": 5.72
+    },
+    {
+      "text": "einmal zurückgehen. Ähm, die Mover Home",
+      "start": 352.319,
+      "duration": 6.281
+    },
+    {
+      "text": "Integration wird unterstützt und die",
+      "start": 355.52,
+      "duration": 5.239
+    },
+    {
+      "text": "meine alten Augen Truer Account wird",
+      "start": 358.6,
+      "duration": 4.039
+    },
+    {
+      "text": "auch noch unterstützt und du kannst auch",
+      "start": 360.759,
+      "duration": 4.481
+    },
+    {
+      "text": "noch eine Manual Connection über einen",
+      "start": 362.639,
+      "duration": 4.801
+    },
+    {
+      "text": "Access Token machen. So, wir gehen jetzt",
+      "start": 365.24,
+      "duration": 5.239
+    },
+    {
+      "text": "einmal über die Dreamy Home Account. Der",
+      "start": 367.44,
+      "duration": 5.0
+    },
+    {
+      "text": "Staubsauger ist durch mich schon in der",
+      "start": 370.479,
+      "duration": 3.921
+    },
+    {
+      "text": "App konfiguriert worden, weil ich damit",
+      "start": 372.44,
+      "duration": 4.4
+    },
+    {
+      "text": "ja auch saugen wollte. Das heißt, die",
+      "start": 374.4,
+      "duration": 4.28
+    },
+    {
+      "text": "WLAN Integration läuft einmal über die",
+      "start": 376.84,
+      "duration": 3.56
+    },
+    {
+      "text": "App. Du packst den aus, scannst einmal",
+      "start": 378.68,
+      "duration": 3.84
+    },
+    {
+      "text": "einen Code und dann ist das Gerät quasi",
+      "start": 380.4,
+      "duration": 3.639
+    },
+    {
+      "text": "einmal deinem Account in der App",
+      "start": 382.52,
+      "duration": 4.36
+    },
+    {
+      "text": "hinzugefügt und kannst dann diese",
+      "start": 384.039,
+      "duration": 5.961
+    },
+    {
+      "text": "Anmeldedaten einmal hier verwenden. Und",
+      "start": 386.88,
+      "duration": 4.84
+    },
+    {
+      "text": "wir sehen dann gleich auch einmal, dass",
+      "start": 390.0,
+      "duration": 3.56
+    },
+    {
+      "text": "die Hardware auch durchgeladen wird. Ich",
+      "start": 391.72,
+      "duration": 3.599
+    },
+    {
+      "text": "zippe jetzt einmal hier meine Loginaten",
+      "start": 393.56,
+      "duration": 3.96
+    },
+    {
+      "text": "ein, da gehören natürlich deine rein.",
+      "start": 395.319,
+      "duration": 3.401
+    },
+    {
+      "text": "Wir sehen uns gleich nach dem kleinen",
+      "start": 397.52,
+      "duration": 2.399
+    },
+    {
+      "text": "Schnitt und d sehen wir auch, dass das",
+      "start": 398.72,
+      "duration": 4.039
+    },
+    {
+      "text": "Gerät direkt gefunden wird. Wir bekommen",
+      "start": 399.919,
+      "duration": 5.0
+    },
+    {
+      "text": "hier Notifications,",
+      "start": 402.759,
+      "duration": 4.0
+    },
+    {
+      "text": "die landen tatsächlich hier in deiner",
+      "start": 404.919,
+      "duration": 3.441
+    },
+    {
+      "text": "Notification",
+      "start": 406.759,
+      "duration": 4.041
+    },
+    {
+      "text": "Bar. Hier finde ich tatsächlich relativ",
+      "start": 408.36,
+      "duration": 4.119
+    },
+    {
+      "text": "lästig hier zumindest das Cleaning",
+      "start": 410.8,
+      "duration": 4.36
+    },
+    {
+      "text": "Complete drin zu haben. Ich würde jetzt",
+      "start": 412.479,
+      "duration": 4.56
+    },
+    {
+      "text": "einfach mal wirklich nur Warnung und",
+      "start": 415.16,
+      "duration": 5.159
+    },
+    {
+      "text": "Errors für mich einmal übernehmen. Und",
+      "start": 417.039,
+      "duration": 6.44
+    },
+    {
+      "text": "wir haben jetzt hier noch das Map Theme.",
+      "start": 420.319,
+      "duration": 4.681
+    },
+    {
+      "text": "Ähm das lasse ich jetzt erstmal im Stand",
+      "start": 423.479,
+      "duration": 3.481
+    },
+    {
+      "text": "auf Light und der Sauger kann einmal",
+      "start": 425.0,
+      "duration": 4.52
+    },
+    {
+      "text": "nach seinem Namen in der App benannt",
+      "start": 426.96,
+      "duration": 5.959
+    },
+    {
+      "text": "werden. Das ist der L10S Ultra Gen 3.",
+      "start": 429.52,
+      "duration": 5.359
+    },
+    {
+      "text": "Wir haben jetzt hier einmal das Map Icon",
+      "start": 432.919,
+      "duration": 3.361
+    },
+    {
+      "text": "Set. Das lasse ich jetzt auch erstmal",
+      "start": 434.879,
+      "duration": 4.0
+    },
+    {
+      "text": "auf Dreamy stehen und hier kannst du",
+      "start": 436.28,
+      "duration": 5.639
+    },
+    {
+      "text": "noch sagen, welche Eigenschaften auf der",
+      "start": 438.879,
+      "duration": 5.04
+    },
+    {
+      "text": "Map den in Homes sind nicht angezeigt",
+      "start": 441.919,
+      "duration": 4.56
+    },
+    {
+      "text": "werden sollen. Ich finde jetzt erstmal",
+      "start": 443.919,
+      "duration": 5.801
+    },
+    {
+      "text": "alles sinnvoll für mich zumindest, denn",
+      "start": 446.479,
+      "duration": 4.56
+    },
+    {
+      "text": "ich hätte gerne tatsächlich auch",
+      "start": 449.72,
+      "duration": 3.599
+    },
+    {
+      "text": "gewusst, wie lange er fährt, welche",
+      "start": 451.039,
+      "duration": 4.521
+    },
+    {
+      "text": "Räume wir haben und vor allen Dingen",
+      "start": 453.319,
+      "duration": 3.481
+    },
+    {
+      "text": "welche virtuellen Wände wir denn",
+      "start": 455.56,
+      "duration": 3.639
+    },
+    {
+      "text": "eingerichtet haben. So und ich würde",
+      "start": 456.8,
+      "duration": 5.239
+    },
+    {
+      "text": "sagen, wir drücken mal auf Submit, weil",
+      "start": 459.199,
+      "duration": 4.56
+    },
+    {
+      "text": "die Entwicklung von solchen",
+      "start": 462.039,
+      "duration": 4.961
+    },
+    {
+      "text": "Integrationen natürlich parallel zu Home",
+      "start": 463.759,
+      "duration": 5.761
+    },
+    {
+      "text": "Assistant laufen. Die haben ja ihren",
+      "start": 467.0,
+      "duration": 4.68
+    },
+    {
+      "text": "Open Source Gedanken über Nabukasa auch",
+      "start": 469.52,
+      "duration": 4.079
+    },
+    {
+      "text": "mit bezahlten",
+      "start": 471.68,
+      "duration": 4.04
+    },
+    {
+      "text": "Entwicklern. Das ist in dem Fall",
+      "start": 473.599,
+      "duration": 4.0
+    },
+    {
+      "text": "tatsächlich nicht so. Hier bittet der",
+      "start": 475.72,
+      "duration": 4.159
+    },
+    {
+      "text": "Entwickler einmal um Support über",
+      "start": 477.599,
+      "duration": 5.121
+    },
+    {
+      "text": "Donations. Ich sag jetzt einmal, dass",
+      "start": 479.879,
+      "duration": 5.481
+    },
+    {
+      "text": "ich hier schon einmal 1 € eingeworfen",
+      "start": 482.72,
+      "duration": 5.0
+    },
+    {
+      "text": "habe und wir sagen einmal Submet und da",
+      "start": 485.36,
+      "duration": 3.32
+    },
+    {
+      "text": "sind wir auch schon. Weil der",
+      "start": 487.72,
+      "duration": 2.199
+    },
+    {
+      "text": "Staubsauger jetzt gerade hinter mir",
+      "start": 488.68,
+      "duration": 4.359
+    },
+    {
+      "text": "steht, hat er den Status Idle. Ähm, aber",
+      "start": 489.919,
+      "duration": 4.28
+    },
+    {
+      "text": "wir könnten den jetzt auch hier",
+      "start": 493.039,
+      "duration": 2.961
+    },
+    {
+      "text": "losschicken. Dann würde er hier mein",
+      "start": 494.199,
+      "duration": 4.041
+    },
+    {
+      "text": "Sideboard hinter mir einmal sauber",
+      "start": 496.0,
+      "duration": 4.72
+    },
+    {
+      "text": "föhnen. Ähm, jetzt gerade im Standby,",
+      "start": 498.24,
+      "duration": 5.359
+    },
+    {
+      "text": "wir haben hier einmal die Start, Pause",
+      "start": 500.72,
+      "duration": 5.479
+    },
+    {
+      "text": "und Stoppcommands. Wir können den",
+      "start": 503.599,
+      "duration": 4.28
+    },
+    {
+      "text": "Stoppsauger auch einmal ordnen lassen.",
+      "start": 506.199,
+      "duration": 4.28
+    },
+    {
+      "text": "Dann wirft er eine kleine Voicemail",
+      "start": 507.879,
+      "duration": 5.6
+    },
+    {
+      "text": "raus.",
+      "start": 510.479,
+      "duration": 3.0
+    },
+    {
+      "text": "Er ist hier. Und wir können den",
+      "start": 514.12,
+      "duration": 4.799
+    },
+    {
+      "text": "Staubsauger auch noch mal zurück zum Doc",
+      "start": 515.919,
+      "duration": 4.721
+    },
+    {
+      "text": "schicken. Ich möchte dir einmal zeigen,",
+      "start": 518.919,
+      "duration": 4.24
+    },
+    {
+      "text": "was ich denn mit der Hook vorhin meinte,",
+      "start": 520.64,
+      "duration": 7.199
+    },
+    {
+      "text": "denn das ist tatsächlich das hier,",
+      "start": 523.159,
+      "duration": 7.721
+    },
+    {
+      "text": "dass wir wirklich 200 Entäten haben zu",
+      "start": 527.839,
+      "duration": 5.241
+    },
+    {
+      "text": "diesem Staubsauger und da macht der",
+      "start": 530.88,
+      "duration": 3.36
+    },
+    {
+      "text": "Entwickler wirklich einen sehr, sehr",
+      "start": 533.08,
+      "duration": 2.759
+    },
+    {
+      "text": "guten Job, auch wenn jetzt hier",
+      "start": 534.24,
+      "duration": 2.96
+    },
+    {
+      "text": "verschiedene Entitäten gerade nicht",
+      "start": 535.839,
+      "duration": 4.081
+    },
+    {
+      "text": "verfügbar sind, nichtsdestotrotz hast du",
+      "start": 537.2,
+      "duration": 5.28
+    },
+    {
+      "text": "viele, viele Steuermöglichkeiten und vor",
+      "start": 539.92,
+      "duration": 4.359
+    },
+    {
+      "text": "allen Dingen Sensordaten, die andere",
+      "start": 542.48,
+      "duration": 5.08
+    },
+    {
+      "text": "Hersteller z.B. nicht ausgeben. Äh da",
+      "start": 544.279,
+      "duration": 5.761
+    },
+    {
+      "text": "kann ich dir mein anderes Video mal zu",
+      "start": 547.56,
+      "duration": 4.56
+    },
+    {
+      "text": "einem anderen Hersteller empfehlen. Da",
+      "start": 550.04,
+      "duration": 4.039
+    },
+    {
+      "text": "muss ich nämlich extra Fensterkontakte",
+      "start": 552.12,
+      "duration": 4.24
+    },
+    {
+      "text": "in die Dogging Station einbauen. Wir",
+      "start": 554.079,
+      "duration": 3.921
+    },
+    {
+      "text": "haben hier unterschiedlichste",
+      "start": 556.36,
+      "duration": 5.56
+    },
+    {
+      "text": "Möglichkeiten. Einmalen, die den Sauger",
+      "start": 558.0,
+      "duration": 6.04
+    },
+    {
+      "text": "und die Reinigung selber betreffen, aber",
+      "start": 561.92,
+      "duration": 3.68
+    },
+    {
+      "text": "du findest immer wieder Einstellungen,",
+      "start": 564.04,
+      "duration": 3.359
+    },
+    {
+      "text": "die auch das Doc, also die Docking",
+      "start": 565.6,
+      "duration": 4.08
+    },
+    {
+      "text": "Station betreffen. Z.B. hier, wie lange",
+      "start": 567.399,
+      "duration": 4.641
+    },
+    {
+      "text": "denn die Trocknung stattfinden soll,",
+      "start": 569.68,
+      "duration": 4.599
+    },
+    {
+      "text": "nämlich hier 2 Stunden. Das heißt, auch",
+      "start": 572.04,
+      "duration": 4.84
+    },
+    {
+      "text": "hier könntest du über Automatismen das",
+      "start": 574.279,
+      "duration": 5.0
+    },
+    {
+      "text": "Ganze auch noch mal feine justieren,",
+      "start": 576.88,
+      "duration": 4.8
+    },
+    {
+      "text": "ohne jetzt in die Dreamy App zu gehen.",
+      "start": 579.279,
+      "duration": 3.601
+    },
+    {
+      "text": "Das heiß, du kannst jetzt hier sagen 2",
+      "start": 581.68,
+      "duration": 2.92
+    },
+    {
+      "text": "Stunden, 3 Stunden oder 4 Stunden. Wenn",
+      "start": 582.88,
+      "duration": 4.0
+    },
+    {
+      "text": "es mal tagsüber ist, würde ich",
+      "start": 584.6,
+      "duration": 4.08
+    },
+    {
+      "text": "eigentlich sagen 2 Stunden ist schon",
+      "start": 586.88,
+      "duration": 3.32
+    },
+    {
+      "text": "gut, weil dann sind die Mops relativ",
+      "start": 588.68,
+      "duration": 3.8
+    },
+    {
+      "text": "schnell trocken. Wenn du abendliche",
+      "start": 590.2,
+      "duration": 4.0
+    },
+    {
+      "text": "Reinigungen anstößt, dann tut's ja auch",
+      "start": 592.48,
+      "duration": 3.16
+    },
+    {
+      "text": "nicht weh, wenn das Gerät einfach über",
+      "start": 594.2,
+      "duration": 5.72
+    },
+    {
+      "text": "4er Stunden lang einmal trocken kön hier",
+      "start": 595.64,
+      "duration": 6.72
+    },
+    {
+      "text": "unterschiedlichste Punkte ähm vor allen",
+      "start": 599.92,
+      "duration": 4.12
+    },
+    {
+      "text": "Dingen auch jetzt wieder hier auch",
+      "start": 602.36,
+      "duration": 4.0
+    },
+    {
+      "text": "relevant für Automatismen vielleicht du",
+      "start": 604.04,
+      "duration": 4.68
+    },
+    {
+      "text": "kannst hier spontan auch die Reihenfolge",
+      "start": 606.36,
+      "duration": 4.68
+    },
+    {
+      "text": "deiner Räume ändern. Das heißt, der das",
+      "start": 608.72,
+      "duration": 3.52
+    },
+    {
+      "text": "Badezimmer ist bei uns gerade auf der",
+      "start": 611.04,
+      "duration": 3.359
+    },
+    {
+      "text": "Nummer 5. Du kannst jetzt aber natürlich",
+      "start": 612.24,
+      "duration": 4.839
+    },
+    {
+      "text": "sagen, okay, wir möchten jetzt hier ähm",
+      "start": 614.399,
+      "duration": 6.601
+    },
+    {
+      "text": "tagesaktuelle, wo ähm Reinigungen",
+      "start": 617.079,
+      "duration": 5.88
+    },
+    {
+      "text": "anstoßen mit unterschiedlichen",
+      "start": 621.0,
+      "duration": 3.8
+    },
+    {
+      "text": "Reihenfolgen der Räume. Du hast noch die",
+      "start": 622.959,
+      "duration": 4.281
+    },
+    {
+      "text": "Möglichkeit, das Selfclean anzustoßen,",
+      "start": 624.8,
+      "duration": 4.4
+    },
+    {
+      "text": "kannst generell enabeln, du kannst es",
+      "start": 627.24,
+      "duration": 5.4
+    },
+    {
+      "text": "aber auch direkt jetzt gerade anstoßen.",
+      "start": 629.2,
+      "duration": 6.12
+    },
+    {
+      "text": "Ich mag gerne das Silent Drying, damit",
+      "start": 632.64,
+      "duration": 4.439
+    },
+    {
+      "text": "das Ganze noch mal ein bisschen leiser",
+      "start": 635.32,
+      "duration": 3.759
+    },
+    {
+      "text": "ist, obwohl die Station schon recht",
+      "start": 637.079,
+      "duration": 5.0
+    },
+    {
+      "text": "leise trocknet im Gegensatz zu anderen.",
+      "start": 639.079,
+      "duration": 5.081
+    },
+    {
+      "text": "Und jetzt gerade haben wir das Tag Level",
+      "start": 642.079,
+      "duration": 3.961
+    },
+    {
+      "text": "Quiet, weil ich den Dreamy auch gerne",
+      "start": 644.16,
+      "duration": 4.16
+    },
+    {
+      "text": "mal abendslos schicke und dass die",
+      "start": 646.04,
+      "duration": 4.2
+    },
+    {
+      "text": "Kinder dann gerne auch schlafen lassen.",
+      "start": 648.32,
+      "duration": 3.44
+    },
+    {
+      "text": "Dann sind wir hier bei Sensoren, die",
+      "start": 650.24,
+      "duration": 4.039
+    },
+    {
+      "text": "finde ich tatsächlich in Brett. Wir sind",
+      "start": 651.76,
+      "duration": 5.56
+    },
+    {
+      "text": "hier bei normalen Entitäten, also",
+      "start": 654.279,
+      "duration": 4.161
+    },
+    {
+      "text": "Battery Level ist ja wirklich",
+      "start": 657.32,
+      "duration": 3.6
+    },
+    {
+      "text": "mittlerweile gewöhnlich. Ähm, du hast",
+      "start": 658.44,
+      "duration": 5.8
+    },
+    {
+      "text": "hier die aktuelle Cleaning Time, auch",
+      "start": 660.92,
+      "duration": 5.24
+    },
+    {
+      "text": "wieder relevant für unterschiedliche",
+      "start": 664.24,
+      "duration": 4.32
+    },
+    {
+      "text": "Automationen. Der Current Room, also",
+      "start": 666.16,
+      "duration": 4.44
+    },
+    {
+      "text": "jetzt gerade steht da in der Küche",
+      "start": 668.56,
+      "duration": 4.12
+    },
+    {
+      "text": "Kitchen. Das ist jetzt gerade Englisch,",
+      "start": 670.6,
+      "duration": 4.72
+    },
+    {
+      "text": "weil ich den Standardraumvorschlagsnamen",
+      "start": 672.68,
+      "duration": 5.399
+    },
+    {
+      "text": "in der Dreamy Home App ausgewählt habe.",
+      "start": 675.32,
+      "duration": 4.759
+    },
+    {
+      "text": "Deshalb haben wir hier bei den Raumnamen",
+      "start": 678.079,
+      "duration": 3.521
+    },
+    {
+      "text": "tatsächlich gerade ein Mischmasch. Viele",
+      "start": 680.079,
+      "duration": 3.121
+    },
+    {
+      "text": "Sensoren sind jetzt hier gerade nicht",
+      "start": 681.6,
+      "duration": 3.76
+    },
+    {
+      "text": "verfügbar, denn das Doc kommuniziert",
+      "start": 683.2,
+      "duration": 4.68
+    },
+    {
+      "text": "natürlich nur mit uns, wenn der",
+      "start": 685.36,
+      "duration": 5.56
+    },
+    {
+      "text": "Staubsauger auch an der Station steht.",
+      "start": 687.88,
+      "duration": 5.959
+    },
+    {
+      "text": "Das hat einen kleinen Knackpunkt, denn",
+      "start": 690.92,
+      "duration": 4.8
+    },
+    {
+      "text": "wenn du jetzt, sagen wir mal, du",
+      "start": 693.839,
+      "duration": 4.721
+    },
+    {
+      "text": "möchtest erfassen, wann du denn das",
+      "start": 695.72,
+      "duration": 5.44
+    },
+    {
+      "text": "letzte Mal Wasser in den Wassertank",
+      "start": 698.56,
+      "duration": 4.48
+    },
+    {
+      "text": "gefüllt hast und würdest das jetzt gerne",
+      "start": 701.16,
+      "duration": 3.799
+    },
+    {
+      "text": "hier über die verschiedenen Sensoren,",
+      "start": 703.04,
+      "duration": 5.16
+    },
+    {
+      "text": "die die Dreamy Integration ja liefert,",
+      "start": 704.959,
+      "duration": 4.801
+    },
+    {
+      "text": "äh einmal abfragen, dann funktioniert",
+      "start": 708.2,
+      "duration": 3.56
+    },
+    {
+      "text": "das aber nur, wenn der Staubsauger",
+      "start": 709.76,
+      "duration": 4.28
+    },
+    {
+      "text": "gerade in der Station steht und quasi",
+      "start": 711.76,
+      "duration": 5.56
+    },
+    {
+      "text": "den Sensor auch übermittelt und über",
+      "start": 714.04,
+      "duration": 5.2
+    },
+    {
+      "text": "Wählern dann quasi einmal der",
+      "start": 717.32,
+      "duration": 3.28
+    },
+    {
+      "text": "Schnittstelle mitgibt.",
+      "start": 719.24,
+      "duration": 3.8
+    },
+    {
+      "text": "Das heißt, ähm, du hast hier z.B. ein",
+      "start": 720.6,
+      "duration": 5.56
+    },
+    {
+      "text": "Nachsehen, wenn du jetzt äh das Wasser",
+      "start": 723.04,
+      "duration": 4.56
+    },
+    {
+      "text": "nach der oder während der Reinigung",
+      "start": 726.16,
+      "duration": 3.88
+    },
+    {
+      "text": "jetzt gerade nachfüllen möchtest, diese",
+      "start": 727.6,
+      "duration": 4.28
+    },
+    {
+      "text": "Lücke hättest du müsstest das",
+      "start": 730.04,
+      "duration": 3.56
+    },
+    {
+      "text": "verschmerzen. Hat aber jetzt gerade",
+      "start": 731.88,
+      "duration": 3.519
+    },
+    {
+      "text": "tatsächlich den gnadenlosen Vorteil,",
+      "start": 733.6,
+      "duration": 4.039
+    },
+    {
+      "text": "dieser Wert kommt überhaupt mal an Home",
+      "start": 735.399,
+      "duration": 4.68
+    },
+    {
+      "text": "Assistant, denn das machen nicht alle",
+      "start": 737.639,
+      "duration": 4.481
+    },
+    {
+      "text": "Hersteller tatsächlich. Wie gesagt, ich",
+      "start": 740.079,
+      "duration": 4.2
+    },
+    {
+      "text": "habe hier ein Video für dich. Hier oben",
+      "start": 742.12,
+      "duration": 3.48
+    },
+    {
+      "text": "verlinke ich es dir mal, wo ich",
+      "start": 744.279,
+      "duration": 4.8
+    },
+    {
+      "text": "tatsächlich Fensterkontakte in eine 1500",
+      "start": 745.6,
+      "duration": 7.2
+    },
+    {
+      "text": "€ Saugstation eingebaut habe, weil das",
+      "start": 749.079,
+      "duration": 6.601
+    },
+    {
+      "text": "eben nicht exposed wurde über solch eine",
+      "start": 752.8,
+      "duration": 6.0
+    },
+    {
+      "text": "Schnittstelle. Aber weiter im Programm.",
+      "start": 755.68,
+      "duration": 6.2
+    },
+    {
+      "text": "Wir gucken uns hier mal den Taststatus",
+      "start": 758.8,
+      "duration": 5.32
+    },
+    {
+      "text": "an. Wir haben hier den Status vom Sauger",
+      "start": 761.88,
+      "duration": 5.84
+    },
+    {
+      "text": "generell. Wir haben das Selfwash Base",
+      "start": 764.12,
+      "duration": 5.56
+    },
+    {
+      "text": "Status. Der ist auch wieder Eidel. Aber",
+      "start": 767.72,
+      "duration": 3.799
+    },
+    {
+      "text": "ich würde sagen, ich bring mal eben den",
+      "start": 769.68,
+      "duration": 3.64
+    },
+    {
+      "text": "Staubsauger rüber und dann nehme ich",
+      "start": 771.519,
+      "duration": 3.76
+    },
+    {
+      "text": "dich mal eben auch mit zur Station",
+      "start": 773.32,
+      "duration": 4.959
+    },
+    {
+      "text": "selber.",
+      "start": 775.279,
+      "duration": 3.0
+    },
+    {
+      "text": "So, das steckt da.",
+      "start": 782.0,
+      "duration": 5.76
+    },
+    {
+      "text": "Blicken wir kurz auf die Station selber.",
+      "start": 784.199,
+      "duration": 7.561
+    },
+    {
+      "text": "Wir haben also hier die Station mit der",
+      "start": 787.76,
+      "duration": 6.439
+    },
+    {
+      "text": "mit dem Platz für die Tanks. Das heißt,",
+      "start": 791.76,
+      "duration": 4.759
+    },
+    {
+      "text": "wir haben hier einmal Frischwasser. Ich",
+      "start": 794.199,
+      "duration": 3.76
+    },
+    {
+      "text": "hab das vorhin schon angedeutet, die",
+      "start": 796.519,
+      "duration": 4.641
+    },
+    {
+      "text": "Tanks sind recht groß. Also hier gehen",
+      "start": 797.959,
+      "duration": 5.361
+    },
+    {
+      "text": "meines Erachtens nach so viinh Liter",
+      "start": 801.16,
+      "duration": 7.239
+    },
+    {
+      "text": "rein. Ähm so, dass wir hier",
+      "start": 803.32,
+      "duration": 7.48
+    },
+    {
+      "text": "auf jeden Fall zwei Tanks haben, die",
+      "start": 808.399,
+      "duration": 6.921
+    },
+    {
+      "text": "wirklich wirklich gut Platz bieten. Hier",
+      "start": 810.8,
+      "duration": 7.68
+    },
+    {
+      "text": "unten ist dann noch Platz für den",
+      "start": 815.32,
+      "duration": 6.759
+    },
+    {
+      "text": "Beutel. Der Beutel ist dann quasi hier.",
+      "start": 818.48,
+      "duration": 5.56
+    },
+    {
+      "text": "Hier wird angesogen durch den",
+      "start": 822.079,
+      "duration": 3.32
+    },
+    {
+      "text": "Luftschacht und hier haben wir noch mal",
+      "start": 824.04,
+      "duration": 3.919
+    },
+    {
+      "text": "Reinigungsmittel für den Boden. Erzähle",
+      "start": 825.399,
+      "duration": 4.88
+    },
+    {
+      "text": "ich gleich noch mal was zu. Wir gehen",
+      "start": 827.959,
+      "duration": 3.641
+    },
+    {
+      "text": "jetzt noch mal zurück zum PC und gucken",
+      "start": 830.279,
+      "duration": 2.721
+    },
+    {
+      "text": "noch mal weiter, wie das Ganze jetzt",
+      "start": 831.6,
+      "duration": 4.2
+    },
+    {
+      "text": "auch noch in Home Assistant endet. Er",
+      "start": 833.0,
+      "duration": 5.24
+    },
+    {
+      "text": "steckt. Der Status ist jetzt wieder auf",
+      "start": 835.8,
+      "duration": 5.56
+    },
+    {
+      "text": "Doc zurückgekehrt und wir gucken mal, ob",
+      "start": 838.24,
+      "duration": 5.039
+    },
+    {
+      "text": "der jeweilige Status jetzt wieder da",
+      "start": 841.36,
+      "duration": 3.76
+    },
+    {
+      "text": "ist. Und worauf ich noch im Besonderen",
+      "start": 843.279,
+      "duration": 3.961
+    },
+    {
+      "text": "gerade hinaus wollte, ist nämlich das",
+      "start": 845.12,
+      "duration": 4.719
+    },
+    {
+      "text": "hier. Du siehst nämlich hier, dass der",
+      "start": 847.24,
+      "duration": 4.839
+    },
+    {
+      "text": "Clean Water Tank einmal gerade",
+      "start": 849.839,
+      "duration": 4.201
+    },
+    {
+      "text": "installiert ist. Wenn ich ihn jetzt",
+      "start": 852.079,
+      "duration": 4.401
+    },
+    {
+      "text": "entnehme, während er jetzt gerade in der",
+      "start": 854.04,
+      "duration": 4.56
+    },
+    {
+      "text": "Station steht, dann steht hier eben auch",
+      "start": 856.48,
+      "duration": 4.0
+    },
+    {
+      "text": "uninstalled. Das gleiche gilt natürlich",
+      "start": 858.6,
+      "duration": 4.599
+    },
+    {
+      "text": "auch für das Dirty Water. Der Dustback",
+      "start": 860.48,
+      "duration": 4.719
+    },
+    {
+      "text": "Status ist auch installed. Das heißt,",
+      "start": 863.199,
+      "duration": 3.801
+    },
+    {
+      "text": "wir sind hier tatsächlich bei drei",
+      "start": 865.199,
+      "duration": 3.721
+    },
+    {
+      "text": "Werten, die die Station an sich auch",
+      "start": 867.0,
+      "duration": 4.68
+    },
+    {
+      "text": "schon vermeldet, die dir bei dem",
+      "start": 868.92,
+      "duration": 4.24
+    },
+    {
+      "text": "Tracking von solchen Dingen natürlich",
+      "start": 871.68,
+      "duration": 3.56
+    },
+    {
+      "text": "auch wahnsinnig helfen können. Du kannst",
+      "start": 873.16,
+      "duration": 4.76
+    },
+    {
+      "text": "jetzt hier ein Date Stamp setzen und",
+      "start": 875.24,
+      "duration": 4.8
+    },
+    {
+      "text": "kannst sehen, wie lange denn das Wasser",
+      "start": 877.92,
+      "duration": 3.719
+    },
+    {
+      "text": "da jetzt schon drin steht, kannst dich",
+      "start": 880.04,
+      "duration": 4.56
+    },
+    {
+      "text": "erinnern lassen. M je nachdem, wie alt",
+      "start": 881.639,
+      "duration": 5.64
+    },
+    {
+      "text": "dieses Wasser eben ist. Was ich bei der",
+      "start": 884.6,
+      "duration": 4.479
+    },
+    {
+      "text": "Dreamy Variante des Docs auch noch sehr",
+      "start": 887.279,
+      "duration": 3.041
+    },
+    {
+      "text": "schätze, ist, dass wir hier noch einen",
+      "start": 889.079,
+      "duration": 3.56
+    },
+    {
+      "text": "gesonderten Tank haben für ein",
+      "start": 890.32,
+      "duration": 4.0
+    },
+    {
+      "text": "Zusatzmittel, also ein Reinigungsmittel",
+      "start": 892.639,
+      "duration": 3.721
+    },
+    {
+      "text": "für die Böden. Das ist ein kleiner",
+      "start": 894.32,
+      "duration": 4.0
+    },
+    {
+      "text": "Separater Tank, den ich dir vorhin noch",
+      "start": 896.36,
+      "duration": 3.599
+    },
+    {
+      "text": "schon mal gezeigt habe und auch den",
+      "start": 898.32,
+      "duration": 3.319
+    },
+    {
+      "text": "Status bekommst du. Das heißt, auch da",
+      "start": 899.959,
+      "duration": 3.56
+    },
+    {
+      "text": "könntest du nachracken, wann du denn das",
+      "start": 901.639,
+      "duration": 3.361
+    },
+    {
+      "text": "letzte Mal dieses Reinigungsmittel",
+      "start": 903.519,
+      "duration": 3.601
+    },
+    {
+      "text": "reingesetzt hast. Wenn der Staubsauger",
+      "start": 905.0,
+      "duration": 3.56
+    },
+    {
+      "text": "dann bei dir etwas reinigt, kriegst du",
+      "start": 907.12,
+      "duration": 3.159
+    },
+    {
+      "text": "ja auch ein Gefühl, wie lange denn das",
+      "start": 908.56,
+      "duration": 3.639
+    },
+    {
+      "text": "Wasser hält, das Frischwasser, wie lange",
+      "start": 910.279,
+      "duration": 3.641
+    },
+    {
+      "text": "das hält für deine Wohnung. Das heißt,",
+      "start": 912.199,
+      "duration": 4.2
+    },
+    {
+      "text": "da könntest du dann irgendwann auch mit",
+      "start": 913.92,
+      "duration": 5.64
+    },
+    {
+      "text": "ähm verschiedenen Mietern arbeiten. Ich",
+      "start": 916.399,
+      "duration": 4.761
+    },
+    {
+      "text": "verlinke dir wirklich mal mein Video",
+      "start": 919.56,
+      "duration": 3.24
+    },
+    {
+      "text": "hierzu, denn das ganze habe ich schon",
+      "start": 921.16,
+      "duration": 3.72
+    },
+    {
+      "text": "mal erklärt, auch gerade den Use Case,",
+      "start": 922.8,
+      "duration": 4.0
+    },
+    {
+      "text": "den ich darin gesehen habe. Wie gesagt,",
+      "start": 924.88,
+      "duration": 3.36
+    },
+    {
+      "text": "ist ein anderer Staubsauger, aber",
+      "start": 926.8,
+      "duration": 3.039
+    },
+    {
+      "text": "nichtsdestotrotz der US Case ist das",
+      "start": 928.24,
+      "duration": 3.32
+    },
+    {
+      "text": "gleiche. Ich würde sagen, du kannst dir",
+      "start": 929.839,
+      "duration": 3.721
+    },
+    {
+      "text": "das gerne noch mal im Nachgang angucken,",
+      "start": 931.56,
+      "duration": 5.079
+    },
+    {
+      "text": "denn mit Dreamy wirst du auf jeden Fall",
+      "start": 933.56,
+      "duration": 5.32
+    },
+    {
+      "text": "sehr, sehr viel Spaß haben und",
+      "start": 936.639,
+      "duration": 3.88
+    },
+    {
+      "text": "vielleicht siehst du dann auch, welche",
+      "start": 938.88,
+      "duration": 4.56
+    },
+    {
+      "text": "Automationen im weiteren damit möglich",
+      "start": 940.519,
+      "duration": 5.281
+    },
+    {
+      "text": "sind. Du siehst auch hier, ich habe den",
+      "start": 943.44,
+      "duration": 3.879
+    },
+    {
+      "text": "Staubsauger schon eine Weile. Das heißt,",
+      "start": 945.8,
+      "duration": 3.92
+    },
+    {
+      "text": "hier im letzten Monat hat das erste Mal",
+      "start": 947.319,
+      "duration": 4.96
+    },
+    {
+      "text": "gereinigt. Also ganz normale",
+      "start": 949.72,
+      "duration": 4.119
+    },
+    {
+      "text": "Verbrauchsmaterialien bekommst du",
+      "start": 952.279,
+      "duration": 3.401
+    },
+    {
+      "text": "natürlich auch noch mal. Wir haben jetzt",
+      "start": 953.839,
+      "duration": 5.8
+    },
+    {
+      "text": "hier knapp 1000 m² gereinigt und ähm das",
+      "start": 955.68,
+      "duration": 5.44
+    },
+    {
+      "text": "ist jetzt gerade einer der zwei",
+      "start": 959.639,
+      "duration": 2.601
+    },
+    {
+      "text": "Staubsauger, die sich hier um die",
+      "start": 961.12,
+      "duration": 4.48
+    },
+    {
+      "text": "Wohnung kümmern. Ähm wirklich wirklich",
+      "start": 962.24,
+      "duration": 6.719
+    },
+    {
+      "text": "ein ganzes Brett an Sensoren. Und jetzt",
+      "start": 965.6,
+      "duration": 4.64
+    },
+    {
+      "text": "gucken wir noch mal hier, was wir denn",
+      "start": 968.959,
+      "duration": 4.601
+    },
+    {
+      "text": "noch konfigurieren können. Z.B. hier die",
+      "start": 970.24,
+      "duration": 5.399
+    },
+    {
+      "text": "Namen der jeweiligen Räume und hier",
+      "start": 973.56,
+      "duration": 3.6
+    },
+    {
+      "text": "haben wir wirklich den angekündigten",
+      "start": 975.639,
+      "duration": 3.721
+    },
+    {
+      "text": "Mischmaschamen, weil ich den Standard",
+      "start": 977.16,
+      "duration": 4.32
+    },
+    {
+      "text": "vorgeschlagenen Wert aus der App",
+      "start": 979.36,
+      "duration": 3.599
+    },
+    {
+      "text": "genommen habe. Jetzt ist hier das",
+      "start": 981.48,
+      "duration": 3.32
+    },
+    {
+      "text": "Esszimmer gerade. Die Dining Hall klingt",
+      "start": 982.959,
+      "duration": 4.921
+    },
+    {
+      "text": "ein bisschen halliger als es eigentlich",
+      "start": 984.8,
+      "duration": 4.68
+    },
+    {
+      "text": "ist. Das ist ein kleines normales",
+      "start": 987.88,
+      "duration": 3.56
+    },
+    {
+      "text": "Esszimmer, aber wir sind beim WC.",
+      "start": 989.48,
+      "duration": 3.52
+    },
+    {
+      "text": "Kinderzimmer kannst du die App",
+      "start": 991.44,
+      "duration": 3.759
+    },
+    {
+      "text": "tatsächlich nicht. Bad war dann der",
+      "start": 993.0,
+      "duration": 5.12
+    },
+    {
+      "text": "Bathroom Schlafzimmer. Ich hatte jetzt",
+      "start": 995.199,
+      "duration": 4.841
+    },
+    {
+      "text": "nicht den Eindruck, dass unser",
+      "start": 998.12,
+      "duration": 6.48
+    },
+    {
+      "text": "Schlafzimmer hier das Main Bedroom war.",
+      "start": 1000.04,
+      "duration": 6.88
+    },
+    {
+      "text": "Ähm, der Livivering ist stinkt normales",
+      "start": 1004.6,
+      "duration": 5.919
+    },
+    {
+      "text": "Wohnzimmer und die Kitchen, unsere Küche",
+      "start": 1006.92,
+      "duration": 5.12
+    },
+    {
+      "text": "Hallway klangen auch wieder ein bisschen",
+      "start": 1010.519,
+      "duration": 3.161
+    },
+    {
+      "text": "übertrieben. Wir sind jetzt hier bei",
+      "start": 1012.04,
+      "duration": 4.08
+    },
+    {
+      "text": "einer Diele. Die App wird auch direkt",
+      "start": 1013.68,
+      "duration": 3.56
+    },
+    {
+      "text": "oder die Map wird auch direkt",
+      "start": 1016.12,
+      "duration": 2.92
+    },
+    {
+      "text": "mitgeliefert. Das heißt, hier siehst du",
+      "start": 1017.24,
+      "duration": 3.399
+    },
+    {
+      "text": "meine Wohnung mit den unterschiedlichen",
+      "start": 1019.04,
+      "duration": 3.84
+    },
+    {
+      "text": "Räumen und worüber wir dann gleich auch",
+      "start": 1020.639,
+      "duration": 4.241
+    },
+    {
+      "text": "einmal die Raumreinigung losstoßen",
+      "start": 1022.88,
+      "duration": 3.84
+    },
+    {
+      "text": "können,",
+      "start": 1024.88,
+      "duration": 4.12
+    },
+    {
+      "text": "denn hier siehst du auch die jeweiligen",
+      "start": 1026.72,
+      "duration": 5.599
+    },
+    {
+      "text": "Raumids. Raum 1 ist der Szimmer und hier",
+      "start": 1029.0,
+      "duration": 6.0
+    },
+    {
+      "text": "siehst du auch drin direkt den Kanamen",
+      "start": 1032.319,
+      "duration": 5.801
+    },
+    {
+      "text": "der Räume und das Schöne ist, wir müssen",
+      "start": 1035.0,
+      "duration": 4.4
+    },
+    {
+      "text": "uns da jetzt nicht noch mit einem",
+      "start": 1038.12,
+      "duration": 3.04
+    },
+    {
+      "text": "Service extra die Übersetzung rausholen,",
+      "start": 1039.4,
+      "duration": 3.0
+    },
+    {
+      "text": "sondern können die jetzt hier direkt",
+      "start": 1041.16,
+      "duration": 3.919
+    },
+    {
+      "text": "auch in der Gerätekonfiguration",
+      "start": 1042.4,
+      "duration": 6.08
+    },
+    {
+      "text": "einmal hier ablesen. Die Pad Focus",
+      "start": 1045.079,
+      "duration": 4.681
+    },
+    {
+      "text": "Detection finde ich ein bisschen",
+      "start": 1048.48,
+      "duration": 3.76
+    },
+    {
+      "text": "komisch, dass die hier unavailable ist,",
+      "start": 1049.76,
+      "duration": 5.039
+    },
+    {
+      "text": "denn der Gen 3 unterstützt das. So",
+      "start": 1052.24,
+      "duration": 5.92
+    },
+    {
+      "text": "kannst du z.B. auf der Karte direkt ähm",
+      "start": 1054.799,
+      "duration": 6.401
+    },
+    {
+      "text": "hinterlegen, ob du Näpfe oder Katzenklos",
+      "start": 1058.16,
+      "duration": 5.36
+    },
+    {
+      "text": "oder Hundebetten irgendwo in der Wohnung",
+      "start": 1061.2,
+      "duration": 4.2
+    },
+    {
+      "text": "platziert hast. Kannst die auch auf der",
+      "start": 1063.52,
+      "duration": 4.68
+    },
+    {
+      "text": "Map anpinnen und da wird dann der",
+      "start": 1065.4,
+      "duration": 6.08
+    },
+    {
+      "text": "Staubsauger hingehen und die Reinigungs",
+      "start": 1068.2,
+      "duration": 5.359
+    },
+    {
+      "text": "Intensität ein bisschen erhöhen. Das ist",
+      "start": 1071.48,
+      "duration": 3.48
+    },
+    {
+      "text": "etwas, was ich gerne mal hin und her",
+      "start": 1073.559,
+      "duration": 2.6
+    },
+    {
+      "text": "schalte. Das ist die Collision",
+      "start": 1074.96,
+      "duration": 3.4
+    },
+    {
+      "text": "Avoidance. Wenn ich tatsächlich meine",
+      "start": 1076.159,
+      "duration": 5.4
+    },
+    {
+      "text": "Ruhe haben möchte, dann äh setze ich die",
+      "start": 1078.36,
+      "duration": 5.64
+    },
+    {
+      "text": "einmal auf ein, denn dann fährt der",
+      "start": 1081.559,
+      "duration": 4.6
+    },
+    {
+      "text": "Staubsauger nicht ganz an mich heran und",
+      "start": 1084.0,
+      "duration": 3.64
+    },
+    {
+      "text": "stupst mich quasi die ganze Zeit auf dem",
+      "start": 1086.159,
+      "duration": 4.64
+    },
+    {
+      "text": "Schreibtisch sitzend äh einmal an.",
+      "start": 1087.64,
+      "duration": 5.279
+    },
+    {
+      "text": "Das bringt tatsächlich ein bisschen Ruhe",
+      "start": 1090.799,
+      "duration": 3.481
+    },
+    {
+      "text": "in die Reinigung, vor allen Dingen, wenn",
+      "start": 1092.919,
+      "duration": 2.841
+    },
+    {
+      "text": "man auch noch im gleichen Raum ist wie",
+      "start": 1094.28,
+      "duration": 4.04
+    },
+    {
+      "text": "der Staubsauger. Wir gucken mal eben in",
+      "start": 1095.76,
+      "duration": 5.52
+    },
+    {
+      "text": "die äh Entwickler Tools, nämlich da in",
+      "start": 1098.32,
+      "duration": 5.52
+    },
+    {
+      "text": "die Services, die denn der Dreamy noch",
+      "start": 1101.28,
+      "duration": 4.6
+    },
+    {
+      "text": "so mitbringt. Und zwar hast du jetzt",
+      "start": 1103.84,
+      "duration": 4.199
+    },
+    {
+      "text": "hier und ich wollte darauf nämlich",
+      "start": 1105.88,
+      "duration": 4.799
+    },
+    {
+      "text": "einmal hinaus, das Clean Segment über",
+      "start": 1108.039,
+      "duration": 5.441
+    },
+    {
+      "text": "den Dreamy und wir sagen jetzt einmal",
+      "start": 1110.679,
+      "duration": 7.761
+    },
+    {
+      "text": "hier ähm einmal mit example füllen. Dann",
+      "start": 1113.48,
+      "duration": 6.559
+    },
+    {
+      "text": "haben wir nämlich einmal hier etwas drin",
+      "start": 1118.44,
+      "duration": 4.0
+    },
+    {
+      "text": "stehen und einmal das Target, das ist",
+      "start": 1120.039,
+      "duration": 4.841
+    },
+    {
+      "text": "natürlich der Staubsauger. M du kannst",
+      "start": 1122.44,
+      "duration": 4.96
+    },
+    {
+      "text": "dann hier die Repeats, also die",
+      "start": 1124.88,
+      "duration": 4.6
+    },
+    {
+      "text": "Wiederholungen einmal hinterlegen.",
+      "start": 1127.4,
+      "duration": 4.759
+    },
+    {
+      "text": "Kannst jetzt hier sagen, okay, zweimal",
+      "start": 1129.48,
+      "duration": 5.48
+    },
+    {
+      "text": "sollte jetzt in meinem Fall",
+      "start": 1132.159,
+      "duration": 5.841
+    },
+    {
+      "text": "einmal, was haben wir gesagt?",
+      "start": 1134.96,
+      "duration": 5.12
+    },
+    {
+      "text": "Die ein war das Esszimmer und die zwei",
+      "start": 1138.0,
+      "duration": 3.159
+    },
+    {
+      "text": "konnte ich mir jetzt gerade schon nicht",
+      "start": 1140.08,
+      "duration": 3.24
+    },
+    {
+      "text": "mehr merken, aber jetzt würde der hier",
+      "start": 1141.159,
+      "duration": 4.601
+    },
+    {
+      "text": "zwei Räume einmal reinigen. Du kannst",
+      "start": 1143.32,
+      "duration": 5.52
+    },
+    {
+      "text": "jetzt hier einmal deine mehreren Räume",
+      "start": 1145.76,
+      "duration": 5.64
+    },
+    {
+      "text": "angeben oder eben nur einen. Du kannst",
+      "start": 1148.84,
+      "duration": 5.839
+    },
+    {
+      "text": "hier direkt sagen, wie soll denn ähm wie",
+      "start": 1151.4,
+      "duration": 4.72
+    },
+    {
+      "text": "viel Wasser soll verwendet werden oder",
+      "start": 1154.679,
+      "duration": 5.041
+    },
+    {
+      "text": "wie äh hoch soll denn gesaugt werden.",
+      "start": 1156.12,
+      "duration": 5.6
+    },
+    {
+      "text": "Ist ein ganz nettes Ding. Du kannst",
+      "start": 1159.72,
+      "duration": 3.439
+    },
+    {
+      "text": "diesen Service natürlich auch wieder",
+      "start": 1161.72,
+      "duration": 3.92
+    },
+    {
+      "text": "adaptieren. Ich habe dazu ja auch schon",
+      "start": 1163.159,
+      "duration": 4.481
+    },
+    {
+      "text": "ein Video gemacht, wie ich eine",
+      "start": 1165.64,
+      "duration": 4.76
+    },
+    {
+      "text": "dynamische Raumreinigung gewährleistet",
+      "start": 1167.64,
+      "duration": 4.08
+    },
+    {
+      "text": "habe. Zwar über einen anderen",
+      "start": 1170.4,
+      "duration": 3.159
+    },
+    {
+      "text": "Hersteller, nicht über Dreamy, aber",
+      "start": 1171.72,
+      "duration": 3.56
+    },
+    {
+      "text": "dieses Skript lässt sich im Prinzip auf",
+      "start": 1173.559,
+      "duration": 3.401
+    },
+    {
+      "text": "Dreamy komplett über den Service auch",
+      "start": 1175.28,
+      "duration": 4.12
+    },
+    {
+      "text": "einmal ummünzen. Ich habe ja z.B. in der",
+      "start": 1176.96,
+      "duration": 4.959
+    },
+    {
+      "text": "Küche einen Button, indem ich meine drei",
+      "start": 1179.4,
+      "duration": 4.12
+    },
+    {
+      "text": "Räume auswählen lassen kann und dann",
+      "start": 1181.919,
+      "duration": 3.88
+    },
+    {
+      "text": "eben Staubsauge. Je nachdem welches",
+      "start": 1183.52,
+      "duration": 3.88
+    },
+    {
+      "text": "Szenario jetzt gerade passt. Per",
+      "start": 1185.799,
+      "duration": 3.281
+    },
+    {
+      "text": "Knopfdruck einmal nur Esszimmer, per",
+      "start": 1187.4,
+      "duration": 4.24
+    },
+    {
+      "text": "Knopfdruck Wohnzimmer und Esszimmer oder",
+      "start": 1189.08,
+      "duration": 4.52
+    },
+    {
+      "text": "per Knopfdruck eben die ganze Wohnung",
+      "start": 1191.64,
+      "duration": 4.279
+    },
+    {
+      "text": "einmal losschicken. Ähm, das lässt sich",
+      "start": 1193.6,
+      "duration": 4.319
+    },
+    {
+      "text": "hier über diesen relativ",
+      "start": 1195.919,
+      "duration": 3.801
+    },
+    {
+      "text": "standardisierten Service natürlich auch",
+      "start": 1197.919,
+      "duration": 5.12
+    },
+    {
+      "text": "verwenden. Ähm lässt sich hier auch",
+      "start": 1199.72,
+      "duration": 5.319
+    },
+    {
+      "text": "wieder schön konfigurieren. Du kannst",
+      "start": 1203.039,
+      "duration": 4.361
+    },
+    {
+      "text": "eine Zonenreinigung anstoßen, du kannst",
+      "start": 1205.039,
+      "duration": 5.561
+    },
+    {
+      "text": "eine Spot Cleaning einmal anstoßen.",
+      "start": 1207.4,
+      "duration": 6.519
+    },
+    {
+      "text": "Äh, du kannst äh die temporäre Map",
+      "start": 1210.6,
+      "duration": 6.24
+    },
+    {
+      "text": "einmal wegwerfen lassen. Du kannst zu",
+      "start": 1213.919,
+      "duration": 4.401
+    },
+    {
+      "text": "einem bestimmten Punkt gehen lassen auf",
+      "start": 1216.84,
+      "duration": 3.319
+    },
+    {
+      "text": "den Koordinatenfeld. Du kannst ein",
+      "start": 1218.32,
+      "duration": 4.839
+    },
+    {
+      "text": "Voicepack installieren, ähm verschiedene",
+      "start": 1220.159,
+      "duration": 4.841
+    },
+    {
+      "text": "Segmente zusammenführen, also etwas, was",
+      "start": 1223.159,
+      "duration": 3.76
+    },
+    {
+      "text": "du eigentlich in der App machen würdest.",
+      "start": 1225.0,
+      "duration": 3.919
+    },
+    {
+      "text": "Das heißt, du hast entdeckt in Home",
+      "start": 1226.919,
+      "duration": 4.361
+    },
+    {
+      "text": "Assistant, dass da eine Konfiguration",
+      "start": 1228.919,
+      "duration": 4.201
+    },
+    {
+      "text": "der Räume jetzt nicht richtig stimmt.",
+      "start": 1231.28,
+      "duration": 2.96
+    },
+    {
+      "text": "Das heißt, du kannst jetzt hier sagen,",
+      "start": 1233.12,
+      "duration": 6.08
+    },
+    {
+      "text": "okay, die Map ID ähm und die jeweiligen",
+      "start": 1234.24,
+      "duration": 6.48
+    },
+    {
+      "text": "Räume, die zusammengefasst werden",
+      "start": 1239.2,
+      "duration": 4.76
+    },
+    {
+      "text": "sollen, die gibst da einmal mit und ähm",
+      "start": 1240.72,
+      "duration": 5.04
+    },
+    {
+      "text": "kannst dann darüber quasi auch",
+      "start": 1243.96,
+      "duration": 4.28
+    },
+    {
+      "text": "Management der tatsächlich Map",
+      "start": 1245.76,
+      "duration": 5.2
+    },
+    {
+      "text": "gewährleisten. Tatsächlich alles",
+      "start": 1248.24,
+      "duration": 4.919
+    },
+    {
+      "text": "wirklich gute Funktion, alles sauber",
+      "start": 1250.96,
+      "duration": 5.12
+    },
+    {
+      "text": "dokumentiert, wie gesagt in dem Gitup",
+      "start": 1253.159,
+      "duration": 5.201
+    },
+    {
+      "text": "Repository und du hast jetzt hier",
+      "start": 1256.08,
+      "duration": 5.959
+    },
+    {
+      "text": "wirklich eine ganze ganze Menge ähm",
+      "start": 1258.36,
+      "duration": 5.319
+    },
+    {
+      "text": "Möglichkeiten. Im Umkehrschluss kannst",
+      "start": 1262.039,
+      "duration": 3.721
+    },
+    {
+      "text": "du neben dem Merch auch noch ein Split",
+      "start": 1263.679,
+      "duration": 3.521
+    },
+    {
+      "text": "machen. Das heißt, nicht ein",
+      "start": 1265.76,
+      "duration": 3.76
+    },
+    {
+      "text": "Zusammenfügen von Räumen kannst du",
+      "start": 1267.2,
+      "duration": 3.479
+    },
+    {
+      "text": "machen, sondern eben auch eine",
+      "start": 1269.52,
+      "duration": 3.92
+    },
+    {
+      "text": "Unterteilung von Segmenten.",
+      "start": 1270.679,
+      "duration": 5.24
+    },
+    {
+      "text": "Nicht nicht schlecht, würde ich sagen.",
+      "start": 1273.44,
+      "duration": 4.359
+    },
+    {
+      "text": "Ich würde sagen, zur Vollständigkeit",
+      "start": 1275.919,
+      "duration": 3.321
+    },
+    {
+      "text": "halber gucken wir noch mal eben, dass",
+      "start": 1277.799,
+      "duration": 5.0
+    },
+    {
+      "text": "wir die Map einmal hier ersichtlich",
+      "start": 1279.24,
+      "duration": 6.48
+    },
+    {
+      "text": "anzeigen lassen. So siehst du jetzt hier",
+      "start": 1282.799,
+      "duration": 4.76
+    },
+    {
+      "text": "auch, wo der Staubsauger sich jetzt",
+      "start": 1285.72,
+      "duration": 4.0
+    },
+    {
+      "text": "gerade befindet. Du, es gibt natürlich",
+      "start": 1287.559,
+      "duration": 5.801
+    },
+    {
+      "text": "auch noch die Xiaomi Vacum Card, mit der",
+      "start": 1289.72,
+      "duration": 4.959
+    },
+    {
+      "text": "du auch noch eine Steuerung",
+      "start": 1293.36,
+      "duration": 3.559
+    },
+    {
+      "text": "gewährleisten kannst und quasi auch eine",
+      "start": 1294.679,
+      "duration": 5.161
+    },
+    {
+      "text": "grafische Reinigung anstoßen kannst. ist",
+      "start": 1296.919,
+      "duration": 4.961
+    },
+    {
+      "text": "nicht so ganz mein Ding. Ich habe lieber",
+      "start": 1299.84,
+      "duration": 4.839
+    },
+    {
+      "text": "was haptisches, also sprich Knöpfe, wo",
+      "start": 1301.88,
+      "duration": 4.399
+    },
+    {
+      "text": "ich jetzt wirklich sagen kann, einmal",
+      "start": 1304.679,
+      "duration": 4.161
+    },
+    {
+      "text": "die gesamte Wohnung bzw. einmal",
+      "start": 1306.279,
+      "duration": 4.88
+    },
+    {
+      "text": "bestimmte Segmente und die auch noch",
+      "start": 1308.84,
+      "duration": 4.079
+    },
+    {
+      "text": "dynamisch einmal über eine Array",
+      "start": 1311.159,
+      "duration": 5.041
+    },
+    {
+      "text": "zusammengewürfelt. ist tatsächlich mit",
+      "start": 1312.919,
+      "duration": 6.081
+    },
+    {
+      "text": "der mit der Karte nicht wirklich so mein",
+      "start": 1316.2,
+      "duration": 4.56
+    },
+    {
+      "text": "Ding, aber wenn du möchtest, kannst du",
+      "start": 1319.0,
+      "duration": 4.08
+    },
+    {
+      "text": "natürlich auch noch äh diesen Weg",
+      "start": 1320.76,
+      "duration": 4.84
+    },
+    {
+      "text": "einschlagen. Allerdings wirst das in",
+      "start": 1323.08,
+      "duration": 4.64
+    },
+    {
+      "text": "diesem Video jetzt nicht anfinden. Ich",
+      "start": 1325.6,
+      "duration": 4.16
+    },
+    {
+      "text": "bin einmal damit fertig, dir den Dreamy",
+      "start": 1327.72,
+      "duration": 3.72
+    },
+    {
+      "text": "hier zu zeigen. Ich hoffe, du hast ein",
+      "start": 1329.76,
+      "duration": 3.36
+    },
+    {
+      "text": "Gefühl dafür bekommen, was es zu",
+      "start": 1331.44,
+      "duration": 3.96
+    },
+    {
+      "text": "beachten gilt, bevor du am besten einen",
+      "start": 1333.12,
+      "duration": 5.12
+    },
+    {
+      "text": "Dreamy kaufst, denn da gibt's natürlich",
+      "start": 1335.4,
+      "duration": 4.84
+    },
+    {
+      "text": "immer mal wieder neue Geräte am Markt,",
+      "start": 1338.24,
+      "duration": 3.559
+    },
+    {
+      "text": "die du vielleicht zu Weihnachten",
+      "start": 1340.24,
+      "duration": 3.88
+    },
+    {
+      "text": "bekommst und der Entwickler sie noch",
+      "start": 1341.799,
+      "duration": 4.24
+    },
+    {
+      "text": "nicht unterstützt. Das heißt, hier bist",
+      "start": 1344.12,
+      "duration": 4.64
+    },
+    {
+      "text": "du wirklich einmal am besten dran, wenn",
+      "start": 1346.039,
+      "duration": 4.561
+    },
+    {
+      "text": "du kurz mal in Gitub schaust, ob die",
+      "start": 1348.76,
+      "duration": 3.72
+    },
+    {
+      "text": "Geräte denn unterstützt werden. Ich kann",
+      "start": 1350.6,
+      "duration": 3.48
+    },
+    {
+      "text": "diesen Punkt tatsächlich nicht oft genug",
+      "start": 1352.48,
+      "duration": 3.6
+    },
+    {
+      "text": "wiederholen, denn ich bin der",
+      "start": 1354.08,
+      "duration": 3.959
+    },
+    {
+      "text": "Leidtragende z.B. vor diesem Video",
+      "start": 1356.08,
+      "duration": 3.76
+    },
+    {
+      "text": "gewesen. Ich musste jetzt drei Wochen",
+      "start": 1358.039,
+      "duration": 4.201
+    },
+    {
+      "text": "warten, bis ich dieses Video anfangen",
+      "start": 1359.84,
+      "duration": 3.76
+    },
+    {
+      "text": "konnte, denn der Staubsauger wurde",
+      "start": 1362.24,
+      "duration": 2.96
+    },
+    {
+      "text": "einfach nicht supportet. Wenn ich noch",
+      "start": 1363.6,
+      "duration": 3.88
+    },
+    {
+      "text": "mehr zur Hardware interessiert, lass es",
+      "start": 1365.2,
+      "duration": 5.079
+    },
+    {
+      "text": "gerne in den Kommentaren einmal krachen.",
+      "start": 1367.48,
+      "duration": 4.92
+    },
+    {
+      "text": "Aber wenn du mehr rund um diese Themen",
+      "start": 1370.279,
+      "duration": 3.561
+    },
+    {
+      "text": "sehen möchtest, folg mir gerne auf",
+      "start": 1372.4,
+      "duration": 3.759
+    },
+    {
+      "text": "Instagram oder auf TikTok. Da werfe ich",
+      "start": 1373.84,
+      "duration": 3.719
+    },
+    {
+      "text": "noch mal ein paar Informationen gerne",
+      "start": 1376.159,
+      "duration": 3.601
+    },
+    {
+      "text": "auch in Kurzvideos rein, falls du sie",
+      "start": 1377.559,
+      "duration": 4.161
+    },
+    {
+      "text": "nicht hier entdecken solltest. Und",
+      "start": 1379.76,
+      "duration": 3.48
+    },
+    {
+      "text": "ansonsten würde ich sagen, vielen,",
+      "start": 1381.72,
+      "duration": 4.64
+    },
+    {
+      "text": "vielen Dank fürs Zuschauen und das wird",
+      "start": 1383.24,
+      "duration": 5.439
+    },
+    {
+      "text": "dies letzte Video in diesem Jahr gewesen",
+      "start": 1386.36,
+      "duration": 4.72
+    },
+    {
+      "text": "sein. Also würde ich dir einmal schöne",
+      "start": 1388.679,
+      "duration": 4.081
+    },
+    {
+      "text": "schöne Feiertage wünschen und einen",
+      "start": 1391.08,
+      "duration": 4.16
+    },
+    {
+      "text": "guten Rutsch und bis dahin auch wir",
+      "start": 1392.76,
+      "duration": 5.039
+    },
+    {
+      "text": "sehen uns im nächsten Jahr. Bis dahin de",
+      "start": 1395.24,
+      "duration": 4.679
+    },
+    {
+      "text": "Flo.",
+      "start": 1397.799,
+      "duration": 2.12
+    }
+  ]
+}

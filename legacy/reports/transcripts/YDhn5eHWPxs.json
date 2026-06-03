@@ -1,0 +1,4446 @@
+{
+  "video_id": "YDhn5eHWPxs",
+  "title": "Building a Mobile Network Rack with UniFi 1/2 | Hardware Installation",
+  "url": "https://www.youtube.com/watch?v=YDhn5eHWPxs",
+  "upload_date": null,
+  "duration": 1501.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hier seht ihr mein neues mobiles Unify",
+      "start": 0.04,
+      "duration": 3.839
+    },
+    {
+      "text": "Rag. Das habe ich mir gebaut, um",
+      "start": 2.48,
+      "duration": 3.16
+    },
+    {
+      "text": "unterwegs entsprechend WLAN und",
+      "start": 3.879,
+      "duration": 3.721
+    },
+    {
+      "text": "natürlich auch Internet zu haben, wie",
+      "start": 5.64,
+      "duration": 4.039
+    },
+    {
+      "text": "man das baut und welche Komponenten für",
+      "start": 7.6,
+      "duration": 3.6
+    },
+    {
+      "text": "so ein mobiles Re benötigt werden und",
+      "start": 9.679,
+      "duration": 2.721
+    },
+    {
+      "text": "welche Funktionen es gibt. Genau, das",
+      "start": 11.2,
+      "duration": 3.19
+    },
+    {
+      "text": "schauen wir uns an in diesem Video.",
+      "start": 12.4,
+      "duration": 7.589
+    },
+    {
+      "text": "[Musik]",
+      "start": 14.39,
+      "duration": 5.599
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 20.16,
+      "duration": 2.56
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 21.56,
+      "duration": 2.799
+    },
+    {
+      "text": "eingeschaltet hast. Wir schauen uns",
+      "start": 22.72,
+      "duration": 3.52
+    },
+    {
+      "text": "heute was zum Thema Uni an. Genauer",
+      "start": 24.359,
+      "duration": 3.521
+    },
+    {
+      "text": "gesagt zu diesem mobilen Reck. Das",
+      "start": 26.24,
+      "duration": 2.84
+    },
+    {
+      "text": "werden wir heute in diesem Video",
+      "start": 27.88,
+      "duration": 2.84
+    },
+    {
+      "text": "zusammenbauen und vielleicht fragt ihr",
+      "start": 29.08,
+      "duration": 2.96
+    },
+    {
+      "text": "euch jetzt: \"Ja, Jan, wofür brauchst du",
+      "start": 30.72,
+      "duration": 3.08
+    },
+    {
+      "text": "denn jetzt noch ein Gateway und noch",
+      "start": 32.04,
+      "duration": 3.28
+    },
+    {
+      "text": "noch so ein Rew, was du mitnehmen",
+      "start": 33.8,
+      "duration": 2.439
+    },
+    {
+      "text": "kannst?\" Das ist eigentlich ganz",
+      "start": 35.32,
+      "duration": 2.44
+    },
+    {
+      "text": "einfach, das ist für den US Case, weil",
+      "start": 36.239,
+      "duration": 3.16
+    },
+    {
+      "text": "wir einen zweiten Kanal, einen zweiten",
+      "start": 37.76,
+      "duration": 3.0
+    },
+    {
+      "text": "YouTube-Kanal haben. Den haben wir auch",
+      "start": 39.399,
+      "duration": 2.64
+    },
+    {
+      "text": "schon länger als diesen Kanal und das",
+      "start": 40.76,
+      "duration": 3.16
+    },
+    {
+      "text": "ist Stage 223. Das ist ein Online",
+      "start": 42.039,
+      "duration": 3.481
+    },
+    {
+      "text": "Magazin für Veranstaltungstechnik und",
+      "start": 43.92,
+      "duration": 2.92
+    },
+    {
+      "text": "mit diesem Online Magazin sind wir",
+      "start": 45.52,
+      "duration": 3.12
+    },
+    {
+      "text": "natürlich auf diversen Messen in",
+      "start": 46.84,
+      "duration": 3.64
+    },
+    {
+      "text": "Deutschland und Europa unterwegs und da",
+      "start": 48.64,
+      "duration": 3.12
+    },
+    {
+      "text": "ist es meistens so, dass wir von der",
+      "start": 50.48,
+      "duration": 2.759
+    },
+    {
+      "text": "Messe öfters auch ein Büro gestellt",
+      "start": 51.76,
+      "duration": 2.88
+    },
+    {
+      "text": "bekommen, wo wir dann Videos schneiden",
+      "start": 53.239,
+      "duration": 2.561
+    },
+    {
+      "text": "können, wo wir entsprechend unser",
+      "start": 54.64,
+      "duration": 3.36
+    },
+    {
+      "text": "Equipment lagen lagern können etc. etc.",
+      "start": 55.8,
+      "duration": 3.439
+    },
+    {
+      "text": "Und da war es immer so in der",
+      "start": 58.0,
+      "duration": 2.48
+    },
+    {
+      "text": "Vergangenheit, dass wir da immer einen",
+      "start": 59.239,
+      "duration": 3.201
+    },
+    {
+      "text": "LTE Router mit hatten, einen Switch mit",
+      "start": 60.48,
+      "duration": 3.679
+    },
+    {
+      "text": "hatten. Das lag irgendwie alles immer so",
+      "start": 62.44,
+      "duration": 2.92
+    },
+    {
+      "text": "lose in Boxen. Dann haben wir es",
+      "start": 64.159,
+      "duration": 2.441
+    },
+    {
+      "text": "irgendwie vor Ort aufgebaut, das war",
+      "start": 65.36,
+      "duration": 2.48
+    },
+    {
+      "text": "immer voll der Krampf und da habe ich",
+      "start": 66.6,
+      "duration": 2.839
+    },
+    {
+      "text": "mir gedacht, okay, da kann man mit Unify",
+      "start": 67.84,
+      "duration": 2.8
+    },
+    {
+      "text": "auch mal ein bisschen was schöneres",
+      "start": 69.439,
+      "duration": 2.281
+    },
+    {
+      "text": "bauen und habe dann mich entschlossen,",
+      "start": 70.64,
+      "duration": 3.08
+    },
+    {
+      "text": "dieses Case zu design und das werden wir",
+      "start": 71.72,
+      "duration": 3.039
+    },
+    {
+      "text": "jetzt in diesem Video mal so ein",
+      "start": 73.72,
+      "duration": 2.8
+    },
+    {
+      "text": "bisschen zusammenbauen. In diesem Video",
+      "start": 74.759,
+      "duration": 3.121
+    },
+    {
+      "text": "geht's primär erstmal nur um den",
+      "start": 76.52,
+      "duration": 2.639
+    },
+    {
+      "text": "Hardware Teilen, also es sind zwei",
+      "start": 77.88,
+      "duration": 2.76
+    },
+    {
+      "text": "Teiler. Das zweite Video wird sich dann",
+      "start": 79.159,
+      "duration": 3.241
+    },
+    {
+      "text": "um das Thema Konfiguration und Software",
+      "start": 80.64,
+      "duration": 2.88
+    },
+    {
+      "text": "drehen, wo wir dann zusammen alles",
+      "start": 82.4,
+      "duration": 2.6
+    },
+    {
+      "text": "konfigurieren werden und es einrichten",
+      "start": 83.52,
+      "duration": 2.68
+    },
+    {
+      "text": "werden, s dass ihr schon bisschen wisst,",
+      "start": 85.0,
+      "duration": 2.28
+    },
+    {
+      "text": "wie das Ganze hier abläuft.",
+      "start": 86.2,
+      "duration": 2.44
+    },
+    {
+      "text": "Grundsätzlich ist es auch so, falls ihr",
+      "start": 87.28,
+      "duration": 3.0
+    },
+    {
+      "text": "irgendwie Fragen zu den einzelnen Teilen",
+      "start": 88.64,
+      "duration": 2.68
+    },
+    {
+      "text": "habt, checkt gerne schon mal die",
+      "start": 90.28,
+      "duration": 2.24
+    },
+    {
+      "text": "Videobeschreibung ab. Da habe ich eine",
+      "start": 91.32,
+      "duration": 3.2
+    },
+    {
+      "text": "Liste von Thoman und Amazon eingefügt,",
+      "start": 92.52,
+      "duration": 3.279
+    },
+    {
+      "text": "wo dann wirklich alle Teile drin sind,",
+      "start": 94.52,
+      "duration": 2.72
+    },
+    {
+      "text": "die ich jetzt in diesem Video verbaue.",
+      "start": 95.799,
+      "duration": 2.64
+    },
+    {
+      "text": "Und ich würde sagen, wir legen los und",
+      "start": 97.24,
+      "duration": 2.559
+    },
+    {
+      "text": "starten rein. Hier seht ihr jetzt einmal",
+      "start": 98.439,
+      "duration": 3.04
+    },
+    {
+      "text": "eine Übersicht von allen Teilen, die ich",
+      "start": 99.799,
+      "duration": 3.28
+    },
+    {
+      "text": "jetzt gleich verbauen werde. Und ich",
+      "start": 101.479,
+      "duration": 2.561
+    },
+    {
+      "text": "will euch einmal einen ganz kurzen",
+      "start": 103.079,
+      "duration": 2.0
+    },
+    {
+      "text": "Überblick geben, was wir denn hier",
+      "start": 104.04,
+      "duration": 2.32
+    },
+    {
+      "text": "eigentlich für Teile haben, wo ich die",
+      "start": 105.079,
+      "duration": 2.801
+    },
+    {
+      "text": "Sachen herhabe. Grundsätzlich ist so,",
+      "start": 106.36,
+      "duration": 3.24
+    },
+    {
+      "text": "dass ich die Sachen bei Amazon und bei",
+      "start": 107.88,
+      "duration": 3.919
+    },
+    {
+      "text": "Thoman gekauft habe. Ähm und da gibt's",
+      "start": 109.6,
+      "duration": 3.199
+    },
+    {
+      "text": "dann entsprechende Listen in der",
+      "start": 111.799,
+      "duration": 2.161
+    },
+    {
+      "text": "Videobeschreibung, wo ihr euch den die",
+      "start": 112.799,
+      "duration": 3.201
+    },
+    {
+      "text": "ganzen einzelnen Teile auch quasi kaufen",
+      "start": 113.96,
+      "duration": 3.159
+    },
+    {
+      "text": "könnt, wenn ihr das möchtet oder wenn",
+      "start": 116.0,
+      "duration": 2.439
+    },
+    {
+      "text": "ihr sagt: \"Hey, ist ja eine coole Idee\"",
+      "start": 117.119,
+      "duration": 3.04
+    },
+    {
+      "text": "mit diversen Sachen, dann kann man das",
+      "start": 118.439,
+      "duration": 3.241
+    },
+    {
+      "text": "da auf jeden Fall sich einmal anschauen",
+      "start": 120.159,
+      "duration": 2.56
+    },
+    {
+      "text": "und einmal angucken. Und ich würde",
+      "start": 121.68,
+      "duration": 2.28
+    },
+    {
+      "text": "sagen, wir starten mal und schauen uns",
+      "start": 122.719,
+      "duration": 2.641
+    },
+    {
+      "text": "mal die einzelnen Komponenten an.",
+      "start": 123.96,
+      "duration": 2.759
+    },
+    {
+      "text": "Zunächst ein haben wir hier ganz links",
+      "start": 125.36,
+      "duration": 4.599
+    },
+    {
+      "text": "das Herzstück, das Re, das ist ein 6he",
+      "start": 126.719,
+      "duration": 5.321
+    },
+    {
+      "text": "hohes Reck. Ich habe mir das auch mit",
+      "start": 129.959,
+      "duration": 3.36
+    },
+    {
+      "text": "mit Edding mal einmal eingezeichnet,",
+      "start": 132.04,
+      "duration": 2.559
+    },
+    {
+      "text": "damit die Höhneinheiten dann da auch",
+      "start": 133.319,
+      "duration": 3.56
+    },
+    {
+      "text": "sauber markiert sind. Ähm ganz klassches",
+      "start": 134.599,
+      "duration": 4.441
+    },
+    {
+      "text": "ist das 10 Zoll und ursprünglich ist",
+      "start": 136.879,
+      "duration": 3.201
+    },
+    {
+      "text": "dieses Reich in der",
+      "start": 139.04,
+      "duration": 2.96
+    },
+    {
+      "text": "Veranstaltungstechnik verortet, wo man",
+      "start": 140.08,
+      "duration": 3.879
+    },
+    {
+      "text": "letztendlich dann Mikrofon Empfänger",
+      "start": 142.0,
+      "duration": 4.239
+    },
+    {
+      "text": "reinbauen kann, weil die auch 9,5 Zoll",
+      "start": 143.959,
+      "duration": 3.881
+    },
+    {
+      "text": "haben, sodass man da das sauber",
+      "start": 146.239,
+      "duration": 3.441
+    },
+    {
+      "text": "reinbauen kann. Äh das ist wie gesagt",
+      "start": 147.84,
+      "duration": 3.32
+    },
+    {
+      "text": "hier ganz kompakt. Was man auch bei",
+      "start": 149.68,
+      "duration": 3.04
+    },
+    {
+      "text": "Thoman bekommen kann, sind diese",
+      "start": 151.16,
+      "duration": 3.56
+    },
+    {
+      "text": "passenden Reckwannen, wo ich dann",
+      "start": 152.72,
+      "duration": 3.799
+    },
+    {
+      "text": "diverse Sachen reinbauen kann. Da werden",
+      "start": 154.72,
+      "duration": 3.519
+    },
+    {
+      "text": "das werden wir nutzen für den LT Router",
+      "start": 156.519,
+      "duration": 3.921
+    },
+    {
+      "text": "und fürs Gateway. Zusätzlich gibt's dazu",
+      "start": 158.239,
+      "duration": 4.36
+    },
+    {
+      "text": "auch noch hier so kleine Blenden, die",
+      "start": 160.44,
+      "duration": 3.68
+    },
+    {
+      "text": "man da letztendlich vormachen kann. Und",
+      "start": 162.599,
+      "duration": 3.0
+    },
+    {
+      "text": "apropos Blenden, wir brauchen natürlich",
+      "start": 164.12,
+      "duration": 2.8
+    },
+    {
+      "text": "auch noch die ganzen Anschlüsse, die wir",
+      "start": 165.599,
+      "duration": 2.841
+    },
+    {
+      "text": "irgendwie vom Reck nach außen führen",
+      "start": 166.92,
+      "duration": 3.36
+    },
+    {
+      "text": "wollen. Und dafür gibt's hier diese",
+      "start": 168.44,
+      "duration": 4.24
+    },
+    {
+      "text": "tollen Lochblenden sozusagen. Das coole",
+      "start": 170.28,
+      "duration": 3.679
+    },
+    {
+      "text": "hierbei ist, die sind letztendlich",
+      "start": 172.68,
+      "duration": 2.88
+    },
+    {
+      "text": "genormt. Das heißt, es gibt da quasi,",
+      "start": 173.959,
+      "duration": 2.601
+    },
+    {
+      "text": "man kann sich da aussuchen, welchen",
+      "start": 175.56,
+      "duration": 2.36
+    },
+    {
+      "text": "Hersteller man da haben will. In dem",
+      "start": 176.56,
+      "duration": 2.8
+    },
+    {
+      "text": "Fall habe ich jetzt hier mich für",
+      "start": 177.92,
+      "duration": 3.239
+    },
+    {
+      "text": "Neutrickbuchsen entschieden. Das coole",
+      "start": 179.36,
+      "duration": 3.4
+    },
+    {
+      "text": "ist bei diesen Neutrickbuchsen, das sind",
+      "start": 181.159,
+      "duration": 4.521
+    },
+    {
+      "text": "einfach ganz normale AJ45 Ports und äh",
+      "start": 182.76,
+      "duration": 3.96
+    },
+    {
+      "text": "ich brauche hier eigentlich gar nicht",
+      "start": 185.68,
+      "duration": 3.559
+    },
+    {
+      "text": "viel äh groß rumlöten, sondern habe auf",
+      "start": 186.72,
+      "duration": 3.76
+    },
+    {
+      "text": "der Rückseite einfach nur ein normalen",
+      "start": 189.239,
+      "duration": 2.961
+    },
+    {
+      "text": "Anschluss. Das heißt, in im Case kann",
+      "start": 190.48,
+      "duration": 3.759
+    },
+    {
+      "text": "ich die ganz normal mit Patchkabel hin",
+      "start": 192.2,
+      "duration": 3.64
+    },
+    {
+      "text": "und her führen und außen habe ich sauber",
+      "start": 194.239,
+      "duration": 2.92
+    },
+    {
+      "text": "eine Buchse, wo ich dann letztendlich",
+      "start": 195.84,
+      "duration": 3.2
+    },
+    {
+      "text": "meine Sachen temporär anstecken kann.",
+      "start": 197.159,
+      "duration": 3.561
+    },
+    {
+      "text": "Davon haben wir insgesamt sechs Stück an",
+      "start": 199.04,
+      "duration": 3.44
+    },
+    {
+      "text": "der Zahl. Zusätzlich habe ich hier auch",
+      "start": 200.72,
+      "duration": 4.12
+    },
+    {
+      "text": "noch einen Glasfaser Anstoß mitgedacht.",
+      "start": 202.48,
+      "duration": 3.72
+    },
+    {
+      "text": "Äh, wenn man irgendwann mal vielleicht",
+      "start": 204.84,
+      "duration": 3.479
+    },
+    {
+      "text": "ein Gateway kauft, was SFP Module hat",
+      "start": 206.2,
+      "duration": 3.72
+    },
+    {
+      "text": "oder was auch einen Glasfaseranschuss",
+      "start": 208.319,
+      "duration": 2.761
+    },
+    {
+      "text": "hat, dann könnte man das hier auch",
+      "start": 209.92,
+      "duration": 2.28
+    },
+    {
+      "text": "sauber mit rausführen. Ich habe mir",
+      "start": 211.08,
+      "duration": 2.4
+    },
+    {
+      "text": "gedacht, ich bau das schon direkt mit",
+      "start": 212.2,
+      "duration": 2.64
+    },
+    {
+      "text": "ein, weil dann ist man da auf jeden Fall",
+      "start": 213.48,
+      "duration": 2.88
+    },
+    {
+      "text": "für die Zukunft gewacknet. Dann haben",
+      "start": 214.84,
+      "duration": 3.479
+    },
+    {
+      "text": "wir passend auch noch dazu für die",
+      "start": 216.36,
+      "duration": 3.28
+    },
+    {
+      "text": "Sachen, die jetzt keine für Löcher, die",
+      "start": 218.319,
+      "duration": 3.761
+    },
+    {
+      "text": "jetzt keine ähm Blende oder keine keine",
+      "start": 219.64,
+      "duration": 4.159
+    },
+    {
+      "text": "keinen Anschluss bekommen, diese Blende,",
+      "start": 222.08,
+      "duration": 3.92
+    },
+    {
+      "text": "da kann ich letztendlich dann auch das",
+      "start": 223.799,
+      "duration": 3.481
+    },
+    {
+      "text": "noch nutzen, wenn ich da zukünftig noch",
+      "start": 226.0,
+      "duration": 2.519
+    },
+    {
+      "text": "was reinschrauben will. Ich brauche",
+      "start": 227.28,
+      "duration": 3.319
+    },
+    {
+      "text": "diese Blenden, aber um letztendlich auch",
+      "start": 228.519,
+      "duration": 4.041
+    },
+    {
+      "text": "das LTE nach draußen zu führen, damit",
+      "start": 230.599,
+      "duration": 3.56
+    },
+    {
+      "text": "die Antennen von dem LTE Router auch",
+      "start": 232.56,
+      "duration": 3.36
+    },
+    {
+      "text": "sauber verbaut sind. Das zeige ich euch",
+      "start": 234.159,
+      "duration": 3.121
+    },
+    {
+      "text": "aber auch natürlich ganz noch mal",
+      "start": 235.92,
+      "duration": 2.959
+    },
+    {
+      "text": "später. Ähm, dann haben wir hier auf der",
+      "start": 237.28,
+      "duration": 3.36
+    },
+    {
+      "text": "linken Seite noch ganz viele Schrauben.",
+      "start": 238.879,
+      "duration": 3.321
+    },
+    {
+      "text": "Einmal die Schrauben für die Blenden",
+      "start": 240.64,
+      "duration": 3.08
+    },
+    {
+      "text": "natürlich und einmal die Schrauben fürs",
+      "start": 242.2,
+      "duration": 2.8
+    },
+    {
+      "text": "Reck. Ihr seht hier an der Seite haben",
+      "start": 243.72,
+      "duration": 2.599
+    },
+    {
+      "text": "wir immer schon Muttern drin. Die sind",
+      "start": 245.0,
+      "duration": 3.0
+    },
+    {
+      "text": "natürlich beim Lieferumfang von dem Reck",
+      "start": 246.319,
+      "duration": 3.161
+    },
+    {
+      "text": "mit dabei. Das heißt, das müsst ihr",
+      "start": 248.0,
+      "duration": 3.04
+    },
+    {
+      "text": "schon mal nicht extra kaufen. Dann geht",
+      "start": 249.48,
+      "duration": 2.64
+    },
+    {
+      "text": "es hier unten weiter. Wir haben hier",
+      "start": 251.04,
+      "duration": 2.279
+    },
+    {
+      "text": "noch so ein bisschen Schaumstoff. ist",
+      "start": 252.12,
+      "duration": 2.52
+    },
+    {
+      "text": "aus der Veranstaltungstechnik, sodass",
+      "start": 253.319,
+      "duration": 3.04
+    },
+    {
+      "text": "man wirklich hier auch sauber Sachen,",
+      "start": 254.64,
+      "duration": 3.68
+    },
+    {
+      "text": "ich sag mal, aus äh rausmachen kann. Man",
+      "start": 256.359,
+      "duration": 3.481
+    },
+    {
+      "text": "kann das so auseinander machen und man",
+      "start": 258.32,
+      "duration": 2.879
+    },
+    {
+      "text": "sieht ja hier auch schon dieses Muster,",
+      "start": 259.84,
+      "duration": 2.119
+    },
+    {
+      "text": "das ist dann so ein bisschen so ein",
+      "start": 261.199,
+      "duration": 2.161
+    },
+    {
+      "text": "Rastermuster, was man sich dann zurecht",
+      "start": 261.959,
+      "duration": 2.721
+    },
+    {
+      "text": "bauen kann für die einzelnen",
+      "start": 263.36,
+      "duration": 2.6
+    },
+    {
+      "text": "Komponenten. Das zeige ich euch später",
+      "start": 264.68,
+      "duration": 2.519
+    },
+    {
+      "text": "auch noch mal. Und wir haben hier hinten",
+      "start": 265.96,
+      "duration": 3.519
+    },
+    {
+      "text": "in der Mitte noch unseren TP-Link LTE",
+      "start": 267.199,
+      "duration": 3.641
+    },
+    {
+      "text": "Router, der dann letztendlich fürs",
+      "start": 269.479,
+      "duration": 3.361
+    },
+    {
+      "text": "Internet zuständig ist und da hinten",
+      "start": 270.84,
+      "duration": 4.12
+    },
+    {
+      "text": "sind dann letztendlich die zwei äh LTE",
+      "start": 272.84,
+      "duration": 3.6
+    },
+    {
+      "text": "Antennen dran und die führen wir dann",
+      "start": 274.96,
+      "duration": 3.16
+    },
+    {
+      "text": "letztendlich mit diesen zwei Kabeln hier",
+      "start": 276.44,
+      "duration": 3.36
+    },
+    {
+      "text": "nach draußen. Das ist auch so ein SMB",
+      "start": 278.12,
+      "duration": 2.84
+    },
+    {
+      "text": "Anschluss, den wir dann gleich da",
+      "start": 279.8,
+      "duration": 2.6
+    },
+    {
+      "text": "verschrauben werden. Und wie gesagt, wir",
+      "start": 280.96,
+      "duration": 3.799
+    },
+    {
+      "text": "haben hier äh fürs Glasfaser auch schon",
+      "start": 282.4,
+      "duration": 4.56
+    },
+    {
+      "text": "ein LC Kabel entsprechend am Start und",
+      "start": 284.759,
+      "duration": 4.681
+    },
+    {
+      "text": "zwei 10G SFP Module. So, dass wenn wir",
+      "start": 286.96,
+      "duration": 4.6
+    },
+    {
+      "text": "dann wie gesagt zukünftig dann mal ein",
+      "start": 289.44,
+      "duration": 3.8
+    },
+    {
+      "text": "Gateway reinbauen, was vielleicht 10G",
+      "start": 291.56,
+      "duration": 3.24
+    },
+    {
+      "text": "hat, mit SFP können wir das natürlich",
+      "start": 293.24,
+      "duration": 3.28
+    },
+    {
+      "text": "dann hier auch sauber rausführen. Dann",
+      "start": 294.8,
+      "duration": 3.679
+    },
+    {
+      "text": "haben wir unten noch Patchkabel, sechs",
+      "start": 296.52,
+      "duration": 3.519
+    },
+    {
+      "text": "Stück an der Zahl, damit wir dann im",
+      "start": 298.479,
+      "duration": 3.321
+    },
+    {
+      "text": "Case die Verkabelung auch sauber",
+      "start": 300.039,
+      "duration": 3.561
+    },
+    {
+      "text": "hinbekommen bzw. das sauber nach draußen",
+      "start": 301.8,
+      "duration": 3.36
+    },
+    {
+      "text": "führen können. Und hier passen auch so",
+      "start": 303.6,
+      "duration": 3.12
+    },
+    {
+      "text": "ein Kabelklett. Das ist eigentlich auch",
+      "start": 305.16,
+      "duration": 2.64
+    },
+    {
+      "text": "ganz praktisch, um die Kabel ein",
+      "start": 306.72,
+      "duration": 2.24
+    },
+    {
+      "text": "bisschen schön zu machen. Genau. Und",
+      "start": 307.8,
+      "duration": 2.48
+    },
+    {
+      "text": "hier hinter haben wir noch einen",
+      "start": 308.96,
+      "duration": 3.28
+    },
+    {
+      "text": "klassischen ganz ganz klassische",
+      "start": 310.28,
+      "duration": 3.639
+    },
+    {
+      "text": "Steckdose. Die kann ich halt nutzen, um",
+      "start": 312.24,
+      "duration": 3.08
+    },
+    {
+      "text": "halt dann meine ganzen Geräte mit Strom",
+      "start": 313.919,
+      "duration": 3.0
+    },
+    {
+      "text": "zu versorgen. Einzige Problem hierbei",
+      "start": 315.32,
+      "duration": 4.28
+    },
+    {
+      "text": "ist, dass das nicht ganz gepasst hat von",
+      "start": 316.919,
+      "duration": 4.881
+    },
+    {
+      "text": "der Breite her, weil lustigerweise steht",
+      "start": 319.6,
+      "duration": 5.159
+    },
+    {
+      "text": "zwar überall 9,5 Zoll und hier ist",
+      "start": 321.8,
+      "duration": 4.839
+    },
+    {
+      "text": "irgendwie ein anderes 9,5 Zoll. Also,",
+      "start": 324.759,
+      "duration": 3.321
+    },
+    {
+      "text": "die sind daavon der Abmessung irgendwie",
+      "start": 326.639,
+      "duration": 2.56
+    },
+    {
+      "text": "ein bisschen anders, so dass ich mir ein",
+      "start": 328.08,
+      "duration": 2.92
+    },
+    {
+      "text": "bisschen mit dem Holz tricksen musste.",
+      "start": 329.199,
+      "duration": 3.241
+    },
+    {
+      "text": "Ihr könnt aber theoretisch auch einfach",
+      "start": 331.0,
+      "duration": 3.68
+    },
+    {
+      "text": "euch mit dem 3D Ducker das äh die den",
+      "start": 332.44,
+      "duration": 3.92
+    },
+    {
+      "text": "Winkel letztendlich selber drucken und",
+      "start": 334.68,
+      "duration": 2.92
+    },
+    {
+      "text": "den bisschen verlängern. Ich habe es",
+      "start": 336.36,
+      "duration": 2.16
+    },
+    {
+      "text": "jetzt hier einfach mit einem ganz",
+      "start": 337.6,
+      "duration": 2.4
+    },
+    {
+      "text": "klassischen Holzstück einmal verlängert",
+      "start": 338.52,
+      "duration": 2.92
+    },
+    {
+      "text": "und das da entsprechend festgeklebt.",
+      "start": 340.0,
+      "duration": 2.72
+    },
+    {
+      "text": "Also das hält auf jeden Fall. Dann",
+      "start": 341.44,
+      "duration": 2.4
+    },
+    {
+      "text": "kommen wir hinten noch in die Unify",
+      "start": 342.72,
+      "duration": 2.36
+    },
+    {
+      "text": "Ecke. Was kommen da für Unify",
+      "start": 343.84,
+      "duration": 2.479
+    },
+    {
+      "text": "Komponenten rein? Zunächst einmal haben",
+      "start": 345.08,
+      "duration": 3.44
+    },
+    {
+      "text": "wir hier ein Cloud Gateway Max, was wir",
+      "start": 346.319,
+      "duration": 3.761
+    },
+    {
+      "text": "dann da reinbauen werden, was dann",
+      "start": 348.52,
+      "duration": 3.2
+    },
+    {
+      "text": "letztendlich die ganze Verwaltung vom",
+      "start": 350.08,
+      "duration": 3.64
+    },
+    {
+      "text": "WLAN übernimmt. Dann haben wir hier zum",
+      "start": 351.72,
+      "duration": 3.759
+    },
+    {
+      "text": "WLAN auch noch einen klassischen U6",
+      "start": 353.72,
+      "duration": 4.08
+    },
+    {
+      "text": "Light. Das reicht vollkommen aus für ein",
+      "start": 355.479,
+      "duration": 3.681
+    },
+    {
+      "text": "Büro, wenn man wirklich nur ein bisschen",
+      "start": 357.8,
+      "duration": 3.36
+    },
+    {
+      "text": "was mit WLAN machen will. Und für die",
+      "start": 359.16,
+      "duration": 3.159
+    },
+    {
+      "text": "Videwachung haben wir hier so eine",
+      "start": 361.16,
+      "duration": 3.68
+    },
+    {
+      "text": "kleine G4 Instant. Ist auch eine ganz",
+      "start": 362.319,
+      "duration": 4.641
+    },
+    {
+      "text": "klassische Uniy WLAN Kamera. Das reicht",
+      "start": 364.84,
+      "duration": 4.12
+    },
+    {
+      "text": "vollkommen aus. Und da drunter seht ihr",
+      "start": 366.96,
+      "duration": 3.519
+    },
+    {
+      "text": "noch eine Reckschublade, wo dann",
+      "start": 368.96,
+      "duration": 2.92
+    },
+    {
+      "text": "letztendlich der Accesspoint und die",
+      "start": 370.479,
+      "duration": 3.041
+    },
+    {
+      "text": "Kamera letztendlich drin sind, damit",
+      "start": 371.88,
+      "duration": 2.84
+    },
+    {
+      "text": "dann wirklich alles zusammen ist. Wenn",
+      "start": 373.52,
+      "duration": 2.28
+    },
+    {
+      "text": "ich es gerade nicht brauche, ist das",
+      "start": 374.72,
+      "duration": 2.319
+    },
+    {
+      "text": "sauber verstaut und muss das nicht",
+      "start": 375.8,
+      "duration": 2.76
+    },
+    {
+      "text": "irgendwie noch ein extra Kisten packen.",
+      "start": 377.039,
+      "duration": 3.121
+    },
+    {
+      "text": "So habe ich wirklich alles zusammen und",
+      "start": 378.56,
+      "duration": 2.919
+    },
+    {
+      "text": "das letztendlich dann so am Start. Ich",
+      "start": 380.16,
+      "duration": 2.96
+    },
+    {
+      "text": "würde sagen, wir starten rein und fangen",
+      "start": 381.479,
+      "duration": 3.521
+    },
+    {
+      "text": "mal an das Ganze jetzt zusammenzubauen.",
+      "start": 383.12,
+      "duration": 3.639
+    },
+    {
+      "text": "Ich habe jetzt mal alle Teile hier",
+      "start": 385.0,
+      "duration": 3.56
+    },
+    {
+      "text": "runtergeräumt und mir ein bisschen Platz",
+      "start": 386.759,
+      "duration": 3.28
+    },
+    {
+      "text": "geschaffen. Wir haben jetzt hier quasi",
+      "start": 388.56,
+      "duration": 3.079
+    },
+    {
+      "text": "das Reck auf dem Tisch liegen. Ich habe",
+      "start": 390.039,
+      "duration": 3.081
+    },
+    {
+      "text": "auch noch mal eine Holzplatte als",
+      "start": 391.639,
+      "duration": 2.881
+    },
+    {
+      "text": "Oberfläche hier drunter gelegt, damit",
+      "start": 393.12,
+      "duration": 3.04
+    },
+    {
+      "text": "man so ein bisschen auch werkeln kann.",
+      "start": 394.52,
+      "duration": 2.679
+    },
+    {
+      "text": "Zunächst einmal schauen wir uns jetzt",
+      "start": 396.16,
+      "duration": 2.28
+    },
+    {
+      "text": "direkt noch mal ganz kurz ein bisschen",
+      "start": 397.199,
+      "duration": 2.521
+    },
+    {
+      "text": "Detail an, damit ihr vielleicht wisst,",
+      "start": 398.44,
+      "duration": 2.319
+    },
+    {
+      "text": "wie sowas funktioniert, weil vielleicht",
+      "start": 399.72,
+      "duration": 2.199
+    },
+    {
+      "text": "der ein oder andere von euch nicht aus",
+      "start": 400.759,
+      "duration": 2.481
+    },
+    {
+      "text": "der Veranstaltungstechnikwelt kommt und",
+      "start": 401.919,
+      "duration": 2.68
+    },
+    {
+      "text": "nicht weiß, was das hier überhaupt für",
+      "start": 403.24,
+      "duration": 3.6
+    },
+    {
+      "text": "Wacks sind oder für für kleine coole",
+      "start": 404.599,
+      "duration": 3.801
+    },
+    {
+      "text": "mobile Sachen. In der Regel ist es ja",
+      "start": 406.84,
+      "duration": 2.88
+    },
+    {
+      "text": "so, dass das für Veranstaltungstechnik",
+      "start": 408.4,
+      "duration": 2.76
+    },
+    {
+      "text": "genutzt wird, aber wir nutzen das jetzt",
+      "start": 409.72,
+      "duration": 3.52
+    },
+    {
+      "text": "hier mal für unser kleines Unify mobiles",
+      "start": 411.16,
+      "duration": 4.319
+    },
+    {
+      "text": "Re. Ähm, hier seht ihr jetzt quasi das",
+      "start": 413.24,
+      "duration": 3.92
+    },
+    {
+      "text": "Reich. Wir haben hier an der Seite",
+      "start": 415.479,
+      "duration": 3.72
+    },
+    {
+      "text": "jeweils so Verschlüsse, mit dem ich dann",
+      "start": 417.16,
+      "duration": 3.08
+    },
+    {
+      "text": "diese",
+      "start": 419.199,
+      "duration": 2.56
+    },
+    {
+      "text": "Deckel vorne und hinten einmal abmachen",
+      "start": 420.24,
+      "duration": 2.76
+    },
+    {
+      "text": "kann. Das geht ganz einfach, indem ich",
+      "start": 421.759,
+      "duration": 3.041
+    },
+    {
+      "text": "hier das ganze nach vorne mach und dann",
+      "start": 423.0,
+      "duration": 3.319
+    },
+    {
+      "text": "kann ich das hier abnehmen und habe dann",
+      "start": 424.8,
+      "duration": 2.799
+    },
+    {
+      "text": "dahinter das Reck. Wir haben ja hier",
+      "start": 426.319,
+      "duration": 2.761
+    },
+    {
+      "text": "vorne auch noch wunderbar einen Griff",
+      "start": 427.599,
+      "duration": 2.641
+    },
+    {
+      "text": "mit dran, so dass ich das wirklich auch",
+      "start": 429.08,
+      "duration": 3.239
+    },
+    {
+      "text": "mobil mal eben schnell anpacken kann und",
+      "start": 430.24,
+      "duration": 3.84
+    },
+    {
+      "text": "dann easy transportieren kann. Ich tue",
+      "start": 432.319,
+      "duration": 3.681
+    },
+    {
+      "text": "das hier einmal zur Seite und auch das",
+      "start": 434.08,
+      "duration": 3.72
+    },
+    {
+      "text": "ganze auf der Rückseite. Gleiches Spiel.",
+      "start": 436.0,
+      "duration": 3.96
+    },
+    {
+      "text": "Wir haben ja hier so zwei äh zwei Sachen",
+      "start": 437.8,
+      "duration": 3.48
+    },
+    {
+      "text": "und zwei Verschlüssel. Die kann ich",
+      "start": 439.96,
+      "duration": 2.799
+    },
+    {
+      "text": "einfach lösen. Und was hier ganz cool",
+      "start": 441.28,
+      "duration": 2.96
+    },
+    {
+      "text": "ist, wir haben ja hier immer hier innen",
+      "start": 442.759,
+      "duration": 3.601
+    },
+    {
+      "text": "auch so eine kleine Nut, äh die findet",
+      "start": 444.24,
+      "duration": 3.799
+    },
+    {
+      "text": "sich auf beiden Seiten und nach innen",
+      "start": 446.36,
+      "duration": 3.279
+    },
+    {
+      "text": "ins Case oder nach innen den Deckel",
+      "start": 448.039,
+      "duration": 2.641
+    },
+    {
+      "text": "haben wir auch noch ein bisschen Platz,",
+      "start": 449.639,
+      "duration": 2.521
+    },
+    {
+      "text": "damit das äh damit man auch da noch nach",
+      "start": 450.68,
+      "duration": 3.48
+    },
+    {
+      "text": "hinten ein bisschen mehr Tiefe hat. Und",
+      "start": 452.16,
+      "duration": 4.039
+    },
+    {
+      "text": "hier seht ihr dann z.B. auch noch die",
+      "start": 454.16,
+      "duration": 3.96
+    },
+    {
+      "text": "einzelnen Blenden oder die einzelnen",
+      "start": 456.199,
+      "duration": 3.28
+    },
+    {
+      "text": "Schienen, wo wir dann letztendlich",
+      "start": 458.12,
+      "duration": 3.359
+    },
+    {
+      "text": "gleich die ganzen äh Geräte und die",
+      "start": 459.479,
+      "duration": 3.4
+    },
+    {
+      "text": "ganzen Sachen reinschrauben werden. Wenn",
+      "start": 461.479,
+      "duration": 2.601
+    },
+    {
+      "text": "ich das Ganze wieder auf die Vorderseite",
+      "start": 462.879,
+      "duration": 3.04
+    },
+    {
+      "text": "rumdrehe, ähm dann würde ich sagen,",
+      "start": 464.08,
+      "duration": 3.32
+    },
+    {
+      "text": "starten wir da auch einfach mal. Ich leg",
+      "start": 465.919,
+      "duration": 3.761
+    },
+    {
+      "text": "mal kurz hier das ganze noch zur Seite",
+      "start": 467.4,
+      "duration": 3.519
+    },
+    {
+      "text": "und ich habe mir das hier so gemacht,",
+      "start": 469.68,
+      "duration": 2.639
+    },
+    {
+      "text": "dass ich mir hier sogar schon mit Adding",
+      "start": 470.919,
+      "duration": 3.0
+    },
+    {
+      "text": "so ein bisschen die einzelnen",
+      "start": 472.319,
+      "duration": 3.121
+    },
+    {
+      "text": "Höheneinheiten eingezeichnet habe, damit",
+      "start": 473.919,
+      "duration": 3.201
+    },
+    {
+      "text": "man so ein bisschen weiß, okay, wo",
+      "start": 475.44,
+      "duration": 3.039
+    },
+    {
+      "text": "stehen wir denn da jetzt, wo muss ich",
+      "start": 477.12,
+      "duration": 3.199
+    },
+    {
+      "text": "was anlegen? Und wir haben hier auch die",
+      "start": 478.479,
+      "duration": 3.601
+    },
+    {
+      "text": "einzelnen Muttern schon drin. Das heißt,",
+      "start": 480.319,
+      "duration": 3.56
+    },
+    {
+      "text": "beim äh beim Lieferumfang ist es so,",
+      "start": 482.08,
+      "duration": 3.519
+    },
+    {
+      "text": "dass vorne und hinten genug Muttern da",
+      "start": 483.879,
+      "duration": 3.361
+    },
+    {
+      "text": "sind, dass man wirklich hier pro",
+      "start": 485.599,
+      "duration": 3.201
+    },
+    {
+      "text": "Höheneinheit mindestens zwei Schrauben",
+      "start": 487.24,
+      "duration": 3.16
+    },
+    {
+      "text": "reindrehen kann. Und wir haben ja hier",
+      "start": 488.8,
+      "duration": 3.72
+    },
+    {
+      "text": "jetzt auch z.B. schon die Reckschublade,",
+      "start": 490.4,
+      "duration": 3.4
+    },
+    {
+      "text": "die stelle ich einmal kurz das zur",
+      "start": 492.52,
+      "duration": 3.959
+    },
+    {
+      "text": "Seite. Dieses zwei Höhenneinheiten groß,",
+      "start": 493.8,
+      "duration": 4.76
+    },
+    {
+      "text": "passend auch zu diesem zu diesem Reck.",
+      "start": 496.479,
+      "duration": 3.041
+    },
+    {
+      "text": "Das coole ist, ich kann sie halt so ein",
+      "start": 498.56,
+      "duration": 2.44
+    },
+    {
+      "text": "bisschen rausziehen und hier seht ihr",
+      "start": 499.52,
+      "duration": 3.04
+    },
+    {
+      "text": "schon habe ich so ein bisschen was schon",
+      "start": 501.0,
+      "duration": 3.84
+    },
+    {
+      "text": "mit reingebaut mit diesem Schaumstoff.",
+      "start": 502.56,
+      "duration": 3.56
+    },
+    {
+      "text": "Hier kommt dahinter der Access Point",
+      "start": 504.84,
+      "duration": 3.079
+    },
+    {
+      "text": "rein und die Kamera. Das habe ich soweit",
+      "start": 506.12,
+      "duration": 3.16
+    },
+    {
+      "text": "schon vorbereitet, dass man das dann",
+      "start": 507.919,
+      "duration": 3.081
+    },
+    {
+      "text": "easy da rein tun kann und ich würde",
+      "start": 509.28,
+      "duration": 2.72
+    },
+    {
+      "text": "sagen, das schrauben wir jetzt mal rein",
+      "start": 511.0,
+      "duration": 1.88
+    },
+    {
+      "text": "und dann sehen wir uns gleich wieder.",
+      "start": 512.0,
+      "duration": 2.2
+    },
+    {
+      "text": "Ein wichtiger Hinweis an dieser Stelle",
+      "start": 512.88,
+      "duration": 2.92
+    },
+    {
+      "text": "noch, ihr seht ja hier die einzelnen",
+      "start": 514.2,
+      "duration": 4.44
+    },
+    {
+      "text": "Muttern in den einzelnen Schienen. Bevor",
+      "start": 515.8,
+      "duration": 4.56
+    },
+    {
+      "text": "ihr quasi das erste das erste Element",
+      "start": 518.64,
+      "duration": 3.16
+    },
+    {
+      "text": "hier reinschraubt, ganz wichtig, alle",
+      "start": 520.36,
+      "duration": 3.679
+    },
+    {
+      "text": "Muttern nach oben zu schieben bzw. in",
+      "start": 521.8,
+      "duration": 4.44
+    },
+    {
+      "text": "die Richtung zu schieben, wo ihr quasi",
+      "start": 524.039,
+      "duration": 4.001
+    },
+    {
+      "text": "noch was einbauen wollt, weil sonst habt",
+      "start": 526.24,
+      "duration": 2.84
+    },
+    {
+      "text": "ihr hinterher das Problem, dass ihr dann",
+      "start": 528.04,
+      "duration": 3.0
+    },
+    {
+      "text": "eventuell zu wenig Muttern hat habt. Ich",
+      "start": 529.08,
+      "duration": 3.48
+    },
+    {
+      "text": "habe hier die unterste Mutter schon mit",
+      "start": 531.04,
+      "duration": 3.6
+    },
+    {
+      "text": "einer Schraube festgemacht. Ähm und dann",
+      "start": 532.56,
+      "duration": 3.24
+    },
+    {
+      "text": "können wir das Ganze hier einfach so",
+      "start": 534.64,
+      "duration": 4.16
+    },
+    {
+      "text": "einbauen.",
+      "start": 535.8,
+      "duration": 3.0
+    },
+    {
+      "text": "Ihr seht jetzt, dass die Reckschublade",
+      "start": 541.36,
+      "duration": 2.64
+    },
+    {
+      "text": "eingebaut ist. Ich kann sie jetzt hier",
+      "start": 542.8,
+      "duration": 3.08
+    },
+    {
+      "text": "ganz einfach rausziehen, kann mir die",
+      "start": 544.0,
+      "duration": 3.76
+    },
+    {
+      "text": "Sachen anzeigen. Und was ganz wichtig zu",
+      "start": 545.88,
+      "duration": 3.6
+    },
+    {
+      "text": "wissen ist, die steht hier, seht hinten",
+      "start": 547.76,
+      "duration": 3.199
+    },
+    {
+      "text": "ein bisschen über. Das macht aber an",
+      "start": 549.48,
+      "duration": 3.0
+    },
+    {
+      "text": "dieser Stelle überhaupt nichts, weil wir",
+      "start": 550.959,
+      "duration": 3.401
+    },
+    {
+      "text": "hier noch diesen Deckel ja haben, der ja",
+      "start": 552.48,
+      "duration": 3.479
+    },
+    {
+      "text": "auch noch mal 5 cm nach hinten geht,",
+      "start": 554.36,
+      "duration": 3.24
+    },
+    {
+      "text": "sodass wenn ich es hier dran mache, da",
+      "start": 555.959,
+      "duration": 3.481
+    },
+    {
+      "text": "easy genug Platz habe. Das nur ganz",
+      "start": 557.6,
+      "duration": 2.919
+    },
+    {
+      "text": "wichtig zu wissen, falls ihr euch",
+      "start": 559.44,
+      "duration": 3.04
+    },
+    {
+      "text": "wundert, warum die Reckschublade ein",
+      "start": 560.519,
+      "duration": 3.681
+    },
+    {
+      "text": "bisschen länger ist als das Case. Das",
+      "start": 562.48,
+      "duration": 3.16
+    },
+    {
+      "text": "ist deswegen geschuldet, wie gesagt,",
+      "start": 564.2,
+      "duration": 3.04
+    },
+    {
+      "text": "weil das ein bisschen in die Tiefe geht,",
+      "start": 565.64,
+      "duration": 3.0
+    },
+    {
+      "text": "aber das passt auch alles. Deswegen",
+      "start": 567.24,
+      "duration": 3.24
+    },
+    {
+      "text": "alles bei Thoman gekauft, sodass das",
+      "start": 568.64,
+      "duration": 3.04
+    },
+    {
+      "text": "auch natürlich entsprechend kompatibel",
+      "start": 570.48,
+      "duration": 4.12
+    },
+    {
+      "text": "ist. Weiter geht es mit dem Unify Cloud",
+      "start": 571.68,
+      "duration": 5.44
+    },
+    {
+      "text": "Gateway Max. Das seht ihr ja hier. Und",
+      "start": 574.6,
+      "duration": 3.76
+    },
+    {
+      "text": "das bauen wir jetzt mal hier in so eine",
+      "start": 577.12,
+      "duration": 3.92
+    },
+    {
+      "text": "Reckwanne rein. Dazu habe ich hier quasi",
+      "start": 578.36,
+      "duration": 4.96
+    },
+    {
+      "text": "diese kleinen Stoffdinger mal",
+      "start": 581.04,
+      "duration": 4.12
+    },
+    {
+      "text": "mitbestellt. Das coole ist hierbei, ihr",
+      "start": 583.32,
+      "duration": 4.0
+    },
+    {
+      "text": "bekommt die in so einem großen äh ja",
+      "start": 585.16,
+      "duration": 4.6
+    },
+    {
+      "text": "großen Rechteck. Und das coole ist",
+      "start": 587.32,
+      "duration": 3.4
+    },
+    {
+      "text": "hierbei, ihr könnt das quasi",
+      "start": 589.76,
+      "duration": 2.199
+    },
+    {
+      "text": "rausbrechen. Wir sehen es ja jetzt hier",
+      "start": 590.72,
+      "duration": 3.32
+    },
+    {
+      "text": "schon, ne? Das kann ich ganz einfach",
+      "start": 591.959,
+      "duration": 4.161
+    },
+    {
+      "text": "entsprechend rausnehmen. Kann mir das so",
+      "start": 594.04,
+      "duration": 3.56
+    },
+    {
+      "text": "zusammenbauen, wie ich es brauche. Und",
+      "start": 596.12,
+      "duration": 2.719
+    },
+    {
+      "text": "das ist wirklich eine super Sache. Das",
+      "start": 597.6,
+      "duration": 2.28
+    },
+    {
+      "text": "kann ich auf jeden Fall nur empfehlen.",
+      "start": 598.839,
+      "duration": 3.161
+    },
+    {
+      "text": "Wenn ihr auch z.B. für so Schubladen so",
+      "start": 599.88,
+      "duration": 4.8
+    },
+    {
+      "text": "Reck äh so so Einlege Sachen bauen",
+      "start": 602.0,
+      "duration": 4.399
+    },
+    {
+      "text": "wollt, könnt ihr das hier mit ganz",
+      "start": 604.68,
+      "duration": 3.0
+    },
+    {
+      "text": "zusammenbauen. Das finde ich eine super",
+      "start": 606.399,
+      "duration": 2.841
+    },
+    {
+      "text": "Sache. Auch das gibt's natürlich unten",
+      "start": 607.68,
+      "duration": 2.92
+    },
+    {
+      "text": "in der Videobeschreibung. Jetzt habe ich",
+      "start": 609.24,
+      "duration": 2.719
+    },
+    {
+      "text": "hier für das Cloud Gateway Max",
+      "start": 610.6,
+      "duration": 3.799
+    },
+    {
+      "text": "entsprechend schon zwei zwei so Dinger",
+      "start": 611.959,
+      "duration": 3.961
+    },
+    {
+      "text": "vorbereitet. Wir haben hier einmal das",
+      "start": 614.399,
+      "duration": 3.161
+    },
+    {
+      "text": "Cloudg Max, das kann ich hier jetzt",
+      "start": 615.92,
+      "duration": 2.96
+    },
+    {
+      "text": "sauber dazwischen machen. Das coole ist,",
+      "start": 617.56,
+      "duration": 2.08
+    },
+    {
+      "text": "ich kann es hier so ein bisschen",
+      "start": 618.88,
+      "duration": 2.28
+    },
+    {
+      "text": "reindrücken, sodass ich da auch nicht",
+      "start": 619.64,
+      "duration": 3.0
+    },
+    {
+      "text": "wirklich irgendwas festmachen muss,",
+      "start": 621.16,
+      "duration": 2.64
+    },
+    {
+      "text": "sondern das wirklich einfach nur so",
+      "start": 622.64,
+      "duration": 3.04
+    },
+    {
+      "text": "reindrücke und dann seht ihr schon, dann",
+      "start": 623.8,
+      "duration": 3.36
+    },
+    {
+      "text": "hält das hier ohne Probleme. Das heißt,",
+      "start": 625.68,
+      "duration": 2.599
+    },
+    {
+      "text": "ich brauche da nicht mal irgendwas mit",
+      "start": 627.16,
+      "duration": 2.919
+    },
+    {
+      "text": "kleben oder so, sondern kann das sauber",
+      "start": 628.279,
+      "duration": 3.24
+    },
+    {
+      "text": "hier positionieren. Und wenn ich z.B.",
+      "start": 630.079,
+      "duration": 3.561
+    },
+    {
+      "text": "sage, okay, ich will z.B. ein weiteres",
+      "start": 631.519,
+      "duration": 3.801
+    },
+    {
+      "text": "Cloudgar, ein größeres Cloudgate da",
+      "start": 633.64,
+      "duration": 3.439
+    },
+    {
+      "text": "reinbauen oder irgendwas anderes, kann",
+      "start": 635.32,
+      "duration": 3.6
+    },
+    {
+      "text": "ich das hier ganz einfach rausnehmen.",
+      "start": 637.079,
+      "duration": 3.121
+    },
+    {
+      "text": "Genau, das ist eigentlich so das die",
+      "start": 638.92,
+      "duration": 2.32
+    },
+    {
+      "text": "ganze Geschichte. Ich würde sagen, ich",
+      "start": 640.2,
+      "duration": 2.48
+    },
+    {
+      "text": "baue das Ganze jetzt mal wieder rein und",
+      "start": 641.24,
+      "duration": 4.92
+    },
+    {
+      "text": "dann sehen wir uns gleich wieder.",
+      "start": 642.68,
+      "duration": 3.48
+    },
+    {
+      "text": "[Musik]",
+      "start": 647.82,
+      "duration": 3.719
+    },
+    {
+      "text": "Das ist jetzt das Endergebnis von dieser",
+      "start": 651.76,
+      "duration": 4.68
+    },
+    {
+      "text": "Reckblende bzw. Reckwanne. Und was ich",
+      "start": 653.8,
+      "duration": 3.88
+    },
+    {
+      "text": "wie gesagt cool finde, dass man ja hier",
+      "start": 656.44,
+      "duration": 3.639
+    },
+    {
+      "text": "an diesen mit diesen Nupsis oder auch",
+      "start": 657.68,
+      "duration": 4.32
+    },
+    {
+      "text": "diesem Schaumstoff dann super arbeiten",
+      "start": 660.079,
+      "duration": 3.041
+    },
+    {
+      "text": "kann, das rausbrechen kann, wie jetzt",
+      "start": 662.0,
+      "duration": 2.279
+    },
+    {
+      "text": "z.B. in dem Fall habe ich jetzt hier",
+      "start": 663.12,
+      "duration": 3.6
+    },
+    {
+      "text": "einfach das äh USB-Cabel so ein bisschen",
+      "start": 664.279,
+      "duration": 4.201
+    },
+    {
+      "text": "reingemacht, damit das da sauber drin",
+      "start": 666.72,
+      "duration": 2.72
+    },
+    {
+      "text": "liegt. Das geht dann hier in",
+      "start": 668.48,
+      "duration": 3.12
+    },
+    {
+      "text": "USB-C-Anschluss und ich habe hier das",
+      "start": 669.44,
+      "duration": 3.8
+    },
+    {
+      "text": "Netzteil so seitlich gemacht, damit das",
+      "start": 671.6,
+      "duration": 3.96
+    },
+    {
+      "text": "hier rumgeht und vorne nach vorne",
+      "start": 673.24,
+      "duration": 3.76
+    },
+    {
+      "text": "rausgeht, weil ich dann die Strom",
+      "start": 675.56,
+      "duration": 2.92
+    },
+    {
+      "text": "Steckdosenleiste vorne dran machen",
+      "start": 677.0,
+      "duration": 3.04
+    },
+    {
+      "text": "werde, weil das aus platztechnischen",
+      "start": 678.48,
+      "duration": 3.359
+    },
+    {
+      "text": "Gründen nicht anders geht, aber es ist",
+      "start": 680.04,
+      "duration": 3.08
+    },
+    {
+      "text": "immer noch genug Platz, dass ich hier",
+      "start": 681.839,
+      "duration": 3.24
+    },
+    {
+      "text": "quasi entsprechend das Netzwerkkabel",
+      "start": 683.12,
+      "duration": 3.839
+    },
+    {
+      "text": "rausführen kann und das entsprechend",
+      "start": 685.079,
+      "duration": 3.601
+    },
+    {
+      "text": "dann auch intern weiter verkabeln kann.",
+      "start": 686.959,
+      "duration": 3.641
+    },
+    {
+      "text": "Hier noch ein wichtiger Hinweis, wenn",
+      "start": 688.68,
+      "duration": 4.36
+    },
+    {
+      "text": "ihr diese Reckblenden hier reinschraubt,",
+      "start": 690.6,
+      "duration": 3.56
+    },
+    {
+      "text": "wir haben ja hier diese Muttern, die",
+      "start": 693.04,
+      "duration": 3.12
+    },
+    {
+      "text": "sehen wir ja. Äh und äh es ist ja immer",
+      "start": 694.16,
+      "duration": 3.44
+    },
+    {
+      "text": "sehr schwierig, wenn ihr erst unten das",
+      "start": 696.16,
+      "duration": 3.2
+    },
+    {
+      "text": "reinschraubt, dann kommt ihr meistens",
+      "start": 697.6,
+      "duration": 2.88
+    },
+    {
+      "text": "oben an die Mutter nicht mehr dran.",
+      "start": 699.36,
+      "duration": 2.68
+    },
+    {
+      "text": "Deswegen immer erst die obere Schraube",
+      "start": 700.48,
+      "duration": 2.96
+    },
+    {
+      "text": "ranschrauben und dann die untere",
+      "start": 702.04,
+      "duration": 3.0
+    },
+    {
+      "text": "entsprechend platzieren. Das ganze",
+      "start": 703.44,
+      "duration": 2.48
+    },
+    {
+      "text": "machen wir auf der anderen Seite",
+      "start": 705.04,
+      "duration": 2.919
+    },
+    {
+      "text": "natürlich auch noch mal, äh damit das äh",
+      "start": 705.92,
+      "duration": 3.28
+    },
+    {
+      "text": "damit ihr da auch dran kommt und damit",
+      "start": 707.959,
+      "duration": 2.921
+    },
+    {
+      "text": "die Mutter da nicht rausrutscht. Das",
+      "start": 709.2,
+      "duration": 3.319
+    },
+    {
+      "text": "Unifer Geldway ist jetzt hier eingebaut",
+      "start": 710.88,
+      "duration": 3.16
+    },
+    {
+      "text": "und jetzt geht's weiter. Und eigentlich",
+      "start": 712.519,
+      "duration": 2.841
+    },
+    {
+      "text": "war mein ursprünglicher Plan, dass ich",
+      "start": 714.04,
+      "duration": 3.08
+    },
+    {
+      "text": "die nächste Reckwanne nehme, da die die",
+      "start": 715.36,
+      "duration": 3.4
+    },
+    {
+      "text": "LTE Router drauf packe und den",
+      "start": 717.12,
+      "duration": 2.92
+    },
+    {
+      "text": "letztendlich direkt hier oben drüber",
+      "start": 718.76,
+      "duration": 2.6
+    },
+    {
+      "text": "baue. Dann ist mir aber allerdings",
+      "start": 720.04,
+      "duration": 3.0
+    },
+    {
+      "text": "aufgefallen, dann hätte ich ein Problem,",
+      "start": 721.36,
+      "duration": 3.32
+    },
+    {
+      "text": "weil ich ja hinten nicht hochkomme. Also",
+      "start": 723.04,
+      "duration": 4.12
+    },
+    {
+      "text": "ich komme im Case nicht zwischen diesen",
+      "start": 724.68,
+      "duration": 4.68
+    },
+    {
+      "text": "Reckwann eine Stufe höher. So dass ich",
+      "start": 727.16,
+      "duration": 3.84
+    },
+    {
+      "text": "jetzt so mache, dass ich quasi hier auf",
+      "start": 729.36,
+      "duration": 3.8
+    },
+    {
+      "text": "der Vorderseite auf der Höhe jetzt den",
+      "start": 731.0,
+      "duration": 4.24
+    },
+    {
+      "text": "Strom quasi platzieren werde, also die",
+      "start": 733.16,
+      "duration": 3.56
+    },
+    {
+      "text": "Stromleiste, wo dann der ganze Strom",
+      "start": 735.24,
+      "duration": 3.0
+    },
+    {
+      "text": "dran kommt und ich kann hier wunderbar",
+      "start": 736.72,
+      "duration": 3.239
+    },
+    {
+      "text": "an der Seite letztendlich dann dass die",
+      "start": 738.24,
+      "duration": 3.36
+    },
+    {
+      "text": "Kabel rausführen, die hier reinstecken",
+      "start": 739.959,
+      "duration": 3.041
+    },
+    {
+      "text": "und das dann entsprechend da",
+      "start": 741.6,
+      "duration": 3.039
+    },
+    {
+      "text": "anschließen. Und auf der Rückseite, wenn",
+      "start": 743.0,
+      "duration": 3.199
+    },
+    {
+      "text": "wir das Ganze mal umdrehen, kommt dann",
+      "start": 744.639,
+      "duration": 4.76
+    },
+    {
+      "text": "letztendlich direkt da drüber dann diese",
+      "start": 746.199,
+      "duration": 5.241
+    },
+    {
+      "text": "Leiste mit den einzelnen Netzwerkorts",
+      "start": 749.399,
+      "duration": 3.161
+    },
+    {
+      "text": "drauf, so dass ich die dann quasi",
+      "start": 751.44,
+      "duration": 2.8
+    },
+    {
+      "text": "einfach hier hinten anschließen kann und",
+      "start": 752.56,
+      "duration": 2.959
+    },
+    {
+      "text": "kommen dann letztendlich hier auch innen",
+      "start": 754.24,
+      "duration": 3.36
+    },
+    {
+      "text": "im Case ganz einfach weiter, kann das",
+      "start": 755.519,
+      "duration": 4.041
+    },
+    {
+      "text": "nach oben verlegen, so dass das passt.",
+      "start": 757.6,
+      "duration": 2.88
+    },
+    {
+      "text": "Man muss dann mal so ein bisschen",
+      "start": 759.56,
+      "duration": 2.68
+    },
+    {
+      "text": "adaptieren und gucken, wie es passt. äh",
+      "start": 760.48,
+      "duration": 2.84
+    },
+    {
+      "text": "was ich halt nicht auf dem Schirm hatte,",
+      "start": 762.24,
+      "duration": 2.64
+    },
+    {
+      "text": "dass halt diese Reckwann äh quasi",
+      "start": 763.32,
+      "duration": 3.0
+    },
+    {
+      "text": "genauso tief sind wie die Schublade und",
+      "start": 764.88,
+      "duration": 3.8
+    },
+    {
+      "text": "man da im Reel hin und her verkabeln",
+      "start": 766.32,
+      "duration": 3.28
+    },
+    {
+      "text": "kann zwischen den einzelnen",
+      "start": 768.68,
+      "duration": 2.519
+    },
+    {
+      "text": "Höheneinheiten. Deswegen würde ich",
+      "start": 769.6,
+      "duration": 2.84
+    },
+    {
+      "text": "sagen, bauen wir das Ganze jetzt mal um",
+      "start": 771.199,
+      "duration": 3.241
+    },
+    {
+      "text": "und legen jetzt mal los. Äh schrauben",
+      "start": 772.44,
+      "duration": 3.8
+    },
+    {
+      "text": "vorne die Stromleiste dran und belegen",
+      "start": 774.44,
+      "duration": 4.0
+    },
+    {
+      "text": "mal hier die kompletten äh ja, die",
+      "start": 776.24,
+      "duration": 3.76
+    },
+    {
+      "text": "kompletten Lochblenden und bauen dann",
+      "start": 778.44,
+      "duration": 3.75
+    },
+    {
+      "text": "mal die Netzwerks ein.",
+      "start": 780.0,
+      "duration": 7.499
+    },
+    {
+      "text": "[Musik]",
+      "start": 782.19,
+      "duration": 5.309
+    },
+    {
+      "text": "Jetzt kommen wir zu den Reckblenden, wo",
+      "start": 790.32,
+      "duration": 4.199
+    },
+    {
+      "text": "letztendlich die Netzwerkorts und auch",
+      "start": 792.639,
+      "duration": 4.721
+    },
+    {
+      "text": "das LTE bzw. die SMB Anschluss, der",
+      "start": 794.519,
+      "duration": 4.721
+    },
+    {
+      "text": "SMB-Anschluss für die LTE Antennen dran",
+      "start": 797.36,
+      "duration": 3.96
+    },
+    {
+      "text": "kommt. Wir sehen hier die zwei Panels.",
+      "start": 799.24,
+      "duration": 3.44
+    },
+    {
+      "text": "Einmal hier unten das eine, wo",
+      "start": 801.32,
+      "duration": 3.759
+    },
+    {
+      "text": "letztendlich nur Netzwerk Stecker",
+      "start": 802.68,
+      "duration": 3.68
+    },
+    {
+      "text": "rankommen und hier oben dann",
+      "start": 805.079,
+      "duration": 3.0
+    },
+    {
+      "text": "letztendlich das ganze, was ganz nach",
+      "start": 806.36,
+      "duration": 3.279
+    },
+    {
+      "text": "oben kommt. Da haben wir hier einmal ein",
+      "start": 808.079,
+      "duration": 4.2
+    },
+    {
+      "text": "R45 Port, dann einmal den Glasfaser und",
+      "start": 809.639,
+      "duration": 4.361
+    },
+    {
+      "text": "dann ganz außen kommen jeweils die zwei",
+      "start": 812.279,
+      "duration": 3.24
+    },
+    {
+      "text": "Antennen dran. Da bh ich gleich noch ein",
+      "start": 814.0,
+      "duration": 2.639
+    },
+    {
+      "text": "Loch durch, dass man letztendlich die",
+      "start": 815.519,
+      "duration": 2.281
+    },
+    {
+      "text": "Antennen dann draußen machen, dran",
+      "start": 816.639,
+      "duration": 2.481
+    },
+    {
+      "text": "machen kann und das ganze so rausklappen",
+      "start": 817.8,
+      "duration": 3.279
+    },
+    {
+      "text": "kann, so dass das dann auch passt. Ich",
+      "start": 819.12,
+      "duration": 3.12
+    },
+    {
+      "text": "würde sagen, wir legen los. Ihr könnt",
+      "start": 821.079,
+      "duration": 2.161
+    },
+    {
+      "text": "mir zugucken, wie ich das ganze",
+      "start": 822.24,
+      "duration": 1.839
+    },
+    {
+      "text": "zusammenbaue und dann sehen wir uns",
+      "start": 823.24,
+      "duration": 4.039
+    },
+    {
+      "text": "gleich wieder.",
+      "start": 824.079,
+      "duration": 3.2
+    },
+    {
+      "text": "[Musik]",
+      "start": 828.71,
+      "duration": 3.129
+    },
+    {
+      "text": "So sieht jetzt die fertige Reckblende",
+      "start": 837.6,
+      "duration": 3.56
+    },
+    {
+      "text": "hier aus. Ich habe hier alles jetzt",
+      "start": 839.68,
+      "duration": 2.68
+    },
+    {
+      "text": "drauf geschraubt. Das geht auch",
+      "start": 841.16,
+      "duration": 3.08
+    },
+    {
+      "text": "wunderbar. Hier noch ein wichtiger",
+      "start": 842.36,
+      "duration": 3.839
+    },
+    {
+      "text": "Hinweis, wenn ihr die entsprechend",
+      "start": 844.24,
+      "duration": 3.32
+    },
+    {
+      "text": "ausrichtet. Wir haben einmal hier unten",
+      "start": 846.199,
+      "duration": 2.681
+    },
+    {
+      "text": "drunter ein bisschen mehr Platz. Ich",
+      "start": 847.56,
+      "duration": 2.44
+    },
+    {
+      "text": "habe es jetzt extra so gemacht, dass ich",
+      "start": 848.88,
+      "duration": 3.0
+    },
+    {
+      "text": "das nach unten gemacht habe, damit ich",
+      "start": 850.0,
+      "duration": 3.32
+    },
+    {
+      "text": "hier gleich noch die ganzen Etiketten",
+      "start": 851.88,
+      "duration": 2.72
+    },
+    {
+      "text": "drauf kleben kann, damit man weiß,",
+      "start": 853.32,
+      "duration": 4.12
+    },
+    {
+      "text": "welcher Lanport jetzt für was ist. Hier",
+      "start": 854.6,
+      "duration": 4.52
+    },
+    {
+      "text": "ganz wichtig bei dieser Blindplatte, ich",
+      "start": 857.44,
+      "duration": 2.8
+    },
+    {
+      "text": "habe jetzt hier so Schrauben genommen,",
+      "start": 859.12,
+      "duration": 3.04
+    },
+    {
+      "text": "wo man so einen ganz kleinen Imbus",
+      "start": 860.24,
+      "duration": 3.68
+    },
+    {
+      "text": "braucht. Das ist hier einfach so ein",
+      "start": 862.16,
+      "duration": 3.08
+    },
+    {
+      "text": "kleines Set, mit dem man dann auch",
+      "start": 863.92,
+      "duration": 3.12
+    },
+    {
+      "text": "wunderbar äh quasi auch Telefon und",
+      "start": 865.24,
+      "duration": 3.2
+    },
+    {
+      "text": "sowas reparieren kann. Das ist, glaube",
+      "start": 867.04,
+      "duration": 2.919
+    },
+    {
+      "text": "ich, ein zweier Imbus oder so ein ganz",
+      "start": 868.44,
+      "duration": 2.88
+    },
+    {
+      "text": "kleiner, den man hiermit dann festmachen",
+      "start": 869.959,
+      "duration": 2.921
+    },
+    {
+      "text": "kann. Auf der Rückseite sieht das Ganze",
+      "start": 871.32,
+      "duration": 2.879
+    },
+    {
+      "text": "dann so aus. Da haben wir dann",
+      "start": 872.88,
+      "duration": 2.44
+    },
+    {
+      "text": "letztendlich einfach die Anschüsse. Hier",
+      "start": 874.199,
+      "duration": 2.681
+    },
+    {
+      "text": "kann ich jetzt letztendlich Netzwerk",
+      "start": 875.32,
+      "duration": 3.72
+    },
+    {
+      "text": "Kabel hinten dran stecken und ich würde",
+      "start": 876.88,
+      "duration": 3.24
+    },
+    {
+      "text": "sagen, ich beschriftet das Ganze jetzt",
+      "start": 879.04,
+      "duration": 2.56
+    },
+    {
+      "text": "mal weiter und dann sehen wir uns gleich",
+      "start": 880.12,
+      "duration": 2.719
+    },
+    {
+      "text": "wieder, wenn das schon eingebaut ist. So",
+      "start": 881.6,
+      "duration": 2.64
+    },
+    {
+      "text": "sieht das Ganze jetzt fertig aus,",
+      "start": 882.839,
+      "duration": 4.521
+    },
+    {
+      "text": "komplett beschriftet von LAN 1 bis LAN 4",
+      "start": 884.24,
+      "duration": 4.959
+    },
+    {
+      "text": "und Warn 1. Und wir sehen ja hier im",
+      "start": 887.36,
+      "duration": 3.52
+    },
+    {
+      "text": "Hintergrund ist es quasi genau das",
+      "start": 889.199,
+      "duration": 3.56
+    },
+    {
+      "text": "gleiche, wie es hinten am Gateway ist.",
+      "start": 890.88,
+      "duration": 2.92
+    },
+    {
+      "text": "Ich habe hier vorne aber noch mal dran",
+      "start": 892.759,
+      "duration": 2.841
+    },
+    {
+      "text": "geschrieben Unify Gateway und wir haben",
+      "start": 893.8,
+      "duration": 3.68
+    },
+    {
+      "text": "hier wie gesagt noch ein frei, sodass",
+      "start": 895.6,
+      "duration": 3.159
+    },
+    {
+      "text": "ich da theoretisch noch was einbauen",
+      "start": 897.48,
+      "duration": 3.0
+    },
+    {
+      "text": "könnte. Falls ich da zukünftig noch",
+      "start": 898.759,
+      "duration": 3.2
+    },
+    {
+      "text": "weitere Dinge dran machen möchte, kann",
+      "start": 900.48,
+      "duration": 3.4
+    },
+    {
+      "text": "ich das dann hier drüber regeln. Das ist",
+      "start": 901.959,
+      "duration": 3.361
+    },
+    {
+      "text": "jetzt soweit fertig. Bevor ich das da",
+      "start": 903.88,
+      "duration": 2.759
+    },
+    {
+      "text": "reinschraube, würde ich sagen, baue ich",
+      "start": 905.32,
+      "duration": 3.24
+    },
+    {
+      "text": "erstmal das zweite fertig. Das ist dann",
+      "start": 906.639,
+      "duration": 3.721
+    },
+    {
+      "text": "quasi das, was oben hinkommt. Das",
+      "start": 908.56,
+      "duration": 2.68
+    },
+    {
+      "text": "schraube ich jetzt auch mal eben",
+      "start": 910.36,
+      "duration": 2.08
+    },
+    {
+      "text": "zusammen und dann sehen wir uns gleich",
+      "start": 911.24,
+      "duration": 4.2
+    },
+    {
+      "text": "wieder.",
+      "start": 912.44,
+      "duration": 3.0
+    },
+    {
+      "text": "[Musik]",
+      "start": 915.5,
+      "duration": 5.139
+    },
+    {
+      "text": "So sieht jetzt auch die zweite",
+      "start": 919.12,
+      "duration": 3.719
+    },
+    {
+      "text": "Reckblende quasi fertig aus. Wir haben",
+      "start": 920.639,
+      "duration": 3.88
+    },
+    {
+      "text": "hier einmal links und rechts jeweils die",
+      "start": 922.839,
+      "duration": 3.481
+    },
+    {
+      "text": "Anschlüsse für die LTE Antennen. Ich",
+      "start": 924.519,
+      "duration": 4.12
+    },
+    {
+      "text": "habe das SMBA und SMB genannt. Dann",
+      "start": 926.32,
+      "duration": 4.199
+    },
+    {
+      "text": "haben wir hier noch die 10G Glas und",
+      "start": 928.639,
+      "duration": 3.32
+    },
+    {
+      "text": "hier waren 1. Und auch das ganze habe",
+      "start": 930.519,
+      "duration": 2.68
+    },
+    {
+      "text": "ich hier an der Seite noch mit LTE",
+      "start": 931.959,
+      "duration": 2.8
+    },
+    {
+      "text": "Router beschriftet, sodass man weiß,",
+      "start": 933.199,
+      "duration": 2.64
+    },
+    {
+      "text": "alles klar, das sind die ganzen",
+      "start": 934.759,
+      "duration": 3.401
+    },
+    {
+      "text": "Anschüsse, die vom LTE Router kommen und",
+      "start": 935.839,
+      "duration": 3.56
+    },
+    {
+      "text": "die kann ich dann letztendlich ganz",
+      "start": 938.16,
+      "duration": 3.159
+    },
+    {
+      "text": "einfach verbinden. Das einzige, was ihr",
+      "start": 939.399,
+      "duration": 3.401
+    },
+    {
+      "text": "auf jeden Fall braucht, ist Geduld. Und",
+      "start": 941.319,
+      "duration": 3.161
+    },
+    {
+      "text": "ich bin auch kein geduldiger Mensch, äh",
+      "start": 942.8,
+      "duration": 3.399
+    },
+    {
+      "text": "weil hier auf der Rückseite diese ganzen",
+      "start": 944.48,
+      "duration": 3.599
+    },
+    {
+      "text": "kleinen äh Muttern festzuschrauben ist",
+      "start": 946.199,
+      "duration": 4.0
+    },
+    {
+      "text": "echt eine Friemelarbeit und äh da muss",
+      "start": 948.079,
+      "duration": 3.68
+    },
+    {
+      "text": "man auf jeden Fall gucken, dass man da",
+      "start": 950.199,
+      "duration": 2.801
+    },
+    {
+      "text": "ruhig bleibt, sich ein bisschen Zeit",
+      "start": 951.759,
+      "duration": 2.56
+    },
+    {
+      "text": "nehmt. Also, es ist nicht nur mal eben",
+      "start": 953.0,
+      "duration": 3.0
+    },
+    {
+      "text": "gemacht. Ich bin jetzt auch schon länger",
+      "start": 954.319,
+      "duration": 2.921
+    },
+    {
+      "text": "da dran, diese Sachen hier",
+      "start": 956.0,
+      "duration": 2.519
+    },
+    {
+      "text": "zusammenzuschrauben. Also, das ist auf",
+      "start": 957.24,
+      "duration": 3.12
+    },
+    {
+      "text": "jeden Fall eine Friemalarbeit, aber",
+      "start": 958.519,
+      "duration": 3.401
+    },
+    {
+      "text": "hilft natürlich euren Geduldsfaraden so",
+      "start": 960.36,
+      "duration": 2.88
+    },
+    {
+      "text": "ein bisschen zu trainieren. Genau. Und",
+      "start": 961.92,
+      "duration": 2.88
+    },
+    {
+      "text": "jetzt schrauben wir das Ganze mal weiter",
+      "start": 963.24,
+      "duration": 2.719
+    },
+    {
+      "text": "und schrauben das Ganze mal ins Reck",
+      "start": 964.8,
+      "duration": 2.479
+    },
+    {
+      "text": "rein. Bauen wir jetzt die erste",
+      "start": 965.959,
+      "duration": 3.12
+    },
+    {
+      "text": "Reckblende fürs Unify Gateway einmal",
+      "start": 967.279,
+      "duration": 3.24
+    },
+    {
+      "text": "ein. Bevor ich das mache, muss ich",
+      "start": 969.079,
+      "duration": 3.56
+    },
+    {
+      "text": "natürlich erstmal die hinteren LANports",
+      "start": 970.519,
+      "duration": 3.88
+    },
+    {
+      "text": "des Gateways mit Kabeln verbinden. Da",
+      "start": 972.639,
+      "duration": 3.801
+    },
+    {
+      "text": "habe ich hier so kurze Patchkabel. Könnt",
+      "start": 974.399,
+      "duration": 3.12
+    },
+    {
+      "text": "auch gerne ein bisschen kürzer machen,",
+      "start": 976.44,
+      "duration": 2.16
+    },
+    {
+      "text": "ich hatte jetzt nur gerade keineren",
+      "start": 977.519,
+      "duration": 2.401
+    },
+    {
+      "text": "kürzeren da, deswegen, ich glaube, das",
+      "start": 978.6,
+      "duration": 3.359
+    },
+    {
+      "text": "sind hier so 50 cm, die gibt's aber z.B.",
+      "start": 979.92,
+      "duration": 4.56
+    },
+    {
+      "text": "auch in 25 oder ein 15. Ähm und dann",
+      "start": 981.959,
+      "duration": 3.68
+    },
+    {
+      "text": "könnt ihr natürlich das Ganze hier",
+      "start": 984.48,
+      "duration": 2.719
+    },
+    {
+      "text": "einfach hinten reinstecken. Das machen",
+      "start": 985.639,
+      "duration": 3.601
+    },
+    {
+      "text": "wir jetzt einmal mit allen fünf, damit",
+      "start": 987.199,
+      "duration": 3.76
+    },
+    {
+      "text": "wir hier auch die entsprechenden Kabel",
+      "start": 989.24,
+      "duration": 3.64
+    },
+    {
+      "text": "am Start haben. Weil es ist immer",
+      "start": 990.959,
+      "duration": 3.88
+    },
+    {
+      "text": "einfacher, wenn ihr erst quasi die",
+      "start": 992.88,
+      "duration": 4.319
+    },
+    {
+      "text": "Sachen hinten verkabelt und dann schaut,",
+      "start": 994.839,
+      "duration": 4.44
+    },
+    {
+      "text": "dass ihr das Ganze ähm dann",
+      "start": 997.199,
+      "duration": 3.521
+    },
+    {
+      "text": "reinschraubt, weil so müsst ihr da euch",
+      "start": 999.279,
+      "duration": 2.521
+    },
+    {
+      "text": "nicht irgendwie müsst da nicht",
+      "start": 1000.72,
+      "duration": 2.76
+    },
+    {
+      "text": "rumfummeln. Ja, das ganze machen wir",
+      "start": 1001.8,
+      "duration": 3.479
+    },
+    {
+      "text": "jetzt hier so dran. So, zack, dann haben",
+      "start": 1003.48,
+      "duration": 4.24
+    },
+    {
+      "text": "wir jetzt alle fünf verbunden und das",
+      "start": 1005.279,
+      "duration": 3.601
+    },
+    {
+      "text": "ganze wandert jetzt natürlich hier auf",
+      "start": 1007.72,
+      "duration": 3.76
+    },
+    {
+      "text": "der anderen Seite auch in die einzelnen",
+      "start": 1008.88,
+      "duration": 4.28
+    },
+    {
+      "text": "Ports. Die stecken wir jetzt hier mal so",
+      "start": 1011.48,
+      "duration": 5.0
+    },
+    {
+      "text": "rein. So, eins auf eins, zwei auf zwei.",
+      "start": 1013.16,
+      "duration": 4.479
+    },
+    {
+      "text": "Das ist ja mal ganz wichtig, dass man",
+      "start": 1016.48,
+      "duration": 3.56
+    },
+    {
+      "text": "das auch richtig dann beschriftet bzw.",
+      "start": 1017.639,
+      "duration": 4.32
+    },
+    {
+      "text": "richtig auch dann da reinsteckt. Und ihr",
+      "start": 1020.04,
+      "duration": 3.08
+    },
+    {
+      "text": "seht schon, es ist wirklich super",
+      "start": 1021.959,
+      "duration": 2.041
+    },
+    {
+      "text": "einfach, das hier einfach nur",
+      "start": 1023.12,
+      "duration": 2.16
+    },
+    {
+      "text": "reinzustecken. Da muss man nicht viel",
+      "start": 1024.0,
+      "duration": 3.28
+    },
+    {
+      "text": "löten, da steckt man einfach nur drauf",
+      "start": 1025.28,
+      "duration": 4.36
+    },
+    {
+      "text": "und dann ist das quasi schon verbunden.",
+      "start": 1027.28,
+      "duration": 4.519
+    },
+    {
+      "text": "So, jetzt haben wir hier die fünf Ports",
+      "start": 1029.64,
+      "duration": 4.159
+    },
+    {
+      "text": "einmal verbunden. So, d müssen wir",
+      "start": 1031.799,
+      "duration": 3.16
+    },
+    {
+      "text": "gucken, dass das erstmal bisschen hier",
+      "start": 1033.799,
+      "duration": 3.24
+    },
+    {
+      "text": "noch reinrücken, damit das dann noch",
+      "start": 1034.959,
+      "duration": 4.08
+    },
+    {
+      "text": "passt und dann schieben wir das einmal",
+      "start": 1037.039,
+      "duration": 4.241
+    },
+    {
+      "text": "hier so ein bisschen rein. So, genau.",
+      "start": 1039.039,
+      "duration": 3.321
+    },
+    {
+      "text": "Dann müssen wir wie gesagt die Kabel",
+      "start": 1041.28,
+      "duration": 1.84
+    },
+    {
+      "text": "mache ich gleich noch ein bisschen",
+      "start": 1042.36,
+      "duration": 1.839
+    },
+    {
+      "text": "schöner. Das müssen wir erstmal jetzt,",
+      "start": 1043.12,
+      "duration": 2.0
+    },
+    {
+      "text": "ich will erstmal nur, dass das Ding",
+      "start": 1044.199,
+      "duration": 2.681
+    },
+    {
+      "text": "jetzt drin ist, damit wir dann hier das",
+      "start": 1045.12,
+      "duration": 3.559
+    },
+    {
+      "text": "ganze machen können. Ich zieh mir mal",
+      "start": 1046.88,
+      "duration": 4.44
+    },
+    {
+      "text": "hier noch entsprechend zwei äh Schrauben",
+      "start": 1048.679,
+      "duration": 7.431
+    },
+    {
+      "text": "raus, damit ich die auch nutzen kann.",
+      "start": 1051.32,
+      "duration": 14.76
+    },
+    {
+      "text": "[Musik]",
+      "start": 1056.11,
+      "duration": 11.569
+    },
+    {
+      "text": "Die Blende ist jetzt soweit eingebaut.",
+      "start": 1066.08,
+      "duration": 3.0
+    },
+    {
+      "text": "Hier vorne passt alles. Was ich noch",
+      "start": 1067.679,
+      "duration": 3.321
+    },
+    {
+      "text": "vergessen hatte, war dieser POE",
+      "start": 1069.08,
+      "duration": 3.16
+    },
+    {
+      "text": "Injector. Den müssen wir ja auch noch",
+      "start": 1071.0,
+      "duration": 3.72
+    },
+    {
+      "text": "mit einbauen, weil der das Cloud Gateway",
+      "start": 1072.24,
+      "duration": 4.319
+    },
+    {
+      "text": "Max hat ja kein POE Port, dass jetzt",
+      "start": 1074.72,
+      "duration": 4.04
+    },
+    {
+      "text": "quasi dieser LAN 1 hier mit POE",
+      "start": 1076.559,
+      "duration": 4.0
+    },
+    {
+      "text": "ausgestattet ist, habe ich jetzt quasi",
+      "start": 1078.76,
+      "duration": 3.84
+    },
+    {
+      "text": "hier mit reingefriemelt. Das ist wir",
+      "start": 1080.559,
+      "duration": 3.521
+    },
+    {
+      "text": "echt eng hier. Da ist echt nicht so viel",
+      "start": 1082.6,
+      "duration": 2.68
+    },
+    {
+      "text": "Platz, aber es sieht jetzt halbwegs",
+      "start": 1084.08,
+      "duration": 2.16
+    },
+    {
+      "text": "sauber aus. Hab da so ein paar",
+      "start": 1085.28,
+      "duration": 2.8
+    },
+    {
+      "text": "Kabelkletts noch dran gemacht, damit das",
+      "start": 1086.24,
+      "duration": 3.679
+    },
+    {
+      "text": "noch schön aussieht. Das Stromkabel",
+      "start": 1088.08,
+      "duration": 4.52
+    },
+    {
+      "text": "wandert quasi hier vorne raus zu der",
+      "start": 1089.919,
+      "duration": 4.161
+    },
+    {
+      "text": "Steckdosenleiste vorne und wird dann",
+      "start": 1092.6,
+      "duration": 3.12
+    },
+    {
+      "text": "vorne entsprechend angeschlossen, sodass",
+      "start": 1094.08,
+      "duration": 3.28
+    },
+    {
+      "text": "das auch mit Strom versorgt ist. Also,",
+      "start": 1095.72,
+      "duration": 3.16
+    },
+    {
+      "text": "erster Part ist geschafft, jetzt geht's",
+      "start": 1097.36,
+      "duration": 2.72
+    },
+    {
+      "text": "weiter und jetzt bauen wir hier direkt",
+      "start": 1098.88,
+      "duration": 3.24
+    },
+    {
+      "text": "den LTE Router drüber, damit das dann",
+      "start": 1100.08,
+      "duration": 3.719
+    },
+    {
+      "text": "auch abgeschlossen ist. So, wir haben",
+      "start": 1102.12,
+      "duration": 4.439
+    },
+    {
+      "text": "jetzt hier den TP Link Router und das",
+      "start": 1103.799,
+      "duration": 3.88
+    },
+    {
+      "text": "ist ja dieser Standardrouter, den ich",
+      "start": 1106.559,
+      "duration": 2.161
+    },
+    {
+      "text": "auch schon mal getestet habe. Also,",
+      "start": 1107.679,
+      "duration": 2.561
+    },
+    {
+      "text": "falls ihr dazu mal mehr wissen wollt,",
+      "start": 1108.72,
+      "duration": 3.199
+    },
+    {
+      "text": "schaut einfach ins Video, was ich oben",
+      "start": 1110.24,
+      "duration": 3.919
+    },
+    {
+      "text": "rechts im Eck verlinkt habe. Äh, das ist",
+      "start": 1111.919,
+      "duration": 3.64
+    },
+    {
+      "text": "quasi so ein klassischer TPingrouter.",
+      "start": 1114.159,
+      "duration": 2.921
+    },
+    {
+      "text": "Der hat hinten so ein paar Anschlüsse",
+      "start": 1115.559,
+      "duration": 4.36
+    },
+    {
+      "text": "dran mit quasi SIM-Karte und auch",
+      "start": 1117.08,
+      "duration": 5.4
+    },
+    {
+      "text": "entsprechend Warn und LANports. Und den",
+      "start": 1119.919,
+      "duration": 4.041
+    },
+    {
+      "text": "bauen wir jetzt quasi hier einmal",
+      "start": 1122.48,
+      "duration": 3.16
+    },
+    {
+      "text": "komplett mit drauf. Das ist eigentlich",
+      "start": 1123.96,
+      "duration": 3.199
+    },
+    {
+      "text": "ganz einfach, weil ich habe hier schon",
+      "start": 1125.64,
+      "duration": 3.0
+    },
+    {
+      "text": "prechend diese Filzdinger vorbereitet,",
+      "start": 1127.159,
+      "duration": 3.561
+    },
+    {
+      "text": "sodass man das hier ganz einfach dran äh",
+      "start": 1128.64,
+      "duration": 3.76
+    },
+    {
+      "text": "machen kann und einklemmen kann, ohne",
+      "start": 1130.72,
+      "duration": 3.68
+    },
+    {
+      "text": "dass man da jetzt groß äh viel äh",
+      "start": 1132.4,
+      "duration": 3.159
+    },
+    {
+      "text": "festschrauben muss. Ich finde, das ist",
+      "start": 1134.4,
+      "duration": 2.24
+    },
+    {
+      "text": "eine super Sache, wenn man das so macht.",
+      "start": 1135.559,
+      "duration": 2.201
+    },
+    {
+      "text": "Ich drück das hier jetzt einmal kurz",
+      "start": 1136.64,
+      "duration": 2.6
+    },
+    {
+      "text": "rein, damit das Ganze dann auch",
+      "start": 1137.76,
+      "duration": 3.0
+    },
+    {
+      "text": "entsprechend hält. Jetzt ist das Ganze",
+      "start": 1139.24,
+      "duration": 3.36
+    },
+    {
+      "text": "hier drin. Ihr seht schon, da wackelt",
+      "start": 1140.76,
+      "duration": 3.72
+    },
+    {
+      "text": "nichts. Das ist wirklich bombenfest. Da",
+      "start": 1142.6,
+      "duration": 3.319
+    },
+    {
+      "text": "kann auch nichts passieren. Und das",
+      "start": 1144.48,
+      "duration": 2.64
+    },
+    {
+      "text": "coole ist, man kann es jederzeit da",
+      "start": 1145.919,
+      "duration": 2.281
+    },
+    {
+      "text": "wieder rausnehmen, wenn man irgendwas im",
+      "start": 1147.12,
+      "duration": 2.679
+    },
+    {
+      "text": "Gerät machen muss. Äh und muss dann",
+      "start": 1148.2,
+      "duration": 2.88
+    },
+    {
+      "text": "nicht irgendwie groß kleben und gucken,",
+      "start": 1149.799,
+      "duration": 2.841
+    },
+    {
+      "text": "dass es passt. Hier vorne sind auch noch",
+      "start": 1151.08,
+      "duration": 3.44
+    },
+    {
+      "text": "LEDs drauf. Äh, die muss man mal gucken,",
+      "start": 1152.64,
+      "duration": 3.159
+    },
+    {
+      "text": "ob man die dann sehen kann, wenn das",
+      "start": 1154.52,
+      "duration": 2.44
+    },
+    {
+      "text": "eingebaut ist. Das weiß ich ehrlich",
+      "start": 1155.799,
+      "duration": 2.36
+    },
+    {
+      "text": "gesagt noch nicht. Das werden wir uns",
+      "start": 1156.96,
+      "duration": 2.16
+    },
+    {
+      "text": "gleich auch noch später noch vielleicht",
+      "start": 1158.159,
+      "duration": 2.441
+    },
+    {
+      "text": "noch mal anschauen. Genau. Und jetzt",
+      "start": 1159.12,
+      "duration": 2.439
+    },
+    {
+      "text": "schrauben wir das Ganze hier auch",
+      "start": 1160.6,
+      "duration": 2.199
+    },
+    {
+      "text": "einfach ins Dreck rein und dann",
+      "start": 1161.559,
+      "duration": 2.761
+    },
+    {
+      "text": "verbinden wir quasi das nächste, also",
+      "start": 1162.799,
+      "duration": 3.441
+    },
+    {
+      "text": "dass wir das nächste Panel hier quasi",
+      "start": 1164.32,
+      "duration": 3.56
+    },
+    {
+      "text": "hinten festschrauben, damit das dann",
+      "start": 1166.24,
+      "duration": 3.0
+    },
+    {
+      "text": "auch verbunden werden kann mit den",
+      "start": 1167.88,
+      "duration": 2.88
+    },
+    {
+      "text": "beiden Antennen, die wir ja hier auf der",
+      "start": 1169.24,
+      "duration": 3.16
+    },
+    {
+      "text": "Rückseite sehen. Äh, da können wir das",
+      "start": 1170.76,
+      "duration": 3.24
+    },
+    {
+      "text": "dann dran machen und dann passt das. Ich",
+      "start": 1172.4,
+      "duration": 2.759
+    },
+    {
+      "text": "musste gerade noch mal ein bisschen",
+      "start": 1174.0,
+      "duration": 3.08
+    },
+    {
+      "text": "umbauen, weil es ist so ein bisschen wie",
+      "start": 1175.159,
+      "duration": 3.4
+    },
+    {
+      "text": "3D Schach, sage ich mal so. Man muss",
+      "start": 1177.08,
+      "duration": 2.92
+    },
+    {
+      "text": "hier vorne irgendwas äh quasi",
+      "start": 1178.559,
+      "duration": 3.161
+    },
+    {
+      "text": "festschrauben. Stellt dann fest, hier",
+      "start": 1180.0,
+      "duration": 2.96
+    },
+    {
+      "text": "hinten das Kabel passt dann doch nicht",
+      "start": 1181.72,
+      "duration": 2.52
+    },
+    {
+      "text": "mehr hier oben rein. Also musste, ich",
+      "start": 1182.96,
+      "duration": 2.56
+    },
+    {
+      "text": "habe jetzt gerade die die Reckwanne noch",
+      "start": 1184.24,
+      "duration": 3.0
+    },
+    {
+      "text": "mal nach oben gebaut. Hab dann auch",
+      "start": 1185.52,
+      "duration": 3.76
+    },
+    {
+      "text": "quasi an der Seite hier einmal das äh",
+      "start": 1187.24,
+      "duration": 4.52
+    },
+    {
+      "text": "Netzteil quasi durchgeführt. Das geht",
+      "start": 1189.28,
+      "duration": 3.879
+    },
+    {
+      "text": "jetzt quasi auf die andere Seite nach",
+      "start": 1191.76,
+      "duration": 2.76
+    },
+    {
+      "text": "vorne. Hier sehen wir es auch schon, da",
+      "start": 1193.159,
+      "duration": 2.601
+    },
+    {
+      "text": "habe ich schon beides quasi",
+      "start": 1194.52,
+      "duration": 3.279
+    },
+    {
+      "text": "angeschlossen, auch das Gateway und auch",
+      "start": 1195.76,
+      "duration": 4.039
+    },
+    {
+      "text": "den Poe Injector. Habe das hier sauber",
+      "start": 1197.799,
+      "duration": 3.481
+    },
+    {
+      "text": "an den Seiten durchgeführt, da ist zum",
+      "start": 1199.799,
+      "duration": 2.641
+    },
+    {
+      "text": "Glück auch noch ein bisschen Platz,",
+      "start": 1201.28,
+      "duration": 2.36
+    },
+    {
+      "text": "deswegen müsst ihr da mal ein bisschen",
+      "start": 1202.44,
+      "duration": 3.0
+    },
+    {
+      "text": "probieren. Das ist bei mir auch immer",
+      "start": 1203.64,
+      "duration": 2.64
+    },
+    {
+      "text": "so, dass man da auch erstmal",
+      "start": 1205.44,
+      "duration": 2.4
+    },
+    {
+      "text": "ausprobieren muss und dann feststellt,",
+      "start": 1206.28,
+      "duration": 2.36
+    },
+    {
+      "text": "funktioniert doch nicht so in der",
+      "start": 1207.84,
+      "duration": 2.0
+    },
+    {
+      "text": "Praxis, wie man sich in der Theorie",
+      "start": 1208.64,
+      "duration": 2.88
+    },
+    {
+      "text": "überlegt hat. Aber das passt jetzt",
+      "start": 1209.84,
+      "duration": 2.76
+    },
+    {
+      "text": "soweit. Das einzige, was ich jetzt noch",
+      "start": 1211.52,
+      "duration": 2.36
+    },
+    {
+      "text": "machen muss, ist halt hier oben noch",
+      "start": 1212.6,
+      "duration": 2.84
+    },
+    {
+      "text": "diese kleine Blende anbringen. Das mache",
+      "start": 1213.88,
+      "duration": 2.72
+    },
+    {
+      "text": "ich jetzt auch einmal ganz kurz und dann",
+      "start": 1215.44,
+      "duration": 2.479
+    },
+    {
+      "text": "sehen wir uns gleich wieder. Schauen wir",
+      "start": 1216.6,
+      "duration": 3.48
+    },
+    {
+      "text": "uns jetzt mal das fertige Reck an und",
+      "start": 1217.919,
+      "duration": 4.041
+    },
+    {
+      "text": "welches Konzept dahinter steht bzw. was",
+      "start": 1220.08,
+      "duration": 3.0
+    },
+    {
+      "text": "ich mir an der einen oder anderen Stelle",
+      "start": 1221.96,
+      "duration": 2.92
+    },
+    {
+      "text": "so ein bisschen überlegt habe. Zunächst",
+      "start": 1223.08,
+      "duration": 2.68
+    },
+    {
+      "text": "einmal haben sehen wir jetzt hier die",
+      "start": 1224.88,
+      "duration": 2.039
+    },
+    {
+      "text": "Vorderseite. Ich habe hier unten jetzt",
+      "start": 1225.76,
+      "duration": 2.56
+    },
+    {
+      "text": "ja die Schublade, die kann ich jetzt",
+      "start": 1226.919,
+      "duration": 3.321
+    },
+    {
+      "text": "einmal aufmachen und da finde ich dann",
+      "start": 1228.32,
+      "duration": 4.56
+    },
+    {
+      "text": "mein Zubehör, z.B. den U6 Lite, mein",
+      "start": 1230.24,
+      "duration": 4.36
+    },
+    {
+      "text": "Access Point, den ich quasi dann da",
+      "start": 1232.88,
+      "duration": 4.12
+    },
+    {
+      "text": "einfach rausnehmen kann oder meine G4",
+      "start": 1234.6,
+      "duration": 3.959
+    },
+    {
+      "text": "Instant Kamera, die ich dann zur",
+      "start": 1237.0,
+      "duration": 3.08
+    },
+    {
+      "text": "Raumüberwachung nutzen kann und die dann",
+      "start": 1238.559,
+      "duration": 3.201
+    },
+    {
+      "text": "entsprechend irgendwo an der Tür",
+      "start": 1240.08,
+      "duration": 4.44
+    },
+    {
+      "text": "irgendwo am Flur entsprechend platzieren",
+      "start": 1241.76,
+      "duration": 4.12
+    },
+    {
+      "text": "kann im Raum, sod, dass ich dann immer",
+      "start": 1244.52,
+      "duration": 3.039
+    },
+    {
+      "text": "den Raum überwachen kann und sehen kann,",
+      "start": 1245.88,
+      "duration": 3.48
+    },
+    {
+      "text": "wenn ich jetzt mal nicht im Büro bin,",
+      "start": 1247.559,
+      "duration": 3.561
+    },
+    {
+      "text": "was da gerade abgeht. Dann drehen wir",
+      "start": 1249.36,
+      "duration": 3.36
+    },
+    {
+      "text": "das Ganze einmal um auf die Rückseite,",
+      "start": 1251.12,
+      "duration": 2.96
+    },
+    {
+      "text": "weil das natürlich viel viel spannender",
+      "start": 1252.72,
+      "duration": 3.12
+    },
+    {
+      "text": "ist als die Vorderseite. Hier haben wir",
+      "start": 1254.08,
+      "duration": 2.8
+    },
+    {
+      "text": "dann unterschiedlichste",
+      "start": 1255.84,
+      "duration": 2.6
+    },
+    {
+      "text": "Anschlussmöglichkeiten. Fangen wir mal",
+      "start": 1256.88,
+      "duration": 3.48
+    },
+    {
+      "text": "oben an. Ich könnte dann z.B. jetzt hier",
+      "start": 1258.44,
+      "duration": 3.56
+    },
+    {
+      "text": "den LTE Router nehmen, könnte dann hier",
+      "start": 1260.36,
+      "duration": 3.72
+    },
+    {
+      "text": "mein Waren 1 vom LTE Router nehmen und",
+      "start": 1262.0,
+      "duration": 4.24
+    },
+    {
+      "text": "habe hier unten mein Unify Gateway Warn",
+      "start": 1264.08,
+      "duration": 4.16
+    },
+    {
+      "text": "1 und kann dann z.B. das mitgelieferte",
+      "start": 1266.24,
+      "duration": 4.28
+    },
+    {
+      "text": "Kabel vom Unify Gateway nehmen und mir",
+      "start": 1268.24,
+      "duration": 4.72
+    },
+    {
+      "text": "dann quasi hier oben den Waren 1 einmal",
+      "start": 1270.52,
+      "duration": 4.08
+    },
+    {
+      "text": "patchen und dann hier unten einmal",
+      "start": 1272.96,
+      "duration": 3.04
+    },
+    {
+      "text": "reinstecken. Also es ist auch so ein",
+      "start": 1274.6,
+      "duration": 2.52
+    },
+    {
+      "text": "bisschen wie ein Patchpanel. Ich kann",
+      "start": 1276.0,
+      "duration": 2.919
+    },
+    {
+      "text": "mir das jederzeit quasi flexibel",
+      "start": 1277.12,
+      "duration": 3.28
+    },
+    {
+      "text": "einteilen und wenn ich jetzt z.B. vor",
+      "start": 1278.919,
+      "duration": 3.201
+    },
+    {
+      "text": "Ort bin und sage: \"Okay, es gibt hier",
+      "start": 1280.4,
+      "duration": 4.0
+    },
+    {
+      "text": "eine feste Internetleitung, die über A45",
+      "start": 1282.12,
+      "duration": 3.72
+    },
+    {
+      "text": "läuft, dann kann ich es ganz einfach",
+      "start": 1284.4,
+      "duration": 2.72
+    },
+    {
+      "text": "machen. Dann ziehe ich den hier raus,",
+      "start": 1285.84,
+      "duration": 3.76
+    },
+    {
+      "text": "pack den z.B. in LAN 2 rein, äh s, dass",
+      "start": 1287.12,
+      "duration": 4.0
+    },
+    {
+      "text": "ich dann da mit dem LTE Router sogar",
+      "start": 1289.6,
+      "duration": 2.88
+    },
+    {
+      "text": "noch ein Filover oder einen",
+      "start": 1291.12,
+      "duration": 3.28
+    },
+    {
+      "text": "Backupleitung habe. Dann muss ich",
+      "start": 1292.48,
+      "duration": 4.4
+    },
+    {
+      "text": "natürlich entsprechend den LAN 2 am",
+      "start": 1294.4,
+      "duration": 4.0
+    },
+    {
+      "text": "Unify Gateway umkonfigurieren als",
+      "start": 1296.88,
+      "duration": 3.0
+    },
+    {
+      "text": "Warnport, aber das lässt sich ja",
+      "start": 1298.4,
+      "duration": 3.84
+    },
+    {
+      "text": "softwareitig alles lösen. Dann haben wir",
+      "start": 1299.88,
+      "duration": 4.6
+    },
+    {
+      "text": "noch die Möglichkeit hier die Antennen",
+      "start": 1302.24,
+      "duration": 3.36
+    },
+    {
+      "text": "dran zu schrauben. Das heißt, die kann",
+      "start": 1304.48,
+      "duration": 3.24
+    },
+    {
+      "text": "ich hier jetzt ganz easy entsprechend",
+      "start": 1305.6,
+      "duration": 4.28
+    },
+    {
+      "text": "anbringen. Also einfach festschrauben,",
+      "start": 1307.72,
+      "duration": 4.72
+    },
+    {
+      "text": "äh wie man das quasi vom Router äh auch",
+      "start": 1309.88,
+      "duration": 4.039
+    },
+    {
+      "text": "kennt. Der Vorteil hierbei ist",
+      "start": 1312.44,
+      "duration": 2.92
+    },
+    {
+      "text": "natürlich, dass die jetzt auch ein",
+      "start": 1313.919,
+      "duration": 3.401
+    },
+    {
+      "text": "bisschen rausstehen und ich die dann",
+      "start": 1315.36,
+      "duration": 4.6
+    },
+    {
+      "text": "hier auch nutzen kann quasi. Und das",
+      "start": 1317.32,
+      "duration": 4.359
+    },
+    {
+      "text": "coole dabei ist auch, ich brauche sie",
+      "start": 1319.96,
+      "duration": 2.68
+    },
+    {
+      "text": "dann eigentlich auch gar nicht mehr",
+      "start": 1321.679,
+      "duration": 3.081
+    },
+    {
+      "text": "abmachen, sondern kann sie wirklich dann",
+      "start": 1322.64,
+      "duration": 3.56
+    },
+    {
+      "text": "einfach im Deckel verschwinden lassen.",
+      "start": 1324.76,
+      "duration": 3.0
+    },
+    {
+      "text": "Ich kann sie jetzt hier so hoch machen.",
+      "start": 1326.2,
+      "duration": 2.64
+    },
+    {
+      "text": "Deswegen war mir auch wichtig, dass",
+      "start": 1327.76,
+      "duration": 2.84
+    },
+    {
+      "text": "diese Blende ganz nach oben kommt.",
+      "start": 1328.84,
+      "duration": 3.16
+    },
+    {
+      "text": "Genau. Und was man auch machen kann,",
+      "start": 1330.6,
+      "duration": 2.76
+    },
+    {
+      "text": "klar, wir haben ja hier jetzt unseren",
+      "start": 1332.0,
+      "duration": 2.799
+    },
+    {
+      "text": "POE Port, den kann ich jetzt einfach",
+      "start": 1333.36,
+      "duration": 2.559
+    },
+    {
+      "text": "nutzen. Da gehe ich mit dem",
+      "start": 1334.799,
+      "duration": 3.12
+    },
+    {
+      "text": "Netzwerkkabel rein, hab dann hier meinen",
+      "start": 1335.919,
+      "duration": 4.801
+    },
+    {
+      "text": "entsprechenden äh ja, Accesspoint, mach",
+      "start": 1337.919,
+      "duration": 5.081
+    },
+    {
+      "text": "den einfach da quasi dran. So und dann",
+      "start": 1340.72,
+      "duration": 3.559
+    },
+    {
+      "text": "habe ich quasi hier die Möglichkeit",
+      "start": 1343.0,
+      "duration": 2.88
+    },
+    {
+      "text": "darüber einen WLAN aufzubauen, wenn es",
+      "start": 1344.279,
+      "duration": 3.481
+    },
+    {
+      "text": "den jetzt hier reingeht. Na, manchmal",
+      "start": 1345.88,
+      "duration": 3.44
+    },
+    {
+      "text": "ist es ein bisschen schwierig. So, jetzt",
+      "start": 1347.76,
+      "duration": 2.88
+    },
+    {
+      "text": "ist alles verwunden. So, ich jetzt hier",
+      "start": 1349.32,
+      "duration": 3.04
+    },
+    {
+      "text": "auch meinen entsprechenden Accesspoint",
+      "start": 1350.64,
+      "duration": 3.039
+    },
+    {
+      "text": "habe, den ich dann letztendlich nutzen",
+      "start": 1352.36,
+      "duration": 3.4
+    },
+    {
+      "text": "kann, um auch da im Büro entsprechendes",
+      "start": 1353.679,
+      "duration": 3.681
+    },
+    {
+      "text": "WLAN zu haben. Also, das ist auf jeden",
+      "start": 1355.76,
+      "duration": 2.84
+    },
+    {
+      "text": "Fall eine solide Sache. Kommen wir",
+      "start": 1357.36,
+      "duration": 2.679
+    },
+    {
+      "text": "abschließend noch zu meinem persönlichen",
+      "start": 1358.6,
+      "duration": 3.24
+    },
+    {
+      "text": "Fazit und meinem Eindruck. Was habe ich",
+      "start": 1360.039,
+      "duration": 3.441
+    },
+    {
+      "text": "gelernt beim Bau von diesem mobilen",
+      "start": 1361.84,
+      "duration": 3.439
+    },
+    {
+      "text": "Unify Reck? Zunächst mal muss man sagen,",
+      "start": 1363.48,
+      "duration": 3.079
+    },
+    {
+      "text": "man sollte auf jeden Fall Geduld",
+      "start": 1365.279,
+      "duration": 2.76
+    },
+    {
+      "text": "mitbringen. Das dauert auf jeden Fall",
+      "start": 1366.559,
+      "duration": 2.921
+    },
+    {
+      "text": "ein bisschen, bis man das quasi gebaut",
+      "start": 1368.039,
+      "duration": 2.76
+    },
+    {
+      "text": "hat. Ich habe jetzt glaube ich in Summe",
+      "start": 1369.48,
+      "duration": 3.439
+    },
+    {
+      "text": "auch 2 d Stunden dran gesessen, das",
+      "start": 1370.799,
+      "duration": 4.12
+    },
+    {
+      "text": "vernünftig zu bauen, weil in der Praxis",
+      "start": 1372.919,
+      "duration": 3.161
+    },
+    {
+      "text": "sieht's immer ein bisschen anders aus,",
+      "start": 1374.919,
+      "duration": 2.64
+    },
+    {
+      "text": "als man sich das in der Theorie überlegt",
+      "start": 1376.08,
+      "duration": 3.719
+    },
+    {
+      "text": "hat. Gerade wenn man z.B. Sachen hat, wo",
+      "start": 1377.559,
+      "duration": 3.6
+    },
+    {
+      "text": "man vorne was dran schrauben möchte und",
+      "start": 1379.799,
+      "duration": 2.841
+    },
+    {
+      "text": "hinten was dran schrauben möchte. Das",
+      "start": 1381.159,
+      "duration": 2.64
+    },
+    {
+      "text": "hat bei mir nicht so ganz so gut",
+      "start": 1382.64,
+      "duration": 2.88
+    },
+    {
+      "text": "funktioniert, weil ich diese Reckwannen",
+      "start": 1383.799,
+      "duration": 3.081
+    },
+    {
+      "text": "von der Tiefe ein bisschen unterschätzt",
+      "start": 1385.52,
+      "duration": 3.2
+    },
+    {
+      "text": "habe. Das heißt, wenn ich eine Reckwanne",
+      "start": 1386.88,
+      "duration": 3.12
+    },
+    {
+      "text": "vorne reingeschoben habe, habe ich",
+      "start": 1388.72,
+      "duration": 2.439
+    },
+    {
+      "text": "hinten keine Möglichkeit mehr gehabt,",
+      "start": 1390.0,
+      "duration": 2.72
+    },
+    {
+      "text": "irgendwas anderes dran zu schrauben. Das",
+      "start": 1391.159,
+      "duration": 2.801
+    },
+    {
+      "text": "hätte man natürlich lösen können, indem",
+      "start": 1392.72,
+      "duration": 2.439
+    },
+    {
+      "text": "man einfach eine Flex genommen hätte und",
+      "start": 1393.96,
+      "duration": 2.599
+    },
+    {
+      "text": "diese Reektwand ein bisschen gekürzt",
+      "start": 1395.159,
+      "duration": 2.361
+    },
+    {
+      "text": "hätte, aber ich will das ja auch so",
+      "start": 1396.559,
+      "duration": 2.24
+    },
+    {
+      "text": "machen, dass man am Ende das auch",
+      "start": 1397.52,
+      "duration": 2.8
+    },
+    {
+      "text": "vernünftig nachbauen kann. Das ist",
+      "start": 1398.799,
+      "duration": 2.76
+    },
+    {
+      "text": "überhaupt kein Problem gewesen. Das habe",
+      "start": 1400.32,
+      "duration": 2.599
+    },
+    {
+      "text": "ich ein bisschen jetzt variiert. Und",
+      "start": 1401.559,
+      "duration": 2.961
+    },
+    {
+      "text": "auch das mit den Kabeln, dass man die",
+      "start": 1402.919,
+      "duration": 3.36
+    },
+    {
+      "text": "innen durchführen kann, sollte man auch",
+      "start": 1404.52,
+      "duration": 3.039
+    },
+    {
+      "text": "gucken, dass man nicht zwei Reckwannen",
+      "start": 1406.279,
+      "duration": 2.52
+    },
+    {
+      "text": "übereinander macht, sondern wirklich",
+      "start": 1407.559,
+      "duration": 2.961
+    },
+    {
+      "text": "immer in einen he dazwischen Platz",
+      "start": 1408.799,
+      "duration": 3.441
+    },
+    {
+      "text": "lässt, um das Ganze dann auch sauber",
+      "start": 1410.52,
+      "duration": 3.24
+    },
+    {
+      "text": "rumführen zu können. Wenn ihr jetzt",
+      "start": 1412.24,
+      "duration": 3.08
+    },
+    {
+      "text": "Interesse bekommen habt, da sowas auch",
+      "start": 1413.76,
+      "duration": 2.96
+    },
+    {
+      "text": "nachzubauen, checkt gerne auch die",
+      "start": 1415.32,
+      "duration": 2.719
+    },
+    {
+      "text": "Videobeschreibung ab. Da habe ich eine",
+      "start": 1416.72,
+      "duration": 3.079
+    },
+    {
+      "text": "Thomanliste reingefügt und auch eine",
+      "start": 1418.039,
+      "duration": 3.361
+    },
+    {
+      "text": "Amazon Liste, wo dann wirklich alle",
+      "start": 1419.799,
+      "duration": 3.721
+    },
+    {
+      "text": "Teile noch mal miniziös aufgelistet",
+      "start": 1421.4,
+      "duration": 3.44
+    },
+    {
+      "text": "sind, sodass der ein oder andere von",
+      "start": 1423.52,
+      "duration": 2.72
+    },
+    {
+      "text": "euch vielleicht sagen kann: \"Hey, ich",
+      "start": 1424.84,
+      "duration": 2.88
+    },
+    {
+      "text": "baue Teile davon nach oder baue sogar",
+      "start": 1426.24,
+      "duration": 3.2
+    },
+    {
+      "text": "das Kompeterek nach.\" Das würde mich auf",
+      "start": 1427.72,
+      "duration": 2.76
+    },
+    {
+      "text": "jeden Fall interessieren. Wenn ihr sowas",
+      "start": 1429.44,
+      "duration": 2.119
+    },
+    {
+      "text": "gebaut habt, schreibt dann gerne mal",
+      "start": 1430.48,
+      "duration": 3.16
+    },
+    {
+      "text": "einen Kommentar unter das Video. Meine",
+      "start": 1431.559,
+      "duration": 3.281
+    },
+    {
+      "text": "Instagram Follower wussten schon ein",
+      "start": 1433.64,
+      "duration": 2.519
+    },
+    {
+      "text": "bisschen früher, dass ich dieses Rack",
+      "start": 1434.84,
+      "duration": 3.04
+    },
+    {
+      "text": "baue, denn die folgen mir regelmäßig und",
+      "start": 1436.159,
+      "duration": 2.681
+    },
+    {
+      "text": "da nehme ich euch so ein bisschen",
+      "start": 1437.88,
+      "duration": 2.32
+    },
+    {
+      "text": "abseits von diesem YouTube-Kanal hinter",
+      "start": 1438.84,
+      "duration": 2.4
+    },
+    {
+      "text": "die Kulissen und zeige euch so ein",
+      "start": 1440.2,
+      "duration": 2.359
+    },
+    {
+      "text": "bisschen, was ich hier schon so auf dem",
+      "start": 1441.24,
+      "duration": 3.039
+    },
+    {
+      "text": "Tisch liegen habe, welche Produkte als",
+      "start": 1442.559,
+      "duration": 3.48
+    },
+    {
+      "text": "nächstes kommen und was bei mir so im",
+      "start": 1444.279,
+      "duration": 3.321
+    },
+    {
+      "text": "Alltag los ist. Also könnt ihr mir gerne",
+      "start": 1446.039,
+      "duration": 3.081
+    },
+    {
+      "text": "folgen. Check dafür einfach meinen",
+      "start": 1447.6,
+      "duration": 3.24
+    },
+    {
+      "text": "Instagramkanal auf, Link dazu unten in",
+      "start": 1449.12,
+      "duration": 3.6
+    },
+    {
+      "text": "der Videobeschreibung. Falls du jetzt",
+      "start": 1450.84,
+      "duration": 3.76
+    },
+    {
+      "text": "wissen möchtest, wie man die Software",
+      "start": 1452.72,
+      "duration": 3.36
+    },
+    {
+      "text": "und auch die ganze Konfiguration von",
+      "start": 1454.6,
+      "duration": 3.6
+    },
+    {
+      "text": "diesem mobilen Unify Re vornimmt, dann",
+      "start": 1456.08,
+      "duration": 3.4
+    },
+    {
+      "text": "check auch gerne Mal ein zweites Video",
+      "start": 1458.2,
+      "duration": 2.64
+    },
+    {
+      "text": "ab. Habe ich natürlich entsprechend",
+      "start": 1459.48,
+      "duration": 3.12
+    },
+    {
+      "text": "verlinkt. Oder schau auch gerne meine",
+      "start": 1460.84,
+      "duration": 4.079
+    },
+    {
+      "text": "Unifi, da gibt's viele weitere coole",
+      "start": 1462.6,
+      "duration": 4.04
+    },
+    {
+      "text": "Videos zum Thema Unifrei. Gerne",
+      "start": 1464.919,
+      "duration": 3.401
+    },
+    {
+      "text": "abchecken, Link oben rechts im Eck oder",
+      "start": 1466.64,
+      "duration": 3.36
+    },
+    {
+      "text": "unten in der Videobeschreibung. Wenn dir",
+      "start": 1468.32,
+      "duration": 3.359
+    },
+    {
+      "text": "dieses Video zum mobilen Univereck",
+      "start": 1470.0,
+      "duration": 3.0
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 1471.679,
+      "duration": 2.841
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 1473.0,
+      "duration": 3.279
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 1474.52,
+      "duration": 3.68
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig bru",
+      "start": 1476.279,
+      "duration": 3.321
+    },
+    {
+      "text": "wirst, sobald ich ein neues Video",
+      "start": 1478.2,
+      "duration": 2.959
+    },
+    {
+      "text": "hochlade. Ich bedanke mich bei dir fürs",
+      "start": 1479.6,
+      "duration": 3.16
+    },
+    {
+      "text": "Zuschauen und sage ciao bis zum nächsten",
+      "start": 1481.159,
+      "duration": 3.761
+    },
+    {
+      "text": "Mal.",
+      "start": 1482.76,
+      "duration": 9.279
+    },
+    {
+      "text": "[Musik]",
+      "start": 1484.92,
+      "duration": 10.06
+    },
+    {
+      "text": "Oh",
+      "start": 1492.039,
+      "duration": 6.191
+    },
+    {
+      "text": "[Musik]",
+      "start": 1494.98,
+      "duration": 3.25
+    }
+  ]
+}

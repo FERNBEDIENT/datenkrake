@@ -1,0 +1,2596 @@
+{
+  "video_id": "pdy4hgnxh7U",
+  "title": "UniFi Flex 2.5G PoE Switch with 10G SFP Port | Home Network Upgrade",
+  "url": "https://www.youtube.com/watch?v=pdy4hgnxh7U",
+  "upload_date": null,
+  "duration": 937.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Das hier ist der neue Uni Flex 2,5G POE",
+      "start": 0.28,
+      "duration": 5.92
+    },
+    {
+      "text": "Switch. Was der kann und wie der im",
+      "start": 4.12,
+      "duration": 3.88
+    },
+    {
+      "text": "Vergleich sich zu anderen Unify Switchen",
+      "start": 6.2,
+      "duration": 3.16
+    },
+    {
+      "text": "schlägt und was mir aufgefallen ist beim",
+      "start": 8.0,
+      "duration": 2.679
+    },
+    {
+      "text": "Testen, genau das schauen wir uns an in",
+      "start": 9.36,
+      "duration": 3.86
+    },
+    {
+      "text": "diesem Video.",
+      "start": 10.679,
+      "duration": 7.44
+    },
+    {
+      "text": "[Musik]",
+      "start": 13.22,
+      "duration": 6.26
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 18.119,
+      "duration": 2.601
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 19.48,
+      "duration": 2.799
+    },
+    {
+      "text": "eingeschaltet hast. Heute geht es um",
+      "start": 20.72,
+      "duration": 3.36
+    },
+    {
+      "text": "diesen Achtport Switch und das ist der",
+      "start": 22.279,
+      "duration": 5.361
+    },
+    {
+      "text": "Unifix 2,5G POE. Das ist quasi ein",
+      "start": 24.08,
+      "duration": 5.56
+    },
+    {
+      "text": "Achtport Switch, den ich leistungsstark",
+      "start": 27.64,
+      "duration": 3.559
+    },
+    {
+      "text": "nutzen kann. Das ist quasi so ein",
+      "start": 29.64,
+      "duration": 3.56
+    },
+    {
+      "text": "bisschen das Pong Down zum Cloud Gateway",
+      "start": 31.199,
+      "duration": 3.481
+    },
+    {
+      "text": "Fiber, was ich ja hier auf dem Kanal",
+      "start": 33.2,
+      "duration": 3.4
+    },
+    {
+      "text": "auch schon vorgestellt habe. Und mit",
+      "start": 34.68,
+      "duration": 3.76
+    },
+    {
+      "text": "diesem Switch habe ich die Möglichkeit,",
+      "start": 36.6,
+      "duration": 4.0
+    },
+    {
+      "text": "das Ganze über 10G anzubinden und habe",
+      "start": 38.44,
+      "duration": 4.84
+    },
+    {
+      "text": "2,5G und POE Plus+. Das werden wir aber",
+      "start": 40.6,
+      "duration": 4.04
+    },
+    {
+      "text": "jetzt mal alles im genauen Detail",
+      "start": 43.28,
+      "duration": 3.24
+    },
+    {
+      "text": "anschauen, was dieser Switch kann, was",
+      "start": 44.64,
+      "duration": 3.0
+    },
+    {
+      "text": "ich vielleicht auch für Nachteile",
+      "start": 46.52,
+      "duration": 2.64
+    },
+    {
+      "text": "gefunden habe oder Kritikpunkte, das",
+      "start": 47.64,
+      "duration": 3.399
+    },
+    {
+      "text": "seht ihr natürlich am späteren Teil des",
+      "start": 49.16,
+      "duration": 3.76
+    },
+    {
+      "text": "Videos. Und welche Möglichkeiten der",
+      "start": 51.039,
+      "duration": 3.561
+    },
+    {
+      "text": "Konfiguration ich habe, das schauen wir",
+      "start": 52.92,
+      "duration": 2.799
+    },
+    {
+      "text": "uns in diesem Video an. Und ich würde",
+      "start": 54.6,
+      "duration": 2.84
+    },
+    {
+      "text": "sagen, wir legen direkt los. Hier seht",
+      "start": 55.719,
+      "duration": 3.601
+    },
+    {
+      "text": "ihr den Lieferumfang vom Unified Flex",
+      "start": 57.44,
+      "duration": 4.759
+    },
+    {
+      "text": "2,5G POE Switch, den klassischen A8Port",
+      "start": 59.32,
+      "duration": 4.799
+    },
+    {
+      "text": "Switch. Wir haben dabei einmal natürlich",
+      "start": 62.199,
+      "duration": 3.401
+    },
+    {
+      "text": "den Switch selber, den werden wir uns",
+      "start": 64.119,
+      "duration": 2.601
+    },
+    {
+      "text": "gleich im Detail noch mal ein bisschen",
+      "start": 65.6,
+      "duration": 2.72
+    },
+    {
+      "text": "näher anschauen. Dann gibt's hier so",
+      "start": 66.72,
+      "duration": 3.32
+    },
+    {
+      "text": "eine Halterung mit dabei, die kann ich",
+      "start": 68.32,
+      "duration": 3.92
+    },
+    {
+      "text": "quasi einfach hier unten dran machen.",
+      "start": 70.04,
+      "duration": 3.2
+    },
+    {
+      "text": "Kann den dann letztendlich so",
+      "start": 72.24,
+      "duration": 2.28
+    },
+    {
+      "text": "festmachen. Wir sehen es ja hier und",
+      "start": 73.24,
+      "duration": 2.199
+    },
+    {
+      "text": "dann kann ich habe ich hier zwei",
+      "start": 74.52,
+      "duration": 2.48
+    },
+    {
+      "text": "Schrauben, sodass, wenn ich das Ganze an",
+      "start": 75.439,
+      "duration": 3.36
+    },
+    {
+      "text": "der Wand montieren möchte oder irgendwo,",
+      "start": 77.0,
+      "duration": 3.64
+    },
+    {
+      "text": "kann ich das dann ganz einfach damit",
+      "start": 78.799,
+      "duration": 3.241
+    },
+    {
+      "text": "tun. Dann haben wir hier noch so eine",
+      "start": 80.64,
+      "duration": 3.04
+    },
+    {
+      "text": "kleine Schablone mit dabei, wo ich das",
+      "start": 82.04,
+      "duration": 2.96
+    },
+    {
+      "text": "Ganze dann anzeichnen kann, sogar auch",
+      "start": 83.68,
+      "duration": 2.759
+    },
+    {
+      "text": "mit Wasserwage integriert, sodass ich",
+      "start": 85.0,
+      "duration": 3.32
+    },
+    {
+      "text": "den wirklich perfekt ausrichten kann,",
+      "start": 86.439,
+      "duration": 3.64
+    },
+    {
+      "text": "meine zwei Löcher machen kann und dann",
+      "start": 88.32,
+      "duration": 3.56
+    },
+    {
+      "text": "loslegen kann. Jetzt haben wir quasi den",
+      "start": 90.079,
+      "duration": 3.521
+    },
+    {
+      "text": "Lieferumfang soweit fertig. Das einzige,",
+      "start": 91.88,
+      "duration": 2.919
+    },
+    {
+      "text": "was mir jetzt hier an dieser Stelle",
+      "start": 93.6,
+      "duration": 3.559
+    },
+    {
+      "text": "fehlt, ist das Netzteil. Das ist nämlich",
+      "start": 94.799,
+      "duration": 4.0
+    },
+    {
+      "text": "nicht mit inkludiert. Das müsst ihr",
+      "start": 97.159,
+      "duration": 3.6
+    },
+    {
+      "text": "extra kaufen. Das Gute ist, dass ich zum",
+      "start": 98.799,
+      "duration": 3.881
+    },
+    {
+      "text": "Glück vom Cloudgate by Fiber noch das",
+      "start": 100.759,
+      "duration": 3.521
+    },
+    {
+      "text": "Netzteil habe. Das heißt, das kann ich",
+      "start": 102.68,
+      "duration": 2.759
+    },
+    {
+      "text": "jetzt gleich nutzen, um euch das zu",
+      "start": 104.28,
+      "duration": 3.119
+    },
+    {
+      "text": "zeigen. Oder ihr habt so einen potenten",
+      "start": 105.439,
+      "duration": 5.04
+    },
+    {
+      "text": "Switch, der POE++++ kann, dann könnt ihr",
+      "start": 107.399,
+      "duration": 4.4
+    },
+    {
+      "text": "den Switch natürlich damit auch",
+      "start": 110.479,
+      "duration": 2.68
+    },
+    {
+      "text": "betreiben. Ich find es ein bisschen",
+      "start": 111.799,
+      "duration": 3.241
+    },
+    {
+      "text": "blöd, dass es nicht mit dabei ist oder",
+      "start": 113.159,
+      "duration": 3.041
+    },
+    {
+      "text": "dass man wenigstens die Erwähnung",
+      "start": 115.04,
+      "duration": 2.719
+    },
+    {
+      "text": "bekommt, hey, hier ist kein Netzteil mit",
+      "start": 116.2,
+      "duration": 3.239
+    },
+    {
+      "text": "dabei, musst du noch extra mit dazu",
+      "start": 117.759,
+      "duration": 2.921
+    },
+    {
+      "text": "kaufen. Das habe ich nicht gewusst,",
+      "start": 119.439,
+      "duration": 2.161
+    },
+    {
+      "text": "sonst hätte ich natürlich auch direkt",
+      "start": 120.68,
+      "duration": 2.439
+    },
+    {
+      "text": "ein Netzteil mitgekauft oder mir halt",
+      "start": 121.6,
+      "duration": 2.92
+    },
+    {
+      "text": "entsprechend noch ein Switch geholt, der",
+      "start": 123.119,
+      "duration": 3.561
+    },
+    {
+      "text": "auch dieses PWE Plus+ unterstützt.",
+      "start": 124.52,
+      "duration": 3.4
+    },
+    {
+      "text": "Schauen wir uns den Switch jetzt mal ein",
+      "start": 126.68,
+      "duration": 2.76
+    },
+    {
+      "text": "bisschen näher im Detail an, welche",
+      "start": 127.92,
+      "duration": 3.319
+    },
+    {
+      "text": "Anschlussmöglichkeiten ich da habe und",
+      "start": 129.44,
+      "duration": 4.0
+    },
+    {
+      "text": "was man wo findet. Wenn wir ganz links",
+      "start": 131.239,
+      "duration": 3.64
+    },
+    {
+      "text": "sind, haben wir hier quasi eine ganz",
+      "start": 133.44,
+      "duration": 3.12
+    },
+    {
+      "text": "kleine LED, die gibt immer den Status",
+      "start": 134.879,
+      "duration": 3.0
+    },
+    {
+      "text": "an, wie der Switch gerade, welchem",
+      "start": 136.56,
+      "duration": 2.52
+    },
+    {
+      "text": "Status der gerade ist, ob er gerade",
+      "start": 137.879,
+      "duration": 3.121
+    },
+    {
+      "text": "updatet etc. Die kann sich auch in der",
+      "start": 139.08,
+      "duration": 3.2
+    },
+    {
+      "text": "Farbe verändern, also das immer noch",
+      "start": 141.0,
+      "duration": 2.879
+    },
+    {
+      "text": "ganz wichtig. Dann haben wir das",
+      "start": 142.28,
+      "duration": 5.56
+    },
+    {
+      "text": "Hauptmerkmal, die 8 AD45 2,5G",
+      "start": 143.879,
+      "duration": 6.241
+    },
+    {
+      "text": "POE Plus+ Ports. Das heißt, hier kann",
+      "start": 147.84,
+      "duration": 4.44
+    },
+    {
+      "text": "ich auch Geräte anschließen. Was",
+      "start": 150.12,
+      "duration": 3.88
+    },
+    {
+      "text": "bedeutet POE? Das ist Power over",
+      "start": 152.28,
+      "duration": 3.56
+    },
+    {
+      "text": "Easernet. S, dass ich hier dann z.B. ein",
+      "start": 154.0,
+      "duration": 3.48
+    },
+    {
+      "text": "Accesspoint drüber anschließen kann oder",
+      "start": 155.84,
+      "duration": 3.88
+    },
+    {
+      "text": "auch eine Unify Kamera und damit diese",
+      "start": 157.48,
+      "duration": 3.6
+    },
+    {
+      "text": "Geräte auch gleichzeitig mit Strom",
+      "start": 159.72,
+      "duration": 2.879
+    },
+    {
+      "text": "versorgen kann. Es gibt z.B. auch so",
+      "start": 161.08,
+      "duration": 3.76
+    },
+    {
+      "text": "ganz kleine Mini Switch, die auch quasi",
+      "start": 162.599,
+      "duration": 3.64
+    },
+    {
+      "text": "nur bei POE laufen, wo man dann",
+      "start": 164.84,
+      "duration": 3.24
+    },
+    {
+      "text": "letztendlich auch das Netzwerk ganz easy",
+      "start": 166.239,
+      "duration": 3.441
+    },
+    {
+      "text": "erweitern kann. ist auf jeden Fall eine",
+      "start": 168.08,
+      "duration": 3.239
+    },
+    {
+      "text": "coole Sache. Dann haben wir rechts",
+      "start": 169.68,
+      "duration": 4.4
+    },
+    {
+      "text": "daneben diese Combo. Das ist die 10G",
+      "start": 171.319,
+      "duration": 4.081
+    },
+    {
+      "text": "Combo. Das heißt, wir haben hier einmal",
+      "start": 174.08,
+      "duration": 3.84
+    },
+    {
+      "text": "auf der rechten Seite ein SFP. Da könnte",
+      "start": 175.4,
+      "duration": 5.04
+    },
+    {
+      "text": "ich z.B. hier so ein kleines SFP Modul",
+      "start": 177.92,
+      "duration": 4.44
+    },
+    {
+      "text": "reinstecken und dann da einfach ein",
+      "start": 180.44,
+      "duration": 4.24
+    },
+    {
+      "text": "kleines Glasfaserkabel anschließen und",
+      "start": 182.36,
+      "duration": 5.0
+    },
+    {
+      "text": "dann über 10G diesen an mein Cloudgate",
+      "start": 184.68,
+      "duration": 4.32
+    },
+    {
+      "text": "WF Bar oder auch an andere Geräte",
+      "start": 187.36,
+      "duration": 3.68
+    },
+    {
+      "text": "entsprechend anbinden. Links daneben",
+      "start": 189.0,
+      "duration": 5.0
+    },
+    {
+      "text": "haben wir quasi den POE++ Port. Das",
+      "start": 191.04,
+      "duration": 4.8
+    },
+    {
+      "text": "heißt, wenn ich das das Gerät und den",
+      "start": 194.0,
+      "duration": 3.879
+    },
+    {
+      "text": "Switch nicht mit dem Netzteil mit Strom",
+      "start": 195.84,
+      "duration": 3.479
+    },
+    {
+      "text": "versorgen möchte, sondern über diesen",
+      "start": 197.879,
+      "duration": 3.241
+    },
+    {
+      "text": "Port, dann kann ich das tun. Brauche",
+      "start": 199.319,
+      "duration": 3.2
+    },
+    {
+      "text": "natürlich dann auch ein entsprechenden",
+      "start": 201.12,
+      "duration": 4.0
+    },
+    {
+      "text": "Switch, der dieses POE++, also Dreim",
+      "start": 202.519,
+      "duration": 4.44
+    },
+    {
+      "text": "plus entsprechend auch zur Verfügung",
+      "start": 205.12,
+      "duration": 3.36
+    },
+    {
+      "text": "stellt. Da wird's wahrscheinlich bei dem",
+      "start": 206.959,
+      "duration": 2.56
+    },
+    {
+      "text": "ein oder anderen von euch scheitern.",
+      "start": 208.48,
+      "duration": 2.08
+    },
+    {
+      "text": "Deswegen würde ich auf jeden Fall da",
+      "start": 209.519,
+      "duration": 2.121
+    },
+    {
+      "text": "auch empfehlen, vielleicht ein",
+      "start": 210.56,
+      "duration": 3.2
+    },
+    {
+      "text": "Netztezeil zu kaufen. Das kann man quasi",
+      "start": 211.64,
+      "duration": 4.44
+    },
+    {
+      "text": "rechts anschließen. Äh, dann hat man da",
+      "start": 213.76,
+      "duration": 4.16
+    },
+    {
+      "text": "die Möglichkeit den Switch mit Strom zu",
+      "start": 216.08,
+      "duration": 3.239
+    },
+    {
+      "text": "versorgen. Und ganz rechts haben wir",
+      "start": 217.92,
+      "duration": 3.239
+    },
+    {
+      "text": "noch eine ganz kleine ein ganz ganz",
+      "start": 219.319,
+      "duration": 3.161
+    },
+    {
+      "text": "kleines Loch, wo ich dann über eine",
+      "start": 221.159,
+      "duration": 3.521
+    },
+    {
+      "text": "Büroklammer den Switch auch Hardware",
+      "start": 222.48,
+      "duration": 3.759
+    },
+    {
+      "text": "seitig resetten kann, falls ich Software",
+      "start": 224.68,
+      "duration": 3.16
+    },
+    {
+      "text": "seitlich mal irgendwas aufgehängt habe.",
+      "start": 226.239,
+      "duration": 3.041
+    },
+    {
+      "text": "Das passt auf jeden Fall. Was ich jetzt",
+      "start": 227.84,
+      "duration": 3.28
+    },
+    {
+      "text": "noch mal ausprobieren will, ist was wie",
+      "start": 229.28,
+      "duration": 3.599
+    },
+    {
+      "text": "sich der Port 9 verhält. Das ist ja ein",
+      "start": 231.12,
+      "duration": 3.8
+    },
+    {
+      "text": "Comboport CNG, also ob ich entweder",
+      "start": 232.879,
+      "duration": 5.121
+    },
+    {
+      "text": "links den R45 Port mit 10G nutzen kann",
+      "start": 234.92,
+      "duration": 5.0
+    },
+    {
+      "text": "oder den SFP Port. Das werden wir gleich",
+      "start": 238.0,
+      "duration": 3.72
+    },
+    {
+      "text": "mal versuchen zusammen rauszufinden und",
+      "start": 239.92,
+      "duration": 3.0
+    },
+    {
+      "text": "dann versuche ich euch da eine Antwort",
+      "start": 241.72,
+      "duration": 2.4
+    },
+    {
+      "text": "zu liefern, weil das interessiert mich",
+      "start": 242.92,
+      "duration": 3.12
+    },
+    {
+      "text": "auf jeden Fall sehr. Ich würde sagen,",
+      "start": 244.12,
+      "duration": 3.56
+    },
+    {
+      "text": "wir schließen den Switch jetzt mal an.",
+      "start": 246.04,
+      "duration": 3.119
+    },
+    {
+      "text": "Ihr seht's hier oben in der Ecke, da",
+      "start": 247.68,
+      "duration": 4.16
+    },
+    {
+      "text": "habe ich quasi mein Unify Cloud Gateway",
+      "start": 249.159,
+      "duration": 4.64
+    },
+    {
+      "text": "Max, mein Test Gateway, was ich hier",
+      "start": 251.84,
+      "duration": 3.56
+    },
+    {
+      "text": "auch zum Zeigen von den ganzen Tutorials",
+      "start": 253.799,
+      "duration": 3.521
+    },
+    {
+      "text": "immer nutze. Und da schließen wir jetzt",
+      "start": 255.4,
+      "duration": 3.28
+    },
+    {
+      "text": "diesen Switch mal an. Zunächst einmal",
+      "start": 257.32,
+      "duration": 3.08
+    },
+    {
+      "text": "müssen wir erstmal hier einmal den Strom",
+      "start": 258.68,
+      "duration": 3.2
+    },
+    {
+      "text": "verbinden. Zum Glück passt das mit dem",
+      "start": 260.4,
+      "duration": 4.28
+    },
+    {
+      "text": "Netzteil vom Cloud Gateway Fiber. Wir",
+      "start": 261.88,
+      "duration": 4.12
+    },
+    {
+      "text": "sehen ja dann hier auf der linken Seite,",
+      "start": 264.68,
+      "duration": 3.079
+    },
+    {
+      "text": "dass da schon die StatusLED sofort",
+      "start": 266.0,
+      "duration": 3.08
+    },
+    {
+      "text": "angeht und ich kann hier auf der anderen",
+      "start": 267.759,
+      "duration": 3.241
+    },
+    {
+      "text": "Seite auch schon mal das Netzwerkkabel",
+      "start": 269.08,
+      "duration": 3.52
+    },
+    {
+      "text": "vom Gateway einstecken. Ich stecke den",
+      "start": 271.0,
+      "duration": 3.72
+    },
+    {
+      "text": "mal auf Port 1 und dann fahren wir hoch",
+      "start": 272.6,
+      "duration": 3.68
+    },
+    {
+      "text": "und springen gleich direkt rein in die",
+      "start": 274.72,
+      "duration": 4.199
+    },
+    {
+      "text": "Software. Das coole bei Uniy ist, dass",
+      "start": 276.28,
+      "duration": 4.08
+    },
+    {
+      "text": "die Geräte sich meistens ziemlich",
+      "start": 278.919,
+      "duration": 3.681
+    },
+    {
+      "text": "schnell beim Gateway melden und man die",
+      "start": 280.36,
+      "duration": 4.119
+    },
+    {
+      "text": "sehr schnell adaptieren kann. Wir sind",
+      "start": 282.6,
+      "duration": 3.599
+    },
+    {
+      "text": "jetzt hier auf der Oberfläche verbunden.",
+      "start": 284.479,
+      "duration": 3.921
+    },
+    {
+      "text": "Kennt ihr wahrscheinlich unify.com. Da",
+      "start": 286.199,
+      "duration": 3.601
+    },
+    {
+      "text": "könnt ihr quasi euch mit eurem Uniy",
+      "start": 288.4,
+      "duration": 2.96
+    },
+    {
+      "text": "Account einloggen und dann seht ihr",
+      "start": 289.8,
+      "duration": 3.72
+    },
+    {
+      "text": "quasi auf dem Gateway schon sofort, was",
+      "start": 291.36,
+      "duration": 3.8
+    },
+    {
+      "text": "hier Phase ist. Und wir sehen jetzt hier",
+      "start": 293.52,
+      "duration": 3.84
+    },
+    {
+      "text": "unter den Unify Device ist auch USB Flex",
+      "start": 295.16,
+      "duration": 5.039
+    },
+    {
+      "text": "2,5G8 POE. Und hier klicke ich jetzt",
+      "start": 297.36,
+      "duration": 4.679
+    },
+    {
+      "text": "einmal einmal auf Click to Adopt, damit",
+      "start": 300.199,
+      "duration": 3.921
+    },
+    {
+      "text": "das quasi damit der Switch adaptiert",
+      "start": 302.039,
+      "duration": 3.72
+    },
+    {
+      "text": "wird. In der Regel ist es so, dass er",
+      "start": 304.12,
+      "duration": 3.4
+    },
+    {
+      "text": "jetzt erstmal ein Firmware Update macht.",
+      "start": 305.759,
+      "duration": 3.88
+    },
+    {
+      "text": "Das ist meistens so, weil natürlich wenn",
+      "start": 307.52,
+      "duration": 3.84
+    },
+    {
+      "text": "die die ganzen Switch im Lager liegen",
+      "start": 309.639,
+      "duration": 3.361
+    },
+    {
+      "text": "und dann nicht genutzt werden und das",
+      "start": 311.36,
+      "duration": 3.0
+    },
+    {
+      "text": "erste Mal eingeschaltet werden, dann",
+      "start": 313.0,
+      "duration": 2.72
+    },
+    {
+      "text": "brauchen sie was meistens erstm ein",
+      "start": 314.36,
+      "duration": 2.76
+    },
+    {
+      "text": "neues Firmwar Update. Das ist ja das",
+      "start": 315.72,
+      "duration": 3.0
+    },
+    {
+      "text": "Coole bei Unify, dass da wirklich",
+      "start": 317.12,
+      "duration": 3.359
+    },
+    {
+      "text": "laufend neue Updates auch für die Geräte",
+      "start": 318.72,
+      "duration": 3.68
+    },
+    {
+      "text": "rauskommen, sodass ich die Firmw hier",
+      "start": 320.479,
+      "duration": 3.961
+    },
+    {
+      "text": "automatisch quasi aktualisiert. Da müsst",
+      "start": 322.4,
+      "duration": 3.56
+    },
+    {
+      "text": "ihr quasi gar nichts machen und am Ende",
+      "start": 324.44,
+      "duration": 3.319
+    },
+    {
+      "text": "des Tages habt ihr dann wieder aktuelle",
+      "start": 325.96,
+      "duration": 3.16
+    },
+    {
+      "text": "Firmenwar. Wir warten jetzt mal, bis das",
+      "start": 327.759,
+      "duration": 2.56
+    },
+    {
+      "text": "Ganze abgeschlossen ist und dann sehen",
+      "start": 329.12,
+      "duration": 3.16
+    },
+    {
+      "text": "wir uns gleich wieder.",
+      "start": 330.319,
+      "duration": 5.44
+    },
+    {
+      "text": "Der Flex 2,5G POE ist jetzt erfolgreich",
+      "start": 332.28,
+      "duration": 5.6
+    },
+    {
+      "text": "aktiviert und up to date wurde alles",
+      "start": 335.759,
+      "duration": 3.841
+    },
+    {
+      "text": "quasi sauber durchgeführt. Wir sehen",
+      "start": 337.88,
+      "duration": 3.96
+    },
+    {
+      "text": "jetzt hier auch mit 2,5 Gabit Ethernet",
+      "start": 339.6,
+      "duration": 3.56
+    },
+    {
+      "text": "ist der quasi angeschlossen, da das",
+      "start": 341.84,
+      "duration": 3.96
+    },
+    {
+      "text": "Cloudg Max ja auch 2,5G hat. Und wenn",
+      "start": 343.16,
+      "duration": 3.84
+    },
+    {
+      "text": "ich da einmal drauf klicke, sehe ich",
+      "start": 345.8,
+      "duration": 3.88
+    },
+    {
+      "text": "hier ein eine sehr sehr gute Übersicht",
+      "start": 347.0,
+      "duration": 3.56
+    },
+    {
+      "text": "für die unterschiedlichen",
+      "start": 349.68,
+      "duration": 2.519
+    },
+    {
+      "text": "Einstellmöglichkeiten. Was ich auch noch",
+      "start": 350.56,
+      "duration": 3.52
+    },
+    {
+      "text": "mal gemacht habe, ich habe hier an Port",
+      "start": 352.199,
+      "duration": 5.44
+    },
+    {
+      "text": "auch noch mal quasi den Flex 2,5G5 Port",
+      "start": 354.08,
+      "duration": 5.08
+    },
+    {
+      "text": "angeschlossen, um auch mal ein bisschen",
+      "start": 357.639,
+      "duration": 3.0
+    },
+    {
+      "text": "zu zeigen, was man hier noch alles sehen",
+      "start": 359.16,
+      "duration": 3.12
+    },
+    {
+      "text": "kann. Wir sehen jetzt hier z.B. POE in",
+      "start": 360.639,
+      "duration": 3.28
+    },
+    {
+      "text": "Use, das heißt, wie viel Power bei",
+      "start": 362.28,
+      "duration": 3.12
+    },
+    {
+      "text": "Isannet Budget habe ich jetzt hier in",
+      "start": 363.919,
+      "duration": 4.28
+    },
+    {
+      "text": "Summe? Das sind insgesamt 196 Watt äh",
+      "start": 365.4,
+      "duration": 5.32
+    },
+    {
+      "text": "und 2,7 Watt davon werden gerade von dem",
+      "start": 368.199,
+      "duration": 5.56
+    },
+    {
+      "text": "kleinen Flex 2,5G 5 Port Switch genutzt.",
+      "start": 370.72,
+      "duration": 4.24
+    },
+    {
+      "text": "Den kann ich ja wie gesagt da ganz",
+      "start": 373.759,
+      "duration": 2.84
+    },
+    {
+      "text": "einfach anschließen. Ich würde sagen,",
+      "start": 374.96,
+      "duration": 3.04
+    },
+    {
+      "text": "wir springen aber mal einmal hier in den",
+      "start": 376.599,
+      "duration": 2.761
+    },
+    {
+      "text": "Port Manager rein, um so ein bisschen",
+      "start": 378.0,
+      "duration": 3.199
+    },
+    {
+      "text": "eine Übersicht zu sehen, was der Switch",
+      "start": 379.36,
+      "duration": 3.6
+    },
+    {
+      "text": "noch alles so zu bieten hat. Zunächst",
+      "start": 381.199,
+      "duration": 3.0
+    },
+    {
+      "text": "einmal haben wir hier unterschiedlichste",
+      "start": 382.96,
+      "duration": 2.56
+    },
+    {
+      "text": "Farben. Das heißt, wir sehen auch hier,",
+      "start": 384.199,
+      "duration": 3.56
+    },
+    {
+      "text": "wie die angebunden sind. Bei 2,5G ist",
+      "start": 385.52,
+      "duration": 4.16
+    },
+    {
+      "text": "das Cloud GateW Max angebunden. Hier ist",
+      "start": 387.759,
+      "duration": 4.121
+    },
+    {
+      "text": "noch mal in grün mein Gigabit Esonet",
+      "start": 389.68,
+      "duration": 4.48
+    },
+    {
+      "text": "mein normales MacBook angeschlossen. Und",
+      "start": 391.88,
+      "duration": 3.8
+    },
+    {
+      "text": "hier auf dem letzten Port haben wir dann",
+      "start": 394.16,
+      "duration": 3.96
+    },
+    {
+      "text": "letztendlich den den den kleinen Fün",
+      "start": 395.68,
+      "duration": 4.239
+    },
+    {
+      "text": "Port Switch, was ich cool finde. Man",
+      "start": 398.12,
+      "duration": 3.28
+    },
+    {
+      "text": "kann hier drauf klicken und man kann",
+      "start": 399.919,
+      "duration": 3.68
+    },
+    {
+      "text": "z.B. hier auch sagen Power Cycle und",
+      "start": 401.4,
+      "duration": 3.6
+    },
+    {
+      "text": "könnte dann letztendlich den Switch",
+      "start": 403.599,
+      "duration": 3.04
+    },
+    {
+      "text": "einmal neu starten oder das",
+      "start": 405.0,
+      "duration": 3.56
+    },
+    {
+      "text": "angeschlossene POE Gerät. Also das kann",
+      "start": 406.639,
+      "duration": 4.56
+    },
+    {
+      "text": "man auf jeden Fall sehr gut nutzen.",
+      "start": 408.56,
+      "duration": 4.52
+    },
+    {
+      "text": "Jetzt noch einen Hinweis zu Part 9. Da",
+      "start": 411.199,
+      "duration": 3.481
+    },
+    {
+      "text": "wollte ich euch ja noch mal nachreichen,",
+      "start": 413.08,
+      "duration": 3.92
+    },
+    {
+      "text": "ob das jetzt quasi ein Comboort ist oder",
+      "start": 414.68,
+      "duration": 4.32
+    },
+    {
+      "text": "ob man beides zusammen nutzen kann. Hier",
+      "start": 417.0,
+      "duration": 3.12
+    },
+    {
+      "text": "in der Software sieht man schon ganz",
+      "start": 419.0,
+      "duration": 2.639
+    },
+    {
+      "text": "klar, dass ist ein Comboort. Das heißt,",
+      "start": 420.12,
+      "duration": 4.32
+    },
+    {
+      "text": "man kann entweder den RJ45 Port mit 10G",
+      "start": 421.639,
+      "duration": 5.081
+    },
+    {
+      "text": "nutzen oder den SFP Port. Man kann hier",
+      "start": 424.44,
+      "duration": 3.56
+    },
+    {
+      "text": "zwar auch beides auswählen, hier kann",
+      "start": 426.72,
+      "duration": 2.879
+    },
+    {
+      "text": "man dann auch seine VLAN konfigurieren",
+      "start": 428.0,
+      "duration": 3.56
+    },
+    {
+      "text": "etc. etc. Also das ist auf jeden Fall",
+      "start": 429.599,
+      "duration": 3.32
+    },
+    {
+      "text": "so, dass man das nicht einzeln",
+      "start": 431.56,
+      "duration": 3.359
+    },
+    {
+      "text": "voneinander nutzen kann, weil auch der",
+      "start": 432.919,
+      "duration": 4.72
+    },
+    {
+      "text": "E45 10G Port ja am POE in ist. Das",
+      "start": 434.919,
+      "duration": 3.84
+    },
+    {
+      "text": "heißt, darüber wird er auch dann",
+      "start": 437.639,
+      "duration": 2.441
+    },
+    {
+      "text": "eventuell mit Strom versorgt, wenn ihr",
+      "start": 438.759,
+      "duration": 3.16
+    },
+    {
+      "text": "da entsprechende Infrastruktur habt. Was",
+      "start": 440.08,
+      "duration": 3.04
+    },
+    {
+      "text": "man sich auch noch mal anschauen könnte,",
+      "start": 441.919,
+      "duration": 2.761
+    },
+    {
+      "text": "ist hier z.B. die VLANS. Dann sehe ich",
+      "start": 443.12,
+      "duration": 3.84
+    },
+    {
+      "text": "hier auch, welche VLAN ich quasi wo",
+      "start": 444.68,
+      "duration": 3.84
+    },
+    {
+      "text": "verteckt haben möchte. Kann das hier",
+      "start": 446.96,
+      "duration": 3.28
+    },
+    {
+      "text": "dann entsprechend auch einstellen und",
+      "start": 448.52,
+      "duration": 3.44
+    },
+    {
+      "text": "konfigurieren, aber dazu gibt's ein",
+      "start": 450.24,
+      "duration": 3.12
+    },
+    {
+      "text": "extra Video, wo ich dann noch mal das",
+      "start": 451.96,
+      "duration": 3.12
+    },
+    {
+      "text": "Ganze mit den VLAN erklärt habe. Das",
+      "start": 453.36,
+      "duration": 2.72
+    },
+    {
+      "text": "würde jetzt hier den Rahmen dieses",
+      "start": 455.08,
+      "duration": 2.88
+    },
+    {
+      "text": "Videos komplett sprengen. Was ich auch",
+      "start": 456.08,
+      "duration": 2.76
+    },
+    {
+      "text": "noch mal zeigen will, ist, wir haben",
+      "start": 457.96,
+      "duration": 2.2
+    },
+    {
+      "text": "jetzt hier links auch noch mal so neue",
+      "start": 458.84,
+      "duration": 3.24
+    },
+    {
+      "text": "Filtermöglichkeiten, dass ich hier auch",
+      "start": 460.16,
+      "duration": 4.08
+    },
+    {
+      "text": "auswählen kann. Okay, zeig mir mal nur",
+      "start": 462.08,
+      "duration": 4.559
+    },
+    {
+      "text": "POE Ports an oder POE+ Ports oder in",
+      "start": 464.24,
+      "duration": 4.28
+    },
+    {
+      "text": "diesem Fall POE++ Ports, so dass ich",
+      "start": 466.639,
+      "duration": 3.56
+    },
+    {
+      "text": "hier ganz genau filtern kann. Das macht",
+      "start": 468.52,
+      "duration": 3.44
+    },
+    {
+      "text": "jetzt bei einem 8 Port Switch mit einem",
+      "start": 470.199,
+      "duration": 3.041
+    },
+    {
+      "text": "Switch nicht viel Sinn, aber wenn ich",
+      "start": 471.96,
+      "duration": 3.16
+    },
+    {
+      "text": "hier große Anzahl von Switchen habe,",
+      "start": 473.24,
+      "duration": 3.04
+    },
+    {
+      "text": "dann kann ich das da ganz einfach",
+      "start": 475.12,
+      "duration": 3.039
+    },
+    {
+      "text": "filtern und mir ganz einfach auch",
+      "start": 476.28,
+      "duration": 3.52
+    },
+    {
+      "text": "gewisse Filtermöglichkeiten",
+      "start": 478.159,
+      "duration": 3.081
+    },
+    {
+      "text": "zusammenstellen, um dann auch ganz genau",
+      "start": 479.8,
+      "duration": 4.959
+    },
+    {
+      "text": "zu sehen, okay, was hängt jetzt wo dran.",
+      "start": 481.24,
+      "duration": 5.239
+    },
+    {
+      "text": "Schauen wir uns jetzt mal an, wie der",
+      "start": 484.759,
+      "duration": 4.641
+    },
+    {
+      "text": "2,5G Flex quasi im Vergleich zu anderen",
+      "start": 486.479,
+      "duration": 4.56
+    },
+    {
+      "text": "Switchen von Unifer abschneidet. Welche",
+      "start": 489.4,
+      "duration": 2.919
+    },
+    {
+      "text": "anderen Möglichkeiten ihr noch habt,",
+      "start": 491.039,
+      "duration": 2.28
+    },
+    {
+      "text": "vielleicht sagt der ein oder andere von",
+      "start": 492.319,
+      "duration": 2.081
+    },
+    {
+      "text": "euch, ist mir vielleicht doch ein",
+      "start": 493.319,
+      "duration": 2.961
+    },
+    {
+      "text": "bisschen zu teuer oder was gibt's da",
+      "start": 494.4,
+      "duration": 3.56
+    },
+    {
+      "text": "noch für andere Möglichkeiten? Deswegen",
+      "start": 496.28,
+      "duration": 2.72
+    },
+    {
+      "text": "habe ich hier mal wieder die Unify",
+      "start": 497.96,
+      "duration": 2.959
+    },
+    {
+      "text": "Webseite für den Uniy Store aufgemacht",
+      "start": 499.0,
+      "duration": 2.919
+    },
+    {
+      "text": "und wir schauen uns einmal so ein",
+      "start": 500.919,
+      "duration": 2.481
+    },
+    {
+      "text": "bisschen an, welche Möglichkeiten ich da",
+      "start": 501.919,
+      "duration": 3.041
+    },
+    {
+      "text": "habe. Ihr könnt eigentlich direkt schon",
+      "start": 503.4,
+      "duration": 2.88
+    },
+    {
+      "text": "hier oben die Kategorie Utility",
+      "start": 504.96,
+      "duration": 2.799
+    },
+    {
+      "text": "auswählen. Ihr habt aber auch hier die",
+      "start": 506.28,
+      "duration": 2.479
+    },
+    {
+      "text": "Möglichkeit noch mal nach",
+      "start": 507.759,
+      "duration": 2.681
+    },
+    {
+      "text": "unterschiedlichen Sachen zu filtern. Das",
+      "start": 508.759,
+      "duration": 3.081
+    },
+    {
+      "text": "hat Unify jetzt neu eingeführt. Ihr",
+      "start": 510.44,
+      "duration": 3.159
+    },
+    {
+      "text": "könnt z.B. Lighting einstellen oder",
+      "start": 511.84,
+      "duration": 3.36
+    },
+    {
+      "text": "könnt Switch einstellen, die Outdoor",
+      "start": 513.599,
+      "duration": 3.641
+    },
+    {
+      "text": "können und dann filtert euch er euch das",
+      "start": 515.2,
+      "duration": 3.6
+    },
+    {
+      "text": "quasi immer so zusammen, wie es gerade",
+      "start": 517.24,
+      "duration": 3.159
+    },
+    {
+      "text": "am besten passt. Ich würde mal einmal",
+      "start": 518.8,
+      "duration": 3.799
+    },
+    {
+      "text": "hier auf Utility klicken und dann mal so",
+      "start": 520.399,
+      "duration": 4.041
+    },
+    {
+      "text": "ein paar weitere Switche hier quasi in",
+      "start": 522.599,
+      "duration": 3.201
+    },
+    {
+      "text": "Vergleichs in die Vergleichsiste",
+      "start": 524.44,
+      "duration": 2.72
+    },
+    {
+      "text": "reinpacken, damit ihr mal so ein",
+      "start": 525.8,
+      "duration": 2.88
+    },
+    {
+      "text": "bisschen Anhaltspunkt bekommen, was es",
+      "start": 527.16,
+      "duration": 2.6
+    },
+    {
+      "text": "noch gibt. Wir haben hier einmal die",
+      "start": 528.68,
+      "duration": 2.88
+    },
+    {
+      "text": "ganz günstigen, den Light 8 POE, den",
+      "start": 529.76,
+      "duration": 3.639
+    },
+    {
+      "text": "würde ich mit mal mit in Ring schmeißen",
+      "start": 531.56,
+      "duration": 5.04
+    },
+    {
+      "text": "und dann hier den Ultra 210 Watt, den",
+      "start": 533.399,
+      "duration": 4.241
+    },
+    {
+      "text": "kennen wir ja auch, da habe ich ja auch",
+      "start": 536.6,
+      "duration": 2.2
+    },
+    {
+      "text": "schon das ein oder andere Video",
+      "start": 537.64,
+      "duration": 4.439
+    },
+    {
+      "text": "zugemacht und dann unseren Flex 2,5G",
+      "start": 538.8,
+      "duration": 5.32
+    },
+    {
+      "text": "POE. Das coole ist, es gibt den gleichen",
+      "start": 542.079,
+      "duration": 3.961
+    },
+    {
+      "text": "Switch auch ohne das POE. Also falls ihr",
+      "start": 544.12,
+      "duration": 3.32
+    },
+    {
+      "text": "sagt, nee, PE brauche ich sowieso nicht,",
+      "start": 546.04,
+      "duration": 2.44
+    },
+    {
+      "text": "dann könnt ihr den auch in dieser",
+      "start": 547.44,
+      "duration": 3.2
+    },
+    {
+      "text": "Variante kaufen. Ähm und wir klicken mal",
+      "start": 548.48,
+      "duration": 4.24
+    },
+    {
+      "text": "hier auf compare äh und klicken dann mal",
+      "start": 550.64,
+      "duration": 3.439
+    },
+    {
+      "text": "hier auf Compare, um das Ganze uns mal",
+      "start": 552.72,
+      "duration": 3.559
+    },
+    {
+      "text": "ein bisschen anzuschauen. Preislich sind",
+      "start": 554.079,
+      "duration": 3.561
+    },
+    {
+      "text": "die Switchen natürlich schon deutlich",
+      "start": 556.279,
+      "duration": 2.56
+    },
+    {
+      "text": "auseinander, wobei, wenn man jetzt hier",
+      "start": 557.64,
+      "duration": 4.6
+    },
+    {
+      "text": "sieht, der Ultra 210 und der Flex 2,5",
+      "start": 558.839,
+      "duration": 5.881
+    },
+    {
+      "text": "GPOE sind nah beieinander. Da muss man",
+      "start": 562.24,
+      "duration": 3.8
+    },
+    {
+      "text": "dann auch immer gucken, was das für eine",
+      "start": 564.72,
+      "duration": 2.76
+    },
+    {
+      "text": "Variante ist. Ich gehe jetzt mal hier",
+      "start": 566.04,
+      "duration": 3.32
+    },
+    {
+      "text": "auf Unique Specs only, also zeigt mir",
+      "start": 567.48,
+      "duration": 3.96
+    },
+    {
+      "text": "nur die Unterschiede an. Ähm, da ist es",
+      "start": 569.36,
+      "duration": 4.68
+    },
+    {
+      "text": "so, dass wir quasi beim Light 8 POE äh",
+      "start": 571.44,
+      "duration": 5.28
+    },
+    {
+      "text": "ganz normal Ports haben, ganz normal",
+      "start": 574.04,
+      "duration": 5.08
+    },
+    {
+      "text": "auch POE Plus Output. Ähm, also von",
+      "start": 576.72,
+      "duration": 4.4
+    },
+    {
+      "text": "daher sehr solides, sehr solider Switch.",
+      "start": 579.12,
+      "duration": 3.6
+    },
+    {
+      "text": "Auf jeden Fall, ich habe den 16er POE",
+      "start": 581.12,
+      "duration": 3.68
+    },
+    {
+      "text": "z.B. bei mir zu Hause im Einsatz. Äh und",
+      "start": 582.72,
+      "duration": 3.239
+    },
+    {
+      "text": "dann haben wir in der Mitte noch den",
+      "start": 584.8,
+      "duration": 3.56
+    },
+    {
+      "text": "210er, den Ultra. Der hat natürlich auch",
+      "start": 585.959,
+      "duration": 3.801
+    },
+    {
+      "text": "ein bisschen mehr POE Power. Wenn wir",
+      "start": 588.36,
+      "duration": 3.2
+    },
+    {
+      "text": "jetzt mal hier uns anschauen, der Light",
+      "start": 589.76,
+      "duration": 5.56
+    },
+    {
+      "text": "8 hat nur 52 Watt und hier der 210er",
+      "start": 591.56,
+      "duration": 7.76
+    },
+    {
+      "text": "natürlich mit 210 Watt AC Netzteil, 202",
+      "start": 595.32,
+      "duration": 5.959
+    },
+    {
+      "text": "Watt AC Power. Also, da kann man",
+      "start": 599.32,
+      "duration": 3.28
+    },
+    {
+      "text": "wirklich auf jeden Fall schon was",
+      "start": 601.279,
+      "duration": 3.881
+    },
+    {
+      "text": "Solides rein raus anschließen. Und wir",
+      "start": 602.6,
+      "duration": 6.4
+    },
+    {
+      "text": "haben hier bei dem Flex 2,5G POE 196",
+      "start": 605.16,
+      "duration": 5.919
+    },
+    {
+      "text": "Watt, also ein bisschen weniger. Dafür",
+      "start": 609.0,
+      "duration": 3.92
+    },
+    {
+      "text": "haben wir aber hier die Möglichkeit POE+",
+      "start": 611.079,
+      "duration": 4.081
+    },
+    {
+      "text": "anzuschließen und diese Variante mit 10G",
+      "start": 612.92,
+      "duration": 4.32
+    },
+    {
+      "text": "und SFP ist, denke ich mal auch sehr",
+      "start": 615.16,
+      "duration": 4.32
+    },
+    {
+      "text": "solide, wenn man da irgendwie einen Nass",
+      "start": 617.24,
+      "duration": 3.64
+    },
+    {
+      "text": "oder sowas hat oder vielleicht auch",
+      "start": 619.48,
+      "duration": 2.64
+    },
+    {
+      "text": "irgendwie einen Switch oder einen",
+      "start": 620.88,
+      "duration": 3.079
+    },
+    {
+      "text": "Gateway mit anschließen möchte, wo man",
+      "start": 622.12,
+      "duration": 3.52
+    },
+    {
+      "text": "vielleicht auch ein ein SFP Modul hat",
+      "start": 623.959,
+      "duration": 3.56
+    },
+    {
+      "text": "und dann das Ganze über 10G anbinden",
+      "start": 625.64,
+      "duration": 3.4
+    },
+    {
+      "text": "kann. Wenn ihr jetzt aber sagt, okay,",
+      "start": 627.519,
+      "duration": 3.801
+    },
+    {
+      "text": "ich brauche jetzt nicht zwangsig 2,5G,",
+      "start": 629.04,
+      "duration": 3.72
+    },
+    {
+      "text": "sondern vielleicht eing reicht mir auch,",
+      "start": 631.32,
+      "duration": 3.36
+    },
+    {
+      "text": "dann könnt ihr z.B. ein Ultra Switch",
+      "start": 632.76,
+      "duration": 3.879
+    },
+    {
+      "text": "kaufen oder äh wie gesagt, ihr könnt den",
+      "start": 634.68,
+      "duration": 3.279
+    },
+    {
+      "text": "Light 8 holen. Das ist dann die",
+      "start": 636.639,
+      "duration": 3.281
+    },
+    {
+      "text": "günstigste Variante in diesem Fall. Was",
+      "start": 637.959,
+      "duration": 4.401
+    },
+    {
+      "text": "man beim 2,5G Flex natürlich dann jetzt",
+      "start": 639.92,
+      "duration": 4.84
+    },
+    {
+      "text": "beachten muss, wenn ich jetzt kein ähm",
+      "start": 642.36,
+      "duration": 5.68
+    },
+    {
+      "text": "kein POE++ habe, den ich den ich da",
+      "start": 644.76,
+      "duration": 4.4
+    },
+    {
+      "text": "anschließen kann oder wo ich den",
+      "start": 648.04,
+      "duration": 2.44
+    },
+    {
+      "text": "anschließen kann, dann brauche ich",
+      "start": 649.16,
+      "duration": 2.56
+    },
+    {
+      "text": "natürlich noch ein zusätzliches",
+      "start": 650.48,
+      "duration": 2.76
+    },
+    {
+      "text": "Netzteil, was dann wahrscheinlich auch",
+      "start": 651.72,
+      "duration": 3.559
+    },
+    {
+      "text": "wieder mit 70, 80 € zu Buche schlägt. Da",
+      "start": 653.24,
+      "duration": 3.719
+    },
+    {
+      "text": "müsst ihr dann überlegen, ob das für",
+      "start": 655.279,
+      "duration": 3.8
+    },
+    {
+      "text": "eure Anforderung passt. Wo natürlich der",
+      "start": 656.959,
+      "duration": 4.12
+    },
+    {
+      "text": "Flex 2,5G punken kann, ist bei der",
+      "start": 659.079,
+      "duration": 3.481
+    },
+    {
+      "text": "Switching Kapazität, ne? Da sehen wir,",
+      "start": 661.079,
+      "duration": 3.0
+    },
+    {
+      "text": "die anderen beiden haben 16 GB pro",
+      "start": 662.56,
+      "duration": 3.519
+    },
+    {
+      "text": "Second und der hat einfach mal 60. Also",
+      "start": 664.079,
+      "duration": 3.56
+    },
+    {
+      "text": "das auf jeden Fall mindestens das",
+      "start": 666.079,
+      "duration": 3.841
+    },
+    {
+      "text": "fünffache von der Switching Kapazität s,",
+      "start": 667.639,
+      "duration": 3.801
+    },
+    {
+      "text": "dass ihr hier dann auf jeden Fall auch",
+      "start": 669.92,
+      "duration": 3.479
+    },
+    {
+      "text": "deutlich schneller unterwegs seid. Aber",
+      "start": 671.44,
+      "duration": 3.56
+    },
+    {
+      "text": "da ist es wie gesagt die Frage, ob ihr",
+      "start": 673.399,
+      "duration": 3.361
+    },
+    {
+      "text": "da die Möglichkeit seht oder ob ihr",
+      "start": 675.0,
+      "duration": 3.279
+    },
+    {
+      "text": "sagt, okay, nee, ich habe jetzt gar",
+      "start": 676.76,
+      "duration": 3.199
+    },
+    {
+      "text": "nicht so hohe Anforderung. Das könnt ihr",
+      "start": 678.279,
+      "duration": 3.281
+    },
+    {
+      "text": "euch dann da überlegen. Und auch hier",
+      "start": 679.959,
+      "duration": 2.841
+    },
+    {
+      "text": "würde ich noch mal einmal runtercrollen",
+      "start": 681.56,
+      "duration": 2.36
+    },
+    {
+      "text": "und noch mal gucken, was es noch für",
+      "start": 682.8,
+      "duration": 2.52
+    },
+    {
+      "text": "Effects gibt, die man letztendlich sich",
+      "start": 683.92,
+      "duration": 3.359
+    },
+    {
+      "text": "mal anschauen kann. Äh, klar, hier Power",
+      "start": 685.32,
+      "duration": 3.44
+    },
+    {
+      "text": "Consumtion ist ja auch immer ein großes",
+      "start": 687.279,
+      "duration": 4.281
+    },
+    {
+      "text": "Thema. Klar, hier sind 210 Watt, äh hier",
+      "start": 688.76,
+      "duration": 5.72
+    },
+    {
+      "text": "wären es z.B. 17 Watt äh, wenn der quasi",
+      "start": 691.56,
+      "duration": 5.0
+    },
+    {
+      "text": "äh mit einem AC Adapter betrieben wird,",
+      "start": 694.48,
+      "duration": 4.12
+    },
+    {
+      "text": "ohne natürlich dieses ganze POE. Die",
+      "start": 696.56,
+      "duration": 3.76
+    },
+    {
+      "text": "anderen sind da ein bisschen mit 8, 9",
+      "start": 698.6,
+      "duration": 2.88
+    },
+    {
+      "text": "Watt natürlich noch deutlich",
+      "start": 700.32,
+      "duration": 3.12
+    },
+    {
+      "text": "effizienter, aber ich finde 17 Watt für",
+      "start": 701.48,
+      "duration": 3.68
+    },
+    {
+      "text": "ein Switch ist auf jeden Fall vollkommen",
+      "start": 703.44,
+      "duration": 3.12
+    },
+    {
+      "text": "in Ordnung. Am Ende des Tages, wie",
+      "start": 705.16,
+      "duration": 2.6
+    },
+    {
+      "text": "gesagt, müsst ihr selber entscheiden,",
+      "start": 706.56,
+      "duration": 2.36
+    },
+    {
+      "text": "was für eure Anforderung am besten",
+      "start": 707.76,
+      "duration": 2.36
+    },
+    {
+      "text": "passt. Ich wollte euch diese drei nur",
+      "start": 708.92,
+      "duration": 2.719
+    },
+    {
+      "text": "einmal auch noch mal zeigen. Falls ihr",
+      "start": 710.12,
+      "duration": 2.64
+    },
+    {
+      "text": "sagt, ist mir vielleicht doch ein",
+      "start": 711.639,
+      "duration": 2.2
+    },
+    {
+      "text": "bisschen zu teuer, ich will lieber eine",
+      "start": 712.76,
+      "duration": 2.72
+    },
+    {
+      "text": "günstigere Variante, dann könnt ihr hier",
+      "start": 713.839,
+      "duration": 4.081
+    },
+    {
+      "text": "auf die anderen Switcher auch wechseln.",
+      "start": 715.48,
+      "duration": 4.28
+    },
+    {
+      "text": "Kommen wir zu meinem persönlichen Fazit",
+      "start": 717.92,
+      "duration": 5.0
+    },
+    {
+      "text": "zum Uniy Flex 2,5G Poe Switch.",
+      "start": 719.76,
+      "duration": 4.56
+    },
+    {
+      "text": "Grundsätzlich muss ich sagen, ist der",
+      "start": 722.92,
+      "duration": 3.359
+    },
+    {
+      "text": "auf jeden Fall ein richtiger Leistungs",
+      "start": 724.32,
+      "duration": 3.48
+    },
+    {
+      "text": "Max. Also, da kann man wirklich richtig",
+      "start": 726.279,
+      "duration": 4.201
+    },
+    {
+      "text": "gute Datenchsatzrate durchhauen. Das ist",
+      "start": 727.8,
+      "duration": 4.68
+    },
+    {
+      "text": "auf jeden Fall sehr solide. Mit den 8 PE",
+      "start": 730.48,
+      "duration": 3.359
+    },
+    {
+      "text": "Plus Ports ist man hier eigentlich auch",
+      "start": 732.48,
+      "duration": 3.2
+    },
+    {
+      "text": "für die Zukunft sehr gut aufgestellt,",
+      "start": 733.839,
+      "duration": 4.041
+    },
+    {
+      "text": "auch gerade im Combo mit den 10G Ports,",
+      "start": 735.68,
+      "duration": 4.68
+    },
+    {
+      "text": "mit dem SFP Modul. Da kann ich dann z.B.",
+      "start": 737.88,
+      "duration": 3.519
+    },
+    {
+      "text": "entweder einen anderen Switch",
+      "start": 740.36,
+      "duration": 2.719
+    },
+    {
+      "text": "anschließen, ein Dream Machine Pro oder",
+      "start": 741.399,
+      "duration": 3.8
+    },
+    {
+      "text": "ein Cloud Gateway Fiber. Das ganze in",
+      "start": 743.079,
+      "duration": 3.401
+    },
+    {
+      "text": "Kombination halt vielleicht auch ganz",
+      "start": 745.199,
+      "duration": 3.281
+    },
+    {
+      "text": "gut nutzen oder z.B. auch eine",
+      "start": 746.48,
+      "duration": 3.56
+    },
+    {
+      "text": "Nassfestplatte, je nachdem, was ich da",
+      "start": 748.48,
+      "duration": 4.52
+    },
+    {
+      "text": "gerade benötige. Und ähm was auch ganz",
+      "start": 750.04,
+      "duration": 4.72
+    },
+    {
+      "text": "gut ist, dass wir hier dann die 2,5G",
+      "start": 753.0,
+      "duration": 3.079
+    },
+    {
+      "text": "Ports haben. Das heißt, die Seite auch",
+      "start": 754.76,
+      "duration": 3.68
+    },
+    {
+      "text": "für die Zukunft gut aufgestellt. Das",
+      "start": 756.079,
+      "duration": 3.361
+    },
+    {
+      "text": "einzige, was ich jetzt hier als",
+      "start": 758.44,
+      "duration": 2.959
+    },
+    {
+      "text": "Kritikpunkt sehe, ist, dass diese dass",
+      "start": 759.44,
+      "duration": 3.68
+    },
+    {
+      "text": "dieser Switch halt kein mitgeliefertes",
+      "start": 761.399,
+      "duration": 3.841
+    },
+    {
+      "text": "Netzteil hat, sodass man hier wirklich",
+      "start": 763.12,
+      "duration": 4.519
+    },
+    {
+      "text": "noch zusätzlich für 70, 75 € noch ein",
+      "start": 765.24,
+      "duration": 4.52
+    },
+    {
+      "text": "Netz on top kaufen muss. Da ist die",
+      "start": 767.639,
+      "duration": 3.56
+    },
+    {
+      "text": "Überlegung, ob ihr wirklich sagt, okay,",
+      "start": 769.76,
+      "duration": 3.319
+    },
+    {
+      "text": "brauche ich wirklich 2,5G oder reicht",
+      "start": 771.199,
+      "duration": 4.481
+    },
+    {
+      "text": "mir z.B. auch ein Ultra Switch mit quasi",
+      "start": 773.079,
+      "duration": 5.2
+    },
+    {
+      "text": "1G und entsprechend POE Plus. Aber mit",
+      "start": 775.68,
+      "duration": 4.08
+    },
+    {
+      "text": "diesem Switch seid ihr auf jeden Fall",
+      "start": 778.279,
+      "duration": 3.56
+    },
+    {
+      "text": "für die Zukunft gewappnet und das ist",
+      "start": 779.76,
+      "duration": 3.72
+    },
+    {
+      "text": "eigentlich auch eine gute Combo in",
+      "start": 781.839,
+      "duration": 4.12
+    },
+    {
+      "text": "Kombination mit dem Cloud Gateway Fiber.",
+      "start": 783.48,
+      "duration": 4.2
+    },
+    {
+      "text": "Dann habt ihr wirklich eine solide Bank.",
+      "start": 785.959,
+      "duration": 3.041
+    },
+    {
+      "text": "Was ich mir von Unify noch wünschen",
+      "start": 787.68,
+      "duration": 3.44
+    },
+    {
+      "text": "würde, wenn es diesen Switch in 16",
+      "start": 789.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Portviante geben würde, also von mir aus",
+      "start": 791.12,
+      "duration": 3.519
+    },
+    {
+      "text": "gerne doppelte Bauhöhe, weil ich habe",
+      "start": 793.0,
+      "duration": 4.199
+    },
+    {
+      "text": "jetzt aktuell den 16 Lite POE, der ist",
+      "start": 794.639,
+      "duration": 4.521
+    },
+    {
+      "text": "okay, aber ich bräuchte auf jeden Fall",
+      "start": 797.199,
+      "duration": 3.521
+    },
+    {
+      "text": "mindestens 16 Port und habe auch keine",
+      "start": 799.16,
+      "duration": 3.76
+    },
+    {
+      "text": "Lust mir zum großen USB 16 Pro da",
+      "start": 800.72,
+      "duration": 4.0
+    },
+    {
+      "text": "reinzuzimmern, weil der passt einfach",
+      "start": 802.92,
+      "duration": 2.919
+    },
+    {
+      "text": "nicht rein. Und für meinen kleinen",
+      "start": 804.72,
+      "duration": 2.6
+    },
+    {
+      "text": "Schrank wäre natürlich diese Variante",
+      "start": 805.839,
+      "duration": 3.961
+    },
+    {
+      "text": "hier in der 16 Port Variante das",
+      "start": 807.32,
+      "duration": 4.36
+    },
+    {
+      "text": "ultimative der ultimative Switch. Ich",
+      "start": 809.8,
+      "duration": 3.279
+    },
+    {
+      "text": "denke mal, im ersten Step werde ich",
+      "start": 811.68,
+      "duration": 3.2
+    },
+    {
+      "text": "jetzt erstmal nur diesen acht Port hier",
+      "start": 813.079,
+      "duration": 3.281
+    },
+    {
+      "text": "installieren zusammen mit dem Cloud",
+      "start": 814.88,
+      "duration": 3.079
+    },
+    {
+      "text": "Gateway Fiber, wenn ich dann hoffentlich",
+      "start": 816.36,
+      "duration": 3.159
+    },
+    {
+      "text": "irgendwann mal mein Glasfaser bekomme,",
+      "start": 817.959,
+      "duration": 3.24
+    },
+    {
+      "text": "damit man das Ganze dann auch sauber",
+      "start": 819.519,
+      "duration": 3.241
+    },
+    {
+      "text": "betreiben kann. Also da muss ich sagen,",
+      "start": 821.199,
+      "duration": 3.2
+    },
+    {
+      "text": "ist auf jeden Fall ganz coole Sache.",
+      "start": 822.76,
+      "duration": 2.879
+    },
+    {
+      "text": "Wenn ihr euch, wenn ihr sagt, nee, ist",
+      "start": 824.399,
+      "duration": 2.481
+    },
+    {
+      "text": "mir egal, dann kaufe ich halt da noch",
+      "start": 825.639,
+      "duration": 3.2
+    },
+    {
+      "text": "irgendwie einen Netzteil mit dazu. Dann",
+      "start": 826.88,
+      "duration": 3.199
+    },
+    {
+      "text": "kann ich auf jeden Fall den Twitch hier",
+      "start": 828.839,
+      "duration": 2.36
+    },
+    {
+      "text": "empfehlen. Sonst, wie gesagt, habe ich",
+      "start": 830.079,
+      "duration": 3.081
+    },
+    {
+      "text": "euch ja zwei Alternativen genannt. Das",
+      "start": 831.199,
+      "duration": 2.961
+    },
+    {
+      "text": "könnt ihr auf jeden Fall gerne mal",
+      "start": 833.16,
+      "duration": 2.599
+    },
+    {
+      "text": "abchecken.",
+      "start": 834.16,
+      "duration": 3.0
+    },
+    {
+      "text": "Wenn du jetzt weitere Informationen zum",
+      "start": 835.759,
+      "duration": 3.2
+    },
+    {
+      "text": "Thema Uniy haben möchtest oder wissen",
+      "start": 837.16,
+      "duration": 3.599
+    },
+    {
+      "text": "möchtest, wie man z.B. ein VLAN bei",
+      "start": 838.959,
+      "duration": 3.841
+    },
+    {
+      "text": "Unifer einrichtet, dann check auch gerne",
+      "start": 840.759,
+      "duration": 3.76
+    },
+    {
+      "text": "meine YouTube Playlist oben rechts im",
+      "start": 842.8,
+      "duration": 2.64
+    },
+    {
+      "text": "Eck ab oder unten in der",
+      "start": 844.519,
+      "duration": 3.0
+    },
+    {
+      "text": "Videobeschreibung. Da habe ich über 50",
+      "start": 845.44,
+      "duration": 4.12
+    },
+    {
+      "text": "YouTube Tutorial zum Thema Uniy gemacht.",
+      "start": 847.519,
+      "duration": 3.601
+    },
+    {
+      "text": "Da ist bestimmt für jeden was dabei und",
+      "start": 849.56,
+      "duration": 2.8
+    },
+    {
+      "text": "der ein oder andere hat sicher noch eine",
+      "start": 851.12,
+      "duration": 2.36
+    },
+    {
+      "text": "Frage und sagt: \"Ah ja, das kannst du",
+      "start": 852.36,
+      "duration": 2.44
+    },
+    {
+      "text": "mir noch mal genauer erklären.\" Dann",
+      "start": 853.48,
+      "duration": 3.12
+    },
+    {
+      "text": "gerne die Playlist abchecken. Oder wenn",
+      "start": 854.8,
+      "duration": 3.039
+    },
+    {
+      "text": "ihr dazu auch noch weitere Fragen habt",
+      "start": 856.6,
+      "duration": 2.599
+    },
+    {
+      "text": "zu dem Switch hier, dann gerne ein",
+      "start": 857.839,
+      "duration": 2.761
+    },
+    {
+      "text": "Kommentar unter dieses Video und dann",
+      "start": 859.199,
+      "duration": 3.241
+    },
+    {
+      "text": "können wir da fleißig diskutieren. Wenn",
+      "start": 860.6,
+      "duration": 3.28
+    },
+    {
+      "text": "du jetzt auch sagst, ach, den Switch",
+      "start": 862.44,
+      "duration": 2.8
+    },
+    {
+      "text": "will ich eigentlich auch haben oder auch",
+      "start": 863.88,
+      "duration": 2.56
+    },
+    {
+      "text": "die Sachen, die du gezeigt hast, wie",
+      "start": 865.24,
+      "duration": 3.2
+    },
+    {
+      "text": "z.B. das die SFP Module oder das",
+      "start": 866.44,
+      "duration": 3.8
+    },
+    {
+      "text": "Glasfaserkabel, dann check auch gerne",
+      "start": 868.44,
+      "duration": 3.04
+    },
+    {
+      "text": "die Videobeschreibung ab. Da habe ich",
+      "start": 870.24,
+      "duration": 2.44
+    },
+    {
+      "text": "entsprechend die Links zu allen",
+      "start": 871.48,
+      "duration": 2.4
+    },
+    {
+      "text": "Produkten, die ich euch hier gezeigt",
+      "start": 872.68,
+      "duration": 2.88
+    },
+    {
+      "text": "habe, entsprechend verlinkt. Und ich",
+      "start": 873.88,
+      "duration": 3.0
+    },
+    {
+      "text": "würde mich da freuen, wenn du darüber",
+      "start": 875.56,
+      "duration": 2.44
+    },
+    {
+      "text": "bestellen würdest, weil dann kriege ich",
+      "start": 876.88,
+      "duration": 2.8
+    },
+    {
+      "text": "eine kleine Provision und dann kannst du",
+      "start": 878.0,
+      "duration": 3.32
+    },
+    {
+      "text": "mit auch damit helfen, hier den Kanal",
+      "start": 879.68,
+      "duration": 3.279
+    },
+    {
+      "text": "ein bisschen zu unterstützen. Wenn du",
+      "start": 881.32,
+      "duration": 3.199
+    },
+    {
+      "text": "wissen möchtest, was abseits von diesem",
+      "start": 882.959,
+      "duration": 3.081
+    },
+    {
+      "text": "YouTube-Kanal so alles passiert, dann",
+      "start": 884.519,
+      "duration": 3.201
+    },
+    {
+      "text": "check auch gerne meinen Instagramkanal",
+      "start": 886.04,
+      "duration": 3.479
+    },
+    {
+      "text": "ab. Da gibt's fleißig behind the scenes",
+      "start": 887.72,
+      "duration": 3.84
+    },
+    {
+      "text": "Sachen aus dem Alltag oder auch Dinge,",
+      "start": 889.519,
+      "duration": 3.12
+    },
+    {
+      "text": "die ich hier schon auf dem Tisch liegen",
+      "start": 891.56,
+      "duration": 2.279
+    },
+    {
+      "text": "habe, die seht ihr da quasi ein bisschen",
+      "start": 892.639,
+      "duration": 3.0
+    },
+    {
+      "text": "als erstes so als Preview, s dass ihr",
+      "start": 893.839,
+      "duration": 3.44
+    },
+    {
+      "text": "wisst, okay, was kommt als nächstes, was",
+      "start": 895.639,
+      "duration": 3.281
+    },
+    {
+      "text": "uns da was, was wird hat ja das nächste",
+      "start": 897.279,
+      "duration": 3.201
+    },
+    {
+      "text": "Mal auf dem Tisch zum Testen? Das könnt",
+      "start": 898.92,
+      "duration": 2.96
+    },
+    {
+      "text": "ihr gerne mal abchecken. Den Link zu",
+      "start": 900.48,
+      "duration": 2.719
+    },
+    {
+      "text": "meinem Instagramkanal findet ihr unten",
+      "start": 901.88,
+      "duration": 2.639
+    },
+    {
+      "text": "in der Videobeschreibung. Wenn dir",
+      "start": 903.199,
+      "duration": 4.921
+    },
+    {
+      "text": "dieses Video zum Uniflex 2,5G PoE Switch",
+      "start": 904.519,
+      "duration": 4.88
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 908.12,
+      "duration": 2.76
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 909.399,
+      "duration": 3.12
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 910.88,
+      "duration": 3.12
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 912.519,
+      "duration": 3.161
+    },
+    {
+      "text": "beneidigt wirst, sobald ich ein neues",
+      "start": 914.0,
+      "duration": 3.12
+    },
+    {
+      "text": "Video hochlade. Ich bedanke mich bei dir",
+      "start": 915.68,
+      "duration": 3.0
+    },
+    {
+      "text": "fürs Zuschauen und sage ciao bis zum",
+      "start": 917.12,
+      "duration": 4.76
+    },
+    {
+      "text": "nächsten Mal.",
+      "start": 918.68,
+      "duration": 3.2
+    },
+    {
+      "text": "[Musik]",
+      "start": 923.95,
+      "duration": 8.93
+    },
+    {
+      "text": "โ",
+      "start": 929.88,
+      "duration": 3.0
+    }
+  ]
+}

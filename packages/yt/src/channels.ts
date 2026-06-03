@@ -1,0 +1,232 @@
+import { browseChannel, browseChannelHome, browseContinuation, CHANNEL_STREAMS_PARAMS } from "./innertube.js";
+
+export type ChannelMeta = {
+  id: string;
+  handle: string | null;
+  title: string | null;
+  description: string | null;
+  subscribers: number | null;
+  videoCount: number | null;
+  totalViews: number | null;
+};
+
+export type DiscoveredVideo = {
+  id: string;
+  title: string;
+  publishedTimeText: string | null;
+  durationS: number | null;
+  thumbnailUrl: string | null;
+  viewsText: string | null;
+};
+
+function parseShortNumber(s: string | undefined | null): number | null {
+  if (!s) return null;
+  // German thousands separator: period between digit groups (period followed by exactly 3 digits then non-digit/end).
+  let cleaned = s.replace(/\.(?=\d{3}(?:\D|$))/g, "");
+  // German decimal: comma followed by digits → convert to dot.
+  cleaned = cleaned.replace(/,(\d)/g, ".$1");
+  const m = cleaned.match(/([0-9]+(?:\.[0-9]+)?)\s*(Tsd|Mio|Mrd|K|M|B)?/i);
+  if (!m) return null;
+  const n = parseFloat(m[1] ?? "");
+  if (!isFinite(n)) return null;
+  const suffix = (m[2] ?? "").toLowerCase();
+  const mult =
+    suffix === "tsd" || suffix === "k" ? 1e3 :
+    suffix === "mio" || suffix === "m" ? 1e6 :
+    suffix === "mrd" || suffix === "b" ? 1e9 :
+    1;
+  return Math.round(n * mult);
+}
+
+function findAll<T>(obj: unknown, predicate: (v: any) => T | undefined, out: T[] = []): T[] {
+  if (obj == null) return out;
+  const v = predicate(obj as any);
+  if (v !== undefined) out.push(v);
+  if (Array.isArray(obj)) for (const item of obj) findAll(item, predicate, out);
+  else if (typeof obj === "object") for (const k in obj as object) findAll((obj as any)[k], predicate, out);
+  return out;
+}
+
+function durationToSeconds(text: string | null | undefined): number | null {
+  if (!text) return null;
+  const parts = text.split(":").map((p) => parseInt(p, 10));
+  if (parts.some(isNaN)) return null;
+  if (parts.length === 3) return (parts[0] ?? 0) * 3600 + (parts[1] ?? 0) * 60 + (parts[2] ?? 0);
+  if (parts.length === 2) return (parts[0] ?? 0) * 60 + (parts[1] ?? 0);
+  return parts[0] ?? null;
+}
+
+const SUBS_RE = /\b(Abonnent|subscriber|Abonnement)/i;
+const VIDEOS_RE = /\bVideos?\b/i;
+const VIEWS_RE = /\b(views?|Aufrufe|Aufrufen|Aufrufaufrufe)\b/i;
+
+export async function fetchChannelMeta(channelId: string): Promise<ChannelMeta> {
+  const resp: any = await browseChannelHome(channelId);
+  const md = resp?.metadata?.channelMetadataRenderer ?? {};
+  const phvm = resp?.header?.pageHeaderRenderer?.content?.pageHeaderViewModel ?? {};
+
+  // Canonical title + handle come from the channel's own pageHeaderViewModel,
+  // NOT from a recursive scan (which would pick up sidebar-channel widgets).
+  const title =
+    phvm?.title?.dynamicTextViewModel?.text?.content ??
+    md?.title ??
+    resp?.header?.c4TabbedHeaderRenderer?.title ??
+    null;
+
+  let handle: string | null =
+    md?.vanityChannelUrl?.split("/").pop()?.replace(/^@/, "") ?? null;
+
+  let subscribers: number | null = null;
+  let videoCount: number | null = null;
+  let totalViews: number | null = null;
+
+  // The channel's own subs / video-count / total-views are inside the header's
+  // metadataRows. Each metadataPart's text.content is a short label like
+  // "196.000 Abonnenten", "288 Videos", "12 Mio. Aufrufe", or "@handle".
+  const rows = phvm?.metadata?.contentMetadataViewModel?.metadataRows ?? [];
+  for (const row of rows) {
+    for (const part of row?.metadataParts ?? []) {
+      const content = part?.text?.content;
+      if (typeof content !== "string") continue;
+      const label = part?.text?.accessibilityLabel as string | undefined;
+      const source = label && /[.,]\d{3}/.test(label) ? label : content; // prefer label when it has full digits (no K/M abbreviation)
+
+      if (content.startsWith("@")) {
+        if (!handle) handle = content.slice(1).trim();
+        continue;
+      }
+      if (SUBS_RE.test(content)) {
+        const n = parseShortNumber(source);
+        if (n != null) subscribers = n;
+        continue;
+      }
+      if (VIDEOS_RE.test(content)) {
+        const n = parseShortNumber(source);
+        if (n != null) videoCount = n;
+        continue;
+      }
+      if (VIEWS_RE.test(content)) {
+        const n = parseShortNumber(source);
+        if (n != null) totalViews = n;
+        continue;
+      }
+    }
+  }
+
+  return {
+    id: channelId,
+    handle,
+    title,
+    description: md?.description ?? null,
+    subscribers,
+    videoCount,
+    totalViews,
+  };
+}
+
+function extractLockupsFromPage(resp: any): { videos: DiscoveredVideo[]; continuationToken: string | null } {
+  const lockups = findAll<any>(resp, (n) => (n?.lockupViewModel ? n.lockupViewModel : undefined));
+  const videos: DiscoveredVideo[] = [];
+
+  for (const lv of lockups) {
+    if (lv?.contentType !== "LOCKUP_CONTENT_TYPE_VIDEO") continue;
+    const id = lv?.contentId;
+    if (!id) continue;
+
+    const title = lv?.metadata?.lockupMetadataViewModel?.title?.content ?? "";
+
+    const rows = lv?.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows ?? [];
+    let viewsText: string | null = null;
+    let publishedTimeText: string | null = null;
+    for (const row of rows) {
+      for (const part of row?.metadataParts ?? []) {
+        const t = part?.text?.content;
+        if (typeof t !== "string") continue;
+        if (/view|aufruf/i.test(t)) viewsText = t;
+        else if (/ago|day|hour|minute|year|month|week|stunde|tag|woche|monat|jahr|minute|vor /i.test(t)) publishedTimeText = t;
+      }
+    }
+
+    let durationText: string | null = null;
+    for (const badge of findAll<any>(lv?.contentImage?.thumbnailViewModel?.overlays, (n) =>
+      n?.thumbnailBadgeViewModel ? n.thumbnailBadgeViewModel : undefined,
+    )) {
+      const text = badge?.text;
+      if (typeof text === "string" && /^\d+:\d+/.test(text)) durationText = text;
+    }
+
+    const sources = lv?.contentImage?.thumbnailViewModel?.image?.sources ?? [];
+    const thumbnailUrl = sources[sources.length - 1]?.url ?? null;
+
+    videos.push({
+      id,
+      title,
+      publishedTimeText,
+      durationS: durationToSeconds(durationText),
+      thumbnailUrl,
+      viewsText,
+    });
+  }
+
+  const tokens = findAll<string>(resp, (n) => n?.continuationCommand?.token);
+  const continuationToken = tokens[0] ?? null;
+
+  return { videos, continuationToken };
+}
+
+/** Walk a single channel tab (Videos or Streams), following continuation tokens,
+ * and return the de-duplicated lockups it contains. `tabParams` selects the tab. */
+async function listChannelTab(
+  channelId: string,
+  tabParams: string,
+  maxVideos: number,
+  maxPages: number,
+): Promise<DiscoveredVideo[]> {
+  const out: DiscoveredVideo[] = [];
+  const seen = new Set<string>();
+
+  function ingest(page: { videos: DiscoveredVideo[]; continuationToken: string | null }): string | null {
+    for (const v of page.videos) {
+      if (seen.has(v.id)) continue;
+      seen.add(v.id);
+      out.push(v);
+      if (out.length >= maxVideos) return null;
+    }
+    return page.continuationToken;
+  }
+
+  let token: string | null = null;
+  try {
+    token = ingest(extractLockupsFromPage(await browseChannel(channelId, tabParams)));
+  } catch {
+    // 403 / network error on first page: return empty, let the scheduler retry next tick
+    return out;
+  }
+
+  for (let i = 0; i < maxPages && token && out.length < maxVideos; i++) {
+    try {
+      const page = extractLockupsFromPage(await browseContinuation(token));
+      const before = out.length;
+      token = ingest(page);
+      if (out.length === before) break; // no new ids -> stop
+    } catch {
+      break;
+    }
+  }
+
+  return out;
+}
+
+/** List a channel's regular uploads (the Videos tab). */
+export async function listChannelVideos(channelId: string, maxVideos = 2000, maxPages = 80): Promise<DiscoveredVideo[]> {
+  // Default tabParams on browseChannel is the Videos tab.
+  return listChannelTab(channelId, "EgZ2aWRlb3PyBgQKAjoA", maxVideos, maxPages);
+}
+
+/** List a channel's livestream archives (the Streams tab). Many channels keep ended
+ * streams out of the Videos tab entirely, so these must be discovered separately.
+ * Lockups here are ordinary `LOCKUP_CONTENT_TYPE_VIDEO` entries with a duration badge
+ * and a "vor X gestreamt" / "streamed X ago" time string, so they parse like videos. */
+export async function listChannelStreams(channelId: string, maxVideos = 2000, maxPages = 80): Promise<DiscoveredVideo[]> {
+  return listChannelTab(channelId, CHANNEL_STREAMS_PARAMS, maxVideos, maxPages);
+}

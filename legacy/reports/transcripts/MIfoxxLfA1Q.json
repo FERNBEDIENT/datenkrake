@@ -1,0 +1,4551 @@
+{
+  "video_id": "MIfoxxLfA1Q",
+  "title": "UniFi Dream Router 7 | The All-in-One UniFi Gateway | Tutorial for Beginners",
+  "url": "https://www.youtube.com/watch?v=MIfoxxLfA1Q",
+  "upload_date": null,
+  "duration": 1642.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Das hier ist der Unifi Dream Router 7.",
+      "start": 0.199,
+      "duration": 3.68
+    },
+    {
+      "text": "Was der kann und für wen der vor allen",
+      "start": 2.36,
+      "duration": 2.999
+    },
+    {
+      "text": "Dingen geeignet ist, genau das erfahrt",
+      "start": 3.879,
+      "duration": 5.121
+    },
+    {
+      "text": "ihr in diesem Video.",
+      "start": 5.359,
+      "duration": 3.641
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 13.679,
+      "duration": 3.001
+    },
+    {
+      "text": "neuen Video. Heute geht es um Unify,",
+      "start": 15.08,
+      "duration": 3.6
+    },
+    {
+      "text": "genauer gesagt um den Uniy Dream Router",
+      "start": 16.68,
+      "duration": 3.28
+    },
+    {
+      "text": "7, was so ein bisschen aussieht wie",
+      "start": 18.68,
+      "duration": 4.4
+    },
+    {
+      "text": "R232. ist ein All-in-Outer von Unify,",
+      "start": 19.96,
+      "duration": 4.84
+    },
+    {
+      "text": "mit dem man wirklich alle Möglichkeiten",
+      "start": 23.08,
+      "duration": 4.32
+    },
+    {
+      "text": "hat in Einstieg ins Uniyosystem zu",
+      "start": 24.8,
+      "duration": 4.92
+    },
+    {
+      "text": "wagen. Was dieser Router kann, für wen",
+      "start": 27.4,
+      "duration": 3.68
+    },
+    {
+      "text": "der vielleicht auch geeignet ist und",
+      "start": 29.72,
+      "duration": 3.16
+    },
+    {
+      "text": "welche Einstellmöglichkeiten es gibt,",
+      "start": 31.08,
+      "duration": 2.999
+    },
+    {
+      "text": "genau das schauen wir uns an in diesem",
+      "start": 32.88,
+      "duration": 2.32
+    },
+    {
+      "text": "Video und ich würde sagen, wir starten",
+      "start": 34.079,
+      "duration": 2.48
+    },
+    {
+      "text": "direkt rein in den Screencast. Hier im",
+      "start": 35.2,
+      "duration": 2.84
+    },
+    {
+      "text": "Hintergrund seht ihr ja schon den Dream",
+      "start": 36.559,
+      "duration": 3.041
+    },
+    {
+      "text": "Router 7 stehen. Den werden wir uns auch",
+      "start": 38.04,
+      "duration": 2.839
+    },
+    {
+      "text": "gleich zusammen näher im Detail",
+      "start": 39.6,
+      "duration": 2.88
+    },
+    {
+      "text": "anschauen. Bevor wir das machen,",
+      "start": 40.879,
+      "duration": 3.281
+    },
+    {
+      "text": "springen wir jetzt aber erstmal kurz auf",
+      "start": 42.48,
+      "duration": 3.0
+    },
+    {
+      "text": "die Uniy Seite, damit ihr vielleicht",
+      "start": 44.16,
+      "duration": 2.84
+    },
+    {
+      "text": "erstmal versteht, okay, was sind",
+      "start": 45.48,
+      "duration": 2.88
+    },
+    {
+      "text": "vielleicht auch die Unterschiede zu",
+      "start": 47.0,
+      "duration": 3.079
+    },
+    {
+      "text": "anderen Cloud Gateways, wo ihr sagt,",
+      "start": 48.36,
+      "duration": 3.0
+    },
+    {
+      "text": "okay, das könnte vielleicht auch noch",
+      "start": 50.079,
+      "duration": 2.48
+    },
+    {
+      "text": "eine Option für mich sein. Das will ich",
+      "start": 51.36,
+      "duration": 3.44
+    },
+    {
+      "text": "euch einmal anhand der Unify Webseite",
+      "start": 52.559,
+      "duration": 3.921
+    },
+    {
+      "text": "zeigen. Da könnt ihr ganz normal auf",
+      "start": 54.8,
+      "duration": 4.279
+    },
+    {
+      "text": "store.comi.com gehen und dann seht ihr",
+      "start": 56.48,
+      "duration": 4.48
+    },
+    {
+      "text": "den Uni Store und da könnt ihr euch den",
+      "start": 59.079,
+      "duration": 3.881
+    },
+    {
+      "text": "Remoter 7 einmal genauer anschauen. So",
+      "start": 60.96,
+      "duration": 3.32
+    },
+    {
+      "text": "sieht ja letztendlich aus. Wie gesagt,",
+      "start": 62.96,
+      "duration": 2.159
+    },
+    {
+      "text": "wir werden uns den gleich noch mal ein",
+      "start": 64.28,
+      "duration": 2.64
+    },
+    {
+      "text": "bisschen näher detailliert angucken. Äh",
+      "start": 65.119,
+      "duration": 3.0
+    },
+    {
+      "text": "was ich euch aber einmal zeigen will,",
+      "start": 66.92,
+      "duration": 3.0
+    },
+    {
+      "text": "ist hier unten diese äh technische",
+      "start": 68.119,
+      "duration": 3.961
+    },
+    {
+      "text": "Aufführung und das coole ist hier, ihr",
+      "start": 69.92,
+      "duration": 3.64
+    },
+    {
+      "text": "könnt jetzt hier auch mit anderen",
+      "start": 72.08,
+      "duration": 3.2
+    },
+    {
+      "text": "Gateways von Unify vergleichen. Und ich",
+      "start": 73.56,
+      "duration": 2.68
+    },
+    {
+      "text": "habe euch hier schon mal eine kleine",
+      "start": 75.28,
+      "duration": 2.76
+    },
+    {
+      "text": "Auswahl zusammengefasst. Wir haben",
+      "start": 76.24,
+      "duration": 3.64
+    },
+    {
+      "text": "einmal zunächst einmal den Dreamoter 7,",
+      "start": 78.04,
+      "duration": 4.0
+    },
+    {
+      "text": "dann den Express 7. Cloud Gate W Fiber",
+      "start": 79.88,
+      "duration": 3.16
+    },
+    {
+      "text": "habe ich auch schon auf diesem Kanal",
+      "start": 82.04,
+      "duration": 2.96
+    },
+    {
+      "text": "hier getestet und die Dream Machine Pro,",
+      "start": 83.04,
+      "duration": 3.119
+    },
+    {
+      "text": "die ich hier auch schon mal gezeigt",
+      "start": 85.0,
+      "duration": 2.56
+    },
+    {
+      "text": "habe. Was jetzt hier ganz wichtig ist,",
+      "start": 86.159,
+      "duration": 2.521
+    },
+    {
+      "text": "wenn man sich diese Übersicht ans, dann",
+      "start": 87.56,
+      "duration": 2.519
+    },
+    {
+      "text": "sind das ganz viele Fakten, wo man sagt,",
+      "start": 88.68,
+      "duration": 3.16
+    },
+    {
+      "text": "oh Gott, wo sind jetzt die Unterschiede?",
+      "start": 90.079,
+      "duration": 2.921
+    },
+    {
+      "text": "Das ist eigentlich ganz einfach. Das hat",
+      "start": 91.84,
+      "duration": 2.68
+    },
+    {
+      "text": "Unify sehr sehr gut gelöst hier, indem",
+      "start": 93.0,
+      "duration": 4.079
+    },
+    {
+      "text": "man einfach sagt Unique specs only und",
+      "start": 94.52,
+      "duration": 4.239
+    },
+    {
+      "text": "dann sieht man hier schon sofort, wo",
+      "start": 97.079,
+      "duration": 3.761
+    },
+    {
+      "text": "sind wirklich jetzt hier Unterschiede.",
+      "start": 98.759,
+      "duration": 3.441
+    },
+    {
+      "text": "Zunächst einmal ist es so, dass der",
+      "start": 100.84,
+      "duration": 3.319
+    },
+    {
+      "text": "Dreamwerter 7 hier vorne steht. Wir",
+      "start": 102.2,
+      "duration": 2.959
+    },
+    {
+      "text": "haben es jetzt so, dass quasi",
+      "start": 104.159,
+      "duration": 2.92
+    },
+    {
+      "text": "Dreamwerter 7 oder Express 7 so ein",
+      "start": 105.159,
+      "duration": 4.32
+    },
+    {
+      "text": "bisschen zusammen passt, weil die beiden",
+      "start": 107.079,
+      "duration": 3.921
+    },
+    {
+      "text": "quasi eine All-inone Lösung sind. Das",
+      "start": 109.479,
+      "duration": 3.401
+    },
+    {
+      "text": "heißt im Express 7 und im Remoter 7",
+      "start": 111.0,
+      "duration": 4.079
+    },
+    {
+      "text": "haben wir z.B. WiFi integriert, bei den",
+      "start": 112.88,
+      "duration": 4.0
+    },
+    {
+      "text": "anderen beiden nicht. So, wenn wir jetzt",
+      "start": 115.079,
+      "duration": 2.96
+    },
+    {
+      "text": "mal hier ein bisschen runter scrollen,",
+      "start": 116.88,
+      "duration": 2.4
+    },
+    {
+      "text": "dann sehen wir z.B. gibt's hier schon",
+      "start": 118.039,
+      "duration": 2.801
+    },
+    {
+      "text": "Unterschiede in den Applikationen. Also,",
+      "start": 119.28,
+      "duration": 4.08
+    },
+    {
+      "text": "wenn ihr z. Beispiel ähm hier diese ganz",
+      "start": 120.84,
+      "duration": 4.0
+    },
+    {
+      "text": "normalen Netzwerk machen wollt, dann",
+      "start": 123.36,
+      "duration": 2.84
+    },
+    {
+      "text": "könnt ihr das mit dem Express 7 und",
+      "start": 124.84,
+      "duration": 3.72
+    },
+    {
+      "text": "Dream 7 und auch allen machen. Sobald es",
+      "start": 126.2,
+      "duration": 4.039
+    },
+    {
+      "text": "aber in die weiteren Applikation wie",
+      "start": 128.56,
+      "duration": 3.36
+    },
+    {
+      "text": "z.B. Protect für Kamerabewachung geht",
+      "start": 130.239,
+      "duration": 4.801
+    },
+    {
+      "text": "oder Access für Türsteuerung etc., dann",
+      "start": 131.92,
+      "duration": 4.28
+    },
+    {
+      "text": "gibt's da schon Unterschiede. Das kann",
+      "start": 135.04,
+      "duration": 3.24
+    },
+    {
+      "text": "z.B. der Express 7 nicht. Da ist eben",
+      "start": 136.2,
+      "duration": 3.319
+    },
+    {
+      "text": "die Frage, was ihr für eure",
+      "start": 138.28,
+      "duration": 2.84
+    },
+    {
+      "text": "Anforderungen habt. Wenn wir uns jetzt",
+      "start": 139.519,
+      "duration": 3.121
+    },
+    {
+      "text": "mal anschauen, wie viel Unify Devices",
+      "start": 141.12,
+      "duration": 3.0
+    },
+    {
+      "text": "hier gemanaged werden könnte, sind das",
+      "start": 142.64,
+      "duration": 4.959
+    },
+    {
+      "text": "hier 30 beim Dreutor 7, auch mehr als 30",
+      "start": 144.12,
+      "duration": 6.04
+    },
+    {
+      "text": "beim Express 7, Gateway Fiber halt 50",
+      "start": 147.599,
+      "duration": 5.201
+    },
+    {
+      "text": "und Rechine Pro 100. Ähm, das sollte",
+      "start": 150.16,
+      "duration": 3.88
+    },
+    {
+      "text": "eigentlich auch für alle reichen. Also",
+      "start": 152.8,
+      "duration": 3.76
+    },
+    {
+      "text": "30 Unify Devices, da ist schon, da ist",
+      "start": 154.04,
+      "duration": 3.8
+    },
+    {
+      "text": "schon viel dran, muss ich sagen. Und",
+      "start": 156.56,
+      "duration": 3.16
+    },
+    {
+      "text": "auch hier beim User, bei den Usern sehen",
+      "start": 157.84,
+      "duration": 5.039
+    },
+    {
+      "text": "wir 300 Nutzer, die oder 300 Geräte, die",
+      "start": 159.72,
+      "duration": 4.92
+    },
+    {
+      "text": "gleichzeitig connectet werden können.",
+      "start": 162.879,
+      "duration": 3.121
+    },
+    {
+      "text": "Ich denke mal, das sollte auf jeden Fall",
+      "start": 164.64,
+      "duration": 3.239
+    },
+    {
+      "text": "für euch reichen. 500 und 1000 wäre dann",
+      "start": 166.0,
+      "duration": 4.239
+    },
+    {
+      "text": "beim Fi und beim Dre Machine Pro. Ähm,",
+      "start": 167.879,
+      "duration": 4.44
+    },
+    {
+      "text": "das passt also. Und hier zum Thema",
+      "start": 170.239,
+      "duration": 3.481
+    },
+    {
+      "text": "Warmports ist es ja so, dass wir dann",
+      "start": 172.319,
+      "duration": 3.801
+    },
+    {
+      "text": "hier auch bei den bei allen eigentlich",
+      "start": 173.72,
+      "duration": 4.599
+    },
+    {
+      "text": "ein 10G SFP Plus Port haben, teilweise",
+      "start": 176.12,
+      "duration": 5.28
+    },
+    {
+      "text": "auch ein 10G A45 Port. Also das passt",
+      "start": 178.319,
+      "duration": 5.241
+    },
+    {
+      "text": "soweit auch. Und was der Dream Motorer 7",
+      "start": 181.4,
+      "duration": 5.399
+    },
+    {
+      "text": "z.B. noch mehr hat, ist sind diese 2,5G",
+      "start": 183.56,
+      "duration": 6.12
+    },
+    {
+      "text": "Port, wo auch ein Port POE von ist. Bei",
+      "start": 186.799,
+      "duration": 3.961
+    },
+    {
+      "text": "den anderen ist es so, dass die",
+      "start": 189.68,
+      "duration": 2.279
+    },
+    {
+      "text": "teilweise nur vier haben. Also beim",
+      "start": 190.76,
+      "duration": 2.6
+    },
+    {
+      "text": "Cloud Cway Fiber ist es ähnlich, weil",
+      "start": 191.959,
+      "duration": 3.801
+    },
+    {
+      "text": "das ist diese neue Gateway Gateway",
+      "start": 193.36,
+      "duration": 4.48
+    },
+    {
+      "text": "Generation ist. Einige haben halt auch",
+      "start": 195.76,
+      "duration": 5.16
+    },
+    {
+      "text": "noch 10G A45, das ist z.B. der Dr 7",
+      "start": 197.84,
+      "duration": 4.56
+    },
+    {
+      "text": "jetzt nicht. Dafür hat's dann der",
+      "start": 200.92,
+      "duration": 3.28
+    },
+    {
+      "text": "Express 7, der hat aber dann wiederum",
+      "start": 202.4,
+      "duration": 3.32
+    },
+    {
+      "text": "kein SFP. Also das ist immer so eine",
+      "start": 204.2,
+      "duration": 3.16
+    },
+    {
+      "text": "Frage, was man da haben will. Und hier",
+      "start": 205.72,
+      "duration": 4.64
+    },
+    {
+      "text": "dieses IDs IPS Hut ist auch bei z.B. für",
+      "start": 207.36,
+      "duration": 4.799
+    },
+    {
+      "text": "die Express 7 und Dreamotor 7 genau",
+      "start": 210.36,
+      "duration": 3.519
+    },
+    {
+      "text": "gleich beim FB ein bisschen höher und",
+      "start": 212.159,
+      "duration": 3.121
+    },
+    {
+      "text": "bei der Dream Machine Pro auch ein ganz",
+      "start": 213.879,
+      "duration": 3.0
+    },
+    {
+      "text": "klein wenig. So grundsätzlich muss ich",
+      "start": 215.28,
+      "duration": 3.0
+    },
+    {
+      "text": "sagen ist man glaube ich in den",
+      "start": 216.879,
+      "duration": 3.0
+    },
+    {
+      "text": "Drehmutter 7 schon sehr sehr gut",
+      "start": 218.28,
+      "duration": 3.76
+    },
+    {
+      "text": "aufgestellt hier auch WiFi mäßig tun",
+      "start": 219.879,
+      "duration": 4.521
+    },
+    {
+      "text": "sich da beide nicht so viel zum Express",
+      "start": 222.04,
+      "duration": 4.279
+    },
+    {
+      "text": "und zum Dreamwoter 7 aber wie gesagt der",
+      "start": 224.4,
+      "duration": 3.68
+    },
+    {
+      "text": "große Unterschied ist beim Dreamwuter 7,",
+      "start": 226.319,
+      "duration": 3.84
+    },
+    {
+      "text": "dass ihr halt noch mehr Applikationen",
+      "start": 228.08,
+      "duration": 4.159
+    },
+    {
+      "text": "nützen nutzen könnt als jetzt z.B. beim",
+      "start": 230.159,
+      "duration": 3.601
+    },
+    {
+      "text": "Express 7. Das ist so ein bisschen der",
+      "start": 232.239,
+      "duration": 2.881
+    },
+    {
+      "text": "Überblick. Ich denke mal, das könnt ihr",
+      "start": 233.76,
+      "duration": 2.28
+    },
+    {
+      "text": "euch gerne mal anschauen. Ich habe den",
+      "start": 235.12,
+      "duration": 1.92
+    },
+    {
+      "text": "Link natürlich auch noch unten in die",
+      "start": 236.04,
+      "duration": 3.0
+    },
+    {
+      "text": "Videobeschreibung eingefügt. Und was ich",
+      "start": 237.04,
+      "duration": 4.039
+    },
+    {
+      "text": "euch auch noch zeigen möchte, der Dream",
+      "start": 239.04,
+      "duration": 3.68
+    },
+    {
+      "text": "Router ist ja schon jetzt die zweite",
+      "start": 241.079,
+      "duration": 3.08
+    },
+    {
+      "text": "Generation. Also ich z.B. habe den",
+      "start": 242.72,
+      "duration": 3.719
+    },
+    {
+      "text": "aktuell den älteren Dream Router und ich",
+      "start": 244.159,
+      "duration": 3.08
+    },
+    {
+      "text": "habe noch mal ein bisschen in meinen",
+      "start": 246.439,
+      "duration": 2.64
+    },
+    {
+      "text": "Folien gekramt und habe dann sogar noch",
+      "start": 247.239,
+      "duration": 3.521
+    },
+    {
+      "text": "eine alte Skizze von meinem alten Dream",
+      "start": 249.079,
+      "duration": 3.121
+    },
+    {
+      "text": "Router gefunden. Und ich will einmal",
+      "start": 250.76,
+      "duration": 2.8
+    },
+    {
+      "text": "ganz kurz ein ganz kurzen Vergleich",
+      "start": 252.2,
+      "duration": 3.56
+    },
+    {
+      "text": "machen, was sind so die Unterschiede?",
+      "start": 253.56,
+      "duration": 3.56
+    },
+    {
+      "text": "Auf der linken Seite seht ihr den Dream",
+      "start": 255.76,
+      "duration": 3.159
+    },
+    {
+      "text": "Router 7, wie er früher einmal war. So",
+      "start": 257.12,
+      "duration": 3.04
+    },
+    {
+      "text": "sie steht er auch bei mir noch hier in",
+      "start": 258.919,
+      "duration": 3.361
+    },
+    {
+      "text": "der Wohnung und verrichtet jeden Tag",
+      "start": 260.16,
+      "duration": 3.84
+    },
+    {
+      "text": "sehr gut seinen Dienst. Wir haben hier",
+      "start": 262.28,
+      "duration": 4.199
+    },
+    {
+      "text": "zwei POE Ports und oben sind zwei",
+      "start": 264.0,
+      "duration": 5.88
+    },
+    {
+      "text": "normale 1G R45 Ports. Unten haben wir",
+      "start": 266.479,
+      "duration": 6.361
+    },
+    {
+      "text": "ganz normal 1G R45 Warnports und oben",
+      "start": 269.88,
+      "duration": 6.4
+    },
+    {
+      "text": "Micro SD Slot integriert für Protect.",
+      "start": 272.84,
+      "duration": 4.639
+    },
+    {
+      "text": "Und hier auf der rechten Seite sehen wir",
+      "start": 276.28,
+      "duration": 3.16
+    },
+    {
+      "text": "jetzt Dreamoter 7. Da haben wir",
+      "start": 277.479,
+      "duration": 4.081
+    },
+    {
+      "text": "natürlich einige Features, die jetzt",
+      "start": 279.44,
+      "duration": 3.68
+    },
+    {
+      "text": "noch neu dazuekommen sind. Zum einen",
+      "start": 281.56,
+      "duration": 6.16
+    },
+    {
+      "text": "einmal 6 GHz WiFi Frequenz mit WiFi 7.",
+      "start": 283.12,
+      "duration": 9.32
+    },
+    {
+      "text": "Dann haben wir hier 3 2,5G ähm ehernet",
+      "start": 287.72,
+      "duration": 6.84
+    },
+    {
+      "text": "Ports, wo einer von POE ist. Das heißt,",
+      "start": 292.44,
+      "duration": 3.479
+    },
+    {
+      "text": "die haben sie ein POE Port",
+      "start": 294.56,
+      "duration": 2.68
+    },
+    {
+      "text": "weggestrichen, was ich leider ein",
+      "start": 295.919,
+      "duration": 3.201
+    },
+    {
+      "text": "bisschen schade finde, weil so Poe",
+      "start": 297.24,
+      "duration": 3.16
+    },
+    {
+      "text": "Geräte ist ja immer ganz gut, wenn man",
+      "start": 299.12,
+      "duration": 2.919
+    },
+    {
+      "text": "da auch die Möglichkeit hat, den direkt",
+      "start": 300.4,
+      "duration": 2.76
+    },
+    {
+      "text": "anzuschließen. Dann haben wir hier noch",
+      "start": 302.039,
+      "duration": 4.241
+    },
+    {
+      "text": "ein 2,5g Warnport, wo ich dann z.B. für",
+      "start": 303.16,
+      "duration": 4.8
+    },
+    {
+      "text": "meinen Glasfaser anschließen kann oder",
+      "start": 306.28,
+      "duration": 3.56
+    },
+    {
+      "text": "wenn ich direkt Glasfaser haben möchte,",
+      "start": 307.96,
+      "duration": 3.88
+    },
+    {
+      "text": "kann ich hier auch direkt mit dem 10G",
+      "start": 309.84,
+      "duration": 4.88
+    },
+    {
+      "text": "SFP plus Warnport reingehen und den über",
+      "start": 311.84,
+      "duration": 4.799
+    },
+    {
+      "text": "10G nutzen. Dann haben wir hier noch",
+      "start": 314.72,
+      "duration": 3.479
+    },
+    {
+      "text": "Micro SD-Kartenslot für die",
+      "start": 316.639,
+      "duration": 3.0
+    },
+    {
+      "text": "Protektaufnahmen, also wo die ganzen",
+      "start": 318.199,
+      "duration": 3.161
+    },
+    {
+      "text": "Kamera Aufzeichnung letztendlich",
+      "start": 319.639,
+      "duration": 3.521
+    },
+    {
+      "text": "gespeichert werden. Da hat Unify jetzt",
+      "start": 321.36,
+      "duration": 2.959
+    },
+    {
+      "text": "glaube ich auch gespart, weil in der",
+      "start": 323.16,
+      "duration": 2.36
+    },
+    {
+      "text": "früheren Version war es so, dass man",
+      "start": 324.319,
+      "duration": 3.361
+    },
+    {
+      "text": "eine Micro SD-Karte mit 128 GB",
+      "start": 325.52,
+      "duration": 4.56
+    },
+    {
+      "text": "integriert hat, jetzt sind nur noch 64.",
+      "start": 327.68,
+      "duration": 4.32
+    },
+    {
+      "text": "äh das nur so als Übersicht, falls ihr",
+      "start": 330.08,
+      "duration": 3.2
+    },
+    {
+      "text": "jetzt überlegt, okay, vielleicht brauche",
+      "start": 332.0,
+      "duration": 2.639
+    },
+    {
+      "text": "ich auch gar keinen Dream Rooer 7,",
+      "start": 333.28,
+      "duration": 2.24
+    },
+    {
+      "text": "sondern mir reicht vielleicht der",
+      "start": 334.639,
+      "duration": 2.241
+    },
+    {
+      "text": "normale Dream Router, den gibt's ja",
+      "start": 335.52,
+      "duration": 3.04
+    },
+    {
+      "text": "mittlerweile auch sehr günstig auch",
+      "start": 336.88,
+      "duration": 3.439
+    },
+    {
+      "text": "gebraucht, sodass ihr dann okay gucken",
+      "start": 338.56,
+      "duration": 3.0
+    },
+    {
+      "text": "können, okay, was sind eure",
+      "start": 340.319,
+      "duration": 2.72
+    },
+    {
+      "text": "Anforderungen, was braucht ihr da und",
+      "start": 341.56,
+      "duration": 2.56
+    },
+    {
+      "text": "dass ihr einen guten Überblick bekommen",
+      "start": 343.039,
+      "duration": 3.521
+    },
+    {
+      "text": "habt. Das hier ist der Lieferumfang vom",
+      "start": 344.12,
+      "duration": 4.16
+    },
+    {
+      "text": "Unified Dream Router 7. Ist eigentlich",
+      "start": 346.56,
+      "duration": 3.4
+    },
+    {
+      "text": "gar nicht so spektakulär. Wir haben",
+      "start": 348.28,
+      "duration": 3.199
+    },
+    {
+      "text": "zunächst einmal den Dream Routrouter 7",
+      "start": 349.96,
+      "duration": 2.959
+    },
+    {
+      "text": "natürlich als Gerät am Start. Den",
+      "start": 351.479,
+      "duration": 2.44
+    },
+    {
+      "text": "schauen wir uns gleich noch mal ganz",
+      "start": 352.919,
+      "duration": 2.361
+    },
+    {
+      "text": "genau im Detail an. Richten ih auch",
+      "start": 353.919,
+      "duration": 2.801
+    },
+    {
+      "text": "zusammen ein. Dann gibt's hier so eine",
+      "start": 355.28,
+      "duration": 2.56
+    },
+    {
+      "text": "kleine Bedienungsanleitung, die man",
+      "start": 356.72,
+      "duration": 2.44
+    },
+    {
+      "text": "ehrlich gesagt eigentlich gar nicht",
+      "start": 357.84,
+      "duration": 2.84
+    },
+    {
+      "text": "braucht, weil man über die Unifa App das",
+      "start": 359.16,
+      "duration": 3.24
+    },
+    {
+      "text": "ganz schnell und einfach initialisieren",
+      "start": 360.68,
+      "duration": 3.6
+    },
+    {
+      "text": "kann. Dann ist ein Stromkabel dabei,",
+      "start": 362.4,
+      "duration": 3.639
+    },
+    {
+      "text": "damit der Dreamwooter 7 auch mit Strom",
+      "start": 364.28,
+      "duration": 3.16
+    },
+    {
+      "text": "versorgt wird und hier noch so ein ganz",
+      "start": 366.039,
+      "duration": 3.361
+    },
+    {
+      "text": "kleines Werkzeug, das zeige ich euch",
+      "start": 367.44,
+      "duration": 3.84
+    },
+    {
+      "text": "gleich noch mal, wofür genau das dann",
+      "start": 369.4,
+      "duration": 4.32
+    },
+    {
+      "text": "geeignet ist. Und was ich euch optional",
+      "start": 371.28,
+      "duration": 3.919
+    },
+    {
+      "text": "empfehlen kann, wenn ihr sagt, okay, ich",
+      "start": 373.72,
+      "duration": 3.08
+    },
+    {
+      "text": "habe jetzt eine Glasfaserleitung von der",
+      "start": 375.199,
+      "duration": 4.4
+    },
+    {
+      "text": "Telekom und möchte mein Telekom",
+      "start": 376.8,
+      "duration": 5.239
+    },
+    {
+      "text": "Glasfasermodem vielleicht ersetzen, dann",
+      "start": 379.599,
+      "duration": 4.88
+    },
+    {
+      "text": "gibt's hier dieses kleine Modul hier.",
+      "start": 382.039,
+      "duration": 4.321
+    },
+    {
+      "text": "Das ist quasi ein SFP Modul, was man",
+      "start": 384.479,
+      "duration": 4.12
+    },
+    {
+      "text": "hinten in den Dream Router einstecken",
+      "start": 386.36,
+      "duration": 3.399
+    },
+    {
+      "text": "kann und da dann direkt sein",
+      "start": 388.599,
+      "duration": 3.201
+    },
+    {
+      "text": "Glasfaseranschluss dran stecken kann.",
+      "start": 389.759,
+      "duration": 3.481
+    },
+    {
+      "text": "Das ist auch ein Modul, was von der",
+      "start": 391.8,
+      "duration": 3.239
+    },
+    {
+      "text": "Telekom zertifiziert ist, sodass man das",
+      "start": 393.24,
+      "duration": 4.079
+    },
+    {
+      "text": "auch für den Telecom Glasfaseranschluss",
+      "start": 395.039,
+      "duration": 3.841
+    },
+    {
+      "text": "nutzen kann. Wie das mit anderen",
+      "start": 397.319,
+      "duration": 3.561
+    },
+    {
+      "text": "Glasfaseranbietern aussieht, weiß ich",
+      "start": 398.88,
+      "duration": 3.48
+    },
+    {
+      "text": "leider nicht genau. Das können wir gerne",
+      "start": 400.88,
+      "duration": 2.759
+    },
+    {
+      "text": "mal austesten. Also, falls ihr da",
+      "start": 402.36,
+      "duration": 3.92
+    },
+    {
+      "text": "Erfahrung habt und das wissen wollt oder",
+      "start": 403.639,
+      "duration": 4.12
+    },
+    {
+      "text": "da den Anbieter fragt und sagt: \"Okay,",
+      "start": 406.28,
+      "duration": 3.24
+    },
+    {
+      "text": "das geht, schreibt das gerne unten in",
+      "start": 407.759,
+      "duration": 3.121
+    },
+    {
+      "text": "die Kommentare.\" Des weiteren habe ich",
+      "start": 409.52,
+      "duration": 3.48
+    },
+    {
+      "text": "auch den Link zu diesem kleinen Modul,",
+      "start": 410.88,
+      "duration": 4.2
+    },
+    {
+      "text": "zu diesem kleinen SFP Modul hier in die",
+      "start": 413.0,
+      "duration": 3.479
+    },
+    {
+      "text": "Videobeschreibung eingefügt. Also falls",
+      "start": 415.08,
+      "duration": 2.44
+    },
+    {
+      "text": "ihr da Interesse dran habt, das mal",
+      "start": 416.479,
+      "duration": 2.72
+    },
+    {
+      "text": "auszutesten oder auch zu sagen, okay,",
+      "start": 417.52,
+      "duration": 3.92
+    },
+    {
+      "text": "ich schaffe mein UT ab und bau das",
+      "start": 419.199,
+      "duration": 4.28
+    },
+    {
+      "text": "Glasfer Modem direkt rein. Das ist",
+      "start": 421.44,
+      "duration": 3.599
+    },
+    {
+      "text": "nämlich jetzt in diesem kleinen SFP",
+      "start": 423.479,
+      "duration": 3.12
+    },
+    {
+      "text": "Modul integriert. Also könnt ihr euch",
+      "start": 425.039,
+      "duration": 3.081
+    },
+    {
+      "text": "gerne mal anschauen. Wie gesagt, Link",
+      "start": 426.599,
+      "duration": 3.28
+    },
+    {
+      "text": "dazu unten in der Videobeschreibung.",
+      "start": 428.12,
+      "duration": 3.28
+    },
+    {
+      "text": "Schauen wir uns den Dreamer 7 jetzt mal",
+      "start": 429.879,
+      "duration": 2.88
+    },
+    {
+      "text": "kurz ein bisschen im Detail an, damit",
+      "start": 431.4,
+      "duration": 3.4
+    },
+    {
+      "text": "ihr wisst, was sich wo befindet. Hier",
+      "start": 432.759,
+      "duration": 3.361
+    },
+    {
+      "text": "auf der Vorderseite haben wir einmal ein",
+      "start": 434.8,
+      "duration": 3.119
+    },
+    {
+      "text": "kleines LCM Display, wo mir",
+      "start": 436.12,
+      "duration": 3.68
+    },
+    {
+      "text": "Informationen angezeigt werden, wie z.B.",
+      "start": 437.919,
+      "duration": 3.4
+    },
+    {
+      "text": "wie viel Clians sind gerade verbunden",
+      "start": 439.8,
+      "duration": 3.2
+    },
+    {
+      "text": "mit dem Netzwerk, wie schnell ist die",
+      "start": 441.319,
+      "duration": 3.841
+    },
+    {
+      "text": "Datenchseits gerade Rate beim Upload und",
+      "start": 443.0,
+      "duration": 4.16
+    },
+    {
+      "text": "beim Download, sodass man das da gut",
+      "start": 445.16,
+      "duration": 3.319
+    },
+    {
+      "text": "ablesen kann, wenn er so im Schrank",
+      "start": 447.16,
+      "duration": 3.12
+    },
+    {
+      "text": "steht und weiß, was passiert gerade.",
+      "start": 448.479,
+      "duration": 3.081
+    },
+    {
+      "text": "Hier auf der Oberseite haben wir jetzt",
+      "start": 450.28,
+      "duration": 2.88
+    },
+    {
+      "text": "so ein Ring, der leuchtet blau, wenn man",
+      "start": 451.56,
+      "duration": 4.28
+    },
+    {
+      "text": "den Remoer 7 einschaltet. Äh und da oben",
+      "start": 453.16,
+      "duration": 4.08
+    },
+    {
+      "text": "sitzt dann letztendlich auch die",
+      "start": 455.84,
+      "duration": 3.039
+    },
+    {
+      "text": "WLANAenne drauf. Da habe ich ja die",
+      "start": 457.24,
+      "duration": 4.679
+    },
+    {
+      "text": "Möglichkeit zwischen 2,4 GHz, 5 GHz und",
+      "start": 458.879,
+      "duration": 5.76
+    },
+    {
+      "text": "6 GHz, also WiFi 7 zu wählen. Das können",
+      "start": 461.919,
+      "duration": 3.761
+    },
+    {
+      "text": "wir uns gleich auch noch mal näher im",
+      "start": 464.639,
+      "duration": 2.881
+    },
+    {
+      "text": "Detail mit der Konfiguration anschauen",
+      "start": 465.68,
+      "duration": 4.079
+    },
+    {
+      "text": "und dann drehen wir den ganzen Dreamoter",
+      "start": 467.52,
+      "duration": 4.32
+    },
+    {
+      "text": "7 mal auf die Rückseite und da sehen wir",
+      "start": 469.759,
+      "duration": 3.601
+    },
+    {
+      "text": "dann ganz viele Anschlussmöglichkeiten.",
+      "start": 471.84,
+      "duration": 2.84
+    },
+    {
+      "text": "Ich fange einmal ganz unten an. Wir",
+      "start": 473.36,
+      "duration": 4.0
+    },
+    {
+      "text": "haben unten den Anschlussfrü befindet",
+      "start": 474.68,
+      "duration": 5.199
+    },
+    {
+      "text": "sich dann die äh der MicroSD-Kartenslot.",
+      "start": 477.36,
+      "duration": 4.16
+    },
+    {
+      "text": "Und jetzt kommt dieses Werkzeug zum",
+      "start": 479.879,
+      "duration": 3.0
+    },
+    {
+      "text": "Einsatz, denn ihr könnt hier mit diesem",
+      "start": 481.52,
+      "duration": 3.359
+    },
+    {
+      "text": "Werkzeug diesen kleinen Slot hier",
+      "start": 482.879,
+      "duration": 3.44
+    },
+    {
+      "text": "rausziehen. Ich ziehe den einmal so",
+      "start": 484.879,
+      "duration": 3.76
+    },
+    {
+      "text": "raus. So. Und dann haben wir hier die 64",
+      "start": 486.319,
+      "duration": 5.041
+    },
+    {
+      "text": "GB Micro SD-Karte drin, wo dann",
+      "start": 488.639,
+      "duration": 4.68
+    },
+    {
+      "text": "letztendlich eure Kamera",
+      "start": 491.36,
+      "duration": 3.92
+    },
+    {
+      "text": "Aufzeichnungsaufnahmen gespeichert",
+      "start": 493.319,
+      "duration": 4.28
+    },
+    {
+      "text": "werden, wenn ihr z.B. Kameras von Unify",
+      "start": 495.28,
+      "duration": 4.28
+    },
+    {
+      "text": "Protect anschließt. Da drüber haben wir",
+      "start": 497.599,
+      "duration": 4.841
+    },
+    {
+      "text": "dann ein SFP Port SFP Plus Board, wo ich",
+      "start": 499.56,
+      "duration": 5.8
+    },
+    {
+      "text": "dann hier quasi auch diesen ähm diesen",
+      "start": 502.44,
+      "duration": 5.0
+    },
+    {
+      "text": "dieses SF Modul reinstecken kann. Ihr",
+      "start": 505.36,
+      "duration": 3.08
+    },
+    {
+      "text": "müsst noch mal ein bisschen gucken, ich",
+      "start": 507.44,
+      "duration": 2.24
+    },
+    {
+      "text": "habe den gerade beim ersten Mal",
+      "start": 508.44,
+      "duration": 3.479
+    },
+    {
+      "text": "reinstecken ein bisschen äh müsst ihr",
+      "start": 509.68,
+      "duration": 4.12
+    },
+    {
+      "text": "ein bisschen schauen, weil hier an der",
+      "start": 511.919,
+      "duration": 4.161
+    },
+    {
+      "text": "Seite ist so ein bisschen was drüber und",
+      "start": 513.8,
+      "duration": 3.52
+    },
+    {
+      "text": "da muss man mal gucken, dass man da mal",
+      "start": 516.08,
+      "duration": 2.68
+    },
+    {
+      "text": "drankommen. Also, den rausnehmen ist ein",
+      "start": 517.32,
+      "duration": 2.68
+    },
+    {
+      "text": "bisschen schwierig. Reinstecken ist",
+      "start": 518.76,
+      "duration": 3.279
+    },
+    {
+      "text": "überhaupt kein Problem. Ähm, aber hier",
+      "start": 520.0,
+      "duration": 3.76
+    },
+    {
+      "text": "müsst ihr ein bisschen äh rumprobieren.",
+      "start": 522.039,
+      "duration": 3.441
+    },
+    {
+      "text": "Das hat bei mir ein bisschen gehakt. Äh,",
+      "start": 523.76,
+      "duration": 3.36
+    },
+    {
+      "text": "da könnt ihr mal gucken, ob das bei euch",
+      "start": 525.48,
+      "duration": 3.52
+    },
+    {
+      "text": "für euch so okay ist, aber normal",
+      "start": 527.12,
+      "duration": 3.36
+    },
+    {
+      "text": "funktioniert er halt, weil eigentlich in",
+      "start": 529.0,
+      "duration": 2.92
+    },
+    {
+      "text": "der Regel steckt man den einmal rein und",
+      "start": 530.48,
+      "duration": 3.359
+    },
+    {
+      "text": "dann hat man eigentlich seine Ruhe. Äh,",
+      "start": 531.92,
+      "duration": 4.56
+    },
+    {
+      "text": "dann haben wir da drüber noch ein 10G",
+      "start": 533.839,
+      "duration": 5.041
+    },
+    {
+      "text": "10G 45 Port auch für Waren. Wenn ihr",
+      "start": 536.48,
+      "duration": 3.44
+    },
+    {
+      "text": "jetzt z.B. sagt, okay, mein",
+      "start": 538.88,
+      "duration": 3.199
+    },
+    {
+      "text": "Glasfaseranbieter hat jetzt ein T Modem",
+      "start": 539.92,
+      "duration": 5.0
+    },
+    {
+      "text": "und besteht darauf, dass dieses OT Modem",
+      "start": 542.079,
+      "duration": 4.76
+    },
+    {
+      "text": "letztendlich genutzt werden muss, dann",
+      "start": 544.92,
+      "duration": 3.72
+    },
+    {
+      "text": "könnt ihr hier z.B. mit mehr oder 45",
+      "start": 546.839,
+      "duration": 5.161
+    },
+    {
+      "text": "Kabel vom 10G Port des UNT Modems in",
+      "start": 548.64,
+      "duration": 5.08
+    },
+    {
+      "text": "diesen 10G Port hier im Drehmoter",
+      "start": 552.0,
+      "duration": 3.44
+    },
+    {
+      "text": "reingehen und dann läuft das auch",
+      "start": 553.72,
+      "duration": 3.52
+    },
+    {
+      "text": "vernünftig. Da drüber die drei Ports",
+      "start": 555.44,
+      "duration": 4.24
+    },
+    {
+      "text": "sind auch wie gesagt 2,5g Port und ganz",
+      "start": 557.24,
+      "duration": 4.56
+    },
+    {
+      "text": "oben sehen wir hier an Port 1 ist auch",
+      "start": 559.68,
+      "duration": 4.32
+    },
+    {
+      "text": "dieser kleine dieses kleine Icon für",
+      "start": 561.8,
+      "duration": 4.0
+    },
+    {
+      "text": "POE. Das heißt, hier könnt ihr ganz",
+      "start": 564.0,
+      "duration": 3.839
+    },
+    {
+      "text": "normal POE Geräte anschließen, wie z.B.",
+      "start": 565.8,
+      "duration": 4.039
+    },
+    {
+      "text": "einen weiteren Accesspoint oder auch so",
+      "start": 567.839,
+      "duration": 3.841
+    },
+    {
+      "text": "ein kleinen kompakten Switch. Das könnt",
+      "start": 569.839,
+      "duration": 3.24
+    },
+    {
+      "text": "ihr euch überlegen, wie ihr das macht.",
+      "start": 571.68,
+      "duration": 2.279
+    },
+    {
+      "text": "Das können wir vielleicht auch noch mal",
+      "start": 573.079,
+      "duration": 2.401
+    },
+    {
+      "text": "kurz einmal anschließen, um das zu",
+      "start": 573.959,
+      "duration": 3.281
+    },
+    {
+      "text": "zeigen, wie das ganze am Ende des Tages",
+      "start": 575.48,
+      "duration": 3.64
+    },
+    {
+      "text": "dann aussieht. Sollte sich der Dreamoter",
+      "start": 577.24,
+      "duration": 3.839
+    },
+    {
+      "text": "7 einmal aufgehängt haben, könnt ihr den",
+      "start": 579.12,
+      "duration": 3.64
+    },
+    {
+      "text": "einfach auf die Unterseite legen und",
+      "start": 581.079,
+      "duration": 3.281
+    },
+    {
+      "text": "dann gibt's hier so einen ganz kleinen",
+      "start": 582.76,
+      "duration": 4.0
+    },
+    {
+      "text": "äh Knopf, den man drücken kann, um den",
+      "start": 584.36,
+      "duration": 4.479
+    },
+    {
+      "text": "letztendlich auch Hardware zu resetten.",
+      "start": 586.76,
+      "duration": 3.6
+    },
+    {
+      "text": "Und das sind eigentlich alle Optionen",
+      "start": 588.839,
+      "duration": 2.961
+    },
+    {
+      "text": "und Möglichkeiten, die ihr im Dreamoter",
+      "start": 590.36,
+      "duration": 4.599
+    },
+    {
+      "text": "7 habt. Der Dreamoter 7 ist jetzt",
+      "start": 591.8,
+      "duration": 4.52
+    },
+    {
+      "text": "angeschlossen. Ich habe mir hinten mit",
+      "start": 594.959,
+      "duration": 2.601
+    },
+    {
+      "text": "Strom verbunden. Wir sehen es ja hier im",
+      "start": 596.32,
+      "duration": 2.84
+    },
+    {
+      "text": "Hintergrund. Äh und habe den einfach",
+      "start": 597.56,
+      "duration": 3.76
+    },
+    {
+      "text": "hier bei mir ins Netzwerk gehängt, bzw.",
+      "start": 599.16,
+      "duration": 4.44
+    },
+    {
+      "text": "habt den einfach hier hinten äh beim",
+      "start": 601.32,
+      "duration": 4.92
+    },
+    {
+      "text": "Warnport drauf gesteckt beim Internet",
+      "start": 603.6,
+      "duration": 4.96
+    },
+    {
+      "text": "und damit der natürlich entsprechend äh",
+      "start": 606.24,
+      "duration": 4.36
+    },
+    {
+      "text": "eine Verfügbarkeit hat. Dann habe ich",
+      "start": 608.56,
+      "duration": 3.719
+    },
+    {
+      "text": "hier die Unify App installiert, die",
+      "start": 610.6,
+      "duration": 2.96
+    },
+    {
+      "text": "könnt euch einfach runterladen. Da müsst",
+      "start": 612.279,
+      "duration": 4.0
+    },
+    {
+      "text": "ihr euch einmal registrieren und dann",
+      "start": 613.56,
+      "duration": 5.76
+    },
+    {
+      "text": "könnt ihr der damit den Dreamoter 7 ganz",
+      "start": 616.279,
+      "duration": 4.8
+    },
+    {
+      "text": "einfach einrichten. Das geht auch super",
+      "start": 619.32,
+      "duration": 3.16
+    },
+    {
+      "text": "schnell. Ihr klickt dann hier unten",
+      "start": 621.079,
+      "duration": 4.121
+    },
+    {
+      "text": "einfach auf einrichten. Und dann wird",
+      "start": 622.48,
+      "duration": 4.56
+    },
+    {
+      "text": "der mit dem Remoter 7 verbunden. Das",
+      "start": 625.2,
+      "duration": 3.56
+    },
+    {
+      "text": "dauert immer ein 2 Sekunden. Auf dem",
+      "start": 627.04,
+      "duration": 3.56
+    },
+    {
+      "text": "Display steht auch hier. ist connected.",
+      "start": 628.76,
+      "duration": 3.12
+    },
+    {
+      "text": "Ähm und dann können wir hier jetzt",
+      "start": 630.6,
+      "duration": 3.64
+    },
+    {
+      "text": "überlegen, was wir bauen wollen. Wir",
+      "start": 631.88,
+      "duration": 3.959
+    },
+    {
+      "text": "haben jetzt hier z.B. WLANrichtung, da",
+      "start": 634.24,
+      "duration": 3.24
+    },
+    {
+      "text": "können wir direkt schon unser WLAN",
+      "start": 635.839,
+      "duration": 3.641
+    },
+    {
+      "text": "Passwort oder unser WLAN SS ID",
+      "start": 637.48,
+      "duration": 3.64
+    },
+    {
+      "text": "definieren mit einem Passwort. Wir",
+      "start": 639.48,
+      "duration": 3.2
+    },
+    {
+      "text": "können den Namen definieren. Wir sehen",
+      "start": 641.12,
+      "duration": 3.44
+    },
+    {
+      "text": "hier oben blinkt das Ganze jetzt schön",
+      "start": 642.68,
+      "duration": 3.599
+    },
+    {
+      "text": "blau. Ähm wir könnten das jetzt hier",
+      "start": 644.56,
+      "duration": 3.079
+    },
+    {
+      "text": "einmal definieren. Ich könnte aber auch",
+      "start": 646.279,
+      "duration": 3.24
+    },
+    {
+      "text": "z.B. sagen, wenn ich jetzt meinen alten",
+      "start": 647.639,
+      "duration": 4.081
+    },
+    {
+      "text": "Dreamoter nehme, äh könnte ich hier z.B.",
+      "start": 649.519,
+      "duration": 3.281
+    },
+    {
+      "text": "Becker zurückspielen. Und ich würde",
+      "start": 651.72,
+      "duration": 2.28
+    },
+    {
+      "text": "sagen, ich gebe mal kurz ein Passwort",
+      "start": 652.8,
+      "duration": 2.599
+    },
+    {
+      "text": "hier ein und dann sehen wir uns gleich",
+      "start": 654.0,
+      "duration": 3.44
+    },
+    {
+      "text": "wieder. Wenn ich ein Passwort definiert",
+      "start": 655.399,
+      "duration": 3.44
+    },
+    {
+      "text": "habe, ihr könnt ja als SSID würde ich",
+      "start": 657.44,
+      "duration": 2.839
+    },
+    {
+      "text": "auf jeden Fall auch noch mal ein anderes",
+      "start": 658.839,
+      "duration": 2.44
+    },
+    {
+      "text": "einen anderen Namen nehmen. Das könnt",
+      "start": 660.279,
+      "duration": 2.481
+    },
+    {
+      "text": "ihr aber so konfigurieren, wie ihr das",
+      "start": 661.279,
+      "duration": 2.8
+    },
+    {
+      "text": "haben wollt. Dann klicke ich hier einmal",
+      "start": 662.76,
+      "duration": 3.36
+    },
+    {
+      "text": "auf verbinden und dann dann wird jetzt",
+      "start": 664.079,
+      "duration": 3.961
+    },
+    {
+      "text": "eine Verbindung hergestellt. Es ist auch",
+      "start": 666.12,
+      "duration": 3.8
+    },
+    {
+      "text": "so, wenn ihr den auspackt und das erste",
+      "start": 668.04,
+      "duration": 3.239
+    },
+    {
+      "text": "Mal startet, dann kann es ein bisschen",
+      "start": 669.92,
+      "duration": 3.599
+    },
+    {
+      "text": "dauern, bis der soweit ready ist, weil",
+      "start": 671.279,
+      "duration": 3.24
+    },
+    {
+      "text": "der auch erst noch mal ein Filmware",
+      "start": 673.519,
+      "duration": 2.361
+    },
+    {
+      "text": "Update machen muss. Es ist ja meistens",
+      "start": 674.519,
+      "duration": 3.641
+    },
+    {
+      "text": "so, dass im Lager dann meistens die",
+      "start": 675.88,
+      "duration": 3.56
+    },
+    {
+      "text": "schon bisschen länger liegen und in",
+      "start": 678.16,
+      "duration": 2.799
+    },
+    {
+      "text": "Zwischenzeit Unify schon wieder einiges",
+      "start": 679.44,
+      "duration": 2.839
+    },
+    {
+      "text": "in Updates rausgehauen hat. Also, da",
+      "start": 680.959,
+      "duration": 2.761
+    },
+    {
+      "text": "kommen eigentlich fast regelmäßig neue",
+      "start": 682.279,
+      "duration": 2.921
+    },
+    {
+      "text": "Updates. Wir sehen hier vorne auf dem",
+      "start": 683.72,
+      "duration": 3.32
+    },
+    {
+      "text": "Display stand da gerade auch Setup",
+      "start": 685.2,
+      "duration": 3.16
+    },
+    {
+      "text": "complete und jetzt sehen wir auch genau",
+      "start": 687.04,
+      "duration": 3.28
+    },
+    {
+      "text": "schon die Anzeige. Mein Handy sagt so,",
+      "start": 688.36,
+      "duration": 3.68
+    },
+    {
+      "text": "ist fertig ist alles eingerichtet und",
+      "start": 690.32,
+      "duration": 3.199
+    },
+    {
+      "text": "jetzt könnte ich hier zum Dashboard",
+      "start": 692.04,
+      "duration": 3.599
+    },
+    {
+      "text": "gehen. Da steht natürlich jetzt Firmware",
+      "start": 693.519,
+      "duration": 3.361
+    },
+    {
+      "text": "wird aktualisiert. Das ist mal ein",
+      "start": 695.639,
+      "duration": 2.44
+    },
+    {
+      "text": "bisschen unterschiedlich, was auf dem",
+      "start": 696.88,
+      "duration": 2.8
+    },
+    {
+      "text": "Handy angezeigt wird, was auch auf dem",
+      "start": 698.079,
+      "duration": 3.44
+    },
+    {
+      "text": "Douter",
+      "start": 699.68,
+      "duration": 3.76
+    },
+    {
+      "text": "7 angezeigt wird. Dann warten wir mal",
+      "start": 701.519,
+      "duration": 3.281
+    },
+    {
+      "text": "ganz kurz ab, bis das Firmware Update",
+      "start": 703.44,
+      "duration": 2.6
+    },
+    {
+      "text": "durchgelaufen ist und dann sehen wir uns",
+      "start": 704.8,
+      "duration": 2.96
+    },
+    {
+      "text": "gleich am Rechner im Screencast direkt",
+      "start": 706.04,
+      "duration": 4.08
+    },
+    {
+      "text": "wieder. Das Filmup Update vom Dotor 7",
+      "start": 707.76,
+      "duration": 4.28
+    },
+    {
+      "text": "ist jetzt durchgelaufen und wir springen",
+      "start": 710.12,
+      "duration": 3.56
+    },
+    {
+      "text": "einmal in die Oberfläche rein und ich",
+      "start": 712.04,
+      "duration": 2.799
+    },
+    {
+      "text": "zeige euch einmal so ein bisschen was",
+      "start": 713.68,
+      "duration": 2.88
+    },
+    {
+      "text": "ihr wo findet, damit ihr euch so im",
+      "start": 714.839,
+      "duration": 3.521
+    },
+    {
+      "text": "ersten Step und der ersten Einrichtung",
+      "start": 716.56,
+      "duration": 3.44
+    },
+    {
+      "text": "direkt zurecht findet und wisst was wo",
+      "start": 718.36,
+      "duration": 3.2
+    },
+    {
+      "text": "ist. Das ist jetzt auch nur ein ganz",
+      "start": 720.0,
+      "duration": 2.639
+    },
+    {
+      "text": "kurzer Abriss. Ich werde jetzt nicht",
+      "start": 721.56,
+      "duration": 2.839
+    },
+    {
+      "text": "alles im Detail erklären. Es gibt schon",
+      "start": 722.639,
+      "duration": 3.2
+    },
+    {
+      "text": "viele weitere Videos von mir, wo ich da",
+      "start": 724.399,
+      "duration": 3.041
+    },
+    {
+      "text": "auch noch mal drauf eingehe, weil das",
+      "start": 725.839,
+      "duration": 3.401
+    },
+    {
+      "text": "coole ist, bei allen Gateways ist die",
+      "start": 727.44,
+      "duration": 3.12
+    },
+    {
+      "text": "Software Oberfläche und die",
+      "start": 729.24,
+      "duration": 3.76
+    },
+    {
+      "text": "Bedienoberfläche gleich bzw. ähnlich",
+      "start": 730.56,
+      "duration": 3.56
+    },
+    {
+      "text": "hier und da gibt's natürlich ein paar",
+      "start": 733.0,
+      "duration": 2.12
+    },
+    {
+      "text": "Feinheiten, die ich euch jetzt gleich",
+      "start": 734.12,
+      "duration": 2.76
+    },
+    {
+      "text": "auch noch mal kurz zeigen möchte.",
+      "start": 735.12,
+      "duration": 3.48
+    },
+    {
+      "text": "Grundsätzlich könnt ihr euer euer",
+      "start": 736.88,
+      "duration": 3.48
+    },
+    {
+      "text": "Gateway über den Zeitmanager erreichen.",
+      "start": 738.6,
+      "duration": 3.64
+    },
+    {
+      "text": "Das könnt ihr machen, indem ihr auf",
+      "start": 740.36,
+      "duration": 3.479
+    },
+    {
+      "text": "unify.com",
+      "start": 742.24,
+      "duration": 3.48
+    },
+    {
+      "text": "geht, da euch einmal mit eurem Unify",
+      "start": 743.839,
+      "duration": 3.881
+    },
+    {
+      "text": "Account einloggt und dann ist der quasi",
+      "start": 745.72,
+      "duration": 3.84
+    },
+    {
+      "text": "könnt euch da reinklicken und visiert",
+      "start": 747.72,
+      "duration": 3.76
+    },
+    {
+      "text": "dann direkt dieses Dashboard hier mit",
+      "start": 749.56,
+      "duration": 4.2
+    },
+    {
+      "text": "dem Dream Router 7. Den schauen wir uns",
+      "start": 751.48,
+      "duration": 3.2
+    },
+    {
+      "text": "jetzt auch mal an. Wir haben jetzt hier",
+      "start": 753.76,
+      "duration": 2.72
+    },
+    {
+      "text": "in der linken Spalte so ein bisschen äh",
+      "start": 754.68,
+      "duration": 4.839
+    },
+    {
+      "text": "Systeminformation, welche Unify Version",
+      "start": 756.48,
+      "duration": 4.799
+    },
+    {
+      "text": "Betriebssystem drauf ist, welche Network",
+      "start": 759.519,
+      "duration": 3.401
+    },
+    {
+      "text": "Applikation hier oben. Das sind immer",
+      "start": 761.279,
+      "duration": 3.201
+    },
+    {
+      "text": "die Tabs für die einzelnen",
+      "start": 762.92,
+      "duration": 3.88
+    },
+    {
+      "text": "Applikationen. Der DMTER 7 unterstützt",
+      "start": 764.48,
+      "duration": 3.919
+    },
+    {
+      "text": "natürlich mehrere Applikationen. Wenn",
+      "start": 766.8,
+      "duration": 3.2
+    },
+    {
+      "text": "ich hier oben mal auf Control Panel",
+      "start": 768.399,
+      "duration": 3.281
+    },
+    {
+      "text": "gehe, dann sehen wir hier haben wir",
+      "start": 770.0,
+      "duration": 3.519
+    },
+    {
+      "text": "diese Applikationen. Was ich auch",
+      "start": 771.68,
+      "duration": 4.0
+    },
+    {
+      "text": "empfehlen kann, ist z.B. die Innerspace",
+      "start": 773.519,
+      "duration": 3.801
+    },
+    {
+      "text": "Applikation. Da könnt ihr einen",
+      "start": 775.68,
+      "duration": 3.56
+    },
+    {
+      "text": "kompletten Grundriss von eurer Wohnung",
+      "start": 777.32,
+      "duration": 3.8
+    },
+    {
+      "text": "oder von eurem Gebäude machen und das",
+      "start": 779.24,
+      "duration": 3.32
+    },
+    {
+      "text": "hiermit einpflegen. Es gibt noch viele",
+      "start": 781.12,
+      "duration": 3.6
+    },
+    {
+      "text": "weitere. Protect Access Talk. Auch dazu",
+      "start": 782.56,
+      "duration": 3.24
+    },
+    {
+      "text": "habe ich schon viele Videos gemacht.",
+      "start": 784.72,
+      "duration": 2.72
+    },
+    {
+      "text": "Könnt ihr euch ja gerne mal anschauen.",
+      "start": 785.8,
+      "duration": 2.56
+    },
+    {
+      "text": "Wenn wir jetzt hier noch mal in",
+      "start": 787.44,
+      "duration": 2.8
+    },
+    {
+      "text": "Übersicht bleiben, haben wir hier zwei",
+      "start": 788.36,
+      "duration": 3.96
+    },
+    {
+      "text": "Warnports. Also die Internetverbindung.",
+      "start": 790.24,
+      "duration": 4.52
+    },
+    {
+      "text": "Das ist jetzt bei mir in dem Fall der",
+      "start": 792.32,
+      "duration": 4.879
+    },
+    {
+      "text": "erste Warnport ist der E45 Port, wo ich",
+      "start": 794.76,
+      "duration": 4.199
+    },
+    {
+      "text": "ganz normal mein Internet von hier drauf",
+      "start": 797.199,
+      "duration": 4.801
+    },
+    {
+      "text": "gesteckt habe. Waren 2 wäre dann der SFP",
+      "start": 798.959,
+      "duration": 5.32
+    },
+    {
+      "text": "Plus Port, den man nutzen kann. Dann",
+      "start": 802.0,
+      "duration": 4.079
+    },
+    {
+      "text": "haben wir hier noch einen automatischen",
+      "start": 804.279,
+      "duration": 3.481
+    },
+    {
+      "text": "SUBot, wo man sehen kann, okay, wie viel",
+      "start": 806.079,
+      "duration": 2.921
+    },
+    {
+      "text": "Daten gehen gerade rüber, wer ist der",
+      "start": 807.76,
+      "duration": 3.519
+    },
+    {
+      "text": "Anbieter etc. etc. Dann hier drunter",
+      "start": 809.0,
+      "duration": 4.88
+    },
+    {
+      "text": "WiFi Speed. Da ist es so, dass man hier",
+      "start": 811.279,
+      "duration": 4.961
+    },
+    {
+      "text": "5 GHz, 6 GHz sich anschauen kann und das",
+      "start": 813.88,
+      "duration": 3.84
+    },
+    {
+      "text": "coole hierbei ist, man hat eine",
+      "start": 816.24,
+      "duration": 3.32
+    },
+    {
+      "text": "Übersicht, dass er das quasi direkt für",
+      "start": 817.72,
+      "duration": 3.96
+    },
+    {
+      "text": "euch optimiert. Wenn ich jetzt hier z.B.",
+      "start": 819.56,
+      "duration": 3.44
+    },
+    {
+      "text": "mal drauf gehe, sehen wir hier die",
+      "start": 821.68,
+      "duration": 3.0
+    },
+    {
+      "text": "Übersicht. Sieht auf den ersten Moment",
+      "start": 823.0,
+      "duration": 3.639
+    },
+    {
+      "text": "ein bisschen verwirrend aus, ist aber",
+      "start": 824.68,
+      "duration": 3.839
+    },
+    {
+      "text": "alles überhaupt kein Problem. Dann kann",
+      "start": 826.639,
+      "duration": 4.081
+    },
+    {
+      "text": "ich hier meine WiFi Settings vornehmen,",
+      "start": 828.519,
+      "duration": 3.801
+    },
+    {
+      "text": "kann hier auch mein Passwort ändern,",
+      "start": 830.72,
+      "duration": 4.679
+    },
+    {
+      "text": "meine SSID etc. etc. Also, das kann man",
+      "start": 832.32,
+      "duration": 4.36
+    },
+    {
+      "text": "sich auch einstellen, wie das haben",
+      "start": 835.399,
+      "duration": 2.921
+    },
+    {
+      "text": "möchte. Und hier weiter unten ist eine",
+      "start": 836.68,
+      "duration": 2.8
+    },
+    {
+      "text": "ganz coole Option. Das haben sie jetzt",
+      "start": 838.32,
+      "duration": 3.56
+    },
+    {
+      "text": "auch neu eingebaut, äh Default Wi-Fi",
+      "start": 839.48,
+      "duration": 4.279
+    },
+    {
+      "text": "Speeds, wo man letztendlich sagen kann,",
+      "start": 841.88,
+      "duration": 3.36
+    },
+    {
+      "text": "okay, ich möchte Maximum Speed, ich",
+      "start": 843.759,
+      "duration": 4.08
+    },
+    {
+      "text": "möchte Conservative ähm haben ähm für",
+      "start": 845.24,
+      "duration": 4.2
+    },
+    {
+      "text": "meinen WLAN und dann optimiert er das",
+      "start": 847.839,
+      "duration": 2.881
+    },
+    {
+      "text": "automatisch. Und wir haben hier die",
+      "start": 849.44,
+      "duration": 3.12
+    },
+    {
+      "text": "Möglichkeit zu sagen, okay, optimiere",
+      "start": 850.72,
+      "duration": 4.119
+    },
+    {
+      "text": "das einmal äh am Tag zu einer gewissen",
+      "start": 852.56,
+      "duration": 4.04
+    },
+    {
+      "text": "Uhrzeit. Hat halt den Vorteil, wenn ihr",
+      "start": 854.839,
+      "duration": 3.68
+    },
+    {
+      "text": "jetzt verstehen müsst, wenn ihr euer",
+      "start": 856.6,
+      "duration": 3.96
+    },
+    {
+      "text": "WLAN hier irgendem Haus oder in",
+      "start": 858.519,
+      "duration": 3.961
+    },
+    {
+      "text": "irgendeinem Wohnung habt, gibt's ja noch",
+      "start": 860.56,
+      "duration": 3.88
+    },
+    {
+      "text": "viele WLAN um euch rum. So. Und da kann",
+      "start": 862.48,
+      "duration": 3.12
+    },
+    {
+      "text": "es ja auch immer mal sein, dass ich da",
+      "start": 864.44,
+      "duration": 2.639
+    },
+    {
+      "text": "was ändert, dass keine der Nachbar sich",
+      "start": 865.6,
+      "duration": 3.32
+    },
+    {
+      "text": "einen neuen Router kauft oder auf einmal",
+      "start": 867.079,
+      "duration": 3.241
+    },
+    {
+      "text": "irgendein Wladen von irgendeinem Auto",
+      "start": 868.92,
+      "duration": 3.76
+    },
+    {
+      "text": "durch die Gegenfunkt und Unify optimiert",
+      "start": 870.32,
+      "duration": 3.959
+    },
+    {
+      "text": "das hier für euch immer jederzeit s,",
+      "start": 872.68,
+      "duration": 2.92
+    },
+    {
+      "text": "dass ihr da euch gar nicht groß drum",
+      "start": 874.279,
+      "duration": 2.92
+    },
+    {
+      "text": "kümmern müsst. Auf der anderen Seite,",
+      "start": 875.6,
+      "duration": 2.679
+    },
+    {
+      "text": "wenn ihr jetzt sagt: \"Hey, ich will da",
+      "start": 877.199,
+      "duration": 2.401
+    },
+    {
+      "text": "wirklich voll reingehen, könnt ihr hier",
+      "start": 878.279,
+      "duration": 3.721
+    },
+    {
+      "text": "auch sagen custom und könnt dann eure",
+      "start": 879.6,
+      "duration": 5.0
+    },
+    {
+      "text": "Frequenz Kanäle einstellen, also erstmal",
+      "start": 882.0,
+      "duration": 4.48
+    },
+    {
+      "text": "auswählen, welche Kanalbreite wie",
+      "start": 884.6,
+      "duration": 3.2
+    },
+    {
+      "text": "genutzt werden soll. Also, das könnt ihr",
+      "start": 886.48,
+      "duration": 3.359
+    },
+    {
+      "text": "euch so anutzen, wie ihr wollt. Hier ist",
+      "start": 887.8,
+      "duration": 3.399
+    },
+    {
+      "text": "auch noch eine gute Übersicht, aber ich",
+      "start": 889.839,
+      "duration": 3.24
+    },
+    {
+      "text": "will da gar nicht zu tief reinsteigen.",
+      "start": 891.199,
+      "duration": 3.88
+    },
+    {
+      "text": "So, das erstmal so der grobe Überblick.",
+      "start": 893.079,
+      "duration": 4.12
+    },
+    {
+      "text": "Wir haben hier dann noch ein Dashboard,",
+      "start": 895.079,
+      "duration": 4.721
+    },
+    {
+      "text": "wo ich sehen kann, wie viel Traffic oder",
+      "start": 897.199,
+      "duration": 4.481
+    },
+    {
+      "text": "wie viel Daten gerade woorüber gehen",
+      "start": 899.8,
+      "duration": 3.12
+    },
+    {
+      "text": "über die Internet Connection. Und hier",
+      "start": 901.68,
+      "duration": 2.839
+    },
+    {
+      "text": "unten sieht man so eine Übersicht, wie",
+      "start": 902.92,
+      "duration": 4.2
+    },
+    {
+      "text": "gut die Access Point Abdeckung ist. Es",
+      "start": 904.519,
+      "duration": 4.32
+    },
+    {
+      "text": "gibt ja aktuell nur ein und dann sagt er",
+      "start": 907.12,
+      "duration": 2.88
+    },
+    {
+      "text": "euch so ein bisschen hier, da der",
+      "start": 908.839,
+      "duration": 2.761
+    },
+    {
+      "text": "Accesspoint müsste optimiert werden. Das",
+      "start": 910.0,
+      "duration": 2.72
+    },
+    {
+      "text": "ist jetzt für den Dreamoter erstmal",
+      "start": 911.6,
+      "duration": 2.799
+    },
+    {
+      "text": "nicht so relevant, weil ihr ja",
+      "start": 912.72,
+      "duration": 2.88
+    },
+    {
+      "text": "letztendlich nur diesen Dream Router",
+      "start": 914.399,
+      "duration": 3.161
+    },
+    {
+      "text": "habt im ersten Fall.",
+      "start": 915.6,
+      "duration": 3.56
+    },
+    {
+      "text": "macht dann mehr Sinn, wenn ihr mehrere",
+      "start": 917.56,
+      "duration": 3.68
+    },
+    {
+      "text": "Accesspoints habt. Dann gibt's hier auf",
+      "start": 919.16,
+      "duration": 3.52
+    },
+    {
+      "text": "der linken Seite noch ein Menüband mit",
+      "start": 921.24,
+      "duration": 2.719
+    },
+    {
+      "text": "unterschiedlichsten Optionen. Da würde",
+      "start": 922.68,
+      "duration": 2.48
+    },
+    {
+      "text": "ich einmal so durchrushen. Wir haben",
+      "start": 923.959,
+      "duration": 2.921
+    },
+    {
+      "text": "hier einmal Topologie, hier wird dann",
+      "start": 925.16,
+      "duration": 3.919
+    },
+    {
+      "text": "eure komplette ähm äh ein",
+      "start": 926.88,
+      "duration": 4.68
+    },
+    {
+      "text": "Netzwerkarchitektur angezeigt mit allen,",
+      "start": 929.079,
+      "duration": 3.801
+    },
+    {
+      "text": "was da angeschlossen ist. Dann haben wir",
+      "start": 931.56,
+      "duration": 2.959
+    },
+    {
+      "text": "hier Unify Devices. Wenn ich da drauf",
+      "start": 932.88,
+      "duration": 4.0
+    },
+    {
+      "text": "klicke, haben wir hier einmal die",
+      "start": 934.519,
+      "duration": 4.481
+    },
+    {
+      "text": "Geräte, die ich nutzen kann. Ähm und ich",
+      "start": 936.88,
+      "duration": 3.519
+    },
+    {
+      "text": "würde sagen, ich mache mal kurz was hier",
+      "start": 939.0,
+      "duration": 2.8
+    },
+    {
+      "text": "im Hintergrund, weil wir könnten jetzt",
+      "start": 940.399,
+      "duration": 3.24
+    },
+    {
+      "text": "hier nämlich einfach mal einen kleinen",
+      "start": 941.8,
+      "duration": 3.599
+    },
+    {
+      "text": "Switch noch mit anschließen. Den würde",
+      "start": 943.639,
+      "duration": 2.88
+    },
+    {
+      "text": "ich jetzt einmal kurz hinten dran",
+      "start": 945.399,
+      "duration": 2.761
+    },
+    {
+      "text": "stecken an den Poe Port, damit wir hier",
+      "start": 946.519,
+      "duration": 3.44
+    },
+    {
+      "text": "den Unify Devices auch mehr sehen. Ich",
+      "start": 948.16,
+      "duration": 4.159
+    },
+    {
+      "text": "mache das einmal ganz kurz. Jetzt ist",
+      "start": 949.959,
+      "duration": 3.88
+    },
+    {
+      "text": "der Switch angeschlossen. Das dauert",
+      "start": 952.319,
+      "duration": 3.401
+    },
+    {
+      "text": "aber ein zwei Sekundchen, bis der dann",
+      "start": 953.839,
+      "duration": 3.36
+    },
+    {
+      "text": "auch hier auftaucht, weil der dann",
+      "start": 955.72,
+      "duration": 3.799
+    },
+    {
+      "text": "natürlich über POE quasi mit Strom",
+      "start": 957.199,
+      "duration": 3.44
+    },
+    {
+      "text": "versorgt wird. Ist auch wirklich eine",
+      "start": 959.519,
+      "duration": 2.76
+    },
+    {
+      "text": "kleine gute Alternative oder kleinen",
+      "start": 960.639,
+      "duration": 3.2
+    },
+    {
+      "text": "guten Erweiterung. Wenn ihr sagt, okay,",
+      "start": 962.279,
+      "duration": 3.721
+    },
+    {
+      "text": "ich will jetzt noch nicht so viel äh äh",
+      "start": 963.839,
+      "duration": 3.48
+    },
+    {
+      "text": "investieren, dann ist das auf jeden Fall",
+      "start": 966.0,
+      "duration": 2.68
+    },
+    {
+      "text": "eine solide Sache. Wir gehen erstmal",
+      "start": 967.319,
+      "duration": 2.44
+    },
+    {
+      "text": "weiter, gucken uns dann erstmal die",
+      "start": 968.68,
+      "duration": 2.56
+    },
+    {
+      "text": "anderen Optionen an. Wir haben hier",
+      "start": 969.759,
+      "duration": 3.56
+    },
+    {
+      "text": "Client Devices, da sehe ich dann alle",
+      "start": 971.24,
+      "duration": 3.48
+    },
+    {
+      "text": "Geräte, die ich hier angeschlossen habe",
+      "start": 973.319,
+      "duration": 3.08
+    },
+    {
+      "text": "über WLAN. Dann gibt's hier den Punkt",
+      "start": 974.72,
+      "duration": 4.28
+    },
+    {
+      "text": "Ports, wo ich virtuell alle Ports sehe.",
+      "start": 976.399,
+      "duration": 4.0
+    },
+    {
+      "text": "Und was cool ist, hier sehen wir jetzt",
+      "start": 979.0,
+      "duration": 6.48
+    },
+    {
+      "text": "schon ist quasi der ähm 2,5G Mini äh",
+      "start": 980.399,
+      "duration": 6.92
+    },
+    {
+      "text": "Flex oder Flex Mini heißt er ja",
+      "start": 985.48,
+      "duration": 3.76
+    },
+    {
+      "text": "angeschlossen. Wir sehen hier äh da ist",
+      "start": 987.319,
+      "duration": 2.921
+    },
+    {
+      "text": "er jetzt schon direkt dran. Das ist",
+      "start": 989.24,
+      "duration": 2.399
+    },
+    {
+      "text": "natürlich auch jetzt perfekt hier in die",
+      "start": 990.24,
+      "duration": 4.44
+    },
+    {
+      "text": "Moderation. Der ist mit 2,5 G Etet",
+      "start": 991.639,
+      "duration": 4.32
+    },
+    {
+      "text": "angeschlossen und hier oben sehen wir",
+      "start": 994.68,
+      "duration": 3.32
+    },
+    {
+      "text": "dann auch sogar, dass er da wie viel",
+      "start": 995.959,
+      "duration": 3.601
+    },
+    {
+      "text": "Strom er schon verbraucht, also das",
+      "start": 998.0,
+      "duration": 3.399
+    },
+    {
+      "text": "funktioniert und der wird hier sofort",
+      "start": 999.56,
+      "duration": 3.16
+    },
+    {
+      "text": "angezeigt und wenn ich jetzt hier auf",
+      "start": 1001.399,
+      "duration": 3.161
+    },
+    {
+      "text": "Unify Devices gehe, müsste er gleich",
+      "start": 1002.72,
+      "duration": 3.28
+    },
+    {
+      "text": "auch hier angezeigt werden. Das dauert",
+      "start": 1004.56,
+      "duration": 3.24
+    },
+    {
+      "text": "immer ein, zwei Sekündchen. Äh aber so",
+      "start": 1006.0,
+      "duration": 3.36
+    },
+    {
+      "text": "kann man das auf jeden Fall schon sehr",
+      "start": 1007.8,
+      "duration": 3.76
+    },
+    {
+      "text": "gut nutzen. So und was ich jetzt noch",
+      "start": 1009.36,
+      "duration": 4.479
+    },
+    {
+      "text": "für mich spannend fand, man hat ja hier",
+      "start": 1011.56,
+      "duration": 6.12
+    },
+    {
+      "text": "ein SFP Plus Port dran für theoretisch",
+      "start": 1013.839,
+      "duration": 6.041
+    },
+    {
+      "text": "Internet. Und meine Frage natürlich als",
+      "start": 1017.68,
+      "duration": 4.76
+    },
+    {
+      "text": "erstes, ja, kann ich diesen Port, diesen",
+      "start": 1019.88,
+      "duration": 5.6
+    },
+    {
+      "text": "SFP plus Port nutzen? Also fürs LAN,",
+      "start": 1022.44,
+      "duration": 4.999
+    },
+    {
+      "text": "weil aktuell ist er so konfiguriert,",
+      "start": 1025.48,
+      "duration": 3.92
+    },
+    {
+      "text": "dass ich den fürs Warn nutzen kann. Wenn",
+      "start": 1027.439,
+      "duration": 3.64
+    },
+    {
+      "text": "ich jetzt hier aber drauf gehe, sehe ich",
+      "start": 1029.4,
+      "duration": 3.84
+    },
+    {
+      "text": "hier SF Plus Board und Unify hat zum",
+      "start": 1031.079,
+      "duration": 4.201
+    },
+    {
+      "text": "Glück eingebaut, dass ich hier sagen",
+      "start": 1033.24,
+      "duration": 5.079
+    },
+    {
+      "text": "kann change to LAN. Und das führt dazu,",
+      "start": 1035.28,
+      "duration": 4.519
+    },
+    {
+      "text": "dass dieser SFP Plus Board dann",
+      "start": 1038.319,
+      "duration": 3.52
+    },
+    {
+      "text": "letztendlich fürs interne Laden genutzt",
+      "start": 1039.799,
+      "duration": 4.801
+    },
+    {
+      "text": "wird, sodass ich da z.B. ganz entspannt",
+      "start": 1041.839,
+      "duration": 5.561
+    },
+    {
+      "text": "weitere Switcher anbinden kann über 10G",
+      "start": 1044.6,
+      "duration": 4.92
+    },
+    {
+      "text": "oder auch z.B. eine NAS, wenn ich sage,",
+      "start": 1047.4,
+      "duration": 3.32
+    },
+    {
+      "text": "okay, ich habe jetzt eine Nass, die auch",
+      "start": 1049.52,
+      "duration": 3.84
+    },
+    {
+      "text": "SFP pluss hat, kann ich die halt über",
+      "start": 1050.72,
+      "duration": 4.04
+    },
+    {
+      "text": "Glasfaser anbieten. Das ist wirklich",
+      "start": 1053.36,
+      "duration": 2.96
+    },
+    {
+      "text": "eine coole Sache, dass Unify das hier",
+      "start": 1054.76,
+      "duration": 3.4
+    },
+    {
+      "text": "integriert hat, weil so ist es ja mal",
+      "start": 1056.32,
+      "duration": 4.359
+    },
+    {
+      "text": "so, dass ich entweder den R45 10G Port",
+      "start": 1058.16,
+      "duration": 4.8
+    },
+    {
+      "text": "nutze oder den SFP plus Port. Klar,",
+      "start": 1060.679,
+      "duration": 3.681
+    },
+    {
+      "text": "vielleicht hat der andere von euch auch",
+      "start": 1062.96,
+      "duration": 2.56
+    },
+    {
+      "text": "die Möglichkeit zu sagen, okay, ich habe",
+      "start": 1064.36,
+      "duration": 3.199
+    },
+    {
+      "text": "sogar zwei Internetleitungen, auch das",
+      "start": 1065.52,
+      "duration": 4.36
+    },
+    {
+      "text": "hier ist ohne Probleme möglich. Da kann",
+      "start": 1067.559,
+      "duration": 3.681
+    },
+    {
+      "text": "man nämlich letztendlich das ganze hier",
+      "start": 1069.88,
+      "duration": 2.76
+    },
+    {
+      "text": "auch noch mal konfigurieren. Wenn ich",
+      "start": 1071.24,
+      "duration": 2.84
+    },
+    {
+      "text": "hier einmal zurück ins Dashboard gehe",
+      "start": 1072.64,
+      "duration": 3.64
+    },
+    {
+      "text": "und dann hier einmal auf Warn klicke,",
+      "start": 1074.08,
+      "duration": 3.44
+    },
+    {
+      "text": "kann ich mir das hier quasi noch mal",
+      "start": 1076.28,
+      "duration": 2.8
+    },
+    {
+      "text": "anzeigen bzw. ich muss d noch mal selber",
+      "start": 1077.52,
+      "duration": 3.2
+    },
+    {
+      "text": "noch mal ganz kurz gucken. Genau. Es war",
+      "start": 1079.08,
+      "duration": 3.479
+    },
+    {
+      "text": "hier unter Settings und dann da auf",
+      "start": 1080.72,
+      "duration": 4.12
+    },
+    {
+      "text": "Internet und hier sehe ich dann z.B.",
+      "start": 1082.559,
+      "duration": 4.0
+    },
+    {
+      "text": "meine Warn Settings, s, dass ich sagen",
+      "start": 1084.84,
+      "duration": 3.68
+    },
+    {
+      "text": "kann, okay, Warn 2 ist jetzt meine",
+      "start": 1086.559,
+      "duration": 4.081
+    },
+    {
+      "text": "zweite meine zweite Intet Leitung, die",
+      "start": 1088.52,
+      "duration": 3.6
+    },
+    {
+      "text": "kann ich hier dann auch auswählen. Ich",
+      "start": 1090.64,
+      "duration": 2.44
+    },
+    {
+      "text": "kann aber auch ein anderen Port",
+      "start": 1092.12,
+      "duration": 2.32
+    },
+    {
+      "text": "auswählen. Also ich kann auch Port 1 bis",
+      "start": 1093.08,
+      "duration": 3.88
+    },
+    {
+      "text": "3 auswählen und den als Warnport",
+      "start": 1094.44,
+      "duration": 3.96
+    },
+    {
+      "text": "konfigurieren und dann habe ich die",
+      "start": 1096.96,
+      "duration": 2.719
+    },
+    {
+      "text": "Möglichkeit zu sagen, okay, ich möchte",
+      "start": 1098.4,
+      "duration": 2.72
+    },
+    {
+      "text": "ein Failover, das heißt fällt eine",
+      "start": 1099.679,
+      "duration": 2.761
+    },
+    {
+      "text": "Helleverbindung aus, übernimmt die",
+      "start": 1101.12,
+      "duration": 3.32
+    },
+    {
+      "text": "andere oder ein Load Balancing, sodass",
+      "start": 1102.44,
+      "duration": 4.56
+    },
+    {
+      "text": "ich von beiden Leitungen das Optimale",
+      "start": 1104.44,
+      "duration": 4.599
+    },
+    {
+      "text": "raushole, um am Ende eine gute",
+      "start": 1107.0,
+      "duration": 3.679
+    },
+    {
+      "text": "Internetverbindung zu haben. So, das ist",
+      "start": 1109.039,
+      "duration": 3.441
+    },
+    {
+      "text": "erstmal ein bisschen grober jetzt hier.",
+      "start": 1110.679,
+      "duration": 3.441
+    },
+    {
+      "text": "Ähm, dann gibt's noch viele weitere",
+      "start": 1112.48,
+      "duration": 3.24
+    },
+    {
+      "text": "Punkte. Radios will ich jetzt gar nicht",
+      "start": 1114.12,
+      "duration": 3.28
+    },
+    {
+      "text": "zu tief eingehen. Inside, da sieht man",
+      "start": 1115.72,
+      "duration": 4.12
+    },
+    {
+      "text": "noch mal, welche Sachen geblockt werden.",
+      "start": 1117.4,
+      "duration": 3.759
+    },
+    {
+      "text": "Was aber vielleicht noch wichtig ist für",
+      "start": 1119.84,
+      "duration": 3.04
+    },
+    {
+      "text": "euch, gerade für den Einstieg, ist hier",
+      "start": 1121.159,
+      "duration": 3.961
+    },
+    {
+      "text": "unter Settings. Ähm, zunächst einmal",
+      "start": 1122.88,
+      "duration": 4.44
+    },
+    {
+      "text": "klar, WiFi ist klar, denke ich, Network",
+      "start": 1125.12,
+      "duration": 4.12
+    },
+    {
+      "text": "ist auch klar, das sind die VLAN auch.",
+      "start": 1127.32,
+      "duration": 3.359
+    },
+    {
+      "text": "Da gibt's schon extra Video zu, will ich",
+      "start": 1129.24,
+      "duration": 2.919
+    },
+    {
+      "text": "gar nicht jetzt genau drauf eingehen.",
+      "start": 1130.679,
+      "duration": 3.0
+    },
+    {
+      "text": "Und was vielleicht für euch beiden, für",
+      "start": 1132.159,
+      "duration": 3.481
+    },
+    {
+      "text": "euch ist, sind diese beiden Punkte.",
+      "start": 1133.679,
+      "duration": 4.441
+    },
+    {
+      "text": "einmal Policy Engine, da kann ich dann",
+      "start": 1135.64,
+      "duration": 5.159
+    },
+    {
+      "text": "hier meine Zone based fireball upgraden.",
+      "start": 1138.12,
+      "duration": 4.96
+    },
+    {
+      "text": "Auch dazu gibt's ein Video und könnt",
+      "start": 1140.799,
+      "duration": 3.681
+    },
+    {
+      "text": "dann letztendlich da eure Sachen",
+      "start": 1143.08,
+      "duration": 2.839
+    },
+    {
+      "text": "einstellen. Für die Leute, die noch ein",
+      "start": 1144.48,
+      "duration": 2.52
+    },
+    {
+      "text": "bisschen mehr Sicherheit haben wollen,",
+      "start": 1145.919,
+      "duration": 2.88
+    },
+    {
+      "text": "es gibt auch diese Cyber Secure. Das ist",
+      "start": 1147.0,
+      "duration": 3.88
+    },
+    {
+      "text": "der ein die einzige Subscription oder",
+      "start": 1148.799,
+      "duration": 3.801
+    },
+    {
+      "text": "die einzige Möglichkeit, wo du bei",
+      "start": 1150.88,
+      "duration": 3.679
+    },
+    {
+      "text": "Unifile monatlich Geld oder jährlich",
+      "start": 1152.6,
+      "duration": 3.92
+    },
+    {
+      "text": "Geld lassen kannst. Das ist so ein",
+      "start": 1154.559,
+      "duration": 4.12
+    },
+    {
+      "text": "Jahresabo, wo ich die Möglichkeit habe,",
+      "start": 1156.52,
+      "duration": 4.0
+    },
+    {
+      "text": "das Ganze noch ein bisschen gegen",
+      "start": 1158.679,
+      "duration": 3.841
+    },
+    {
+      "text": "Adblocking und auch gegen, ich sag mal,",
+      "start": 1160.52,
+      "duration": 4.68
+    },
+    {
+      "text": "Hacker und so zu schützen. Man kann das",
+      "start": 1162.52,
+      "duration": 4.039
+    },
+    {
+      "text": "einstellen. Ich würde auf jeden Fall",
+      "start": 1165.2,
+      "duration": 3.24
+    },
+    {
+      "text": "erstmal empfehlen zu sagen, okay, macht",
+      "start": 1166.559,
+      "duration": 4.0
+    },
+    {
+      "text": "erstmal Device und Traffic hier bei",
+      "start": 1168.44,
+      "duration": 4.32
+    },
+    {
+      "text": "Identification und Intrusion Prevention",
+      "start": 1170.559,
+      "duration": 4.041
+    },
+    {
+      "text": "würde ich auf jeden Fall einstellen, um",
+      "start": 1172.76,
+      "duration": 3.2
+    },
+    {
+      "text": "erstmal für die wichtigsten Sachen",
+      "start": 1174.6,
+      "duration": 2.559
+    },
+    {
+      "text": "geschützt zu sein. Das ist jetzt nicht",
+      "start": 1175.96,
+      "duration": 3.44
+    },
+    {
+      "text": "so, wenn ihr CBQ nicht abschließt, dass",
+      "start": 1177.159,
+      "duration": 3.801
+    },
+    {
+      "text": "ihr dann nicht geschützt seid, sondern",
+      "start": 1179.4,
+      "duration": 2.92
+    },
+    {
+      "text": "grundsätzlich bietet Unify schon eine",
+      "start": 1180.96,
+      "duration": 3.599
+    },
+    {
+      "text": "sehr sehr gute Protection an, also sehr",
+      "start": 1182.32,
+      "duration": 4.96
+    },
+    {
+      "text": "gute Sicherheit gegenüber so Mailware",
+      "start": 1184.559,
+      "duration": 4.561
+    },
+    {
+      "text": "und Hacking Sachen. Das würde ich auf",
+      "start": 1187.28,
+      "duration": 3.44
+    },
+    {
+      "text": "jeden Fall so konfigurieren. Wenn ihr",
+      "start": 1189.12,
+      "duration": 2.919
+    },
+    {
+      "text": "sagt, ihr wollt mehr haben, könnt ihr",
+      "start": 1190.72,
+      "duration": 3.56
+    },
+    {
+      "text": "Hyb Secure jederzeit aktivieren und das",
+      "start": 1192.039,
+      "duration": 4.161
+    },
+    {
+      "text": "Ganze noch dazu buchen. Das ist",
+      "start": 1194.28,
+      "duration": 2.96
+    },
+    {
+      "text": "eigentlich so ein bisschen grob der",
+      "start": 1196.2,
+      "duration": 3.32
+    },
+    {
+      "text": "Überblick, was man hier machen kann. Wie",
+      "start": 1197.24,
+      "duration": 3.88
+    },
+    {
+      "text": "gesagt, unter Control Panel ähm könnte",
+      "start": 1199.52,
+      "duration": 2.92
+    },
+    {
+      "text": "man jetzt hier noch weitere",
+      "start": 1201.12,
+      "duration": 3.88
+    },
+    {
+      "text": "Applikationen installieren. Ähm und wie",
+      "start": 1202.44,
+      "duration": 3.76
+    },
+    {
+      "text": "gesagt, es gibt ganz viele YouTube",
+      "start": 1205.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Videos von mir, Tutorials, wo ich das",
+      "start": 1206.2,
+      "duration": 3.08
+    },
+    {
+      "text": "wirklich noch mal alles haar klein",
+      "start": 1208.0,
+      "duration": 3.08
+    },
+    {
+      "text": "erkläre, die einzelnen Punkte. Aber",
+      "start": 1209.28,
+      "duration": 3.08
+    },
+    {
+      "text": "damit ihr erstmal einen groben Überblick",
+      "start": 1211.08,
+      "duration": 3.479
+    },
+    {
+      "text": "bekommen habt, was findet man wo passt",
+      "start": 1212.36,
+      "duration": 3.64
+    },
+    {
+      "text": "das auch. Und was cool ist, ihr könnt",
+      "start": 1214.559,
+      "duration": 2.681
+    },
+    {
+      "text": "das Ganze natürlich hier auch über die",
+      "start": 1216.0,
+      "duration": 3.44
+    },
+    {
+      "text": "Unify App übers Handy konfigurieren. Das",
+      "start": 1217.24,
+      "duration": 3.4
+    },
+    {
+      "text": "heißt, wenn ihr unterwegs seid und sagt,",
+      "start": 1219.44,
+      "duration": 2.0
+    },
+    {
+      "text": "ah, jetzt muss ich hier doch mal",
+      "start": 1220.64,
+      "duration": 2.6
+    },
+    {
+      "text": "irgendwie was anstecken oder was",
+      "start": 1221.44,
+      "duration": 3.44
+    },
+    {
+      "text": "umbauen, dann kann ich das auch be Handy",
+      "start": 1223.24,
+      "duration": 3.439
+    },
+    {
+      "text": "machen. Also, da bietet Unif wirklich",
+      "start": 1224.88,
+      "duration": 3.56
+    },
+    {
+      "text": "sehr, sehr viele Möglichkeiten. Jetzt",
+      "start": 1226.679,
+      "duration": 3.201
+    },
+    {
+      "text": "will ich euch noch mal ganz kurz zeigen,",
+      "start": 1228.44,
+      "duration": 3.239
+    },
+    {
+      "text": "wie so ein bisschen die Geschwindigkeit",
+      "start": 1229.88,
+      "duration": 4.0
+    },
+    {
+      "text": "aussieht. Ich habe jetzt hier mal mein",
+      "start": 1231.679,
+      "duration": 5.36
+    },
+    {
+      "text": "iPhone mit dem Duter 7 direkt verbunden.",
+      "start": 1233.88,
+      "duration": 4.48
+    },
+    {
+      "text": "Das coole ist, ihr könnt euch e auch die",
+      "start": 1237.039,
+      "duration": 3.681
+    },
+    {
+      "text": "Unify WiFi Man App runterladen. Auch",
+      "start": 1238.36,
+      "duration": 4.28
+    },
+    {
+      "text": "dazu gibt's ein YouTube Tutorial von",
+      "start": 1240.72,
+      "duration": 3.64
+    },
+    {
+      "text": "mir, wo du dann sehen kannst, wie man",
+      "start": 1242.64,
+      "duration": 3.0
+    },
+    {
+      "text": "die bedient, aber ich zeig's hier einmal",
+      "start": 1244.36,
+      "duration": 2.72
+    },
+    {
+      "text": "ganz kurz. Das ist so ein bisschen",
+      "start": 1245.64,
+      "duration": 3.039
+    },
+    {
+      "text": "Übersicht. Hier zeigt er mir an, wie",
+      "start": 1247.08,
+      "duration": 5.04
+    },
+    {
+      "text": "mein äh wie mein Handy mit dem Dreamoter",
+      "start": 1248.679,
+      "duration": 5.281
+    },
+    {
+      "text": "verbunden ist. Und ich könnte jetzt z.B.",
+      "start": 1252.12,
+      "duration": 3.559
+    },
+    {
+      "text": "hier einmal auf Geschwindigkeitstest",
+      "start": 1253.96,
+      "duration": 4.12
+    },
+    {
+      "text": "starten und dann sehen wir hier sind da",
+      "start": 1255.679,
+      "duration": 4.161
+    },
+    {
+      "text": "kommt da auf jeden Fall richtig viel",
+      "start": 1258.08,
+      "duration": 3.44
+    },
+    {
+      "text": "durch. Ich habe eine 250er Leitung, also",
+      "start": 1259.84,
+      "duration": 3.36
+    },
+    {
+      "text": "von daher äh läuft das hier eigentlich",
+      "start": 1261.52,
+      "duration": 4.039
+    },
+    {
+      "text": "extrem gut durch mit WiFi 7 jetzt auch",
+      "start": 1263.2,
+      "duration": 4.56
+    },
+    {
+      "text": "schon hier an der Stelle 50 m habe ich",
+      "start": 1265.559,
+      "duration": 3.921
+    },
+    {
+      "text": "ab. Also das ist wirklich sehr sehr",
+      "start": 1267.76,
+      "duration": 3.64
+    },
+    {
+      "text": "solide. Äh da hat man richtig gute",
+      "start": 1269.48,
+      "duration": 3.76
+    },
+    {
+      "text": "Latenz und man sieht auch hier mit 6",
+      "start": 1271.4,
+      "duration": 4.12
+    },
+    {
+      "text": "GHz, das hat wunderbar funktioniert. Ich",
+      "start": 1273.24,
+      "duration": 4.4
+    },
+    {
+      "text": "kann hier auf fertig klicken. Äh und",
+      "start": 1275.52,
+      "duration": 4.12
+    },
+    {
+      "text": "dann haben wir hier die Möglichkeit das",
+      "start": 1277.64,
+      "duration": 3.08
+    },
+    {
+      "text": "noch mal anzuzeigen. Man sieht hier",
+      "start": 1279.64,
+      "duration": 2.8
+    },
+    {
+      "text": "unten auch das Signal, das kann ich z.B.",
+      "start": 1280.72,
+      "duration": 2.76
+    },
+    {
+      "text": "einstellen. Da sieht man auch ganz",
+      "start": 1282.44,
+      "duration": 2.96
+    },
+    {
+      "text": "genau, wie ist der gerade verbunden, wie",
+      "start": 1283.48,
+      "duration": 3.6
+    },
+    {
+      "text": "ist die Signalstärke etc. Also das kann",
+      "start": 1285.4,
+      "duration": 3.36
+    },
+    {
+      "text": "man sich wirklich sehr sehr cool",
+      "start": 1287.08,
+      "duration": 3.32
+    },
+    {
+      "text": "anschauen. Es gibt auch die Möglichkeit",
+      "start": 1288.76,
+      "duration": 3.68
+    },
+    {
+      "text": "dann unterschiedliche Orte hinzuzufügen,",
+      "start": 1290.4,
+      "duration": 4.279
+    },
+    {
+      "text": "sodass man an unterschiedlichen Signal",
+      "start": 1292.44,
+      "duration": 3.88
+    },
+    {
+      "text": "unterlichen Punkten dann Signal Test",
+      "start": 1294.679,
+      "duration": 3.12
+    },
+    {
+      "text": "machen kann. Und es gibt hier oben den",
+      "start": 1296.32,
+      "duration": 4.04
+    },
+    {
+      "text": "Punkt Floorplan. Äh und darüber könnt",
+      "start": 1297.799,
+      "duration": 4.681
+    },
+    {
+      "text": "ihr quasi ein Scan von eurer kompletten",
+      "start": 1300.36,
+      "duration": 4.28
+    },
+    {
+      "text": "Wohnung erstellen und da letztendlich",
+      "start": 1302.48,
+      "duration": 4.28
+    },
+    {
+      "text": "dann einmal anzeigen lassen, wo die",
+      "start": 1304.64,
+      "duration": 3.76
+    },
+    {
+      "text": "Signalstärke von WLAN noch schwach ist,",
+      "start": 1306.76,
+      "duration": 3.0
+    },
+    {
+      "text": "wo man vielleicht noch ein Router",
+      "start": 1308.4,
+      "duration": 3.32
+    },
+    {
+      "text": "nachrüsten müsste. Also das könnt ihr",
+      "start": 1309.76,
+      "duration": 2.84
+    },
+    {
+      "text": "könnt ihr euch auf jeden Fall mal",
+      "start": 1311.72,
+      "duration": 2.28
+    },
+    {
+      "text": "anschauen. Die Wifi Man App habe ich",
+      "start": 1312.6,
+      "duration": 2.199
+    },
+    {
+      "text": "euch unten natürlich in der",
+      "start": 1314.0,
+      "duration": 2.96
+    },
+    {
+      "text": "Videobeschreibung verlinkt.",
+      "start": 1314.799,
+      "duration": 3.441
+    },
+    {
+      "text": "Kommen wir abschließend zu meinem",
+      "start": 1316.96,
+      "duration": 3.64
+    },
+    {
+      "text": "persönlichen Fazit zum Uni Dream Router",
+      "start": 1318.24,
+      "duration": 4.039
+    },
+    {
+      "text": "7 und auch der Frage, für wen ist der",
+      "start": 1320.6,
+      "duration": 3.199
+    },
+    {
+      "text": "denn jetzt eigentlich geeignet?",
+      "start": 1322.279,
+      "duration": 3.0
+    },
+    {
+      "text": "Grundsätzlich muss ich sagen, hat Unify",
+      "start": 1323.799,
+      "duration": 2.76
+    },
+    {
+      "text": "hier erstmal ein sehr sehr gutes",
+      "start": 1325.279,
+      "duration": 3.561
+    },
+    {
+      "text": "Gesamtpaket geliefert. Ähnlich wie es ja",
+      "start": 1326.559,
+      "duration": 3.641
+    },
+    {
+      "text": "schon bei dem alten Dream Router war.",
+      "start": 1328.84,
+      "duration": 2.839
+    },
+    {
+      "text": "Sie haben aber viel verbessert, sei es",
+      "start": 1330.2,
+      "duration": 5.28
+    },
+    {
+      "text": "mit den 2,5G R45 Ports oder auch mit den",
+      "start": 1331.679,
+      "duration": 6.641
+    },
+    {
+      "text": "10G Warmport oder dem SFP Plus Port, wo",
+      "start": 1335.48,
+      "duration": 4.6
+    },
+    {
+      "text": "ich Sachen anschließen kann. Also da hat",
+      "start": 1338.32,
+      "duration": 3.16
+    },
+    {
+      "text": "Unif wirklich was solides geliefert,",
+      "start": 1340.08,
+      "duration": 2.56
+    },
+    {
+      "text": "auch mit den Applikationen.",
+      "start": 1341.48,
+      "duration": 2.36
+    },
+    {
+      "text": "Grundsätzlich muss ich sagen, ist der",
+      "start": 1342.64,
+      "duration": 3.12
+    },
+    {
+      "text": "auch relativ schnell. äh wenn er einmal",
+      "start": 1343.84,
+      "duration": 3.28
+    },
+    {
+      "text": "hochgefahren ist, dann läuft er wirklich",
+      "start": 1345.76,
+      "duration": 2.64
+    },
+    {
+      "text": "sehr, sehr stabil. Und wie gesagt, der",
+      "start": 1347.12,
+      "duration": 3.159
+    },
+    {
+      "text": "Dream Router äh der ersten Generation",
+      "start": 1348.4,
+      "duration": 3.6
+    },
+    {
+      "text": "läuft bei mir schon ein bisschen länger.",
+      "start": 1350.279,
+      "duration": 3.481
+    },
+    {
+      "text": "Und ihr müsst auch wissen, diese kleinen",
+      "start": 1352.0,
+      "duration": 2.96
+    },
+    {
+      "text": "äh Döschen hier, die so ein bisschen",
+      "start": 1353.76,
+      "duration": 3.159
+    },
+    {
+      "text": "aussehen wie R2D2, das waren so die",
+      "start": 1354.96,
+      "duration": 4.12
+    },
+    {
+      "text": "ersten äh die erst das erste Gate, was",
+      "start": 1356.919,
+      "duration": 3.281
+    },
+    {
+      "text": "Unii so ein bisschen die Richtung",
+      "start": 1359.08,
+      "duration": 3.16
+    },
+    {
+      "text": "rausgebracht hat. Also damals hieß das",
+      "start": 1360.2,
+      "duration": 5.04
+    },
+    {
+      "text": "Ding hier noch Unify Dream Machine",
+      "start": 1362.24,
+      "duration": 5.2
+    },
+    {
+      "text": "quasi, also vor der Dream Machine Pro.",
+      "start": 1365.24,
+      "duration": 4.16
+    },
+    {
+      "text": "Und so sahen die ersten Dream Machines",
+      "start": 1367.44,
+      "duration": 3.239
+    },
+    {
+      "text": "aus. Also da hat Unify schon so ein",
+      "start": 1369.4,
+      "duration": 2.879
+    },
+    {
+      "text": "bisschen noch mal Back to the Roots was",
+      "start": 1370.679,
+      "duration": 3.24
+    },
+    {
+      "text": "weiterentwickelt. Grundsätzlich muss ich",
+      "start": 1372.279,
+      "duration": 2.801
+    },
+    {
+      "text": "sagen, ist das ein wirklich ein sehr",
+      "start": 1373.919,
+      "duration": 4.081
+    },
+    {
+      "text": "solider All-in-one Router, den ihr hier",
+      "start": 1375.08,
+      "duration": 5.12
+    },
+    {
+      "text": "bekommt. Und das Gute ist, ihr habt",
+      "start": 1378.0,
+      "duration": 3.799
+    },
+    {
+      "text": "nicht müsst nicht alles einzeln kaufen.",
+      "start": 1380.2,
+      "duration": 2.88
+    },
+    {
+      "text": "Ihr habt hier wirklich alles in einem",
+      "start": 1381.799,
+      "duration": 3.0
+    },
+    {
+      "text": "Gerät, der App WiFi integriert, der",
+      "start": 1383.08,
+      "duration": 2.88
+    },
+    {
+      "text": "sieht auch ganz schick aus. Also den",
+      "start": 1384.799,
+      "duration": 2.561
+    },
+    {
+      "text": "könnte man sich theoretisch auch ganz",
+      "start": 1385.96,
+      "duration": 2.68
+    },
+    {
+      "text": "entspannt irgendwo ins Wohnzimmer",
+      "start": 1387.36,
+      "duration": 3.04
+    },
+    {
+      "text": "stellen, da wo man natürlich WLAN",
+      "start": 1388.64,
+      "duration": 3.2
+    },
+    {
+      "text": "braucht. Der Vorteil ist auch",
+      "start": 1390.4,
+      "duration": 2.279
+    },
+    {
+      "text": "gleichzeitig so ein bisschen der",
+      "start": 1391.84,
+      "duration": 2.52
+    },
+    {
+      "text": "Nachteil, die Skalierung bei dem",
+      "start": 1392.679,
+      "duration": 3.201
+    },
+    {
+      "text": "Dreamoter 7 ist natürlich nur so",
+      "start": 1394.36,
+      "duration": 3.64
+    },
+    {
+      "text": "begrenzt möglich. Äh, klar, ihr könnt",
+      "start": 1395.88,
+      "duration": 3.56
+    },
+    {
+      "text": "natürlich hier Switche anschließen, ihr",
+      "start": 1398.0,
+      "duration": 3.12
+    },
+    {
+      "text": "könnt Access Points anschließen, ihr",
+      "start": 1399.44,
+      "duration": 3.719
+    },
+    {
+      "text": "könnt Kameras anschließen. Ähm, aber",
+      "start": 1401.12,
+      "duration": 3.0
+    },
+    {
+      "text": "wenn ihr jetzt z.B. für diesen",
+      "start": 1403.159,
+      "duration": 3.161
+    },
+    {
+      "text": "Beamrouter irgendwo in die Ecke stellt,",
+      "start": 1404.12,
+      "duration": 3.679
+    },
+    {
+      "text": "äh dann könnt ihr das WLAN von dem",
+      "start": 1406.32,
+      "duration": 3.16
+    },
+    {
+      "text": "Router meistens ja eh nicht mehr nutzen.",
+      "start": 1407.799,
+      "duration": 3.041
+    },
+    {
+      "text": "Da würde sich dann anbieten lieber noch",
+      "start": 1409.48,
+      "duration": 3.12
+    },
+    {
+      "text": "ein extra Gateway zu kaufen, wo man dann",
+      "start": 1410.84,
+      "duration": 3.4
+    },
+    {
+      "text": "wirklich einzeln skalen kann und sagen",
+      "start": 1412.6,
+      "duration": 3.199
+    },
+    {
+      "text": "kann, okay, ich habe jetzt mein Gateway",
+      "start": 1414.24,
+      "duration": 3.24
+    },
+    {
+      "text": "unten im Keller im Serverschrank stehen,",
+      "start": 1415.799,
+      "duration": 3.081
+    },
+    {
+      "text": "d habe ich dann drunter Switch und",
+      "start": 1417.48,
+      "duration": 3.72
+    },
+    {
+      "text": "Access Points im gesamten Haus verteilt.",
+      "start": 1418.88,
+      "duration": 3.24
+    },
+    {
+      "text": "Das müsst ihr natürlich für euch",
+      "start": 1421.2,
+      "duration": 2.52
+    },
+    {
+      "text": "abwägen, aber auf der anderen Seite ist",
+      "start": 1422.12,
+      "duration": 3.12
+    },
+    {
+      "text": "das hier wirklich ein sehr, sehr guter",
+      "start": 1423.72,
+      "duration": 3.8
+    },
+    {
+      "text": "Einstieg in das Unify Ekosystem. Also",
+      "start": 1425.24,
+      "duration": 3.439
+    },
+    {
+      "text": "das kann ich euch auf jeden Fall nur",
+      "start": 1427.52,
+      "duration": 2.519
+    },
+    {
+      "text": "empfehlen, weil ihr braucht wirklich nur",
+      "start": 1428.679,
+      "duration": 2.88
+    },
+    {
+      "text": "diesen Dream Router und habt dann",
+      "start": 1430.039,
+      "duration": 3.0
+    },
+    {
+      "text": "eigentlich alles, was man bei Unify so",
+      "start": 1431.559,
+      "duration": 3.081
+    },
+    {
+      "text": "ein bisschen erleben kann, schon in",
+      "start": 1433.039,
+      "duration": 4.24
+    },
+    {
+      "text": "einem Gerät. Was ich persönlich sehr,",
+      "start": 1434.64,
+      "duration": 4.36
+    },
+    {
+      "text": "sehr cool finde, was Uniy auch gelöst",
+      "start": 1437.279,
+      "duration": 3.081
+    },
+    {
+      "text": "hat, was ich mich auch gefragt habe, als",
+      "start": 1439.0,
+      "duration": 3.32
+    },
+    {
+      "text": "ich hier euch das vorgestellt habe mit",
+      "start": 1440.36,
+      "duration": 3.72
+    },
+    {
+      "text": "dem SFP Plus Port. Das finde ich super,",
+      "start": 1442.32,
+      "duration": 3.839
+    },
+    {
+      "text": "dass man den auch fürs lokale Netzwerk",
+      "start": 1444.08,
+      "duration": 3.76
+    },
+    {
+      "text": "nutzen kann und sagen kann, alles klar,",
+      "start": 1446.159,
+      "duration": 4.0
+    },
+    {
+      "text": "ich kann jetzt hier meine 10G über 10G",
+      "start": 1447.84,
+      "duration": 4.36
+    },
+    {
+      "text": "meine Nass anschließen und da dann",
+      "start": 1450.159,
+      "duration": 3.64
+    },
+    {
+      "text": "wirklich Daten drüber schicken. Das",
+      "start": 1452.2,
+      "duration": 2.959
+    },
+    {
+      "text": "finde ich gut, dass Unify das Software",
+      "start": 1453.799,
+      "duration": 2.681
+    },
+    {
+      "text": "technisch gelöst hat, das zu sagen,",
+      "start": 1455.159,
+      "duration": 2.961
+    },
+    {
+      "text": "okay, ich kann den in Laden einbauen.",
+      "start": 1456.48,
+      "duration": 2.799
+    },
+    {
+      "text": "Also das haben sie wirklich sehr, sehr",
+      "start": 1458.12,
+      "duration": 2.52
+    },
+    {
+      "text": "gut gemacht. Grundsätzlich ist es so,",
+      "start": 1459.279,
+      "duration": 2.961
+    },
+    {
+      "text": "dass hier oben ein Lüfter eingebaut ist.",
+      "start": 1460.64,
+      "duration": 3.0
+    },
+    {
+      "text": "Das heißt, so ganz so leise ist er",
+      "start": 1462.24,
+      "duration": 2.24
+    },
+    {
+      "text": "wahrscheinlich an ein oder anderen",
+      "start": 1463.64,
+      "duration": 2.24
+    },
+    {
+      "text": "Stelle nicht, wenn man ihn dann länger",
+      "start": 1464.48,
+      "duration": 3.52
+    },
+    {
+      "text": "laufen lässt und dann auch entsprechend",
+      "start": 1465.88,
+      "duration": 4.24
+    },
+    {
+      "text": "da Daten durchlaufen. Also, da müsst ihr",
+      "start": 1468.0,
+      "duration": 3.64
+    },
+    {
+      "text": "mal gucken, wo ihr den platziert. Also",
+      "start": 1470.12,
+      "duration": 2.76
+    },
+    {
+      "text": "im Schlafzimmer würde ich ihn vielleicht",
+      "start": 1471.64,
+      "duration": 2.68
+    },
+    {
+      "text": "jetzt nicht so platzieren, weil man dann",
+      "start": 1472.88,
+      "duration": 3.039
+    },
+    {
+      "text": "doch hier und da ein bisschen Lüfter",
+      "start": 1474.32,
+      "duration": 3.0
+    },
+    {
+      "text": "hört. Und die LED hier oben könnt ihr",
+      "start": 1475.919,
+      "duration": 2.64
+    },
+    {
+      "text": "natürlich auch ausschalten, also die",
+      "start": 1477.32,
+      "duration": 2.8
+    },
+    {
+      "text": "muss nicht angeschaltet bleiben, aber",
+      "start": 1478.559,
+      "duration": 2.84
+    },
+    {
+      "text": "das Display vorne ist natürlich so ein",
+      "start": 1480.12,
+      "duration": 2.6
+    },
+    {
+      "text": "bisschen hell. Also da müsst ihr mal",
+      "start": 1481.399,
+      "duration": 2.601
+    },
+    {
+      "text": "überlegen, wo ihr den platzieren könnt.",
+      "start": 1482.72,
+      "duration": 3.0
+    },
+    {
+      "text": "Ich sehe ih auf jeden Fall primär so im",
+      "start": 1484.0,
+      "duration": 3.039
+    },
+    {
+      "text": "Wohnzimmer, wo man ihn schick neben",
+      "start": 1485.72,
+      "duration": 3.199
+    },
+    {
+      "text": "Apple TV hinstellen kann, vielleicht",
+      "start": 1487.039,
+      "duration": 3.36
+    },
+    {
+      "text": "näher des Fernsehers und da hat man da",
+      "start": 1488.919,
+      "duration": 2.401
+    },
+    {
+      "text": "natürlich auch ein sehr, sehr gutes",
+      "start": 1490.399,
+      "duration": 2.801
+    },
+    {
+      "text": "WLAN. dass auch das hier eingebaut ist",
+      "start": 1491.32,
+      "duration": 3.719
+    },
+    {
+      "text": "WiFi 7. Also ich wie gesagt, es ist ein",
+      "start": 1493.2,
+      "duration": 3.76
+    },
+    {
+      "text": "super gutes Gesamtpaket, was Unify hier",
+      "start": 1495.039,
+      "duration": 3.681
+    },
+    {
+      "text": "liefert. Ich habe euch in diesem Video",
+      "start": 1496.96,
+      "duration": 3.48
+    },
+    {
+      "text": "ja erstmal nur so ein Überflug über den",
+      "start": 1498.72,
+      "duration": 3.72
+    },
+    {
+      "text": "Dream Router 7 gegeben. Wenn ihr jetzt",
+      "start": 1500.44,
+      "duration": 3.839
+    },
+    {
+      "text": "noch weitere Informationen zu Unify auch",
+      "start": 1502.44,
+      "duration": 3.239
+    },
+    {
+      "text": "haben wollt, grundsätzlich was man da",
+      "start": 1504.279,
+      "duration": 3.361
+    },
+    {
+      "text": "noch für Sachen konfigurieren kann, dann",
+      "start": 1505.679,
+      "duration": 3.921
+    },
+    {
+      "text": "checkt auch gerne meine YouTube Playlist",
+      "start": 1507.64,
+      "duration": 4.279
+    },
+    {
+      "text": "ab. Da sind über 50 Unify Tutorials",
+      "start": 1509.6,
+      "duration": 4.439
+    },
+    {
+      "text": "drin, wo ich zu diversesten Themen was",
+      "start": 1511.919,
+      "duration": 3.401
+    },
+    {
+      "text": "gemacht habe, sei es für Switch eine",
+      "start": 1514.039,
+      "duration": 3.24
+    },
+    {
+      "text": "Kaufberatung, sei es für Access Points,",
+      "start": 1515.32,
+      "duration": 3.68
+    },
+    {
+      "text": "sei es wie konfiguriert man VLANs, wie",
+      "start": 1517.279,
+      "duration": 3.801
+    },
+    {
+      "text": "sieht's eigentlich mit WLAN aus, wie",
+      "start": 1519.0,
+      "duration": 3.559
+    },
+    {
+      "text": "konfiguriert man das? Also, da gibt's",
+      "start": 1521.08,
+      "duration": 2.959
+    },
+    {
+      "text": "ganz ganz viele coole Tutorials, die",
+      "start": 1522.559,
+      "duration": 3.041
+    },
+    {
+      "text": "könnt ihr mal abchecken. Den Link zu der",
+      "start": 1524.039,
+      "duration": 2.76
+    },
+    {
+      "text": "Playlist findet ihr unten in der",
+      "start": 1525.6,
+      "duration": 2.88
+    },
+    {
+      "text": "Videobeschreibung. Solltet ihr gerade",
+      "start": 1526.799,
+      "duration": 3.36
+    },
+    {
+      "text": "dabei sein, euer Haus zu renovieren oder",
+      "start": 1528.48,
+      "duration": 3.6
+    },
+    {
+      "text": "umzubauen und zu sagen, okay, wie kann",
+      "start": 1530.159,
+      "duration": 2.64
+    },
+    {
+      "text": "ich denn jetzt wirklich ein",
+      "start": 1532.08,
+      "duration": 2.479
+    },
+    {
+      "text": "Heimnetzwerk, ein solides Heimnetzwerk",
+      "start": 1532.799,
+      "duration": 3.681
+    },
+    {
+      "text": "zu Hause aufbauen und was muss man da",
+      "start": 1534.559,
+      "duration": 3.24
+    },
+    {
+      "text": "vor allen Dingen beachten? Genau, da",
+      "start": 1536.48,
+      "duration": 2.36
+    },
+    {
+      "text": "habe ich jetzt eine Antwort für euch,",
+      "start": 1537.799,
+      "duration": 2.281
+    },
+    {
+      "text": "weil ich habe ein kleines Ebook",
+      "start": 1538.84,
+      "duration": 3.0
+    },
+    {
+      "text": "geschrieben, wo dann wirklich alle meine",
+      "start": 1540.08,
+      "duration": 3.479
+    },
+    {
+      "text": "Erfahrungen zusammengeschrieben sind,",
+      "start": 1541.84,
+      "duration": 3.559
+    },
+    {
+      "text": "ohne großes Fachchinesisch, wo ich",
+      "start": 1543.559,
+      "duration": 3.0
+    },
+    {
+      "text": "Schritt für Schritt mit euch zusammen",
+      "start": 1545.399,
+      "duration": 3.121
+    },
+    {
+      "text": "mit Checklisten durchgehe, was man",
+      "start": 1546.559,
+      "duration": 3.521
+    },
+    {
+      "text": "wirklich wie braucht, welche Überlegung",
+      "start": 1548.52,
+      "duration": 3.759
+    },
+    {
+      "text": "man wie tätigen sollte, wo es vielleicht",
+      "start": 1550.08,
+      "duration": 3.959
+    },
+    {
+      "text": "Netzwerk Port braut, wo man Accesspoint",
+      "start": 1552.279,
+      "duration": 3.4
+    },
+    {
+      "text": "braucht, wie viele Access Points braucht",
+      "start": 1554.039,
+      "duration": 3.281
+    },
+    {
+      "text": "man. Das alles habe ich in meinem Ebook",
+      "start": 1555.679,
+      "duration": 3.0
+    },
+    {
+      "text": "mal so zusammengeschrieben mit meinen",
+      "start": 1557.32,
+      "duration": 2.44
+    },
+    {
+      "text": "Erfahrung auch so ein bisschen als",
+      "start": 1558.679,
+      "duration": 2.72
+    },
+    {
+      "text": "Informatiker und das wirklich für",
+      "start": 1559.76,
+      "duration": 3.159
+    },
+    {
+      "text": "einfache Sprache formuliert s, dass ihr",
+      "start": 1561.399,
+      "duration": 3.601
+    },
+    {
+      "text": "da wirklich auch ganz viele Infos",
+      "start": 1562.919,
+      "duration": 3.281
+    },
+    {
+      "text": "bekommt. Wenn ihr jetzt Interesse an",
+      "start": 1565.0,
+      "duration": 2.799
+    },
+    {
+      "text": "diesem Ebook habt, checkt gerne Link",
+      "start": 1566.2,
+      "duration": 3.32
+    },
+    {
+      "text": "unten in der Videobeschreibung ab und",
+      "start": 1567.799,
+      "duration": 3.521
+    },
+    {
+      "text": "ganz exklusiv für alle, die jetzt hier",
+      "start": 1569.52,
+      "duration": 3.12
+    },
+    {
+      "text": "gerade das Video schauen, gibt's mit",
+      "start": 1571.32,
+      "duration": 4.64
+    },
+    {
+      "text": "Bonus 10 ein 10% Gutschein auf dieses",
+      "start": 1572.64,
+      "duration": 4.72
+    },
+    {
+      "text": "Ebook. Also check gerne mal den Link",
+      "start": 1575.96,
+      "duration": 2.4
+    },
+    {
+      "text": "unten in der Videobeschreibung, da",
+      "start": 1577.36,
+      "duration": 2.72
+    },
+    {
+      "text": "findet ihr weitere Informationen. Wenn",
+      "start": 1578.36,
+      "duration": 3.16
+    },
+    {
+      "text": "du einen Blick hinter die Kulissen von",
+      "start": 1580.08,
+      "duration": 3.24
+    },
+    {
+      "text": "diesem YouTube-Kanal werfen möchtest,",
+      "start": 1581.52,
+      "duration": 3.279
+    },
+    {
+      "text": "dann check auch gerne meinen",
+      "start": 1583.32,
+      "duration": 3.28
+    },
+    {
+      "text": "Instagramkanal ab. Dann nehme ich dich",
+      "start": 1584.799,
+      "duration": 4.0
+    },
+    {
+      "text": "regelmäßig mit in meinen Alltag. Zeig so",
+      "start": 1586.6,
+      "duration": 3.64
+    },
+    {
+      "text": "ein bisschen, was hier so als nächstes",
+      "start": 1588.799,
+      "duration": 3.48
+    },
+    {
+      "text": "auf den Tisch kommt, welche Produkte ich",
+      "start": 1590.24,
+      "duration": 4.4
+    },
+    {
+      "text": "so teste. Stell dir auch dann Fragen,",
+      "start": 1592.279,
+      "duration": 4.12
+    },
+    {
+      "text": "die du, wo du gerne Fragen reingeben",
+      "start": 1594.64,
+      "duration": 4.2
+    },
+    {
+      "text": "kannst, die oder Antworten geben kannst.",
+      "start": 1596.399,
+      "duration": 3.841
+    },
+    {
+      "text": "Und diese Fragen, die du dann vielleicht",
+      "start": 1598.84,
+      "duration": 2.64
+    },
+    {
+      "text": "auch stellst, beantworte ich dann",
+      "start": 1600.24,
+      "duration": 3.12
+    },
+    {
+      "text": "meistens in so Videos. Also check das",
+      "start": 1601.48,
+      "duration": 3.6
+    },
+    {
+      "text": "auf jeden Fall mal gerne ab. Den Link zu",
+      "start": 1603.36,
+      "duration": 2.96
+    },
+    {
+      "text": "meinem Instagramkanal findest du unten",
+      "start": 1605.08,
+      "duration": 2.719
+    },
+    {
+      "text": "in der Videobeschreibung. Wenn dir das",
+      "start": 1606.32,
+      "duration": 3.4
+    },
+    {
+      "text": "Video zum Dreamouter 7 von Unify",
+      "start": 1607.799,
+      "duration": 3.24
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 1609.72,
+      "duration": 2.92
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 1611.039,
+      "duration": 3.24
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 1612.64,
+      "duration": 3.159
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 1614.279,
+      "duration": 2.76
+    },
+    {
+      "text": "benachrichtigt wirst, sobald ich ein",
+      "start": 1615.799,
+      "duration": 2.88
+    },
+    {
+      "text": "neues Video hochlade. Ich bedanke mich",
+      "start": 1617.039,
+      "duration": 3.24
+    },
+    {
+      "text": "bei dir fürs Zuschauen und sage ciao bis",
+      "start": 1618.679,
+      "duration": 4.961
+    },
+    {
+      "text": "zum nächsten Mal.",
+      "start": 1620.279,
+      "duration": 3.361
+    },
+    {
+      "text": "โ",
+      "start": 1632.559,
+      "duration": 3.0
+    }
+  ]
+}

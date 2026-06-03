@@ -1,0 +1,3476 @@
+{
+  "video_id": "bPlAMctTpTE",
+  "title": "UniFi Superlink Family | with UniFi Protect sensors | Who is it suitable for?",
+  "url": "https://www.youtube.com/watch?v=bPlAMctTpTE",
+  "upload_date": null,
+  "duration": 1271.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Das hier ist das neue Unify Superlink.",
+      "start": 0.08,
+      "duration": 4.04
+    },
+    {
+      "text": "Eine kleine Base Station, mit der man",
+      "start": 2.52,
+      "duration": 3.04
+    },
+    {
+      "text": "ganz viele Umgebungssensoren",
+      "start": 4.12,
+      "duration": 3.6
+    },
+    {
+      "text": "entsprechend erfassen kann. Was die kann",
+      "start": 5.56,
+      "duration": 3.64
+    },
+    {
+      "text": "und wie man die einrichtet, genau das",
+      "start": 7.72,
+      "duration": 5.24
+    },
+    {
+      "text": "erfahrt ihr in diesem Video.",
+      "start": 9.2,
+      "duration": 3.76
+    },
+    {
+      "text": "[musik]",
+      "start": 16.375,
+      "duration": 2.465
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 17.32,
+      "duration": 2.84
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 18.84,
+      "duration": 2.599
+    },
+    {
+      "text": "eingeschaltet hast. Wir schauen uns",
+      "start": 20.16,
+      "duration": 3.56
+    },
+    {
+      "text": "heute von Unify dieses kleine Gerät an.",
+      "start": 21.439,
+      "duration": 4.401
+    },
+    {
+      "text": "Das ist Unify Superlink. Das ist quasi",
+      "start": 23.72,
+      "duration": 4.479
+    },
+    {
+      "text": "ein neues Portfolio, was Unifi am Start",
+      "start": 25.84,
+      "duration": 3.919
+    },
+    {
+      "text": "hat, mit dem ich das ganze Thema",
+      "start": 28.199,
+      "duration": 3.681
+    },
+    {
+      "text": "Sensoren erfassen kann. Das heißt, Unify",
+      "start": 29.759,
+      "duration": 4.081
+    },
+    {
+      "text": "hat so ein eigenes System gebaut, wo ich",
+      "start": 31.88,
+      "duration": 4.12
+    },
+    {
+      "text": "unterschiedlichste Superlink Sensoren",
+      "start": 33.84,
+      "duration": 4.6
+    },
+    {
+      "text": "z.B. meiner Halle entsprechend einbauen",
+      "start": 36.0,
+      "duration": 4.36
+    },
+    {
+      "text": "kann, wie z.B. ein Türkontakt, ein",
+      "start": 38.44,
+      "duration": 3.84
+    },
+    {
+      "text": "Glasbrechkontakt oder auch sowas wie",
+      "start": 40.36,
+      "duration": 3.56
+    },
+    {
+      "text": "eine ein Environmental Sensor, wo ich",
+      "start": 42.28,
+      "duration": 4.56
+    },
+    {
+      "text": "dann z.B. Temperatur oder auch ähm",
+      "start": 43.92,
+      "duration": 5.36
+    },
+    {
+      "text": "Luxwert entsprechend erfassen kann. Und",
+      "start": 46.84,
+      "duration": 3.92
+    },
+    {
+      "text": "dieses ganze System läuft über diese",
+      "start": 49.28,
+      "duration": 3.16
+    },
+    {
+      "text": "kleine Basestation. Und wir werden uns",
+      "start": 50.76,
+      "duration": 2.68
+    },
+    {
+      "text": "jetzt mal in diesem Video ein bisschen",
+      "start": 52.44,
+      "duration": 2.88
+    },
+    {
+      "text": "näher anschauen, welche Möglichkeiten",
+      "start": 53.44,
+      "duration": 3.32
+    },
+    {
+      "text": "habe ich damit, wie bringe ich das Ganze",
+      "start": 55.32,
+      "duration": 3.28
+    },
+    {
+      "text": "an den Start und was gibt's da überhaupt",
+      "start": 56.76,
+      "duration": 3.319
+    },
+    {
+      "text": "im Portfolio von Superlink? Also, ich",
+      "start": 58.6,
+      "duration": 3.4
+    },
+    {
+      "text": "würde sagen, los geht's. Bevor wir uns",
+      "start": 60.079,
+      "duration": 3.561
+    },
+    {
+      "text": "die Superlink Hardware ein bisschen",
+      "start": 62.0,
+      "duration": 2.92
+    },
+    {
+      "text": "näher im Detail anschauen, ihr seht ja",
+      "start": 63.64,
+      "duration": 2.68
+    },
+    {
+      "text": "schon hier im Hintergrund habe ich das",
+      "start": 64.92,
+      "duration": 2.839
+    },
+    {
+      "text": "sowit schon alles vorbereitet. Schauen",
+      "start": 66.32,
+      "duration": 3.04
+    },
+    {
+      "text": "wir uns zunächst einmal an, wie sieht",
+      "start": 67.759,
+      "duration": 3.601
+    },
+    {
+      "text": "sieht denn überhaupt das Portfolio von",
+      "start": 69.36,
+      "duration": 4.119
+    },
+    {
+      "text": "Unify Superlink aus? Dazu habe ich euch",
+      "start": 71.36,
+      "duration": 4.0
+    },
+    {
+      "text": "wieder eine Folie vorbereitet, wo ihr so",
+      "start": 73.479,
+      "duration": 3.481
+    },
+    {
+      "text": "ein bisschen mal euren Überblick gebe,",
+      "start": 75.36,
+      "duration": 3.24
+    },
+    {
+      "text": "was gibt es denn überhaupt? Zunächst",
+      "start": 76.96,
+      "duration": 3.4
+    },
+    {
+      "text": "einmal haben wir hier Superlink. So",
+      "start": 78.6,
+      "duration": 3.92
+    },
+    {
+      "text": "heißt dieses dieses Gateway oder diese",
+      "start": 80.36,
+      "duration": 3.64
+    },
+    {
+      "text": "Base Station, wie ich sie immer schön",
+      "start": 82.52,
+      "duration": 3.32
+    },
+    {
+      "text": "nenne. Äh da ist quasi eine Antenne",
+      "start": 84.0,
+      "duration": 3.04
+    },
+    {
+      "text": "drin. Die werden wir uns gleich noch mal",
+      "start": 85.84,
+      "duration": 2.88
+    },
+    {
+      "text": "ein bisschen näher hier im Studio",
+      "start": 87.04,
+      "duration": 2.88
+    },
+    {
+      "text": "bisschen anschauen, was es da für",
+      "start": 88.72,
+      "duration": 1.92
+    },
+    {
+      "text": "Möglichkeiten gibt,",
+      "start": 89.92,
+      "duration": 3.0
+    },
+    {
+      "text": "Anschlussmöglichkeiten etc. Ähm, dann",
+      "start": 90.64,
+      "duration": 4.4
+    },
+    {
+      "text": "gibt's als nächstes den Umgebungssensor.",
+      "start": 92.92,
+      "duration": 4.0
+    },
+    {
+      "text": "Das heißt, das ist ein Sensor, mit dem",
+      "start": 95.04,
+      "duration": 4.359
+    },
+    {
+      "text": "ich z.B. Luxwerte erfassen kann, also",
+      "start": 96.92,
+      "duration": 5.08
+    },
+    {
+      "text": "wie hell es ist, Luftfeuchtigkeit in",
+      "start": 99.399,
+      "duration": 5.04
+    },
+    {
+      "text": "einem Raum oder auch z.B. Wasser, wenn",
+      "start": 102.0,
+      "duration": 4.64
+    },
+    {
+      "text": "irgendwie Wasserschaden steht, dann geht",
+      "start": 104.439,
+      "duration": 4.121
+    },
+    {
+      "text": "dieser Sensor auch sofort an oder auch",
+      "start": 106.64,
+      "duration": 4.2
+    },
+    {
+      "text": "z.B. Temperatur. Ähm, auch den habe ich",
+      "start": 108.56,
+      "duration": 3.76
+    },
+    {
+      "text": "hier am Start, s dass uns den auch noch",
+      "start": 110.84,
+      "duration": 3.559
+    },
+    {
+      "text": "mal mal direkt Unify anschauen können",
+      "start": 112.32,
+      "duration": 3.839
+    },
+    {
+      "text": "und wie das Ganze dann auch entsprechend",
+      "start": 114.399,
+      "duration": 2.841
+    },
+    {
+      "text": "konfiguriert ist und welche",
+      "start": 116.159,
+      "duration": 2.801
+    },
+    {
+      "text": "Möglichkeiten es da gibt. Dann haben wir",
+      "start": 117.24,
+      "duration": 3.72
+    },
+    {
+      "text": "noch als drittes den Glasbruchsensor,",
+      "start": 118.96,
+      "duration": 3.56
+    },
+    {
+      "text": "wie der Name schon sagt, der",
+      "start": 120.96,
+      "duration": 3.32
+    },
+    {
+      "text": "registriert, wenn hier irgendwas",
+      "start": 122.52,
+      "duration": 4.199
+    },
+    {
+      "text": "gebrochen ist. Und dann gibt er das",
+      "start": 124.28,
+      "duration": 5.119
+    },
+    {
+      "text": "natürlich auch direkt an das Gateway, an",
+      "start": 126.719,
+      "duration": 4.6
+    },
+    {
+      "text": "den Superlink weiter. Dann haben wir",
+      "start": 129.399,
+      "duration": 3.961
+    },
+    {
+      "text": "hier noch Türkontakte, auch klar, denke",
+      "start": 131.319,
+      "duration": 3.841
+    },
+    {
+      "text": "ich, meldet, ob die Tür offen oder",
+      "start": 133.36,
+      "duration": 3.76
+    },
+    {
+      "text": "geschlossen ist. Dann gibt's hier noch",
+      "start": 135.16,
+      "duration": 4.64
+    },
+    {
+      "text": "sehr cool eine Sirene mit POE. Ähm, die",
+      "start": 137.12,
+      "duration": 5.08
+    },
+    {
+      "text": "hat 110 dB Lautstärke, ist ein LED-Ring",
+      "start": 139.8,
+      "duration": 5.36
+    },
+    {
+      "text": "außenrum und IP56 zertifiziert. Das",
+      "start": 142.2,
+      "duration": 4.88
+    },
+    {
+      "text": "heißt, man kann die auch im Außenbereich",
+      "start": 145.16,
+      "duration": 3.92
+    },
+    {
+      "text": "entsprechend einsetzen. Wem das noch zu",
+      "start": 147.08,
+      "duration": 3.2
+    },
+    {
+      "text": "wenig ist und wer vielleicht auch noch",
+      "start": 149.08,
+      "duration": 3.879
+    },
+    {
+      "text": "mal neben normalen Warnsignal vielleicht",
+      "start": 150.28,
+      "duration": 4.0
+    },
+    {
+      "text": "auch noch mal Lautsprecher durchsagen",
+      "start": 152.959,
+      "duration": 3.401
+    },
+    {
+      "text": "oder gewisse Töne abspielen möchte, da",
+      "start": 154.28,
+      "duration": 3.72
+    },
+    {
+      "text": "gibt's dann noch das AI Horn",
+      "start": 156.36,
+      "duration": 3.04
+    },
+    {
+      "text": "Lautsprecher. Ich weiß nicht, warum man",
+      "start": 158.0,
+      "duration": 3.12
+    },
+    {
+      "text": "das Ding AI Horn nennt, weil es einfach",
+      "start": 159.4,
+      "duration": 3.919
+    },
+    {
+      "text": "nur ein ganz normaler Außenlautsprecher",
+      "start": 161.12,
+      "duration": 5.16
+    },
+    {
+      "text": "ist, der 120 dB Lautstärke kann. IP66",
+      "start": 163.319,
+      "duration": 4.721
+    },
+    {
+      "text": "zerifiziert ist und man [musik] kennt",
+      "start": 166.28,
+      "duration": 3.72
+    },
+    {
+      "text": "sie ja von den diversen, keine Ahnung,",
+      "start": 168.04,
+      "duration": 4.0
+    },
+    {
+      "text": "Bahnhöfen oder wo immer auch so Sachen",
+      "start": 170.0,
+      "duration": 3.8
+    },
+    {
+      "text": "hängen, ähm kann man das letztendlich",
+      "start": 172.04,
+      "duration": 3.32
+    },
+    {
+      "text": "auch [musik] mitbekommen. Ich verstehe",
+      "start": 173.8,
+      "duration": 3.48
+    },
+    {
+      "text": "nicht, wie gesagt, was daran jetzt AI",
+      "start": 175.36,
+      "duration": 3.12
+    },
+    {
+      "text": "ist, aber ich glaube, es ist einfach nur",
+      "start": 177.28,
+      "duration": 2.92
+    },
+    {
+      "text": "cool, da mal AI vorzuschreiben. Als",
+      "start": 178.48,
+      "duration": 2.92
+    },
+    {
+      "text": "letztes haben wir hier noch den",
+      "start": 180.2,
+      "duration": 3.08
+    },
+    {
+      "text": "Bewegungssensor. Da [musik] kann ich",
+      "start": 181.4,
+      "duration": 3.199
+    },
+    {
+      "text": "dann entsprechende Bewegungen",
+      "start": 183.28,
+      "duration": 3.319
+    },
+    {
+      "text": "registrieren. Und wie gesagt, das läuft",
+      "start": 184.599,
+      "duration": 5.121
+    },
+    {
+      "text": "alles über dieses Unify Superlink.",
+      "start": 186.599,
+      "duration": 4.841
+    },
+    {
+      "text": "Jetzt fragt ihr euch sicher, okay, wie",
+      "start": 189.72,
+      "duration": 3.36
+    },
+    {
+      "text": "funktioniert das Ganze denn jetzt",
+      "start": 191.44,
+      "duration": 2.96
+    },
+    {
+      "text": "überhaupt? Wie stellt man jetzt hier",
+      "start": 193.08,
+      "duration": 2.6
+    },
+    {
+      "text": "eine Verbindung her? Weil das sind ja",
+      "start": 194.4,
+      "duration": 3.64
+    },
+    {
+      "text": "alles Sensoren, die bis auf die Sirenen",
+      "start": 195.68,
+      "duration": 4.76
+    },
+    {
+      "text": "komplett drahtlos funktionieren und da",
+      "start": 198.04,
+      "duration": 4.32
+    },
+    {
+      "text": "ist es so, dass wir wie gesagt dieses",
+      "start": 200.44,
+      "duration": 5.04
+    },
+    {
+      "text": "Superlink Gateway dann haben, was man",
+      "start": 202.36,
+      "duration": 5.68
+    },
+    {
+      "text": "über POE an ein normales Unify Gateway",
+      "start": 205.48,
+      "duration": 4.56
+    },
+    {
+      "text": "anschließt und es ist so, dass hier",
+      "start": 208.04,
+      "duration": 4.919
+    },
+    {
+      "text": "Bluetooth 5.2 verbaut ist für kurze",
+      "start": 210.04,
+      "duration": 4.88
+    },
+    {
+      "text": "Distanzen. Also es gibt auch noch neben",
+      "start": 212.959,
+      "duration": 4.36
+    },
+    {
+      "text": "den Superlink Sensoren auch noch weitere",
+      "start": 214.92,
+      "duration": 4.84
+    },
+    {
+      "text": "Sensoren, die dann auf Bluetooth 5.2 Z",
+      "start": 217.319,
+      "duration": 5.041
+    },
+    {
+      "text": "laufen für kurze Distanzen und halt wie",
+      "start": 219.76,
+      "duration": 4.96
+    },
+    {
+      "text": "gesagt dieses Ultra Long Range",
+      "start": 222.36,
+      "duration": 5.0
+    },
+    {
+      "text": "Connectivity von Superlink, das geht bis",
+      "start": 224.72,
+      "duration": 6.28
+    },
+    {
+      "text": "zu 2 km, was extrem ist und pro",
+      "start": 227.36,
+      "duration": 6.4
+    },
+    {
+      "text": "Superlink Basation kann ich bis zu 96",
+      "start": 231.0,
+      "duration": 4.84
+    },
+    {
+      "text": "Sensoren einbauen. Ich sehe das ganz",
+      "start": 233.76,
+      "duration": 3.88
+    },
+    {
+      "text": "klar auch für ein Einwendungsfall. Wenn",
+      "start": 235.84,
+      "duration": 3.52
+    },
+    {
+      "text": "man z.B. eine große Halle hat, wie man",
+      "start": 237.64,
+      "duration": 3.239
+    },
+    {
+      "text": "abdecken möchte, dann ist das natürlich",
+      "start": 239.36,
+      "duration": 3.879
+    },
+    {
+      "text": "eine solide Sache. Ähm und es ist so,",
+      "start": 240.879,
+      "duration": 7.961
+    },
+    {
+      "text": "dass Ganze auf 806 65,1 bis 869,5",
+      "start": 243.239,
+      "duration": 9.0
+    },
+    {
+      "text": "MHz läuft. Äh für die techvierten Leute",
+      "start": 248.84,
+      "duration": 5.759
+    },
+    {
+      "text": "unter euch, das ist das, was auf dem",
+      "start": 252.239,
+      "duration": 4.801
+    },
+    {
+      "text": "Band, wo auch Lora entsprechend funkt.",
+      "start": 254.599,
+      "duration": 5.081
+    },
+    {
+      "text": "Das ist ein Funkprotokoll, was gerade",
+      "start": 257.04,
+      "duration": 5.4
+    },
+    {
+      "text": "für längere Distanzen gut geeignet ist,",
+      "start": 259.68,
+      "duration": 4.16
+    },
+    {
+      "text": "aber [musik] es kann nicht so viele",
+      "start": 262.44,
+      "duration": 3.24
+    },
+    {
+      "text": "Daten übertragen. Das heißt, hier kann",
+      "start": 263.84,
+      "duration": 4.24
+    },
+    {
+      "text": "ich z.B. will diese perfekten Daten von",
+      "start": 265.68,
+      "duration": 4.16
+    },
+    {
+      "text": "den Sensoren auswerten, ob die Tür auf",
+      "start": 268.08,
+      "duration": 3.093
+    },
+    {
+      "text": "ist, ob die Tür zu ist.",
+      "start": 269.84,
+      "duration": 1.359
+    },
+    {
+      "text": "[musik]",
+      "start": 271.173,
+      "duration": 1.627
+    },
+    {
+      "text": "Ähm und das kann ich natürlich mit",
+      "start": 271.199,
+      "duration": 4.041
+    },
+    {
+      "text": "dieser Lora Frequenz nutzen. Es ist",
+      "start": 272.8,
+      "duration": 4.399
+    },
+    {
+      "text": "aber, wie gesagt nicht Lora, sondern",
+      "start": 275.24,
+      "duration": 3.72
+    },
+    {
+      "text": "Unify macht hier sein eigenes Süppchen",
+      "start": 277.199,
+      "duration": 3.0
+    },
+    {
+      "text": "und sagt: \"Okay, wir wollen uns hier",
+      "start": 278.96,
+      "duration": 3.2
+    },
+    {
+      "text": "abschotten, nutzen aber letztendlich",
+      "start": 280.199,
+      "duration": 3.761
+    },
+    {
+      "text": "dieses Frequenzspektrum",
+      "start": 282.16,
+      "duration": 3.84
+    },
+    {
+      "text": "in der EU.\" In USA ist natürlich eine",
+      "start": 283.96,
+      "duration": 3.88
+    },
+    {
+      "text": "andere Frequenz, aber damit ihr das",
+      "start": 286.0,
+      "duration": 3.4
+    },
+    {
+      "text": "schon mal gehört und gesehen habt, wie",
+      "start": 287.84,
+      "duration": 3.199
+    },
+    {
+      "text": "das ganze hier mit [musik] Unify",
+      "start": 289.4,
+      "duration": 3.519
+    },
+    {
+      "text": "Superlink funktioniert. Hier vor mir auf",
+      "start": 291.039,
+      "duration": 4.081
+    },
+    {
+      "text": "dem Tisch seht ihr jetzt das Portfolio",
+      "start": 292.919,
+      "duration": 4.201
+    },
+    {
+      "text": "zum Unify Superlink. Ich habe hier drei",
+      "start": 295.12,
+      "duration": 3.96
+    },
+    {
+      "text": "Produkte vom Superlink, die ich euch in",
+      "start": 297.12,
+      "duration": 3.799
+    },
+    {
+      "text": "diesem Video mal vorstellen möchte.",
+      "start": 299.08,
+      "duration": 3.2
+    },
+    {
+      "text": "Zunächst einmal starten wir mit dem",
+      "start": 300.919,
+      "duration": 2.881
+    },
+    {
+      "text": "Lieferumfang, damit ihr so ein bisschen",
+      "start": 302.28,
+      "duration": 3.919
+    },
+    {
+      "text": "wisst, was ist bei dem jeweiligen Gerät",
+      "start": 303.8,
+      "duration": 4.36
+    },
+    {
+      "text": "mit dabei. Grundsätzlich, um Superlink",
+      "start": 306.199,
+      "duration": 3.361
+    },
+    {
+      "text": "nutzen zu können, braucht ihr diese",
+      "start": 308.16,
+      "duration": 3.2
+    },
+    {
+      "text": "Superlink Basestation, wie ich sie schön",
+      "start": 309.56,
+      "duration": 3.96
+    },
+    {
+      "text": "nenne. Die ist klein kompakt handlich.",
+      "start": 311.36,
+      "duration": 4.16
+    },
+    {
+      "text": "Ähm und da ist auch da sind dann hier so",
+      "start": 313.52,
+      "duration": 3.56
+    },
+    {
+      "text": "Halterungen dabei. Das heißt, ich kann",
+      "start": 315.52,
+      "duration": 3.08
+    },
+    {
+      "text": "diese Halterung ganz einfach hier auf",
+      "start": 317.08,
+      "duration": 3.6
+    },
+    {
+      "text": "der Rückseite äh reinschieben, sodass",
+      "start": 318.6,
+      "duration": 3.719
+    },
+    {
+      "text": "ich das Ganze dann auch da installieren",
+      "start": 320.68,
+      "duration": 3.68
+    },
+    {
+      "text": "möchte oder kann, wo ich es möchte. Äh",
+      "start": 322.319,
+      "duration": 3.241
+    },
+    {
+      "text": "das coole hierbei ist, es gibt auch noch",
+      "start": 324.36,
+      "duration": 2.48
+    },
+    {
+      "text": "eine zweite Halterung, die sieht dann",
+      "start": 325.56,
+      "duration": 3.12
+    },
+    {
+      "text": "hier aus wie diese hier. Äh die kann ich",
+      "start": 326.84,
+      "duration": 3.84
+    },
+    {
+      "text": "dann z.B. für eine Hutschiene nutzen und",
+      "start": 328.68,
+      "duration": 3.56
+    },
+    {
+      "text": "das da auch im Schaltschrank oder im",
+      "start": 330.68,
+      "duration": 2.799
+    },
+    {
+      "text": "Verteilerschrank entsprechend",
+      "start": 332.24,
+      "duration": 2.92
+    },
+    {
+      "text": "platzieren, wo ich das haben möchte.",
+      "start": 333.479,
+      "duration": 3.081
+    },
+    {
+      "text": "Dann noch hier so eine ganz kleine",
+      "start": 335.16,
+      "duration": 3.159
+    },
+    {
+      "text": "Wasserwaage und natürlich entsprechende",
+      "start": 336.56,
+      "duration": 3.28
+    },
+    {
+      "text": "Schrauben. Hier auf der rechten Seite",
+      "start": 338.319,
+      "duration": 2.761
+    },
+    {
+      "text": "haben wir dann unseren kleinen",
+      "start": 339.84,
+      "duration": 3.12
+    },
+    {
+      "text": "Environmental Sensor. Der ist komplett",
+      "start": 341.08,
+      "duration": 4.44
+    },
+    {
+      "text": "kabellos, läuft über Batterie. Ähm und",
+      "start": 342.96,
+      "duration": 4.04
+    },
+    {
+      "text": "den kann ich überall platzieren, wo ich",
+      "start": 345.52,
+      "duration": 3.16
+    },
+    {
+      "text": "das möchte. Auch da ist im Lieferumfang",
+      "start": 347.0,
+      "duration": 3.72
+    },
+    {
+      "text": "Schrauben dabei und hier so eine kleine",
+      "start": 348.68,
+      "duration": 3.519
+    },
+    {
+      "text": "Metallplatte. Das heißt, ich kann diese",
+      "start": 350.72,
+      "duration": 3.08
+    },
+    {
+      "text": "Metallplatte irgendwo an der Wand",
+      "start": 352.199,
+      "duration": 2.801
+    },
+    {
+      "text": "schrauben, an der Wand tackern und dann",
+      "start": 353.8,
+      "duration": 2.519
+    },
+    {
+      "text": "einfach magnetisch diesen",
+      "start": 355.0,
+      "duration": 3.08
+    },
+    {
+      "text": "Umgebungssensor da dran tackern. Und",
+      "start": 356.319,
+      "duration": 3.641
+    },
+    {
+      "text": "wenn ich z.B. den wechseln will oder",
+      "start": 358.08,
+      "duration": 3.52
+    },
+    {
+      "text": "auch da eine Batterie wechseln möchte,",
+      "start": 359.96,
+      "duration": 3.32
+    },
+    {
+      "text": "kann ich das dann ganz einfach jederzeit",
+      "start": 361.6,
+      "duration": 3.28
+    },
+    {
+      "text": "tun. Dann hier auf der linken Seite",
+      "start": 363.28,
+      "duration": 3.52
+    },
+    {
+      "text": "haben wir noch einmal die Sirene, die",
+      "start": 364.88,
+      "duration": 4.159
+    },
+    {
+      "text": "läuft über POE und auch hier sind einige",
+      "start": 366.8,
+      "duration": 4.56
+    },
+    {
+      "text": "Zubehörteile dabei im Lieferumfang. Wir",
+      "start": 369.039,
+      "duration": 4.241
+    },
+    {
+      "text": "können das Ganze hier auch noch mal mit",
+      "start": 371.36,
+      "duration": 3.119
+    },
+    {
+      "text": "dem Kabel so ein bisschen",
+      "start": 373.28,
+      "duration": 3.68
+    },
+    {
+      "text": "Wetterschutzmäßig aufrüsten. Wir haben",
+      "start": 374.479,
+      "duration": 4.081
+    },
+    {
+      "text": "hier eine kleine Platte dabei, wo ich",
+      "start": 376.96,
+      "duration": 4.12
+    },
+    {
+      "text": "dann diese Grundplatte hier auch einfach",
+      "start": 378.56,
+      "duration": 4.199
+    },
+    {
+      "text": "an der Zwischendecke fest montieren",
+      "start": 381.08,
+      "duration": 3.64
+    },
+    {
+      "text": "kann. Schrauben sind dabei, Wasserwage",
+      "start": 382.759,
+      "duration": 3.401
+    },
+    {
+      "text": "ist damit dabei. Also wisst ihr",
+      "start": 384.72,
+      "duration": 2.72
+    },
+    {
+      "text": "eigentlich so ein bisschen, was ist",
+      "start": 386.16,
+      "duration": 2.8
+    },
+    {
+      "text": "jetzt so im Lieferumfang enthalten? Und",
+      "start": 387.44,
+      "duration": 2.52
+    },
+    {
+      "text": "ich würde sagen, wir schauen uns jetzt",
+      "start": 388.96,
+      "duration": 2.48
+    },
+    {
+      "text": "mal diese drei Geräte ein bisschen näher",
+      "start": 389.96,
+      "duration": 3.84
+    },
+    {
+      "text": "im Detail an. Starten wir zunächst mit",
+      "start": 391.44,
+      "duration": 4.12
+    },
+    {
+      "text": "der Superlink Base Station. Wir haben",
+      "start": 393.8,
+      "duration": 3.2
+    },
+    {
+      "text": "hier an der Oberseite, wie man sieht,",
+      "start": 395.56,
+      "duration": 3.52
+    },
+    {
+      "text": "eine große Antenne, über die dann",
+      "start": 397.0,
+      "duration": 3.919
+    },
+    {
+      "text": "letztendlich die Funkverwendung",
+      "start": 399.08,
+      "duration": 3.519
+    },
+    {
+      "text": "hergestellt wird. Hier auf der",
+      "start": 400.919,
+      "duration": 3.081
+    },
+    {
+      "text": "Vorderseite haben wir noch eine kleine",
+      "start": 402.599,
+      "duration": 3.32
+    },
+    {
+      "text": "LED, die dann immer den Status anzeigt.",
+      "start": 404.0,
+      "duration": 3.52
+    },
+    {
+      "text": "Kann man auch natürlich jederzeit gerne",
+      "start": 405.919,
+      "duration": 3.521
+    },
+    {
+      "text": "ausstellen. Und auf der Unterseite",
+      "start": 407.52,
+      "duration": 3.28
+    },
+    {
+      "text": "befinden sich eigentlich die üblichen",
+      "start": 409.44,
+      "duration": 2.72
+    },
+    {
+      "text": "Anschlussmöglichkeiten zu einen. Haben",
+      "start": 410.8,
+      "duration": 3.119
+    },
+    {
+      "text": "wir hier auf der linken Seite einmal",
+      "start": 412.16,
+      "duration": 3.319
+    },
+    {
+      "text": "einen kleinen Knopf, mit dem man den",
+      "start": 413.919,
+      "duration": 3.68
+    },
+    {
+      "text": "Superlink dann resetten kann. Dann hier",
+      "start": 415.479,
+      "duration": 4.601
+    },
+    {
+      "text": "in der Mitte PO in. Damit kann ich dann",
+      "start": 417.599,
+      "duration": 4.16
+    },
+    {
+      "text": "diesen Superlink auch mit meinem Switch",
+      "start": 420.08,
+      "duration": 3.64
+    },
+    {
+      "text": "oder mit meinem Unify Gateway verbinden.",
+      "start": 421.759,
+      "duration": 4.361
+    },
+    {
+      "text": "Oder ich kann auch hier über USB-C eine",
+      "start": 423.72,
+      "duration": 3.759
+    },
+    {
+      "text": "Stromversorgung herstellen, wenn ich",
+      "start": 426.12,
+      "duration": 3.72
+    },
+    {
+      "text": "jetzt kein POE Switch habe. Das sind",
+      "start": 427.479,
+      "duration": 3.601
+    },
+    {
+      "text": "eigentlich so die Möglichkeiten, die man",
+      "start": 429.84,
+      "duration": 2.68
+    },
+    {
+      "text": "hier beim Superlink hat. Und auf der",
+      "start": 431.08,
+      "duration": 2.6
+    },
+    {
+      "text": "Rückseite haben wir ja hier, wie gesagt,",
+      "start": 432.52,
+      "duration": 2.2
+    },
+    {
+      "text": "hatte ich euch ja gerade schon gezeigt,",
+      "start": 433.68,
+      "duration": 3.079
+    },
+    {
+      "text": "so eine Halterung, wo ich dann diese",
+      "start": 434.72,
+      "duration": 3.84
+    },
+    {
+      "text": "diesen Superlink irgendwo platzieren",
+      "start": 436.759,
+      "duration": 3.601
+    },
+    {
+      "text": "kann. So, weiter geht es mit dem",
+      "start": 438.56,
+      "duration": 2.8
+    },
+    {
+      "text": "nächsten. Wir haben hier den",
+      "start": 440.36,
+      "duration": 3.08
+    },
+    {
+      "text": "Umgebungssensor, der ist klein kompakt",
+      "start": 441.36,
+      "duration": 3.48
+    },
+    {
+      "text": "handlich. Hier auf der Vorderseite haben",
+      "start": 443.44,
+      "duration": 3.479
+    },
+    {
+      "text": "wir jeweils einen Knopf, über die ich",
+      "start": 444.84,
+      "duration": 3.84
+    },
+    {
+      "text": "Funktion abrufen kann. Hier an der",
+      "start": 446.919,
+      "duration": 3.801
+    },
+    {
+      "text": "Unterseite sind ist dann der",
+      "start": 448.68,
+      "duration": 3.919
+    },
+    {
+      "text": "Lichtsensor, so dass ich dann hier auch",
+      "start": 450.72,
+      "duration": 4.199
+    },
+    {
+      "text": "die Deluxwerte bekomme. Und hier oben",
+      "start": 452.599,
+      "duration": 4.6
+    },
+    {
+      "text": "diese zwei kleinen Punkte sind jeweils",
+      "start": 454.919,
+      "duration": 4.84
+    },
+    {
+      "text": "die Water League Sensoren. Das heißt",
+      "start": 457.199,
+      "duration": 4.12
+    },
+    {
+      "text": "darüber, wenn die mit Wasser in",
+      "start": 459.759,
+      "duration": 3.481
+    },
+    {
+      "text": "Berührung kommen, dann schließt hier der",
+      "start": 461.319,
+      "duration": 4.201
+    },
+    {
+      "text": "Kontakt und ist man bekommt dann die",
+      "start": 463.24,
+      "duration": 3.919
+    },
+    {
+      "text": "Auslösung. Das gleiche ist hier auf der",
+      "start": 465.52,
+      "duration": 3.399
+    },
+    {
+      "text": "Rückseite. Da gibt's hier auch rechts",
+      "start": 467.159,
+      "duration": 3.961
+    },
+    {
+      "text": "und links so zwei kleine Punkte, sage",
+      "start": 468.919,
+      "duration": 3.72
+    },
+    {
+      "text": "ich mal so. Da habe ich dann auch dann",
+      "start": 471.12,
+      "duration": 3.039
+    },
+    {
+      "text": "die Möglichkeit, das Ganze hier",
+      "start": 472.639,
+      "duration": 3.441
+    },
+    {
+      "text": "einzustellen. Wenn dann dieser Sensor im",
+      "start": 474.159,
+      "duration": 3.48
+    },
+    {
+      "text": "Wasser steht, dann meldet der sofort,",
+      "start": 476.08,
+      "duration": 3.119
+    },
+    {
+      "text": "hier ist irgendwie ein Wasserl, bitte",
+      "start": 477.639,
+      "duration": 2.96
+    },
+    {
+      "text": "mal nachschauen. Und hier unten haben",
+      "start": 479.199,
+      "duration": 3.12
+    },
+    {
+      "text": "wir noch einen ganz kleinen Reset Knopf,",
+      "start": 480.599,
+      "duration": 3.44
+    },
+    {
+      "text": "sodass ich auch diesen äh diesen",
+      "start": 482.319,
+      "duration": 3.041
+    },
+    {
+      "text": "Environmental Sensor dann auch",
+      "start": 484.039,
+      "duration": 3.28
+    },
+    {
+      "text": "zurücksetzen kann. Und was auch cool",
+      "start": 485.36,
+      "duration": 3.399
+    },
+    {
+      "text": "ist, man kann hier auf der Unterseite,",
+      "start": 487.319,
+      "duration": 2.641
+    },
+    {
+      "text": "wenn ich hier diesen kleinen Pinuric mal",
+      "start": 488.759,
+      "duration": 4.361
+    },
+    {
+      "text": "rausnehme, auch über eine 3,5 Klinke",
+      "start": 489.96,
+      "duration": 5.799
+    },
+    {
+      "text": "einen externen Wassersensor anschließen.",
+      "start": 493.12,
+      "duration": 3.68
+    },
+    {
+      "text": "Das heißt, wenn ich hier [musik] ein",
+      "start": 495.759,
+      "duration": 3.201
+    },
+    {
+      "text": "externes Gerät habe, was irgendwie auch",
+      "start": 496.8,
+      "duration": 4.679
+    },
+    {
+      "text": "den Wassermöglichkeit liefert, kann ich",
+      "start": 498.96,
+      "duration": 4.0
+    },
+    {
+      "text": "das hier drüber auch machen und dann",
+      "start": 501.479,
+      "duration": 3.16
+    },
+    {
+      "text": "läuft das eigentlich soweit. Das ist",
+      "start": 502.96,
+      "duration": 3.239
+    },
+    {
+      "text": "soweit der Umgebungssensor.",
+      "start": 504.639,
+      "duration": 2.881
+    },
+    {
+      "text": "Kleinkompaktantlich, ihr seht ja",
+      "start": 506.199,
+      "duration": 3.68
+    },
+    {
+      "text": "wirklich super leicht auch zu",
+      "start": 507.52,
+      "duration": 4.04
+    },
+    {
+      "text": "installieren. Und abschließend haben wir",
+      "start": 509.879,
+      "duration": 4.84
+    },
+    {
+      "text": "noch hier die große Sirene. Die läuft",
+      "start": 511.56,
+      "duration": 5.08
+    },
+    {
+      "text": "natürlich auch über POE, weil das ja",
+      "start": 514.719,
+      "duration": 4.2
+    },
+    {
+      "text": "auch ja schon ein bisschen Power hat.",
+      "start": 516.64,
+      "duration": 3.68
+    },
+    {
+      "text": "Wir haben hier einmal auf der Rückseite",
+      "start": 518.919,
+      "duration": 3.401
+    },
+    {
+      "text": "die Möglichkeit, das Ganze dann über POE",
+      "start": 520.32,
+      "duration": 3.88
+    },
+    {
+      "text": "anzuschließen. Es gibt hier oben links",
+      "start": 522.32,
+      "duration": 4.32
+    },
+    {
+      "text": "einen kleinen Reset Button und ich kann",
+      "start": 524.2,
+      "duration": 4.36
+    },
+    {
+      "text": "das Kabel hier rausführen. Je nachdem,",
+      "start": 526.64,
+      "duration": 3.319
+    },
+    {
+      "text": "ob ich es unten oder oben rausführen",
+      "start": 528.56,
+      "duration": 2.92
+    },
+    {
+      "text": "möchte, kann ich das natürlich so",
+      "start": 529.959,
+      "duration": 3.281
+    },
+    {
+      "text": "einstellen, wie ich das haben möchte und",
+      "start": 531.48,
+      "duration": 2.76
+    },
+    {
+      "text": "kann das dann letztendlich im",
+      "start": 533.24,
+      "duration": 2.719
+    },
+    {
+      "text": "Außenbereich platzieren oder auch",
+      "start": 534.24,
+      "duration": 3.719
+    },
+    {
+      "text": "vielleicht außen an der Halle äh oder",
+      "start": 535.959,
+      "duration": 3.601
+    },
+    {
+      "text": "halt auch Indoor, je nachdem, wie ich",
+      "start": 537.959,
+      "duration": 3.921
+    },
+    {
+      "text": "das [musik] Ganze einsetzen möchte. So",
+      "start": 539.56,
+      "duration": 3.719
+    },
+    {
+      "text": "viiel zur Theorie. Kommen wir jetzt zur",
+      "start": 541.88,
+      "duration": 3.12
+    },
+    {
+      "text": "Praxis und wir schließen jetzt die",
+      "start": 543.279,
+      "duration": 3.641
+    },
+    {
+      "text": "Superlink Geräte einmal an diesen Switch",
+      "start": 545.0,
+      "duration": 3.6
+    },
+    {
+      "text": "an. Und hier oben seht ihr hier auch das",
+      "start": 546.92,
+      "duration": 2.919
+    },
+    {
+      "text": "Gateway Max, was ich jetzt als",
+      "start": 548.6,
+      "duration": 3.2
+    },
+    {
+      "text": "Testumgebung habe, um euch hier alles",
+      "start": 549.839,
+      "duration": 3.56
+    },
+    {
+      "text": "zeigen zu können. Den Switch habe ich",
+      "start": 551.8,
+      "duration": 2.92
+    },
+    {
+      "text": "übrigens auch schon mal ein Video",
+      "start": 553.399,
+      "duration": 3.041
+    },
+    {
+      "text": "getestet. Falls euch der interessiert,",
+      "start": 554.72,
+      "duration": 4.0
+    },
+    {
+      "text": "gibt's auch ein ausführliches Reviewv,",
+      "start": 556.44,
+      "duration": 3.44
+    },
+    {
+      "text": "aber wir schließen das Ganze jetzt",
+      "start": 558.72,
+      "duration": 2.2
+    },
+    {
+      "text": "einfach mal an. Dazu braucht man",
+      "start": 559.88,
+      "duration": 2.639
+    },
+    {
+      "text": "natürlich noch Netzwerkkabel. Wir haben",
+      "start": 560.92,
+      "duration": 2.8
+    },
+    {
+      "text": "hier einmal den Superlink, den würde ich",
+      "start": 562.519,
+      "duration": 2.601
+    },
+    {
+      "text": "als erstes anschließen. Einfach hier",
+      "start": 563.72,
+      "duration": 4.08
+    },
+    {
+      "text": "unten in den POE Port reinstecken, dann",
+      "start": 565.12,
+      "duration": 5.44
+    },
+    {
+      "text": "am Poe Port M Switch einstecken. So,",
+      "start": 567.8,
+      "duration": 4.039
+    },
+    {
+      "text": "dann ist das Ganze angeschlossen und",
+      "start": 570.56,
+      "duration": 2.8
+    },
+    {
+      "text": "dann sehen wir hier fährt er auch gleich",
+      "start": 571.839,
+      "duration": 2.921
+    },
+    {
+      "text": "schon hoch und hier müsste dann gleich",
+      "start": 573.36,
+      "duration": 3.039
+    },
+    {
+      "text": "genau die LED leuchten, so dass wir",
+      "start": 574.76,
+      "duration": 3.12
+    },
+    {
+      "text": "wissen, okay, der funktioniert schon",
+      "start": 576.399,
+      "duration": 3.88
+    },
+    {
+      "text": "mal, der wird angeschlossen. Und als",
+      "start": 577.88,
+      "duration": 4.48
+    },
+    {
+      "text": "nächstes machen wir noch hier die Sirene",
+      "start": 580.279,
+      "duration": 3.721
+    },
+    {
+      "text": "einmal an Start. Da ist auch cool, dass",
+      "start": 582.36,
+      "duration": 3.36
+    },
+    {
+      "text": "man hier auf der Unterseite diesen Fort",
+      "start": 584.0,
+      "duration": 2.88
+    },
+    {
+      "text": "so ein bisschen nach oben machen kann",
+      "start": 585.72,
+      "duration": 2.679
+    },
+    {
+      "text": "und da auch entsprechend dann hier das",
+      "start": 586.88,
+      "duration": 3.72
+    },
+    {
+      "text": "Netzwerkkabel reinstecken kann und das",
+      "start": 588.399,
+      "duration": 4.361
+    },
+    {
+      "text": "Ganze dann auch hier an den Switch",
+      "start": 590.6,
+      "duration": 3.76
+    },
+    {
+      "text": "anschließen kann. So, dann ist das Ganze",
+      "start": 592.76,
+      "duration": 3.68
+    },
+    {
+      "text": "angeschlossen. Auch hier ist es dann so,",
+      "start": 594.36,
+      "duration": 3.599
+    },
+    {
+      "text": "dass der gleich anfängt zu leuchten. Da",
+      "start": 596.44,
+      "duration": 3.56
+    },
+    {
+      "text": "leuchtet er. Und als nächstes haben wir",
+      "start": 597.959,
+      "duration": 3.961
+    },
+    {
+      "text": "noch hier diesen kleinen Veronal Sensor.",
+      "start": 600.0,
+      "duration": 3.32
+    },
+    {
+      "text": "Da können wir einmal drauf drücken und",
+      "start": 601.92,
+      "duration": 3.479
+    },
+    {
+      "text": "dann sehen wir hier geht der einmal an.",
+      "start": 603.32,
+      "duration": 3.44
+    },
+    {
+      "text": "Äh ist aber auch sowieso so, wenn ihr",
+      "start": 605.399,
+      "duration": 3.761
+    },
+    {
+      "text": "den auspackt, zieht ihr einmal die äh äh",
+      "start": 606.76,
+      "duration": 4.079
+    },
+    {
+      "text": "den die Sicherung raus hinten, also so",
+      "start": 609.16,
+      "duration": 3.359
+    },
+    {
+      "text": "eine so Papiersicherung, dann äh",
+      "start": 610.839,
+      "duration": 3.601
+    },
+    {
+      "text": "verbündet sich die Batterie mit dem",
+      "start": 612.519,
+      "duration": 3.32
+    },
+    {
+      "text": "Gerät und dann ist der eigentlich mit",
+      "start": 614.44,
+      "duration": 3.839
+    },
+    {
+      "text": "Superlink sofort verbunden. Äh und ich",
+      "start": 615.839,
+      "duration": 3.521
+    },
+    {
+      "text": "würde sagen, wir springen jetzt mal rein",
+      "start": 618.279,
+      "duration": 3.441
+    },
+    {
+      "text": "in die Oberfläche. In der Oberfläche vom",
+      "start": 619.36,
+      "duration": 4.4
+    },
+    {
+      "text": "Cloud Gateway [musik] Max unter der",
+      "start": 621.72,
+      "duration": 4.04
+    },
+    {
+      "text": "Protect Applikation seht ihr jetzt hier",
+      "start": 623.76,
+      "duration": 3.84
+    },
+    {
+      "text": "zwei neue Geräte. Zum einen einmal die",
+      "start": 625.76,
+      "duration": 4.12
+    },
+    {
+      "text": "Sirene und einmal das Superlink Gateway.",
+      "start": 627.6,
+      "duration": 3.799
+    },
+    {
+      "text": "Er sagt auch hier, möchtest du das",
+      "start": 629.88,
+      "duration": 3.199
+    },
+    {
+      "text": "hinzufügen? Dann klicke ich hier einmal",
+      "start": 631.399,
+      "duration": 3.801
+    },
+    {
+      "text": "auf Add und dann fügt der beide Geräte",
+      "start": 633.079,
+      "duration": 4.681
+    },
+    {
+      "text": "hinzu. Weil diese be diese Geräte ja zu",
+      "start": 635.2,
+      "duration": 5.04
+    },
+    {
+      "text": "den zum Superlink bzw. zum Protect",
+      "start": 637.76,
+      "duration": 3.759
+    },
+    {
+      "text": "Applikation gehören, werden die dann",
+      "start": 640.24,
+      "duration": 2.44
+    },
+    {
+      "text": "hier auch angezeigt. Wir sehen auch",
+      "start": 641.519,
+      "duration": 4.041
+    },
+    {
+      "text": "hier, die sind ganz schnell verbunden.",
+      "start": 642.68,
+      "duration": 4.08
+    },
+    {
+      "text": "Äh und dann haben wir hier die",
+      "start": 645.56,
+      "duration": 3.12
+    },
+    {
+      "text": "Möglichkeit, diese Sachen jetzt zu",
+      "start": 646.76,
+      "duration": 4.44
+    },
+    {
+      "text": "mappen. Nachdem das Superlink Gateway",
+      "start": 648.68,
+      "duration": 4.0
+    },
+    {
+      "text": "jetzt verbunden ist, findet ihr",
+      "start": 651.2,
+      "duration": 3.48
+    },
+    {
+      "text": "automatisch auch den Environmental",
+      "start": 652.68,
+      "duration": 3.88
+    },
+    {
+      "text": "Sensor. Dann kann ich hier einfach auf",
+      "start": 654.68,
+      "duration": 3.88
+    },
+    {
+      "text": "Click to Adob klicken und dann wird das",
+      "start": 656.56,
+      "duration": 3.2
+    },
+    {
+      "text": "Ganze adaptiert. Und ich muss auch",
+      "start": 658.56,
+      "duration": 3.32
+    },
+    {
+      "text": "sagen, die Verbindungsäh Aufbau, das",
+      "start": 659.76,
+      "duration": 3.92
+    },
+    {
+      "text": "geht super schnell. Ihr seht's ja hier",
+      "start": 661.88,
+      "duration": 3.959
+    },
+    {
+      "text": "auch schon äh in Echtzeit quasi, dass",
+      "start": 663.68,
+      "duration": 3.8
+    },
+    {
+      "text": "der wirklich ganz schnell das adaptiert",
+      "start": 665.839,
+      "duration": 2.961
+    },
+    {
+      "text": "und das auch ganz schnell online ist und",
+      "start": 667.48,
+      "duration": 2.68
+    },
+    {
+      "text": "man ganz schnell dann Werte raussuchen",
+      "start": 668.8,
+      "duration": 3.44
+    },
+    {
+      "text": "kann. Also das hat Unifil schon echt gut",
+      "start": 670.16,
+      "duration": 3.64
+    },
+    {
+      "text": "gemacht. Das einzige, was halt mal sein",
+      "start": 672.24,
+      "duration": 3.08
+    },
+    {
+      "text": "kann, dass ihr auf jeden Fall noch mal",
+      "start": 673.8,
+      "duration": 2.88
+    },
+    {
+      "text": "ein Firmware Update machen müsst, je",
+      "start": 675.32,
+      "duration": 2.639
+    },
+    {
+      "text": "nachdem wie lange die Geräte halt im",
+      "start": 676.68,
+      "duration": 2.8
+    },
+    {
+      "text": "Lager lagen, muss dann immer noch ein",
+      "start": 677.959,
+      "duration": 2.961
+    },
+    {
+      "text": "neue Firmware aufgespielt werden, aber",
+      "start": 679.48,
+      "duration": 3.0
+    },
+    {
+      "text": "das dauert in der Regel auch nicht so",
+      "start": 680.92,
+      "duration": 3.12
+    },
+    {
+      "text": "lange. Es kann natürlich auch mal sein,",
+      "start": 682.48,
+      "duration": 2.56
+    },
+    {
+      "text": "dass die und da es dann doch mal ein",
+      "start": 684.04,
+      "duration": 2.2
+    },
+    {
+      "text": "bisschen länger dauert. Da muss man",
+      "start": 685.04,
+      "duration": 2.84
+    },
+    {
+      "text": "natürlich immer gucken, wie das ganze",
+      "start": 686.24,
+      "duration": 3.52
+    },
+    {
+      "text": "funktioniert und dann schauen wir uns",
+      "start": 687.88,
+      "duration": 3.48
+    },
+    {
+      "text": "gleich mal an, was ich für Möglichkeiten",
+      "start": 689.76,
+      "duration": 4.639
+    },
+    {
+      "text": "im Environmental Sensor habe. Jetzt sind",
+      "start": 691.36,
+      "duration": 4.68
+    },
+    {
+      "text": "alle drei Geräte gemappt. Wir schauen",
+      "start": 694.399,
+      "duration": 3.161
+    },
+    {
+      "text": "uns einmal nacheinander so ein bisschen",
+      "start": 696.04,
+      "duration": 3.359
+    },
+    {
+      "text": "an, was ich hier für Möglichkeiten habe.",
+      "start": 697.56,
+      "duration": 3.519
+    },
+    {
+      "text": "Hier sehe ich z.B. einmal, wie die",
+      "start": 699.399,
+      "duration": 4.321
+    },
+    {
+      "text": "Verbindung zwischen dem Environmental",
+      "start": 701.079,
+      "duration": 4.401
+    },
+    {
+      "text": "Sensor und dem Superlink Gateway ist.",
+      "start": 703.72,
+      "duration": 3.52
+    },
+    {
+      "text": "Die ist bei -19 dB. Und D sagt er hier",
+      "start": 705.48,
+      "duration": 4.359
+    },
+    {
+      "text": "Status super. Äh hier wird auch noch",
+      "start": 707.24,
+      "duration": 3.88
+    },
+    {
+      "text": "angezeigt, wie das Ganze dann auch",
+      "start": 709.839,
+      "duration": 3.041
+    },
+    {
+      "text": "entsprechend verbunden ist. Und sonst",
+      "start": 711.12,
+      "duration": 2.839
+    },
+    {
+      "text": "kann ich hier eigentlich nicht viel",
+      "start": 712.88,
+      "duration": 2.959
+    },
+    {
+      "text": "einstellen, außer dass er die LED die",
+      "start": 713.959,
+      "duration": 3.56
+    },
+    {
+      "text": "ganze Zeit anmachen soll oder auslassen",
+      "start": 715.839,
+      "duration": 3.44
+    },
+    {
+      "text": "soll. Das sind eigentlich so alle",
+      "start": 717.519,
+      "duration": 3.12
+    },
+    {
+      "text": "Möglichkeiten. Dann gibt's hier noch die",
+      "start": 719.279,
+      "duration": 3.401
+    },
+    {
+      "text": "Sirene. Da habe ich dann die Möglichkeit",
+      "start": 720.639,
+      "duration": 3.681
+    },
+    {
+      "text": "hier in den Einstellungen äh den Namen",
+      "start": 722.68,
+      "duration": 3.76
+    },
+    {
+      "text": "zu vergeben. Statuslampe. Hier kann ich",
+      "start": 724.32,
+      "duration": 4.4
+    },
+    {
+      "text": "dann die Volumen das Volumen einstellen.",
+      "start": 726.44,
+      "duration": 3.76
+    },
+    {
+      "text": "Ich würde euch auf jeden Fall raten,",
+      "start": 728.72,
+      "duration": 2.84
+    },
+    {
+      "text": "macht das nicht zu hoch, weil sie ist",
+      "start": 730.2,
+      "duration": 3.4
+    },
+    {
+      "text": "echt laut. Und ähm hier könnt ihr",
+      "start": 731.56,
+      "duration": 4.12
+    },
+    {
+      "text": "theoretisch eine Testsirene einmal",
+      "start": 733.6,
+      "duration": 3.72
+    },
+    {
+      "text": "anstellen, um mal zu gucken, ob das auch",
+      "start": 735.68,
+      "duration": 4.159
+    },
+    {
+      "text": "alles soweit funktioniert. Ähm genau und",
+      "start": 737.32,
+      "duration": 3.759
+    },
+    {
+      "text": "als Drittes haben wir dann hier den",
+      "start": 739.839,
+      "duration": 2.641
+    },
+    {
+      "text": "Umgebungssensor, wo ich dann ja, wie",
+      "start": 741.079,
+      "duration": 3.241
+    },
+    {
+      "text": "gesagt unterschiedliche Daten mir",
+      "start": 742.48,
+      "duration": 4.359
+    },
+    {
+      "text": "rausziehen kann. Hier sehen wir z.B. es",
+      "start": 744.32,
+      "duration": 5.879
+    },
+    {
+      "text": "sind keine äh ja, keine Leaks detected.",
+      "start": 746.839,
+      "duration": 5.521
+    },
+    {
+      "text": "Wir haben hier gerade null Look, weil",
+      "start": 750.199,
+      "duration": 3.32
+    },
+    {
+      "text": "der wahrscheinlich jetzt gerade auf dem",
+      "start": 752.36,
+      "duration": 2.76
+    },
+    {
+      "text": "Tisch liegt und deswegen das nicht",
+      "start": 753.519,
+      "duration": 2.601
+    },
+    {
+      "text": "anzeigt. Dann haben wir hier eine",
+      "start": 755.12,
+      "duration": 3.0
+    },
+    {
+      "text": "Luftbefeuchtigkeit von 42% und",
+      "start": 756.12,
+      "duration": 3.48
+    },
+    {
+      "text": "Temperatur. Das dauert immer so ein",
+      "start": 758.12,
+      "duration": 3.24
+    },
+    {
+      "text": "bisschen auch, bis dann alle Daten da",
+      "start": 759.6,
+      "duration": 3.64
+    },
+    {
+      "text": "sind. Und das coole hierbei ist, ich",
+      "start": 761.36,
+      "duration": 3.039
+    },
+    {
+      "text": "habe hier die Möglichkeit über den",
+      "start": 763.24,
+      "duration": 3.52
+    },
+    {
+      "text": "Sensormanager mir dann auch der schöne",
+      "start": 764.399,
+      "duration": 3.841
+    },
+    {
+      "text": "Grafen anzeigen zu lassen, sodass ich",
+      "start": 766.76,
+      "duration": 3.199
+    },
+    {
+      "text": "dann auch sehen kann, okay hier haben",
+      "start": 768.24,
+      "duration": 3.159
+    },
+    {
+      "text": "wir z.B. hatte ich vorhin schon mal ein",
+      "start": 769.959,
+      "duration": 3.88
+    },
+    {
+      "text": "bisschen getestet, 23,3°",
+      "start": 771.399,
+      "duration": 4.44
+    },
+    {
+      "text": "äh hier kann ich dann z.B. die Humity",
+      "start": 773.839,
+      "duration": 4.161
+    },
+    {
+      "text": "noch mal die Luftfeuchtigkeit noch mal",
+      "start": 775.839,
+      "duration": 3.8
+    },
+    {
+      "text": "nachkontrollieren. Also das kann man",
+      "start": 778.0,
+      "duration": 3.079
+    },
+    {
+      "text": "sich dann hier einfach anzeigen lassen,",
+      "start": 779.639,
+      "duration": 3.841
+    },
+    {
+      "text": "wie man das gerne haben möchte. Bei dem",
+      "start": 781.079,
+      "duration": 4.0
+    },
+    {
+      "text": "Sensor gibt es noch weitere",
+      "start": 783.48,
+      "duration": 3.359
+    },
+    {
+      "text": "Möglichkeiten, die ich einstellen kann.",
+      "start": 785.079,
+      "duration": 3.681
+    },
+    {
+      "text": "Z.B. kann ich hier diesen Sensor mit",
+      "start": 786.839,
+      "duration": 4.041
+    },
+    {
+      "text": "einer Kamera zusammen connecten oder",
+      "start": 788.76,
+      "duration": 4.319
+    },
+    {
+      "text": "koppeln. Das hat den Vorteil, wenn ich",
+      "start": 790.88,
+      "duration": 4.72
+    },
+    {
+      "text": "z.B. ein Bewegungssensor drin habe, kann",
+      "start": 793.079,
+      "duration": 4.601
+    },
+    {
+      "text": "ich den mit einer PTZ Kamera z.B.",
+      "start": 795.6,
+      "duration": 3.2
+    },
+    {
+      "text": "koppeln und dann weiß sie automatisch,",
+      "start": 797.68,
+      "duration": 2.719
+    },
+    {
+      "text": "alles klar, dann kann ich hier rüber",
+      "start": 798.8,
+      "duration": 3.52
+    },
+    {
+      "text": "fahren. Also, das geht auf jeden Fall",
+      "start": 800.399,
+      "duration": 3.68
+    },
+    {
+      "text": "sehr, sehr gut. Ähm, ich habe hier die",
+      "start": 802.32,
+      "duration": 3.519
+    },
+    {
+      "text": "Möglichkeit, die einzelnen Werte, die",
+      "start": 804.079,
+      "duration": 3.76
+    },
+    {
+      "text": "ich brauche, abzuwählen. Hier sehe ich,",
+      "start": 805.839,
+      "duration": 3.281
+    },
+    {
+      "text": "wie lange die Batterielaufzeit ist. Die",
+      "start": 807.839,
+      "duration": 2.961
+    },
+    {
+      "text": "wird mir ja hier oben auch angezeigt.",
+      "start": 809.12,
+      "duration": 3.399
+    },
+    {
+      "text": "Und ich kann auch die Update Frequenz so",
+      "start": 810.8,
+      "duration": 3.0
+    },
+    {
+      "text": "ein bisschen ändern, wo ich sage, okay,",
+      "start": 812.519,
+      "duration": 3.88
+    },
+    {
+      "text": "ich brauche jetzt nicht äh alle Minute",
+      "start": 813.8,
+      "duration": 4.279
+    },
+    {
+      "text": "oder alle 30 Sekunden irgendwie eine",
+      "start": 816.399,
+      "duration": 2.88
+    },
+    {
+      "text": "aktuelle Temperatur, sondern das reicht",
+      "start": 818.079,
+      "duration": 3.0
+    },
+    {
+      "text": "mir vielleicht alle 15 Minuten oder alle",
+      "start": 819.279,
+      "duration": 3.161
+    },
+    {
+      "text": "Stunde. Das kann ich hier dann",
+      "start": 821.079,
+      "duration": 3.161
+    },
+    {
+      "text": "entsprechend einstellen und ich kann das",
+      "start": 822.44,
+      "duration": 3.959
+    },
+    {
+      "text": "Ganze auch zu unterschiedlichen Gateways",
+      "start": 824.24,
+      "duration": 3.76
+    },
+    {
+      "text": "linken. Also, wenn ich feststelle, okay,",
+      "start": 826.399,
+      "duration": 3.401
+    },
+    {
+      "text": "hier das Superlink Gateway hat jetzt",
+      "start": 828.0,
+      "duration": 3.0
+    },
+    {
+      "text": "nicht so eine gute Verbindung, dann kann",
+      "start": 829.8,
+      "duration": 2.279
+    },
+    {
+      "text": "ich ein anderes nehmen und kann auch",
+      "start": 831.0,
+      "duration": 3.0
+    },
+    {
+      "text": "sagen hier Lock to Link, sodass auch",
+      "start": 832.079,
+      "duration": 3.56
+    },
+    {
+      "text": "sich diese Umgebungssensoren immer dann",
+      "start": 834.0,
+      "duration": 4.72
+    },
+    {
+      "text": "mit dem präferierten und ausgewählten",
+      "start": 835.639,
+      "duration": 4.721
+    },
+    {
+      "text": "Gateway oder Superlink Gateway",
+      "start": 838.72,
+      "duration": 3.039
+    },
+    {
+      "text": "entsprechend [musik] verbinden können.",
+      "start": 840.36,
+      "duration": 2.399
+    },
+    {
+      "text": "Also, das ist auf jeden Fall schon eine",
+      "start": 841.759,
+      "duration": 2.801
+    },
+    {
+      "text": "coole Sache. Wie gesagt, in Statistiken",
+      "start": 842.759,
+      "duration": 3.52
+    },
+    {
+      "text": "kann ich mir dann hier anzeigen lassen,",
+      "start": 844.56,
+      "duration": 4.32
+    },
+    {
+      "text": "äh wie die aktuelle der aktuelle",
+      "start": 846.279,
+      "duration": 4.761
+    },
+    {
+      "text": "Verbrauch ist oder wie die aktuelle",
+      "start": 848.88,
+      "duration": 4.44
+    },
+    {
+      "text": "Kurve ist sozusagen. Ähm und das kann",
+      "start": 851.04,
+      "duration": 3.479
+    },
+    {
+      "text": "man sich auch wirklich sehr gut",
+      "start": 853.32,
+      "duration": 2.56
+    },
+    {
+      "text": "anschauen lassen. Wie gesagt, im",
+      "start": 854.519,
+      "duration": 3.32
+    },
+    {
+      "text": "Sensormanager sieht man das jetzt auch.",
+      "start": 855.88,
+      "duration": 3.28
+    },
+    {
+      "text": "Und wenn ich jetzt hier noch mal einmal",
+      "start": 857.839,
+      "duration": 3.041
+    },
+    {
+      "text": "zurückgehe, sehen wir, hier hat er jetzt",
+      "start": 859.16,
+      "duration": 3.84
+    },
+    {
+      "text": "z.B. auch das Lichtlevel äh und die",
+      "start": 860.88,
+      "duration": 5.0
+    },
+    {
+      "text": "Temperatur erfasst. Ähm das lag daran,",
+      "start": 863.0,
+      "duration": 4.12
+    },
+    {
+      "text": "dass man hier die Update Time natürlich",
+      "start": 865.88,
+      "duration": 2.84
+    },
+    {
+      "text": "ein bisschen höher machen muss, äh um",
+      "start": 867.12,
+      "duration": 3.44
+    },
+    {
+      "text": "dann auch regelmäßig was zu bekommen. Äh",
+      "start": 868.72,
+      "duration": 3.64
+    },
+    {
+      "text": "und dann wird das hier entsprechend auch",
+      "start": 870.56,
+      "duration": 3.839
+    },
+    {
+      "text": "in der Übersicht noch mal angezeigt.",
+      "start": 872.36,
+      "duration": 4.24
+    },
+    {
+      "text": "Also auf jeden Fall eine solide Sache.",
+      "start": 874.399,
+      "duration": 4.201
+    },
+    {
+      "text": "Jetzt haben wir ja hier die ganzen ähm",
+      "start": 876.6,
+      "duration": 4.159
+    },
+    {
+      "text": "Variablen und die ganzen Werte, die hier",
+      "start": 878.6,
+      "duration": 4.0
+    },
+    {
+      "text": "geliefert werden vom Umgebungssensor",
+      "start": 880.759,
+      "duration": 3.801
+    },
+    {
+      "text": "oder auch von der Sirene, die kann ich",
+      "start": 882.6,
+      "duration": 3.679
+    },
+    {
+      "text": "jetzt natürlich in Alarme einbauen. Das",
+      "start": 884.56,
+      "duration": 3.639
+    },
+    {
+      "text": "ist natürlich das coole, dass ich hier",
+      "start": 886.279,
+      "duration": 3.8
+    },
+    {
+      "text": "diesen Alarm auch für unterschiedliche",
+      "start": 888.199,
+      "duration": 3.08
+    },
+    {
+      "text": "Dinge nutzen kann. Wenn wir jetzt hier",
+      "start": 890.079,
+      "duration": 2.481
+    },
+    {
+      "text": "mal in diesem Alarmmanager sind, den",
+      "start": 891.279,
+      "duration": 2.961
+    },
+    {
+      "text": "seht ihr hier unten links in der Ecke,",
+      "start": 892.56,
+      "duration": 3.56
+    },
+    {
+      "text": "habe ich hier die Möglichkeit z.B.",
+      "start": 894.24,
+      "duration": 4.32
+    },
+    {
+      "text": "Sensoren äh zu zu bauen und zu sagen,",
+      "start": 896.12,
+      "duration": 4.519
+    },
+    {
+      "text": "okay, wenn ein Wasserle ist, soll",
+      "start": 898.56,
+      "duration": 4.199
+    },
+    {
+      "text": "folgendes passieren. Äh wer ist denn der",
+      "start": 900.639,
+      "duration": 4.401
+    },
+    {
+      "text": "Scope? Also was soll hier passieren? Das",
+      "start": 902.759,
+      "duration": 4.32
+    },
+    {
+      "text": "ist jetzt der Environmental Sensor und",
+      "start": 905.04,
+      "duration": 3.84
+    },
+    {
+      "text": "dann könnte ich z.B. sagen, die Sirene",
+      "start": 907.079,
+      "duration": 5.88
+    },
+    {
+      "text": "soll ein ein Sirenen Alarmton auslösen.",
+      "start": 908.88,
+      "duration": 5.24
+    },
+    {
+      "text": "Das ist natürlich immer sehr hilfreich",
+      "start": 912.959,
+      "duration": 2.481
+    },
+    {
+      "text": "und man dann feststellt, hey, wir haben",
+      "start": 914.12,
+      "duration": 2.8
+    },
+    {
+      "text": "hier irgendwie Wasserlag. Das",
+      "start": 915.44,
+      "duration": 3.12
+    },
+    {
+      "text": "funktioniert auf jeden Fall auch. Wenn",
+      "start": 916.92,
+      "duration": 3.839
+    },
+    {
+      "text": "ich z.B. jetzt dieses AI Horn hätte,",
+      "start": 918.56,
+      "duration": 4.04
+    },
+    {
+      "text": "könnte ich hier jetzt z.B. Audio File",
+      "start": 920.759,
+      "duration": 4.721
+    },
+    {
+      "text": "auswählen, äh Grußworte oder sogar eine,",
+      "start": 922.6,
+      "duration": 5.039
+    },
+    {
+      "text": "ich sag mal, customized Message, s, dass",
+      "start": 925.48,
+      "duration": 3.56
+    },
+    {
+      "text": "ich hier auch [musik] die Möglichkeit",
+      "start": 927.639,
+      "duration": 3.68
+    },
+    {
+      "text": "habe unterschiedliche Töne abzuspielen.",
+      "start": 929.04,
+      "duration": 4.52
+    },
+    {
+      "text": "Genauso wie ich hier z.B. auch ein Light",
+      "start": 931.319,
+      "duration": 4.52
+    },
+    {
+      "text": "anstellen kann, dass dann alle Lampen,",
+      "start": 933.56,
+      "duration": 4.639
+    },
+    {
+      "text": "die möglich sind entsprechend angehen.",
+      "start": 935.839,
+      "duration": 3.44
+    },
+    {
+      "text": "Also gibt's ganz ganz viele",
+      "start": 938.199,
+      "duration": 2.401
+    },
+    {
+      "text": "Möglichkeiten, die man sich anschauen",
+      "start": 939.279,
+      "duration": 3.401
+    },
+    {
+      "text": "kann, ähm die man hier letztendlich",
+      "start": 940.6,
+      "duration": 3.76
+    },
+    {
+      "text": "konfigurieren kann, auch in Kombination",
+      "start": 942.68,
+      "duration": 4.04
+    },
+    {
+      "text": "mit Objekten, mit Kameras. Also, das ist",
+      "start": 944.36,
+      "duration": 3.56
+    },
+    {
+      "text": "auf jeden Fall noch mal was, was man",
+      "start": 946.72,
+      "duration": 2.16
+    },
+    {
+      "text": "sich auf jeden Fall mal anschauen",
+      "start": 947.92,
+      "duration": 2.159
+    },
+    {
+      "text": "sollte, wenn man gerade mit diesem",
+      "start": 948.88,
+      "duration": 2.92
+    },
+    {
+      "text": "ganzen Alarmmanagement was machen",
+      "start": 950.079,
+      "duration": 3.601
+    },
+    {
+      "text": "möchte. Das Ganze geht natürlich dann",
+      "start": 951.8,
+      "duration": 4.44
+    },
+    {
+      "text": "z.B. auch Webhook, dass ich hier einen",
+      "start": 953.68,
+      "duration": 5.839
+    },
+    {
+      "text": "das Ganze in [musik] in ähm z.B. Slack",
+      "start": 956.24,
+      "duration": 5.399
+    },
+    {
+      "text": "oder so reinschieben kann. Ähm, also da",
+      "start": 959.519,
+      "duration": 3.841
+    },
+    {
+      "text": "gibt's wirklich viele coole Sachen. Was",
+      "start": 961.639,
+      "duration": 4.161
+    },
+    {
+      "text": "ich sehr cool finde, sind z.B. hier bei",
+      "start": 963.36,
+      "duration": 4.159
+    },
+    {
+      "text": "Objects kann ich dann z.B. sagen, wenn",
+      "start": 965.8,
+      "duration": 4.399
+    },
+    {
+      "text": "mehrere Personen äh dann in einer Stunde",
+      "start": 967.519,
+      "duration": 4.281
+    },
+    {
+      "text": "irgendwas machen, kann ich das äh",
+      "start": 970.199,
+      "duration": 3.681
+    },
+    {
+      "text": "letztendlich auch durch den Alarm äh an",
+      "start": 971.8,
+      "duration": 4.959
+    },
+    {
+      "text": "die Admins äh triggern lassen oder auch",
+      "start": 973.88,
+      "duration": 4.6
+    },
+    {
+      "text": "so Motion, wenn man hier sieht, okay, es",
+      "start": 976.759,
+      "duration": 3.32
+    },
+    {
+      "text": "gibt jetzt eine Bewegung, dann kann ich",
+      "start": 978.48,
+      "duration": 3.12
+    },
+    {
+      "text": "das triggern. Es gibt auch die",
+      "start": 980.079,
+      "duration": 3.801
+    },
+    {
+      "text": "Möglichkeit zu sagen, okay, wenn Sound",
+      "start": 981.6,
+      "duration": 5.0
+    },
+    {
+      "text": "passiert, äh Smokealarm oder irgendwas,",
+      "start": 983.88,
+      "duration": 4.879
+    },
+    {
+      "text": "äh dann oder Glasbrechen kann ich hier",
+      "start": 986.6,
+      "duration": 3.799
+    },
+    {
+      "text": "auch einstellen, sodass ich das dann",
+      "start": 988.759,
+      "duration": 3.401
+    },
+    {
+      "text": "auch wirklich in Alarm umwandeln kann.",
+      "start": 990.399,
+      "duration": 2.961
+    },
+    {
+      "text": "Also, da gibt's wirklich eine Hülle und",
+      "start": 992.16,
+      "duration": 3.0
+    },
+    {
+      "text": "Fülle von Möglichkeiten, die ich mir",
+      "start": 993.36,
+      "duration": 3.399
+    },
+    {
+      "text": "hier konfigurieren kann mit dem",
+      "start": 995.16,
+      "duration": 4.08
+    },
+    {
+      "text": "Alarmmanager. Kommen wir abschließend zu",
+      "start": 996.759,
+      "duration": 4.961
+    },
+    {
+      "text": "meiner Meinung zu dem Unify Superlink",
+      "start": 999.24,
+      "duration": 3.92
+    },
+    {
+      "text": "und für wen ist denn eigentlich so ein",
+      "start": 1001.72,
+      "duration": 3.359
+    },
+    {
+      "text": "Superlink wirklich gut geeignet? [musik]",
+      "start": 1003.16,
+      "duration": 3.56
+    },
+    {
+      "text": "Grundsätzlich muss ich sagen, wirkt die",
+      "start": 1005.079,
+      "duration": 3.32
+    },
+    {
+      "text": "Verpackung bzw. Weil das Gehäuse hier",
+      "start": 1006.72,
+      "duration": 3.4
+    },
+    {
+      "text": "von dem Superlink sehr stabil und",
+      "start": 1008.399,
+      "duration": 3.521
+    },
+    {
+      "text": "wertig. Äh ganz klar so ein bisschen",
+      "start": 1010.12,
+      "duration": 3.48
+    },
+    {
+      "text": "Industriegehäuse auch hier mit diesen",
+      "start": 1011.92,
+      "duration": 3.359
+    },
+    {
+      "text": "Kühlrippen äh wird das auf jeden Fall",
+      "start": 1013.6,
+      "duration": 3.08
+    },
+    {
+      "text": "auch nicht warm und ist auf jeden Fall",
+      "start": 1015.279,
+      "duration": 3.281
+    },
+    {
+      "text": "auch solide verbaubar. Gerade auch durch",
+      "start": 1016.68,
+      "duration": 3.719
+    },
+    {
+      "text": "die Halterung an Hutschienen kann man",
+      "start": 1018.56,
+      "duration": 3.839
+    },
+    {
+      "text": "das natürlich mehr im industriellen",
+      "start": 1020.399,
+      "duration": 4.4
+    },
+    {
+      "text": "Kontext sehr gut nutzen. Grundsätzlich",
+      "start": 1022.399,
+      "duration": 3.64
+    },
+    {
+      "text": "muss ich sagen, hat die war die",
+      "start": 1024.799,
+      "duration": 2.76
+    },
+    {
+      "text": "Konfiguration super einfach. Die",
+      "start": 1026.039,
+      "duration": 3.28
+    },
+    {
+      "text": "Verbindung ging super schnell. Man hat",
+      "start": 1027.559,
+      "duration": 3.321
+    },
+    {
+      "text": "auch genaue Daten, wo man weiß, okay,",
+      "start": 1029.319,
+      "duration": 2.281
+    },
+    {
+      "text": "wie gut ist jetzt die",
+      "start": 1030.88,
+      "duration": 2.28
+    },
+    {
+      "text": "Verbindungsqualität. Man müsste",
+      "start": 1031.6,
+      "duration": 2.68
+    },
+    {
+      "text": "natürlich jetzt mal ausprobieren, wie",
+      "start": 1033.16,
+      "duration": 2.679
+    },
+    {
+      "text": "das wirklich funktioniert, ob wirklich",
+      "start": 1034.28,
+      "duration": 4.12
+    },
+    {
+      "text": "dieser 2 km Radius dann funktioniert und",
+      "start": 1035.839,
+      "duration": 3.801
+    },
+    {
+      "text": "ob man da auch vielleicht gute",
+      "start": 1038.4,
+      "duration": 2.519
+    },
+    {
+      "text": "Durchwende kommt. Aber das kann man",
+      "start": 1039.64,
+      "duration": 3.24
+    },
+    {
+      "text": "immer sehr schwierig sagen, weil das ja",
+      "start": 1040.919,
+      "duration": 3.721
+    },
+    {
+      "text": "immer auch von der Umgebung abhängt, wie",
+      "start": 1042.88,
+      "duration": 4.12
+    },
+    {
+      "text": "sind da die einzelnen Stoffe der Wand,",
+      "start": 1044.64,
+      "duration": 3.799
+    },
+    {
+      "text": "äh welche Baumaterialien wurden",
+      "start": 1047.0,
+      "duration": 3.64
+    },
+    {
+      "text": "verwendet etc. etc. Ähm, aber da kann",
+      "start": 1048.439,
+      "duration": 3.6
+    },
+    {
+      "text": "man sich auf jeden Fall mal überlegen,",
+      "start": 1050.64,
+      "duration": 3.039
+    },
+    {
+      "text": "das Ganze noch mal in der Praxis weiter",
+      "start": 1052.039,
+      "duration": 3.281
+    },
+    {
+      "text": "einzusetzen. Vielleicht habt ihr das",
+      "start": 1053.679,
+      "duration": 2.721
+    },
+    {
+      "text": "Ganze ja auch schon im Einsatz und",
+      "start": 1055.32,
+      "duration": 2.56
+    },
+    {
+      "text": "können vielleicht dau dazu schon was",
+      "start": 1056.4,
+      "duration": 2.96
+    },
+    {
+      "text": "sagen. Dann schreibt gerne hier unter",
+      "start": 1057.88,
+      "duration": 3.12
+    },
+    {
+      "text": "das Video in die Kommentare mal, weil",
+      "start": 1059.36,
+      "duration": 3.439
+    },
+    {
+      "text": "wie euch das Superlink gefällt und was",
+      "start": 1061.0,
+      "duration": 3.28
+    },
+    {
+      "text": "ihr da gut findet und was ihr schlecht",
+      "start": 1062.799,
+      "duration": 3.0
+    },
+    {
+      "text": "findet. Grundsätzlich muss ich sagen,",
+      "start": 1064.28,
+      "duration": 3.88
+    },
+    {
+      "text": "ich dieses Superlink aber nicht für den",
+      "start": 1065.799,
+      "duration": 3.88
+    },
+    {
+      "text": "Smart Homebereich, weil das dafür",
+      "start": 1068.16,
+      "duration": 4.24
+    },
+    {
+      "text": "einfach auch eher zu teuer ist und auch",
+      "start": 1069.679,
+      "duration": 4.201
+    },
+    {
+      "text": "im Vergleich zu anderen Herstellern auf",
+      "start": 1072.4,
+      "duration": 2.759
+    },
+    {
+      "text": "jeden Fall irgendwie wieder so ein",
+      "start": 1073.88,
+      "duration": 2.64
+    },
+    {
+      "text": "eigener Standard ist. Also ist jetzt",
+      "start": 1075.159,
+      "duration": 2.841
+    },
+    {
+      "text": "auch überhaupt nicht kompatibel mit",
+      "start": 1076.52,
+      "duration": 3.639
+    },
+    {
+      "text": "anderen Herstellern. Es ist spricht",
+      "start": 1078.0,
+      "duration": 3.44
+    },
+    {
+      "text": "irgendwie nicht Meta oder Sigbi oder",
+      "start": 1080.159,
+      "duration": 3.161
+    },
+    {
+      "text": "sonst irgendwas anderes. Das wäre clever",
+      "start": 1081.44,
+      "duration": 3.92
+    },
+    {
+      "text": "gewesen, aber Uniy möchte dann natürlich",
+      "start": 1083.32,
+      "duration": 3.92
+    },
+    {
+      "text": "in seinem Ekosystem bleiben und baut",
+      "start": 1085.36,
+      "duration": 3.4
+    },
+    {
+      "text": "dann hier sein eigenes in se eigenen",
+      "start": 1087.24,
+      "duration": 4.12
+    },
+    {
+      "text": "Funkstandard bzw. funkt es dann auf der",
+      "start": 1088.76,
+      "duration": 4.32
+    },
+    {
+      "text": "Lora Frequenz so dass man das dann hier",
+      "start": 1091.36,
+      "duration": 3.319
+    },
+    {
+      "text": "aber trotzdem nicht irgendwie mit",
+      "start": 1093.08,
+      "duration": 3.28
+    },
+    {
+      "text": "anderen Systemen anwenden kann. Also das",
+      "start": 1094.679,
+      "duration": 2.801
+    },
+    {
+      "text": "finde ich ein bisschen schade, dass wir",
+      "start": 1096.36,
+      "duration": 2.6
+    },
+    {
+      "text": "das jetzt so wieder geschlossen gemacht",
+      "start": 1097.48,
+      "duration": 2.8
+    },
+    {
+      "text": "haben, aber da ist halt dieser",
+      "start": 1098.96,
+      "duration": 3.599
+    },
+    {
+      "text": "Ekosystemgedanke da ich sehe das",
+      "start": 1100.28,
+      "duration": 4.68
+    },
+    {
+      "text": "Superlink auf jeden Fall da wo man große",
+      "start": 1102.559,
+      "duration": 4.041
+    },
+    {
+      "text": "Hallen hat z. zb wenn ihr sagt, okay,",
+      "start": 1104.96,
+      "duration": 2.92
+    },
+    {
+      "text": "wir haben eine Produktion oder bei",
+      "start": 1106.6,
+      "duration": 3.0
+    },
+    {
+      "text": "kleineren bis mittleren Businesses, die",
+      "start": 1107.88,
+      "duration": 3.32
+    },
+    {
+      "text": "vielleicht irgendwie ein Fullfilmment",
+      "start": 1109.6,
+      "duration": 3.319
+    },
+    {
+      "text": "Center haben, wo man unterschiedliche",
+      "start": 1111.2,
+      "duration": 3.28
+    },
+    {
+      "text": "Dinge berücksichtigen muss und jetzt",
+      "start": 1112.919,
+      "duration": 3.441
+    },
+    {
+      "text": "nicht ein riesengroßes System kaufen",
+      "start": 1114.48,
+      "duration": 2.92
+    },
+    {
+      "text": "möchte, dann ist es glaube ich eine",
+      "start": 1116.36,
+      "duration": 3.08
+    },
+    {
+      "text": "solide Sache. Wenn man z.B. schon auf",
+      "start": 1117.4,
+      "duration": 3.84
+    },
+    {
+      "text": "Unify setzt, dann kann man das ganz",
+      "start": 1119.44,
+      "duration": 3.44
+    },
+    {
+      "text": "einfach hinzufügen und ich glaube, dann",
+      "start": 1121.24,
+      "duration": 3.28
+    },
+    {
+      "text": "kann man da auch für ein oder andere",
+      "start": 1122.88,
+      "duration": 4.44
+    },
+    {
+      "text": "Sachen auch durchaus solide Us Casases",
+      "start": 1124.52,
+      "duration": 4.519
+    },
+    {
+      "text": "bauen und auch mit den Sirenen oder den",
+      "start": 1127.32,
+      "duration": 3.56
+    },
+    {
+      "text": "Ansagen kann man da sicher das ein oder",
+      "start": 1129.039,
+      "duration": 4.161
+    },
+    {
+      "text": "andere gut umsetzen.",
+      "start": 1130.88,
+      "duration": 4.36
+    },
+    {
+      "text": "Alle gezeigten Produkte vom Unify",
+      "start": 1133.2,
+      "duration": 3.359
+    },
+    {
+      "text": "Superlink findet ihr auch noch mal unten",
+      "start": 1135.24,
+      "duration": 2.439
+    },
+    {
+      "text": "in der Videobeschreibung. Da habe ich",
+      "start": 1136.559,
+      "duration": 2.48
+    },
+    {
+      "text": "euch entsprechend alle Links noch mal",
+      "start": 1137.679,
+      "duration": 2.561
+    },
+    {
+      "text": "eingefügt, falls ihr noch mal was",
+      "start": 1139.039,
+      "duration": 2.921
+    },
+    {
+      "text": "nachlesen wollt und nachschauen wollt,",
+      "start": 1140.24,
+      "duration": 3.319
+    },
+    {
+      "text": "was es denn bei Superlink noch alles für",
+      "start": 1141.96,
+      "duration": 3.4
+    },
+    {
+      "text": "Möglichkeiten gibt. Äh, zum Zeitpunkt",
+      "start": 1143.559,
+      "duration": 4.161
+    },
+    {
+      "text": "des Videos ist noch nicht alles draußen",
+      "start": 1145.36,
+      "duration": 4.319
+    },
+    {
+      "text": "von Unify Superlink. Das heißt, man kann",
+      "start": 1147.72,
+      "duration": 3.439
+    },
+    {
+      "text": "auch z.B. einige Sensoren noch nicht",
+      "start": 1149.679,
+      "duration": 3.12
+    },
+    {
+      "text": "kaufen. Ich glaube aber, wenn das Ganze",
+      "start": 1151.159,
+      "duration": 3.601
+    },
+    {
+      "text": "dann mal komplett live ist und man alle",
+      "start": 1152.799,
+      "duration": 4.0
+    },
+    {
+      "text": "Sensoren kaufen kann, ist das denke ich",
+      "start": 1154.76,
+      "duration": 3.24
+    },
+    {
+      "text": "eine richtig gute Sache und dann kann",
+      "start": 1156.799,
+      "duration": 2.88
+    },
+    {
+      "text": "man auf jeden Fall richtig gut was damit",
+      "start": 1158.0,
+      "duration": 4.08
+    },
+    {
+      "text": "machen. Solltest du jetzt abseits vom",
+      "start": 1159.679,
+      "duration": 4.281
+    },
+    {
+      "text": "Unify Superlink weitere Tutorials zum",
+      "start": 1162.08,
+      "duration": 3.959
+    },
+    {
+      "text": "Thema Uniy wünschen und sehen, dann",
+      "start": 1163.96,
+      "duration": 5.48
+    },
+    {
+      "text": "check gerne meine ausflühliche Unifi ab.",
+      "start": 1166.039,
+      "duration": 5.12
+    },
+    {
+      "text": "Da habe ich über 70 Videos mittlerweile",
+      "start": 1169.44,
+      "duration": 3.32
+    },
+    {
+      "text": "am Start zu diversen [musik]",
+      "start": 1171.159,
+      "duration": 3.241
+    },
+    {
+      "text": "unterschiedlichen Unifire Produkten, sei",
+      "start": 1172.76,
+      "duration": 3.44
+    },
+    {
+      "text": "Switche, sei es Gateway, sei es Access",
+      "start": 1174.4,
+      "duration": 3.279
+    },
+    {
+      "text": "Point oder auch Kameras. Also, da",
+      "start": 1176.2,
+      "duration": 2.88
+    },
+    {
+      "text": "findest du wirklich alles. Gerne mal",
+      "start": 1177.679,
+      "duration": 2.721
+    },
+    {
+      "text": "abchecken. Link zu dieser Playlist",
+      "start": 1179.08,
+      "duration": 2.12
+    },
+    {
+      "text": "findest du unten in der",
+      "start": 1180.4,
+      "duration": 2.159
+    },
+    {
+      "text": "Videobeschreibung. Wenn du einen Blick",
+      "start": 1181.2,
+      "duration": 2.56
+    },
+    {
+      "text": "hinter die Kulissen von diesem",
+      "start": 1182.559,
+      "duration": 2.6
+    },
+    {
+      "text": "YouTube-Kanal werfen möchtest, dann",
+      "start": 1183.76,
+      "duration": 3.0
+    },
+    {
+      "text": "check auch gerne meinen Instagramkanal",
+      "start": 1185.159,
+      "duration": 2.801
+    },
+    {
+      "text": "ab. Da nehme ich euch das ein bisschen",
+      "start": 1186.76,
+      "duration": 3.0
+    },
+    {
+      "text": "mit in meinem Alltag oder auch zeige",
+      "start": 1187.96,
+      "duration": 3.28
+    },
+    {
+      "text": "euch, was für neue Produkte am Start",
+      "start": 1189.76,
+      "duration": 3.0
+    },
+    {
+      "text": "sind, die demnächst hier dann auf",
+      "start": 1191.24,
+      "duration": 2.799
+    },
+    {
+      "text": "YouTube landen. Da könnt ihr mir gerne",
+      "start": 1192.76,
+      "duration": 2.799
+    },
+    {
+      "text": "folgen. Den Link dazu findet ihr unten",
+      "start": 1194.039,
+      "duration": 3.041
+    },
+    {
+      "text": "in der Videobeschreibung. Für alle von",
+      "start": 1195.559,
+      "duration": 2.881
+    },
+    {
+      "text": "euch, die sagen: \"Hey, ich bin gerade",
+      "start": 1197.08,
+      "duration": 3.079
+    },
+    {
+      "text": "dabei, mein Eigenheim umzubauen, zu",
+      "start": 1198.44,
+      "duration": 3.4
+    },
+    {
+      "text": "renovieren etc. und sind wir sind auch",
+      "start": 1200.159,
+      "duration": 2.88
+    },
+    {
+      "text": "noch ein bisschen mit unsicher bei dem",
+      "start": 1201.84,
+      "duration": 3.4
+    },
+    {
+      "text": "Thema Netzwerkplanung im Eigenheim. Da",
+      "start": 1203.039,
+      "duration": 3.721
+    },
+    {
+      "text": "kann ich dir auch mein neues Ebook",
+      "start": 1205.24,
+      "duration": 2.52
+    },
+    {
+      "text": "empfehlen. Da habe ich so ein bisschen",
+      "start": 1206.76,
+      "duration": 3.24
+    },
+    {
+      "text": "mal alles ganz solide aufgeschrieben in",
+      "start": 1207.76,
+      "duration": 3.799
+    },
+    {
+      "text": "so einem kleinen Guide ganz solide",
+      "start": 1210.0,
+      "duration": 3.4
+    },
+    {
+      "text": "zusammengefasst mit Checklisten oder",
+      "start": 1211.559,
+      "duration": 3.48
+    },
+    {
+      "text": "auch der Frage, wie viel Access Points",
+      "start": 1213.4,
+      "duration": 3.36
+    },
+    {
+      "text": "brauche ich in meinem Haus oder auch wie",
+      "start": 1215.039,
+      "duration": 3.161
+    },
+    {
+      "text": "viel Netzwerkdosen brauche ich wo oder",
+      "start": 1216.76,
+      "duration": 2.799
+    },
+    {
+      "text": "wo gibt's Orte, wo man auf jeden Fall",
+      "start": 1218.2,
+      "duration": 2.959
+    },
+    {
+      "text": "eine Netzwerkdose bräuchte, die man",
+      "start": 1219.559,
+      "duration": 2.881
+    },
+    {
+      "text": "vielleicht nicht auf dem Schirm hab. Das",
+      "start": 1221.159,
+      "duration": 3.481
+    },
+    {
+      "text": "findest du alles in der in dem Ebook.",
+      "start": 1222.44,
+      "duration": 3.599
+    },
+    {
+      "text": "Wenn du dazu weitere Informationen haben",
+      "start": 1224.64,
+      "duration": 2.68
+    },
+    {
+      "text": "willst, Link dazu unten in der",
+      "start": 1226.039,
+      "duration": 2.801
+    },
+    {
+      "text": "Videobeschreibung. Und mit dem",
+      "start": 1227.32,
+      "duration": 3.4
+    },
+    {
+      "text": "Gutscheincode Bonus 10 bekommst du noch",
+      "start": 1228.84,
+      "duration": 4.28
+    },
+    {
+      "text": "mal 10 % Rabatt auf den Verkaufspreis",
+      "start": 1230.72,
+      "duration": 3.76
+    },
+    {
+      "text": "vom Ebook. Da würde ich mich natürlich",
+      "start": 1233.12,
+      "duration": 2.96
+    },
+    {
+      "text": "freuen, wenn du das erwerben würdest,",
+      "start": 1234.48,
+      "duration": 2.84
+    },
+    {
+      "text": "weil damit unterstützt du natürlich auch",
+      "start": 1236.08,
+      "duration": 2.88
+    },
+    {
+      "text": "die Arbeit an diesem Kanal. Wenn dir das",
+      "start": 1237.32,
+      "duration": 3.64
+    },
+    {
+      "text": "Video zum Unify Superlink gefallen hat,",
+      "start": 1238.96,
+      "duration": 3.079
+    },
+    {
+      "text": "würde ich mich mega freuen, wenn du",
+      "start": 1240.96,
+      "duration": 2.079
+    },
+    {
+      "text": "einen Daumen hoch [musik] gibst, den",
+      "start": 1242.039,
+      "duration": 2.361
+    },
+    {
+      "text": "Kanal abonnierst und natürlich die",
+      "start": 1243.039,
+      "duration": 2.801
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 1244.4,
+      "duration": 2.88
+    },
+    {
+      "text": "beneigt wirst, sobald ich ein neues",
+      "start": 1245.84,
+      "duration": 2.92
+    },
+    {
+      "text": "Video hochlade. Bedanke mich bei dir",
+      "start": 1247.28,
+      "duration": 3.04
+    },
+    {
+      "text": "fürs Zuschauen und sage ciao bis zum",
+      "start": 1248.76,
+      "duration": 4.76
+    },
+    {
+      "text": "nächsten Mal.",
+      "start": 1250.32,
+      "duration": 3.2
+    },
+    {
+      "text": "[musik]",
+      "start": 1253.684,
+      "duration": 4.956
+    },
+    {
+      "text": "โ",
+      "start": 1255.64,
+      "duration": 3.0
+    },
+    {
+      "text": "[musik]",
+      "start": 1259.579,
+      "duration": 2.02
+    }
+  ]
+}

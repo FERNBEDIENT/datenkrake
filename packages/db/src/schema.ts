@@ -1,0 +1,287 @@
+import {
+  pgTable,
+  text,
+  timestamp,
+  bigint,
+  integer,
+  boolean,
+  bigserial,
+  jsonb,
+  uniqueIndex,
+  index,
+  customType,
+  primaryKey,
+} from "drizzle-orm/pg-core";
+
+const bytea = customType<{ data: Buffer; default: false }>({
+  dataType() {
+    return "bytea";
+  },
+});
+
+export const channels = pgTable("channels", {
+  id: text("id").primaryKey(),
+  handle: text("handle"),
+  title: text("title"),
+  description: text("description"),
+  country: text("country"),
+  createdAt: timestamp("created_at", { withTimezone: true }),
+  insertedAt: timestamp("inserted_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const videos = pgTable(
+  "videos",
+  {
+    id: text("id").primaryKey(),
+    channelId: text("channel_id")
+      .notNull()
+      .references(() => channels.id, { onDelete: "cascade" }),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    uploadedAt: timestamp("uploaded_at", { withTimezone: true }),
+    durationS: integer("duration_s"),
+    isShort: boolean("is_short"),
+    // True when the video was discovered via the channel's Streams tab, i.e. it is
+    // a (now-ended) livestream archive rather than a regular upload.
+    wasLivestream: boolean("was_livestream").notNull().default(false),
+    searchQuery: text("search_query"),
+    tier: text("tier").notNull().default("warm"),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    lastPolledAt: timestamp("last_polled_at", { withTimezone: true }),
+  },
+  (t) => ({
+    chanIdx: index("videos_channel_idx").on(t.channelId, t.publishedAt),
+    tierIdx: index("videos_tier_idx").on(t.tier),
+  }),
+);
+
+export const videoStats = pgTable(
+  "video_stats",
+  {
+    videoId: text("video_id")
+      .notNull()
+      .references(() => videos.id, { onDelete: "cascade" }),
+    observedAt: timestamp("observed_at", { withTimezone: true }).notNull(),
+    views: bigint("views", { mode: "number" }),
+    likes: integer("likes"),
+    comments: integer("comments"),
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.videoId, t.observedAt] }),
+  }),
+);
+
+export const channelStats = pgTable(
+  "channel_stats",
+  {
+    channelId: text("channel_id")
+      .notNull()
+      .references(() => channels.id, { onDelete: "cascade" }),
+    observedAt: timestamp("observed_at", { withTimezone: true }).notNull(),
+    subscribers: bigint("subscribers", { mode: "number" }),
+    totalViews: bigint("total_views", { mode: "number" }),
+    videoCount: integer("video_count"),
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.channelId, t.observedAt] }),
+  }),
+);
+
+export const videoTitles = pgTable(
+  "video_titles",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    videoId: text("video_id")
+      .notNull()
+      .references(() => videos.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    isCanonical: boolean("is_canonical").notNull().default(false),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    observationN: integer("observation_n").notNull().default(1),
+  },
+  (t) => ({
+    uniq: uniqueIndex("video_titles_uniq").on(t.videoId, t.title),
+  }),
+);
+
+export const videoDescriptions = pgTable(
+  "video_descriptions",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    videoId: text("video_id")
+      .notNull()
+      .references(() => videos.id, { onDelete: "cascade" }),
+    description: text("description").notNull(),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    uniq: uniqueIndex("video_descriptions_uniq").on(t.videoId, t.description),
+  }),
+);
+
+export const thumbnails = pgTable(
+  "thumbnails",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    videoId: text("video_id")
+      .notNull()
+      .references(() => videos.id, { onDelete: "cascade" }),
+    phash: bytea("phash").notNull(),
+    width: integer("width"),
+    height: integer("height"),
+    bytes: integer("bytes"),
+    storagePath: text("storage_path").notNull(),
+    customSlot: integer("custom_slot"),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    observationN: integer("observation_n").notNull().default(1),
+  },
+  (t) => ({
+    uniq: uniqueIndex("thumbnails_uniq").on(t.videoId, t.phash),
+  }),
+);
+
+export const videoVariants = pgTable(
+  "video_variants",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    videoId: text("video_id")
+      .notNull()
+      .references(() => videos.id, { onDelete: "cascade" }),
+    titleId: bigint("title_id", { mode: "number" })
+      .notNull()
+      .references(() => videoTitles.id, { onDelete: "cascade" }),
+    thumbnailId: bigint("thumbnail_id", { mode: "number" })
+      .notNull()
+      .references(() => thumbnails.id, { onDelete: "cascade" }),
+    customSlot: integer("custom_slot"),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    observationN: integer("observation_n").notNull().default(1),
+  },
+  (t) => ({
+    uniq: uniqueIndex("video_variants_uniq").on(t.videoId, t.titleId, t.thumbnailId),
+  }),
+);
+
+export const transcripts = pgTable("transcripts", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  lang: text("lang"),
+  isGenerated: boolean("is_generated"),
+  isTranslated: boolean("is_translated"),
+  segments: jsonb("segments").notNull(),
+  fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull().defaultNow(),
+  noTranscript: boolean("no_transcript").notNull().default(false),
+});
+
+export const analysisVideo = pgTable("analysis_video", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
+
+export const analysisChannel = pgTable("analysis_channel", {
+  channelId: text("channel_id")
+    .primaryKey()
+    .references(() => channels.id, { onDelete: "cascade" }),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
+
+export const comments = pgTable(
+  "comments",
+  {
+    id: text("id").primaryKey(),
+    videoId: text("video_id")
+      .notNull()
+      .references(() => videos.id, { onDelete: "cascade" }),
+    // Parent (top-level) comment id for replies; null for top-level comments.
+    parentId: text("parent_id"),
+    // 0 = top-level comment, 1 = reply (YouTube flattens deeper replies to 1).
+    replyLevel: integer("reply_level").notNull().default(0),
+    authorName: text("author_name"),
+    authorChannelId: text("author_channel_id"),
+    authorIsCreator: boolean("author_is_creator"),
+    authorIsVerified: boolean("author_is_verified"),
+    text: text("text"),
+    likeCount: integer("like_count"),
+    replyCount: integer("reply_count"),
+    isHearted: boolean("is_hearted"),
+    publishedTimeText: text("published_time_text"),
+    rankSnapshot: integer("rank_snapshot"),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    observationN: integer("observation_n").notNull().default(1),
+  },
+  (t) => ({
+    byVideo: index("comments_video_idx").on(t.videoId, t.likeCount),
+    byParent: index("comments_parent_idx").on(t.parentId),
+  }),
+);
+
+export const analysisCommentsVideo = pgTable("analysis_comments_video", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
+
+export const analysisCommentsChannel = pgTable("analysis_comments_channel", {
+  channelId: text("channel_id")
+    .primaryKey()
+    .references(() => channels.id, { onDelete: "cascade" }),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
+
+// Singleton cache for expensive, site-wide graph computations (e.g. the
+// channel↔channel "shared audience" network rendered for Gephi). One row per
+// scope (currently just "channels"); recomputed periodically by the worker so
+// the API never has to run the ~1.5s self-join per request.
+export const analysisNetwork = pgTable("analysis_network", {
+  scope: text("scope").primaryKey(),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
+
+// Pixel-level analysis of a video's current thumbnail image (colour/brightness/
+// contrast/colourfulness/busyness via sharp, face count via a small ONNX detector,
+// and text coverage via OCR). Keyed by video; `sourcePhash` lets us skip re-analysis
+// unless the thumbnail actually changed.
+export const thumbnailFeatures = pgTable("thumbnail_features", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  sourcePhash: bytea("source_phash"),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
+
+export const commentsMeta = pgTable("comments_meta", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  totalFetched: integer("total_fetched").notNull().default(0),
+  lastFetchedAt: timestamp("last_fetched_at", { withTimezone: true }).notNull().defaultNow(),
+  commentsDisabled: boolean("comments_disabled").notNull().default(false),
+});
+
+export const apiCalls = pgTable(
+  "api_calls",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    observedAt: timestamp("observed_at", { withTimezone: true }).notNull().defaultNow(),
+    endpoint: text("endpoint").notNull(),
+    units: integer("units").notNull(),
+    ok: boolean("ok").notNull().default(true),
+  },
+  (t) => ({
+    byTime: index("api_calls_time_idx").on(t.observedAt),
+  }),
+);

@@ -1,0 +1,517 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 0,
+            "lineWidth": 2
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last",
+            "delta"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_channel_subscribers",
+          "legendFormat": "{{channel}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Abonnenten — Verlauf",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "displayMode": "gradient",
+        "legend": {
+          "displayMode": "table",
+          "placement": "right"
+        },
+        "orientation": "horizontal"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "delta(datenkrake_channel_subscribers[$__range])",
+          "instant": true,
+          "legendFormat": "{{channel}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Abonnenten-Zuwachs — Δ über sichtbares Zeitfenster",
+      "type": "timeseries"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 5,
+            "lineWidth": 2
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 16,
+        "x": 0,
+        "y": 9
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last",
+            "delta"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "topk(8, datenkrake_video_views)",
+          "legendFormat": "{{title}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Aufrufe — Top 8 Videos (gleitender Verlauf)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-RdYlGr"
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 16,
+        "y": 9
+      },
+      "id": 4,
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "showUnfilled": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  ct.title AS metric,\n  CASE '${mode}'\n    WHEN 'abos'  THEN ROUND((vs.views::numeric / NULLIF(EXTRACT(epoch FROM (now() - v.published_at)) / 3600, 0)) / NULLIF(cs.subscribers, 0) * 1000, 2)\n    ELSE              ROUND(vs.views::numeric / NULLIF(EXTRACT(epoch FROM (now() - v.published_at)) / 3600, 0), 1)\n  END AS value\nFROM videos v\nJOIN channels ch ON ch.id = v.channel_id\nLEFT JOIN LATERAL (\n  SELECT title FROM video_titles WHERE video_id = v.id AND is_canonical = TRUE\n  ORDER BY last_seen_at DESC LIMIT 1\n) ct ON TRUE\nLEFT JOIN LATERAL (\n  SELECT views FROM video_stats WHERE video_id = v.id\n  ORDER BY observed_at DESC LIMIT 1\n) vs ON TRUE\nLEFT JOIN LATERAL (\n  SELECT subscribers FROM channel_stats WHERE channel_id = ch.id ORDER BY observed_at DESC LIMIT 1\n) cs ON TRUE\nWHERE v.published_at IS NOT NULL\n  AND vs.views IS NOT NULL\n  AND now() > v.published_at\nORDER BY value DESC NULLS LAST\nLIMIT 12",
+          "refId": "A"
+        }
+      ],
+      "title": "Aufrufe / Stunde (virale Geschwindigkeit, Top 12)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aufrufe"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Likes"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kommentare"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Like-Rate %"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aufrufe/h"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alter (T)"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 19
+      },
+      "id": 5,
+      "options": {
+        "footer": {
+          "show": false
+        },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  ch.title AS \"Kanal\",\n  ct.title AS \"Titel\",\n  CASE '${mode}'\n    WHEN 'abos'  THEN ROUND(vs.views::numeric    / NULLIF(cs.subscribers, 0) * 1000, 1)\n    ELSE                  vs.views::numeric\n  END AS \"Aufrufe\",\n  CASE '${mode}'\n    WHEN 'abos'  THEN ROUND(vs.likes::numeric    / NULLIF(cs.subscribers, 0) * 1000, 2)\n    WHEN 'views' THEN ROUND(vs.likes::numeric    / NULLIF(vs.views, 0)        * 1000, 2)\n    ELSE                  vs.likes::numeric\n  END AS \"Likes\",\n  CASE '${mode}'\n    WHEN 'abos'  THEN ROUND(vs.comments::numeric / NULLIF(cs.subscribers, 0) * 1000, 2)\n    WHEN 'views' THEN ROUND(vs.comments::numeric / NULLIF(vs.views, 0)        * 1000, 2)\n    ELSE                  vs.comments::numeric\n  END AS \"Kommentare\",\n  CASE WHEN vs.views > 0 THEN ROUND((vs.likes::numeric / vs.views) * 100, 2) END AS \"Like-Rate %\",\n  CASE WHEN v.published_at IS NOT NULL THEN ROUND(EXTRACT(epoch FROM (now() - v.published_at)) / 86400) END AS \"Alter (T)\",\n  CASE '${mode}'\n    WHEN 'abos'  THEN ROUND((vs.views::numeric / NULLIF(EXTRACT(epoch FROM (now() - v.published_at)) / 3600, 0)) / NULLIF(cs.subscribers, 0) * 1000, 2)\n    ELSE              CASE WHEN v.published_at IS NOT NULL AND now() > v.published_at THEN ROUND(vs.views::numeric / NULLIF(EXTRACT(epoch FROM (now() - v.published_at)) / 3600, 0), 1) END\n  END AS \"Aufrufe/h\",\n  v.id AS \"Video-ID\"\nFROM videos v\nJOIN channels ch ON ch.id = v.channel_id\nLEFT JOIN LATERAL (\n  SELECT title FROM video_titles\n  WHERE video_id = v.id AND is_canonical = TRUE\n  ORDER BY last_seen_at DESC LIMIT 1\n) ct ON TRUE\nLEFT JOIN LATERAL (\n  SELECT views, likes, comments\n  FROM video_stats WHERE video_id = v.id\n  ORDER BY observed_at DESC LIMIT 1\n) vs ON TRUE\nLEFT JOIN LATERAL (\n  SELECT subscribers FROM channel_stats\n  WHERE channel_id = ch.id ORDER BY observed_at DESC LIMIT 1\n) cs ON TRUE\nORDER BY\n  CASE '${mode}'\n    WHEN 'abos'  THEN vs.views::numeric / NULLIF(cs.subscribers, 0)\n    WHEN 'views' THEN vs.likes::numeric / NULLIF(vs.views, 0)\n    ELSE              vs.views::numeric\n  END DESC NULLS LAST\nLIMIT 25",
+          "refId": "A"
+        }
+      ],
+      "title": "Top 25 Videos — letzte Snapshots",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aufrufe"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aufrufe/h"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Var"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Thumbs"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alter (h)"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 33
+      },
+      "id": 6,
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  ROUND(EXTRACT(epoch FROM (now() - v.published_at)) / 3600) AS \"Alter (h)\",\n  ch.title AS \"Kanal\",\n  ct.title AS \"Titel\",\n  CASE '${mode}'\n    WHEN 'abos'  THEN ROUND(vs.views::numeric / NULLIF(cs.subscribers, 0) * 1000, 1)\n    ELSE                  vs.views::numeric\n  END AS \"Aufrufe\",\n  CASE '${mode}'\n    WHEN 'abos'  THEN ROUND((vs.views::numeric / NULLIF(EXTRACT(epoch FROM (now() - v.published_at)) / 3600, 0)) / NULLIF(cs.subscribers, 0) * 1000, 2)\n    ELSE              CASE WHEN now() > v.published_at THEN ROUND(vs.views::numeric / NULLIF(EXTRACT(epoch FROM (now() - v.published_at)) / 3600, 0), 1) END\n  END AS \"Aufrufe/h\",\n  (SELECT count(DISTINCT title_id) FROM video_variants WHERE video_id = v.id) AS \"Var\",\n  (SELECT count(*) FROM thumbnails WHERE video_id = v.id) AS \"Thumbs\",\n  v.id AS \"Video-ID\"\nFROM videos v\nJOIN channels ch ON ch.id = v.channel_id\nLEFT JOIN LATERAL (\n  SELECT title FROM video_titles\n  WHERE video_id = v.id AND is_canonical = TRUE\n  ORDER BY last_seen_at DESC LIMIT 1\n) ct ON TRUE\nLEFT JOIN LATERAL (\n  SELECT views FROM video_stats WHERE video_id = v.id\n  ORDER BY observed_at DESC LIMIT 1\n) vs ON TRUE\nLEFT JOIN LATERAL (\n  SELECT subscribers FROM channel_stats\n  WHERE channel_id = ch.id ORDER BY observed_at DESC LIMIT 1\n) cs ON TRUE\nWHERE v.published_at >= now() - interval '14 days'\nORDER BY v.published_at DESC\nLIMIT 50",
+          "refId": "A"
+        }
+      ],
+      "title": "Frische Videos (letzte 14 Tage)",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 45
+      },
+      "id": 7,
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  ch.title AS \"Kanal\",\n  ct.title AS \"Titel\",\n  vs.views AS \"Aufrufe\",\n  vs.likes AS \"Likes\",\n  ROUND((vs.likes::numeric / vs.views) * 100, 2) AS \"Like-Rate %\"\nFROM videos v\nJOIN channels ch ON ch.id = v.channel_id\nLEFT JOIN LATERAL (\n  SELECT title FROM video_titles WHERE video_id = v.id AND is_canonical = TRUE\n  ORDER BY last_seen_at DESC LIMIT 1\n) ct ON TRUE\nLEFT JOIN LATERAL (\n  SELECT views, likes FROM video_stats WHERE video_id = v.id\n  ORDER BY observed_at DESC LIMIT 1\n) vs ON TRUE\nWHERE vs.views > 1000 AND vs.likes IS NOT NULL\nORDER BY (vs.likes::numeric / vs.views) DESC\nLIMIT 25",
+          "refId": "A"
+        }
+      ],
+      "title": "Like-Rate-Ranking — wer trifft den Nerv? (mind. 1000 Aufrufe)",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 45
+      },
+      "id": 8,
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  ch.title AS \"Kanal\",\n  ct.title AS \"Titel\",\n  vs.views AS \"Aufrufe\",\n  vs.comments AS \"Kommentare\",\n  ROUND((vs.comments::numeric / vs.views) * 1000, 2) AS \"Kommentare/1k Aufrufe\"\nFROM videos v\nJOIN channels ch ON ch.id = v.channel_id\nLEFT JOIN LATERAL (\n  SELECT title FROM video_titles WHERE video_id = v.id AND is_canonical = TRUE\n  ORDER BY last_seen_at DESC LIMIT 1\n) ct ON TRUE\nLEFT JOIN LATERAL (\n  SELECT views, comments FROM video_stats WHERE video_id = v.id\n  ORDER BY observed_at DESC LIMIT 1\n) vs ON TRUE\nWHERE vs.views > 1000 AND vs.comments IS NOT NULL\nORDER BY (vs.comments::numeric / vs.views) DESC\nLIMIT 25",
+          "refId": "A"
+        }
+      ],
+      "title": "Kommentar-Rate-Ranking (mind. 1000 Aufrufe)",
+      "type": "table"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 39,
+  "tags": [
+    "datenkrake"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": "Absolut",
+          "value": "abs"
+        },
+        "includeAll": false,
+        "label": "Modus",
+        "multi": false,
+        "name": "mode",
+        "options": [
+          {
+            "selected": true,
+            "text": "Absolut",
+            "value": "abs"
+          },
+          {
+            "selected": false,
+            "text": "Pro 1.000 Abos",
+            "value": "abos"
+          },
+          {
+            "selected": false,
+            "text": "Pro 1.000 Aufrufe",
+            "value": "views"
+          }
+        ],
+        "query": "Absolut : abs, Pro 1.000 Abos : abos, Pro 1.000 Aufrufe : views",
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Datenkrake — Wachstum & Performance",
+  "uid": "datenkrake-wachstum"
+}

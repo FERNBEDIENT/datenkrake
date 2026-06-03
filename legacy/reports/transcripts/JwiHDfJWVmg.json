@@ -1,0 +1,1946 @@
+{
+  "video_id": "JwiHDfJWVmg",
+  "title": "Homey Bridge for Beginners | Getting Started with the Smart Home System | How the Homey Bridge Works",
+  "url": "https://www.youtube.com/watch?v=JwiHDfJWVmg",
+  "upload_date": null,
+  "duration": 707.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Das hier ist die Homie Bridge, eine",
+      "start": 0.199,
+      "duration": 3.961
+    },
+    {
+      "text": "super Erweiterung für dein Homi Pro oder",
+      "start": 2.08,
+      "duration": 4.319
+    },
+    {
+      "text": "der Einstieg ins Homi Universum, wie du",
+      "start": 4.16,
+      "duration": 3.52
+    },
+    {
+      "text": "das Ganze nutzen kannst, welche",
+      "start": 6.399,
+      "duration": 2.841
+    },
+    {
+      "text": "Einstellmöglichkeiten es gibt bei der",
+      "start": 7.68,
+      "duration": 2.76
+    },
+    {
+      "text": "Homy Bridge. Genau das schauen wir uns",
+      "start": 9.24,
+      "duration": 4.64
+    },
+    {
+      "text": "an in diesem Video.",
+      "start": 10.44,
+      "duration": 3.44
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 18.199,
+      "duration": 2.521
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 19.56,
+      "duration": 2.6
+    },
+    {
+      "text": "eingeschaltet hast. Wir schauen uns",
+      "start": 20.72,
+      "duration": 3.76
+    },
+    {
+      "text": "heute die Homie Bridge an. Das ist ein",
+      "start": 22.16,
+      "duration": 4.959
+    },
+    {
+      "text": "Erweiterungsmodul für den Hom Pro. Hier",
+      "start": 24.48,
+      "duration": 4.4
+    },
+    {
+      "text": "habe ich die Möglichkeit, die Reichweite",
+      "start": 27.119,
+      "duration": 4.08
+    },
+    {
+      "text": "von me Homi Prose bisschen zu erweitern,",
+      "start": 28.88,
+      "duration": 3.719
+    },
+    {
+      "text": "für wen das jetzt geeignet ist und wie",
+      "start": 31.199,
+      "duration": 2.52
+    },
+    {
+      "text": "man das konfiguriert, das schauen wir",
+      "start": 32.599,
+      "duration": 2.721
+    },
+    {
+      "text": "uns wie gesagt an. Und was ich auch",
+      "start": 33.719,
+      "duration": 3.36
+    },
+    {
+      "text": "nicht wusste, man kann die Homie Bridge",
+      "start": 35.32,
+      "duration": 3.68
+    },
+    {
+      "text": "auch als Einstieg nutzen, um dieses",
+      "start": 37.079,
+      "duration": 3.8
+    },
+    {
+      "text": "ganze Homi System auch ein bisschen zu",
+      "start": 39.0,
+      "duration": 3.76
+    },
+    {
+      "text": "erleben und auszuprobieren, bevor man",
+      "start": 40.879,
+      "duration": 4.081
+    },
+    {
+      "text": "vielleicht den teuren Homi Pro kauft. Da",
+      "start": 42.76,
+      "duration": 3.56
+    },
+    {
+      "text": "ist auf jeden Fall noch einiges dabei,",
+      "start": 44.96,
+      "duration": 2.52
+    },
+    {
+      "text": "was ihr euch anschauen sollte und ich",
+      "start": 46.32,
+      "duration": 2.36
+    },
+    {
+      "text": "würde sagen, wir starten direkt rein in",
+      "start": 47.48,
+      "duration": 2.719
+    },
+    {
+      "text": "den Screencast. Ich würde sagen, als",
+      "start": 48.68,
+      "duration": 2.719
+    },
+    {
+      "text": "allererstes schauen wir uns noch mal so",
+      "start": 50.199,
+      "duration": 3.0
+    },
+    {
+      "text": "ein paar Fakten zur Homie Bridge an,",
+      "start": 51.399,
+      "duration": 2.921
+    },
+    {
+      "text": "damit ihr auch so ein bisschen wisst,",
+      "start": 53.199,
+      "duration": 3.04
+    },
+    {
+      "text": "wie kann man dieses Gerät einordnen. Ihr",
+      "start": 54.32,
+      "duration": 2.919
+    },
+    {
+      "text": "seht's ja auch schon im Hintergrund, das",
+      "start": 56.239,
+      "duration": 1.921
+    },
+    {
+      "text": "werden wir uns gleich auch noch mal",
+      "start": 57.239,
+      "duration": 2.361
+    },
+    {
+      "text": "gemeinsam anschauen, welche",
+      "start": 58.16,
+      "duration": 3.239
+    },
+    {
+      "text": "Konfigurationsmöglichkeiten ich da habe",
+      "start": 59.6,
+      "duration": 3.4
+    },
+    {
+      "text": "und wie ich alles einrichten kann.",
+      "start": 61.399,
+      "duration": 3.201
+    },
+    {
+      "text": "Zunächst einmal sehen wir jetzt hier",
+      "start": 63.0,
+      "duration": 4.84
+    },
+    {
+      "text": "eine Folie, wo ihr z.B. Homi Cloud seht",
+      "start": 64.6,
+      "duration": 4.6
+    },
+    {
+      "text": "und jetzt fragt euch sicher, okay, was",
+      "start": 67.84,
+      "duration": 2.84
+    },
+    {
+      "text": "ist jetzt wieder Homi Cloud? Es gibt den",
+      "start": 69.2,
+      "duration": 3.36
+    },
+    {
+      "text": "Homi Pro, es gibt die Homi Cloud, es",
+      "start": 70.68,
+      "duration": 3.72
+    },
+    {
+      "text": "gibt die Homi Bridge, also ganz viel mit",
+      "start": 72.56,
+      "duration": 4.199
+    },
+    {
+      "text": "dem Homi Wort davor. Ähm, zunächst",
+      "start": 74.4,
+      "duration": 4.24
+    },
+    {
+      "text": "einmal ist es so, dass diese Hom Cloud",
+      "start": 76.759,
+      "duration": 4.36
+    },
+    {
+      "text": "letztendlich ein Einsteiger Variante",
+      "start": 78.64,
+      "duration": 4.28
+    },
+    {
+      "text": "ist. Dazu gehen wir einmal kurz auf die",
+      "start": 81.119,
+      "duration": 4.081
+    },
+    {
+      "text": "Webseite und da sehen wir hier kann ich",
+      "start": 82.92,
+      "duration": 4.76
+    },
+    {
+      "text": "letztendlich mir mit der Kombination der",
+      "start": 85.2,
+      "duration": 4.04
+    },
+    {
+      "text": "Homing Bridge auch einfach einen",
+      "start": 87.68,
+      "duration": 3.799
+    },
+    {
+      "text": "kostenlosen Homie Account anlegen und",
+      "start": 89.24,
+      "duration": 4.199
+    },
+    {
+      "text": "damit Geräte steuern und das coole",
+      "start": 91.479,
+      "duration": 3.721
+    },
+    {
+      "text": "hierbei ist, ich kann dann letztendlich",
+      "start": 93.439,
+      "duration": 3.161
+    },
+    {
+      "text": "die Homy Bridge auch erstmal für den",
+      "start": 95.2,
+      "duration": 2.959
+    },
+    {
+      "text": "Einstieg nutzen, weil es so ist, dass",
+      "start": 96.6,
+      "duration": 4.04
+    },
+    {
+      "text": "diese Homy Bridge kostet 69 €. Das auf",
+      "start": 98.159,
+      "duration": 3.681
+    },
+    {
+      "text": "jeden Fall schon ein sehr guter",
+      "start": 100.64,
+      "duration": 3.32
+    },
+    {
+      "text": "günstiger Einstieg und damit habe ich",
+      "start": 101.84,
+      "duration": 4.48
+    },
+    {
+      "text": "dann die Möglichkeit mein Smart Home zu",
+      "start": 103.96,
+      "duration": 4.479
+    },
+    {
+      "text": "steuern. Äh ich habe hier unbegrenzte",
+      "start": 106.32,
+      "duration": 3.68
+    },
+    {
+      "text": "Geräte, ich kann die Advanced Flows",
+      "start": 108.439,
+      "duration": 3.441
+    },
+    {
+      "text": "machen, ich kann Einblicke äh erstellen,",
+      "start": 110.0,
+      "duration": 3.96
+    },
+    {
+      "text": "also so Energiedashboards. Äh für alle",
+      "start": 111.88,
+      "duration": 3.72
+    },
+    {
+      "text": "von euch, die sagen, okay, ich bin noch",
+      "start": 113.96,
+      "duration": 4.24
+    },
+    {
+      "text": "nicht bereit für den Homip Pro 399 €",
+      "start": 115.6,
+      "duration": 4.4
+    },
+    {
+      "text": "einmalig auszugeben. Da habt ihr die",
+      "start": 118.2,
+      "duration": 3.959
+    },
+    {
+      "text": "Möglichkeit mit der Homi Cloud für 2,99",
+      "start": 120.0,
+      "duration": 3.92
+    },
+    {
+      "text": "€ im Monat das Ganze zu nutzen. Hier",
+      "start": 122.159,
+      "duration": 3.0
+    },
+    {
+      "text": "sehen wir auch noch mal so eine ganz",
+      "start": 123.92,
+      "duration": 3.04
+    },
+    {
+      "text": "gute Übersicht, was ist damit inkludiert",
+      "start": 125.159,
+      "duration": 3.6
+    },
+    {
+      "text": "in der Homi Cloud. So ein paar Sachen",
+      "start": 126.96,
+      "duration": 3.2
+    },
+    {
+      "text": "sind z.B. bin nicht mit drin, wie hier",
+      "start": 128.759,
+      "duration": 3.601
+    },
+    {
+      "text": "die Community Apps für den für die Homi",
+      "start": 130.16,
+      "duration": 4.4
+    },
+    {
+      "text": "Cloud oder für den Homi Bridge. Ähm und",
+      "start": 132.36,
+      "duration": 5.32
+    },
+    {
+      "text": "auch sowas wie Meta oder Thread genauso",
+      "start": 134.56,
+      "duration": 5.08
+    },
+    {
+      "text": "wie es keine LANmöglichkeit gibt. Die",
+      "start": 137.68,
+      "duration": 4.72
+    },
+    {
+      "text": "anderen Sachen wie z.B. Sigbi, Zwaave,",
+      "start": 139.64,
+      "duration": 4.239
+    },
+    {
+      "text": "Bluetooth etc. könnt ihr über die",
+      "start": 142.4,
+      "duration": 3.68
+    },
+    {
+      "text": "Hungleybel Bridge ganz normal nutzen. Äh",
+      "start": 143.879,
+      "duration": 4.561
+    },
+    {
+      "text": "und ein großer Nachteil, den ich hier",
+      "start": 146.08,
+      "duration": 4.239
+    },
+    {
+      "text": "sehe, wenn wirklich das Internet",
+      "start": 148.44,
+      "duration": 3.28
+    },
+    {
+      "text": "ausfällt, könnt ihr letztendlich euer",
+      "start": 150.319,
+      "duration": 3.56
+    },
+    {
+      "text": "Smarthome nicht steuern. Das könnt ihr",
+      "start": 151.72,
+      "duration": 3.72
+    },
+    {
+      "text": "natürlich alles mit der Homie mit dem",
+      "start": 153.879,
+      "duration": 3.761
+    },
+    {
+      "text": "Homi Pro machen. Äh da ist die Frage,",
+      "start": 155.44,
+      "duration": 3.6
+    },
+    {
+      "text": "wie eure Philosophie ist, ob ihr sagt,",
+      "start": 157.64,
+      "duration": 3.2
+    },
+    {
+      "text": "okay, ich will es erstmal austesten,",
+      "start": 159.04,
+      "duration": 3.24
+    },
+    {
+      "text": "will erstmal sagen, okay, ich zahle",
+      "start": 160.84,
+      "duration": 3.479
+    },
+    {
+      "text": "erstmal die 2,99 € im Monat, gibt dann",
+      "start": 162.28,
+      "duration": 3.64
+    },
+    {
+      "text": "vielleicht nicht ganz so viel aus und",
+      "start": 164.319,
+      "duration": 2.881
+    },
+    {
+      "text": "hol mir vielleicht dann später noch den",
+      "start": 165.92,
+      "duration": 3.039
+    },
+    {
+      "text": "Homip Pro oder sagt von vorne rein:",
+      "start": 167.2,
+      "duration": 3.399
+    },
+    {
+      "text": "\"Pass auf, ich investiere jetzt einmal",
+      "start": 168.959,
+      "duration": 4.081
+    },
+    {
+      "text": "die Kohle für den Homip Pro und bin",
+      "start": 170.599,
+      "duration": 3.761
+    },
+    {
+      "text": "damit glücklich und kann damit",
+      "start": 173.04,
+      "duration": 3.4
+    },
+    {
+      "text": "letztendlich alles nutzen.\" Das ist die",
+      "start": 174.36,
+      "duration": 4.12
+    },
+    {
+      "text": "erste Variante. Die zweite Möglichkeit,",
+      "start": 176.44,
+      "duration": 3.68
+    },
+    {
+      "text": "die ich habe, um den Homie Bridge zu",
+      "start": 178.48,
+      "duration": 3.759
+    },
+    {
+      "text": "nutzen, ist die Erweiterung des Homi",
+      "start": 180.12,
+      "duration": 4.08
+    },
+    {
+      "text": "Pros. Das heißt, ihr habt jetzt ein Homi",
+      "start": 182.239,
+      "duration": 4.441
+    },
+    {
+      "text": "Pro und wollt vielleicht noch die",
+      "start": 184.2,
+      "duration": 4.84
+    },
+    {
+      "text": "Reichweite, die Signalstärke in eurem",
+      "start": 186.68,
+      "duration": 4.08
+    },
+    {
+      "text": "Haus und eurer großen Umgebung etwas",
+      "start": 189.04,
+      "duration": 3.8
+    },
+    {
+      "text": "erweitern, dann könnt ihr den Homi Pro",
+      "start": 190.76,
+      "duration": 4.0
+    },
+    {
+      "text": "mit der Homi Bridge verbinden und die",
+      "start": 192.84,
+      "duration": 4.039
+    },
+    {
+      "text": "Homi Bridge erweitert dann letztendlich",
+      "start": 194.76,
+      "duration": 4.92
+    },
+    {
+      "text": "das Ganze einfach und schnell. Wenn wir",
+      "start": 196.879,
+      "duration": 4.44
+    },
+    {
+      "text": "uns d mal anschauen, haben wir hier die",
+      "start": 199.68,
+      "duration": 4.199
+    },
+    {
+      "text": "gängigen Funkstandards im Smart Home",
+      "start": 201.319,
+      "duration": 4.961
+    },
+    {
+      "text": "Bereich, die hier letztendlich erweitert",
+      "start": 203.879,
+      "duration": 5.521
+    },
+    {
+      "text": "werden, sei es WiFi SIG 3.0, Bluetooth",
+      "start": 206.28,
+      "duration": 6.599
+    },
+    {
+      "text": "Low Energy, Zwaave 433 MHz Infrarot und",
+      "start": 209.4,
+      "duration": 5.96
+    },
+    {
+      "text": "jetzt auch neu Metaover Thread, sodass",
+      "start": 212.879,
+      "duration": 4.521
+    },
+    {
+      "text": "ich dann hier auch für die Zukunft",
+      "start": 215.36,
+      "duration": 3.72
+    },
+    {
+      "text": "gewappnet bin, um das Ganze dann auch",
+      "start": 217.4,
+      "duration": 3.36
+    },
+    {
+      "text": "entsprechend verwalten zu können. Hier",
+      "start": 219.08,
+      "duration": 3.32
+    },
+    {
+      "text": "vor mir auf dem Tisch seht ihr jetzt die",
+      "start": 220.76,
+      "duration": 3.52
+    },
+    {
+      "text": "Homie Bridge und eine Homi Pro, den ich",
+      "start": 222.4,
+      "duration": 3.52
+    },
+    {
+      "text": "noch mal rausgekramt habe. Zum",
+      "start": 224.28,
+      "duration": 3.599
+    },
+    {
+      "text": "Vergleich, was ist beim Homie Bridge im",
+      "start": 225.92,
+      "duration": 4.319
+    },
+    {
+      "text": "Lieferumfang enthalten? Zunächst einmal",
+      "start": 227.879,
+      "duration": 4.761
+    },
+    {
+      "text": "die Homy Bridge natürlich und auch ein",
+      "start": 230.239,
+      "duration": 6.521
+    },
+    {
+      "text": "USB Kabel von Micro USB auf USBA und wir",
+      "start": 232.64,
+      "duration": 5.959
+    },
+    {
+      "text": "haben hier einen normalen Stecker, wo",
+      "start": 236.76,
+      "duration": 4.039
+    },
+    {
+      "text": "ich dann das Gerät mit Strom versorgen",
+      "start": 238.599,
+      "duration": 4.0
+    },
+    {
+      "text": "kann. Und wir sehen ja hier die Homie",
+      "start": 240.799,
+      "duration": 3.16
+    },
+    {
+      "text": "Bridge. Bei der ist es so, die hat",
+      "start": 242.599,
+      "duration": 3.92
+    },
+    {
+      "text": "leider noch Micro USB hinten dran, also",
+      "start": 243.959,
+      "duration": 4.761
+    },
+    {
+      "text": "noch nicht USB-C. Die Homip Pro, der",
+      "start": 246.519,
+      "duration": 4.44
+    },
+    {
+      "text": "Homip Pro zum Glück hat schon USB-C,",
+      "start": 248.72,
+      "duration": 3.719
+    },
+    {
+      "text": "sodass da natürlich auch alle neuen",
+      "start": 250.959,
+      "duration": 3.12
+    },
+    {
+      "text": "Standards mit dabei sind. Vom Gewicht",
+      "start": 252.439,
+      "duration": 2.841
+    },
+    {
+      "text": "her ist er auf jeden Fall deutlich",
+      "start": 254.079,
+      "duration": 3.641
+    },
+    {
+      "text": "leichter. Die Größe ist exakt gleich und",
+      "start": 255.28,
+      "duration": 4.519
+    },
+    {
+      "text": "wir sehen hier im Farbvergleich ist die",
+      "start": 257.72,
+      "duration": 3.72
+    },
+    {
+      "text": "Homi Bridge so ein bisschen silber und",
+      "start": 259.799,
+      "duration": 3.481
+    },
+    {
+      "text": "der Homi Pro schwarz, sodass man da auch",
+      "start": 261.44,
+      "duration": 3.56
+    },
+    {
+      "text": "wirklich unterscheiden kann, was jetzt",
+      "start": 263.28,
+      "duration": 3.56
+    },
+    {
+      "text": "was ist. Sonst ist eigentlich von der",
+      "start": 265.0,
+      "duration": 3.6
+    },
+    {
+      "text": "Größe und den Abmessungen alles genau",
+      "start": 266.84,
+      "duration": 3.6
+    },
+    {
+      "text": "gleich. Jetzt habe ich die Homie Bridge",
+      "start": 268.6,
+      "duration": 3.52
+    },
+    {
+      "text": "mal an Strom angeschlossen und wir sehen",
+      "start": 270.44,
+      "duration": 3.4
+    },
+    {
+      "text": "auch hier an der Unterseite hat auch die",
+      "start": 272.12,
+      "duration": 3.68
+    },
+    {
+      "text": "so einen kleinen LED Leuchtring, um",
+      "start": 273.84,
+      "duration": 4.04
+    },
+    {
+      "text": "unterschiedliche Information anzuzeigen.",
+      "start": 275.8,
+      "duration": 3.959
+    },
+    {
+      "text": "Ihr könnt auch in den Flows in Advanced",
+      "start": 277.88,
+      "duration": 3.84
+    },
+    {
+      "text": "Flows auch das einstellen, dass da",
+      "start": 279.759,
+      "duration": 3.561
+    },
+    {
+      "text": "theoretisch dann auch Farben,",
+      "start": 281.72,
+      "duration": 2.8
+    },
+    {
+      "text": "unterschiedliche Farben angezeigt",
+      "start": 283.32,
+      "duration": 2.68
+    },
+    {
+      "text": "werden. Wir wollen die jetzt aber mal in",
+      "start": 284.52,
+      "duration": 3.76
+    },
+    {
+      "text": "der Homip Pro App entsprechend an Start",
+      "start": 286.0,
+      "duration": 3.52
+    },
+    {
+      "text": "bringen. Dazu habe ich die Homip Pro App",
+      "start": 288.28,
+      "duration": 2.68
+    },
+    {
+      "text": "hier schon offen. Dann geht ihr hier",
+      "start": 289.52,
+      "duration": 3.04
+    },
+    {
+      "text": "oben rechts in der Ecke auf diesen",
+      "start": 290.96,
+      "duration": 3.44
+    },
+    {
+      "text": "Plusbalken äh oder auf diesen Plus",
+      "start": 292.56,
+      "duration": 3.84
+    },
+    {
+      "text": "Button und klickt hier auf neues Gerät",
+      "start": 294.4,
+      "duration": 3.6
+    },
+    {
+      "text": "und dann sagt er hier Suche nach neuen",
+      "start": 296.4,
+      "duration": 3.92
+    },
+    {
+      "text": "Geräten. Das dauert dann immer so 1 2 3",
+      "start": 298.0,
+      "duration": 3.88
+    },
+    {
+      "text": "Sekunden, bis er das dann auch gefunden",
+      "start": 300.32,
+      "duration": 3.64
+    },
+    {
+      "text": "hat. Und hier sagt er automatisch schon:",
+      "start": 301.88,
+      "duration": 3.48
+    },
+    {
+      "text": "\"Hey, ich habe hier den Homie Bridge",
+      "start": 303.96,
+      "duration": 2.84
+    },
+    {
+      "text": "gefunden. Möchtest du das Ganze",
+      "start": 305.36,
+      "duration": 2.839
+    },
+    {
+      "text": "verbinden?\" Genau das möchten wir tun.",
+      "start": 306.8,
+      "duration": 3.2
+    },
+    {
+      "text": "Dazu klicke ich hier unten auf Homie",
+      "start": 308.199,
+      "duration": 4.161
+    },
+    {
+      "text": "Bridge verbinden und dann wird da eine",
+      "start": 310.0,
+      "duration": 4.199
+    },
+    {
+      "text": "Verbindung hergestellt. Jetzt kann ich",
+      "start": 312.36,
+      "duration": 3.8
+    },
+    {
+      "text": "hier einrichten, wo dieser Homybrid",
+      "start": 314.199,
+      "duration": 3.201
+    },
+    {
+      "text": "steht. In diesem Fall ist es bei mir",
+      "start": 316.16,
+      "duration": 3.44
+    },
+    {
+      "text": "jetzt im Büro, kann den hinzufügen. Dann",
+      "start": 317.4,
+      "duration": 4.079
+    },
+    {
+      "text": "wird jetzt automatisch das WLAN gescannt",
+      "start": 319.6,
+      "duration": 4.319
+    },
+    {
+      "text": "bzw. verbindet sich mit dem WLAN. Äh,",
+      "start": 321.479,
+      "duration": 3.761
+    },
+    {
+      "text": "das muss ich einmal auswählen. Hier",
+      "start": 323.919,
+      "duration": 3.12
+    },
+    {
+      "text": "wähle ich natürlich mein normales WLAN,",
+      "start": 325.24,
+      "duration": 3.679
+    },
+    {
+      "text": "was ich für den anderen Homy Bridge auch",
+      "start": 327.039,
+      "duration": 3.361
+    },
+    {
+      "text": "habe und dann sehen wir uns gleich",
+      "start": 328.919,
+      "duration": 3.0
+    },
+    {
+      "text": "wieder. Jetzt ist er erfolgreich",
+      "start": 330.4,
+      "duration": 3.079
+    },
+    {
+      "text": "verbunden und das erste, was natürlich",
+      "start": 331.919,
+      "duration": 3.0
+    },
+    {
+      "text": "jetzt so ein Hom Bridge immer macht, ist",
+      "start": 333.479,
+      "duration": 3.72
+    },
+    {
+      "text": "erstmal die aktuelle Firmwert checken äh",
+      "start": 334.919,
+      "duration": 4.201
+    },
+    {
+      "text": "und es wird halt geprüft, ob es eine",
+      "start": 337.199,
+      "duration": 3.12
+    },
+    {
+      "text": "aktuelle Firmw gibt. Es werden ein",
+      "start": 339.12,
+      "duration": 2.88
+    },
+    {
+      "text": "Update installiert und ich find es immer",
+      "start": 340.319,
+      "duration": 2.801
+    },
+    {
+      "text": "sehr cool, wie sie das hier gemacht",
+      "start": 342.0,
+      "duration": 3.12
+    },
+    {
+      "text": "haben, auch mit der im LED-Ring, dass",
+      "start": 343.12,
+      "duration": 3.32
+    },
+    {
+      "text": "der mit dem LED-Ring, dass er das hier",
+      "start": 345.12,
+      "duration": 3.4
+    },
+    {
+      "text": "jetzt updatet. Das dauert jetzt erst ein",
+      "start": 346.44,
+      "duration": 3.0
+    },
+    {
+      "text": "bisschen und dann würde ich sagen, sehen",
+      "start": 348.52,
+      "duration": 2.399
+    },
+    {
+      "text": "wir uns gleich wieder, wenn der zu Ende",
+      "start": 349.44,
+      "duration": 3.16
+    },
+    {
+      "text": "geupdatet hat. Nachdem er jetzt ungefähr",
+      "start": 350.919,
+      "duration": 3.641
+    },
+    {
+      "text": "5 Minuten Software Updates gemacht habe,",
+      "start": 352.6,
+      "duration": 4.0
+    },
+    {
+      "text": "ist jetzt die Homie Bridge verbunden mit",
+      "start": 354.56,
+      "duration": 4.32
+    },
+    {
+      "text": "dem WiFi. Ganz wichtig, ihr müsst auf",
+      "start": 356.6,
+      "duration": 3.96
+    },
+    {
+      "text": "jeden Fall das gleiche WiFi auswählen,",
+      "start": 358.88,
+      "duration": 3.48
+    },
+    {
+      "text": "wo auch euer Homi Pro mit drin ist,",
+      "start": 360.56,
+      "duration": 3.28
+    },
+    {
+      "text": "damit die beiden sich connecten können,",
+      "start": 362.36,
+      "duration": 3.279
+    },
+    {
+      "text": "weil sonst ist klar, findet man das",
+      "start": 363.84,
+      "duration": 3.12
+    },
+    {
+      "text": "Ganze natürlich nicht oder finden die",
+      "start": 365.639,
+      "duration": 3.441
+    },
+    {
+      "text": "sich untereinander und können natürlich",
+      "start": 366.96,
+      "duration": 3.0
+    },
+    {
+      "text": "dann auch nicht eine Verbindung",
+      "start": 369.08,
+      "duration": 2.64
+    },
+    {
+      "text": "herstellen bzw. kann der Homy Bridge",
+      "start": 369.96,
+      "duration": 3.56
+    },
+    {
+      "text": "dann die Verbindung nicht erweitern. Am",
+      "start": 371.72,
+      "duration": 3.4
+    },
+    {
+      "text": "Ende sieht so aus, alles ist bereit und",
+      "start": 373.52,
+      "duration": 3.72
+    },
+    {
+      "text": "ich kann hier auf fortfahren klicken und",
+      "start": 375.12,
+      "duration": 3.4
+    },
+    {
+      "text": "dann ist letztendlich soweit alles",
+      "start": 377.24,
+      "duration": 3.079
+    },
+    {
+      "text": "eingerichtet, dann könnt ihr den ganz",
+      "start": 378.52,
+      "duration": 3.44
+    },
+    {
+      "text": "normal verwalten. Schauen wir uns noch",
+      "start": 380.319,
+      "duration": 3.761
+    },
+    {
+      "text": "ganz kurz die Einstellungsmöglichkeiten",
+      "start": 381.96,
+      "duration": 3.799
+    },
+    {
+      "text": "der Homel Bridge an. Dazu geht ihr",
+      "start": 384.08,
+      "duration": 3.679
+    },
+    {
+      "text": "einfach in eure Geräteübersicht und da",
+      "start": 385.759,
+      "duration": 3.681
+    },
+    {
+      "text": "unter dem Punkt, wo ihr dann die",
+      "start": 387.759,
+      "duration": 3.0
+    },
+    {
+      "text": "Homebridge zugeordnet habt, in meinem",
+      "start": 389.44,
+      "duration": 3.64
+    },
+    {
+      "text": "Fall ist es jetzt im Raumbüro und hier",
+      "start": 390.759,
+      "duration": 4.041
+    },
+    {
+      "text": "sehen wir Übersicht, wo ich den Namen",
+      "start": 393.08,
+      "duration": 3.08
+    },
+    {
+      "text": "definieren kann. Ich kann das Symbol",
+      "start": 394.8,
+      "duration": 2.48
+    },
+    {
+      "text": "definieren und ich kann hier auf",
+      "start": 396.16,
+      "duration": 3.28
+    },
+    {
+      "text": "erweiterte Einstellung klicken. Da habe",
+      "start": 397.28,
+      "duration": 3.44
+    },
+    {
+      "text": "ich z.B. die Möglichkeit hier oben",
+      "start": 399.44,
+      "duration": 3.039
+    },
+    {
+      "text": "diesen LED-Ring. Ihr seht ja hier unten",
+      "start": 400.72,
+      "duration": 3.16
+    },
+    {
+      "text": "haben wir diesen LED-Ring, den könnt ihr",
+      "start": 402.479,
+      "duration": 2.801
+    },
+    {
+      "text": "damit ausschalten. Da könnt ihr hier auf",
+      "start": 403.88,
+      "duration": 3.64
+    },
+    {
+      "text": "Spektrum oder aufgehen. Klickt dann hier",
+      "start": 405.28,
+      "duration": 3.919
+    },
+    {
+      "text": "einmal auf zurück und klickt könnt auf",
+      "start": 407.52,
+      "duration": 2.799
+    },
+    {
+      "text": "speichern klicken und dann wird das",
+      "start": 409.199,
+      "duration": 2.761
+    },
+    {
+      "text": "Ganze gespeichert. Was ich auch sehr",
+      "start": 410.319,
+      "duration": 2.6
+    },
+    {
+      "text": "interessant finde, wir haben hier",
+      "start": 411.96,
+      "duration": 3.32
+    },
+    {
+      "text": "dauerhaften Energieverbrauch von 2,1",
+      "start": 412.919,
+      "duration": 4.361
+    },
+    {
+      "text": "Watt, sodass ich hier auch weiß, okay,",
+      "start": 415.28,
+      "duration": 3.56
+    },
+    {
+      "text": "so viel verbraucht er auch nicht und",
+      "start": 417.28,
+      "duration": 3.08
+    },
+    {
+      "text": "kann den letztendlich dann ganz einfach",
+      "start": 418.84,
+      "duration": 2.759
+    },
+    {
+      "text": "nutzen. Jetzt sehen wir, ist das Ganze",
+      "start": 420.36,
+      "duration": 3.2
+    },
+    {
+      "text": "ausgegangen und damit kann ich jetzt",
+      "start": 421.599,
+      "duration": 4.88
+    },
+    {
+      "text": "letztendlich mein Signal vom Homi Pro",
+      "start": 423.56,
+      "duration": 4.6
+    },
+    {
+      "text": "erweitern. Jetzt stellt sich dir sicher",
+      "start": 426.479,
+      "duration": 3.0
+    },
+    {
+      "text": "die Frage, okay, für wen ist den jetzt",
+      "start": 428.16,
+      "duration": 2.759
+    },
+    {
+      "text": "die Homebridge geeignet und wann sollte",
+      "start": 429.479,
+      "duration": 2.761
+    },
+    {
+      "text": "ich sie überhaupt kaufen? Zunächst",
+      "start": 430.919,
+      "duration": 2.84
+    },
+    {
+      "text": "einmal sehe ich da zwei Varianten. Die",
+      "start": 432.24,
+      "duration": 3.0
+    },
+    {
+      "text": "erste Variante ist, du hast schon einen",
+      "start": 433.759,
+      "duration": 3.84
+    },
+    {
+      "text": "Homipro und willst z.B. dein Netzwerk",
+      "start": 435.24,
+      "duration": 3.359
+    },
+    {
+      "text": "ein bisschen erweitern. Ich könnte mir",
+      "start": 437.599,
+      "duration": 2.841
+    },
+    {
+      "text": "das gut vorstellen, wenn du z.B. ein",
+      "start": 438.599,
+      "duration": 3.241
+    },
+    {
+      "text": "großes Haus hast und sagst, okay, in den",
+      "start": 440.44,
+      "duration": 3.68
+    },
+    {
+      "text": "oberen Etagen reagieren die Sigbi Geräte",
+      "start": 441.84,
+      "duration": 4.0
+    },
+    {
+      "text": "vielleicht nicht ganz so optimal oder",
+      "start": 444.12,
+      "duration": 3.359
+    },
+    {
+      "text": "auch die ganzen allgemeinen, die Smart",
+      "start": 445.84,
+      "duration": 2.96
+    },
+    {
+      "text": "Home Geräte, dann kannst du dir",
+      "start": 447.479,
+      "duration": 2.921
+    },
+    {
+      "text": "überlegen so ein Homy Bridge oben in",
+      "start": 448.8,
+      "duration": 3.32
+    },
+    {
+      "text": "Ober ins Oberschgeschoss zu bauen, das",
+      "start": 450.4,
+      "duration": 3.079
+    },
+    {
+      "text": "Ganze zu verbinden und dann kannst du",
+      "start": 452.12,
+      "duration": 3.759
+    },
+    {
+      "text": "damit den Empfang und die Reichweite vom",
+      "start": 453.479,
+      "duration": 4.201
+    },
+    {
+      "text": "Homi Pro ein bisschen erweitern. Die",
+      "start": 455.879,
+      "duration": 3.481
+    },
+    {
+      "text": "andere Variante ist, du möchtest erstmal",
+      "start": 457.68,
+      "duration": 2.88
+    },
+    {
+      "text": "mit Homi Pro so ein bisschen oder mit",
+      "start": 459.36,
+      "duration": 3.239
+    },
+    {
+      "text": "Homi allgemein reinstarten, möchtest mit",
+      "start": 460.56,
+      "duration": 2.88
+    },
+    {
+      "text": "der Homi Cloud ein bisschen",
+      "start": 462.599,
+      "duration": 1.961
+    },
+    {
+      "text": "rumprobieren, dann kann ich dir auf",
+      "start": 463.44,
+      "duration": 2.28
+    },
+    {
+      "text": "jeden Fall auch hier die Homy Bridge",
+      "start": 464.56,
+      "duration": 2.919
+    },
+    {
+      "text": "empfehlen, weil es ja ein günstiger",
+      "start": 465.72,
+      "duration": 2.919
+    },
+    {
+      "text": "Einstieg ist. Wir haben es ja gerade",
+      "start": 467.479,
+      "duration": 2.881
+    },
+    {
+      "text": "gesehen. Äh und es ist auch kein",
+      "start": 468.639,
+      "duration": 3.12
+    },
+    {
+      "text": "rausgeschmissenes Geld, weil wenn du",
+      "start": 470.36,
+      "duration": 2.959
+    },
+    {
+      "text": "dann sagst, okay, ich find's so cool,",
+      "start": 471.759,
+      "duration": 3.761
+    },
+    {
+      "text": "ich will noch mehr Möglichkeiten haben,",
+      "start": 473.319,
+      "duration": 3.6
+    },
+    {
+      "text": "dann kannst du jederzeit die Homipro",
+      "start": 475.52,
+      "duration": 3.119
+    },
+    {
+      "text": "holen und den natürlich dann auch mit",
+      "start": 476.919,
+      "duration": 3.481
+    },
+    {
+      "text": "der Hom Bridge verbinden, sodass du da",
+      "start": 478.639,
+      "duration": 3.921
+    },
+    {
+      "text": "auch die maximale das maximale Erlebnis",
+      "start": 480.4,
+      "duration": 3.799
+    },
+    {
+      "text": "rausholen kannst. Einen wichtigen",
+      "start": 482.56,
+      "duration": 3.0
+    },
+    {
+      "text": "Hinweis an dieser Stelle möchte ich dir",
+      "start": 484.199,
+      "duration": 3.68
+    },
+    {
+      "text": "zur Homy Bridge noch geben. Wenn du z.B.",
+      "start": 485.56,
+      "duration": 4.12
+    },
+    {
+      "text": "nur Homy Cloud nutzt mit der Homy Bridge",
+      "start": 487.879,
+      "duration": 3.241
+    },
+    {
+      "text": "in Kombination, dann hast du nur die",
+      "start": 489.68,
+      "duration": 3.359
+    },
+    {
+      "text": "Möglichkeit, das Ganze auch online zu",
+      "start": 491.12,
+      "duration": 3.359
+    },
+    {
+      "text": "nutzen. Das heißt, wenn wirklich eine",
+      "start": 493.039,
+      "duration": 3.0
+    },
+    {
+      "text": "Interverbindung besteht, kannst du",
+      "start": 494.479,
+      "duration": 3.481
+    },
+    {
+      "text": "deinen Smartome steuern. Das ist der",
+      "start": 496.039,
+      "duration": 3.801
+    },
+    {
+      "text": "große Vorteil, wenn du z.B. ein Homi Pro",
+      "start": 497.96,
+      "duration": 3.639
+    },
+    {
+      "text": "hast, weil den kannst du auch unabhängig",
+      "start": 499.84,
+      "duration": 3.68
+    },
+    {
+      "text": "vom Internet letztendlich steuern. Das",
+      "start": 501.599,
+      "duration": 3.361
+    },
+    {
+      "text": "heißt, fällt mal die Intelvermindung",
+      "start": 503.52,
+      "duration": 3.2
+    },
+    {
+      "text": "aus, kannst du zu Hause deine Smart Home",
+      "start": 504.96,
+      "duration": 3.799
+    },
+    {
+      "text": "Geräte noch weiterhin über den Hom Pro",
+      "start": 506.72,
+      "duration": 3.919
+    },
+    {
+      "text": "steuern. Das ist halt der große Vorteil",
+      "start": 508.759,
+      "duration": 3.28
+    },
+    {
+      "text": "und ich denke viele von euch da draußen",
+      "start": 510.639,
+      "duration": 2.801
+    },
+    {
+      "text": "sagen: \"Hey, ich will nicht überall eine",
+      "start": 512.039,
+      "duration": 2.761
+    },
+    {
+      "text": "Cloudanbindung haben oder ich will nicht",
+      "start": 513.44,
+      "duration": 3.519
+    },
+    {
+      "text": "überall Abhängigkeit von der Cloud",
+      "start": 514.8,
+      "duration": 3.479
+    },
+    {
+      "text": "haben.\" Das ist natürlich mit dem Homi",
+      "start": 516.959,
+      "duration": 2.96
+    },
+    {
+      "text": "Pro möglich, mit der Homebridge nicht.",
+      "start": 518.279,
+      "duration": 3.44
+    },
+    {
+      "text": "Das normal Zimmer ist an dieser Stelle.",
+      "start": 519.919,
+      "duration": 2.841
+    },
+    {
+      "text": "Grundsätzlich möchte ich an dieser",
+      "start": 521.719,
+      "duration": 2.24
+    },
+    {
+      "text": "Stelle noch mal kurz ein bisschen von",
+      "start": 522.76,
+      "duration": 2.96
+    },
+    {
+      "text": "meinen Erfahrung berichten als",
+      "start": 523.959,
+      "duration": 4.841
+    },
+    {
+      "text": "Hominutzer, der ja schon seit 2022 Homi",
+      "start": 525.72,
+      "duration": 4.64
+    },
+    {
+      "text": "Pro hier zu Hause im Einsatz hat und ich",
+      "start": 528.8,
+      "duration": 3.92
+    },
+    {
+      "text": "muss sagen, das Ding läuft echt super.",
+      "start": 530.36,
+      "duration": 4.08
+    },
+    {
+      "text": "Es gibt viele Verbesserungen in der App.",
+      "start": 532.72,
+      "duration": 3.64
+    },
+    {
+      "text": "Auf der IFA hat man ja auch gesehen, was",
+      "start": 534.44,
+      "duration": 3.88
+    },
+    {
+      "text": "sie jetzt gerade in Planung haben. Und",
+      "start": 536.36,
+      "duration": 3.919
+    },
+    {
+      "text": "was auch ganz wichtig ist, Homi gehört",
+      "start": 538.32,
+      "duration": 3.639
+    },
+    {
+      "text": "mittlerweile zu LG. Das heißt, wir haben",
+      "start": 540.279,
+      "duration": 3.201
+    },
+    {
+      "text": "hier auch einen großen Konzern im",
+      "start": 541.959,
+      "duration": 3.0
+    },
+    {
+      "text": "Hintergrund. Äh und es ist nicht mehr",
+      "start": 543.48,
+      "duration": 3.039
+    },
+    {
+      "text": "nur ein kleiner Startup und hier so eine",
+      "start": 544.959,
+      "duration": 3.12
+    },
+    {
+      "text": "so ein Nischenprodukt, sondern es geht",
+      "start": 546.519,
+      "duration": 3.361
+    },
+    {
+      "text": "jetzt wirklich in die richtige Richtung.",
+      "start": 548.079,
+      "duration": 3.0
+    },
+    {
+      "text": "Und was ich sehr sehr gut finde, das",
+      "start": 549.88,
+      "duration": 3.12
+    },
+    {
+      "text": "habe ich auf der IFA auch gesehen, dass",
+      "start": 551.079,
+      "duration": 4.121
+    },
+    {
+      "text": "LG auch die Homie Geschichten",
+      "start": 553.0,
+      "duration": 4.04
+    },
+    {
+      "text": "integriert. Das heißt, wenn ihr ein Homi",
+      "start": 555.2,
+      "duration": 3.199
+    },
+    {
+      "text": "Pro zu Hause habt und vielleicht auch",
+      "start": 557.04,
+      "duration": 2.72
+    },
+    {
+      "text": "was von LG kaufen wollt, dann könnt ihr",
+      "start": 558.399,
+      "duration": 3.68
+    },
+    {
+      "text": "das Ganze sehr nativ einbinden. Das ist",
+      "start": 559.76,
+      "duration": 4.0
+    },
+    {
+      "text": "natürlich auch ein großer Vorteil, dass",
+      "start": 562.079,
+      "duration": 4.641
+    },
+    {
+      "text": "der Homi jetzt zu LG gehört. Und was",
+      "start": 563.76,
+      "duration": 4.72
+    },
+    {
+      "text": "auch da technologisch einiges passiert",
+      "start": 566.72,
+      "duration": 3.239
+    },
+    {
+      "text": "ist, sie haben jetzt auch ein Energy Tab",
+      "start": 568.48,
+      "duration": 3.08
+    },
+    {
+      "text": "in die App integriert. Also es geht",
+      "start": 569.959,
+      "duration": 2.721
+    },
+    {
+      "text": "immer mehr in diese Richtung.",
+      "start": 571.56,
+      "duration": 2.92
+    },
+    {
+      "text": "Batteriespeicher, ich kann meine PV",
+      "start": 572.68,
+      "duration": 3.68
+    },
+    {
+      "text": "Panels mit integrieren. Äh das haben sie",
+      "start": 574.48,
+      "duration": 4.0
+    },
+    {
+      "text": "schön visualisiert oder auch Dashboards,",
+      "start": 576.36,
+      "duration": 4.159
+    },
+    {
+      "text": "die ich übers iPad in so einem Kioskmus",
+      "start": 578.48,
+      "duration": 3.599
+    },
+    {
+      "text": "fahren kann. Also, da haben Sie schon",
+      "start": 580.519,
+      "duration": 3.601
+    },
+    {
+      "text": "viel mitgedacht. Äh und es man hat auch",
+      "start": 582.079,
+      "duration": 4.641
+    },
+    {
+      "text": "eine große Auswahl an Apps etc. etc. Und",
+      "start": 584.12,
+      "duration": 4.32
+    },
+    {
+      "text": "auch technologisch ist da viel passiert.",
+      "start": 586.72,
+      "duration": 3.799
+    },
+    {
+      "text": "Ich habe jetzt z.B. letztens erst das",
+      "start": 588.44,
+      "duration": 5.32
+    },
+    {
+      "text": "erste Mal mit Metaoverthread eine neue",
+      "start": 590.519,
+      "duration": 5.041
+    },
+    {
+      "text": "Steckdose integriert. Das sieht ja so",
+      "start": 593.76,
+      "duration": 3.16
+    },
+    {
+      "text": "aus, dass man so einen kleinen Metacode",
+      "start": 595.56,
+      "duration": 3.56
+    },
+    {
+      "text": "hat, den man dann letztendlich einscannt",
+      "start": 596.92,
+      "duration": 4.479
+    },
+    {
+      "text": "und dann die Homie, der Homi Pro",
+      "start": 599.12,
+      "duration": 4.159
+    },
+    {
+      "text": "letztendlich über Thread Verbindung",
+      "start": 601.399,
+      "duration": 3.641
+    },
+    {
+      "text": "herstellt und das ganze dann über Meta",
+      "start": 603.279,
+      "duration": 3.081
+    },
+    {
+      "text": "läuft. Also das wird auf jeden Fall auch",
+      "start": 605.04,
+      "duration": 3.32
+    },
+    {
+      "text": "die Zukunft sein. Das kann der Homi Pro",
+      "start": 606.36,
+      "duration": 3.36
+    },
+    {
+      "text": "natürlich auch schon und ich bin",
+      "start": 608.36,
+      "duration": 3.479
+    },
+    {
+      "text": "gespannt, was da passieren wird, wie es",
+      "start": 609.72,
+      "duration": 4.08
+    },
+    {
+      "text": "weitergeht da in der Entwicklung und bin",
+      "start": 611.839,
+      "duration": 3.601
+    },
+    {
+      "text": "da natürlich am Ball und informiere euch",
+      "start": 613.8,
+      "duration": 2.92
+    },
+    {
+      "text": "dann natürlich drüber. Wenn ihr jetzt",
+      "start": 615.44,
+      "duration": 2.92
+    },
+    {
+      "text": "aber noch weitere Informationen zum Homi",
+      "start": 616.72,
+      "duration": 3.559
+    },
+    {
+      "text": "Pro und auch allgemein Tutorials zu Homi",
+      "start": 618.36,
+      "duration": 3.36
+    },
+    {
+      "text": "haben wollt, dann checkt gerne den Link",
+      "start": 620.279,
+      "duration": 2.68
+    },
+    {
+      "text": "unten in der Videobeschreibung. habe ich",
+      "start": 621.72,
+      "duration": 3.239
+    },
+    {
+      "text": "nämlich noch mal die Playlist verlinkt,",
+      "start": 622.959,
+      "duration": 3.56
+    },
+    {
+      "text": "wo letztendlich alles drin ist, was man",
+      "start": 624.959,
+      "duration": 3.241
+    },
+    {
+      "text": "zum Homipr so ein bisschen wissen muss,",
+      "start": 626.519,
+      "duration": 3.56
+    },
+    {
+      "text": "die Einsteiger Tutorials oder auch",
+      "start": 628.2,
+      "duration": 3.36
+    },
+    {
+      "text": "Advanced Flows. Also, da kann man super",
+      "start": 630.079,
+      "duration": 3.921
+    },
+    {
+      "text": "viele Möglichkeiten mit machen, um sein",
+      "start": 631.56,
+      "duration": 4.76
+    },
+    {
+      "text": "Smart Home zu Hause zu automatisieren.",
+      "start": 634.0,
+      "duration": 3.48
+    },
+    {
+      "text": "Jetzt würde ich von dir gerne mal",
+      "start": 636.32,
+      "duration": 2.6
+    },
+    {
+      "text": "wissen, hast du schon Erfahrung mit",
+      "start": 637.48,
+      "duration": 3.08
+    },
+    {
+      "text": "Homie Pro oder auch allgemein mit der",
+      "start": 638.92,
+      "duration": 3.32
+    },
+    {
+      "text": "Homie App gemacht? Wie sieht dein Smart",
+      "start": 640.56,
+      "duration": 3.44
+    },
+    {
+      "text": "Home aus? Was brauchst du? Hast du",
+      "start": 642.24,
+      "duration": 3.64
+    },
+    {
+      "text": "vielleicht noch weitere Fragen zum Homie",
+      "start": 644.0,
+      "duration": 3.079
+    },
+    {
+      "text": "Pro oder zu der Homel Bridge? Dann",
+      "start": 645.88,
+      "duration": 2.56
+    },
+    {
+      "text": "schreibt gerne Kommentar unter dieses",
+      "start": 647.079,
+      "duration": 2.481
+    },
+    {
+      "text": "Video und dann können wir natürlich da",
+      "start": 648.44,
+      "duration": 3.399
+    },
+    {
+      "text": "gerne diskutieren. Alle Links zu allen",
+      "start": 649.56,
+      "duration": 3.279
+    },
+    {
+      "text": "Produkten, die ich euch hier gezeigt",
+      "start": 651.839,
+      "duration": 2.24
+    },
+    {
+      "text": "habe, findet ihr auch noch unten in der",
+      "start": 652.839,
+      "duration": 2.921
+    },
+    {
+      "text": "Videobeschreibung. Wenn du wissen",
+      "start": 654.079,
+      "duration": 3.281
+    },
+    {
+      "text": "möchtest, was abseits von diesem Kanal",
+      "start": 655.76,
+      "duration": 3.48
+    },
+    {
+      "text": "alles passiert hier, welche die nächsten",
+      "start": 657.36,
+      "duration": 3.279
+    },
+    {
+      "text": "Produkte bei mir auf dem Tisch landen,",
+      "start": 659.24,
+      "duration": 2.839
+    },
+    {
+      "text": "dann würde ich dir empfehlen, abonniere",
+      "start": 660.639,
+      "duration": 3.241
+    },
+    {
+      "text": "gerne meinen Instagramkanal. Da gibt's",
+      "start": 662.079,
+      "duration": 3.76
+    },
+    {
+      "text": "immer Updates rund um Produkte, die hier",
+      "start": 663.88,
+      "duration": 3.44
+    },
+    {
+      "text": "auf dem Tisch stehen und die ich gerade",
+      "start": 665.839,
+      "duration": 3.161
+    },
+    {
+      "text": "teste oder auch Situation aus dem",
+      "start": 667.32,
+      "duration": 3.56
+    },
+    {
+      "text": "Alltag, die ich mit euch gerne teile.",
+      "start": 669.0,
+      "duration": 3.32
+    },
+    {
+      "text": "Also folgt mir da gerne. Den Link zu",
+      "start": 670.88,
+      "duration": 2.8
+    },
+    {
+      "text": "meinem Instagramkanal gibt's unten in",
+      "start": 672.32,
+      "duration": 2.68
+    },
+    {
+      "text": "der Videobeschreibung. Wenn dir das",
+      "start": 673.68,
+      "duration": 2.8
+    },
+    {
+      "text": "Video zur Homy Bridge gefallen hat,",
+      "start": 675.0,
+      "duration": 2.6
+    },
+    {
+      "text": "würde ich mich mega freuen, wenn du",
+      "start": 676.48,
+      "duration": 2.359
+    },
+    {
+      "text": "einen Daumen hoch gibst, den Kanal",
+      "start": 677.6,
+      "duration": 2.72
+    },
+    {
+      "text": "abonnierst und natürlich die Glocke",
+      "start": 678.839,
+      "duration": 3.0
+    },
+    {
+      "text": "läutest, damit du zukünftig verleicht",
+      "start": 680.32,
+      "duration": 2.72
+    },
+    {
+      "text": "wirst, sobald ich ein neues Video",
+      "start": 681.839,
+      "duration": 2.68
+    },
+    {
+      "text": "hochlade. Bedanke mich bei dich fürs",
+      "start": 683.04,
+      "duration": 3.16
+    },
+    {
+      "text": "zuschauen und sage ciao bis zum nächsten",
+      "start": 684.519,
+      "duration": 4.681
+    },
+    {
+      "text": "Mal.",
+      "start": 686.2,
+      "duration": 3.0
+    },
+    {
+      "text": "Oh.",
+      "start": 696.16,
+      "duration": 3.0
+    },
+    {
+      "text": "เ",
+      "start": 706.16,
+      "duration": 2.04
+    }
+  ]
+}

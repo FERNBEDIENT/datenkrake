@@ -1,0 +1,2246 @@
+{
+  "video_id": "fx6yhZCUG_U",
+  "title": "Fiber optic basics explained simply | How does fiber optic work? | PC, UPC vs. APC",
+  "url": "https://www.youtube.com/watch?v=fx6yhZCUG_U",
+  "upload_date": null,
+  "duration": 839.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Wenn du dich fragst, wie funktioniert",
+      "start": 0.12,
+      "duration": 2.72
+    },
+    {
+      "text": "eigentlich Glasfaser und wie",
+      "start": 1.599,
+      "duration": 2.72
+    },
+    {
+      "text": "funktioniert die Übertragung in so einem",
+      "start": 2.84,
+      "duration": 3.76
+    },
+    {
+      "text": "Glasfaserkabel und welche Steckertypen",
+      "start": 4.319,
+      "duration": 3.761
+    },
+    {
+      "text": "gibt es? Genau das schauen wir uns an in",
+      "start": 6.6,
+      "duration": 2.83
+    },
+    {
+      "text": "diesem Video.",
+      "start": 8.08,
+      "duration": 7.439
+    },
+    {
+      "text": "[Musik]",
+      "start": 9.43,
+      "duration": 7.49
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 15.519,
+      "duration": 2.68
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 16.92,
+      "duration": 2.8
+    },
+    {
+      "text": "eingeschaltet hast. Heute gibt es ein",
+      "start": 18.199,
+      "duration": 3.121
+    },
+    {
+      "text": "weiteres Grundlagenvideo und ich habe",
+      "start": 19.72,
+      "duration": 3.399
+    },
+    {
+      "text": "mir gedacht, hier diese Glasfaserkabel",
+      "start": 21.32,
+      "duration": 3.4
+    },
+    {
+      "text": "sind ja schön und gut, aber wie",
+      "start": 23.119,
+      "duration": 2.961
+    },
+    {
+      "text": "funktioniert eigentlich Glasfaser",
+      "start": 24.72,
+      "duration": 2.76
+    },
+    {
+      "text": "überhaupt und wie klappt da auch die",
+      "start": 26.08,
+      "duration": 3.16
+    },
+    {
+      "text": "Übertragung und was gibt's da überhaupt",
+      "start": 27.48,
+      "duration": 3.16
+    },
+    {
+      "text": "für Steckertypen? Warum ist dieser",
+      "start": 29.24,
+      "duration": 3.56
+    },
+    {
+      "text": "Stecker z.B. blau und welche",
+      "start": 30.64,
+      "duration": 3.52
+    },
+    {
+      "text": "Unterschiede gibt es da? Da habe ich",
+      "start": 32.8,
+      "duration": 2.759
+    },
+    {
+      "text": "jetzt mal versucht, euch hier das ganze",
+      "start": 34.16,
+      "duration": 3.28
+    },
+    {
+      "text": "mal schematisch in ein Grundlagen Video",
+      "start": 35.559,
+      "duration": 3.401
+    },
+    {
+      "text": "zusammenzufassen und so ein bisschen",
+      "start": 37.44,
+      "duration": 3.32
+    },
+    {
+      "text": "vereinfacht zu erklären. Es gibt",
+      "start": 38.96,
+      "duration": 3.04
+    },
+    {
+      "text": "natürlich dann noch viel viel weitere",
+      "start": 40.76,
+      "duration": 2.479
+    },
+    {
+      "text": "Möglichkeiten, aber ich will einfach mal",
+      "start": 42.0,
+      "duration": 2.92
+    },
+    {
+      "text": "so ein bisschen das Grundverständnis für",
+      "start": 43.239,
+      "duration": 3.361
+    },
+    {
+      "text": "das Thema Glasfaser schaffen, damit ihr",
+      "start": 44.92,
+      "duration": 3.319
+    },
+    {
+      "text": "vielleicht auch demnächst wisst, okay,",
+      "start": 46.6,
+      "duration": 3.2
+    },
+    {
+      "text": "was habe ich denn jetzt bei mir z.B. zu",
+      "start": 48.239,
+      "duration": 4.521
+    },
+    {
+      "text": "Hause für Glasfaseranschluss, für Kabel,",
+      "start": 49.8,
+      "duration": 5.04
+    },
+    {
+      "text": "für Glasfaserkabel oder auch wofür sind",
+      "start": 52.76,
+      "duration": 3.68
+    },
+    {
+      "text": "diese kleinen Module hier, ne? Was kann",
+      "start": 54.84,
+      "duration": 3.16
+    },
+    {
+      "text": "ich damit alles machen? Also, das",
+      "start": 56.44,
+      "duration": 2.279
+    },
+    {
+      "text": "schauen wir uns jetzt mal so ein",
+      "start": 58.0,
+      "duration": 1.84
+    },
+    {
+      "text": "bisschen an in dem Video und ich würde",
+      "start": 58.719,
+      "duration": 2.201
+    },
+    {
+      "text": "sagen, wir starten rein in den",
+      "start": 59.84,
+      "duration": 2.96
+    },
+    {
+      "text": "Screencast. Dieses Video soll erstmal",
+      "start": 60.92,
+      "duration": 4.0
+    },
+    {
+      "text": "nur die Grundlagen zum Thema Glasfaser",
+      "start": 62.8,
+      "duration": 3.56
+    },
+    {
+      "text": "vermitteln. Deswegen habe ich einige",
+      "start": 64.92,
+      "duration": 3.16
+    },
+    {
+      "text": "Aspekte hier nur schematisch und",
+      "start": 66.36,
+      "duration": 3.24
+    },
+    {
+      "text": "vereinfacht dargestellt. Wenn wir über",
+      "start": 68.08,
+      "duration": 3.24
+    },
+    {
+      "text": "moderne Netzwerke und schnelles Inhalt",
+      "start": 69.6,
+      "duration": 3.48
+    },
+    {
+      "text": "sprechen, fällt meist der Begriff",
+      "start": 71.32,
+      "duration": 3.6
+    },
+    {
+      "text": "Glasfaser. Aber was genau steckt",
+      "start": 73.08,
+      "duration": 3.56
+    },
+    {
+      "text": "dahinter und worin liegt eigentlich der",
+      "start": 74.92,
+      "duration": 3.76
+    },
+    {
+      "text": "Unterschied zum klassischen Kupferkabel?",
+      "start": 76.64,
+      "duration": 3.839
+    },
+    {
+      "text": "Glaswasserkabel sind heute ein fester",
+      "start": 78.68,
+      "duration": 3.28
+    },
+    {
+      "text": "Bestandteil in der Netzwerk und",
+      "start": 80.479,
+      "duration": 2.96
+    },
+    {
+      "text": "Telekommunikationstechnik. Sie",
+      "start": 81.96,
+      "duration": 3.0
+    },
+    {
+      "text": "verdrängen zunehmend die alten",
+      "start": 83.439,
+      "duration": 3.441
+    },
+    {
+      "text": "Kupferleitung, weil sie gleich mehrere",
+      "start": 84.96,
+      "duration": 3.519
+    },
+    {
+      "text": "Vorteile bieten. Zum einen ermöglichen",
+      "start": 86.88,
+      "duration": 3.4
+    },
+    {
+      "text": "sie deutlich höhere Übertragungsraten.",
+      "start": 88.479,
+      "duration": 3.6
+    },
+    {
+      "text": "Zum anderen können Sie große Entfernung",
+      "start": 90.28,
+      "duration": 3.56
+    },
+    {
+      "text": "ohne Verstärker überbrücken. Der Grund",
+      "start": 92.079,
+      "duration": 3.641
+    },
+    {
+      "text": "dafür liegt im völlig unterschiedlichen",
+      "start": 93.84,
+      "duration": 3.88
+    },
+    {
+      "text": "Funktionsprinzip. Bei Kupferkabeln",
+      "start": 95.72,
+      "duration": 3.56
+    },
+    {
+      "text": "werden Informationen mit Hilfe von",
+      "start": 97.72,
+      "duration": 3.399
+    },
+    {
+      "text": "elektrischen Signalen übertragen. Also",
+      "start": 99.28,
+      "duration": 3.799
+    },
+    {
+      "text": "durchwandernde Elektronen. In einem",
+      "start": 101.119,
+      "duration": 3.881
+    },
+    {
+      "text": "Glasfaserkabel hingegen übernehmen Licht",
+      "start": 103.079,
+      "duration": 3.801
+    },
+    {
+      "text": "oder Laserstrahlen den Transport der",
+      "start": 105.0,
+      "duration": 3.6
+    },
+    {
+      "text": "Daten. Man spricht deshalb auch von",
+      "start": 106.88,
+      "duration": 3.64
+    },
+    {
+      "text": "Lichtwellenleitern. Zusammenfassen lässt",
+      "start": 108.6,
+      "duration": 3.72
+    },
+    {
+      "text": "sich sagen, viel höhere Bandbreiten,",
+      "start": 110.52,
+      "duration": 3.68
+    },
+    {
+      "text": "geringere Verluste und eine Technologie,",
+      "start": 112.32,
+      "duration": 4.04
+    },
+    {
+      "text": "die für die Zukunft nahezu unbegrenzt",
+      "start": 114.2,
+      "duration": 3.72
+    },
+    {
+      "text": "skalierbar ist. Wichtig zu wissen ist",
+      "start": 116.36,
+      "duration": 2.88
+    },
+    {
+      "text": "allerdings, es gibt verschiedene",
+      "start": 117.92,
+      "duration": 2.92
+    },
+    {
+      "text": "Fasertypen mit unterschiedlichen",
+      "start": 119.24,
+      "duration": 3.76
+    },
+    {
+      "text": "Eigenschaften. Das macht Glasfaser so",
+      "start": 120.84,
+      "duration": 3.879
+    },
+    {
+      "text": "vielseitig einsetzbar. Schauen wir uns",
+      "start": 123.0,
+      "duration": 3.479
+    },
+    {
+      "text": "einmal den Aufbau einer Glasfaser",
+      "start": 124.719,
+      "duration": 3.721
+    },
+    {
+      "text": "genauer an. Eine Glasfaser, auch wie",
+      "start": 126.479,
+      "duration": 3.521
+    },
+    {
+      "text": "gesagt Lichtwellenleiter genannt,",
+      "start": 128.44,
+      "duration": 3.28
+    },
+    {
+      "text": "besteht entweder aus Glas oder aus",
+      "start": 130.0,
+      "duration": 3.72
+    },
+    {
+      "text": "speziellem Kunststoff. Sie ist extrem",
+      "start": 131.72,
+      "duration": 4.0
+    },
+    {
+      "text": "dünn, flexibel und gleichzeitig sehr",
+      "start": 133.72,
+      "duration": 3.56
+    },
+    {
+      "text": "empfindlich, weshalb das Verlegen",
+      "start": 135.72,
+      "duration": 3.08
+    },
+    {
+      "text": "Fachwissen erfordert. Im Inneren",
+      "start": 137.28,
+      "duration": 3.599
+    },
+    {
+      "text": "befindet sich der Faserkern. Er ist von",
+      "start": 138.8,
+      "duration": 4.2
+    },
+    {
+      "text": "einem Mantelglas umgeben und beide",
+      "start": 140.879,
+      "duration": 3.64
+    },
+    {
+      "text": "besitzen unterschiedliche optische",
+      "start": 143.0,
+      "duration": 3.04
+    },
+    {
+      "text": "Eigenschaft. Der Kern hat einen etwas",
+      "start": 144.519,
+      "duration": 3.641
+    },
+    {
+      "text": "höheren Brechungsindex als der Mantel.",
+      "start": 146.04,
+      "duration": 3.6
+    },
+    {
+      "text": "Dadurch wird das Licht an der Grenze",
+      "start": 148.16,
+      "duration": 2.56
+    },
+    {
+      "text": "zwischen den beiden Schichten",
+      "start": 149.64,
+      "duration": 3.239
+    },
+    {
+      "text": "reflektiert. Dieses Prinzip nennt man",
+      "start": 150.72,
+      "duration": 3.92
+    },
+    {
+      "text": "Totalreflektion. So bleibt der",
+      "start": 152.879,
+      "duration": 3.44
+    },
+    {
+      "text": "Lichtstrahl im Kern gefangen und kann",
+      "start": 154.64,
+      "duration": 3.72
+    },
+    {
+      "text": "sich nahezu verlustfrei über weite",
+      "start": 156.319,
+      "duration": 4.121
+    },
+    {
+      "text": "Strecken ausbreiten. Um den Mantel herum",
+      "start": 158.36,
+      "duration": 3.72
+    },
+    {
+      "text": "liegt eine Kunststoffbestichtung, das",
+      "start": 160.44,
+      "duration": 3.32
+    },
+    {
+      "text": "sogenannte Coating. Es schützt die",
+      "start": 162.08,
+      "duration": 3.6
+    },
+    {
+      "text": "empfindliche Glasfaser. Zusätzlich gibt",
+      "start": 163.76,
+      "duration": 3.52
+    },
+    {
+      "text": "es auch noch einen Schutzmantel, die die",
+      "start": 165.68,
+      "duration": 3.72
+    },
+    {
+      "text": "Faser robust gegen äußere Einflüsse",
+      "start": 167.28,
+      "duration": 3.72
+    },
+    {
+      "text": "macht. Glasfaser unterscheiden sich",
+      "start": 169.4,
+      "duration": 3.72
+    },
+    {
+      "text": "grundsätzlich im Durchmesser des Kerns",
+      "start": 171.0,
+      "duration": 4.12
+    },
+    {
+      "text": "und im Verlauf des Brechungsindexs. Man",
+      "start": 173.12,
+      "duration": 3.92
+    },
+    {
+      "text": "spricht z.B. von Single Mode oder",
+      "start": 175.12,
+      "duration": 4.16
+    },
+    {
+      "text": "Multimode Fasern. Je nach Typ kann dabei",
+      "start": 177.04,
+      "duration": 3.32
+    },
+    {
+      "text": "unterschiedliche Lichtmoden",
+      "start": 179.28,
+      "duration": 2.599
+    },
+    {
+      "text": "transportiert werden, was sich auf",
+      "start": 180.36,
+      "duration": 3.48
+    },
+    {
+      "text": "Reichweite und Bandbreite auswirgt.",
+      "start": 181.879,
+      "duration": 3.601
+    },
+    {
+      "text": "Zusammengefasst und kurz gesagt, der",
+      "start": 183.84,
+      "duration": 3.679
+    },
+    {
+      "text": "Kern transportiert das Lichtsignal. Der",
+      "start": 185.48,
+      "duration": 3.479
+    },
+    {
+      "text": "Mantel hält es im Inneren und die",
+      "start": 187.519,
+      "duration": 3.44
+    },
+    {
+      "text": "äußeren Schichten schützen die Faser,",
+      "start": 188.959,
+      "duration": 3.761
+    },
+    {
+      "text": "damit am Ende unsere Daten sicher und",
+      "start": 190.959,
+      "duration": 3.321
+    },
+    {
+      "text": "schnell übertragen werden. Jetzt kennen",
+      "start": 192.72,
+      "duration": 3.159
+    },
+    {
+      "text": "wir den Aufbau der Glasfaser. Stellt",
+      "start": 194.28,
+      "duration": 3.36
+    },
+    {
+      "text": "sich die nächste Frage, wie läuft jetzt",
+      "start": 195.879,
+      "duration": 3.521
+    },
+    {
+      "text": "eigentlich die Übertragung ab? Am Anfang",
+      "start": 197.64,
+      "duration": 3.44
+    },
+    {
+      "text": "steht immer ein Sender, der wandelt",
+      "start": 199.4,
+      "duration": 3.759
+    },
+    {
+      "text": "digitale Daten, also Nullen und Einsen,",
+      "start": 201.08,
+      "duration": 4.68
+    },
+    {
+      "text": "in kurze Lichtimpulse um. Meist ein",
+      "start": 203.159,
+      "duration": 5.121
+    },
+    {
+      "text": "Laser oder eine LED-Diode. Diese Impulse",
+      "start": 205.76,
+      "duration": 4.119
+    },
+    {
+      "text": "werden in der Faser eingespeist und",
+      "start": 208.28,
+      "duration": 3.599
+    },
+    {
+      "text": "laufen dann durch den Faserken bis zum",
+      "start": 209.879,
+      "duration": 3.961
+    },
+    {
+      "text": "Ziel. Die Besonderheit: Ein einziges",
+      "start": 211.879,
+      "duration": 3.481
+    },
+    {
+      "text": "Kabel kann gleichzeitig viele",
+      "start": 213.84,
+      "duration": 2.84
+    },
+    {
+      "text": "verschiedene Lichtsignale",
+      "start": 215.36,
+      "duration": 3.079
+    },
+    {
+      "text": "transportieren. Das funktioniert über",
+      "start": 216.68,
+      "duration": 3.4
+    },
+    {
+      "text": "unterschiedliche Farben. Das nennt man",
+      "start": 218.439,
+      "duration": 3.44
+    },
+    {
+      "text": "dann auch Wellenläng. So lassen sich",
+      "start": 220.08,
+      "duration": 3.68
+    },
+    {
+      "text": "enorm viele Datenmengen parallel",
+      "start": 221.879,
+      "duration": 3.28
+    },
+    {
+      "text": "übertragen. Am Ende der Strecke",
+      "start": 223.76,
+      "duration": 3.199
+    },
+    {
+      "text": "übernimmt ein Empfänger. Er wandelt die",
+      "start": 225.159,
+      "duration": 3.44
+    },
+    {
+      "text": "Lichtimpulse wieder in elektrische",
+      "start": 226.959,
+      "duration": 3.881
+    },
+    {
+      "text": "Signale um, die dann vom Router oder vom",
+      "start": 228.599,
+      "duration": 3.72
+    },
+    {
+      "text": "Server verarbeitet werden können. Der",
+      "start": 230.84,
+      "duration": 3.28
+    },
+    {
+      "text": "Trick bei der Übertragung liegt darin,",
+      "start": 232.319,
+      "duration": 3.681
+    },
+    {
+      "text": "Daten in Licht umzuwandeln, sie",
+      "start": 234.12,
+      "duration": 3.959
+    },
+    {
+      "text": "gebündelt und nahezu verlustfrei durch",
+      "start": 236.0,
+      "duration": 4.079
+    },
+    {
+      "text": "die Phaser zu schicken und am Ende am",
+      "start": 238.079,
+      "duration": 3.8
+    },
+    {
+      "text": "Ziel wieder in nutzbare Informationen",
+      "start": 240.079,
+      "duration": 3.24
+    },
+    {
+      "text": "zurückzuwandeln. Schauen wir uns jetzt",
+      "start": 241.879,
+      "duration": 2.92
+    },
+    {
+      "text": "einmal den Unterschied zwischen Single",
+      "start": 243.319,
+      "duration": 3.48
+    },
+    {
+      "text": "Mode und Multimode an. Der Unterschied",
+      "start": 244.799,
+      "duration": 3.561
+    },
+    {
+      "text": "liegt vor allem im Durchmesser des",
+      "start": 246.799,
+      "duration": 3.681
+    },
+    {
+      "text": "Faserkerns. Bei Single Mode ist der Kern",
+      "start": 248.36,
+      "duration": 4.879
+    },
+    {
+      "text": "extrem dünn, nur etwa 9 Mikromet.",
+      "start": 250.48,
+      "duration": 4.56
+    },
+    {
+      "text": "Dadurch passt nur einziger Lichtstein",
+      "start": 253.239,
+      "duration": 3.761
+    },
+    {
+      "text": "durch. Das Licht läuft also gradlinig",
+      "start": 255.04,
+      "duration": 4.12
+    },
+    {
+      "text": "durch die Faser, fast ohne Umwege. Das",
+      "start": 257.0,
+      "duration": 3.959
+    },
+    {
+      "text": "Ergebnis: sehr hohe Geschwindigkeiten",
+      "start": 259.16,
+      "duration": 3.72
+    },
+    {
+      "text": "und große Reichweite perfekt für",
+      "start": 260.959,
+      "duration": 3.881
+    },
+    {
+      "text": "Verbindung über viele Kilometer. Bei",
+      "start": 262.88,
+      "duration": 5.16
+    },
+    {
+      "text": "Multimode ist der KN4 größer, ab OM2 bei",
+      "start": 264.84,
+      "duration": 5.52
+    },
+    {
+      "text": "50 Mikromet. Dadurch können mehrere",
+      "start": 268.04,
+      "duration": 3.96
+    },
+    {
+      "text": "Lichtstrahlen gleichzeitig durch die",
+      "start": 270.36,
+      "duration": 3.44
+    },
+    {
+      "text": "Fasern laufen. Diese reflektieren dabei",
+      "start": 272.0,
+      "duration": 3.199
+    },
+    {
+      "text": "in unterschiedlichen Winkeln hin und",
+      "start": 273.8,
+      "duration": 3.48
+    },
+    {
+      "text": "her. Das ist einfacher und günstiger,",
+      "start": 275.199,
+      "duration": 3.881
+    },
+    {
+      "text": "aber es entstehen kleine Verzögerungen",
+      "start": 277.28,
+      "duration": 3.44
+    },
+    {
+      "text": "und Verluste. Deshalb eignet sich",
+      "start": 279.08,
+      "duration": 3.559
+    },
+    {
+      "text": "Multimode vor allem für kürzere Strecken",
+      "start": 280.72,
+      "duration": 3.88
+    },
+    {
+      "text": "wie innerhalb eines Gebäudes oder eines",
+      "start": 282.639,
+      "duration": 4.0
+    },
+    {
+      "text": "Rechenzentrum. Ganz kurz gesagt: Single",
+      "start": 284.6,
+      "duration": 3.92
+    },
+    {
+      "text": "Mode gleich dünner Kern, ein",
+      "start": 286.639,
+      "duration": 3.601
+    },
+    {
+      "text": "Lichtstrahl, weite Entfernung,",
+      "start": 288.52,
+      "duration": 3.399
+    },
+    {
+      "text": "Multimode, dicker Kern, viele",
+      "start": 290.24,
+      "duration": 3.32
+    },
+    {
+      "text": "Lichtstrahlen, kurze Entfernung. Hier",
+      "start": 291.919,
+      "duration": 3.0
+    },
+    {
+      "text": "seht ihr jetzt eine Übersicht von vor",
+      "start": 293.56,
+      "duration": 3.4
+    },
+    {
+      "text": "und Nachteilen von Single Mode und",
+      "start": 294.919,
+      "duration": 4.081
+    },
+    {
+      "text": "Multimode. Es ist auch so, dass man hier",
+      "start": 296.96,
+      "duration": 4.0
+    },
+    {
+      "text": "unterschiedliche Modi hat, also",
+      "start": 299.0,
+      "duration": 3.36
+    },
+    {
+      "text": "unterschiedliche Kategorien. Es gibt",
+      "start": 300.96,
+      "duration": 3.76
+    },
+    {
+      "text": "z.B. über Single Mode einen gelben",
+      "start": 302.36,
+      "duration": 4.88
+    },
+    {
+      "text": "Mantel, das ist dann OS1, das ist für",
+      "start": 304.72,
+      "duration": 4.56
+    },
+    {
+      "text": "Anwendung für kürzere Strecken bis 10",
+      "start": 307.24,
+      "duration": 4.72
+    },
+    {
+      "text": "km. Und dann haben wir noch OS2 für",
+      "start": 309.28,
+      "duration": 4.32
+    },
+    {
+      "text": "Anwendung mit für längere Strecken mit",
+      "start": 311.96,
+      "duration": 4.0
+    },
+    {
+      "text": "bis zu 200 km. Und da ist es so, dass",
+      "start": 313.6,
+      "duration": 4.76
+    },
+    {
+      "text": "wir beim Multimode auch insgesamt vier",
+      "start": 315.96,
+      "duration": 4.88
+    },
+    {
+      "text": "Kategorien haben von Optical Mode 1 bis",
+      "start": 318.36,
+      "duration": 4.8
+    },
+    {
+      "text": "Optical Mode 4. Da ist es so, dass wir",
+      "start": 320.84,
+      "duration": 5.44
+    },
+    {
+      "text": "Optical Mode 1 diesen größeren Kern von",
+      "start": 323.16,
+      "duration": 6.44
+    },
+    {
+      "text": "62,5 Mikromet haben. Da kann ich dann 10",
+      "start": 326.28,
+      "duration": 6.32
+    },
+    {
+      "text": "Gabit bis 33 m. Dann haben wir hier",
+      "start": 329.6,
+      "duration": 6.36
+    },
+    {
+      "text": "quasi ein OM2. Beide Kategorien erkennt",
+      "start": 332.6,
+      "duration": 5.64
+    },
+    {
+      "text": "man am orangenen Mantel. Da haben wir",
+      "start": 335.96,
+      "duration": 3.84
+    },
+    {
+      "text": "quasi dann auch die Möglichkeit 10",
+      "start": 338.24,
+      "duration": 4.6
+    },
+    {
+      "text": "Gabbit auf bis zu 82 m zu verteilen.",
+      "start": 339.8,
+      "duration": 5.48
+    },
+    {
+      "text": "Dann gibt's die OM Kategorie 3, das ist",
+      "start": 342.84,
+      "duration": 4.84
+    },
+    {
+      "text": "Türkis. Da haben wir dann auch 10 Gabit",
+      "start": 345.28,
+      "duration": 6.44
+    },
+    {
+      "text": "auf bis zu 300 m und bei Laseratz bis zu",
+      "start": 347.68,
+      "duration": 7.0
+    },
+    {
+      "text": "100 m und OM4 ist dann Türkis. Das ist",
+      "start": 351.72,
+      "duration": 5.4
+    },
+    {
+      "text": "die Weiterentwicklung von OM3. Die wird",
+      "start": 354.68,
+      "duration": 4.0
+    },
+    {
+      "text": "quasi eigentlich in der Regel sehr oft",
+      "start": 357.12,
+      "duration": 3.48
+    },
+    {
+      "text": "verwendet. Aber da ganz wichtig, es sind",
+      "start": 358.68,
+      "duration": 4.0
+    },
+    {
+      "text": "zwar die Farben definiert, aber zur",
+      "start": 360.6,
+      "duration": 3.52
+    },
+    {
+      "text": "Sicherheit immer auf die Beschriftung",
+      "start": 362.68,
+      "duration": 3.04
+    },
+    {
+      "text": "des Kabels achten, dass ihr da auf jeden",
+      "start": 364.12,
+      "duration": 3.4
+    },
+    {
+      "text": "Fall das richtige Glasfaserkabel habt.",
+      "start": 365.72,
+      "duration": 2.72
+    },
+    {
+      "text": "So, wenn wir uns jetzt hier noch mal die",
+      "start": 367.52,
+      "duration": 2.48
+    },
+    {
+      "text": "Übersicht anschauen, wie gesagt, Single",
+      "start": 368.44,
+      "duration": 3.44
+    },
+    {
+      "text": "Mode, Multimode haben wir ja einmal 9",
+      "start": 370.0,
+      "duration": 4.44
+    },
+    {
+      "text": "Mikrometer und einmal 50 im Multimode.",
+      "start": 371.88,
+      "duration": 5.159
+    },
+    {
+      "text": "Laser Lichtquellen sind hier quasi Laser",
+      "start": 374.44,
+      "duration": 5.08
+    },
+    {
+      "text": "und LED bei Multimode. Das eine ist",
+      "start": 377.039,
+      "duration": 3.641
+    },
+    {
+      "text": "günstiger, das andere ist ein bisschen",
+      "start": 379.52,
+      "duration": 2.76
+    },
+    {
+      "text": "teurer, dafür präziser. Dann haben wir",
+      "start": 380.68,
+      "duration": 3.12
+    },
+    {
+      "text": "hier die Signalführung. Das ist in",
+      "start": 382.28,
+      "duration": 2.88
+    },
+    {
+      "text": "diesem Fall bei Single Mode ein",
+      "start": 383.8,
+      "duration": 4.2
+    },
+    {
+      "text": "Lichtstrahl und beim äh beim Multimode",
+      "start": 385.16,
+      "duration": 4.24
+    },
+    {
+      "text": "sind es mehrere Lichtstrahlen.",
+      "start": 388.0,
+      "duration": 3.08
+    },
+    {
+      "text": "Reichweite ist es ja so, dass wir Single",
+      "start": 389.4,
+      "duration": 4.079
+    },
+    {
+      "text": "Mode quasi auch für größere Distanzen",
+      "start": 391.08,
+      "duration": 3.72
+    },
+    {
+      "text": "nutzen können. Ich sag das ja gerade",
+      "start": 393.479,
+      "duration": 4.44
+    },
+    {
+      "text": "schon bis zu 100 km und darüber hinaus.",
+      "start": 394.8,
+      "duration": 4.56
+    },
+    {
+      "text": "Und Multimodes sind wirklich kurze",
+      "start": 397.919,
+      "duration": 3.56
+    },
+    {
+      "text": "Strecken, wo man wirklich z.B. in dem",
+      "start": 399.36,
+      "duration": 3.959
+    },
+    {
+      "text": "rechten Zentrum Anbindung hat.",
+      "start": 401.479,
+      "duration": 4.28
+    },
+    {
+      "text": "Bandbreite ist bei Single Mode sehr hoch",
+      "start": 403.319,
+      "duration": 4.361
+    },
+    {
+      "text": "und natürlich bei Multimode ein bisschen",
+      "start": 405.759,
+      "duration": 4.041
+    },
+    {
+      "text": "niedriger durch die Reflexion etc. Ähm,",
+      "start": 407.68,
+      "duration": 4.359
+    },
+    {
+      "text": "Kosten sind auch da ähm ein bisschen",
+      "start": 409.8,
+      "duration": 4.2
+    },
+    {
+      "text": "höher bei dem Single Mode. Dafür haben",
+      "start": 412.039,
+      "duration": 3.6
+    },
+    {
+      "text": "wir natürlich eine präzisere Verbindung.",
+      "start": 414.0,
+      "duration": 3.319
+    },
+    {
+      "text": "Multimode ist ein bisschen günstiger.",
+      "start": 415.639,
+      "duration": 3.201
+    },
+    {
+      "text": "Ähm, wie gesagt, Vorteile sind",
+      "start": 417.319,
+      "duration": 3.921
+    },
+    {
+      "text": "Reichweite und entsprechend auch",
+      "start": 418.84,
+      "duration": 3.96
+    },
+    {
+      "text": "kostengünstige Sachen beim beim",
+      "start": 421.24,
+      "duration": 3.799
+    },
+    {
+      "text": "Multimode. Nachteile. Beim beim Single",
+      "start": 422.8,
+      "duration": 3.72
+    },
+    {
+      "text": "Mode ist es teurer, aufwendiger zu",
+      "start": 425.039,
+      "duration": 3.201
+    },
+    {
+      "text": "spleißen und verbindet. Und beim",
+      "start": 426.52,
+      "duration": 3.32
+    },
+    {
+      "text": "Multimode haben wir kürze Reichweiten.",
+      "start": 428.24,
+      "duration": 2.959
+    },
+    {
+      "text": "Da muss man auch immer gucken, wo das",
+      "start": 429.84,
+      "duration": 3.24
+    },
+    {
+      "text": "dann einzusetzen ist. Single Mode wird",
+      "start": 431.199,
+      "duration": 3.68
+    },
+    {
+      "text": "auch heutzutage meistens bei den ganzen",
+      "start": 433.08,
+      "duration": 3.16
+    },
+    {
+      "text": "Glasfaserleitungen, die wir hier so in",
+      "start": 434.879,
+      "duration": 3.281
+    },
+    {
+      "text": "den Straßen sehen, verwendet. Wir sehen",
+      "start": 436.24,
+      "duration": 3.44
+    },
+    {
+      "text": "es ja auch schon hier. äh oder auch ein",
+      "start": 438.16,
+      "duration": 2.92
+    },
+    {
+      "text": "Rechenzentrum. Also, da können wir eine",
+      "start": 439.68,
+      "duration": 2.76
+    },
+    {
+      "text": "große Distanz",
+      "start": 441.08,
+      "duration": 3.399
+    },
+    {
+      "text": "quasi nutzen oder auch der klassische",
+      "start": 442.44,
+      "duration": 3.759
+    },
+    {
+      "text": "Glasfaser Hausanschuss bei euch zu Hause",
+      "start": 444.479,
+      "duration": 3.521
+    },
+    {
+      "text": "wird in der Regel auch mit Single Mode",
+      "start": 446.199,
+      "duration": 3.4
+    },
+    {
+      "text": "gemacht. Und bei Multimode haben wir",
+      "start": 448.0,
+      "duration": 2.84
+    },
+    {
+      "text": "dann z.B. eine Gebäude oder",
+      "start": 449.599,
+      "duration": 3.121
+    },
+    {
+      "text": "Etagenverkabelung in Rechenzentrum, wo",
+      "start": 450.84,
+      "duration": 3.6
+    },
+    {
+      "text": "man wirklich kurze Distanzen hat, um das",
+      "start": 452.72,
+      "duration": 3.479
+    },
+    {
+      "text": "dann auch vernünftig realisieren zu",
+      "start": 454.44,
+      "duration": 3.199
+    },
+    {
+      "text": "können. Damit ihr auf der nächsten Folie",
+      "start": 456.199,
+      "duration": 3.28
+    },
+    {
+      "text": "besser versteht, was die Abkürzung der",
+      "start": 457.639,
+      "duration": 3.921
+    },
+    {
+      "text": "einzelnen Glasfaserstecker bedeuten,",
+      "start": 459.479,
+      "duration": 3.16
+    },
+    {
+      "text": "schauen wir uns erstmal die",
+      "start": 461.56,
+      "duration": 2.599
+    },
+    {
+      "text": "unterschiedlichen Schliffe an. Bei",
+      "start": 462.639,
+      "duration": 3.201
+    },
+    {
+      "text": "Glasfasersteckern hört man oft die",
+      "start": 464.159,
+      "duration": 4.921
+    },
+    {
+      "text": "Begriffe PC, UPC und APC. Dahinter",
+      "start": 465.84,
+      "duration": 4.759
+    },
+    {
+      "text": "steckt die Art und Weise, wie die",
+      "start": 469.08,
+      "duration": 3.559
+    },
+    {
+      "text": "Stirnfläche der Faser poliert ist, also",
+      "start": 470.599,
+      "duration": 3.921
+    },
+    {
+      "text": "die Fläche über die zwei Fasern",
+      "start": 472.639,
+      "duration": 3.441
+    },
+    {
+      "text": "miteinander verbunden werden. Man nennt",
+      "start": 474.52,
+      "duration": 4.119
+    },
+    {
+      "text": "dieses Ende auch für Rule. PC bedeutet",
+      "start": 476.08,
+      "duration": 4.079
+    },
+    {
+      "text": "Physical Contact. Das ist die",
+      "start": 478.639,
+      "duration": 3.56
+    },
+    {
+      "text": "Standardpolitur, die am häufigsten beim",
+      "start": 480.159,
+      "duration": 3.88
+    },
+    {
+      "text": "Multimode Fasern vorkommt. Hier sorgt",
+      "start": 482.199,
+      "duration": 3.72
+    },
+    {
+      "text": "die leicht gewölbte Form dafür, dass",
+      "start": 484.039,
+      "duration": 3.921
+    },
+    {
+      "text": "kleine Luftspalte zwischen den Fasern",
+      "start": 485.919,
+      "duration": 4.601
+    },
+    {
+      "text": "reduziert werden. UPC steht für Ultra",
+      "start": 487.96,
+      "duration": 4.239
+    },
+    {
+      "text": "Physical Contact. Das ist eine",
+      "start": 490.52,
+      "duration": 3.519
+    },
+    {
+      "text": "verbesserte Variante, bei der noch",
+      "start": 492.199,
+      "duration": 3.761
+    },
+    {
+      "text": "feiner poliert wird. Dadurch gibt es",
+      "start": 494.039,
+      "duration": 4.6
+    },
+    {
+      "text": "eine glattere Kontaktfläche und weniger",
+      "start": 495.96,
+      "duration": 4.919
+    },
+    {
+      "text": "Rückreflektion als bei PC. Solche",
+      "start": 498.639,
+      "duration": 3.56
+    },
+    {
+      "text": "Stecker kommen vor allem dort zum",
+      "start": 500.879,
+      "duration": 2.841
+    },
+    {
+      "text": "Einsatz, wo besonders saubere",
+      "start": 502.199,
+      "duration": 3.68
+    },
+    {
+      "text": "Signalübertragung wichtig ist. APC",
+      "start": 503.72,
+      "duration": 4.72
+    },
+    {
+      "text": "bedeutet Angle Physical Contact. Hier",
+      "start": 505.879,
+      "duration": 4.361
+    },
+    {
+      "text": "ist die Stirnfläche der Faser nicht",
+      "start": 508.44,
+      "duration": 4.44
+    },
+    {
+      "text": "gerade, sondern in einem Winkel von 8°",
+      "start": 510.24,
+      "duration": 4.08
+    },
+    {
+      "text": "angeschliffen. Dadurch werden",
+      "start": 512.88,
+      "duration": 3.32
+    },
+    {
+      "text": "reflektierte Lichtanteile nicht in den",
+      "start": 514.32,
+      "duration": 3.719
+    },
+    {
+      "text": "Kern zurückgeworfen, sondern in den",
+      "start": 516.2,
+      "duration": 3.8
+    },
+    {
+      "text": "Mantel abgeleitet. Das minimiert",
+      "start": 518.039,
+      "duration": 4.081
+    },
+    {
+      "text": "Störung, ist aber nur kompatibel mit",
+      "start": 520.0,
+      "duration": 4.76
+    },
+    {
+      "text": "anderen APC-Steckern, nicht mit PC und",
+      "start": 522.12,
+      "duration": 5.04
+    },
+    {
+      "text": "UPC. Zusammengefasst: PC ist der",
+      "start": 524.76,
+      "duration": 4.4
+    },
+    {
+      "text": "Standard, UPC ist die präzise",
+      "start": 527.16,
+      "duration": 4.28
+    },
+    {
+      "text": "Weiterentwicklung und APC sorgt mit dem",
+      "start": 529.16,
+      "duration": 4.0
+    },
+    {
+      "text": "Schrägschliff für die geringste",
+      "start": 531.44,
+      "duration": 3.92
+    },
+    {
+      "text": "Rückreflektion. Bei Glasfaser gibt es",
+      "start": 533.16,
+      "duration": 3.84
+    },
+    {
+      "text": "verschiedene Steckerarten, die man",
+      "start": 535.36,
+      "duration": 3.479
+    },
+    {
+      "text": "kennen sollte. Jede Bauform hat ihre",
+      "start": 537.0,
+      "duration": 3.36
+    },
+    {
+      "text": "Besonderheit und einen typischen",
+      "start": 538.839,
+      "duration": 3.641
+    },
+    {
+      "text": "Einsatzbereich. Beginnen wir mit dem",
+      "start": 540.36,
+      "duration": 4.4
+    },
+    {
+      "text": "LC-Stecker. LC steht für Local",
+      "start": 542.48,
+      "duration": 4.08
+    },
+    {
+      "text": "Connector. Er ist heute einer der am",
+      "start": 544.76,
+      "duration": 3.759
+    },
+    {
+      "text": "weit verbreitesten Steckertypen. Durch",
+      "start": 546.56,
+      "duration": 4.0
+    },
+    {
+      "text": "seine kompakte Bauform ermöglicht eine",
+      "start": 548.519,
+      "duration": 4.201
+    },
+    {
+      "text": "hohe Packungsdichte perfekt für Switche",
+      "start": 550.56,
+      "duration": 4.2
+    },
+    {
+      "text": "und Geräte mit vielen Ports. Der",
+      "start": 552.72,
+      "duration": 4.16
+    },
+    {
+      "text": "SC-Stecker, also Subscriber Contact, ist",
+      "start": 554.76,
+      "duration": 4.319
+    },
+    {
+      "text": "ebenfalls ein gängiger Typ. Er ist etwas",
+      "start": 556.88,
+      "duration": 4.519
+    },
+    {
+      "text": "größer als der LCstecker und bietet",
+      "start": 559.079,
+      "duration": 4.401
+    },
+    {
+      "text": "daher eine geringere Packungsdichte.",
+      "start": 561.399,
+      "duration": 3.401
+    },
+    {
+      "text": "Trotzdem wird er noch oft bei",
+      "start": 563.48,
+      "duration": 3.359
+    },
+    {
+      "text": "Neuinstallation eingesetzt. Dann gibt es",
+      "start": 564.8,
+      "duration": 3.44
+    },
+    {
+      "text": "die Variante noch mit dem vorher",
+      "start": 566.839,
+      "duration": 4.281
+    },
+    {
+      "text": "erwähnten APC Schliff. Der LC APCStecker",
+      "start": 568.24,
+      "duration": 5.52
+    },
+    {
+      "text": "basiert auf dem normalen LC, besitzt",
+      "start": 571.12,
+      "duration": 5.48
+    },
+    {
+      "text": "aber eine 8° abgeschliffene Faserfläche.",
+      "start": 573.76,
+      "duration": 4.92
+    },
+    {
+      "text": "Das sorgt für weniger Rückreflektion und",
+      "start": 576.6,
+      "duration": 4.16
+    },
+    {
+      "text": "wird von allem bei Single Mode Fasern",
+      "start": 578.68,
+      "duration": 3.96
+    },
+    {
+      "text": "eingesetzt. Der SC APC-Stecker",
+      "start": 580.76,
+      "duration": 3.639
+    },
+    {
+      "text": "funktioniert nach dem gleichen Prinzip",
+      "start": 582.64,
+      "duration": 3.879
+    },
+    {
+      "text": "ebenfalls mit einem 8° Winkel, um",
+      "start": 584.399,
+      "duration": 4.041
+    },
+    {
+      "text": "störende Reflexion zu vermeiden. Er",
+      "start": 586.519,
+      "duration": 3.201
+    },
+    {
+      "text": "liefert dadurch eine stabile",
+      "start": 588.44,
+      "duration": 3.399
+    },
+    {
+      "text": "Signalübertragung als der polierte",
+      "start": 589.72,
+      "duration": 4.84
+    },
+    {
+      "text": "SC-Stecker und schließlich der E2000",
+      "start": 591.839,
+      "duration": 4.721
+    },
+    {
+      "text": "APC-Stecker. Auch er gehört zu einem",
+      "start": 594.56,
+      "duration": 4.08
+    },
+    {
+      "text": "kompakten SFF Stecker. Besonders ist",
+      "start": 596.56,
+      "duration": 3.959
+    },
+    {
+      "text": "hier die eingebaute Schutzklappe, die",
+      "start": 598.64,
+      "duration": 3.72
+    },
+    {
+      "text": "beim Stecken automatisch auf und wieder",
+      "start": 600.519,
+      "duration": 3.521
+    },
+    {
+      "text": "zuklappt. Das schützt einerseits den",
+      "start": 602.36,
+      "duration": 3.479
+    },
+    {
+      "text": "Stecker vor Schmutz und andererseits die",
+      "start": 604.04,
+      "duration": 3.56
+    },
+    {
+      "text": "Augen vor Laserstrah. Zusammenfassen",
+      "start": 605.839,
+      "duration": 3.881
+    },
+    {
+      "text": "kann man sagen LC für kompakte",
+      "start": 607.6,
+      "duration": 4.44
+    },
+    {
+      "text": "Anwendung, SC für Standardinstallation",
+      "start": 609.72,
+      "duration": 5.52
+    },
+    {
+      "text": "und LC APC und SC APC für besonders",
+      "start": 612.04,
+      "duration": 5.32
+    },
+    {
+      "text": "geringe Rückreflektion beim Single Mode",
+      "start": 615.24,
+      "duration": 4.24
+    },
+    {
+      "text": "und E2000 mit zusätzlichen",
+      "start": 617.36,
+      "duration": 3.599
+    },
+    {
+      "text": "Sicherheitsfeatures. Das sind meiner",
+      "start": 619.48,
+      "duration": 3.32
+    },
+    {
+      "text": "Meinung nach so die fünf gängigsten",
+      "start": 620.959,
+      "duration": 3.201
+    },
+    {
+      "text": "Glasfaserstecker, die ich euch hier",
+      "start": 622.8,
+      "duration": 2.88
+    },
+    {
+      "text": "gezeigt habe. Es gibt aber natürlich",
+      "start": 624.16,
+      "duration": 3.119
+    },
+    {
+      "text": "noch viele weitere. In der",
+      "start": 625.68,
+      "duration": 2.68
+    },
+    {
+      "text": "Videobeschreibung habe ich euch einen",
+      "start": 627.279,
+      "duration": 3.881
+    },
+    {
+      "text": "Link zur Webseite lichtleiterabel.com",
+      "start": 628.36,
+      "duration": 4.719
+    },
+    {
+      "text": "eingefügt, wo ihr alle Stecker noch mal",
+      "start": 631.16,
+      "duration": 3.359
+    },
+    {
+      "text": "genau anschauen könnt. Wenn ihr euch",
+      "start": 633.079,
+      "duration": 2.841
+    },
+    {
+      "text": "jetzt in der Praxis fragt, okay, habe",
+      "start": 634.519,
+      "duration": 2.88
+    },
+    {
+      "text": "ich jetzt hier ein Glasfaserkabel mit",
+      "start": 635.92,
+      "duration": 3.76
+    },
+    {
+      "text": "UPC oder mit APC? Das kann man sich in",
+      "start": 637.399,
+      "duration": 3.321
+    },
+    {
+      "text": "der Regel eigentlich ganz einfach",
+      "start": 639.68,
+      "duration": 2.64
+    },
+    {
+      "text": "merken. Ein blauer Stecker ist",
+      "start": 640.72,
+      "duration": 4.16
+    },
+    {
+      "text": "eigentlich immer LCUC und ein grüner",
+      "start": 642.32,
+      "duration": 5.24
+    },
+    {
+      "text": "Stecker ist immer LC. Aber da der ganz",
+      "start": 644.88,
+      "duration": 4.12
+    },
+    {
+      "text": "wichtige Hinweis, es gibt auch",
+      "start": 647.56,
+      "duration": 4.36
+    },
+    {
+      "text": "Hersteller, die diese Farbdefinition",
+      "start": 649.0,
+      "duration": 4.639
+    },
+    {
+      "text": "quasi durcheinander bringen oder das",
+      "start": 651.92,
+      "duration": 3.159
+    },
+    {
+      "text": "anders machen. Deswegen ist immer ganz",
+      "start": 653.639,
+      "duration": 3.041
+    },
+    {
+      "text": "wichtig einfach auf die Typen",
+      "start": 655.079,
+      "duration": 3.161
+    },
+    {
+      "text": "Bezeichnung am Kabel zu schauen, damit",
+      "start": 656.68,
+      "duration": 2.959
+    },
+    {
+      "text": "ihr auch wirklich sicher seid, ob ihr",
+      "start": 658.24,
+      "duration": 3.719
+    },
+    {
+      "text": "jetzt ein UPC oder ein APC Kabel habt.",
+      "start": 659.639,
+      "duration": 3.64
+    },
+    {
+      "text": "Oft hört man im Zusammenhang mit",
+      "start": 661.959,
+      "duration": 3.88
+    },
+    {
+      "text": "Glasfaser von sogenannten SFP Modulen.",
+      "start": 663.279,
+      "duration": 5.0
+    },
+    {
+      "text": "SFP steht für Small Form Factor",
+      "start": 665.839,
+      "duration": 4.12
+    },
+    {
+      "text": "Pluggable. Einfach gesagt handelt es",
+      "start": 668.279,
+      "duration": 4.041
+    },
+    {
+      "text": "sich dabei um kleine steckbare Module,",
+      "start": 669.959,
+      "duration": 4.161
+    },
+    {
+      "text": "die in Switches, Router oder anderen",
+      "start": 672.32,
+      "duration": 3.759
+    },
+    {
+      "text": "Netzwerkgeräten eingesetzt werden. Ihre",
+      "start": 674.12,
+      "duration": 3.6
+    },
+    {
+      "text": "Aufgabe: Sie stellen die Verbindung",
+      "start": 676.079,
+      "duration": 3.081
+    },
+    {
+      "text": "zwischen dem Geräten und dem",
+      "start": 677.72,
+      "duration": 3.359
+    },
+    {
+      "text": "Glasfaserkabel her. Der große Vorteil",
+      "start": 679.16,
+      "duration": 4.52
+    },
+    {
+      "text": "von SFP Modulen ist ihre Flexibilität.",
+      "start": 681.079,
+      "duration": 3.961
+    },
+    {
+      "text": "Man muss sich beim Kauf des Switches",
+      "start": 683.68,
+      "duration": 3.36
+    },
+    {
+      "text": "nicht fest auf eine bestimmte Glasfaser",
+      "start": 685.04,
+      "duration": 3.919
+    },
+    {
+      "text": "oder Kupferschnittstelle festlegen,",
+      "start": 687.04,
+      "duration": 3.76
+    },
+    {
+      "text": "sondern kann später das passende Modul",
+      "start": 688.959,
+      "duration": 4.241
+    },
+    {
+      "text": "einsetzen. So gibt es SFP Module für",
+      "start": 690.8,
+      "duration": 4.599
+    },
+    {
+      "text": "Single Mode und Multimode Fasern für",
+      "start": 693.2,
+      "duration": 3.92
+    },
+    {
+      "text": "verschiedene Reichweiten und sogar für",
+      "start": 695.399,
+      "duration": 4.041
+    },
+    {
+      "text": "Kupfernet. Kurz gesagt, das SFP Modul",
+      "start": 697.12,
+      "duration": 3.56
+    },
+    {
+      "text": "ist der Adapter zwischen dem",
+      "start": 699.44,
+      "duration": 3.399
+    },
+    {
+      "text": "Netzwerkgerät und der Leitung und sorgt",
+      "start": 700.68,
+      "duration": 4.24
+    },
+    {
+      "text": "dafür, dass die Technik genauso zu den",
+      "start": 702.839,
+      "duration": 3.321
+    },
+    {
+      "text": "Anforderung passt. Abschließend möchte",
+      "start": 704.92,
+      "duration": 2.88
+    },
+    {
+      "text": "ich euch noch eine zwei Hinweise geben",
+      "start": 706.16,
+      "duration": 3.76
+    },
+    {
+      "text": "zum Thema Glasfaser. Zum einen ist es",
+      "start": 707.8,
+      "duration": 3.92
+    },
+    {
+      "text": "so, dass wenn ihr Glasfaser verlegen",
+      "start": 709.92,
+      "duration": 4.52
+    },
+    {
+      "text": "wolltet, definitiv keinen 90° Winkel",
+      "start": 711.72,
+      "duration": 4.44
+    },
+    {
+      "text": "wählen solltet und das Kabel nicht zu",
+      "start": 714.44,
+      "duration": 3.88
+    },
+    {
+      "text": "sehr knicken solltet, damit wirklich",
+      "start": 716.16,
+      "duration": 4.0
+    },
+    {
+      "text": "auch die Datenübertragung vernünftig",
+      "start": 718.32,
+      "duration": 3.24
+    },
+    {
+      "text": "funktioniert, weil sonst klappt das",
+      "start": 720.16,
+      "duration": 3.2
+    },
+    {
+      "text": "nicht, wenn das geknickt ist. Und ganz",
+      "start": 721.56,
+      "duration": 4.24
+    },
+    {
+      "text": "wichtig, Laserstrahlen sind gefährlich",
+      "start": 723.36,
+      "duration": 4.68
+    },
+    {
+      "text": "fürs Auge. Deswegen auf gar keinen Fall",
+      "start": 725.8,
+      "duration": 4.24
+    },
+    {
+      "text": "in die Faser reinschauen, wenn man",
+      "start": 728.04,
+      "duration": 3.64
+    },
+    {
+      "text": "wirklich das Ganze angeschlossen hat.",
+      "start": 730.04,
+      "duration": 3.799
+    },
+    {
+      "text": "Das kann wirklich zu nachhaltigen",
+      "start": 731.68,
+      "duration": 3.92
+    },
+    {
+      "text": "bleibenden Schäden im Auge führen. Das",
+      "start": 733.839,
+      "duration": 3.161
+    },
+    {
+      "text": "ganz wichtig an dieser Stelle war mir",
+      "start": 735.6,
+      "duration": 2.76
+    },
+    {
+      "text": "das noch wichtig zu erwähnen, damit ihr",
+      "start": 737.0,
+      "duration": 3.079
+    },
+    {
+      "text": "auch wisst, wie man damit umgehen muss.",
+      "start": 738.36,
+      "duration": 3.12
+    },
+    {
+      "text": "Ich hoffe, dir hat das Glasfaser",
+      "start": 740.079,
+      "duration": 2.88
+    },
+    {
+      "text": "Grundlagen Video gefallen und du hast",
+      "start": 741.48,
+      "duration": 2.56
+    },
+    {
+      "text": "jetzt mal so ein bisschen einen ganz",
+      "start": 742.959,
+      "duration": 2.761
+    },
+    {
+      "text": "kleinen Überblick bekommen, was es da",
+      "start": 744.04,
+      "duration": 3.12
+    },
+    {
+      "text": "für Möglichkeiten gibt und weißt jetzt,",
+      "start": 745.72,
+      "duration": 2.96
+    },
+    {
+      "text": "was diese Kabel so machen, wie die",
+      "start": 747.16,
+      "duration": 2.52
+    },
+    {
+      "text": "Stecker funktionieren, welche",
+      "start": 748.68,
+      "duration": 2.92
+    },
+    {
+      "text": "Steckertypen es gibt und was auch da die",
+      "start": 749.68,
+      "duration": 3.76
+    },
+    {
+      "text": "Unterschiede sind oder wie auch z.B. wer",
+      "start": 751.6,
+      "duration": 3.4
+    },
+    {
+      "text": "so eine Aufgabe von so einem SFP Modul",
+      "start": 753.44,
+      "duration": 2.839
+    },
+    {
+      "text": "aussieht. Also, ich glaube, das hat",
+      "start": 755.0,
+      "duration": 3.0
+    },
+    {
+      "text": "einen ganz guten Überblick gegeben. Äh,",
+      "start": 756.279,
+      "duration": 3.441
+    },
+    {
+      "text": "es geht natürlich noch so viel weiter in",
+      "start": 758.0,
+      "duration": 3.079
+    },
+    {
+      "text": "die Tiefe. Man kann sich da noch viel",
+      "start": 759.72,
+      "duration": 2.799
+    },
+    {
+      "text": "detaillierter mit beschäftigen. Ich habe",
+      "start": 761.079,
+      "duration": 3.081
+    },
+    {
+      "text": "jetzt z.B. auch sowas wie Wellenlängen",
+      "start": 762.519,
+      "duration": 3.241
+    },
+    {
+      "text": "nicht erklärt, einfach um da so ein",
+      "start": 764.16,
+      "duration": 2.76
+    },
+    {
+      "text": "bisschen den Rahmen so zu halten, dass",
+      "start": 765.76,
+      "duration": 2.72
+    },
+    {
+      "text": "es auch wirklich allgemein verständlich",
+      "start": 766.92,
+      "duration": 2.84
+    },
+    {
+      "text": "ist und das auch jeder von euch",
+      "start": 768.48,
+      "duration": 2.599
+    },
+    {
+      "text": "mitnehmen kann. Wenn du jetzt noch",
+      "start": 769.76,
+      "duration": 3.639
+    },
+    {
+      "text": "weitere Grundlagen Videos zum Thema IT",
+      "start": 771.079,
+      "duration": 4.161
+    },
+    {
+      "text": "sehen möchtest oder IT-Begriffe erklärt",
+      "start": 773.399,
+      "duration": 3.041
+    },
+    {
+      "text": "bekommen möchtest, dann check auch gerne",
+      "start": 775.24,
+      "duration": 2.88
+    },
+    {
+      "text": "mal oben rechts im Eck meine Playlist",
+      "start": 776.44,
+      "duration": 3.44
+    },
+    {
+      "text": "ab. Da habe ich unter anderem z.B. das",
+      "start": 778.12,
+      "duration": 3.48
+    },
+    {
+      "text": "OSI Modell noch erklärt. Ich habe POE",
+      "start": 779.88,
+      "duration": 3.44
+    },
+    {
+      "text": "gemacht. Es gibt dann noch viele weitere",
+      "start": 781.6,
+      "duration": 3.44
+    },
+    {
+      "text": "Videos gerade so zur IP-Adresse etc.",
+      "start": 783.32,
+      "duration": 3.44
+    },
+    {
+      "text": "etc. So wirklich grundlegende Sachen,",
+      "start": 785.04,
+      "duration": 3.039
+    },
+    {
+      "text": "die ihr vielleicht dann auch wirklich",
+      "start": 786.76,
+      "duration": 3.04
+    },
+    {
+      "text": "für den Alltag braucht. Also check gerne",
+      "start": 788.079,
+      "duration": 3.32
+    },
+    {
+      "text": "mal oben rechts im A die Playlist ab.",
+      "start": 789.8,
+      "duration": 3.12
+    },
+    {
+      "text": "Wenn du wissen möchtest, was abseits von",
+      "start": 791.399,
+      "duration": 3.161
+    },
+    {
+      "text": "diesem YouTube-Kanal so alles passiert,",
+      "start": 792.92,
+      "duration": 3.159
+    },
+    {
+      "text": "dann abonniere auch gerne meinen",
+      "start": 794.56,
+      "duration": 3.279
+    },
+    {
+      "text": "Instagramkanal. Da gibt's immer aktuelle",
+      "start": 796.079,
+      "duration": 3.521
+    },
+    {
+      "text": "News, was hier rund um den Kanal alles",
+      "start": 797.839,
+      "duration": 3.601
+    },
+    {
+      "text": "passiert, welche Produkte ich gerade auf",
+      "start": 799.6,
+      "duration": 3.4
+    },
+    {
+      "text": "dem Tisch habe, was bei mir im Alltag so",
+      "start": 801.44,
+      "duration": 3.04
+    },
+    {
+      "text": "los ist oder wieder ein Update zu meinem",
+      "start": 803.0,
+      "duration": 3.04
+    },
+    {
+      "text": "Balkonkraftwerk. Also, da könnt ihr mir",
+      "start": 804.48,
+      "duration": 3.4
+    },
+    {
+      "text": "gerne folgen. Link dazu unten in der",
+      "start": 806.04,
+      "duration": 3.08
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir dieses",
+      "start": 807.88,
+      "duration": 2.959
+    },
+    {
+      "text": "Glasfaser Grundlagen Video gefallen hat,",
+      "start": 809.12,
+      "duration": 2.88
+    },
+    {
+      "text": "würde ich mich mega freuen, wenn du",
+      "start": 810.839,
+      "duration": 2.44
+    },
+    {
+      "text": "einen Daumen hoch gibst, den Kanal",
+      "start": 812.0,
+      "duration": 2.8
+    },
+    {
+      "text": "abonnierst und natürlich die Glocke",
+      "start": 813.279,
+      "duration": 3.041
+    },
+    {
+      "text": "läutest, damit du zukünftig beneht",
+      "start": 814.8,
+      "duration": 2.719
+    },
+    {
+      "text": "wirst, sobald ich ein neues Video",
+      "start": 816.32,
+      "duration": 2.4
+    },
+    {
+      "text": "hochlade. Ich bedanke mich bei dir fürs",
+      "start": 817.519,
+      "duration": 2.801
+    },
+    {
+      "text": "Zuschauen und sage ciao bis zum nächsten",
+      "start": 818.72,
+      "duration": 4.0
+    },
+    {
+      "text": "Mal.",
+      "start": 820.32,
+      "duration": 9.519
+    },
+    {
+      "text": "[Musik]",
+      "start": 822.72,
+      "duration": 10.06
+    },
+    {
+      "text": "Oh.",
+      "start": 829.839,
+      "duration": 6.001
+    },
+    {
+      "text": "[Musik]",
+      "start": 832.78,
+      "duration": 3.06
+    }
+  ]
+}

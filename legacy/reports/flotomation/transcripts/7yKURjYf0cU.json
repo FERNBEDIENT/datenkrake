@@ -1,0 +1,2326 @@
+{
+  "video_id": "7yKURjYf0cU",
+  "title": "Reolink cameras in Home Assistant – Installation, tips & automation",
+  "url": "https://www.youtube.com/watch?v=7yKURjYf0cU",
+  "upload_date": null,
+  "duration": 1010.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Herzlich willkommen zu diesem neuen",
+      "start": 0.16,
+      "duration": 3.759
+    },
+    {
+      "text": "Video. In diesem Video soll es jetzt mal",
+      "start": 1.8,
+      "duration": 4.599
+    },
+    {
+      "text": "darum gehen, wie ich die Kameras von",
+      "start": 3.919,
+      "duration": 3.601
+    },
+    {
+      "text": "Riolink, die ich in Griechland",
+      "start": 6.399,
+      "duration": 3.24
+    },
+    {
+      "text": "installiert habe, jetzt auch in Home",
+      "start": 7.52,
+      "duration": 3.96
+    },
+    {
+      "text": "Assistant integriere. Und das ganze",
+      "start": 9.639,
+      "duration": 3.761
+    },
+    {
+      "text": "machen wir nicht hier im stehen, sondern",
+      "start": 11.48,
+      "duration": 4.879
+    },
+    {
+      "text": "im Sitzen vor dem Rechner und zwar an",
+      "start": 13.4,
+      "duration": 4.799
+    },
+    {
+      "text": "Hellers Assistant. Und da sind wir auch",
+      "start": 16.359,
+      "duration": 2.881
+    },
+    {
+      "text": "schon. In diesem Video soll es",
+      "start": 18.199,
+      "duration": 2.681
+    },
+    {
+      "text": "hauptsächlich darum gehen, wie Home",
+      "start": 19.24,
+      "duration": 3.799
+    },
+    {
+      "text": "Assistant zusammen mit den Reolink",
+      "start": 20.88,
+      "duration": 4.559
+    },
+    {
+      "text": "Homehub Geräten funktioniert. Das heißt,",
+      "start": 23.039,
+      "duration": 4.681
+    },
+    {
+      "text": "alle Kameras habe ich in den Reolink",
+      "start": 25.439,
+      "duration": 4.6
+    },
+    {
+      "text": "Homeup integriert und diesen werde ich",
+      "start": 27.72,
+      "duration": 4.679
+    },
+    {
+      "text": "jetzt in Home Assistant integrieren. Das",
+      "start": 30.039,
+      "duration": 4.481
+    },
+    {
+      "text": "ganze auch direkt in unserem Live System",
+      "start": 32.399,
+      "duration": 4.081
+    },
+    {
+      "text": "in Griechenland, sprich Headers",
+      "start": 34.52,
+      "duration": 3.719
+    },
+    {
+      "text": "Assistant nennt sich das Ganze, falls du",
+      "start": 36.48,
+      "duration": 3.12
+    },
+    {
+      "text": "die Anspielung gerade nicht verstanden",
+      "start": 38.239,
+      "duration": 3.561
+    },
+    {
+      "text": "hast. Wenn ich das ganze rundherum noch",
+      "start": 39.6,
+      "duration": 4.24
+    },
+    {
+      "text": "mal interessiert, dann verlinke ich dir",
+      "start": 41.8,
+      "duration": 3.919
+    },
+    {
+      "text": "gerne noch mal mein Installationsvideo,",
+      "start": 43.84,
+      "duration": 3.6
+    },
+    {
+      "text": "wo ich die Kameras einmal an Ort und",
+      "start": 45.719,
+      "duration": 3.68
+    },
+    {
+      "text": "Stelle angebracht habe. Wir stecken mal",
+      "start": 47.44,
+      "duration": 4.16
+    },
+    {
+      "text": "kurz in die Ersteinrichtung vom HomeHub",
+      "start": 49.399,
+      "duration": 4.8
+    },
+    {
+      "text": "in Home Assistant ein. Den Homeub selber",
+      "start": 51.6,
+      "duration": 4.72
+    },
+    {
+      "text": "wirst du hundertprozentig auch",
+      "start": 54.199,
+      "duration": 5.16
+    },
+    {
+      "text": "einrichten können. Ladenkabel anstecken",
+      "start": 56.32,
+      "duration": 5.52
+    },
+    {
+      "text": "und dann die Appinrichtung nutzen. Du",
+      "start": 59.359,
+      "duration": 3.761
+    },
+    {
+      "text": "wirst ein Benutzer und ein Passwort",
+      "start": 61.84,
+      "duration": 4.68
+    },
+    {
+      "text": "vergeben müssen und die IP-Adresse wird",
+      "start": 63.12,
+      "duration": 5.8
+    },
+    {
+      "text": "etwas in der App verheimlicht. Das",
+      "start": 66.52,
+      "duration": 4.279
+    },
+    {
+      "text": "heißt, wir gucken mal eben, ob wir das",
+      "start": 68.92,
+      "duration": 4.519
+    },
+    {
+      "text": "ganze mal eben peret",
+      "start": 70.799,
+      "duration": 4.96
+    },
+    {
+      "text": "Discovery finden. Und da haben wir auch",
+      "start": 73.439,
+      "duration": 6.081
+    },
+    {
+      "text": "die Reolink IP-Adresse. Das ist dann von",
+      "start": 75.759,
+      "duration": 5.281
+    },
+    {
+      "text": "Router zu Router verschieden. Du kannst",
+      "start": 79.52,
+      "duration": 2.8
+    },
+    {
+      "text": "es entweder direkt in der Fritzbox",
+      "start": 81.04,
+      "duration": 3.28
+    },
+    {
+      "text": "nachgucken oder du machst es eben für",
+      "start": 82.32,
+      "duration": 4.6
+    },
+    {
+      "text": "Unify oder wie ich eben direkt einmal",
+      "start": 84.32,
+      "duration": 5.88
+    },
+    {
+      "text": "per Abklopfen. Wie du siehst, wird die",
+      "start": 86.92,
+      "duration": 5.32
+    },
+    {
+      "text": "Verbindung über die Reolinkte",
+      "start": 90.2,
+      "duration": 4.64
+    },
+    {
+      "text": "gewährleistet. Kleiner Ausblick hier mal",
+      "start": 92.24,
+      "duration": 5.0
+    },
+    {
+      "text": "in die Dokumentation. Wir sprechen hier",
+      "start": 94.84,
+      "duration": 4.639
+    },
+    {
+      "text": "über eine Platinum Integration. Das",
+      "start": 97.24,
+      "duration": 4.0
+    },
+    {
+      "text": "heißt, Reolink ist wirklich",
+      "start": 99.479,
+      "duration": 3.481
+    },
+    {
+      "text": "vollumfänglich integriert in Home",
+      "start": 101.24,
+      "duration": 4.199
+    },
+    {
+      "text": "Assistant und du kannst quasi jedes",
+      "start": 102.96,
+      "duration": 4.6
+    },
+    {
+      "text": "Feature aus der App auch in Home",
+      "start": 105.439,
+      "duration": 3.96
+    },
+    {
+      "text": "Assystem konfigurieren und die Geräte",
+      "start": 107.56,
+      "duration": 3.879
+    },
+    {
+      "text": "reichen ihre Sensoren entsprechend auch",
+      "start": 109.399,
+      "duration": 4.68
+    },
+    {
+      "text": "weiter. Kamera Stream, du kannst",
+      "start": 111.439,
+      "duration": 5.201
+    },
+    {
+      "text": "verschiedene Sensoren ausgeben lassen,",
+      "start": 114.079,
+      "duration": 4.04
+    },
+    {
+      "text": "du kannst die Kamera steuern, aber",
+      "start": 116.64,
+      "duration": 3.079
+    },
+    {
+      "text": "gucken wir gleich alles einmal gemeinsam",
+      "start": 118.119,
+      "duration": 2.761
+    },
+    {
+      "text": "durch. Nachdem du die IP-Adresse",
+      "start": 119.719,
+      "duration": 2.521
+    },
+    {
+      "text": "eingegeben hast und einmal bestätigt",
+      "start": 120.88,
+      "duration": 3.72
+    },
+    {
+      "text": "hast, wird die Reolink Integration",
+      "start": 122.24,
+      "duration": 4.6
+    },
+    {
+      "text": "einmal eingebunden. Zu dem Zeitpunkt",
+      "start": 124.6,
+      "duration": 4.279
+    },
+    {
+      "text": "hatte ich noch keine Kameras integriert,",
+      "start": 126.84,
+      "duration": 4.399
+    },
+    {
+      "text": "aber der Homeup wird im Prinzip einmal",
+      "start": 128.879,
+      "duration": 4.801
+    },
+    {
+      "text": "eingerichtet und alle Kameras, die",
+      "start": 131.239,
+      "duration": 4.561
+    },
+    {
+      "text": "eingebunden werden, reicht der Homeub",
+      "start": 133.68,
+      "duration": 4.4
+    },
+    {
+      "text": "auch dann automatisch an Home Assistant",
+      "start": 135.8,
+      "duration": 4.4
+    },
+    {
+      "text": "durch. Was das erste Mal machen, ist",
+      "start": 138.08,
+      "duration": 3.799
+    },
+    {
+      "text": "jetzt hier direkt mal ein Update über",
+      "start": 140.2,
+      "duration": 4.759
+    },
+    {
+      "text": "Home Assystem zu integrieren. Das heißt,",
+      "start": 141.879,
+      "duration": 4.801
+    },
+    {
+      "text": "die App habe ich dafür gar nicht genutzt",
+      "start": 144.959,
+      "duration": 3.041
+    },
+    {
+      "text": "und wir sind hier direkt in Home",
+      "start": 146.68,
+      "duration": 2.4
+    },
+    {
+      "text": "Assistant unterwegs und können den",
+      "start": 148.0,
+      "duration": 2.72
+    },
+    {
+      "text": "Homeup erstmal auf den neuesten Stand",
+      "start": 149.08,
+      "duration": 2.799
+    },
+    {
+      "text": "bringen. Bleiben wir auch direkt beim",
+      "start": 150.72,
+      "duration": 2.48
+    },
+    {
+      "text": "Homeub. Gucken wir einmal drüber, was",
+      "start": 151.879,
+      "duration": 3.0
+    },
+    {
+      "text": "man alles machen kann. Der Homeup hat",
+      "start": 153.2,
+      "duration": 3.119
+    },
+    {
+      "text": "ein Lautsprecher, darüber könntest du",
+      "start": 154.879,
+      "duration": 3.281
+    },
+    {
+      "text": "einen Alarm realisieren. Da kannst du",
+      "start": 156.319,
+      "duration": 3.92
+    },
+    {
+      "text": "dann hier die Lautstärke einmal ausgeben",
+      "start": 158.16,
+      "duration": 4.56
+    },
+    {
+      "text": "lassen. Ich habe die LEDs gerne aus,",
+      "start": 160.239,
+      "duration": 4.561
+    },
+    {
+      "text": "weil das Gerät hier im Esszimmer in",
+      "start": 162.72,
+      "duration": 3.519
+    },
+    {
+      "text": "Griechenland steht. Da möchte ich jetzt",
+      "start": 164.8,
+      "duration": 4.68
+    },
+    {
+      "text": "nicht großartig irgendwelches LED äh",
+      "start": 166.239,
+      "duration": 4.72
+    },
+    {
+      "text": "Gebümmel haben. Das heiß, das haben wir",
+      "start": 169.48,
+      "duration": 3.16
+    },
+    {
+      "text": "auch erstmal ausgeschaltet. Du hättest",
+      "start": 170.959,
+      "duration": 3.241
+    },
+    {
+      "text": "jetzt hier noch die Möglichkeit, den",
+      "start": 172.64,
+      "duration": 3.84
+    },
+    {
+      "text": "Status der beiden SD-Karten Slots einmal",
+      "start": 174.2,
+      "duration": 5.08
+    },
+    {
+      "text": "abzufragen. Im Prinzip, wie gefüllt ist",
+      "start": 176.48,
+      "duration": 4.679
+    },
+    {
+      "text": "jetzt gerade die SD-Karte? Für dich",
+      "start": 179.28,
+      "duration": 4.599
+    },
+    {
+      "text": "vielleicht relevant und wie die CPU",
+      "start": 181.159,
+      "duration": 4.241
+    },
+    {
+      "text": "Auslastung jetzt gerade gestaltet ist.",
+      "start": 183.879,
+      "duration": 3.28
+    },
+    {
+      "text": "Wie gerade gesagt, alle verbundenen",
+      "start": 185.4,
+      "duration": 3.64
+    },
+    {
+      "text": "Geräte werden auch direkt über den",
+      "start": 187.159,
+      "duration": 3.561
+    },
+    {
+      "text": "HomeHub weitergereicht und",
+      "start": 189.04,
+      "duration": 3.16
+    },
+    {
+      "text": "durchgereicht. Du hast jetzt hier auch",
+      "start": 190.72,
+      "duration": 2.84
+    },
+    {
+      "text": "die Möglichkeit direkt auf das",
+      "start": 192.2,
+      "duration": 4.0
+    },
+    {
+      "text": "Webinterface auszubrechen vom HomeHub",
+      "start": 193.56,
+      "duration": 4.0
+    },
+    {
+      "text": "und bist dann quasi hier in der",
+      "start": 196.2,
+      "duration": 3.52
+    },
+    {
+      "text": "Anmeldemaske und kannst dich hier",
+      "start": 197.56,
+      "duration": 3.56
+    },
+    {
+      "text": "entsprechend auch anmelden. Aber wenn",
+      "start": 199.72,
+      "duration": 3.32
+    },
+    {
+      "text": "wir gerade hier sind, dann können wir",
+      "start": 201.12,
+      "duration": 3.839
+    },
+    {
+      "text": "hier auch sehen, wie viele Geräte der",
+      "start": 203.04,
+      "duration": 3.44
+    },
+    {
+      "text": "normale Home hab den auch unterstützt.",
+      "start": 204.959,
+      "duration": 5.521
+    },
+    {
+      "text": "Wir sind hier bei 1 2 3 4 5 6 7 8",
+      "start": 206.48,
+      "duration": 5.839
+    },
+    {
+      "text": "Geräten, die wir unterstützen. Das",
+      "start": 210.48,
+      "duration": 3.839
+    },
+    {
+      "text": "heißt, kannst acht Kameras einbinden und",
+      "start": 212.319,
+      "duration": 3.92
+    },
+    {
+      "text": "die werden dann eben an Home Assistent",
+      "start": 214.319,
+      "duration": 3.601
+    },
+    {
+      "text": "weitergereicht. Springen mal zum",
+      "start": 216.239,
+      "duration": 5.08
+    },
+    {
+      "text": "Eingang. Das ist eine POE Kamera, die",
+      "start": 217.92,
+      "duration": 5.399
+    },
+    {
+      "text": "hängt bei uns, wie der Name sagt, am",
+      "start": 221.319,
+      "duration": 4.681
+    },
+    {
+      "text": "Eingang. Ich blende mal ein, welche da",
+      "start": 223.319,
+      "duration": 5.241
+    },
+    {
+      "text": "gerade angebunden ist. Das ist nämlich",
+      "start": 226.0,
+      "duration": 5.599
+    },
+    {
+      "text": "die Elite X Pro POE. Und hier hast du",
+      "start": 228.56,
+      "duration": 4.48
+    },
+    {
+      "text": "die Möglichkeit eben die verschiedenen",
+      "start": 231.599,
+      "duration": 3.441
+    },
+    {
+      "text": "Entitäten auch zu steuern. Das ist ein",
+      "start": 233.04,
+      "duration": 3.479
+    },
+    {
+      "text": "Scheinwerfer verbaut, den kannst du",
+      "start": 235.04,
+      "duration": 4.16
+    },
+    {
+      "text": "benutzen. Du kannst die Sirene verwenden",
+      "start": 236.519,
+      "duration": 3.92
+    },
+    {
+      "text": "und vor allen Dingen kannst du jetzt",
+      "start": 239.2,
+      "duration": 3.52
+    },
+    {
+      "text": "hier auch feststellen, ist ein Tier",
+      "start": 240.439,
+      "duration": 3.761
+    },
+    {
+      "text": "erkannt worden, ist eine Person erkannt",
+      "start": 242.72,
+      "duration": 2.96
+    },
+    {
+      "text": "worden, ist ein Fahrzeug erkannt worden",
+      "start": 244.2,
+      "duration": 3.959
+    },
+    {
+      "text": "oder befindet sich da gerade eine",
+      "start": 245.68,
+      "duration": 4.32
+    },
+    {
+      "text": "Bewegung. Hier haben wir natürlich auch",
+      "start": 248.159,
+      "duration": 3.841
+    },
+    {
+      "text": "noch den Stream. Den Stream können wir",
+      "start": 250.0,
+      "duration": 4.48
+    },
+    {
+      "text": "auch direkt aufrufen. Der ist über die",
+      "start": 252.0,
+      "duration": 5.959
+    },
+    {
+      "text": "180° Kameralinsen tatsächlich dann ein",
+      "start": 254.48,
+      "duration": 5.84
+    },
+    {
+      "text": "bisschen merkwürdig vom Interface her,",
+      "start": 257.959,
+      "duration": 3.881
+    },
+    {
+      "text": "weil er sich natürlich nicht auf das",
+      "start": 260.32,
+      "duration": 4.24
+    },
+    {
+      "text": "klassische 16 Z9 erstreckt, aber ich",
+      "start": 261.84,
+      "duration": 4.68
+    },
+    {
+      "text": "finde, hier kann man auf jeden Fall sehr",
+      "start": 264.56,
+      "duration": 4.079
+    },
+    {
+      "text": "sehr gute Details erkennen und sieht",
+      "start": 266.52,
+      "duration": 4.679
+    },
+    {
+      "text": "auch entsprechend ähm wie gut der",
+      "start": 268.639,
+      "duration": 4.321
+    },
+    {
+      "text": "Kamerastream am Ende auch benutzt werden",
+      "start": 271.199,
+      "duration": 3.921
+    },
+    {
+      "text": "kann. Du kannst das Gerät konfigurieren,",
+      "start": 272.96,
+      "duration": 4.72
+    },
+    {
+      "text": "die Empfindlichkeiten sind zu steuern.",
+      "start": 275.12,
+      "duration": 4.76
+    },
+    {
+      "text": "Du kannst bei Ereignis den Hub klingeln",
+      "start": 277.68,
+      "duration": 3.799
+    },
+    {
+      "text": "lassen. Da haben wir gerade gesehen, die",
+      "start": 279.88,
+      "duration": 4.039
+    },
+    {
+      "text": "Lautstärke für diesen Zustand können wir",
+      "start": 281.479,
+      "duration": 4.521
+    },
+    {
+      "text": "auch noch konfigurieren. Du hast die",
+      "start": 283.919,
+      "duration": 4.601
+    },
+    {
+      "text": "Möglichkeit, die Aufzeichnungen bzw. das",
+      "start": 286.0,
+      "duration": 4.52
+    },
+    {
+      "text": "Audio auch noch auszuklammern. Die",
+      "start": 288.52,
+      "duration": 4.32
+    },
+    {
+      "text": "Scheinwerferhelligkeit sehen wir hier.",
+      "start": 290.52,
+      "duration": 4.16
+    },
+    {
+      "text": "Also wirklich all das, was wir",
+      "start": 292.84,
+      "duration": 3.359
+    },
+    {
+      "text": "eigentlich normalerweise in einer App",
+      "start": 294.68,
+      "duration": 3.56
+    },
+    {
+      "text": "machen würden, haben wir hier direkt in",
+      "start": 296.199,
+      "duration": 4.521
+    },
+    {
+      "text": "Home Assystem integriert. Ein paar",
+      "start": 298.24,
+      "duration": 4.76
+    },
+    {
+      "text": "Informationen zusätzlich noch, die",
+      "start": 300.72,
+      "duration": 3.36
+    },
+    {
+      "text": "werden aber im Standard erstmal",
+      "start": 303.0,
+      "duration": 2.759
+    },
+    {
+      "text": "ausgeblendet. Ich würde sagen, als",
+      "start": 304.08,
+      "duration": 3.52
+    },
+    {
+      "text": "allernächstes gucken wir uns jetzt mal",
+      "start": 305.759,
+      "duration": 4.0
+    },
+    {
+      "text": "eine batteriebetriebene Kamera an und",
+      "start": 307.6,
+      "duration": 4.2
+    },
+    {
+      "text": "wie das ganze dort aussieht. Ich würde",
+      "start": 309.759,
+      "duration": 3.361
+    },
+    {
+      "text": "sagen, dann gucken wir uns am besten mal",
+      "start": 311.8,
+      "duration": 2.959
+    },
+    {
+      "text": "die Alters an, ne? Alter, das ist die",
+      "start": 313.12,
+      "duration": 3.88
+    },
+    {
+      "text": "Kamera vorne. Ich blende noch mal kurz",
+      "start": 314.759,
+      "duration": 4.361
+    },
+    {
+      "text": "eine kleine Szene ein. Aber hier sind",
+      "start": 317.0,
+      "duration": 3.479
+    },
+    {
+      "text": "wir im Prinzip bei den gleichen",
+      "start": 319.12,
+      "duration": 2.919
+    },
+    {
+      "text": "Konfigurationen. Wir sind bei dem",
+      "start": 320.479,
+      "duration": 3.241
+    },
+    {
+      "text": "Scheinwerfer, können ihr wieder eine",
+      "start": 322.039,
+      "duration": 4.961
+    },
+    {
+      "text": "Sirene einstellen. Was die Kameras, die",
+      "start": 323.72,
+      "duration": 4.84
+    },
+    {
+      "text": "auf Batterie laufen allerdings haben,",
+      "start": 327.0,
+      "duration": 4.24
+    },
+    {
+      "text": "ist noch mal den Batteriezustand",
+      "start": 328.56,
+      "duration": 5.359
+    },
+    {
+      "text": "und ob sie gerade wach aktiv sind oder",
+      "start": 331.24,
+      "duration": 5.04
+    },
+    {
+      "text": "gerade schlafend. Und die Kameras",
+      "start": 333.919,
+      "duration": 4.56
+    },
+    {
+      "text": "schlafen tatsächlich sehr verlässlich.",
+      "start": 336.28,
+      "duration": 3.639
+    },
+    {
+      "text": "Das heißt, die Kameras wachen nur auf,",
+      "start": 338.479,
+      "duration": 3.881
+    },
+    {
+      "text": "wenn sie Bewegung erkennen. Und wenn man",
+      "start": 339.919,
+      "duration": 4.0
+    },
+    {
+      "text": "hier mal reinguckt, das ist ja die",
+      "start": 342.36,
+      "duration": 3.72
+    },
+    {
+      "text": "Kamera, die wir hier haben. Die wird",
+      "start": 343.919,
+      "duration": 3.801
+    },
+    {
+      "text": "tatsächlich dann einmal nur kurz wach,",
+      "start": 346.08,
+      "duration": 3.839
+    },
+    {
+      "text": "wenn sie was erkennt. Können mal kurz",
+      "start": 347.72,
+      "duration": 4.56
+    },
+    {
+      "text": "gucken, dass wir uns hier den Verlauf",
+      "start": 349.919,
+      "duration": 6.481
+    },
+    {
+      "text": "vielleicht einmal anschauen. Und na, wir",
+      "start": 352.28,
+      "duration": 5.0
+    },
+    {
+      "text": "gucken uns lieber mal die",
+      "start": 356.4,
+      "duration": 3.68
+    },
+    {
+      "text": "Batterieverlaufe an. Da gucken wir hier",
+      "start": 357.28,
+      "duration": 6.199
+    },
+    {
+      "text": "einmal in diesen Monat und die bleibt",
+      "start": 360.08,
+      "duration": 6.36
+    },
+    {
+      "text": "gnadenlos hier bei 100% stehen. Tagsüber",
+      "start": 363.479,
+      "duration": 4.601
+    },
+    {
+      "text": "ist natürlich mehr bei uns los als in",
+      "start": 366.44,
+      "duration": 3.68
+    },
+    {
+      "text": "der Nacht und entsprechend kann sie dann",
+      "start": 368.08,
+      "duration": 4.679
+    },
+    {
+      "text": "immer volladen. Bleibt auch bei der ähm",
+      "start": 370.12,
+      "duration": 5.68
+    },
+    {
+      "text": "100% Ladeleistung. Gerade bei dem 20.000",
+      "start": 372.759,
+      "duration": 5.321
+    },
+    {
+      "text": "mamperestunden Akku von der Alters",
+      "start": 375.8,
+      "duration": 3.6
+    },
+    {
+      "text": "brauchst du dir gerade auch in",
+      "start": 378.08,
+      "duration": 3.519
+    },
+    {
+      "text": "Deutschland eigentlich gar keine Sorgen",
+      "start": 379.4,
+      "duration": 3.88
+    },
+    {
+      "text": "machen. Anders sieht's bei den",
+      "start": 381.599,
+      "duration": 3.121
+    },
+    {
+      "text": "Schlafräumen aus. Die habe ich jetzt",
+      "start": 383.28,
+      "duration": 3.039
+    },
+    {
+      "text": "hier mal aufgerufen. Das ist eine",
+      "start": 384.72,
+      "duration": 3.8
+    },
+    {
+      "text": "Kamera, die guckt tatsächlich Richtung",
+      "start": 386.319,
+      "duration": 4.561
+    },
+    {
+      "text": "Westen. Das heißt, die bekommt am",
+      "start": 388.52,
+      "duration": 4.88
+    },
+    {
+      "text": "wenigsten Sonne über den ganzen Tag. Ich",
+      "start": 390.88,
+      "duration": 5.319
+    },
+    {
+      "text": "habe versucht, das Panel Richtung Süden",
+      "start": 393.4,
+      "duration": 4.28
+    },
+    {
+      "text": "zu bekommen, hat auch einigermaßen",
+      "start": 396.199,
+      "duration": 3.921
+    },
+    {
+      "text": "funktioniert. Und hier siehst du mal die",
+      "start": 397.68,
+      "duration": 4.359
+    },
+    {
+      "text": "ganz ganz schlimmen Ausreißer. Da sind",
+      "start": 400.12,
+      "duration": 4.88
+    },
+    {
+      "text": "wir hier bei der Erste Einrichtung bzw.",
+      "start": 402.039,
+      "duration": 6.6
+    },
+    {
+      "text": "in meinem äh scripted Fail, wo wir den",
+      "start": 405.0,
+      "duration": 5.88
+    },
+    {
+      "text": "Akku tatsächlich mal per RTSP leer",
+      "start": 408.639,
+      "duration": 4.761
+    },
+    {
+      "text": "gesaugt haben, da sind wir bei knapp",
+      "start": 410.88,
+      "duration": 5.879
+    },
+    {
+      "text": "unter 20% und der Rest ist tatsächlich",
+      "start": 413.4,
+      "duration": 5.359
+    },
+    {
+      "text": "ganz normaler Alltag. Das heißt, die",
+      "start": 416.759,
+      "duration": 3.961
+    },
+    {
+      "text": "sind vorbei. Was haben wir hier?",
+      "start": 418.759,
+      "duration": 4.401
+    },
+    {
+      "text": "Vielleicht 75%,",
+      "start": 420.72,
+      "duration": 6.24
+    },
+    {
+      "text": "ne? Also, da sind wir hier auch da mit",
+      "start": 423.16,
+      "duration": 6.759
+    },
+    {
+      "text": "einem guten Batteriejob unterwegs. Wir",
+      "start": 426.96,
+      "duration": 4.4
+    },
+    {
+      "text": "können h uns das Ganze auch noch mal",
+      "start": 429.919,
+      "duration": 3.56
+    },
+    {
+      "text": "anschauen. Auch hier haben wir den",
+      "start": 431.36,
+      "duration": 4.76
+    },
+    {
+      "text": "Kamerastream, den wir aufrufen können.",
+      "start": 433.479,
+      "duration": 4.44
+    },
+    {
+      "text": "Das ist natürlich der Nachteil der",
+      "start": 436.12,
+      "duration": 3.72
+    },
+    {
+      "text": "Kamerastreams, die Batteriebetrieben",
+      "start": 437.919,
+      "duration": 5.321
+    },
+    {
+      "text": "sind, das Stream Aufrufen dauert und",
+      "start": 439.84,
+      "duration": 5.079
+    },
+    {
+      "text": "wird aktiviert, wenn du aktiv auf den",
+      "start": 443.24,
+      "duration": 3.639
+    },
+    {
+      "text": "Stream zugreifst. Das heißt, wenn du ein",
+      "start": 444.919,
+      "duration": 3.881
+    },
+    {
+      "text": "Dashboard hast, wo du die Kamerastreams",
+      "start": 446.879,
+      "duration": 4.16
+    },
+    {
+      "text": "auch von Batteriebetriebenen Geräten",
+      "start": 448.8,
+      "duration": 3.92
+    },
+    {
+      "text": "einblendest, dann wird die Kamera",
+      "start": 451.039,
+      "duration": 4.0
+    },
+    {
+      "text": "entsprechend geweckt und Home Assistant",
+      "start": 452.72,
+      "duration": 5.479
+    },
+    {
+      "text": "ist da dann quasi der Wecker der Kamera.",
+      "start": 455.039,
+      "duration": 5.201
+    },
+    {
+      "text": "Ähm und du kannst dann hier einmal",
+      "start": 458.199,
+      "duration": 5.361
+    },
+    {
+      "text": "schauen, das ist jetzt der aktuelle ähm",
+      "start": 460.24,
+      "duration": 5.959
+    },
+    {
+      "text": "Kamerastream. Wir haben 21 Uhr, da",
+      "start": 463.56,
+      "duration": 4.199
+    },
+    {
+      "text": "müsste jetzt langsam der Sonnenuntergang",
+      "start": 466.199,
+      "duration": 4.881
+    },
+    {
+      "text": "in Griechenland gestartet haben und ähm",
+      "start": 467.759,
+      "duration": 5.241
+    },
+    {
+      "text": "die farbige Nachtdarstellung macht hier",
+      "start": 471.08,
+      "duration": 4.399
+    },
+    {
+      "text": "auch wieder einen hervorragenden Job.",
+      "start": 473.0,
+      "duration": 4.28
+    },
+    {
+      "text": "Und ich habe eigentlich alle Kameras auf",
+      "start": 475.479,
+      "duration": 4.321
+    },
+    {
+      "text": "Aufzeichnung stehen lassen. Der gr große",
+      "start": 477.28,
+      "duration": 4.28
+    },
+    {
+      "text": "Vorteil ist, dass du die Aufnahmen im",
+      "start": 479.8,
+      "duration": 3.92
+    },
+    {
+      "text": "Prinzip auch direkt in Home einsehen",
+      "start": 481.56,
+      "duration": 4.479
+    },
+    {
+      "text": "kannst. Das Ganze wird realisiert über",
+      "start": 483.72,
+      "duration": 4.24
+    },
+    {
+      "text": "den Media Browser. Ich würde sagen, da",
+      "start": 486.039,
+      "duration": 4.0
+    },
+    {
+      "text": "gucken wir auch mal direkt rein. Das",
+      "start": 487.96,
+      "duration": 3.88
+    },
+    {
+      "text": "Ganze findet sich direkt in den Medien",
+      "start": 490.039,
+      "duration": 3.84
+    },
+    {
+      "text": "unter RoLink. Das sind jetzt die",
+      "start": 491.84,
+      "duration": 4.359
+    },
+    {
+      "text": "einzelnen Kameras und ich würde sagen,",
+      "start": 493.879,
+      "duration": 5.04
+    },
+    {
+      "text": "wir gucken hier mal eben in die High",
+      "start": 496.199,
+      "duration": 5.68
+    },
+    {
+      "text": "Resolution der Eingangskamera.",
+      "start": 498.919,
+      "duration": 5.56
+    },
+    {
+      "text": "lädt natürlich ein bisschen,",
+      "start": 501.879,
+      "duration": 4.04
+    },
+    {
+      "text": "aber hier haben wir dann eine",
+      "start": 504.479,
+      "duration": 3.72
+    },
+    {
+      "text": "Datumsübersicht. Wir gucken uns mal die",
+      "start": 505.919,
+      "duration": 5.28
+    },
+    {
+      "text": "allererste Ersteinrichtung von mir an.",
+      "start": 508.199,
+      "duration": 5.601
+    },
+    {
+      "text": "Das müsste dann auch schon hier gewesen",
+      "start": 511.199,
+      "duration": 4.561
+    },
+    {
+      "text": "sein um 11 Uhr.",
+      "start": 513.8,
+      "duration": 4.679
+    },
+    {
+      "text": "Und mal gucken, wie gut wir uns da",
+      "start": 515.76,
+      "duration": 5.0
+    },
+    {
+      "text": "angestellt haben oder wir sehen, dass",
+      "start": 518.479,
+      "duration": 5.12
+    },
+    {
+      "text": "wir nicht sehen. Das ist allerdings der",
+      "start": 520.76,
+      "duration": 5.72
+    },
+    {
+      "text": "gerade genutzten VPN Einrichtung nach",
+      "start": 523.599,
+      "duration": 5.641
+    },
+    {
+      "text": "Griechenland äh zu Schulden gekommen.",
+      "start": 526.48,
+      "duration": 4.0
+    },
+    {
+      "text": "Ich habe in Griechenland nur eine",
+      "start": 529.24,
+      "duration": 3.2
+    },
+    {
+      "text": "2Mitleitung mit einem noch geringeren",
+      "start": 530.48,
+      "duration": 4.52
+    },
+    {
+      "text": "Upload, bis da die Videoclips anständig",
+      "start": 532.44,
+      "duration": 4.6
+    },
+    {
+      "text": "laden. Das dauert tatsächlich ein",
+      "start": 535.0,
+      "duration": 4.12
+    },
+    {
+      "text": "bisschen. Ich würde sagen, entweder",
+      "start": 537.04,
+      "duration": 4.12
+    },
+    {
+      "text": "regelt der Schnitt oder wir überspringen",
+      "start": 539.12,
+      "duration": 4.0
+    },
+    {
+      "text": "das Ganze jetzt hier gerade einfach mal,",
+      "start": 541.16,
+      "duration": 4.88
+    },
+    {
+      "text": "denn da wird das Internet gerade das",
+      "start": 543.12,
+      "duration": 4.6
+    },
+    {
+      "text": "eigentliche Problem sein. Ich würde",
+      "start": 546.04,
+      "duration": 4.28
+    },
+    {
+      "text": "sagen, wir vergleichen gerade mal etwas.",
+      "start": 547.72,
+      "duration": 6.08
+    },
+    {
+      "text": "Das hier ist die aktuelle Webcam, die am",
+      "start": 550.32,
+      "duration": 4.72
+    },
+    {
+      "text": "Strand hängt. Ist eine öffentliche",
+      "start": 553.8,
+      "duration": 3.159
+    },
+    {
+      "text": "Webcam, die nutze ich einfach nur. Würde",
+      "start": 555.04,
+      "duration": 3.239
+    },
+    {
+      "text": "sagen, wir gucken uns jetzt gerade mal",
+      "start": 556.959,
+      "duration": 3.681
+    },
+    {
+      "text": "die Kamerafeeds unserer Reolink Kameras",
+      "start": 558.279,
+      "duration": 4.721
+    },
+    {
+      "text": "an, bis sie alle geladen sind und gucken",
+      "start": 560.64,
+      "duration": 3.8
+    },
+    {
+      "text": "dann, wie gut die farbliche",
+      "start": 563.0,
+      "duration": 3.36
+    },
+    {
+      "text": "Nachdarstellung einmal ist. Da sind wir",
+      "start": 564.44,
+      "duration": 3.76
+    },
+    {
+      "text": "und da sehen wir auch die IR",
+      "start": 566.36,
+      "duration": 3.479
+    },
+    {
+      "text": "Vergleichsleistung.",
+      "start": 568.2,
+      "duration": 4.199
+    },
+    {
+      "text": "Das ist gerade der Sonnenuntergang bei",
+      "start": 569.839,
+      "duration": 5.24
+    },
+    {
+      "text": "uns im Haus. Sieht aus wie Tag. Das ist",
+      "start": 572.399,
+      "duration": 4.961
+    },
+    {
+      "text": "gerade die Darstellung mit den ER",
+      "start": 575.079,
+      "duration": 4.041
+    },
+    {
+      "text": "Kameras. Habe ich mich für entschieden,",
+      "start": 577.36,
+      "duration": 3.88
+    },
+    {
+      "text": "weil das hier in dem Bereich tatsächlich",
+      "start": 579.12,
+      "duration": 4.76
+    },
+    {
+      "text": "immer ein besseres Bild war. Hier sind",
+      "start": 581.24,
+      "duration": 4.36
+    },
+    {
+      "text": "wir draußen unterwegs. Hier sieht man",
+      "start": 583.88,
+      "duration": 3.399
+    },
+    {
+      "text": "auch quasi schon sehr, sehr viel mit so",
+      "start": 585.6,
+      "duration": 4.12
+    },
+    {
+      "text": "viel Restlicht. Die Lampe hier wird",
+      "start": 587.279,
+      "duration": 5.24
+    },
+    {
+      "text": "gerade an sein. Das ist die Altars. Die",
+      "start": 589.72,
+      "duration": 5.4
+    },
+    {
+      "text": "entsprechend auch recht viel. Und hier",
+      "start": 592.519,
+      "duration": 4.32
+    },
+    {
+      "text": "unten sieht man sogar gerade die Sonne",
+      "start": 595.12,
+      "duration": 4.68
+    },
+    {
+      "text": "untergehen. Das ist die Küchenkamera. Da",
+      "start": 596.839,
+      "duration": 6.401
+    },
+    {
+      "text": "sind wir bei einer PTV, also eine Pent",
+      "start": 599.8,
+      "duration": 5.84
+    },
+    {
+      "text": "til Kamera. Die kann sich hier komplett",
+      "start": 603.24,
+      "duration": 4.599
+    },
+    {
+      "text": "einmal drehen und ich habe hier auch die",
+      "start": 605.64,
+      "duration": 4.36
+    },
+    {
+      "text": "Presets einmal genommen. Wie wir das",
+      "start": 607.839,
+      "duration": 3.841
+    },
+    {
+      "text": "gemacht haben, gucken wir einmal rein.",
+      "start": 610.0,
+      "duration": 3.56
+    },
+    {
+      "text": "Ich würde sagen, wir schauen mal, wie",
+      "start": 611.68,
+      "duration": 6.159
+    },
+    {
+      "text": "das von Hause aussieht. PTZ Kamera in",
+      "start": 613.56,
+      "duration": 5.719
+    },
+    {
+      "text": "Home Assistant. Wir haben also die",
+      "start": 617.839,
+      "duration": 3.041
+    },
+    {
+      "text": "Startposition, die kann ich in der App",
+      "start": 619.279,
+      "duration": 4.881
+    },
+    {
+      "text": "einmal festlegen. Wir haben hoch,",
+      "start": 620.88,
+      "duration": 5.639
+    },
+    {
+      "text": "runter, rechts, links und stopp. Was",
+      "start": 624.16,
+      "duration": 3.88
+    },
+    {
+      "text": "aber ganz wichtig ist, ist, dass wir",
+      "start": 626.519,
+      "duration": 3.361
+    },
+    {
+      "text": "auch die Presets ansteuern können. Das",
+      "start": 628.04,
+      "duration": 3.4
+    },
+    {
+      "text": "heißt, wir haben hier Küche, Garten und",
+      "start": 629.88,
+      "duration": 3.8
+    },
+    {
+      "text": "Hinten. Und hier habe ich das Ganze auch",
+      "start": 631.44,
+      "duration": 4.88
+    },
+    {
+      "text": "noch per äh Buttons gelöst, damit ich",
+      "start": 633.68,
+      "duration": 5.2
+    },
+    {
+      "text": "das über Home Assistant auch in HomeKit",
+      "start": 636.32,
+      "duration": 5.12
+    },
+    {
+      "text": "exposen kann. Und hier wird dann einfach",
+      "start": 638.88,
+      "duration": 6.88
+    },
+    {
+      "text": "die ähm Vorstellungs äh ähm Select quasi",
+      "start": 641.44,
+      "duration": 5.68
+    },
+    {
+      "text": "einmal ausgefühlt. Wir können gerne",
+      "start": 645.76,
+      "duration": 2.56
+    },
+    {
+      "text": "gleich einmal in die Automation",
+      "start": 647.12,
+      "duration": 3.519
+    },
+    {
+      "text": "reingucken und das haben wir jetzt hier",
+      "start": 648.32,
+      "duration": 5.0
+    },
+    {
+      "text": "im Prinzip das gleiche. Und hier können",
+      "start": 650.639,
+      "duration": 4.76
+    },
+    {
+      "text": "wir auch direkt die Kamera einmal",
+      "start": 653.32,
+      "duration": 4.079
+    },
+    {
+      "text": "besuchen gehen. Hier wird dann die",
+      "start": 655.399,
+      "duration": 5.081
+    },
+    {
+      "text": "Kamera View im Browser aufgerufen. Auch",
+      "start": 657.399,
+      "duration": 4.481
+    },
+    {
+      "text": "hier müssen wir uns auf dem Homeub",
+      "start": 660.48,
+      "duration": 3.479
+    },
+    {
+      "text": "erstmal einloggen",
+      "start": 661.88,
+      "duration": 5.079
+    },
+    {
+      "text": "und landen auch hier direkt auf der",
+      "start": 663.959,
+      "duration": 4.961
+    },
+    {
+      "text": "Küchenseite.",
+      "start": 666.959,
+      "duration": 4.161
+    },
+    {
+      "text": "Das ist unsere kleine Outdoor Küche. Und",
+      "start": 668.92,
+      "duration": 4.599
+    },
+    {
+      "text": "hier hätten wir jetzt auch noch die",
+      "start": 671.12,
+      "duration": 3.959
+    },
+    {
+      "text": "Presets, die wir haben. Wir können mal",
+      "start": 673.519,
+      "duration": 3.041
+    },
+    {
+      "text": "in den Garten gucken. Da sind wir im",
+      "start": 675.079,
+      "duration": 2.921
+    },
+    {
+      "text": "Garten unterwegs. Wir haben jetzt hier",
+      "start": 676.56,
+      "duration": 3.76
+    },
+    {
+      "text": "quasi unser kleines Acker und wir können",
+      "start": 678.0,
+      "duration": 3.92
+    },
+    {
+      "text": "die Kamera auch mal nach hinten blicken",
+      "start": 680.32,
+      "duration": 4.6
+    },
+    {
+      "text": "lassen.",
+      "start": 681.92,
+      "duration": 3.0
+    },
+    {
+      "text": "Aber wie gesagt, das Ganze lässt sich",
+      "start": 688.88,
+      "duration": 4.0
+    },
+    {
+      "text": "eben auch genauso gut in Home Assistant",
+      "start": 690.48,
+      "duration": 4.599
+    },
+    {
+      "text": "realisieren. Das heißt, wenn du jetzt",
+      "start": 692.88,
+      "duration": 5.199
+    },
+    {
+      "text": "hier nicht abgelenkt wirst von der",
+      "start": 695.079,
+      "duration": 4.921
+    },
+    {
+      "text": "Metallstrebe, dann bekommst du",
+      "start": 698.079,
+      "duration": 3.081
+    },
+    {
+      "text": "tatsächlich auch über einen",
+      "start": 700.0,
+      "duration": 2.8
+    },
+    {
+      "text": "Bewegungsmelder z.B. über eine",
+      "start": 701.16,
+      "duration": 4.16
+    },
+    {
+      "text": "Automation dein Kamerabild entsprechend",
+      "start": 702.8,
+      "duration": 5.56
+    },
+    {
+      "text": "gedreht und landest dann quasi auf der",
+      "start": 705.32,
+      "duration": 4.56
+    },
+    {
+      "text": "Position, die du gerade eingespeichert",
+      "start": 708.36,
+      "duration": 3.719
+    },
+    {
+      "text": "hast. Das ist der große große Vorteil",
+      "start": 709.88,
+      "duration": 4.199
+    },
+    {
+      "text": "von den PTZ Kameras, ne? Den lassen sich",
+      "start": 712.079,
+      "duration": 3.921
+    },
+    {
+      "text": "eben entsprechend drehen. Wenn wir jetzt",
+      "start": 714.079,
+      "duration": 4.161
+    },
+    {
+      "text": "hier einen Bewegungsmelder in Richtung",
+      "start": 716.0,
+      "duration": 4.44
+    },
+    {
+      "text": "Garten hätten, könnten wir da quasi bei",
+      "start": 718.24,
+      "duration": 4.039
+    },
+    {
+      "text": "Alarm einmal hinblicken lassen. Ist auf",
+      "start": 720.44,
+      "duration": 3.56
+    },
+    {
+      "text": "jeden Fall eine sehr, sehr schicke",
+      "start": 722.279,
+      "duration": 3.321
+    },
+    {
+      "text": "Sache. Was mache ich jetzt also, um die",
+      "start": 724.0,
+      "duration": 4.6
+    },
+    {
+      "text": "Kameras eigentlich so zu nutzen?",
+      "start": 725.6,
+      "duration": 5.44
+    },
+    {
+      "text": "Den Fernzug realisiere ich für meine",
+      "start": 728.6,
+      "duration": 4.039
+    },
+    {
+      "text": "Schwiegereltern, wie ich im Hauptvideo",
+      "start": 731.04,
+      "duration": 3.64
+    },
+    {
+      "text": "schon gesagt habe, über HomeKit. Das",
+      "start": 732.639,
+      "duration": 4.44
+    },
+    {
+      "text": "heißt, alle Kamerafeeds landen hier drin",
+      "start": 734.68,
+      "duration": 4.68
+    },
+    {
+      "text": "und man lässt sich eben hier auch direkt",
+      "start": 737.079,
+      "duration": 5.841
+    },
+    {
+      "text": "dann über HomeKeit der Kamerafeed quasi",
+      "start": 739.36,
+      "duration": 5.719
+    },
+    {
+      "text": "einmal aufrufen. Dauert natürlich ein",
+      "start": 742.92,
+      "duration": 3.359
+    },
+    {
+      "text": "bisschen, weil der erstmal durch den",
+      "start": 745.079,
+      "duration": 3.44
+    },
+    {
+      "text": "Apple TV durch muss und dann eben hier",
+      "start": 746.279,
+      "duration": 3.721
+    },
+    {
+      "text": "einmal bei uns landet. Aber",
+      "start": 748.519,
+      "duration": 2.601
+    },
+    {
+      "text": "nichtsdestotrotz haben wir hier die",
+      "start": 750.0,
+      "duration": 2.639
+    },
+    {
+      "text": "Möglichkeit, die Kamera Streams auch",
+      "start": 751.12,
+      "duration": 3.92
+    },
+    {
+      "text": "aufzurufen. Das ist jetzt eine Kamera,",
+      "start": 752.639,
+      "duration": 4.64
+    },
+    {
+      "text": "die läuft über Scripted durch. Die",
+      "start": 755.04,
+      "duration": 3.72
+    },
+    {
+      "text": "können wir uns gleich einmal kurz",
+      "start": 757.279,
+      "duration": 4.961
+    },
+    {
+      "text": "anschauen. Und die Geräte, die Kamera",
+      "start": 758.76,
+      "duration": 4.759
+    },
+    {
+      "text": "betrieben sind, die lasse ich",
+      "start": 762.24,
+      "duration": 2.839
+    },
+    {
+      "text": "tatsächlich direkt über Home Assystem",
+      "start": 763.519,
+      "duration": 3.32
+    },
+    {
+      "text": "durchreichen, damit wir hier die gleiche",
+      "start": 765.079,
+      "duration": 5.081
+    },
+    {
+      "text": "Stream Logik haben, wie auch bei den",
+      "start": 766.839,
+      "duration": 5.36
+    },
+    {
+      "text": "Streams auch über dies Dashboard. Gucken",
+      "start": 770.16,
+      "duration": 3.96
+    },
+    {
+      "text": "wir einmal in Scripted hinein. Scripted",
+      "start": 772.199,
+      "duration": 4.88
+    },
+    {
+      "text": "ist ja ein Werkzeug, um euch Home Kit",
+      "start": 774.12,
+      "duration": 6.04
+    },
+    {
+      "text": "Secure Videokameras quasi zu bauen. Hier",
+      "start": 777.079,
+      "duration": 5.281
+    },
+    {
+      "text": "sind wir bei dem Riolink Eingang. Ich",
+      "start": 780.16,
+      "duration": 3.84
+    },
+    {
+      "text": "habe jetzt hier im Prinzip einfach nur",
+      "start": 782.36,
+      "duration": 5.24
+    },
+    {
+      "text": "auf einen Plugin namens Reolink. Habe",
+      "start": 784.0,
+      "duration": 5.36
+    },
+    {
+      "text": "Plugin gesetzt. Hier läuft die",
+      "start": 787.6,
+      "duration": 3.72
+    },
+    {
+      "text": "Konfiguration quasi genauso wie in Home",
+      "start": 789.36,
+      "duration": 4.88
+    },
+    {
+      "text": "Assistant und ihr bekommt dann die",
+      "start": 791.32,
+      "duration": 6.24
+    },
+    {
+      "text": "Kameras, die ihr auch verfügbar habt ähm",
+      "start": 794.24,
+      "duration": 5.88
+    },
+    {
+      "text": "als äh Gerät, dass ihr integrieren",
+      "start": 797.56,
+      "duration": 4.24
+    },
+    {
+      "text": "könnt. Und aber nichtsdestotrotz habt",
+      "start": 800.12,
+      "duration": 5.279
+    },
+    {
+      "text": "ihr hier quasi direkt ausgehend ein",
+      "start": 801.8,
+      "duration": 6.24
+    },
+    {
+      "text": "HomeKit Gerät und das ist quasi die",
+      "start": 805.399,
+      "duration": 5.12
+    },
+    {
+      "text": "etwas advancedere Version der HomeKit",
+      "start": 808.04,
+      "duration": 4.479
+    },
+    {
+      "text": "Bridge, die ja über Home Assystem",
+      "start": 810.519,
+      "duration": 4.201
+    },
+    {
+      "text": "funktioniert. Aber nichtsdestotrotz die",
+      "start": 812.519,
+      "duration": 4.201
+    },
+    {
+      "text": "Kamerageräte habe ich wie gesagt auch",
+      "start": 814.72,
+      "duration": 4.08
+    },
+    {
+      "text": "einfach durchgereicht. Wir können mal",
+      "start": 816.72,
+      "duration": 5.2
+    },
+    {
+      "text": "eben in den Fileeditor reinschauen. Da",
+      "start": 818.8,
+      "duration": 5.159
+    },
+    {
+      "text": "ich mein ganzen Rutsch angeräten einmal",
+      "start": 821.92,
+      "duration": 4.24
+    },
+    {
+      "text": "durchkonfiguriere, habe ich jetzt quasi",
+      "start": 823.959,
+      "duration": 5.161
+    },
+    {
+      "text": "hier einmal das ganze in Jammel gemacht",
+      "start": 826.16,
+      "duration": 4.44
+    },
+    {
+      "text": "und bin jetzt hier direkt bei den",
+      "start": 829.12,
+      "duration": 3.88
+    },
+    {
+      "text": "Standard Auflösungen einmal",
+      "start": 830.6,
+      "duration": 4.56
+    },
+    {
+      "text": "durchgegangen. Das heißt, alle Geräte",
+      "start": 833.0,
+      "duration": 3.48
+    },
+    {
+      "text": "sind jetzt hier einmal durchgereicht,",
+      "start": 835.16,
+      "duration": 4.039
+    },
+    {
+      "text": "bekommen einfach Kameras in HomeKit und",
+      "start": 836.48,
+      "duration": 4.2
+    },
+    {
+      "text": "hier habe ich die Kamera Entity einfach",
+      "start": 839.199,
+      "duration": 2.841
+    },
+    {
+      "text": "durchgeregt. Hier siehst du den Input",
+      "start": 840.68,
+      "duration": 3.12
+    },
+    {
+      "text": "Button, der presets einmal auf den",
+      "start": 842.04,
+      "duration": 4.12
+    },
+    {
+      "text": "Garten und einmal auf die Küche und das",
+      "start": 843.8,
+      "duration": 4.599
+    },
+    {
+      "text": "ganze funktioniert dann mit einem Helfer",
+      "start": 846.16,
+      "duration": 4.28
+    },
+    {
+      "text": "und einer passenden Automatisierung. Ist",
+      "start": 848.399,
+      "duration": 5.481
+    },
+    {
+      "text": "dann quasi die Reolink PTZ Select. Hier",
+      "start": 850.44,
+      "duration": 6.48
+    },
+    {
+      "text": "habe ich dann den Garten, wenn der",
+      "start": 853.88,
+      "duration": 5.04
+    },
+    {
+      "text": "Button Preset Garten ausgelöst wird und",
+      "start": 856.92,
+      "duration": 4.719
+    },
+    {
+      "text": "dann hast du hier die Möglichkeit ähm",
+      "start": 858.92,
+      "duration": 4.719
+    },
+    {
+      "text": "aus dem",
+      "start": 861.639,
+      "duration": 4.801
+    },
+    {
+      "text": "Auswahlfeld Küche PTZ Voreinstellung",
+      "start": 863.639,
+      "duration": 4.841
+    },
+    {
+      "text": "quasi die Option Garten zu wählen und",
+      "start": 866.44,
+      "duration": 4.319
+    },
+    {
+      "text": "dann wechselst du darüber. hat einfach",
+      "start": 868.48,
+      "duration": 3.44
+    },
+    {
+      "text": "den Vorteil für mich. Ich kann das",
+      "start": 870.759,
+      "duration": 2.961
+    },
+    {
+      "text": "direkt in HomeKit machen und kann dann",
+      "start": 871.92,
+      "duration": 3.12
+    },
+    {
+      "text": "auch in HomeKit einfach mal eben per",
+      "start": 873.72,
+      "duration": 4.52
+    },
+    {
+      "text": "Knopfdruck den Gartenblick auslösen",
+      "start": 875.04,
+      "duration": 4.599
+    },
+    {
+      "text": "lassen. Ebenfalls habe ich eine kleine",
+      "start": 878.24,
+      "duration": 3.76
+    },
+    {
+      "text": "Automatisierung gemacht, die wenn eine",
+      "start": 879.639,
+      "duration": 4.2
+    },
+    {
+      "text": "Person erkannt wird von der Alters",
+      "start": 882.0,
+      "duration": 5.16
+    },
+    {
+      "text": "vorne, dann wird im Dunkeln einmal der",
+      "start": 883.839,
+      "duration": 4.8
+    },
+    {
+      "text": "Scheinwerfer eingeschaltet mit",
+      "start": 887.16,
+      "duration": 4.799
+    },
+    {
+      "text": "Helligkeit von 50% und nach 30% geht das",
+      "start": 888.639,
+      "duration": 5.921
+    },
+    {
+      "text": "ganze Ding wieder aus. hat erstmal so",
+      "start": 891.959,
+      "duration": 4.081
+    },
+    {
+      "text": "einen kleinen Beleuchtungscharakter für",
+      "start": 894.56,
+      "duration": 2.56
+    },
+    {
+      "text": "uns oder auch einen",
+      "start": 896.04,
+      "duration": 2.64
+    },
+    {
+      "text": "Abschreckungscharakter",
+      "start": 897.12,
+      "duration": 3.56
+    },
+    {
+      "text": "für vielleicht Fremde, damit wir da",
+      "start": 898.68,
+      "duration": 3.599
+    },
+    {
+      "text": "zumindest mal ein bisschen Licht",
+      "start": 900.68,
+      "duration": 3.36
+    },
+    {
+      "text": "einschalten und man ich jetzt nicht hier",
+      "start": 902.279,
+      "duration": 3.68
+    },
+    {
+      "text": "unbedingt im Dunkeln antanzen brauch.",
+      "start": 904.04,
+      "duration": 3.4
+    },
+    {
+      "text": "Dashboard gerade schon gesehen. Wir",
+      "start": 905.959,
+      "duration": 3.361
+    },
+    {
+      "text": "haben hier ein explizites Reolink",
+      "start": 907.44,
+      "duration": 4.839
+    },
+    {
+      "text": "Dashboard gemacht, damit die Kamerafeeds",
+      "start": 909.32,
+      "duration": 4.92
+    },
+    {
+      "text": "eben explizit auch mal aufgerufen werden",
+      "start": 912.279,
+      "duration": 5.081
+    },
+    {
+      "text": "können. Der Eingang die Liveview der POE",
+      "start": 914.24,
+      "duration": 4.88
+    },
+    {
+      "text": "Kamera, die habe ich immer vorne",
+      "start": 917.36,
+      "duration": 3.399
+    },
+    {
+      "text": "eingeblendet, weil die hat eben",
+      "start": 919.12,
+      "duration": 3.8
+    },
+    {
+      "text": "Dauerstrom, da geht die Last nicht auf",
+      "start": 920.759,
+      "duration": 4.88
+    },
+    {
+      "text": "den Akku und das ist im Prinzip das,",
+      "start": 922.92,
+      "duration": 5.08
+    },
+    {
+      "text": "womit wir hier arbeiten.",
+      "start": 925.639,
+      "duration": 4.88
+    },
+    {
+      "text": "finde ich tatsächlich sehr sehr gut,",
+      "start": 928.0,
+      "duration": 5.0
+    },
+    {
+      "text": "dass wir hier die Möglichkeit haben, um",
+      "start": 930.519,
+      "duration": 4.88
+    },
+    {
+      "text": "direkt alle Kameras einmal entsprechend",
+      "start": 933.0,
+      "duration": 4.399
+    },
+    {
+      "text": "auch in der Breite zu betrachten. Die",
+      "start": 935.399,
+      "duration": 4.56
+    },
+    {
+      "text": "Auflösung ist wirklich gut. Find ja mit",
+      "start": 937.399,
+      "duration": 4.961
+    },
+    {
+      "text": "klassischen Webcams im Vergleich ist es",
+      "start": 939.959,
+      "duration": 4.601
+    },
+    {
+      "text": "wirklich ein sehr schöne Nummer, wie",
+      "start": 942.36,
+      "duration": 4.76
+    },
+    {
+      "text": "dunkel die eigentliche Orte jetzt gerade",
+      "start": 944.56,
+      "duration": 4.959
+    },
+    {
+      "text": "in Griechenland sind und wie hell es",
+      "start": 947.12,
+      "duration": 4.719
+    },
+    {
+      "text": "über die Reolinkameras rüberkt, finde",
+      "start": 949.519,
+      "duration": 5.201
+    },
+    {
+      "text": "ich tatsächlich erstaunlich gut.",
+      "start": 951.839,
+      "duration": 5.24
+    },
+    {
+      "text": "Ähm, hier sieht man wohl, dass gerade",
+      "start": 954.72,
+      "duration": 5.08
+    },
+    {
+      "text": "auch der Altersscheinwerfer",
+      "start": 957.079,
+      "duration": 4.521
+    },
+    {
+      "text": "eingeschaltet wurde. Wahrscheinlich",
+      "start": 959.8,
+      "duration": 5.36
+    },
+    {
+      "text": "wurde hier gerade eine Bewegung erkannt",
+      "start": 961.6,
+      "duration": 6.12
+    },
+    {
+      "text": "oder ich habe die Einstellung quasi beim",
+      "start": 965.16,
+      "duration": 5.799
+    },
+    {
+      "text": "Wach werden gesetzt, dass die",
+      "start": 967.72,
+      "duration": 5.76
+    },
+    {
+      "text": "unterstützt wird. Wenn die Kamera Feeds",
+      "start": 970.959,
+      "duration": 3.921
+    },
+    {
+      "text": "aufgerufen werden, dass wir hier direkt",
+      "start": 973.48,
+      "duration": 3.12
+    },
+    {
+      "text": "aufpen können. Das soll's an dieser",
+      "start": 974.88,
+      "duration": 3.519
+    },
+    {
+      "text": "Stelle auch schon gewesen sein. Ich",
+      "start": 976.6,
+      "duration": 4.239
+    },
+    {
+      "text": "hoffe, die Riolink Kameras sind etwas",
+      "start": 978.399,
+      "duration": 4.44
+    },
+    {
+      "text": "für dich und du hast gesehen, wie",
+      "start": 980.839,
+      "duration": 4.081
+    },
+    {
+      "text": "nahtlos das Ganze auch in Homeiston zu",
+      "start": 982.839,
+      "duration": 3.841
+    },
+    {
+      "text": "integrieren geht. Solltest du Interesse",
+      "start": 984.92,
+      "duration": 4.0
+    },
+    {
+      "text": "am Erwerben der Kameras haben, dann",
+      "start": 986.68,
+      "duration": 3.639
+    },
+    {
+      "text": "nutzt gerne den Link in der",
+      "start": 988.92,
+      "duration": 2.839
+    },
+    {
+      "text": "Videobeschreibung und den Code",
+      "start": 990.319,
+      "duration": 4.52
+    },
+    {
+      "text": "Flotomation 5 für 5% im gesamten",
+      "start": 991.759,
+      "duration": 5.44
+    },
+    {
+      "text": "Briolink Shop. Ich danke dir gerne da",
+      "start": 994.839,
+      "duration": 4.12
+    },
+    {
+      "text": "fürs Zuschauen. Schau auch gerne bei",
+      "start": 997.199,
+      "duration": 3.481
+    },
+    {
+      "text": "TikTok und Instagram vorbei, denn",
+      "start": 998.959,
+      "duration": 3.68
+    },
+    {
+      "text": "abseits von solchen Tutorials mache ich",
+      "start": 1000.68,
+      "duration": 4.719
+    },
+    {
+      "text": "auch lieben gerne Kurzformatvos. Ich",
+      "start": 1002.639,
+      "duration": 4.44
+    },
+    {
+      "text": "hoffe dir das Video gefallen und bis",
+      "start": 1005.399,
+      "duration": 5.201
+    },
+    {
+      "text": "dahin bis zum nächsten Video.",
+      "start": 1007.079,
+      "duration": 3.521
+    }
+  ]
+}

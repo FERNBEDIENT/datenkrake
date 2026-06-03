@@ -1,0 +1,1361 @@
+{
+  "video_id": "bCkA8ib8iKE",
+  "title": "Finally – the Shelly Presence Gen4 – is it any good? Including Matter (Apple), Zigbee and Home As...",
+  "url": "https://www.youtube.com/watch?v=bCkA8ib8iKE",
+  "upload_date": null,
+  "duration": 690.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Moin meine Freunde des Mann zu Hauses.",
+      "start": 0.199,
+      "duration": 6.12
+    },
+    {
+      "text": "Da ist endlich der Present Scan 4. Ja,",
+      "start": 2.6,
+      "duration": 6.56
+    },
+    {
+      "text": "bist du sechs Personen in Zeh Zonen für",
+      "start": 6.319,
+      "duration": 4.961
+    },
+    {
+      "text": "präzise und zuverlässige",
+      "start": 9.16,
+      "duration": 5.16
+    },
+    {
+      "text": "Automatisierung, sagt Shelly. Heute gibt",
+      "start": 11.28,
+      "duration": 5.96
+    },
+    {
+      "text": "es die ersten Erkenntnisse dazu. Ja, wir",
+      "start": 14.32,
+      "duration": 5.64
+    },
+    {
+      "text": "gehen auf die Settings ein. Matter,",
+      "start": 17.24,
+      "duration": 5.039
+    },
+    {
+      "text": "Sigbi. Wie schaut es aus mit der",
+      "start": 19.96,
+      "duration": 5.28
+    },
+    {
+      "text": "Personenerkennung? Gibt es Ghosting? Wie",
+      "start": 22.279,
+      "duration": 5.281
+    },
+    {
+      "text": "weit weg funktioniert die Erkennung bei",
+      "start": 25.24,
+      "duration": 4.84
+    },
+    {
+      "text": "mir? Ja, und im Haushal leben übrigens",
+      "start": 27.56,
+      "duration": 4.0
+    },
+    {
+      "text": "drei Katzen und natürlich",
+      "start": 30.08,
+      "duration": 2.999
+    },
+    {
+      "text": "Staubsaugerrobis.",
+      "start": 31.56,
+      "duration": 4.28
+    },
+    {
+      "text": "Und ob sich die 70 € lohnen, gibt es",
+      "start": 33.079,
+      "duration": 5.041
+    },
+    {
+      "text": "dann natürlich im Fazit. Es wird",
+      "start": 35.84,
+      "duration": 4.399
+    },
+    {
+      "text": "definitiv auch noch ein Langzeitvideo",
+      "start": 38.12,
+      "duration": 5.2
+    },
+    {
+      "text": "geben, denn wie mein FP300 von Nakara",
+      "start": 40.239,
+      "duration": 5.121
+    },
+    {
+      "text": "zeigt, nach einer gewissen Zeit kann",
+      "start": 43.32,
+      "duration": 3.6
+    },
+    {
+      "text": "sich doch noch ein bisschen was",
+      "start": 45.36,
+      "duration": 4.12
+    },
+    {
+      "text": "verändern. Ich würde sagen, los geht's",
+      "start": 46.92,
+      "duration": 4.24
+    },
+    {
+      "text": "und ich freue mich natürlich wie immer",
+      "start": 49.48,
+      "duration": 4.079
+    },
+    {
+      "text": "Abo, Glocke, Däumchen und so weiter und",
+      "start": 51.16,
+      "duration": 5.039
+    },
+    {
+      "text": "so fort.",
+      "start": 53.559,
+      "duration": 5.361
+    },
+    {
+      "text": "Der Sensor selbst ist ein Präsentsensor,",
+      "start": 56.199,
+      "duration": 4.601
+    },
+    {
+      "text": "der eben mit Millimeter Wave Radar",
+      "start": 58.92,
+      "duration": 4.68
+    },
+    {
+      "text": "Technologie arbeit einhergehend dazu",
+      "start": 60.8,
+      "duration": 4.56
+    },
+    {
+      "text": "eben mit dem Problemen, was z.B.",
+      "start": 63.6,
+      "duration": 4.68
+    },
+    {
+      "text": "Reflexion von Glas, z.B. die Dusche im",
+      "start": 65.36,
+      "duration": 6.24
+    },
+    {
+      "text": "Bad betrifft oder auch zumeist die etwas",
+      "start": 68.28,
+      "duration": 6.04
+    },
+    {
+      "text": "langsamere Erkennung für Person als",
+      "start": 71.6,
+      "duration": 5.199
+    },
+    {
+      "text": "beispielsweise eben beim Pier, also",
+      "start": 74.32,
+      "duration": 4.04
+    },
+    {
+      "text": "Infraroterkennung.",
+      "start": 76.799,
+      "duration": 4.081
+    },
+    {
+      "text": "Ja, diese Bewegungssensoren sind ideal",
+      "start": 78.36,
+      "duration": 4.84
+    },
+    {
+      "text": "für Flure, Treppenhäuser oder im",
+      "start": 80.88,
+      "duration": 4.72
+    },
+    {
+      "text": "Außenbereich, also überall dort, wo du",
+      "start": 83.2,
+      "duration": 4.279
+    },
+    {
+      "text": "eben nur durchläufst und das Licht",
+      "start": 85.6,
+      "duration": 4.8
+    },
+    {
+      "text": "danach sofort wieder ausgehen soll.",
+      "start": 87.479,
+      "duration": 4.881
+    },
+    {
+      "text": "Presence heißt, der Sensor soll",
+      "start": 90.4,
+      "duration": 3.96
+    },
+    {
+      "text": "idealerweise feststellen, ob die",
+      "start": 92.36,
+      "duration": 4.6
+    },
+    {
+      "text": "Personen noch im Raum sind, obwohl sie",
+      "start": 94.36,
+      "duration": 5.92
+    },
+    {
+      "text": "sich möglicherweise fast nicht bewegen.",
+      "start": 96.96,
+      "duration": 4.92
+    },
+    {
+      "text": "Wie schon erwähnt, kann der Shelly bis",
+      "start": 100.28,
+      "duration": 3.879
+    },
+    {
+      "text": "zur sechs Personen in zehn Zonen",
+      "start": 101.88,
+      "duration": 4.76
+    },
+    {
+      "text": "erkennen. Ja, dazu habe ich ihn nach",
+      "start": 104.159,
+      "duration": 4.841
+    },
+    {
+      "text": "einem längeren Test im Büro dann nach",
+      "start": 106.64,
+      "duration": 5.96
+    },
+    {
+      "text": "oben gestellt, direkt zu meinem FP2 von",
+      "start": 109.0,
+      "duration": 6.92
+    },
+    {
+      "text": "Akara, der eben auch mehrere Zonen",
+      "start": 112.6,
+      "duration": 6.08
+    },
+    {
+      "text": "regelt für einen Härtetest. Ja, die",
+      "start": 115.92,
+      "duration": 4.6
+    },
+    {
+      "text": "Einrichtung ging wie immer fix von",
+      "start": 118.68,
+      "duration": 3.92
+    },
+    {
+      "text": "Statten. Sensor in der Shelly App wurde",
+      "start": 120.52,
+      "duration": 4.959
+    },
+    {
+      "text": "automatisch erkannt, eingebunden,",
+      "start": 122.6,
+      "duration": 5.639
+    },
+    {
+      "text": "fertig. Ja, und nachdem ich ihn dann vom",
+      "start": 125.479,
+      "duration": 6.081
+    },
+    {
+      "text": "Büro nach oben gestellt habe, du kannst",
+      "start": 128.239,
+      "duration": 6.28
+    },
+    {
+      "text": "dort auch eine neue Kalibrierung machen.",
+      "start": 131.56,
+      "duration": 4.319
+    },
+    {
+      "text": "Das solltest du auch machen, wenn du",
+      "start": 134.519,
+      "duration": 3.8
+    },
+    {
+      "text": "beispielsweise ja den Sensor",
+      "start": 135.879,
+      "duration": 4.801
+    },
+    {
+      "text": "entsprechend eingestellt hast. Neu",
+      "start": 138.319,
+      "duration": 4.0
+    },
+    {
+      "text": "solltest du auf jeden Fall neu",
+      "start": 140.68,
+      "duration": 4.36
+    },
+    {
+      "text": "kalibrieren. Positiv hervorheben möchte",
+      "start": 142.319,
+      "duration": 5.441
+    },
+    {
+      "text": "ich bei diesem Sensor die Konfiguration.",
+      "start": 145.04,
+      "duration": 5.12
+    },
+    {
+      "text": "die definitiv mehr bietet als bei der",
+      "start": 147.76,
+      "duration": 5.04
+    },
+    {
+      "text": "Konkurrenz. Nehmen eben Standardsachen",
+      "start": 150.16,
+      "duration": 5.439
+    },
+    {
+      "text": "wie Flipmount, also Sensor um 180°",
+      "start": 152.8,
+      "duration": 5.28
+    },
+    {
+      "text": "drehen Minxektierung,",
+      "start": 155.599,
+      "duration": 4.961
+    },
+    {
+      "text": "in welcher Höhe du den Sensor betreibst,",
+      "start": 158.08,
+      "duration": 6.48
+    },
+    {
+      "text": "sowie Sensivität etc. dann eben auch",
+      "start": 160.56,
+      "duration": 7.56
+    },
+    {
+      "text": "extrem detaillierte Tuningparameter,",
+      "start": 164.56,
+      "duration": 6.56
+    },
+    {
+      "text": "sowas wie SNR Thrashhold, also Signal",
+      "start": 168.12,
+      "duration": 6.24
+    },
+    {
+      "text": "Rauschverhältnis, um Fehlalarme durch",
+      "start": 171.12,
+      "duration": 5.64
+    },
+    {
+      "text": "Ventilatoren beispielsweise oder",
+      "start": 174.36,
+      "duration": 4.92
+    },
+    {
+      "text": "Vorhänge, die so ein bisschen im Wind",
+      "start": 176.76,
+      "duration": 5.28
+    },
+    {
+      "text": "rumtun eben zu filtern oder auch",
+      "start": 179.28,
+      "duration": 5.0
+    },
+    {
+      "text": "Geschwindigkeitsschwellen,",
+      "start": 182.04,
+      "duration": 4.279
+    },
+    {
+      "text": "ja, eben um die Mindestgeschwindigkeit,",
+      "start": 184.28,
+      "duration": 4.76
+    },
+    {
+      "text": "ab der eine Bewegung als Person gewertet",
+      "start": 186.319,
+      "duration": 4.961
+    },
+    {
+      "text": "wird, beispielsweise",
+      "start": 189.04,
+      "duration": 4.0
+    },
+    {
+      "text": "ja einstellen zu können. oder eine",
+      "start": 191.28,
+      "duration": 3.599
+    },
+    {
+      "text": "statische Detektierung so eine",
+      "start": 193.04,
+      "duration": 3.96
+    },
+    {
+      "text": "Feinjustierung, um ja die Arten",
+      "start": 194.879,
+      "duration": 4.92
+    },
+    {
+      "text": "Mikrobewegung vom bloßen Bildrauschen zu",
+      "start": 197.0,
+      "duration": 5.36
+    },
+    {
+      "text": "unterscheiden. Beispielsweise, ja, ich",
+      "start": 199.799,
+      "duration": 4.761
+    },
+    {
+      "text": "habe da überall bisher die Standardwerte",
+      "start": 202.36,
+      "duration": 4.959
+    },
+    {
+      "text": "gelassen und muss da dann jetzt auch",
+      "start": 204.56,
+      "duration": 6.0
+    },
+    {
+      "text": "demnächst etwas experimentieren.",
+      "start": 207.319,
+      "duration": 5.241
+    },
+    {
+      "text": "Ja, integrierte Zusatzsensore gibt's",
+      "start": 210.56,
+      "duration": 4.2
+    },
+    {
+      "text": "natürlich auch. Das heißt Nebenradar,",
+      "start": 212.56,
+      "duration": 3.879
+    },
+    {
+      "text": "Helligkeitssensor",
+      "start": 214.76,
+      "duration": 3.96
+    },
+    {
+      "text": "verbaut und Letzteres gibt eben nicht",
+      "start": 216.439,
+      "duration": 4.401
+    },
+    {
+      "text": "nur Deluxwerte aus, sondern eben",
+      "start": 218.72,
+      "duration": 5.68
+    },
+    {
+      "text": "definitierte Zustände wie dunkel, hell",
+      "start": 220.84,
+      "duration": 6.52
+    },
+    {
+      "text": "etc. Ja, das Ganze ist natürlich dann",
+      "start": 224.4,
+      "duration": 5.199
+    },
+    {
+      "text": "auch in der Automation nutzbar. Das",
+      "start": 227.36,
+      "duration": 3.599
+    },
+    {
+      "text": "heißt, Home Assistant gehen wir",
+      "start": 229.599,
+      "duration": 3.321
+    },
+    {
+      "text": "natürlich auch gleich drauf ein. Hier",
+      "start": 230.959,
+      "duration": 4.0
+    },
+    {
+      "text": "mal die Standardansicht,",
+      "start": 232.92,
+      "duration": 4.959
+    },
+    {
+      "text": "das heißt eben normal integriert und",
+      "start": 234.959,
+      "duration": 5.601
+    },
+    {
+      "text": "Sigbi und Meta kommen wir gleich zu. Du",
+      "start": 237.879,
+      "duration": 5.521
+    },
+    {
+      "text": "siehst gerade eben hat sich das Ganze",
+      "start": 240.56,
+      "duration": 4.92
+    },
+    {
+      "text": "geändert. Das heißt, wir haben hier eine",
+      "start": 243.4,
+      "duration": 4.52
+    },
+    {
+      "text": "Couchbelegung. Mein kleiner schaut",
+      "start": 245.48,
+      "duration": 5.479
+    },
+    {
+      "text": "nämlich gerade Fernsehen, also der wurde",
+      "start": 247.92,
+      "duration": 7.08
+    },
+    {
+      "text": "definitiv hier gerade erkannt. Ja, und",
+      "start": 250.959,
+      "duration": 5.68
+    },
+    {
+      "text": "du siehst hier, dass ich natürlich schon",
+      "start": 255.0,
+      "duration": 4.88
+    },
+    {
+      "text": "diverse Zonen eingerichtet habe. Kommen",
+      "start": 256.639,
+      "duration": 5.041
+    },
+    {
+      "text": "auf jeden Fall auch gleich zu. Innerhalb",
+      "start": 259.88,
+      "duration": 3.64
+    },
+    {
+      "text": "der App kannst du dir das gleich mal",
+      "start": 261.68,
+      "duration": 5.32
+    },
+    {
+      "text": "anschauen. Also, soweit ist das da. Und",
+      "start": 263.52,
+      "duration": 5.0
+    },
+    {
+      "text": "ansonsten hast du natürlich noch die",
+      "start": 267.0,
+      "duration": 5.759
+    },
+    {
+      "text": "Firmenware äh etc. Da stehen also ganz",
+      "start": 268.52,
+      "duration": 7.119
+    },
+    {
+      "text": "normale Dinge. Hier zeige ich dir mal",
+      "start": 272.759,
+      "duration": 5.641
+    },
+    {
+      "text": "meine eingerichteten Zonen. Am Anfang",
+      "start": 275.639,
+      "duration": 5.361
+    },
+    {
+      "text": "ist natürlich nur Room hier drinne und",
+      "start": 278.4,
+      "duration": 4.48
+    },
+    {
+      "text": "das ist das Weise hier. Das heißt, das",
+      "start": 281.0,
+      "duration": 3.96
+    },
+    {
+      "text": "habe ich nicht deklariert. Ansonsten",
+      "start": 282.88,
+      "duration": 3.52
+    },
+    {
+      "text": "habe ich es ähnlich gehalten wie bei",
+      "start": 284.96,
+      "duration": 3.36
+    },
+    {
+      "text": "meinem FP2. Das heißt, ich habe eine",
+      "start": 286.4,
+      "duration": 4.68
+    },
+    {
+      "text": "Küche hier drin, da ich ein LED Stripe",
+      "start": 288.32,
+      "duration": 5.4
+    },
+    {
+      "text": "habe, der damit auch geschaltet wird mit",
+      "start": 291.08,
+      "duration": 6.959
+    },
+    {
+      "text": "dem FP2. Dann Essen hier direkt und dann",
+      "start": 293.72,
+      "duration": 6.319
+    },
+    {
+      "text": "siehst du hier auch die Couch, wo gerade",
+      "start": 298.039,
+      "duration": 4.081
+    },
+    {
+      "text": "noch die Belegung ist von me kleinen,",
+      "start": 300.039,
+      "duration": 4.841
+    },
+    {
+      "text": "wie gesagt. Ähm ja, normalerweise ist",
+      "start": 302.12,
+      "duration": 4.519
+    },
+    {
+      "text": "das ein bisschen anders. Die Couch ist",
+      "start": 304.88,
+      "duration": 4.72
+    },
+    {
+      "text": "tatsächlich Übereck, aber das ja ist",
+      "start": 306.639,
+      "duration": 4.681
+    },
+    {
+      "text": "irgendwie bisschen merkwürdig. Ist aber",
+      "start": 309.6,
+      "duration": 4.8
+    },
+    {
+      "text": "auch beim FP2 so. Das heißt ja bei mir",
+      "start": 311.32,
+      "duration": 4.56
+    },
+    {
+      "text": "habe ich natürlich dann versucht, mich",
+      "start": 314.4,
+      "duration": 3.68
+    },
+    {
+      "text": "überall hinzusetzen und da ist der",
+      "start": 315.88,
+      "duration": 5.12
+    },
+    {
+      "text": "Streifen tatsächlich so am allerbesten",
+      "start": 318.08,
+      "duration": 5.08
+    },
+    {
+      "text": "geeignet. So, gehen wir doch jetzt",
+      "start": 321.0,
+      "duration": 5.44
+    },
+    {
+      "text": "direkt mal zu Edit Room beispielsweise",
+      "start": 323.16,
+      "duration": 5.319
+    },
+    {
+      "text": "gehen wir mal in die Küche und du",
+      "start": 326.44,
+      "duration": 3.36
+    },
+    {
+      "text": "siehst, du kannst hier auch noch was",
+      "start": 328.479,
+      "duration": 2.921
+    },
+    {
+      "text": "einstellen. Das heißt, hier nehme ich",
+      "start": 329.8,
+      "duration": 4.04
+    },
+    {
+      "text": "den Thrashholds, wie lange eben dann",
+      "start": 331.4,
+      "duration": 5.72
+    },
+    {
+      "text": "jemand da sein muss, um es eben markiert",
+      "start": 333.84,
+      "duration": 6.52
+    },
+    {
+      "text": "als empty z.B. zu haben oder wie lange",
+      "start": 337.12,
+      "duration": 6.44
+    },
+    {
+      "text": "eben die Presence da sein muss, damit",
+      "start": 340.36,
+      "duration": 5.08
+    },
+    {
+      "text": "das eben markiert ist. Hier habe ich",
+      "start": 343.56,
+      "duration": 3.68
+    },
+    {
+      "text": "null eingestellt. Ich möchte, wenn einer",
+      "start": 345.44,
+      "duration": 3.92
+    },
+    {
+      "text": "natürlich der reinkommt, dass das sofort",
+      "start": 347.24,
+      "duration": 4.64
+    },
+    {
+      "text": "detektiert wird. Ja, und das kannst du",
+      "start": 349.36,
+      "duration": 5.16
+    },
+    {
+      "text": "hier machen und kannst natürlich dann äh",
+      "start": 351.88,
+      "duration": 4.96
+    },
+    {
+      "text": "die Zone editieren. Das heißt, ich",
+      "start": 354.52,
+      "duration": 3.799
+    },
+    {
+      "text": "könnte hier natürlich jetzt noch mehr",
+      "start": 356.84,
+      "duration": 4.24
+    },
+    {
+      "text": "machen. Du siehst das Plus. Also soweit",
+      "start": 358.319,
+      "duration": 5.761
+    },
+    {
+      "text": "ganz cool. Du könntest allerdings auch",
+      "start": 361.08,
+      "duration": 5.399
+    },
+    {
+      "text": "hergehen und hier noch weitere Dinge",
+      "start": 364.08,
+      "duration": 6.16
+    },
+    {
+      "text": "machen. Beim Room beispielsweise hier",
+      "start": 366.479,
+      "duration": 5.921
+    },
+    {
+      "text": "die Device Mounting Position hier noch",
+      "start": 370.24,
+      "duration": 5.32
+    },
+    {
+      "text": "einstellen beispielsweise und ein Plint",
+      "start": 372.4,
+      "duration": 6.04
+    },
+    {
+      "text": "Spot könntest du auch noch machen, ja,",
+      "start": 375.56,
+      "duration": 5.8
+    },
+    {
+      "text": "um eben da Dinge eben ausblenden zu",
+      "start": 378.44,
+      "duration": 5.159
+    },
+    {
+      "text": "können. So und jetzt mal Butter bei",
+      "start": 381.36,
+      "duration": 4.0
+    },
+    {
+      "text": "Fische würde ich sagen. Wie sind meine",
+      "start": 383.599,
+      "duration": 5.241
+    },
+    {
+      "text": "bisherigen Erfahrung? Ja, erstens vom",
+      "start": 385.36,
+      "duration": 6.04
+    },
+    {
+      "text": "Punkt, wo der Sensor montiert ist, also",
+      "start": 388.84,
+      "duration": 5.16
+    },
+    {
+      "text": "hingestellt bis zum Anfang der Küche",
+      "start": 391.4,
+      "duration": 6.68
+    },
+    {
+      "text": "dürften so, na ja, 7 8 m sein. Da werde",
+      "start": 394.0,
+      "duration": 7.08
+    },
+    {
+      "text": "ich noch erkannt. Ergo, mein LED Streib",
+      "start": 398.08,
+      "duration": 5.679
+    },
+    {
+      "text": "geht an. Soweit schön. Gehe ich aber",
+      "start": 401.08,
+      "duration": 5.399
+    },
+    {
+      "text": "z.B. zur Spüle, die noch weiter entfernt",
+      "start": 403.759,
+      "duration": 5.761
+    },
+    {
+      "text": "ist, dann wird es eng. Vor allem je",
+      "start": 406.479,
+      "duration": 4.761
+    },
+    {
+      "text": "weiter weg, desto weniger",
+      "start": 409.52,
+      "duration": 3.56
+    },
+    {
+      "text": "Präsenzdetektierung",
+      "start": 411.24,
+      "duration": 5.44
+    },
+    {
+      "text": "passiert. So zumindest gefühlt ergro ich",
+      "start": 413.08,
+      "duration": 5.88
+    },
+    {
+      "text": "dann in der Küche bin, ja, desto",
+      "start": 416.68,
+      "duration": 5.199
+    },
+    {
+      "text": "schneller bei auch weg. Die Couch",
+      "start": 418.96,
+      "duration": 5.359
+    },
+    {
+      "text": "funktioniert da wiederum sehr, sehr gut.",
+      "start": 421.879,
+      "duration": 5.561
+    },
+    {
+      "text": "Da relativ nah. Ja, wir sind jetzt hal",
+      "start": 424.319,
+      "duration": 5.32
+    },
+    {
+      "text": "nur zu viert und die Detektierung hatte",
+      "start": 427.44,
+      "duration": 4.12
+    },
+    {
+      "text": "eigentlich relativ gut geklappt. Wir",
+      "start": 429.639,
+      "duration": 4.641
+    },
+    {
+      "text": "sind da oftmals hin und her. Ghosting",
+      "start": 431.56,
+      "duration": 4.479
+    },
+    {
+      "text": "war auch nicht großartig vorhanden.",
+      "start": 434.28,
+      "duration": 5.52
+    },
+    {
+      "text": "Schon mal nice. Aber der Esstisch ist",
+      "start": 436.039,
+      "duration": 5.88
+    },
+    {
+      "text": "so, dass meine Frau eben neben mir",
+      "start": 439.8,
+      "duration": 4.799
+    },
+    {
+      "text": "sitzt. Ergo werden da auch nur drei",
+      "start": 441.919,
+      "duration": 5.481
+    },
+    {
+      "text": "Personen erkannt. Ja, als wenn ich kein",
+      "start": 444.599,
+      "duration": 5.481
+    },
+    {
+      "text": "Adonisk Körper hätte.",
+      "start": 447.4,
+      "duration": 4.639
+    },
+    {
+      "text": "Ja, die Zone NS Panel nutze ich",
+      "start": 450.08,
+      "duration": 6.44
+    },
+    {
+      "text": "übrigens, um ja NS Panel sozusagen zu",
+      "start": 452.039,
+      "duration": 7.28
+    },
+    {
+      "text": "schalten, wenn ich mich nähere. Ja, das",
+      "start": 456.52,
+      "duration": 5.32
+    },
+    {
+      "text": "sagen wir mal hat er so zu 90%",
+      "start": 459.319,
+      "duration": 5.641
+    },
+    {
+      "text": "geschafft, aber das kann der FP2",
+      "start": 461.84,
+      "duration": 6.319
+    },
+    {
+      "text": "tatsächlich ziemlich genauso gut. Beim",
+      "start": 464.96,
+      "duration": 5.679
+    },
+    {
+      "text": "ersten Mal jetzt hat hier im Büro, wo",
+      "start": 468.159,
+      "duration": 4.88
+    },
+    {
+      "text": "ich ja fast immer alleine am Arbeiten",
+      "start": 470.639,
+      "duration": 6.161
+    },
+    {
+      "text": "bin und der Sensor dann so 1,5 m hier",
+      "start": 473.039,
+      "duration": 6.801
+    },
+    {
+      "text": "wegstand, hat er mich beispielsweise",
+      "start": 476.8,
+      "duration": 5.799
+    },
+    {
+      "text": "sehr sehr gut erkannt. Ja, da ist das",
+      "start": 479.84,
+      "duration": 4.319
+    },
+    {
+      "text": "Licht, was ich testweise da oben",
+      "start": 482.599,
+      "duration": 4.521
+    },
+    {
+      "text": "geschalten hatte. So, meine UBS",
+      "start": 484.159,
+      "duration": 5.48
+    },
+    {
+      "text": "eigentlich so gut wie nie ausgegangen.",
+      "start": 487.12,
+      "duration": 5.28
+    },
+    {
+      "text": "Also da schon mal ein Däulchen. Was",
+      "start": 489.639,
+      "duration": 5.0
+    },
+    {
+      "text": "Katzen und Staubsauger Robbys betrifft,",
+      "start": 492.4,
+      "duration": 5.16
+    },
+    {
+      "text": "hatte ich übrigens gar keine Probleme.",
+      "start": 494.639,
+      "duration": 5.68
+    },
+    {
+      "text": "Also das auch schon mal sehr sehr gut.",
+      "start": 497.56,
+      "duration": 5.12
+    },
+    {
+      "text": "Da das ganze an Gen 4 Sensor ist, können",
+      "start": 500.319,
+      "duration": 5.201
+    },
+    {
+      "text": "wir ja Met und SIG benutzen. Für Meta",
+      "start": 502.68,
+      "duration": 4.639
+    },
+    {
+      "text": "hatte ich das ganze ins Apple Home",
+      "start": 505.52,
+      "duration": 6.44
+    },
+    {
+      "text": "integriert. Dazu ab zum Menü und je",
+      "start": 507.319,
+      "duration": 6.681
+    },
+    {
+      "text": "nachdem wie viele Zonen du erstellt",
+      "start": 511.96,
+      "duration": 5.04
+    },
+    {
+      "text": "hast, diese dann noch einstellen. Danach",
+      "start": 514.0,
+      "duration": 5.68
+    },
+    {
+      "text": "rebootet das Gerät. Ja, das ist nämlich",
+      "start": 517.0,
+      "duration": 4.68
+    },
+    {
+      "text": "wichtig, denn sonst hast du die Zonen",
+      "start": 519.68,
+      "duration": 5.24
+    },
+    {
+      "text": "natürlich nicht in deinem Smarthome. Met",
+      "start": 521.68,
+      "duration": 6.32
+    },
+    {
+      "text": "Code einscannen. Ja, und der Rest, den",
+      "start": 524.92,
+      "duration": 4.76
+    },
+    {
+      "text": "siehst du hier. Meine fünf",
+      "start": 528.0,
+      "duration": 3.8
+    },
+    {
+      "text": "Anwesenheitssensoren sind da und",
+      "start": 529.68,
+      "duration": 5.32
+    },
+    {
+      "text": "funktionieren voll empfängnis. nicht",
+      "start": 531.8,
+      "duration": 5.56
+    },
+    {
+      "text": "mehr und nicht weniger. Ja, die",
+      "start": 535.0,
+      "duration": 4.399
+    },
+    {
+      "text": "Helligkeit, die hatte ich jetzt übrigens",
+      "start": 537.36,
+      "duration": 5.64
+    },
+    {
+      "text": "leider nicht gesehen. Also soweit ganz",
+      "start": 539.399,
+      "duration": 6.361
+    },
+    {
+      "text": "okay. Ja, der Rest der Einstellung, den",
+      "start": 543.0,
+      "duration": 4.6
+    },
+    {
+      "text": "musst du natürlich in der Shelly App",
+      "start": 545.76,
+      "duration": 4.92
+    },
+    {
+      "text": "dann vornehmen oder im Web. Für Sigbi",
+      "start": 547.6,
+      "duration": 5.679
+    },
+    {
+      "text": "werden die Einstellungen wie Zonen etc.",
+      "start": 550.68,
+      "duration": 5.24
+    },
+    {
+      "text": "übrigens wieder gelöscht. Also sollst du",
+      "start": 553.279,
+      "duration": 5.24
+    },
+    {
+      "text": "das vorhaben, macht dir vorher keine",
+      "start": 555.92,
+      "duration": 4.44
+    },
+    {
+      "text": "Arbeit. Ich habe dann auch eine",
+      "start": 558.519,
+      "duration": 4.521
+    },
+    {
+      "text": "Testweise drei Zonen eingestellt und auf",
+      "start": 560.36,
+      "duration": 6.2
+    },
+    {
+      "text": "Sigbi umgestellt. Pering musst du dann",
+      "start": 563.04,
+      "duration": 6.08
+    },
+    {
+      "text": "aktivieren. Und was soll ich sagen?",
+      "start": 566.56,
+      "duration": 4.76
+    },
+    {
+      "text": "Leider wurde es in meinem Sigbi MQDT",
+      "start": 569.12,
+      "duration": 5.32
+    },
+    {
+      "text": "noch nicht erkannt, aber gut. Ja, das",
+      "start": 571.32,
+      "duration": 5.68
+    },
+    {
+      "text": "Gerät ist super neu und das wird mit",
+      "start": 574.44,
+      "duration": 4.839
+    },
+    {
+      "text": "Sicherheit bald kommen. Du kennst das",
+      "start": 577.0,
+      "duration": 4.04
+    },
+    {
+      "text": "ja, auf meinem Kanal kriegst du auch",
+      "start": 579.279,
+      "duration": 4.56
+    },
+    {
+      "text": "solche News immer mit. Also wie immer",
+      "start": 581.04,
+      "duration": 4.799
+    },
+    {
+      "text": "natürlich ein Abo da lassen, das lohnt",
+      "start": 583.839,
+      "duration": 3.961
+    },
+    {
+      "text": "sich. Ja, und dann kommen wir auch zum",
+      "start": 585.839,
+      "duration": 4.0
+    },
+    {
+      "text": "Fazit, würde ich sagen. Wie gesagt, es",
+      "start": 587.8,
+      "duration": 3.92
+    },
+    {
+      "text": "wird ein weiteres Video kommen. Das",
+      "start": 589.839,
+      "duration": 3.24
+    },
+    {
+      "text": "heute war für dich für die",
+      "start": 591.72,
+      "duration": 3.44
+    },
+    {
+      "text": "Ersteinschätzung, ob eben der Sensor",
+      "start": 593.079,
+      "duration": 4.361
+    },
+    {
+      "text": "etwas für dich ist. Ja, und ich bin ein",
+      "start": 595.16,
+      "duration": 4.64
+    },
+    {
+      "text": "bisschen zwiegespalten, muss ich sagen.",
+      "start": 597.44,
+      "duration": 5.6
+    },
+    {
+      "text": "Super Klasse Einstellung, mehr also, wie",
+      "start": 599.8,
+      "duration": 5.479
+    },
+    {
+      "text": "bei allen anderen sonst. Ja, die",
+      "start": 603.04,
+      "duration": 4.239
+    },
+    {
+      "text": "Personenerkennung, aber eben trotzdem",
+      "start": 605.279,
+      "duration": 4.841
+    },
+    {
+      "text": "nicht 100%, meist auch nicht unbedingt",
+      "start": 607.279,
+      "duration": 8.081
+    },
+    {
+      "text": "90% innerhalb der angepriesenen 42 m².",
+      "start": 610.12,
+      "duration": 8.159
+    },
+    {
+      "text": "Ergo wie beim FP2 kann ich damit",
+      "start": 615.36,
+      "duration": 5.599
+    },
+    {
+      "text": "keinesfalls mein Licht schalten, sonst",
+      "start": 618.279,
+      "duration": 5.441
+    },
+    {
+      "text": "gibt's Ärger mit der Familie. Ja,",
+      "start": 620.959,
+      "duration": 5.641
+    },
+    {
+      "text": "unwichtigere Dinge wie ein SPEL, das",
+      "start": 623.72,
+      "duration": 5.799
+    },
+    {
+      "text": "Display einschalten oder z.B. LED Stripe",
+      "start": 626.6,
+      "duration": 5.64
+    },
+    {
+      "text": "in der Küche, gar kein Problem. Das",
+      "start": 629.519,
+      "duration": 5.921
+    },
+    {
+      "text": "macht ja auch mein FP2 im Moment. Also",
+      "start": 632.24,
+      "duration": 5.599
+    },
+    {
+      "text": "ja, wenn es darum geht, kann man da fast",
+      "start": 635.44,
+      "duration": 5.04
+    },
+    {
+      "text": "zwischen wählen. Das Gute ist aber, muss",
+      "start": 637.839,
+      "duration": 5.0
+    },
+    {
+      "text": "man ja Shelly zugute halten. Es gibt",
+      "start": 640.48,
+      "duration": 5.0
+    },
+    {
+      "text": "Matter, es gibt Zigby und es gibt eben",
+      "start": 642.839,
+      "duration": 5.881
+    },
+    {
+      "text": "WiFi direkt mit Shelly. Das gibt es beim",
+      "start": 645.48,
+      "duration": 5.84
+    },
+    {
+      "text": "FP2 nicht. Und auch das Einbinden ist",
+      "start": 648.72,
+      "duration": 6.44
+    },
+    {
+      "text": "natürlich super einfach. ähm was eben",
+      "start": 651.32,
+      "duration": 6.24
+    },
+    {
+      "text": "Shelly betrifft, auch das ist natürlich",
+      "start": 655.16,
+      "duration": 5.799
+    },
+    {
+      "text": "schon mal cool. Ja, wenn es jetzt",
+      "start": 657.56,
+      "duration": 6.12
+    },
+    {
+      "text": "allerdings um den Preis geht, 70 € sind",
+      "start": 660.959,
+      "duration": 5.44
+    },
+    {
+      "text": "halt auch kein Pappenstil, vor allem,",
+      "start": 663.68,
+      "duration": 4.48
+    },
+    {
+      "text": "wenn du eben mehrere benötigst, um",
+      "start": 666.399,
+      "duration": 4.401
+    },
+    {
+      "text": "beispielsweise eine Heizung etc. zu",
+      "start": 668.16,
+      "duration": 5.76
+    },
+    {
+      "text": "schalten, wenn keiner mehr im Haus ist,",
+      "start": 670.8,
+      "duration": 5.159
+    },
+    {
+      "text": "ja, dann regel ich das lieber mit meinem",
+      "start": 673.92,
+      "duration": 4.28
+    },
+    {
+      "text": "Home Assistant anders. Das ist mir dann",
+      "start": 675.959,
+      "duration": 4.88
+    },
+    {
+      "text": "doch ein bisschen günstiger. Ja, ich bin",
+      "start": 678.2,
+      "duration": 4.68
+    },
+    {
+      "text": "auf jeden Fall mal gespannt auf dein",
+      "start": 680.839,
+      "duration": 4.44
+    },
+    {
+      "text": "Feedback und sag auf jeden Fall danke",
+      "start": 682.88,
+      "duration": 5.079
+    },
+    {
+      "text": "fürs heutige zuschauen. Macht's gut.",
+      "start": 685.279,
+      "duration": 5.761
+    },
+    {
+      "text": "Ciao. Ciao. Ojo.",
+      "start": 687.959,
+      "duration": 3.081
+    }
+  ]
+}

@@ -1,0 +1,1946 @@
+{
+  "video_id": "xJCw2bbqSEY",
+  "title": "UniFi Beginner Setup | What is a good setup for getting started in the UniFi world?",
+  "url": "https://www.youtube.com/watch?v=xJCw2bbqSEY",
+  "upload_date": null,
+  "duration": 726.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 0.56,
+      "duration": 2.68
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 2.0,
+      "duration": 2.72
+    },
+    {
+      "text": "eingeschaltet hast. Du bist vielleicht",
+      "start": 3.24,
+      "duration": 3.519
+    },
+    {
+      "text": "auf der Suche nach einem Unifer Gate du",
+      "start": 4.72,
+      "duration": 3.72
+    },
+    {
+      "text": "hast mal Unify aufgeschnappt und willst",
+      "start": 6.759,
+      "duration": 3.081
+    },
+    {
+      "text": "dich damit der Materie ein bisschen",
+      "start": 8.44,
+      "duration": 3.279
+    },
+    {
+      "text": "besser beschäftigen, dann kann ich dir",
+      "start": 9.84,
+      "duration": 3.12
+    },
+    {
+      "text": "auf jeden Fall diesen Kanal hier",
+      "start": 11.719,
+      "duration": 2.96
+    },
+    {
+      "text": "empfehlen, weil es gibt ganz viele tolle",
+      "start": 12.96,
+      "duration": 3.84
+    },
+    {
+      "text": "Videos von mir zum Thema Unify. Oben",
+      "start": 14.679,
+      "duration": 3.76
+    },
+    {
+      "text": "rechts in der Ecke ist quasi eine",
+      "start": 16.8,
+      "duration": 4.12
+    },
+    {
+      "text": "Playlist mit über 50 Unify Videos, wo es",
+      "start": 18.439,
+      "duration": 4.161
+    },
+    {
+      "text": "sowohl von der Softwekonfiguration, wie",
+      "start": 20.92,
+      "duration": 3.119
+    },
+    {
+      "text": "richte ich ein Accesspoint ein, bis",
+      "start": 22.6,
+      "duration": 3.519
+    },
+    {
+      "text": "hinzu Kaufberatung, bis hin zu wie baue",
+      "start": 24.039,
+      "duration": 4.0
+    },
+    {
+      "text": "ich die Hardware zusammen etc. Das habe",
+      "start": 26.119,
+      "duration": 3.32
+    },
+    {
+      "text": "ich mir alles genau schon angeschaut.",
+      "start": 28.039,
+      "duration": 2.841
+    },
+    {
+      "text": "könnt ihr gerne oben rechts im Eck mal",
+      "start": 29.439,
+      "duration": 2.921
+    },
+    {
+      "text": "angucken, aber vielleicht stehst du",
+      "start": 30.88,
+      "duration": 2.48
+    },
+    {
+      "text": "jetzt gerade am Anfang und denkst du,",
+      "start": 32.36,
+      "duration": 3.32
+    },
+    {
+      "text": "okay, welches Gateway brauche ich? Und",
+      "start": 33.36,
+      "duration": 3.64
+    },
+    {
+      "text": "aus diesem Grund habe ich jetzt einfach",
+      "start": 35.68,
+      "duration": 3.48
+    },
+    {
+      "text": "mal mir drei Setups überlegt, die ich",
+      "start": 37.0,
+      "duration": 3.64
+    },
+    {
+      "text": "dir jetzt mal im Nachfolgenden einmal",
+      "start": 39.16,
+      "duration": 2.96
+    },
+    {
+      "text": "präsentieren werde, damit du mal so ein",
+      "start": 40.64,
+      "duration": 3.04
+    },
+    {
+      "text": "bisschen so eine Einordnung hast. Das",
+      "start": 42.12,
+      "duration": 3.16
+    },
+    {
+      "text": "kannst du natürlich je nach Bedürfnisse",
+      "start": 43.68,
+      "duration": 3.0
+    },
+    {
+      "text": "auch noch anpassen. Das ist halt das",
+      "start": 45.28,
+      "duration": 3.08
+    },
+    {
+      "text": "coole an Unify, dass es wirklich auch",
+      "start": 46.68,
+      "duration": 3.719
+    },
+    {
+      "text": "maximal skalierbar ist und man da ganz",
+      "start": 48.36,
+      "duration": 3.519
+    },
+    {
+      "text": "ganz viele Möglichkeiten hat. Aber",
+      "start": 50.399,
+      "duration": 2.881
+    },
+    {
+      "text": "gerade am Anfang ist man vielleicht ein",
+      "start": 51.879,
+      "duration": 3.48
+    },
+    {
+      "text": "bisschen überfordert mit dem Angebot.",
+      "start": 53.28,
+      "duration": 3.32
+    },
+    {
+      "text": "Deswegen nehme ich dich jetzt hiermit an",
+      "start": 55.359,
+      "duration": 2.04
+    },
+    {
+      "text": "die Hand und ich würde sagen, wir",
+      "start": 56.6,
+      "duration": 4.24
+    },
+    {
+      "text": "starten rein in den Screencast.",
+      "start": 57.399,
+      "duration": 3.441
+    },
+    {
+      "text": "Bevor ich euch ein konkretes Setup von",
+      "start": 65.479,
+      "duration": 3.96
+    },
+    {
+      "text": "Uni vorschlage, damit ihr wisst, was ihr",
+      "start": 67.439,
+      "duration": 3.561
+    },
+    {
+      "text": "kaufen müsst, schauen wir uns zunächst",
+      "start": 69.439,
+      "duration": 3.32
+    },
+    {
+      "text": "einmal ganz kurz noch einmal an, was es",
+      "start": 71.0,
+      "duration": 3.32
+    },
+    {
+      "text": "denn überhaupt beim Unify Ekosystem",
+      "start": 72.759,
+      "duration": 4.04
+    },
+    {
+      "text": "gibt, welche Anwendung gibt es und was",
+      "start": 74.32,
+      "duration": 3.799
+    },
+    {
+      "text": "macht man eigentlich mit diesem Cloud",
+      "start": 76.799,
+      "duration": 4.121
+    },
+    {
+      "text": "Gateway? Es ist so, dass quasi Unify ein",
+      "start": 78.119,
+      "duration": 4.761
+    },
+    {
+      "text": "großes Ekosystem hat. Das heißt, es ist",
+      "start": 80.92,
+      "duration": 3.72
+    },
+    {
+      "text": "nicht nur ein Thema mit Netzwerk,",
+      "start": 82.88,
+      "duration": 2.919
+    },
+    {
+      "text": "sondern es gibt noch viele weitere",
+      "start": 84.64,
+      "duration": 2.439
+    },
+    {
+      "text": "Anwendung, die ich euch gleich noch ganz",
+      "start": 85.799,
+      "duration": 2.721
+    },
+    {
+      "text": "kurz noch mal anreißen werde, damit ihr",
+      "start": 87.079,
+      "duration": 3.72
+    },
+    {
+      "text": "wisst, was es da so gibt. Und das",
+      "start": 88.52,
+      "duration": 3.68
+    },
+    {
+      "text": "Gateway ist letztendlich eure",
+      "start": 90.799,
+      "duration": 3.64
+    },
+    {
+      "text": "Eintrittskarte in dieses riesengroße",
+      "start": 92.2,
+      "duration": 4.84
+    },
+    {
+      "text": "Unify Ekosystem, wo man wirklich ganz",
+      "start": 94.439,
+      "duration": 4.64
+    },
+    {
+      "text": "ganz viele Möglichkeiten hat. Das coole",
+      "start": 97.04,
+      "duration": 3.88
+    },
+    {
+      "text": "ist hier mal, du kaufst einmal dieses",
+      "start": 99.079,
+      "duration": 3.601
+    },
+    {
+      "text": "Gateway und hast dann quasi Ruhe. Du",
+      "start": 100.92,
+      "duration": 3.6
+    },
+    {
+      "text": "musst da keine monatlichen Abokosten nur",
+      "start": 102.68,
+      "duration": 3.36
+    },
+    {
+      "text": "für bezahlen, sondern das ist alles für",
+      "start": 104.52,
+      "duration": 3.919
+    },
+    {
+      "text": "free. Du kaufst quasi das Gateway und",
+      "start": 106.04,
+      "duration": 3.64
+    },
+    {
+      "text": "hast dann letztendlich damit die",
+      "start": 108.439,
+      "duration": 4.121
+    },
+    {
+      "text": "Eintrittskarte in den äh Vergnügungspark",
+      "start": 109.68,
+      "duration": 5.32
+    },
+    {
+      "text": "von Unify gebucht. Und das coole ist,",
+      "start": 112.56,
+      "duration": 4.839
+    },
+    {
+      "text": "bei diesen Gateways ist quasi ein Unify",
+      "start": 115.0,
+      "duration": 3.64
+    },
+    {
+      "text": "US drauf. Das ist quasi das",
+      "start": 117.399,
+      "duration": 3.601
+    },
+    {
+      "text": "Betriebssystem von Unify, wo man dann",
+      "start": 118.64,
+      "duration": 4.479
+    },
+    {
+      "text": "letztendlich seine ganzen Anwendung",
+      "start": 121.0,
+      "duration": 4.079
+    },
+    {
+      "text": "drauf laufen lassen kann und Unify hat",
+      "start": 123.119,
+      "duration": 3.6
+    },
+    {
+      "text": "dann hier unterschiedliche Anwendung am",
+      "start": 125.079,
+      "duration": 3.8
+    },
+    {
+      "text": "Start. Insgesamt sind es hier sechs",
+      "start": 126.719,
+      "duration": 4.16
+    },
+    {
+      "text": "Stück an der Zahl, aus denen ich wählen",
+      "start": 128.879,
+      "duration": 3.801
+    },
+    {
+      "text": "kann. Es ist aber auch so, dass man je",
+      "start": 130.879,
+      "duration": 3.601
+    },
+    {
+      "text": "nachdem, was man für ein Gateway kauft,",
+      "start": 132.68,
+      "duration": 3.76
+    },
+    {
+      "text": "ähm unterschiedliche Anwendungen hat,",
+      "start": 134.48,
+      "duration": 4.56
+    },
+    {
+      "text": "weil das Gateway z.B. nur eine oder",
+      "start": 136.44,
+      "duration": 4.24
+    },
+    {
+      "text": "vielleicht dann alle Anwendungen äh",
+      "start": 139.04,
+      "duration": 3.4
+    },
+    {
+      "text": "quasi abspielen kann wegen der, ich sag",
+      "start": 140.68,
+      "duration": 3.279
+    },
+    {
+      "text": "mal, mit dem mit der Leistung des",
+      "start": 142.44,
+      "duration": 3.48
+    },
+    {
+      "text": "Gateways. Äh s, dass man da immer gucken",
+      "start": 143.959,
+      "duration": 3.64
+    },
+    {
+      "text": "muss, was man kaufen will. Wenn ich z.B.",
+      "start": 145.92,
+      "duration": 3.319
+    },
+    {
+      "text": "ein Cloud Gateway Ultra kaufe, das",
+      "start": 147.599,
+      "duration": 3.92
+    },
+    {
+      "text": "günstigste Unify Gateway, was es aktuell",
+      "start": 149.239,
+      "duration": 3.761
+    },
+    {
+      "text": "so auf dem Markt gibt, dann kann ich",
+      "start": 151.519,
+      "duration": 3.72
+    },
+    {
+      "text": "z.B. nur eine Anwendung nutzen. Wenn ich",
+      "start": 153.0,
+      "duration": 4.0
+    },
+    {
+      "text": "jetzt hier wie in diesem Fall ein Cloud",
+      "start": 155.239,
+      "duration": 3.761
+    },
+    {
+      "text": "Gateway Max nutze, dann kann ich z.B.",
+      "start": 157.0,
+      "duration": 3.28
+    },
+    {
+      "text": "alle Anwendung gleichzeitig",
+      "start": 159.0,
+      "duration": 2.48
+    },
+    {
+      "text": "installieren, kann die gleichzeitig",
+      "start": 160.28,
+      "duration": 3.12
+    },
+    {
+      "text": "nutzen, also da ist die, bis man da auf",
+      "start": 161.48,
+      "duration": 3.72
+    },
+    {
+      "text": "eine Limitierung stößt, das ist auf",
+      "start": 163.4,
+      "duration": 4.44
+    },
+    {
+      "text": "jeden Fall ähm sehr sehr sehr sehr hoch",
+      "start": 165.2,
+      "duration": 3.8
+    },
+    {
+      "text": "und da muss man sehr viel Sachen",
+      "start": 167.84,
+      "duration": 2.96
+    },
+    {
+      "text": "einstellen. Das Gute ist aber auch, ihr",
+      "start": 169.0,
+      "duration": 3.36
+    },
+    {
+      "text": "könnt jederzeit auf der Unify Webseite",
+      "start": 170.8,
+      "duration": 4.159
+    },
+    {
+      "text": "auch nachschauen, für viele Uniy Geräte,",
+      "start": 172.36,
+      "duration": 4.36
+    },
+    {
+      "text": "für viel Clients sind diese Gateways",
+      "start": 174.959,
+      "duration": 3.64
+    },
+    {
+      "text": "ausgelegt. Aber wie gesagt,",
+      "start": 176.72,
+      "duration": 3.4
+    },
+    {
+      "text": "grundsätzlich, wenn ihr ein Unify",
+      "start": 178.599,
+      "duration": 3.72
+    },
+    {
+      "text": "Gateway kauft, habt ihr erstmal diesen",
+      "start": 180.12,
+      "duration": 3.679
+    },
+    {
+      "text": "diese Eintrittskarte gelöst und müsst",
+      "start": 182.319,
+      "duration": 2.961
+    },
+    {
+      "text": "dann auch euch zukünftig keine Gedanken",
+      "start": 183.799,
+      "duration": 2.761
+    },
+    {
+      "text": "drüber machen, dass dann irgendwelche",
+      "start": 185.28,
+      "duration": 3.28
+    },
+    {
+      "text": "Abogebühren auf euch zukommen. Wenn wir",
+      "start": 186.56,
+      "duration": 3.44
+    },
+    {
+      "text": "jetzt in die zweite Ebene gehen, haben",
+      "start": 188.56,
+      "duration": 3.16
+    },
+    {
+      "text": "wir wie gesagt diese Anwendung. Das sind",
+      "start": 190.0,
+      "duration": 3.48
+    },
+    {
+      "text": "sechs Stück an der Zahl. Wir haben zum",
+      "start": 191.72,
+      "duration": 3.56
+    },
+    {
+      "text": "einen Network, darüber läuft dann",
+      "start": 193.48,
+      "duration": 3.6
+    },
+    {
+      "text": "letztendlich euer komplettes Netzwerk.",
+      "start": 195.28,
+      "duration": 4.319
+    },
+    {
+      "text": "Dann haben wir Protect für für die",
+      "start": 197.08,
+      "duration": 4.28
+    },
+    {
+      "text": "Kameraüberwachung. Dann gibt es noch",
+      "start": 199.599,
+      "duration": 4.521
+    },
+    {
+      "text": "Acz, also zur Türsteuerung sogar. Dann",
+      "start": 201.36,
+      "duration": 4.84
+    },
+    {
+      "text": "haben wir Unifi Talk. Das ist quasi für",
+      "start": 204.12,
+      "duration": 4.199
+    },
+    {
+      "text": "das ganze Thema mit Telefonen. Also, es",
+      "start": 206.2,
+      "duration": 3.759
+    },
+    {
+      "text": "gibt auch spezielle Unify Telefone, die",
+      "start": 208.319,
+      "duration": 4.081
+    },
+    {
+      "text": "ich z.B. nutzen kann, wenn ich in dem",
+      "start": 209.959,
+      "duration": 3.961
+    },
+    {
+      "text": "kleinen in einer kleinen Firma meine",
+      "start": 212.4,
+      "duration": 3.28
+    },
+    {
+      "text": "ganze Telefonie darüber regeln will.",
+      "start": 213.92,
+      "duration": 4.12
+    },
+    {
+      "text": "Dann gibt's Unify",
+      "start": 215.68,
+      "duration": 4.759
+    },
+    {
+      "text": "ist auch ein cooles Ding, wo ich dann äh",
+      "start": 218.04,
+      "duration": 4.24
+    },
+    {
+      "text": "letztendlich meine komplette ähm ja,",
+      "start": 220.439,
+      "duration": 4.281
+    },
+    {
+      "text": "mein komplettes Auization oder meine",
+      "start": 222.28,
+      "duration": 5.56
+    },
+    {
+      "text": "komplette Zugriffs und Zutrittskontrolle",
+      "start": 224.72,
+      "duration": 4.68
+    },
+    {
+      "text": "übernehmen kann. Also das ist wirklich",
+      "start": 227.84,
+      "duration": 4.039
+    },
+    {
+      "text": "ein komplett enterpriseemäßiges Ding.",
+      "start": 229.4,
+      "duration": 3.919
+    },
+    {
+      "text": "Kann man natürlich auch für den privaten",
+      "start": 231.879,
+      "duration": 3.481
+    },
+    {
+      "text": "Bereich nutzen. Aber da sieht man auch",
+      "start": 233.319,
+      "duration": 3.64
+    },
+    {
+      "text": "mal, was man da für Möglichkeiten hat.",
+      "start": 235.36,
+      "duration": 3.799
+    },
+    {
+      "text": "Und zu guter Letzt die Connect App. Da",
+      "start": 236.959,
+      "duration": 4.081
+    },
+    {
+      "text": "sind dann so lustige und coole Sachen",
+      "start": 239.159,
+      "duration": 4.481
+    },
+    {
+      "text": "dabei, wie z.B. eine Wallbox oder auch",
+      "start": 241.04,
+      "duration": 4.6
+    },
+    {
+      "text": "irgendwelche Digital Signage Sachen. Das",
+      "start": 243.64,
+      "duration": 3.679
+    },
+    {
+      "text": "heißt, wenn ich z.B. ein kleinen Laden",
+      "start": 245.64,
+      "duration": 3.36
+    },
+    {
+      "text": "habe und da ein kleines Display",
+      "start": 247.319,
+      "duration": 2.76
+    },
+    {
+      "text": "anbringen möchte, wo dann",
+      "start": 249.0,
+      "duration": 2.48
+    },
+    {
+      "text": "unterschiedliche Inhalte abgespielt",
+      "start": 250.079,
+      "duration": 3.24
+    },
+    {
+      "text": "werden, auch das kann ich theoretisch",
+      "start": 251.48,
+      "duration": 3.679
+    },
+    {
+      "text": "mit Unify machen. Wenn wir jetzt mal in",
+      "start": 253.319,
+      "duration": 3.32
+    },
+    {
+      "text": "die oberste Ebene gehen, dann haben wir",
+      "start": 255.159,
+      "duration": 3.001
+    },
+    {
+      "text": "hier bei Network ganz klassisch",
+      "start": 256.639,
+      "duration": 3.761
+    },
+    {
+      "text": "natürlich als Gerät den Access Point. Da",
+      "start": 258.16,
+      "duration": 3.84
+    },
+    {
+      "text": "drüber haben wir dann bei Protect die",
+      "start": 260.4,
+      "duration": 3.68
+    },
+    {
+      "text": "Kameras, also eine Kameraüberwachung.",
+      "start": 262.0,
+      "duration": 4.04
+    },
+    {
+      "text": "Dann haben wir bei Access diese kleinen",
+      "start": 264.08,
+      "duration": 4.52
+    },
+    {
+      "text": "Tür Sensoren, die ich oder diese Tür",
+      "start": 266.04,
+      "duration": 4.2
+    },
+    {
+      "text": "Zutrittssensoren.",
+      "start": 268.6,
+      "duration": 3.4
+    },
+    {
+      "text": "Klar, bei Torque haben wir ein Telefon.",
+      "start": 270.24,
+      "duration": 3.12
+    },
+    {
+      "text": "Bei Unify Identity sieht man",
+      "start": 272.0,
+      "duration": 3.8
+    },
+    {
+      "text": "letztendlich nur die Identifikation mit",
+      "start": 273.36,
+      "duration": 4.88
+    },
+    {
+      "text": "mit Unify an der Stelle. Und bei Connect",
+      "start": 275.8,
+      "duration": 4.36
+    },
+    {
+      "text": "sehen wir hier z.B. eine Wallbox. Und",
+      "start": 278.24,
+      "duration": 3.519
+    },
+    {
+      "text": "das ist so ein bisschen ein ganz kleiner",
+      "start": 280.16,
+      "duration": 3.24
+    },
+    {
+      "text": "Abriss von diesen von diesen ganzen",
+      "start": 281.759,
+      "duration": 3.801
+    },
+    {
+      "text": "Anwendungen und welche Möglichkeiten ich",
+      "start": 283.4,
+      "duration": 4.4
+    },
+    {
+      "text": "wirklich nur mit diesem Gateway habe,",
+      "start": 285.56,
+      "duration": 4.0
+    },
+    {
+      "text": "was ihr jetzt hier seht. Und ähm das",
+      "start": 287.8,
+      "duration": 3.0
+    },
+    {
+      "text": "kann ich ja wirklich skalieren. Das ist",
+      "start": 289.56,
+      "duration": 2.359
+    },
+    {
+      "text": "halt das coole, dass ich sagen muss,",
+      "start": 290.8,
+      "duration": 2.839
+    },
+    {
+      "text": "okay, ich brauche nicht heute mich",
+      "start": 291.919,
+      "duration": 3.441
+    },
+    {
+      "text": "entscheiden, welche Applikation will ich",
+      "start": 293.639,
+      "duration": 3.201
+    },
+    {
+      "text": "haben, sondern ich kann sagen, ah ja,",
+      "start": 295.36,
+      "duration": 2.8
+    },
+    {
+      "text": "ich habe bald vielleicht in meinem",
+      "start": 296.84,
+      "duration": 3.199
+    },
+    {
+      "text": "meiner Eigentumswohnung oder in meinem",
+      "start": 298.16,
+      "duration": 3.44
+    },
+    {
+      "text": "meinem Eigenheim die Möglichkeit zu",
+      "start": 300.039,
+      "duration": 3.16
+    },
+    {
+      "text": "sagen, okay, ich will jetzt noch Kamera",
+      "start": 301.6,
+      "duration": 3.2
+    },
+    {
+      "text": "Kameras kaufen, dann kaufe ich einfach",
+      "start": 303.199,
+      "duration": 3.961
+    },
+    {
+      "text": "Unify Kameras, aktiviere die Protect App",
+      "start": 304.8,
+      "duration": 3.679
+    },
+    {
+      "text": "und kann dann letztendlich direkt",
+      "start": 307.16,
+      "duration": 3.56
+    },
+    {
+      "text": "loslegen. Und das ist das wirklich was",
+      "start": 308.479,
+      "duration": 3.641
+    },
+    {
+      "text": "cool, was ich gerade am coolsten finde",
+      "start": 310.72,
+      "duration": 2.68
+    },
+    {
+      "text": "hier bei Unify, dass man da wirklich",
+      "start": 312.12,
+      "duration": 2.96
+    },
+    {
+      "text": "diese komplettes dieses komplette",
+      "start": 313.4,
+      "duration": 3.639
+    },
+    {
+      "text": "Ekosystem hat. Und wie gesagt, wenn ihr",
+      "start": 315.08,
+      "duration": 3.6
+    },
+    {
+      "text": "dazu noch weitere Informationen auch zu",
+      "start": 317.039,
+      "duration": 3.961
+    },
+    {
+      "text": "diesem Thema wissen wollt, was es",
+      "start": 318.68,
+      "duration": 3.92
+    },
+    {
+      "text": "eigentlich mit einzelnen Sachen auf sich",
+      "start": 321.0,
+      "duration": 3.0
+    },
+    {
+      "text": "hat, dann schaut doch gerne meine ganze",
+      "start": 322.6,
+      "duration": 2.8
+    },
+    {
+      "text": "Videoserie an. Da habe ich sechs Stück",
+      "start": 324.0,
+      "duration": 2.759
+    },
+    {
+      "text": "an der Zahl gemacht, wo ich wirklich",
+      "start": 325.4,
+      "duration": 3.84
+    },
+    {
+      "text": "jede einzelnen einzelnen Punkt noch mal",
+      "start": 326.759,
+      "duration": 3.481
+    },
+    {
+      "text": "ein bisschen genauer im Detail",
+      "start": 329.24,
+      "duration": 2.239
+    },
+    {
+      "text": "beleuchte. Und ich würde sagen, wir",
+      "start": 330.24,
+      "duration": 2.32
+    },
+    {
+      "text": "starten jetzt mal rein und schauen mal",
+      "start": 331.479,
+      "duration": 2.401
+    },
+    {
+      "text": "an, was es denn für ein Einsteiger",
+      "start": 332.56,
+      "duration": 2.759
+    },
+    {
+      "text": "Setetup gibt, was ich empfehlen würde.",
+      "start": 333.88,
+      "duration": 3.48
+    },
+    {
+      "text": "Starten wir mit dem günstigen Einsteiger",
+      "start": 335.319,
+      "duration": 3.72
+    },
+    {
+      "text": "Setetup und da habe ich mir das Cloud",
+      "start": 337.36,
+      "duration": 3.16
+    },
+    {
+      "text": "Gateway Ultra rausgesucht. Das ist",
+      "start": 339.039,
+      "duration": 3.321
+    },
+    {
+      "text": "wirklich so die unterste, ich sag mal,",
+      "start": 340.52,
+      "duration": 4.6
+    },
+    {
+      "text": "Einstiegshürde an Gateway und auch da,",
+      "start": 342.36,
+      "duration": 4.76
+    },
+    {
+      "text": "wie gesagt, habe ich keine zusätzlichen",
+      "start": 345.12,
+      "duration": 4.48
+    },
+    {
+      "text": "Abokosten. Das coole ist hierbei aber,",
+      "start": 347.12,
+      "duration": 4.68
+    },
+    {
+      "text": "dass egal was ihr für ein Gateway habt,",
+      "start": 349.6,
+      "duration": 4.28
+    },
+    {
+      "text": "die Oberfläche quasi immer gleich",
+      "start": 351.8,
+      "duration": 3.519
+    },
+    {
+      "text": "aussieht. Das heißt, es ist vollkommen",
+      "start": 353.88,
+      "duration": 2.84
+    },
+    {
+      "text": "egal, ob ihr ein ganz kleines Cloud",
+      "start": 355.319,
+      "duration": 3.681
+    },
+    {
+      "text": "Gateway Ultra habt oder eine UDM Pro",
+      "start": 356.72,
+      "duration": 4.28
+    },
+    {
+      "text": "Max. Das ist quasi so einer der größeren",
+      "start": 359.0,
+      "duration": 3.6
+    },
+    {
+      "text": "Gateways wirklich für den Enterprise",
+      "start": 361.0,
+      "duration": 3.8
+    },
+    {
+      "text": "Bereich. Ähm und das das Gute ist halt,",
+      "start": 362.6,
+      "duration": 3.599
+    },
+    {
+      "text": "das sieht alles in der Weboberfläche",
+      "start": 364.8,
+      "duration": 2.959
+    },
+    {
+      "text": "gleich aus und das ist natürlich das",
+      "start": 366.199,
+      "duration": 3.041
+    },
+    {
+      "text": "Tolle, dass ihr wirklich jederzeit",
+      "start": 367.759,
+      "duration": 3.361
+    },
+    {
+      "text": "nahtlos upgraden könnt. So beim",
+      "start": 369.24,
+      "duration": 3.799
+    },
+    {
+      "text": "Cloudgate Ultra ist es so, dass wir nur",
+      "start": 371.12,
+      "duration": 3.359
+    },
+    {
+      "text": "eine Applikation haben. Das heißt, wenn",
+      "start": 373.039,
+      "duration": 2.56
+    },
+    {
+      "text": "ihr wirklich sagt, okay, ich will",
+      "start": 374.479,
+      "duration": 2.56
+    },
+    {
+      "text": "wirklich nur wie gerade die",
+      "start": 375.599,
+      "duration": 3.641
+    },
+    {
+      "text": "Eingangswähnten Network Applikation",
+      "start": 377.039,
+      "duration": 3.481
+    },
+    {
+      "text": "nutzen, das heißt, ich will nur ein",
+      "start": 379.24,
+      "duration": 2.6
+    },
+    {
+      "text": "Netzwerk aufbauen, ich will nur ein",
+      "start": 380.52,
+      "duration": 2.799
+    },
+    {
+      "text": "Accesspoint aufbauen, ich will nur mein",
+      "start": 381.84,
+      "duration": 3.24
+    },
+    {
+      "text": "WLAN zur Verfügung stellen, äh dann",
+      "start": 383.319,
+      "duration": 3.041
+    },
+    {
+      "text": "könnt ihr letztendlich das über das",
+      "start": 385.08,
+      "duration": 2.92
+    },
+    {
+      "text": "Cloud Gateway Ultra machen. Das ist",
+      "start": 386.36,
+      "duration": 3.32
+    },
+    {
+      "text": "überhaupt kein Problem. Access Point",
+      "start": 388.0,
+      "duration": 3.44
+    },
+    {
+      "text": "würde ich euch hier den U7 Light",
+      "start": 389.68,
+      "duration": 3.0
+    },
+    {
+      "text": "empfehlen. Das ist auch wirklich ein",
+      "start": 391.44,
+      "duration": 3.8
+    },
+    {
+      "text": "solider Einsteiger. Access Point hat den",
+      "start": 392.68,
+      "duration": 3.799
+    },
+    {
+      "text": "Vorteil, ihr könnt den wirklich da",
+      "start": 395.24,
+      "duration": 2.48
+    },
+    {
+      "text": "platzieren, wo ihr braucht, weil",
+      "start": 396.479,
+      "duration": 2.801
+    },
+    {
+      "text": "manchmal ist es ja auch so, dass ihr das",
+      "start": 397.72,
+      "duration": 4.0
+    },
+    {
+      "text": "Gateway oder z.B. die den Router an der",
+      "start": 399.28,
+      "duration": 4.479
+    },
+    {
+      "text": "Stelle habt, wo ihr z.B. gar kein",
+      "start": 401.72,
+      "duration": 4.319
+    },
+    {
+      "text": "WLANfang so braucht im Keller z.B. dann",
+      "start": 403.759,
+      "duration": 3.72
+    },
+    {
+      "text": "ist es ja gut, wenn dann wirklich der",
+      "start": 406.039,
+      "duration": 3.16
+    },
+    {
+      "text": "Accesspoint da hängt, wo auch wirklich",
+      "start": 407.479,
+      "duration": 3.801
+    },
+    {
+      "text": "WLAN benötigt wird. Und da das Cloud",
+      "start": 409.199,
+      "duration": 4.481
+    },
+    {
+      "text": "Gateway Ultra jetzt kein Power Easet",
+      "start": 411.28,
+      "duration": 4.359
+    },
+    {
+      "text": "Port hat, weil diese Access Points",
+      "start": 413.68,
+      "duration": 3.919
+    },
+    {
+      "text": "letztendlich über Power Easernet mit",
+      "start": 415.639,
+      "duration": 4.041
+    },
+    {
+      "text": "Strom und Daten versorgt werden, braucht",
+      "start": 417.599,
+      "duration": 3.28
+    },
+    {
+      "text": "ihr da letztendlich auch noch einen",
+      "start": 419.68,
+      "duration": 2.56
+    },
+    {
+      "text": "Adapter. Dann könnt ihr einfach diesen",
+      "start": 420.879,
+      "duration": 4.081
+    },
+    {
+      "text": "POE Integrated AC Adapter kaufen. Das",
+      "start": 422.24,
+      "duration": 4.399
+    },
+    {
+      "text": "coole dabei ist, der hat sowohl dann",
+      "start": 424.96,
+      "duration": 4.519
+    },
+    {
+      "text": "USB-C-Anschluss für das Gateway als auch",
+      "start": 426.639,
+      "duration": 4.521
+    },
+    {
+      "text": "ein Anschluss für den Access Point,",
+      "start": 429.479,
+      "duration": 3.28
+    },
+    {
+      "text": "sodass ihr dann beides direkt mit Strom",
+      "start": 431.16,
+      "duration": 3.56
+    },
+    {
+      "text": "versorgen kannt. Und hier ist es so,",
+      "start": 432.759,
+      "duration": 5.72
+    },
+    {
+      "text": "dass dieses Set jetzt aktuell 223 €",
+      "start": 434.72,
+      "duration": 5.599
+    },
+    {
+      "text": "zuzügig Mehrwertsteuer kostet. bei",
+      "start": 438.479,
+      "duration": 3.881
+    },
+    {
+      "text": "Unify, also ein wirklich solides",
+      "start": 440.319,
+      "duration": 3.72
+    },
+    {
+      "text": "Standard Setup, was ihr wirklich auch",
+      "start": 442.36,
+      "duration": 3.679
+    },
+    {
+      "text": "dann noch zukünftig erweitern könnt.",
+      "start": 444.039,
+      "duration": 3.44
+    },
+    {
+      "text": "Wenn ihr jetzt alles in einem Gerät",
+      "start": 446.039,
+      "duration": 2.72
+    },
+    {
+      "text": "haben wollt, dann kann ich euch auf",
+      "start": 447.479,
+      "duration": 2.641
+    },
+    {
+      "text": "jeden Fall den Dream Routrouter 7",
+      "start": 448.759,
+      "duration": 3.12
+    },
+    {
+      "text": "empfehlen. Da ist wirklich alles dabei.",
+      "start": 450.12,
+      "duration": 4.919
+    },
+    {
+      "text": "Wir haben eingebautes WiFi mit sogar WFi",
+      "start": 451.879,
+      "duration": 6.201
+    },
+    {
+      "text": "7, also der 6 GHz Frequenz. Wir haben",
+      "start": 455.039,
+      "duration": 7.041
+    },
+    {
+      "text": "integrierte A45 Ports mit 2,5G, wir",
+      "start": 458.08,
+      "duration": 6.92
+    },
+    {
+      "text": "haben ein 2,5G LAN Port, sogar ein 10G",
+      "start": 462.08,
+      "duration": 4.839
+    },
+    {
+      "text": "SFP Plus Port. Das heißt, hier kann man",
+      "start": 465.0,
+      "duration": 3.639
+    },
+    {
+      "text": "dann auch sein Glasfasermodul",
+      "start": 466.919,
+      "duration": 3.441
+    },
+    {
+      "text": "theoretisch anschließen. Auch hier ist",
+      "start": 468.639,
+      "duration": 3.96
+    },
+    {
+      "text": "es so, dass der Dream Router 7 alle",
+      "start": 470.36,
+      "duration": 3.88
+    },
+    {
+      "text": "Unify Applikationen unterstützt.",
+      "start": 472.599,
+      "duration": 3.0
+    },
+    {
+      "text": "Deswegen haben wir z.B. hier auch auf",
+      "start": 474.24,
+      "duration": 2.84
+    },
+    {
+      "text": "der Rückseite so ein Micro so eine Micro",
+      "start": 475.599,
+      "duration": 3.841
+    },
+    {
+      "text": "SD-Karte, wo ich dann z.B. die Kamera",
+      "start": 477.08,
+      "duration": 5.0
+    },
+    {
+      "text": "Aufzeichnung äh von meinem Uni Protect",
+      "start": 479.44,
+      "duration": 4.599
+    },
+    {
+      "text": "quasi speichern kann. Also das ist auf",
+      "start": 482.08,
+      "duration": 3.88
+    },
+    {
+      "text": "jeden Fall eine solide Sache. Hier sind",
+      "start": 484.039,
+      "duration": 4.44
+    },
+    {
+      "text": "wir preislich bei 250 € zuzücklich",
+      "start": 485.96,
+      "duration": 4.679
+    },
+    {
+      "text": "Mehrwertsteuer. Aber da ist es so, wenn",
+      "start": 488.479,
+      "duration": 4.361
+    },
+    {
+      "text": "ihr wirklich den DMTER 7 kaufen solltet,",
+      "start": 490.639,
+      "duration": 3.801
+    },
+    {
+      "text": "überlegt euch wirklich, wo ihr den",
+      "start": 492.84,
+      "duration": 3.319
+    },
+    {
+      "text": "platziert. Ich würde den ganz klassisch",
+      "start": 494.44,
+      "duration": 3.199
+    },
+    {
+      "text": "dann auch auf jeden Fall irgendwo in dem",
+      "start": 496.159,
+      "duration": 3.401
+    },
+    {
+      "text": "Bereich sehen, wo ihr auch WLAN braucht,",
+      "start": 497.639,
+      "duration": 3.84
+    },
+    {
+      "text": "weil wie gesagt, WLAN ist integriert.",
+      "start": 499.56,
+      "duration": 3.52
+    },
+    {
+      "text": "Ihr habt hier natürlich den Nachteil,",
+      "start": 501.479,
+      "duration": 2.961
+    },
+    {
+      "text": "dass ihr nicht so viele",
+      "start": 503.08,
+      "duration": 3.119
+    },
+    {
+      "text": "Skalierungsmöglichkeiten habt. Ihr habt",
+      "start": 504.44,
+      "duration": 3.92
+    },
+    {
+      "text": "klar zwar die Möglichkeiten",
+      "start": 506.199,
+      "duration": 3.28
+    },
+    {
+      "text": "Access Point noch zusätzlich",
+      "start": 508.36,
+      "duration": 3.119
+    },
+    {
+      "text": "anzuschließen, aber da stößt man auch",
+      "start": 509.479,
+      "duration": 4.161
+    },
+    {
+      "text": "schnell an seine Grenzen. Äh deswegen",
+      "start": 511.479,
+      "duration": 3.48
+    },
+    {
+      "text": "ist die Frage, wenn ihr sagt, okay, ich",
+      "start": 513.64,
+      "duration": 2.8
+    },
+    {
+      "text": "brauche aber sowieso nur ein so ein",
+      "start": 514.959,
+      "duration": 4.241
+    },
+    {
+      "text": "Standalone Gateway, wo wirklich ähnlich",
+      "start": 516.44,
+      "duration": 4.519
+    },
+    {
+      "text": "wie z.B. bei der Fritzbox einfach alles",
+      "start": 519.2,
+      "duration": 3.48
+    },
+    {
+      "text": "integriert ist und ich zukünftig gar",
+      "start": 520.959,
+      "duration": 3.801
+    },
+    {
+      "text": "nicht plane irgendwas äh irgendwie noch",
+      "start": 522.68,
+      "duration": 4.159
+    },
+    {
+      "text": "zusätzlich zu erweitern, dann kauft auf",
+      "start": 524.76,
+      "duration": 3.56
+    },
+    {
+      "text": "jeden Fall ein Dream Router 7, weil da",
+      "start": 526.839,
+      "duration": 3.0
+    },
+    {
+      "text": "habt ihr wirklich alles an Bord, da ist",
+      "start": 528.32,
+      "duration": 2.92
+    },
+    {
+      "text": "alles dabei, das ist wirklich so die",
+      "start": 529.839,
+      "duration": 3.12
+    },
+    {
+      "text": "eiligende Wollmichsau. Ist aber wie",
+      "start": 531.24,
+      "duration": 3.48
+    },
+    {
+      "text": "gesagt von der Skalierbarkeit nicht ganz",
+      "start": 532.959,
+      "duration": 3.281
+    },
+    {
+      "text": "so optimal wie z.B. die anderen",
+      "start": 534.72,
+      "duration": 3.44
+    },
+    {
+      "text": "Gateways. Das dritte und letzte Setup,",
+      "start": 536.24,
+      "duration": 3.279
+    },
+    {
+      "text": "was ich euch noch vorstellen woll, ist",
+      "start": 538.16,
+      "duration": 3.6
+    },
+    {
+      "text": "das solide Setup für z.B. das Thema",
+      "start": 539.519,
+      "duration": 4.521
+    },
+    {
+      "text": "Glasfaser. Da würde ich als Gateway das",
+      "start": 541.76,
+      "duration": 4.24
+    },
+    {
+      "text": "Cloud Gateway Fiber empfehlen. Das ist",
+      "start": 544.04,
+      "duration": 5.12
+    },
+    {
+      "text": "ein sehr solides neues Gateway, was z.B.",
+      "start": 546.0,
+      "duration": 6.32
+    },
+    {
+      "text": "10G SFP Port hat und auch ein SFP Port",
+      "start": 549.16,
+      "duration": 5.64
+    },
+    {
+      "text": "für z.B. den Switch und da würde ich ein",
+      "start": 552.32,
+      "duration": 6.079
+    },
+    {
+      "text": "Flex 2,5G POE ins Spiel bringen. Der hat",
+      "start": 554.8,
+      "duration": 5.479
+    },
+    {
+      "text": "nämlich auch ein 10G SFP Port. Das",
+      "start": 558.399,
+      "duration": 3.841
+    },
+    {
+      "text": "heißt, ihr könnt das Cloud Gateway Fiber",
+      "start": 560.279,
+      "duration": 3.881
+    },
+    {
+      "text": "über 10G an den Switch anschließen. Der",
+      "start": 562.24,
+      "duration": 4.12
+    },
+    {
+      "text": "Switch hat 2,5G, also wirklich auch",
+      "start": 564.16,
+      "duration": 4.44
+    },
+    {
+      "text": "schon richtig gute Datenendurchsatzrate.",
+      "start": 566.36,
+      "duration": 4.08
+    },
+    {
+      "text": "Als Accesspoint würde ich euch hier den",
+      "start": 568.6,
+      "duration": 3.96
+    },
+    {
+      "text": "U7 Pro empfehlen. Der hat auf jeden Fall",
+      "start": 570.44,
+      "duration": 3.92
+    },
+    {
+      "text": "auch ordentlich Power. Da kann man auch",
+      "start": 572.56,
+      "duration": 4.2
+    },
+    {
+      "text": "äh den aktuellen WiFi 7 Standard mit äh",
+      "start": 574.36,
+      "duration": 4.24
+    },
+    {
+      "text": "ausrollen. Kann das Ganze dann wirklich",
+      "start": 576.76,
+      "duration": 3.36
+    },
+    {
+      "text": "auch so verteilen, wie man das haben",
+      "start": 578.6,
+      "duration": 3.72
+    },
+    {
+      "text": "möchte. Ähm und äh wenn ihr z.B. spel",
+      "start": 580.12,
+      "duration": 4.2
+    },
+    {
+      "text": "eine Glasfaser von der Telekom habt,",
+      "start": 582.32,
+      "duration": 3.4
+    },
+    {
+      "text": "kann ich euch auch dieses Züxel",
+      "start": 584.32,
+      "duration": 3.6
+    },
+    {
+      "text": "Glasfaser Modem empfehlen, dass ihr",
+      "start": 585.72,
+      "duration": 5.08
+    },
+    {
+      "text": "quasi direkt in den SFP Port vom Cloud",
+      "start": 587.92,
+      "duration": 5.4
+    },
+    {
+      "text": "Gateway Fiber anstecken könnt und könnt",
+      "start": 590.8,
+      "duration": 4.479
+    },
+    {
+      "text": "euch dann letztendlich diesen ONT von",
+      "start": 593.32,
+      "duration": 3.759
+    },
+    {
+      "text": "der Telekom sparen und schließt die",
+      "start": 595.279,
+      "duration": 3.521
+    },
+    {
+      "text": "Glasfaserleitung direkt in an eurer",
+      "start": 597.079,
+      "duration": 3.521
+    },
+    {
+      "text": "Geldwehr an und können natürlich dann so",
+      "start": 598.8,
+      "duration": 3.719
+    },
+    {
+      "text": "mit maximaler Geschwindigkeit surfen.",
+      "start": 600.6,
+      "duration": 3.76
+    },
+    {
+      "text": "Dieses Setup ist nicht ganz so günstig.",
+      "start": 602.519,
+      "duration": 4.401
+    },
+    {
+      "text": "Wir liegen hier bei 655 € zuzüglich",
+      "start": 604.36,
+      "duration": 4.0
+    },
+    {
+      "text": "Mehrwertsteuer, sodass ihr da ein",
+      "start": 606.92,
+      "duration": 2.76
+    },
+    {
+      "text": "bisschen gucken müsst, ob das in eurem",
+      "start": 608.36,
+      "duration": 2.88
+    },
+    {
+      "text": "Budgetrahmen reinpasst. Ich wollte aber",
+      "start": 609.68,
+      "duration": 2.68
+    },
+    {
+      "text": "der Vollständigkeit halber hier auch",
+      "start": 611.24,
+      "duration": 2.48
+    },
+    {
+      "text": "noch mal dieses solide Setup so ein",
+      "start": 612.36,
+      "duration": 3.039
+    },
+    {
+      "text": "bisschen zeigen, auch um zu zeigen,",
+      "start": 613.72,
+      "duration": 3.32
+    },
+    {
+      "text": "okay, man man hat nach oben hin immer",
+      "start": 615.399,
+      "duration": 3.321
+    },
+    {
+      "text": "ganz viele Möglichkeiten, aber ich",
+      "start": 617.04,
+      "duration": 2.799
+    },
+    {
+      "text": "glaube, ihr habt jetzt einen ganz guten",
+      "start": 618.72,
+      "duration": 2.96
+    },
+    {
+      "text": "Überblick bekommen. Ich hoffe, ich",
+      "start": 619.839,
+      "duration": 3.12
+    },
+    {
+      "text": "konnte mit diesem Video ein bisschen",
+      "start": 621.68,
+      "duration": 3.04
+    },
+    {
+      "text": "Licht ins Dunkeln bringen und einige",
+      "start": 622.959,
+      "duration": 3.241
+    },
+    {
+      "text": "deiner Fragen wurden hoffentlich",
+      "start": 624.72,
+      "duration": 3.0
+    },
+    {
+      "text": "beantwortet. Du weißt jetzt, welches",
+      "start": 626.2,
+      "duration": 3.36
+    },
+    {
+      "text": "Gateway du kaufen kannst. Sollte das",
+      "start": 627.72,
+      "duration": 3.2
+    },
+    {
+      "text": "nicht der Fall sein, schau auch gerne",
+      "start": 629.56,
+      "duration": 3.08
+    },
+    {
+      "text": "mal meine weiteren Videos an. Es gibt",
+      "start": 630.92,
+      "duration": 4.08
+    },
+    {
+      "text": "auch einige Unify Kaufberatung, wo ich",
+      "start": 632.64,
+      "duration": 4.56
+    },
+    {
+      "text": "explizit zu Gateways, zu Access Point,",
+      "start": 635.0,
+      "duration": 4.16
+    },
+    {
+      "text": "zu Switchen jeweils eine Kaufberatung",
+      "start": 637.2,
+      "duration": 3.12
+    },
+    {
+      "text": "gemacht habe, wo du dir vielleicht dann",
+      "start": 639.16,
+      "duration": 2.56
+    },
+    {
+      "text": "die Sachen rauspicken kannst, die für",
+      "start": 640.32,
+      "duration": 3.24
+    },
+    {
+      "text": "dich am Ende des Tages passen. Das ist",
+      "start": 641.72,
+      "duration": 3.28
+    },
+    {
+      "text": "natürlich nur eine Empfehlung. Wenn du",
+      "start": 643.56,
+      "duration": 3.079
+    },
+    {
+      "text": "da weitere Informationen haben willst zu",
+      "start": 645.0,
+      "duration": 2.959
+    },
+    {
+      "text": "den ganzen Unify Geräten, check auch",
+      "start": 646.639,
+      "duration": 2.64
+    },
+    {
+      "text": "gerne die Videobeschreibung ab. Da sind",
+      "start": 647.959,
+      "duration": 2.921
+    },
+    {
+      "text": "noch mal alle Links zu allen Unify",
+      "start": 649.279,
+      "duration": 2.961
+    },
+    {
+      "text": "Produkten, die ich hier vorgestellt",
+      "start": 650.88,
+      "duration": 2.84
+    },
+    {
+      "text": "habe, eingefügt. Das heißt, darüber",
+      "start": 652.24,
+      "duration": 3.32
+    },
+    {
+      "text": "kannst du dann direkt alle Informationen",
+      "start": 653.72,
+      "duration": 3.76
+    },
+    {
+      "text": "bekommen. Solltest du jetzt noch weitere",
+      "start": 655.56,
+      "duration": 3.719
+    },
+    {
+      "text": "grundsätzliche Fragen haben, dann stell",
+      "start": 657.48,
+      "duration": 3.28
+    },
+    {
+      "text": "die gerne unter dieses Video in den",
+      "start": 659.279,
+      "duration": 3.201
+    },
+    {
+      "text": "Kommentaren oder check auch gerne meine",
+      "start": 660.76,
+      "duration": 3.28
+    },
+    {
+      "text": "YouTube Playlist oben rechts im Ecke ab.",
+      "start": 662.48,
+      "duration": 3.96
+    },
+    {
+      "text": "Da gibt's wie gesagt über 50 Unify",
+      "start": 664.04,
+      "duration": 4.76
+    },
+    {
+      "text": "Netzwerk Videos, wo ich diverse Sachen",
+      "start": 666.44,
+      "duration": 4.68
+    },
+    {
+      "text": "konfiguriert und gezeigt habe. Wenn du",
+      "start": 668.8,
+      "duration": 3.96
+    },
+    {
+      "text": "wissen möchtest, was abseits von diesem",
+      "start": 671.12,
+      "duration": 3.159
+    },
+    {
+      "text": "YouTube-Kanal so alles passiert, dann",
+      "start": 672.76,
+      "duration": 3.12
+    },
+    {
+      "text": "check auch gerne meinen Instagramkanal",
+      "start": 674.279,
+      "duration": 2.8
+    },
+    {
+      "text": "ab. Da zeige ich dir mal so ein",
+      "start": 675.88,
+      "duration": 2.959
+    },
+    {
+      "text": "bisschen, was in meinem Alltag passiert,",
+      "start": 677.079,
+      "duration": 3.241
+    },
+    {
+      "text": "was es für neue Produkte hier gerade auf",
+      "start": 678.839,
+      "duration": 3.361
+    },
+    {
+      "text": "dem Tisch geht, was ich gerade teste,",
+      "start": 680.32,
+      "duration": 3.44
+    },
+    {
+      "text": "was man Balkonkraftwerk macht oder wenn",
+      "start": 682.2,
+      "duration": 3.28
+    },
+    {
+      "text": "ich z.B. auf einer Messe bin, da nehme",
+      "start": 683.76,
+      "duration": 2.8
+    },
+    {
+      "text": "ich euch dann auch immer mit. Da könnt",
+      "start": 685.48,
+      "duration": 2.599
+    },
+    {
+      "text": "ihr mir gerne folgen. Link zu meinem",
+      "start": 686.56,
+      "duration": 2.88
+    },
+    {
+      "text": "Instagramkanal gibt's unten in der",
+      "start": 688.079,
+      "duration": 3.2
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir dieses",
+      "start": 689.44,
+      "duration": 3.72
+    },
+    {
+      "text": "Einsteigervideo zu Unify gefallen hat,",
+      "start": 691.279,
+      "duration": 3.041
+    },
+    {
+      "text": "würde ich mich mega freuen, wenn du",
+      "start": 693.16,
+      "duration": 2.44
+    },
+    {
+      "text": "einen Daumen hoch gibst, den Kanal",
+      "start": 694.32,
+      "duration": 2.8
+    },
+    {
+      "text": "abonnierst und natürlich die Glocke",
+      "start": 695.6,
+      "duration": 3.12
+    },
+    {
+      "text": "läutest, damit du zukünftig beneigt",
+      "start": 697.12,
+      "duration": 2.839
+    },
+    {
+      "text": "wirst, sobald ich ein neues Video",
+      "start": 698.72,
+      "duration": 2.76
+    },
+    {
+      "text": "hochlade. Ich bedanke mich bei dir fürs",
+      "start": 699.959,
+      "duration": 3.081
+    },
+    {
+      "text": "Zuschauen und sage ciao bis zum nächsten",
+      "start": 701.48,
+      "duration": 3.479
+    },
+    {
+      "text": "Mal.",
+      "start": 703.04,
+      "duration": 5.239
+    },
+    {
+      "text": "Oh oh",
+      "start": 704.959,
+      "duration": 3.32
+    },
+    {
+      "text": "[musik]",
+      "start": 712.648,
+      "duration": 3.552
+    },
+    {
+      "text": "โ",
+      "start": 713.2,
+      "duration": 3.0
+    }
+  ]
+}

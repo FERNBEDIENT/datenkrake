@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Spiel und Zeug — Text-Analyse Übersicht</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1f232c;
+    --text: #e8ecf1;
+    --muted: #8b95a5;
+    --accent: #f5a524;
+    --accent-2: #4cc9f0;
+    --border: #2a2f3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg); color: var(--text);
+    font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  header { padding: 28px 32px 16px; border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0 0 4px; font-size: 24px; }
+  header .meta { color: var(--muted); font-size: 13px; }
+
+  .agg-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; padding: 18px 32px; border-bottom: 1px solid var(--border);
+  }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .stat .v { font-size: 20px; font-weight: 600; color: var(--accent); }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  main { padding: 24px 32px 80px; max-width: 1200px; }
+  main h2 { font-size: 16px; color: var(--accent-2); margin: 0 0 14px; }
+
+  .vlist { display: grid; gap: 10px; }
+  .vrow {
+    display: grid; grid-template-columns: 60px 1fr 90px 90px 90px;
+    gap: 14px; align-items: center;
+    padding: 12px 16px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none; color: var(--text);
+    transition: border-color .12s, transform .12s;
+  }
+  .vrow:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .vrow .idx { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .vrow .title { font-size: 14px; }
+  .vrow .title .id { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .vrow .num { text-align: right; }
+  .vrow .num .v { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .vrow .num .l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Spiel und Zeug — Text-Analyse</h1>
+  <div class="meta">8 Videos · 33,647 Wörter analysiert · gesamt 3:15:26</div>
+</header>
+
+<div class="agg-stats"><div class="stat"><div class="v">8</div><div class="l">Videos</div></div><div class="stat"><div class="v">33,647</div><div class="l">Wörter gesamt</div></div><div class="stat"><div class="v">3:15:26</div><div class="l">Gesamt-Dauer</div></div><div class="stat"><div class="v">172</div><div class="l">Ø wpm</div></div></div>
+
+<main>
+  <h2 style="display:flex;align-items:center;gap:14px;">Gesamtanalyse
+    <a href="total_report.html" style="font-size:13px;font-weight:normal;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:5px 12px;border-radius:999px;">→ total_report.html</a>
+  </h2>
+  <p style="color:var(--muted);font-size:13px;margin:0 0 24px;">Aggregierte Wörter, n-Gramme über alle Videos, Video-Vergleich, Intro/Outro-Muster.</p>
+
+  <h2>Pro-Video Reports</h2>
+  <div class="vlist">
+        <a class="vrow" href="single_report_7pX5pb0X4nw.html">
+      <div class="idx">#01</div>
+      <div class="title">Eure übertriebenen Smarthomes #34<span class="id">7pX5pb0X4nw</span></div>
+      <div class="num"><div class="v">23:43</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">3,975</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">168</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_aHAJIlsU-oc.html">
+      <div class="idx">#02</div>
+      <div class="title">Wir können das alle gut gebrauchen<span class="id">aHAJIlsU-oc</span></div>
+      <div class="num"><div class="v">17:47</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,913</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">164</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_e4Vr_E6L5w4.html">
+      <div class="idx">#03</div>
+      <div class="title">Diese Stadt entwickelt heimlich die Zukunft<span class="id">e4Vr_E6L5w4</span></div>
+      <div class="num"><div class="v">37:27</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">7,315</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">195</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_FxdyZqkjgCU.html">
+      <div class="idx">#04</div>
+      <div class="title">Die Technik der Zukunft<span class="id">FxdyZqkjgCU</span></div>
+      <div class="num"><div class="v">21:04</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">3,461</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">164</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_IssbmXRZexw.html">
+      <div class="idx">#05</div>
+      <div class="title">Warum verbraucht mein Haus so viel Strom?<span class="id">IssbmXRZexw</span></div>
+      <div class="num"><div class="v">16:55</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">2,872</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">170</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_JNNtB1PVdUM.html">
+      <div class="idx">#06</div>
+      <div class="title">Eure übertriebenen Smarthomes<span class="id">JNNtB1PVdUM</span></div>
+      <div class="num"><div class="v">31:59</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">5,366</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">168</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_mv4TtLk5nDM.html">
+      <div class="idx">#07</div>
+      <div class="title">Ich wollte doch nur den Garten bewässern<span class="id">mv4TtLk5nDM</span></div>
+      <div class="num"><div class="v">26:27</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">4,290</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">162</div><div class="l">wpm</div></div>
+    </a>
+    <a class="vrow" href="single_report_YBZ8nEqh4RU.html">
+      <div class="idx">#08</div>
+      <div class="title">Smarthome für die ganze Familie<span class="id">YBZ8nEqh4RU</span></div>
+      <div class="num"><div class="v">20:02</div><div class="l">Dauer</div></div>
+      <div class="num"><div class="v">3,455</div><div class="l">Wörter</div></div>
+      <div class="num"><div class="v">172</div><div class="l">wpm</div></div>
+    </a>
+  </div>
+</main>
+</body>
+</html>

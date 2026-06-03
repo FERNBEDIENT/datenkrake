@@ -1,0 +1,577 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_variants_total",
+          "refId": "A"
+        }
+      ],
+      "title": "Varianten gesamt",
+      "type": "stat"
+    },
+    {
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 4,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_titles_total",
+          "refId": "A"
+        }
+      ],
+      "title": "Titel-Beobachtungen gesamt",
+      "type": "stat"
+    },
+    {
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_thumbnails_total",
+          "refId": "A"
+        }
+      ],
+      "title": "Thumbnails gesamt",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#c08864",
+            "mode": "fixed"
+          }
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_title_changes_24h",
+          "refId": "A"
+        }
+      ],
+      "title": "Titel-Änderungen 24h",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#c08864",
+            "mode": "fixed"
+          }
+        }
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_thumbnail_changes_24h",
+          "refId": "A"
+        }
+      ],
+      "title": "Thumb-Änderungen 24h",
+      "type": "stat"
+    },
+    {
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_new_videos_24h",
+          "refId": "A"
+        }
+      ],
+      "title": "Neue Videos 24h",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-BlYlRd"
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 3
+      },
+      "id": 10,
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "showUnfilled": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_channel_variants",
+          "instant": true,
+          "legendFormat": "{{channel}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Varianten pro Kanal (gesamt)",
+      "type": "bargauge"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-RdYlGr"
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 3
+      },
+      "id": 11,
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "showUnfilled": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "datenkrake-prometheus"
+          },
+          "expr": "datenkrake_channel_title_changes",
+          "instant": true,
+          "legendFormat": "{{channel}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Titel-Änderungen pro Kanal (Extra-Titel je Video)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bundles"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-BlYlRd"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Thumbs"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Titel"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aufrufe"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alter (T)"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "id": 20,
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  ch.title AS \"Kanal\",\n  ct.title AS \"Titel (kanonisch)\",\n  (SELECT count(DISTINCT title_id) FROM video_variants WHERE video_id = v.id) AS \"Bundles\",\n  (SELECT count(*) FROM thumbnails WHERE video_id = v.id) AS \"Thumbs\",\n  (SELECT count(*) FROM video_titles WHERE video_id = v.id) AS \"Titel\",\n  vs.views AS \"Aufrufe\",\n  CASE WHEN v.published_at IS NOT NULL THEN ROUND(EXTRACT(epoch FROM (now() - v.published_at)) / 86400) END AS \"Alter (T)\",\n  v.id AS \"Video-ID\"\nFROM videos v\nJOIN channels ch ON ch.id = v.channel_id\nLEFT JOIN LATERAL (\n  SELECT title FROM video_titles WHERE video_id = v.id AND is_canonical = TRUE\n  ORDER BY last_seen_at DESC LIMIT 1\n) ct ON TRUE\nLEFT JOIN LATERAL (\n  SELECT views FROM video_stats WHERE video_id = v.id\n  ORDER BY observed_at DESC LIMIT 1\n) vs ON TRUE\nWHERE (SELECT count(DISTINCT title_id) FROM video_variants WHERE video_id = v.id) >= 2\nORDER BY 3 DESC, vs.views DESC NULLS LAST\nLIMIT 50",
+          "refId": "A"
+        }
+      ],
+      "title": "Videos mit aktiven A/B-Bundles (≥2 Bundles)",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Wann"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeFromNow"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Beob."
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 12,
+        "x": 0,
+        "y": 25
+      },
+      "id": 30,
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  vt.first_seen_at AS \"Wann\",\n  ch.title AS \"Kanal\",\n  vt.title AS \"Neuer Titel\",\n  CASE WHEN vt.is_canonical THEN 'ja' ELSE '-' END AS \"Kanonisch\",\n  vt.observation_n AS \"Beob.\",\n  vt.video_id AS \"Video-ID\"\nFROM video_titles vt\nJOIN videos v ON v.id = vt.video_id\nJOIN channels ch ON ch.id = v.channel_id\nORDER BY vt.first_seen_at DESC\nLIMIT 60",
+          "refId": "A"
+        }
+      ],
+      "title": "Letzte Titel-Änderungen (chronologisch)",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Wann"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeFromNow"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Beob."
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 12,
+        "x": 12,
+        "y": 25
+      },
+      "id": 31,
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  th.first_seen_at AS \"Wann\",\n  ch.title AS \"Kanal\",\n  ct.title AS \"Video-Titel\",\n  COALESCE(th.custom_slot::text, 'default') AS \"Slot\",\n  th.width || 'x' || th.height AS \"Größe\",\n  pg_size_pretty(th.bytes::bigint) AS \"Bytes\",\n  th.observation_n AS \"Beob.\",\n  th.video_id AS \"Video-ID\"\nFROM thumbnails th\nJOIN videos v ON v.id = th.video_id\nJOIN channels ch ON ch.id = v.channel_id\nLEFT JOIN LATERAL (\n  SELECT title FROM video_titles WHERE video_id = v.id AND is_canonical = TRUE\n  ORDER BY last_seen_at DESC LIMIT 1\n) ct ON TRUE\nORDER BY th.first_seen_at DESC\nLIMIT 60",
+          "refId": "A"
+        }
+      ],
+      "title": "Letzte Thumbnail-Aufnahmen (chronologisch)",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 39
+      },
+      "id": 40,
+      "options": {
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT COALESCE(custom_slot::text, 'default') AS slot, count(*)::int AS n FROM video_variants GROUP BY 1 ORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "title": "Variant-Slot-Verteilung",
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Beobachtungen"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 16,
+        "x": 8,
+        "y": 39
+      },
+      "id": 41,
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "SELECT\n  vt.title AS \"Titel\",\n  ch.title AS \"Kanal\",\n  vt.observation_n AS \"Beobachtungen\",\n  (vt.last_seen_at - vt.first_seen_at) AS \"Lebensdauer\",\n  vt.video_id AS \"Video-ID\"\nFROM video_titles vt\nJOIN videos v ON v.id = vt.video_id\nJOIN channels ch ON ch.id = v.channel_id\nWHERE vt.observation_n > 1\nORDER BY vt.observation_n DESC\nLIMIT 30",
+          "refId": "A"
+        }
+      ],
+      "title": "Häufigste wiederkehrende Titel (mehrfach beobachtet)",
+      "type": "table"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 39,
+  "tags": [
+    "datenkrake"
+  ],
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Datenkrake — A/B-Tests & Änderungen",
+  "uid": "datenkrake-ab-tests"
+}

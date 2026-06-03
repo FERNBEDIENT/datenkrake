@@ -1,0 +1,3726 @@
+{
+  "video_id": "QEP4ityJJgg",
+  "title": "Bye bye Synology? So nutze ich das UGREEN NAS inkl. Home Assistant!",
+  "url": "https://www.youtube.com/watch?v=QEP4ityJJgg",
+  "upload_date": null,
+  "duration": 1656.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Herzlich willkommen zu diesem neuen",
+      "start": 0.04,
+      "duration": 3.159
+    },
+    {
+      "text": "Video. In diesem Video soll es heute mal",
+      "start": 1.48,
+      "duration": 3.4
+    },
+    {
+      "text": "um mein neues Nass gehen. Und du siehst",
+      "start": 3.199,
+      "duration": 3.921
+    },
+    {
+      "text": "richtig, das ist ein Green Nass. Wenn du",
+      "start": 4.88,
+      "duration": 3.4
+    },
+    {
+      "text": "mich schon länger verfolgst, dann weißt",
+      "start": 7.12,
+      "duration": 3.0
+    },
+    {
+      "text": "du, dass ich eigentlich sehr sehr an",
+      "start": 8.28,
+      "duration": 3.68
+    },
+    {
+      "text": "meiner Sonology hänge und die immer",
+      "start": 10.12,
+      "duration": 3.88
+    },
+    {
+      "text": "wieder verschlimmbessert habe. Zu dem",
+      "start": 11.96,
+      "duration": 3.759
+    },
+    {
+      "text": "Punkt möchte ich gerne weiterhin in",
+      "start": 14.0,
+      "duration": 3.92
+    },
+    {
+      "text": "diesem Video zu sprechen kommen, denn",
+      "start": 15.719,
+      "duration": 4.241
+    },
+    {
+      "text": "dieses Video soll meine Nassreise mal so",
+      "start": 17.92,
+      "duration": 3.519
+    },
+    {
+      "text": "ein bisschen begleiten, was ich",
+      "start": 19.96,
+      "duration": 3.36
+    },
+    {
+      "text": "durchgemacht habe, was ich mit der Sino",
+      "start": 21.439,
+      "duration": 3.521
+    },
+    {
+      "text": "gemacht habe, was mir an der Sino nicht",
+      "start": 23.32,
+      "duration": 3.64
+    },
+    {
+      "text": "gefällt und warum dann schlussendlich",
+      "start": 24.96,
+      "duration": 3.92
+    },
+    {
+      "text": "Green auf mich zugekommen ist und gesagt",
+      "start": 26.96,
+      "duration": 3.88
+    },
+    {
+      "text": "hat: \"Flo, bei dir können wir da",
+      "start": 28.88,
+      "duration": 4.04
+    },
+    {
+      "text": "definitiv ein bisschen aushelfen.\" Jetzt",
+      "start": 30.84,
+      "duration": 3.28
+    },
+    {
+      "text": "fragst du dich wahrscheinlich, warum",
+      "start": 32.92,
+      "duration": 4.479
+    },
+    {
+      "text": "denn ein Nass auf diesem Kanal? Ja, also",
+      "start": 34.12,
+      "duration": 5.32
+    },
+    {
+      "text": "grundsätzlich ist ja Home Assistant",
+      "start": 37.399,
+      "duration": 4.081
+    },
+    {
+      "text": "local first und das ist ein Nass eben",
+      "start": 39.44,
+      "duration": 3.639
+    },
+    {
+      "text": "auch, denn der Nass hat die Daten bei",
+      "start": 41.48,
+      "duration": 3.919
+    },
+    {
+      "text": "dir zu Hause im Netz und hält die davor",
+      "start": 43.079,
+      "duration": 4.16
+    },
+    {
+      "text": "und kann auch lokale Datendienste für",
+      "start": 45.399,
+      "duration": 3.961
+    },
+    {
+      "text": "dich bereitstellen und du bist quasi der",
+      "start": 47.239,
+      "duration": 4.081
+    },
+    {
+      "text": "Verantwortliche, der diese Daten,",
+      "start": 49.36,
+      "duration": 3.64
+    },
+    {
+      "text": "nämlich deine Daten hält. Und das ist ja",
+      "start": 51.32,
+      "duration": 3.039
+    },
+    {
+      "text": "der Ansatz, der mir an Home System",
+      "start": 53.0,
+      "duration": 3.84
+    },
+    {
+      "text": "grundsätzlich ebenfalls gefällt. Du bist",
+      "start": 54.359,
+      "duration": 4.961
+    },
+    {
+      "text": "der Verantwortliche für dein Netz, deine",
+      "start": 56.84,
+      "duration": 5.199
+    },
+    {
+      "text": "Daten und nicht irgendeine andere Firma",
+      "start": 59.32,
+      "duration": 4.64
+    },
+    {
+      "text": "auf irgendwelchen anderen Servern. Und",
+      "start": 62.039,
+      "duration": 4.001
+    },
+    {
+      "text": "bei mir ist dieses Nass eben ein recht",
+      "start": 63.96,
+      "duration": 3.96
+    },
+    {
+      "text": "zentraler Punkt in meiner Aufstellung.",
+      "start": 66.04,
+      "duration": 3.24
+    },
+    {
+      "text": "Du kennst vielleicht meine Rectour, ich",
+      "start": 67.92,
+      "duration": 3.519
+    },
+    {
+      "text": "werde es dir oben mal verlinken, denn",
+      "start": 69.28,
+      "duration": 4.56
+    },
+    {
+      "text": "das Ganze spielt ja bei mir die Rolle,",
+      "start": 71.439,
+      "duration": 4.04
+    },
+    {
+      "text": "dass da alle meine Daten drauf liegen.",
+      "start": 73.84,
+      "duration": 3.24
+    },
+    {
+      "text": "Nun, damit dieses Video nicht ganz",
+      "start": 75.479,
+      "duration": 4.241
+    },
+    {
+      "text": "einfach ein Storytime Video, was hat",
+      "start": 77.08,
+      "duration": 5.12
+    },
+    {
+      "text": "dieser alte Flo denn für Geräte bei sich",
+      "start": 79.72,
+      "duration": 4.96
+    },
+    {
+      "text": "stehen gehabt, möchte ich im Detail auch",
+      "start": 82.2,
+      "duration": 5.64
+    },
+    {
+      "text": "noch mal über dieses Greeners, das DXP",
+      "start": 84.68,
+      "duration": 5.96
+    },
+    {
+      "text": "4800 Plus sprechen, denn das ist",
+      "start": 87.84,
+      "duration": 4.599
+    },
+    {
+      "text": "tatsächlich ein ziemlich tolles Gerät",
+      "start": 90.64,
+      "duration": 4.64
+    },
+    {
+      "text": "und der große Vorteil für diesen Kanal",
+      "start": 92.439,
+      "duration": 5.201
+    },
+    {
+      "text": "und diese Community ist, das Ding",
+      "start": 95.28,
+      "duration": 4.119
+    },
+    {
+      "text": "unterstützt Home Assistant out of the",
+      "start": 97.64,
+      "duration": 3.88
+    },
+    {
+      "text": "box über Docker, aber dazu später im",
+      "start": 99.399,
+      "duration": 4.801
+    },
+    {
+      "text": "Video. Jetzt einmal zum Startpunkt vom",
+      "start": 101.52,
+      "duration": 4.48
+    },
+    {
+      "text": "kleinen Flow. Im Man nass bzw. noch",
+      "start": 104.2,
+      "duration": 3.879
+    },
+    {
+      "text": "nicht mal nass, sondern erstmal nur ein",
+      "start": 106.0,
+      "duration": 4.36
+    },
+    {
+      "text": "Plattenarray war mein schmerzlicher",
+      "start": 108.079,
+      "duration": 5.4
+    },
+    {
+      "text": "Verlust meiner Daten einer 160 GB",
+      "start": 110.36,
+      "duration": 4.92
+    },
+    {
+      "text": "externen Westplatte. Damals gab's dann",
+      "start": 113.479,
+      "duration": 4.121
+    },
+    {
+      "text": "das Gerät Drobo. Der Drobo war damals in",
+      "start": 115.28,
+      "duration": 4.439
+    },
+    {
+      "text": "der ersten Variante noch ein Direct",
+      "start": 117.6,
+      "duration": 5.08
+    },
+    {
+      "text": "Attached Storage, das heißt ein das, was",
+      "start": 119.719,
+      "duration": 5.281
+    },
+    {
+      "text": "noch per USB betrieben wurde und das",
+      "start": 122.68,
+      "duration": 4.16
+    },
+    {
+      "text": "Ganze hatte ich dann per USB meine Mac",
+      "start": 125.0,
+      "duration": 3.679
+    },
+    {
+      "text": "Mini betrieben und der Mac Mini hat dann",
+      "start": 126.84,
+      "duration": 3.399
+    },
+    {
+      "text": "eben die ganzen Dateidienste",
+      "start": 128.679,
+      "duration": 3.041
+    },
+    {
+      "text": "bereitgestellt, bis ich dann zu meinem",
+      "start": 130.239,
+      "duration": 5.28
+    },
+    {
+      "text": "30. Geburtstag vor 6 Jahren ein eigenes",
+      "start": 131.72,
+      "duration": 6.2
+    },
+    {
+      "text": "Sonology als Hardware gekauft habe. Habe",
+      "start": 135.519,
+      "duration": 4.201
+    },
+    {
+      "text": "ich mir also mal gegönnt. Aber da kam es",
+      "start": 137.92,
+      "duration": 4.36
+    },
+    {
+      "text": "dann auch schon zu den ersten Mankos in",
+      "start": 139.72,
+      "duration": 4.84
+    },
+    {
+      "text": "der Gängelung der Sonology User, denn",
+      "start": 142.28,
+      "duration": 4.039
+    },
+    {
+      "text": "das ist tatsächlich nicht so frei, wie",
+      "start": 144.56,
+      "duration": 3.44
+    },
+    {
+      "text": "man da eigentlich vermutet. Nutzer",
+      "start": 146.319,
+      "duration": 4.161
+    },
+    {
+      "text": "werden erstmal ja nicht mehr ganz mündig",
+      "start": 148.0,
+      "duration": 4.36
+    },
+    {
+      "text": "gemacht, sondern Tonology sagt, wir",
+      "start": 150.48,
+      "duration": 3.64
+    },
+    {
+      "text": "müssen erstmal Entscheidungen treffen,",
+      "start": 152.36,
+      "duration": 4.36
+    },
+    {
+      "text": "die uns im Support ein bisschen schonen.",
+      "start": 154.12,
+      "duration": 3.88
+    },
+    {
+      "text": "Und in diesen sauren Apfel habe ich",
+      "start": 156.72,
+      "duration": 3.08
+    },
+    {
+      "text": "tatsächlich direkt gebissen bei erster",
+      "start": 158.0,
+      "duration": 4.84
+    },
+    {
+      "text": "Installation. Ich habe mir extra die",
+      "start": 159.8,
+      "duration": 4.6
+    },
+    {
+      "text": "DS918",
+      "start": 162.84,
+      "duration": 3.96
+    },
+    {
+      "text": "Plus gekauft, denn da ist ein ESATA Port",
+      "start": 164.4,
+      "duration": 4.88
+    },
+    {
+      "text": "dran, an den ich meine SATA SSD",
+      "start": 166.8,
+      "duration": 4.88
+    },
+    {
+      "text": "anschließen wollte. Und ich hatte den",
+      "start": 169.28,
+      "duration": 4.76
+    },
+    {
+      "text": "naiven Einfall. Ich stecke die zuerst",
+      "start": 171.68,
+      "duration": 4.96
+    },
+    {
+      "text": "dran, installiere darauf das OS in",
+      "start": 174.04,
+      "duration": 4.199
+    },
+    {
+      "text": "Anführungsstrichen, da kommen wir gleich",
+      "start": 176.64,
+      "duration": 5.599
+    },
+    {
+      "text": "noch hin und den Rest an Plattenspeicher",
+      "start": 178.239,
+      "duration": 6.0
+    },
+    {
+      "text": "nutze ich dann einfach als Plattenarray.",
+      "start": 182.239,
+      "duration": 3.881
+    },
+    {
+      "text": "Aber es war genau dann der Ansatz, der",
+      "start": 184.239,
+      "duration": 4.961
+    },
+    {
+      "text": "mirology eben nicht gefällt, denn die",
+      "start": 186.12,
+      "duration": 5.56
+    },
+    {
+      "text": "haben einfach festgelegt, Esata Medien",
+      "start": 189.2,
+      "duration": 5.44
+    },
+    {
+      "text": "können keine aktiven Volumes werden und",
+      "start": 191.68,
+      "duration": 5.32
+    },
+    {
+      "text": "ich kam also nicht drumherum, alles das",
+      "start": 194.64,
+      "duration": 4.12
+    },
+    {
+      "text": "was ich mit diesem Nass betreiben",
+      "start": 197.0,
+      "duration": 3.56
+    },
+    {
+      "text": "möchte, außer ich hole komplett neue",
+      "start": 198.76,
+      "duration": 3.32
+    },
+    {
+      "text": "Platten, musste ich in den Sauren Apfel",
+      "start": 200.56,
+      "duration": 3.64
+    },
+    {
+      "text": "beißen, habe eben dann alle Apps darauf",
+      "start": 202.08,
+      "duration": 3.68
+    },
+    {
+      "text": "installieren müssen auf dieses eine",
+      "start": 204.2,
+      "duration": 4.44
+    },
+    {
+      "text": "Platten Array, auf dieses eine Volume.",
+      "start": 205.76,
+      "duration": 3.92
+    },
+    {
+      "text": "fand ich tatsächlich ein bisschen",
+      "start": 208.64,
+      "duration": 4.0
+    },
+    {
+      "text": "uncool, weil ich fand mich da jetzt erst",
+      "start": 209.68,
+      "duration": 4.839
+    },
+    {
+      "text": "in der Sekunde 1 tatsächlich direkt",
+      "start": 212.64,
+      "duration": 3.679
+    },
+    {
+      "text": "nicht mehr als müiger Kunde, denn die",
+      "start": 214.519,
+      "duration": 3.121
+    },
+    {
+      "text": "Entscheidung hätte ich halt gerne selber",
+      "start": 216.319,
+      "duration": 2.721
+    },
+    {
+      "text": "gehabt. Vor allen Dingen gucken wir",
+      "start": 217.64,
+      "duration": 2.72
+    },
+    {
+      "text": "rückblickend auf die letzten sechs",
+      "start": 219.04,
+      "duration": 3.72
+    },
+    {
+      "text": "Jahre. Diese Platten liefen die ganze",
+      "start": 220.36,
+      "duration": 5.56
+    },
+    {
+      "text": "Zeit durch hatten obwohl ja gar kein",
+      "start": 222.76,
+      "duration": 5.479
+    },
+    {
+      "text": "aktiver Datenzugriff da war. Und das ist",
+      "start": 225.92,
+      "duration": 3.72
+    },
+    {
+      "text": "tatsächlich das, was mich am meisten",
+      "start": 228.239,
+      "duration": 3.441
+    },
+    {
+      "text": "mittlerweile gestört hat und auch immer",
+      "start": 229.64,
+      "duration": 3.72
+    },
+    {
+      "text": "noch stört, ist, dass die Platten",
+      "start": 231.68,
+      "duration": 3.72
+    },
+    {
+      "text": "einfach nicht schlafen gehen. Ja, ich",
+      "start": 233.36,
+      "duration": 3.92
+    },
+    {
+      "text": "bin mir bewusst und ja, da bin ich auch",
+      "start": 235.4,
+      "duration": 3.479
+    },
+    {
+      "text": "weiterhin dankbar über jeden einzelnen",
+      "start": 237.28,
+      "duration": 3.92
+    },
+    {
+      "text": "Kommentar, der mich darauf hinweist. Äh",
+      "start": 238.879,
+      "duration": 4.72
+    },
+    {
+      "text": "Sonology hat einen Artikel, der ziemlich",
+      "start": 241.2,
+      "duration": 5.08
+    },
+    {
+      "text": "gut dokumentiert, was verhindert das",
+      "start": 243.599,
+      "duration": 4.801
+    },
+    {
+      "text": "Schlafen gehen von Festplatten. Wenn die",
+      "start": 246.28,
+      "duration": 4.599
+    },
+    {
+      "text": "Festplatten aber eben das einzige sind,",
+      "start": 248.4,
+      "duration": 4.36
+    },
+    {
+      "text": "worauf Apps installiert sind, worauf",
+      "start": 250.879,
+      "duration": 4.481
+    },
+    {
+      "text": "geloggt wird, dann ist das erstmal im",
+      "start": 252.76,
+      "duration": 5.159
+    },
+    {
+      "text": "Schritt 1 das gewesen, was die Platten",
+      "start": 255.36,
+      "duration": 4.399
+    },
+    {
+      "text": "am Laufen hielt. Und ich habe dann auch",
+      "start": 257.919,
+      "duration": 3.681
+    },
+    {
+      "text": "einen Schritt unternommen, der für mich",
+      "start": 259.759,
+      "duration": 4.201
+    },
+    {
+      "text": "tatsächlich auch ja recht aufwendig war.",
+      "start": 261.6,
+      "duration": 4.36
+    },
+    {
+      "text": "Ich habe nämlich das ganze komplett",
+      "start": 263.96,
+      "duration": 4.48
+    },
+    {
+      "text": "umstrukturiert und dazu kann man dann in",
+      "start": 265.96,
+      "duration": 4.4
+    },
+    {
+      "text": "diesem hier habe ich mir nämlich zwei",
+      "start": 268.44,
+      "duration": 4.84
+    },
+    {
+      "text": "neue 10 TB Platten besorgt in der",
+      "start": 270.36,
+      "duration": 4.44
+    },
+    {
+      "text": "Hoffnung, dass ich darüber zumindest",
+      "start": 273.28,
+      "duration": 4.4
+    },
+    {
+      "text": "schon mal den Stromverbrauch halbiere,",
+      "start": 274.8,
+      "duration": 4.56
+    },
+    {
+      "text": "was die Platten angeht. Habe das Gerät",
+      "start": 277.68,
+      "duration": 4.2
+    },
+    {
+      "text": "komplett neu aufgesetzt. Habe erstmal",
+      "start": 279.36,
+      "duration": 5.92
+    },
+    {
+      "text": "zwei SATA SSDs eingesetzt, um dort",
+      "start": 281.88,
+      "duration": 6.039
+    },
+    {
+      "text": "erstmal das Betriebssystem aufzusetzen.",
+      "start": 285.28,
+      "duration": 5.72
+    },
+    {
+      "text": "Aber auch da die Platten bekommen durch",
+      "start": 287.919,
+      "duration": 5.761
+    },
+    {
+      "text": "Sonology immer einen rudimentären Anteil",
+      "start": 291.0,
+      "duration": 4.4
+    },
+    {
+      "text": "des Betriebssystems",
+      "start": 293.68,
+      "duration": 3.68
+    },
+    {
+      "text": "und ähm damit eben in diesem",
+      "start": 295.4,
+      "duration": 4.519
+    },
+    {
+      "text": "Plattenarray, weil ja das besamt gesamte",
+      "start": 297.36,
+      "duration": 4.399
+    },
+    {
+      "text": "Betriebssystem über die Platten verteilt",
+      "start": 299.919,
+      "duration": 4.161
+    },
+    {
+      "text": "installiert wird, damit im Prinzip jedes",
+      "start": 301.759,
+      "duration": 5.681
+    },
+    {
+      "text": "Volume oder jedes jedes Hardwareestück",
+      "start": 304.08,
+      "duration": 5.92
+    },
+    {
+      "text": "abbrauchen kann. und der Syology Support",
+      "start": 307.44,
+      "duration": 4.72
+    },
+    {
+      "text": "da eben ein bisschen ja Schaden beheben",
+      "start": 310.0,
+      "duration": 3.56
+    },
+    {
+      "text": "kann. Ich möchte auch gerne noch mal in",
+      "start": 312.16,
+      "duration": 3.879
+    },
+    {
+      "text": "den Disclaimer einsteigen. Das sind",
+      "start": 313.56,
+      "duration": 4.919
+    },
+    {
+      "text": "meine Probleme, die ich mit Sology habe.",
+      "start": 316.039,
+      "duration": 4.321
+    },
+    {
+      "text": "Die musst du nicht zwingend haben. Es",
+      "start": 318.479,
+      "duration": 3.72
+    },
+    {
+      "text": "sind nur die, die mich jetzt seit 6",
+      "start": 320.36,
+      "duration": 5.119
+    },
+    {
+      "text": "Jahren plagen und die ich einfach gelöst",
+      "start": 322.199,
+      "duration": 5.241
+    },
+    {
+      "text": "haben möchte. Deshalb wage ich jetzt",
+      "start": 325.479,
+      "duration": 4.641
+    },
+    {
+      "text": "diesen Schritt dieses Umzuges hier. Wenn",
+      "start": 327.44,
+      "duration": 4.92
+    },
+    {
+      "text": "du Sonology Fan bist und das für dich",
+      "start": 330.12,
+      "duration": 3.76
+    },
+    {
+      "text": "eine Lösung ist, die funktioniert und",
+      "start": 332.36,
+      "duration": 3.72
+    },
+    {
+      "text": "dich die laufenden Platten nicht stören",
+      "start": 333.88,
+      "duration": 3.56
+    },
+    {
+      "text": "oder sie in deinem Fall sogar zum",
+      "start": 336.08,
+      "duration": 4.44
+    },
+    {
+      "text": "Ruhezustand gehen, völlig okay. Das sind",
+      "start": 337.44,
+      "duration": 5.199
+    },
+    {
+      "text": "meine Probleme. Also sitze ich hier in",
+      "start": 340.52,
+      "duration": 4.56
+    },
+    {
+      "text": "meiner stillen Wohnung auf dem Sofa und",
+      "start": 342.639,
+      "duration": 4.441
+    },
+    {
+      "text": "höre in Ruhe diese Festplatten vor sich",
+      "start": 345.08,
+      "duration": 3.92
+    },
+    {
+      "text": "hinkratzen, obwohl ich mittlerweile",
+      "start": 347.08,
+      "duration": 4.76
+    },
+    {
+      "text": "weiß, dass alle Daten auf den SSDs",
+      "start": 349.0,
+      "duration": 4.68
+    },
+    {
+      "text": "liegen, denn ich habe das Nass komplett",
+      "start": 351.84,
+      "duration": 4.04
+    },
+    {
+      "text": "neu eingerichtet, neu installiert, aber",
+      "start": 353.68,
+      "duration": 4.4
+    },
+    {
+      "text": "das Betriebssystem verteilt sich eben",
+      "start": 355.88,
+      "duration": 4.72
+    },
+    {
+      "text": "über die gesamte Heit aller Platten.",
+      "start": 358.08,
+      "duration": 4.6
+    },
+    {
+      "text": "Blöd für mich, denn ich wollte ja, dass",
+      "start": 360.6,
+      "duration": 3.28
+    },
+    {
+      "text": "die Platten schlafen gehen und ich",
+      "start": 362.68,
+      "duration": 3.0
+    },
+    {
+      "text": "endlich meine Ruhe habe und ein bisschen",
+      "start": 363.88,
+      "duration": 3.52
+    },
+    {
+      "text": "Strom spare. Die Platten gehen einfach",
+      "start": 365.68,
+      "duration": 4.56
+    },
+    {
+      "text": "aufs Verrecken, nicht schlafen. Ich kann",
+      "start": 367.4,
+      "duration": 5.04
+    },
+    {
+      "text": "mir weiter nicht erklären, warum und das",
+      "start": 370.24,
+      "duration": 3.399
+    },
+    {
+      "text": "ist ein Punkt, an dem ich absolut",
+      "start": 372.44,
+      "duration": 4.72
+    },
+    {
+      "text": "verzweifel mag, mein Tun, mein Handeln",
+      "start": 373.639,
+      "duration": 6.4
+    },
+    {
+      "text": "sein, mein Wissen vielleicht auch, aber",
+      "start": 377.16,
+      "duration": 5.52
+    },
+    {
+      "text": "ich krieg dieses Ding einfach nicht",
+      "start": 380.039,
+      "duration": 4.361
+    },
+    {
+      "text": "leise. Wenn wir gerade von Platten",
+      "start": 382.68,
+      "duration": 3.2
+    },
+    {
+      "text": "sprechen, dann ist natürlich auch noch",
+      "start": 384.4,
+      "duration": 4.199
+    },
+    {
+      "text": "die Festplattenpolitik von Sonology ein",
+      "start": 385.88,
+      "duration": 4.599
+    },
+    {
+      "text": "Thema geworden, denn dieses Jahr haben",
+      "start": 388.599,
+      "duration": 3.641
+    },
+    {
+      "text": "sie ja verkündet, dass z.B. nur",
+      "start": 390.479,
+      "duration": 3.521
+    },
+    {
+      "text": "zertifizierte Festplatten bei neueren",
+      "start": 392.24,
+      "duration": 3.399
+    },
+    {
+      "text": "Geräten jetzt zugelassen werden. Ich",
+      "start": 394.0,
+      "duration": 3.88
+    },
+    {
+      "text": "habe all diese Schritte immer mal wieder",
+      "start": 395.639,
+      "duration": 5.0
+    },
+    {
+      "text": "in Kurzvideos begleitet. Eben dessen kam",
+      "start": 397.88,
+      "duration": 4.12
+    },
+    {
+      "text": "auch Jugreen auf mich zu und haben",
+      "start": 400.639,
+      "duration": 3.201
+    },
+    {
+      "text": "gesagt, Flo, hey, möchtest du nicht",
+      "start": 402.0,
+      "duration": 4.56
+    },
+    {
+      "text": "einen von unserer nass mal testen? Und",
+      "start": 403.84,
+      "duration": 4.0
+    },
+    {
+      "text": "dementsprechend habe ich mich natürlich",
+      "start": 406.56,
+      "duration": 2.88
+    },
+    {
+      "text": "auch nicht gesperrt. Und jetzt steht",
+      "start": 407.84,
+      "duration": 5.6
+    },
+    {
+      "text": "hier eine DXP 4800 Plus bei mir. Und ich",
+      "start": 409.44,
+      "duration": 6.12
+    },
+    {
+      "text": "würde sagen, wir gucken mal eben in das",
+      "start": 413.44,
+      "duration": 6.08
+    },
+    {
+      "text": "Unboxing rein. Die DXP 4800 Plus kommt",
+      "start": 415.56,
+      "duration": 5.88
+    },
+    {
+      "text": "auf jeden Fall sehr sehr gut verpackt",
+      "start": 419.52,
+      "duration": 4.399
+    },
+    {
+      "text": "an. Das ist ein Pluspunkt für den",
+      "start": 421.44,
+      "duration": 4.4
+    },
+    {
+      "text": "Versand wahrscheinlich. Allerdings sorgt",
+      "start": 423.919,
+      "duration": 4.201
+    },
+    {
+      "text": "das in der B-Note hier deutlich für",
+      "start": 425.84,
+      "duration": 4.88
+    },
+    {
+      "text": "Abzug, denn der Pappmüll ist hier sehr",
+      "start": 428.12,
+      "duration": 5.359
+    },
+    {
+      "text": "sehr deutlich zu verspüren. Dafür kommt",
+      "start": 430.72,
+      "duration": 5.28
+    },
+    {
+      "text": "es unbeschädigt bei euch an. Die",
+      "start": 433.479,
+      "duration": 5.0
+    },
+    {
+      "text": "Zubehörkiste ist reichlich gefüllt,",
+      "start": 436.0,
+      "duration": 5.199
+    },
+    {
+      "text": "sowohl mit einem Netzteil",
+      "start": 438.479,
+      "duration": 4.56
+    },
+    {
+      "text": "Zubehörchrauben.",
+      "start": 441.199,
+      "duration": 3.44
+    },
+    {
+      "text": "Im ganzen Zubehör kommt das eigentliche",
+      "start": 443.039,
+      "duration": 3.921
+    },
+    {
+      "text": "Schätzchen hier zum Vorschein. Noch mal",
+      "start": 444.639,
+      "duration": 5.641
+    },
+    {
+      "text": "einzeln verpacktes nass und das ist",
+      "start": 446.96,
+      "duration": 5.28
+    },
+    {
+      "text": "tatsächlich sehr sehr wuchtig. Daran",
+      "start": 450.28,
+      "duration": 3.919
+    },
+    {
+      "text": "merkt man direkt die Qualität, denn Ding",
+      "start": 452.24,
+      "duration": 3.56
+    },
+    {
+      "text": "ist echt schwer. Mit dem Blick auf die",
+      "start": 454.199,
+      "duration": 2.801
+    },
+    {
+      "text": "Anschlüsse haben wir hier ein",
+      "start": 455.8,
+      "duration": 3.119
+    },
+    {
+      "text": "zeitgemäßes Gerät. Wir haben der",
+      "start": 457.0,
+      "duration": 5.28
+    },
+    {
+      "text": "Vorderseite USB-C und USBA und vorne",
+      "start": 458.919,
+      "duration": 5.361
+    },
+    {
+      "text": "auch noch eine SD-Kartenslot. Das heißt,",
+      "start": 462.28,
+      "duration": 4.199
+    },
+    {
+      "text": "ihr könnt direkt die Bilder importieren",
+      "start": 464.28,
+      "duration": 3.879
+    },
+    {
+      "text": "und die Rückseite ist ähnlich gut",
+      "start": 466.479,
+      "duration": 4.241
+    },
+    {
+      "text": "ausgestellt. Wir haben zweimal USB, USB",
+      "start": 468.159,
+      "duration": 5.201
+    },
+    {
+      "text": "3.2 HDMI,",
+      "start": 470.72,
+      "duration": 5.439
+    },
+    {
+      "text": "einmal 10 Gig Netzwerk und einmal 2,5",
+      "start": 473.36,
+      "duration": 5.119
+    },
+    {
+      "text": "Gig Netzwerk und den Stromanschluss. Auf",
+      "start": 476.159,
+      "duration": 4.081
+    },
+    {
+      "text": "der Unterseite des Nass findet ihr eine",
+      "start": 478.479,
+      "duration": 4.041
+    },
+    {
+      "text": "Zugangsklappe. Hier haben wir den",
+      "start": 480.24,
+      "duration": 5.239
+    },
+    {
+      "text": "nächsten Abzug in der B-Note. Diese",
+      "start": 482.52,
+      "duration": 4.48
+    },
+    {
+      "text": "kleinen Schräubchen hier, die sind nicht",
+      "start": 485.479,
+      "duration": 3.0
+    },
+    {
+      "text": "gekontert. Das heißt, da müsst ihr gut",
+      "start": 487.0,
+      "duration": 2.72
+    },
+    {
+      "text": "drauf aufpassen. Mir fällt nämlich",
+      "start": 488.479,
+      "duration": 2.321
+    },
+    {
+      "text": "gleich hier die erste Schraube einmal",
+      "start": 489.72,
+      "duration": 3.039
+    },
+    {
+      "text": "unter den Tisch. Aber wir haben hier",
+      "start": 490.8,
+      "duration": 4.76
+    },
+    {
+      "text": "eine Aufnahme für weitere RAMriegel und",
+      "start": 492.759,
+      "duration": 6.641
+    },
+    {
+      "text": "zwei Slots für M2 NVME SSDs. Das schon",
+      "start": 495.56,
+      "duration": 6.199
+    },
+    {
+      "text": "mal sehr sehr spitze und sorgt dafür,",
+      "start": 499.4,
+      "duration": 4.28
+    },
+    {
+      "text": "dass das Nass sehr sehr zukunftsicher",
+      "start": 501.759,
+      "duration": 3.361
+    },
+    {
+      "text": "aufgestellt sein kann. Nach dem",
+      "start": 503.68,
+      "duration": 3.6
+    },
+    {
+      "text": "Auspacken kam die Installation. Ich habe",
+      "start": 505.12,
+      "duration": 4.44
+    },
+    {
+      "text": "direkt die Platten initialisieren",
+      "start": 507.28,
+      "duration": 4.08
+    },
+    {
+      "text": "lassen. Juglen war so nett und hat mir",
+      "start": 509.56,
+      "duration": 3.719
+    },
+    {
+      "text": "direkt vier 4TB Platten noch",
+      "start": 511.36,
+      "duration": 4.359
+    },
+    {
+      "text": "beigesteuert. Davon habe ich jetzt zwei",
+      "start": 513.279,
+      "duration": 4.481
+    },
+    {
+      "text": "eingebaut. Um das in dem Testszenario",
+      "start": 515.719,
+      "duration": 3.56
+    },
+    {
+      "text": "auch möglichst realistisch an meiner",
+      "start": 517.76,
+      "duration": 3.36
+    },
+    {
+      "text": "jetzigen Produktivumgebung zu halten,",
+      "start": 519.279,
+      "duration": 4.2
+    },
+    {
+      "text": "habe ich jetzt zwei 4TB Platten",
+      "start": 521.12,
+      "duration": 4.36
+    },
+    {
+      "text": "eingebaut, die laufen in dem Raid 1.",
+      "start": 523.479,
+      "duration": 5.04
+    },
+    {
+      "text": "Dazu noch eine SATA SSD und noch eine",
+      "start": 525.48,
+      "duration": 4.799
+    },
+    {
+      "text": "NVME SSD. Die habe ich auch noch",
+      "start": 528.519,
+      "duration": 3.601
+    },
+    {
+      "text": "eingebaut. Ich zeig dir hier gerade mal",
+      "start": 530.279,
+      "duration": 4.641
+    },
+    {
+      "text": "die Installation und äh die soll",
+      "start": 532.12,
+      "duration": 4.24
+    },
+    {
+      "text": "tatsächlich dafür da sein, die",
+      "start": 534.92,
+      "duration": 4.12
+    },
+    {
+      "text": "Anwendungen zu hosten, so dass mein",
+      "start": 536.36,
+      "duration": 4.4
+    },
+    {
+      "text": "Testszenario jetzt erstmal hier für",
+      "start": 539.04,
+      "duration": 4.799
+    },
+    {
+      "text": "diesen Zeitraum meine Produktivumgebung",
+      "start": 540.76,
+      "duration": 4.519
+    },
+    {
+      "text": "von meinem jetzigen Nass tatsächlich",
+      "start": 543.839,
+      "duration": 3.56
+    },
+    {
+      "text": "etwas abbilden kann und ich natürlich",
+      "start": 545.279,
+      "duration": 4.041
+    },
+    {
+      "text": "erstmal die erste Einrichtung gemacht",
+      "start": 547.399,
+      "duration": 4.241
+    },
+    {
+      "text": "habe und die erste Einstellung war der",
+      "start": 549.32,
+      "duration": 4.6
+    },
+    {
+      "text": "Haken für die Platten sollen bitte",
+      "start": 551.64,
+      "duration": 3.84
+    },
+    {
+      "text": "schlafen gehen. Festplatten, die ich",
+      "start": 553.92,
+      "duration": 3.28
+    },
+    {
+      "text": "eingebaut habe, sind eigentlich durchweg",
+      "start": 555.48,
+      "duration": 3.799
+    },
+    {
+      "text": "durch die Bank ähm Hersteller",
+      "start": 557.2,
+      "duration": 3.44
+    },
+    {
+      "text": "unabhängig.",
+      "start": 559.279,
+      "duration": 2.921
+    },
+    {
+      "text": "Welche kompatibel sind, lasse ich dir",
+      "start": 560.64,
+      "duration": 2.879
+    },
+    {
+      "text": "unten in der Videobeschreibung einmal",
+      "start": 562.2,
+      "duration": 3.56
+    },
+    {
+      "text": "da. Ich habe eine Kompatibilitätsliste",
+      "start": 563.519,
+      "duration": 4.56
+    },
+    {
+      "text": "von Urein bekommen. Da sind tatsächlich",
+      "start": 565.76,
+      "duration": 5.44
+    },
+    {
+      "text": "Kompatibilitäten dargelegt. Bislang hat",
+      "start": 568.079,
+      "duration": 4.721
+    },
+    {
+      "text": "aber eigentlich alles funktioniert, was",
+      "start": 571.2,
+      "duration": 4.52
+    },
+    {
+      "text": "ich da reingepackt habe. Das Ugreen OS",
+      "start": 572.8,
+      "duration": 5.08
+    },
+    {
+      "text": "oder UGOS oder wie man es auch immer",
+      "start": 575.72,
+      "duration": 4.52
+    },
+    {
+      "text": "nennen möchte, das begrüßt einen",
+      "start": 577.88,
+      "duration": 4.92
+    },
+    {
+      "text": "tatsächlich sehr sehr heimisch, wenn man",
+      "start": 580.24,
+      "duration": 4.32
+    },
+    {
+      "text": "mindestens ein Macuser ist oder",
+      "start": 582.8,
+      "duration": 4.8
+    },
+    {
+      "text": "Snowology Systeme kennt. Die online sind",
+      "start": 584.56,
+      "duration": 5.08
+    },
+    {
+      "text": "auf jeden Fall zu sehen. Ich fühle mich",
+      "start": 587.6,
+      "duration": 3.679
+    },
+    {
+      "text": "auf jeden Fall sehr willkommen. Das",
+      "start": 589.64,
+      "duration": 3.199
+    },
+    {
+      "text": "System wirkt freundlich. Die",
+      "start": 591.279,
+      "duration": 3.161
+    },
+    {
+      "text": "Benutzeroberfläche ist übersichtlich.",
+      "start": 592.839,
+      "duration": 3.721
+    },
+    {
+      "text": "Was den Speicher für diese Testumgebung",
+      "start": 594.44,
+      "duration": 4.44
+    },
+    {
+      "text": "hier erstmal angeht, das lässt sich hier",
+      "start": 596.56,
+      "duration": 5.16
+    },
+    {
+      "text": "einmal darstellen. Die zwei Festplatten,",
+      "start": 598.88,
+      "duration": 5.8
+    },
+    {
+      "text": "die SSD, die befindet sich hier in Slot",
+      "start": 601.72,
+      "duration": 5.64
+    },
+    {
+      "text": "3 und dann habe ich noch eine NVME",
+      "start": 604.68,
+      "duration": 5.52
+    },
+    {
+      "text": "Festplatte hier drin, die läuft aktuell",
+      "start": 607.36,
+      "duration": 4.28
+    },
+    {
+      "text": "ebenfalls. Was ich tatsächlich noch",
+      "start": 610.2,
+      "duration": 4.44
+    },
+    {
+      "text": "vermisse, ist die Möglichkeit auch ein",
+      "start": 611.64,
+      "duration": 6.04
+    },
+    {
+      "text": "angeschlossene US einzubinden. Das",
+      "start": 614.64,
+      "duration": 4.92
+    },
+    {
+      "text": "finden wir hier ebenfalls unter dem",
+      "start": 617.68,
+      "duration": 4.96
+    },
+    {
+      "text": "Energiepunkt. Und hier die US. Du kannst",
+      "start": 619.56,
+      "duration": 7.16
+    },
+    {
+      "text": "eine USB ähm Version anschließen oder",
+      "start": 622.64,
+      "duration": 7.12
+    },
+    {
+      "text": "eine SNMP Version auch anbinden. Das",
+      "start": 626.72,
+      "duration": 4.88
+    },
+    {
+      "text": "Ganze ist tatsächlich aber so, dass",
+      "start": 629.76,
+      "duration": 5.48
+    },
+    {
+      "text": "Sology ja, wenn du eine USB anschließt,",
+      "start": 631.6,
+      "duration": 5.08
+    },
+    {
+      "text": "dich dazu entschließen kannst, auch die",
+      "start": 635.24,
+      "duration": 3.88
+    },
+    {
+      "text": "im Netzwerk freizugeben. Das haben wir",
+      "start": 636.68,
+      "duration": 4.92
+    },
+    {
+      "text": "hier tatsächlich noch nicht. Da kannen",
+      "start": 639.12,
+      "duration": 4.12
+    },
+    {
+      "text": "auf jeden Fall noch nachbessern. Da",
+      "start": 641.6,
+      "duration": 3.16
+    },
+    {
+      "text": "haben wir Potenzial noch nach oben. Was",
+      "start": 643.24,
+      "duration": 3.48
+    },
+    {
+      "text": "mir tatsächlich noch fehlt, ist eben",
+      "start": 644.76,
+      "duration": 4.519
+    },
+    {
+      "text": "also Alternative zu meinem heißgeliebten",
+      "start": 646.72,
+      "duration": 4.76
+    },
+    {
+      "text": "Active Backup for Business. Und das ist",
+      "start": 649.279,
+      "duration": 4.481
+    },
+    {
+      "text": "ja meine Software, die die Backups von",
+      "start": 651.48,
+      "duration": 4.72
+    },
+    {
+      "text": "den Systemen her pullt und eben nicht",
+      "start": 653.76,
+      "duration": 5.759
+    },
+    {
+      "text": "auf die Systeme schreibt auf das Nass.",
+      "start": 656.2,
+      "duration": 5.639
+    },
+    {
+      "text": "Das fehlt mir tatsächlich noch. Da darf",
+      "start": 659.519,
+      "duration": 4.681
+    },
+    {
+      "text": "Yugin ebenfalls noch nachbessern oder du",
+      "start": 661.839,
+      "duration": 3.481
+    },
+    {
+      "text": "weißt dazu vielleicht noch eine",
+      "start": 664.2,
+      "duration": 3.16
+    },
+    {
+      "text": "Alternative. Um eine Alternative bin ich",
+      "start": 665.32,
+      "duration": 3.88
+    },
+    {
+      "text": "da sehr sehr dankbar, denn ich möchte",
+      "start": 667.36,
+      "duration": 4.159
+    },
+    {
+      "text": "das Ganze ja gerne wieder haben, dass",
+      "start": 669.2,
+      "duration": 4.28
+    },
+    {
+      "text": "das Nass eben dafür verantwortlich ist,",
+      "start": 671.519,
+      "duration": 3.56
+    },
+    {
+      "text": "die Backups eben auch einzusammeln und",
+      "start": 673.48,
+      "duration": 3.08
+    },
+    {
+      "text": "zu versionieren. Aber auch von der",
+      "start": 675.079,
+      "duration": 3.88
+    },
+    {
+      "text": "Grundsätzlichkeit, das UGOS ist",
+      "start": 676.56,
+      "duration": 5.8
+    },
+    {
+      "text": "tatsächlich ja recht neu. Natürlich ist",
+      "start": 678.959,
+      "duration": 5.841
+    },
+    {
+      "text": "Green, was das Nassegment angibt, noch",
+      "start": 682.36,
+      "duration": 4.64
+    },
+    {
+      "text": "neu am Markt. Das stellt man auch",
+      "start": 684.8,
+      "duration": 3.76
+    },
+    {
+      "text": "definitiv fest. Allerdings muss man da",
+      "start": 687.0,
+      "duration": 3.56
+    },
+    {
+      "text": "auch fair den Vergleich ziehen. Sonology",
+      "start": 688.56,
+      "duration": 4.68
+    },
+    {
+      "text": "ist da als reiner Nasshersteller und was",
+      "start": 690.56,
+      "duration": 4.32
+    },
+    {
+      "text": "er mit ihrer jahrelangen Erfahrung",
+      "start": 693.24,
+      "duration": 3.279
+    },
+    {
+      "text": "natürlich am Markt platziert. Da",
+      "start": 694.88,
+      "duration": 3.6
+    },
+    {
+      "text": "tatsächlich mit einem ausgereiferen",
+      "start": 696.519,
+      "duration": 3.76
+    },
+    {
+      "text": "System unterwegs, was natürlich die",
+      "start": 698.48,
+      "duration": 4.0
+    },
+    {
+      "text": "Grundfunktion anbelangt, ist UGUS",
+      "start": 700.279,
+      "duration": 4.961
+    },
+    {
+      "text": "tatsächlich bislang keinem Wunsch offen.",
+      "start": 702.48,
+      "duration": 4.159
+    },
+    {
+      "text": "Ich kann Time Machine Backups machen,",
+      "start": 705.24,
+      "duration": 3.92
+    },
+    {
+      "text": "ich kann meine NFS Freigaben machen, ich",
+      "start": 706.639,
+      "duration": 4.721
+    },
+    {
+      "text": "kann meine SMB Freigaben machen. Also",
+      "start": 709.16,
+      "duration": 4.56
+    },
+    {
+      "text": "all das, was ein Nass an Dateisystem",
+      "start": 711.36,
+      "duration": 5.279
+    },
+    {
+      "text": "oder Dateidiensten anbietet, das bietet",
+      "start": 713.72,
+      "duration": 6.679
+    },
+    {
+      "text": "dir UJS. Du hast Möglichkeiten weitere",
+      "start": 716.639,
+      "duration": 6.121
+    },
+    {
+      "text": "Applikationen zu installieren. Und was",
+      "start": 720.399,
+      "duration": 3.721
+    },
+    {
+      "text": "Homes dann angeht, gucken wir uns das",
+      "start": 722.76,
+      "duration": 3.0
+    },
+    {
+      "text": "Ganze gleich auch noch mal an, was wir",
+      "start": 724.12,
+      "duration": 3.64
+    },
+    {
+      "text": "aus der Perspektive herausziehen können.",
+      "start": 725.76,
+      "duration": 4.04
+    },
+    {
+      "text": "Sollte dir das Betriebssystem nicht",
+      "start": 727.76,
+      "duration": 4.28
+    },
+    {
+      "text": "gefallen, bietet Ure tatsächlich noch",
+      "start": 729.8,
+      "duration": 4.52
+    },
+    {
+      "text": "eine Möglichkeit, dass du die Hardware",
+      "start": 732.04,
+      "duration": 4.359
+    },
+    {
+      "text": "nutzen kannst. Das heißt, du hast die",
+      "start": 734.32,
+      "duration": 4.84
+    },
+    {
+      "text": "Möglichkeit, die SSD, auf der sich das",
+      "start": 736.399,
+      "duration": 5.281
+    },
+    {
+      "text": "Betriebssystem befindet, rauszuziehen.",
+      "start": 739.16,
+      "duration": 4.2
+    },
+    {
+      "text": "Und das würde ich dir auf jeden Fall auf",
+      "start": 741.68,
+      "duration": 4.24
+    },
+    {
+      "text": "diesem Weg auch empfehlen.",
+      "start": 743.36,
+      "duration": 3.68
+    },
+    {
+      "text": "Du hast dann eine Möglichkeit, eine",
+      "start": 745.92,
+      "duration": 3.56
+    },
+    {
+      "text": "andere SSD einzubauen und kannst diese",
+      "start": 747.04,
+      "duration": 4.84
+    },
+    {
+      "text": "eben dann mit einem eigenen OS versehen,",
+      "start": 749.48,
+      "duration": 6.919
+    },
+    {
+      "text": "sei es Proxmox, sei es Unrate oder zur",
+      "start": 751.88,
+      "duration": 6.04
+    },
+    {
+      "text": "Not auch einen Windows, das was du",
+      "start": 756.399,
+      "duration": 3.44
+    },
+    {
+      "text": "möchtest. Du kannst aus der Hardware das",
+      "start": 757.92,
+      "duration": 5.479
+    },
+    {
+      "text": "machen, ähm was dir gefällt. Das heißt,",
+      "start": 759.839,
+      "duration": 5.44
+    },
+    {
+      "text": "mach es so wie Stefan von Veradrate, der",
+      "start": 763.399,
+      "duration": 4.161
+    },
+    {
+      "text": "z.B. Android Server darauf laufen, wo",
+      "start": 765.279,
+      "duration": 3.68
+    },
+    {
+      "text": "eben auch seine produktive Home",
+      "start": 767.56,
+      "duration": 3.12
+    },
+    {
+      "text": "Assistant Instanz drauf läuft. Du bist",
+      "start": 768.959,
+      "duration": 3.24
+    },
+    {
+      "text": "also mit dieser Hardware deutlich",
+      "start": 770.68,
+      "duration": 4.04
+    },
+    {
+      "text": "flexibler und nicht mehr so an einem",
+      "start": 772.199,
+      "duration": 5.08
+    },
+    {
+      "text": "Betriebssystem des Herstellers gebunden.",
+      "start": 774.72,
+      "duration": 5.04
+    },
+    {
+      "text": "Sollte dir die Hardware irgendwann mehr",
+      "start": 777.279,
+      "duration": 4.92
+    },
+    {
+      "text": "Möglichkeiten geben als die Software, es",
+      "start": 779.76,
+      "duration": 4.639
+    },
+    {
+      "text": "liegt alles in deiner Hand. Und das",
+      "start": 782.199,
+      "duration": 3.32
+    },
+    {
+      "text": "finde ich tatsächlich ein ganz schönen",
+      "start": 784.399,
+      "duration": 3.641
+    },
+    {
+      "text": "Ansatz, denn hier geht. Ich würde sagen,",
+      "start": 785.519,
+      "duration": 3.841
+    },
+    {
+      "text": "wir gucken uns mal genau das an,",
+      "start": 788.04,
+      "duration": 2.84
+    },
+    {
+      "text": "weswegen du wahrscheinlich unter anderem",
+      "start": 789.36,
+      "duration": 2.96
+    },
+    {
+      "text": "hier bist, nämlich das Thema Home",
+      "start": 790.88,
+      "duration": 4.519
+    },
+    {
+      "text": "Assistant und da ganz ganz große Props",
+      "start": 792.32,
+      "duration": 5.44
+    },
+    {
+      "text": "an Green, denn Home Assistant wird out",
+      "start": 795.399,
+      "duration": 5.12
+    },
+    {
+      "text": "of the box direkt in deren App Center",
+      "start": 797.76,
+      "duration": 5.24
+    },
+    {
+      "text": "angeboten, wie du hier siehst. Das Ganze",
+      "start": 800.519,
+      "duration": 4.481
+    },
+    {
+      "text": "wird installiert über die Dockervion.",
+      "start": 803.0,
+      "duration": 3.8
+    },
+    {
+      "text": "Also du erhältst dann die Home Assistant",
+      "start": 805.0,
+      "duration": 5.079
+    },
+    {
+      "text": "Containervion und kommst da tatsächlich",
+      "start": 806.8,
+      "duration": 4.68
+    },
+    {
+      "text": "sehr sehr schnell an dein Ziel für",
+      "start": 810.079,
+      "duration": 4.681
+    },
+    {
+      "text": "Anfänger. Super gute Lösung. Danke Ure.",
+      "start": 811.48,
+      "duration": 4.719
+    },
+    {
+      "text": "Und wir gehen gucken uns mal eben die",
+      "start": 814.76,
+      "duration": 3.199
+    },
+    {
+      "text": "Installation an. Das heißt, wir gehen",
+      "start": 816.199,
+      "duration": 4.76
+    },
+    {
+      "text": "hier auf Home Assistant.",
+      "start": 817.959,
+      "duration": 4.0
+    },
+    {
+      "text": "Da würde ich dir auf jeden Fall",
+      "start": 820.959,
+      "duration": 4.601
+    },
+    {
+      "text": "empfehlen, setzt hier eine NVME SSD",
+      "start": 821.959,
+      "duration": 6.0
+    },
+    {
+      "text": "unten in das Bay ein, sodass du auch",
+      "start": 825.56,
+      "duration": 4.32
+    },
+    {
+      "text": "hier so wie ich einmal auf Volume 3",
+      "start": 827.959,
+      "duration": 3.32
+    },
+    {
+      "text": "installieren kannst. Das jetzt in dem",
+      "start": 829.88,
+      "duration": 5.639
+    },
+    {
+      "text": "Falle meine NVME SSD und direkt im",
+      "start": 831.279,
+      "duration": 5.721
+    },
+    {
+      "text": "Verbund mit Home Assistant wird auch",
+      "start": 835.519,
+      "duration": 4.201
+    },
+    {
+      "text": "Docker installiert. Hier bekommst du",
+      "start": 837.0,
+      "duration": 5.72
+    },
+    {
+      "text": "dann eben auch noch eine Auswahl auf die",
+      "start": 839.72,
+      "duration": 5.2
+    },
+    {
+      "text": "Configpfare. Und hier in dem Fall wähle",
+      "start": 842.72,
+      "duration": 4.039
+    },
+    {
+      "text": "ich jetzt meinen angelegten Dockerordner",
+      "start": 844.92,
+      "duration": 3.8
+    },
+    {
+      "text": "an. Hier wird dann die gante Configd",
+      "start": 846.759,
+      "duration": 4.44
+    },
+    {
+      "text": "Datei einmal gespeichert. Installieren.",
+      "start": 848.72,
+      "duration": 5.16
+    },
+    {
+      "text": "Docker legt los. Homes wartet und wenn",
+      "start": 851.199,
+      "duration": 4.0
+    },
+    {
+      "text": "die beiden Sachen gleich einmal fertig",
+      "start": 853.88,
+      "duration": 2.8
+    },
+    {
+      "text": "sind, dann melde ich mich zurück. So,",
+      "start": 855.199,
+      "duration": 3.681
+    },
+    {
+      "text": "Docker ist installiert und während Home",
+      "start": 856.68,
+      "duration": 3.839
+    },
+    {
+      "text": "Assistent ebenfalls installiert, gucken",
+      "start": 858.88,
+      "duration": 3.24
+    },
+    {
+      "text": "wir uns gerne mal die Dockeroberfläche",
+      "start": 860.519,
+      "duration": 5.44
+    },
+    {
+      "text": "an. Da gelingt es ja nicht häufig, den",
+      "start": 862.12,
+      "duration": 5.88
+    },
+    {
+      "text": "System auch eine nutzerfreundliche",
+      "start": 865.959,
+      "duration": 3.841
+    },
+    {
+      "text": "Oberfläche für Docker herzustellen. Ich",
+      "start": 868.0,
+      "duration": 4.199
+    },
+    {
+      "text": "würde sagen, das scheint aber auch",
+      "start": 869.8,
+      "duration": 5.039
+    },
+    {
+      "text": "wieder sehr sehr ähnlich dem System von",
+      "start": 872.199,
+      "duration": 4.121
+    },
+    {
+      "text": "Zonology auszusehen. Wir haben ja",
+      "start": 874.839,
+      "duration": 4.24
+    },
+    {
+      "text": "mittlerweile den Containermanager",
+      "start": 876.32,
+      "duration": 5.04
+    },
+    {
+      "text": "und hier das sieht auf jeden Fall sehr",
+      "start": 879.079,
+      "duration": 4.601
+    },
+    {
+      "text": "ähnlich aus. Ich finde die Lösungen wie",
+      "start": 881.36,
+      "duration": 5.08
+    },
+    {
+      "text": "Portainer ja z.B. echt unübersichtlich",
+      "start": 883.68,
+      "duration": 5.36
+    },
+    {
+      "text": "für normale Konsumenten. Hier sieht das",
+      "start": 886.44,
+      "duration": 4.8
+    },
+    {
+      "text": "auf jeden Fall ganz gut aus. Du hast",
+      "start": 889.04,
+      "duration": 4.239
+    },
+    {
+      "text": "hier die Images, die du direkt pullen",
+      "start": 891.24,
+      "duration": 5.12
+    },
+    {
+      "text": "kannst und dann als Container erstellen.",
+      "start": 893.279,
+      "duration": 4.48
+    },
+    {
+      "text": "So, Home Assistant ist fertig",
+      "start": 896.36,
+      "duration": 2.599
+    },
+    {
+      "text": "installiert. Das heißt, wir gucken mal",
+      "start": 897.759,
+      "duration": 4.0
+    },
+    {
+      "text": "hier, was wir denn haben. Und hier sehen",
+      "start": 898.959,
+      "duration": 5.081
+    },
+    {
+      "text": "wir auch schon das uns bekannte",
+      "start": 901.759,
+      "duration": 4.241
+    },
+    {
+      "text": "Onboarding. Das heißt, wir gehen jetzt",
+      "start": 904.04,
+      "duration": 3.96
+    },
+    {
+      "text": "einmal hier in unsere Home Assistes sind",
+      "start": 906.0,
+      "duration": 5.639
+    },
+    {
+      "text": "erstellen, vergeben einen Namen und ein",
+      "start": 908.0,
+      "duration": 6.079
+    },
+    {
+      "text": "Passwort",
+      "start": 911.639,
+      "duration": 4.801
+    },
+    {
+      "text": "und schauen mal, dass wir hier in",
+      "start": 914.079,
+      "duration": 4.481
+    },
+    {
+      "text": "Amsterdam zu Hause sind, aber trotzdem",
+      "start": 916.44,
+      "duration": 7.0
+    },
+    {
+      "text": "noch in Deutschland wohnen,",
+      "start": 918.56,
+      "duration": 7.8
+    },
+    {
+      "text": "teilen keine Analytics. Die ersten",
+      "start": 923.44,
+      "duration": 4.44
+    },
+    {
+      "text": "Geräte werden gefunden. Spricht also",
+      "start": 926.36,
+      "duration": 3.919
+    },
+    {
+      "text": "auch schon mal dafür, dass die die",
+      "start": 927.88,
+      "duration": 4.48
+    },
+    {
+      "text": "Bridge Schnittstelle super funktioniert.",
+      "start": 930.279,
+      "duration": 3.961
+    },
+    {
+      "text": "Das heißt, Apple TVs, alles wird per",
+      "start": 932.36,
+      "duration": 5.159
+    },
+    {
+      "text": "MDNS gefunden. Geräte werden gefunden,",
+      "start": 934.24,
+      "duration": 6.24
+    },
+    {
+      "text": "Autodiscoveredt. Funktioniert also alles",
+      "start": 937.519,
+      "duration": 4.68
+    },
+    {
+      "text": "prima und du kannst jetzt hier mit",
+      "start": 940.48,
+      "duration": 3.88
+    },
+    {
+      "text": "deiner ersten Gersuchen mit der",
+      "start": 942.199,
+      "duration": 5.56
+    },
+    {
+      "text": "Dockerlösung von Home Assistant starten.",
+      "start": 944.36,
+      "duration": 5.839
+    },
+    {
+      "text": "Für die etwas fortgeschritten Benutzer",
+      "start": 947.759,
+      "duration": 3.921
+    },
+    {
+      "text": "würde ich sagen, gucken wir uns jetzt",
+      "start": 950.199,
+      "duration": 3.32
+    },
+    {
+      "text": "hier an der Stelle einmal die Home",
+      "start": 951.68,
+      "duration": 4.32
+    },
+    {
+      "text": "Assistant VM an, sprich Home Assistant",
+      "start": 953.519,
+      "duration": 6.12
+    },
+    {
+      "text": "OS in der Vollversion. Um die Nassdaten",
+      "start": 956.0,
+      "duration": 5.72
+    },
+    {
+      "text": "auch in Home Assistant zu verwenden, bin",
+      "start": 959.639,
+      "duration": 4.241
+    },
+    {
+      "text": "ich auf GitHub auf ein Projekt gestoßen.",
+      "start": 961.72,
+      "duration": 4.44
+    },
+    {
+      "text": "Das arbeitet nicht mit Hacks, sondern",
+      "start": 963.88,
+      "duration": 5.36
+    },
+    {
+      "text": "mit Packages und den Restsensoren. Das",
+      "start": 966.16,
+      "duration": 5.52
+    },
+    {
+      "text": "heißt, ihr habt hier dieses Projekt, das",
+      "start": 969.24,
+      "duration": 6.68
+    },
+    {
+      "text": "ist von Tom Bombardal",
+      "start": 971.68,
+      "duration": 7.599
+    },
+    {
+      "text": "und hier lassen sich quasi die Sensoren",
+      "start": 975.92,
+      "duration": 5.919
+    },
+    {
+      "text": "ansteuern über die Rest API und die",
+      "start": 979.279,
+      "duration": 4.92
+    },
+    {
+      "text": "Closed Source API von Green. Das heißt,",
+      "start": 981.839,
+      "duration": 5.24
+    },
+    {
+      "text": "ihr emuliert quasi den Appzugriff und",
+      "start": 984.199,
+      "duration": 5.44
+    },
+    {
+      "text": "habt dann hierüber die Möglichkeit, ähm",
+      "start": 987.079,
+      "duration": 4.721
+    },
+    {
+      "text": "euch über den Browser einmal anzumelden.",
+      "start": 989.639,
+      "duration": 6.481
+    },
+    {
+      "text": "Ihr holt den API Token aus der Web",
+      "start": 991.8,
+      "duration": 6.32
+    },
+    {
+      "text": "Session und das funktioniert tatsächlich",
+      "start": 996.12,
+      "duration": 4.24
+    },
+    {
+      "text": "sehr zuverlässig. Setzt da tatsächlich",
+      "start": 998.12,
+      "duration": 4.12
+    },
+    {
+      "text": "den Haken für ich möchte gerne",
+      "start": 1000.36,
+      "duration": 4.44
+    },
+    {
+      "text": "angemeldet bleiben, damit der Session",
+      "start": 1002.24,
+      "duration": 5.279
+    },
+    {
+      "text": "Key auch nicht abläuft. Darüber bin ich",
+      "start": 1004.8,
+      "duration": 4.599
+    },
+    {
+      "text": "tatsächlich reingefallen und hat er",
+      "start": 1007.519,
+      "duration": 3.481
+    },
+    {
+      "text": "nicht funktioniert. Das ist relativ",
+      "start": 1009.399,
+      "duration": 4.68
+    },
+    {
+      "text": "wichtig. Und dann legt ihr los und fügt",
+      "start": 1011.0,
+      "duration": 6.24
+    },
+    {
+      "text": "quasi die Packages einmal ein. Über die",
+      "start": 1014.079,
+      "duration": 6.041
+    },
+    {
+      "text": "Input Text Objekte könnt ihr dann dann",
+      "start": 1017.24,
+      "duration": 5.599
+    },
+    {
+      "text": "das nass konfigurieren und dann könnt",
+      "start": 1020.12,
+      "duration": 5.28
+    },
+    {
+      "text": "ihr nach und nach quasi über die",
+      "start": 1022.839,
+      "duration": 4.36
+    },
+    {
+      "text": "Packages hier einmal das Ganze",
+      "start": 1025.4,
+      "duration": 4.519
+    },
+    {
+      "text": "konfigurieren und hinzufügen. Ihr",
+      "start": 1027.199,
+      "duration": 4.72
+    },
+    {
+      "text": "bekommt dann Rest Sensoren und einige",
+      "start": 1029.919,
+      "duration": 3.721
+    },
+    {
+      "text": "Template Sensoren und schlussendlich",
+      "start": 1031.919,
+      "duration": 4.601
+    },
+    {
+      "text": "sieht das Ganze dann so aus. Ihr bekommt",
+      "start": 1033.64,
+      "duration": 5.6
+    },
+    {
+      "text": "die CPUast, ihr bekommt den Schlafstatus",
+      "start": 1036.52,
+      "duration": 5.72
+    },
+    {
+      "text": "der Discs, die gerade da sind,",
+      "start": 1039.24,
+      "duration": 5.199
+    },
+    {
+      "text": "Temperatursensoren, also alles das, was",
+      "start": 1042.24,
+      "duration": 5.28
+    },
+    {
+      "text": "das nach so liefert, wie die Drehzahl",
+      "start": 1044.439,
+      "duration": 4.561
+    },
+    {
+      "text": "vom Lüfter z.B. auch noch ist",
+      "start": 1047.52,
+      "duration": 3.44
+    },
+    {
+      "text": "tatsächlich sehr nett geworden und der",
+      "start": 1049.0,
+      "duration": 3.88
+    },
+    {
+      "text": "Entwickler hat auch kommentiert, dass",
+      "start": 1050.96,
+      "duration": 3.44
+    },
+    {
+      "text": "eine Hexintegration für ihn tatsächlich",
+      "start": 1052.88,
+      "duration": 3.52
+    },
+    {
+      "text": "nicht zum Einsatz kommt, denn er macht",
+      "start": 1054.4,
+      "duration": 3.72
+    },
+    {
+      "text": "das in seiner Freizeit und den Overhead",
+      "start": 1056.4,
+      "duration": 3.44
+    },
+    {
+      "text": "einer Hexintegration, den möchte er",
+      "start": 1058.12,
+      "duration": 3.559
+    },
+    {
+      "text": "nicht auf sich nehmen. Wir gucken uns",
+      "start": 1059.84,
+      "duration": 4.68
+    },
+    {
+      "text": "einmal an, wie wir das Ganze denn per VM",
+      "start": 1061.679,
+      "duration": 4.24
+    },
+    {
+      "text": "installieren, denn dadurch kannst du",
+      "start": 1064.52,
+      "duration": 3.76
+    },
+    {
+      "text": "halt eben das vollumfängliche Home",
+      "start": 1065.919,
+      "duration": 4.401
+    },
+    {
+      "text": "Assistant installieren, also Home System",
+      "start": 1068.28,
+      "duration": 5.6
+    },
+    {
+      "text": "US samt Addons und bis damit dann noch",
+      "start": 1070.32,
+      "duration": 5.04
+    },
+    {
+      "text": "mal ein bisschen flexibler und breiter",
+      "start": 1073.88,
+      "duration": 3.679
+    },
+    {
+      "text": "aufgestellt. Bevor wir die VM",
+      "start": 1075.36,
+      "duration": 3.52
+    },
+    {
+      "text": "installieren können, müssen wir uns",
+      "start": 1077.559,
+      "duration": 2.881
+    },
+    {
+      "text": "natürlich erstmal einen Image",
+      "start": 1078.88,
+      "duration": 3.96
+    },
+    {
+      "text": "herunterladen. Das Ganze laden wir als",
+      "start": 1080.44,
+      "duration": 4.76
+    },
+    {
+      "text": "VDI Datei runter. Ist erstmal eine",
+      "start": 1082.84,
+      "duration": 4.48
+    },
+    {
+      "text": "Vorlage für Virtual Box, macht aber",
+      "start": 1085.2,
+      "duration": 4.0
+    },
+    {
+      "text": "nichts. Kann man trotzdem verwenden.",
+      "start": 1087.32,
+      "duration": 4.44
+    },
+    {
+      "text": "Laden wir also herunter und laden die",
+      "start": 1089.2,
+      "duration": 3.959
+    },
+    {
+      "text": "auch gleich, nachdem wir sie hier",
+      "start": 1091.76,
+      "duration": 2.96
+    },
+    {
+      "text": "runtergeladen haben, einmal aufs Nass",
+      "start": 1093.159,
+      "duration": 3.241
+    },
+    {
+      "text": "hoch und können die dann gleich auch",
+      "start": 1094.72,
+      "duration": 4.72
+    },
+    {
+      "text": "verwenden. Hier schon mal die Appcenter",
+      "start": 1096.4,
+      "duration": 4.6
+    },
+    {
+      "text": "Integration an. Hier brauchen wir das",
+      "start": 1099.44,
+      "duration": 4.08
+    },
+    {
+      "text": "virtuelle Maschinen",
+      "start": 1101.0,
+      "duration": 4.52
+    },
+    {
+      "text": "Plugin. Das haben wir. Das heißt, wir",
+      "start": 1103.52,
+      "duration": 3.56
+    },
+    {
+      "text": "öffnen das Ganze mal und jetzt haben wir",
+      "start": 1105.52,
+      "duration": 3.519
+    },
+    {
+      "text": "wieder die Flexibilität, die wir gesehen",
+      "start": 1107.08,
+      "duration": 3.479
+    },
+    {
+      "text": "haben. Können uns jetzt noch mal",
+      "start": 1109.039,
+      "duration": 3.441
+    },
+    {
+      "text": "entscheiden, wo sollen denn tatsächlich",
+      "start": 1110.559,
+      "duration": 4.881
+    },
+    {
+      "text": "die Daten hin der VM und das würde ich",
+      "start": 1112.48,
+      "duration": 6.439
+    },
+    {
+      "text": "jetzt wieder auf die NVME SSD legen. So,",
+      "start": 1115.44,
+      "duration": 5.4
+    },
+    {
+      "text": "das heißt, wir gehen uns mal in die",
+      "start": 1118.919,
+      "duration": 4.041
+    },
+    {
+      "text": "Konfiguration einer VM. Das heißt, wir",
+      "start": 1120.84,
+      "duration": 5.28
+    },
+    {
+      "text": "gehen hier in importieren und von",
+      "start": 1122.96,
+      "duration": 6.199
+    },
+    {
+      "text": "Datenträger importieren und gehen jetzt",
+      "start": 1126.12,
+      "duration": 5.08
+    },
+    {
+      "text": "hier einmal in Image Datei manuell",
+      "start": 1129.159,
+      "duration": 4.88
+    },
+    {
+      "text": "hochladen. Die liegt hier in diesem",
+      "start": 1131.2,
+      "duration": 6.839
+    },
+    {
+      "text": "Ordner. und haben hier die VDI Datei.",
+      "start": 1134.039,
+      "duration": 6.721
+    },
+    {
+      "text": "Das ganze nennen wir dann noch als AOS,",
+      "start": 1138.039,
+      "duration": 3.961
+    },
+    {
+      "text": "damit wir da immer wieder drauf",
+      "start": 1140.76,
+      "duration": 3.039
+    },
+    {
+      "text": "zugreifen können. Das Ganze wird jetzt",
+      "start": 1142.0,
+      "duration": 4.08
+    },
+    {
+      "text": "einmal konvertiert, damit wir das immer",
+      "start": 1143.799,
+      "duration": 4.801
+    },
+    {
+      "text": "wieder für die Benutzung hier verwenden",
+      "start": 1146.08,
+      "duration": 5.68
+    },
+    {
+      "text": "können. Haben jetzt hier das Hos, können",
+      "start": 1148.6,
+      "duration": 6.199
+    },
+    {
+      "text": "das auswählen, wollen wieder auf meine",
+      "start": 1151.76,
+      "duration": 6.6
+    },
+    {
+      "text": "NVME SSD auf das Volume 3 installieren",
+      "start": 1154.799,
+      "duration": 4.921
+    },
+    {
+      "text": "und können jetzt hier sagen, wir haben",
+      "start": 1158.36,
+      "duration": 4.48
+    },
+    {
+      "text": "ja einen Linux, das wir vorfinden.",
+      "start": 1159.72,
+      "duration": 5.76
+    },
+    {
+      "text": "gehen jetzt einmal hier noch in die",
+      "start": 1162.84,
+      "duration": 5.28
+    },
+    {
+      "text": "Festplatte, die steht auf 32 GB. Das ist",
+      "start": 1165.48,
+      "duration": 5.679
+    },
+    {
+      "text": "jetzt jetzt durch die Image Datei quasi",
+      "start": 1168.12,
+      "duration": 5.24
+    },
+    {
+      "text": "vorausgewählt drin. Wir gucken hier,",
+      "start": 1171.159,
+      "duration": 5.161
+    },
+    {
+      "text": "dass wir einen Bridged Device nehmen.",
+      "start": 1173.36,
+      "duration": 4.199
+    },
+    {
+      "text": "Das heißt, wir haben jetzt hier gleich",
+      "start": 1176.32,
+      "duration": 5.16
+    },
+    {
+      "text": "eine IP-Adresse für diese VM, die",
+      "start": 1177.559,
+      "duration": 6.12
+    },
+    {
+      "text": "tatsächlich in deinem Netzwerk liegt.",
+      "start": 1181.48,
+      "duration": 3.76
+    },
+    {
+      "text": "Dann gucken wir noch mal kurz in das",
+      "start": 1183.679,
+      "duration": 4.36
+    },
+    {
+      "text": "erweiterte. Wir konfigurieren uns mal",
+      "start": 1185.24,
+      "duration": 7.04
+    },
+    {
+      "text": "einen USB 2.0 ähm Controller hinzu. Hat",
+      "start": 1188.039,
+      "duration": 6.12
+    },
+    {
+      "text": "den Hintergrund, dass USB3 Geräte",
+      "start": 1192.28,
+      "duration": 4.72
+    },
+    {
+      "text": "tatsächlich beim weiterreichen von",
+      "start": 1194.159,
+      "duration": 4.76
+    },
+    {
+      "text": "Hardware immer mal wieder Probleme mit",
+      "start": 1197.0,
+      "duration": 4.28
+    },
+    {
+      "text": "sich bringen. Ähm das heißt, hier würde",
+      "start": 1198.919,
+      "duration": 5.12
+    },
+    {
+      "text": "ich den USB2 Controller nehmen. We wir",
+      "start": 1201.28,
+      "duration": 3.96
+    },
+    {
+      "text": "es gerade vergessen haben, passen wir",
+      "start": 1204.039,
+      "duration": 3.401
+    },
+    {
+      "text": "das noch mal kurz an. Über die",
+      "start": 1205.24,
+      "duration": 4.08
+    },
+    {
+      "text": "Einstellungen muss natürlich noch",
+      "start": 1207.44,
+      "duration": 5.2
+    },
+    {
+      "text": "festgelegt werden, dass wir hier kein",
+      "start": 1209.32,
+      "duration": 5.88
+    },
+    {
+      "text": "BIOS haben, sondern ein UEFI, damit das",
+      "start": 1212.64,
+      "duration": 3.84
+    },
+    {
+      "text": "Ganze auch startet. Sonst kannen wir",
+      "start": 1215.2,
+      "duration": 2.599
+    },
+    {
+      "text": "nämlich nicht sehen. Versuchen wir noch",
+      "start": 1216.48,
+      "duration": 3.84
+    },
+    {
+      "text": "mal und dann sollte das Ganze auch schon",
+      "start": 1217.799,
+      "duration": 4.281
+    },
+    {
+      "text": "deutlich besser aussehen. Und hier sehen",
+      "start": 1220.32,
+      "duration": 4.719
+    },
+    {
+      "text": "wir es. Hos ist gestartet, hat die",
+      "start": 1222.08,
+      "duration": 5.24
+    },
+    {
+      "text": "IP-Adresse 101137",
+      "start": 1225.039,
+      "duration": 5.081
+    },
+    {
+      "text": "in meinem Fall bekommen. Über die URL",
+      "start": 1227.32,
+      "duration": 4.08
+    },
+    {
+      "text": "kommen wir jetzt gerade nicht dran, weil",
+      "start": 1230.12,
+      "duration": 2.559
+    },
+    {
+      "text": "wir hier im Netz auch noch ein",
+      "start": 1231.4,
+      "duration": 3.56
+    },
+    {
+      "text": "Produktivsystem haben. Aber wie wir hier",
+      "start": 1232.679,
+      "duration": 5.24
+    },
+    {
+      "text": "sehen, haben wir unter der 37 auch",
+      "start": 1234.96,
+      "duration": 5.8
+    },
+    {
+      "text": "wieder unser Onboarding, was er jetzt",
+      "start": 1237.919,
+      "duration": 4.601
+    },
+    {
+      "text": "gerade noch mal vorbereitet. Auch hier",
+      "start": 1240.76,
+      "duration": 3.399
+    },
+    {
+      "text": "sind wir beim Onboarding angekommen. Das",
+      "start": 1242.52,
+      "duration": 3.0
+    },
+    {
+      "text": "heißt, wir klicken hier auf mein",
+      "start": 1244.159,
+      "duration": 2.88
+    },
+    {
+      "text": "Smartome erstellen. Es scheint eine",
+      "start": 1245.52,
+      "duration": 3.96
+    },
+    {
+      "text": "neuere Version zu sein. Wir finden",
+      "start": 1247.039,
+      "duration": 4.601
+    },
+    {
+      "text": "Wiedergeräte im Netz. Jetzt der",
+      "start": 1249.48,
+      "duration": 4.0
+    },
+    {
+      "text": "markanteste Unterschied ist eben",
+      "start": 1251.64,
+      "duration": 4.72
+    },
+    {
+      "text": "zwischen den beiden Varianten. Das hier",
+      "start": 1253.48,
+      "duration": 6.4
+    },
+    {
+      "text": "ist Docker, das hier ist Homes und S und",
+      "start": 1256.36,
+      "duration": 6.0
+    },
+    {
+      "text": "wie du siehst ist der Punkt hier Add-ons",
+      "start": 1259.88,
+      "duration": 5.08
+    },
+    {
+      "text": "einfach nicht verfügbar bei der Docker",
+      "start": 1262.36,
+      "duration": 4.08
+    },
+    {
+      "text": "Variante. Da musst du dich eben um",
+      "start": 1264.96,
+      "duration": 3.24
+    },
+    {
+      "text": "solche Container selber kümmern. Aber",
+      "start": 1266.44,
+      "duration": 4.119
+    },
+    {
+      "text": "wenn du jetzt die Home Assistant VM",
+      "start": 1268.2,
+      "duration": 4.92
+    },
+    {
+      "text": "startest, kannst du hier Addons aufrufen",
+      "start": 1270.559,
+      "duration": 4.201
+    },
+    {
+      "text": "und bist dann auch direkt im Addon",
+      "start": 1273.12,
+      "duration": 3.559
+    },
+    {
+      "text": "Store. Hast solche Dinge wie den",
+      "start": 1274.76,
+      "duration": 4.159
+    },
+    {
+      "text": "Metaver, den du verwenden kannst. Hier",
+      "start": 1276.679,
+      "duration": 3.961
+    },
+    {
+      "text": "bist du viel viel flexibler. Kleiner",
+      "start": 1278.919,
+      "duration": 4.64
+    },
+    {
+      "text": "Tipp noch, wenn du mit ESP Home dann",
+      "start": 1280.64,
+      "duration": 4.919
+    },
+    {
+      "text": "experimentieren möchtest, dann schraub",
+      "start": 1283.559,
+      "duration": 3.681
+    },
+    {
+      "text": "am besten ein bisschen die Kerne in die",
+      "start": 1285.559,
+      "duration": 4.521
+    },
+    {
+      "text": "Höhe, denn das Compilen der Firmware,",
+      "start": 1287.24,
+      "duration": 4.48
+    },
+    {
+      "text": "das kann schon sehr sehr Hardware",
+      "start": 1290.08,
+      "duration": 4.32
+    },
+    {
+      "text": "hungrig sein, bringt aber das Ureas",
+      "start": 1291.72,
+      "duration": 4.4
+    },
+    {
+      "text": "natürlich mit sich. Wir haben da auf",
+      "start": 1294.4,
+      "duration": 4.04
+    },
+    {
+      "text": "jeden Fall genug Kerne und Ressourcen.",
+      "start": 1296.12,
+      "duration": 4.52
+    },
+    {
+      "text": "Schraub aber an deiner VM Konfiguration",
+      "start": 1298.44,
+      "duration": 3.56
+    },
+    {
+      "text": "vielleicht noch mal etwas die Daten",
+      "start": 1300.64,
+      "duration": 3.8
+    },
+    {
+      "text": "hoch. Das waren die beiden Wege, Home",
+      "start": 1302.0,
+      "duration": 4.36
+    },
+    {
+      "text": "Assistant auf dem Green NS zu",
+      "start": 1304.44,
+      "duration": 3.88
+    },
+    {
+      "text": "installieren. Ich würde dir tatsächlich",
+      "start": 1306.36,
+      "duration": 4.4
+    },
+    {
+      "text": "dazu raten, nimm lieber die VM, denn da",
+      "start": 1308.32,
+      "duration": 3.88
+    },
+    {
+      "text": "erreichst du einfach den vollen",
+      "start": 1310.76,
+      "duration": 4.279
+    },
+    {
+      "text": "Funktionsumfang von Home Assistant. Die",
+      "start": 1312.2,
+      "duration": 4.56
+    },
+    {
+      "text": "Docker Variante hat halt immer wieder",
+      "start": 1315.039,
+      "duration": 4.12
+    },
+    {
+      "text": "Stolpersteine und mit den",
+      "start": 1316.76,
+      "duration": 4.36
+    },
+    {
+      "text": "Funktionsfähigkeit der Add-ons, also",
+      "start": 1319.159,
+      "duration": 4.0
+    },
+    {
+      "text": "spricht die eigenen Docker Container für",
+      "start": 1321.12,
+      "duration": 4.159
+    },
+    {
+      "text": "Home Assistant optimiert, hast du dann",
+      "start": 1323.159,
+      "duration": 4.041
+    },
+    {
+      "text": "direkt in Home Assistant integriert.",
+      "start": 1325.279,
+      "duration": 4.721
+    },
+    {
+      "text": "funktioniert für mich nahtloser von mir",
+      "start": 1327.2,
+      "duration": 4.479
+    },
+    {
+      "text": "die Empfehlung, ich wollte es nur mal",
+      "start": 1330.0,
+      "duration": 4.6
+    },
+    {
+      "text": "gezeigt haben, weil es eben nativ von",
+      "start": 1331.679,
+      "duration": 5.0
+    },
+    {
+      "text": "unterstützt wird ähm auf die Docker",
+      "start": 1334.6,
+      "duration": 5.079
+    },
+    {
+      "text": "Variante, aber nutz am besten die VM. Du",
+      "start": 1336.679,
+      "duration": 4.48
+    },
+    {
+      "text": "hast gesehen, der Weg dorthin ist",
+      "start": 1339.679,
+      "duration": 3.6
+    },
+    {
+      "text": "ebenfalls nicht schwer. Lass dir da auf",
+      "start": 1341.159,
+      "duration": 3.561
+    },
+    {
+      "text": "jeden Fall die Angst nehmen und du",
+      "start": 1343.279,
+      "duration": 4.361
+    },
+    {
+      "text": "kommst zu deinem Ziel Home Assistant auf",
+      "start": 1344.72,
+      "duration": 5.839
+    },
+    {
+      "text": "so einem Nass einmal auszuspielen. Ein",
+      "start": 1347.64,
+      "duration": 4.36
+    },
+    {
+      "text": "Feature, was vielleicht jetzt nicht in",
+      "start": 1350.559,
+      "duration": 3.681
+    },
+    {
+      "text": "Richtung Smartom interessant ist,",
+      "start": 1352.0,
+      "duration": 4.919
+    },
+    {
+      "text": "allerdings im Nasskontext schon ganz",
+      "start": 1354.24,
+      "duration": 5.28
+    },
+    {
+      "text": "interessant ist, sind die KI Modelle,",
+      "start": 1356.919,
+      "duration": 5.321
+    },
+    {
+      "text": "die die Fotosapp z.B. mit sich bringt",
+      "start": 1359.52,
+      "duration": 4.56
+    },
+    {
+      "text": "und da werde ich jetzt zumindest",
+      "start": 1362.24,
+      "duration": 4.4
+    },
+    {
+      "text": "perspektivisch, vermute ich, ein",
+      "start": 1364.08,
+      "duration": 5.44
+    },
+    {
+      "text": "bisschen besser meine Assets finden, die",
+      "start": 1366.64,
+      "duration": 5.0
+    },
+    {
+      "text": "ich für meinen Content benötige. Ich",
+      "start": 1369.52,
+      "duration": 3.88
+    },
+    {
+      "text": "habe jetzt hier mal ein paar generische",
+      "start": 1371.64,
+      "duration": 4.399
+    },
+    {
+      "text": "Fotos oder hier unseren Community Day in",
+      "start": 1373.4,
+      "duration": 6.159
+    },
+    {
+      "text": "Köln mal hinzugefügt und plane jetzt",
+      "start": 1376.039,
+      "duration": 6.64
+    },
+    {
+      "text": "damit quasi einmal gewisse Objekte immer",
+      "start": 1379.559,
+      "duration": 4.801
+    },
+    {
+      "text": "mal wieder zu erkennen und das auch",
+      "start": 1382.679,
+      "duration": 3.24
+    },
+    {
+      "text": "anzutrainieren. Ich habe das gerade mal",
+      "start": 1384.36,
+      "duration": 4.36
+    },
+    {
+      "text": "gemacht und zwar habe ich hier in den",
+      "start": 1385.919,
+      "duration": 6.76
+    },
+    {
+      "text": "Benutzerde Lernen Zugriff mal ein neues",
+      "start": 1388.72,
+      "duration": 6.4
+    },
+    {
+      "text": "Modell trainiert und das habe ich",
+      "start": 1392.679,
+      "duration": 4.761
+    },
+    {
+      "text": "antrainiert auf unsere Wohnzimmeröbel.",
+      "start": 1395.12,
+      "duration": 4.0
+    },
+    {
+      "text": "Das heißt, all das, wo unsere",
+      "start": 1397.44,
+      "duration": 3.68
+    },
+    {
+      "text": "Wohnzimmeröbel drin gefunden werden und",
+      "start": 1399.12,
+      "duration": 3.919
+    },
+    {
+      "text": "ich das anlernen kann, z.B. jetzt auch,",
+      "start": 1401.12,
+      "duration": 3.28
+    },
+    {
+      "text": "wenn ich jetzt irgendwelches Material",
+      "start": 1403.039,
+      "duration": 3.481
+    },
+    {
+      "text": "von dem Homepod oder so benötige, könnte",
+      "start": 1404.4,
+      "duration": 3.72
+    },
+    {
+      "text": "ich jetzt hier hingehen und quasi mit",
+      "start": 1406.52,
+      "duration": 4.08
+    },
+    {
+      "text": "Benutzerdefinierten Lernen immer wieder",
+      "start": 1408.12,
+      "duration": 4.679
+    },
+    {
+      "text": "die gleichen Objekte finden. Finde ich",
+      "start": 1410.6,
+      "duration": 4.48
+    },
+    {
+      "text": "ganz spannend. Das gleiche gilt dann",
+      "start": 1412.799,
+      "duration": 4.961
+    },
+    {
+      "text": "auch für von Haus aus unterstützte KI",
+      "start": 1415.08,
+      "duration": 5.16
+    },
+    {
+      "text": "Modelle. Die zeige ich dir mal kurz. Du",
+      "start": 1417.76,
+      "duration": 5.44
+    },
+    {
+      "text": "musst verstehen, meine privaten Videos,",
+      "start": 1420.24,
+      "duration": 4.48
+    },
+    {
+      "text": "mit denen der Algorithmus natürlich",
+      "start": 1423.2,
+      "duration": 3.839
+    },
+    {
+      "text": "deutlich besser handhaben könnte, habe",
+      "start": 1424.72,
+      "duration": 3.439
+    },
+    {
+      "text": "ich jetzt hier für YouTube nicht",
+      "start": 1427.039,
+      "duration": 3.0
+    },
+    {
+      "text": "hochgeladen. Das sind jetzt alles",
+      "start": 1428.159,
+      "duration": 4.281
+    },
+    {
+      "text": "öffentliche Fotos mehr oder weniger, die",
+      "start": 1430.039,
+      "duration": 4.0
+    },
+    {
+      "text": "ich euch zur Verfügung stelle, damit wir",
+      "start": 1432.44,
+      "duration": 3.04
+    },
+    {
+      "text": "hier mal ein bisschen näher rangucken",
+      "start": 1434.039,
+      "duration": 5.321
+    },
+    {
+      "text": "können. Alles andere hal ich fern aus",
+      "start": 1435.48,
+      "duration": 5.439
+    },
+    {
+      "text": "dem Internet.",
+      "start": 1439.36,
+      "duration": 2.52
+    },
+    {
+      "text": "Es gibt nämlich verschiedene",
+      "start": 1440.919,
+      "duration": 2.801
+    },
+    {
+      "text": "intelligente Modelle, die dir dann",
+      "start": 1441.88,
+      "duration": 4.399
+    },
+    {
+      "text": "helfen, entweder Alben zu erstellen oder",
+      "start": 1443.72,
+      "duration": 6.04
+    },
+    {
+      "text": "wie du es aus der Apple Fotos Mediathek",
+      "start": 1446.279,
+      "duration": 5.561
+    },
+    {
+      "text": "z.B. kennst, die Personen automatisch zu",
+      "start": 1449.76,
+      "duration": 3.919
+    },
+    {
+      "text": "identifizieren. Also, es gibt",
+      "start": 1451.84,
+      "duration": 2.8
+    },
+    {
+      "text": "verschiedene Modelle. Ich habe jetzt",
+      "start": 1453.679,
+      "duration": 2.401
+    },
+    {
+      "text": "einfach mal alle aktiviert, ist die",
+      "start": 1454.64,
+      "duration": 3.76
+    },
+    {
+      "text": "Personenerkennung, die Texterkennung,",
+      "start": 1456.08,
+      "duration": 4.52
+    },
+    {
+      "text": "das Erkennen von doppelten Bildern, die",
+      "start": 1458.4,
+      "duration": 4.08
+    },
+    {
+      "text": "Szenen und Objekterkennung, die",
+      "start": 1460.6,
+      "duration": 3.64
+    },
+    {
+      "text": "Haustiererkennung, die bei uns auch zum",
+      "start": 1462.48,
+      "duration": 4.16
+    },
+    {
+      "text": "Tragen kommt, automatische Erkennen von",
+      "start": 1464.24,
+      "duration": 4.88
+    },
+    {
+      "text": "potenziellen sensiblen Inhalten habe ich",
+      "start": 1466.64,
+      "duration": 4.759
+    },
+    {
+      "text": "mal aktiviert. Ich hoffe, wir haben",
+      "start": 1469.12,
+      "duration": 5.96
+    },
+    {
+      "text": "davon wenig Fotos in unserer Bücherei.",
+      "start": 1471.399,
+      "duration": 5.481
+    },
+    {
+      "text": "Die Bildererkennung und die",
+      "start": 1475.08,
+      "duration": 4.12
+    },
+    {
+      "text": "Modellausbildungspakete.",
+      "start": 1476.88,
+      "duration": 4.279
+    },
+    {
+      "text": "Wir gucken mal, was wir jetzt hier",
+      "start": 1479.2,
+      "duration": 3.599
+    },
+    {
+      "text": "draußen noch so schließen können. Ich",
+      "start": 1481.159,
+      "duration": 3.041
+    },
+    {
+      "text": "habe gesehen, hat zumindest schon mal",
+      "start": 1482.799,
+      "duration": 4.041
+    },
+    {
+      "text": "ein paar Personen erkannt. Die haben wir",
+      "start": 1484.2,
+      "duration": 6.8
+    },
+    {
+      "text": "hier, dass der Matthias auf 11 Bildern",
+      "start": 1486.84,
+      "duration": 8.0
+    },
+    {
+      "text": "oder der Daniel an unserem gemeinsamen",
+      "start": 1491.0,
+      "duration": 7.399
+    },
+    {
+      "text": "Golfaustritt um bei unserem gemeinsamen",
+      "start": 1494.84,
+      "duration": 5.959
+    },
+    {
+      "text": "Golfausflug, bei einem Screenshot, den",
+      "start": 1498.399,
+      "duration": 4.721
+    },
+    {
+      "text": "ich angefertigt habe für ein Video und",
+      "start": 1500.799,
+      "duration": 4.681
+    },
+    {
+      "text": "hier tatsächlich auch wieder in Köln.",
+      "start": 1503.12,
+      "duration": 5.52
+    },
+    {
+      "text": "ähm finde ich ganz spannend, dass wir",
+      "start": 1505.48,
+      "duration": 5.04
+    },
+    {
+      "text": "das jetzt hier so sehen können und dass",
+      "start": 1508.64,
+      "duration": 3.44
+    },
+    {
+      "text": "er auch die Adresse direkt aus den",
+      "start": 1510.52,
+      "duration": 4.84
+    },
+    {
+      "text": "Metadaten raus liest. Wirklich wirklich",
+      "start": 1512.08,
+      "duration": 7.56
+    },
+    {
+      "text": "interessant und vermutlich auch ähm gut",
+      "start": 1515.36,
+      "duration": 6.12
+    },
+    {
+      "text": "zu gebrauchen. Alleine schon wieder da",
+      "start": 1519.64,
+      "duration": 4.72
+    },
+    {
+      "text": "der Mechanismus, das Ding läuft gerade",
+      "start": 1521.48,
+      "duration": 5.439
+    },
+    {
+      "text": "lokal. Das sind Modelle, die habe ich",
+      "start": 1524.36,
+      "duration": 4.28
+    },
+    {
+      "text": "jetzt einmalig heruntergeladen, die",
+      "start": 1526.919,
+      "duration": 3.441
+    },
+    {
+      "text": "werden wahrscheinlich Updates erfahren,",
+      "start": 1528.64,
+      "duration": 3.84
+    },
+    {
+      "text": "aber die Berechnung läuft lokal auf dem",
+      "start": 1530.36,
+      "duration": 4.52
+    },
+    {
+      "text": "Nass. Man sieht's auch anhand der CPU,",
+      "start": 1532.48,
+      "duration": 3.84
+    },
+    {
+      "text": "die ist gerade ein bisschen in die Höhe",
+      "start": 1534.88,
+      "duration": 4.799
+    },
+    {
+      "text": "gegangen mit 17, fast 18% und die",
+      "start": 1536.32,
+      "duration": 5.16
+    },
+    {
+      "text": "Rammauslastung, die ist natürlich auch",
+      "start": 1539.679,
+      "duration": 4.041
+    },
+    {
+      "text": "ein bisschen höher gegangen. Ähm",
+      "start": 1541.48,
+      "duration": 3.76
+    },
+    {
+      "text": "spannendes Ding werde ich mir auf jeden",
+      "start": 1543.72,
+      "duration": 3.8
+    },
+    {
+      "text": "Fall näher anschauen. W ist das ein",
+      "start": 1545.24,
+      "duration": 4.0
+    },
+    {
+      "text": "Thema, was für dich auch noch",
+      "start": 1547.52,
+      "duration": 3.639
+    },
+    {
+      "text": "interessant sein könnte. Aber für wen",
+      "start": 1549.24,
+      "duration": 4.24
+    },
+    {
+      "text": "lohnt sich jetzt hier so ein Greenn",
+      "start": 1551.159,
+      "duration": 4.88
+    },
+    {
+      "text": "überhaupt? Also ich würde sagen auf",
+      "start": 1553.48,
+      "duration": 4.88
+    },
+    {
+      "text": "jeden Fall für Leute, die noch kein Nass",
+      "start": 1556.039,
+      "duration": 4.24
+    },
+    {
+      "text": "haben, denn da sind die Geräte auf jeden",
+      "start": 1558.36,
+      "duration": 4.16
+    },
+    {
+      "text": "Fall ein Blick wert. Schau gerne mal ins",
+      "start": 1560.279,
+      "duration": 4.841
+    },
+    {
+      "text": "ganze Produktportfolio von Green, denn",
+      "start": 1562.52,
+      "duration": 5.279
+    },
+    {
+      "text": "da sind von two Biners zu Forban Biners",
+      "start": 1565.12,
+      "duration": 5.439
+    },
+    {
+      "text": "zu E Biners eigentlich alles was dabei.",
+      "start": 1567.799,
+      "duration": 5.681
+    },
+    {
+      "text": "Mit der Plushe bekommst du 10 Gabit",
+      "start": 1570.559,
+      "duration": 4.521
+    },
+    {
+      "text": "Schnittstellen, bist dann also auch",
+      "start": 1573.48,
+      "duration": 3.88
+    },
+    {
+      "text": "zukunftsicher unterwegs, also wirklich",
+      "start": 1575.08,
+      "duration": 4.92
+    },
+    {
+      "text": "etwas, wo es sich lohnt auch mal über",
+      "start": 1577.36,
+      "duration": 4.12
+    },
+    {
+      "text": "den Teller ranzuschauen, was die",
+      "start": 1580.0,
+      "duration": 3.84
+    },
+    {
+      "text": "bekannten Hersteller angeht. Green",
+      "start": 1581.48,
+      "duration": 4.319
+    },
+    {
+      "text": "platziert sich da auf jeden Fall super",
+      "start": 1583.84,
+      "duration": 3.88
+    },
+    {
+      "text": "gut und bestätigt tatsächlich den",
+      "start": 1585.799,
+      "duration": 3.081
+    },
+    {
+      "text": "Eindruck, den ich schon seit der",
+      "start": 1587.72,
+      "duration": 3.0
+    },
+    {
+      "text": "Kickstarter Kampagne habe. Aber nicht",
+      "start": 1588.88,
+      "duration": 3.84
+    },
+    {
+      "text": "nur lohnt sich die Daten wieder in",
+      "start": 1590.72,
+      "duration": 3.36
+    },
+    {
+      "text": "deiner Hand zu nehmen, sondern eben auch",
+      "start": 1592.72,
+      "duration": 3.64
+    },
+    {
+      "text": "die Hardware. Du kannst aus der Hardware",
+      "start": 1594.08,
+      "duration": 4.52
+    },
+    {
+      "text": "das machen, was du möchtest. Du kannst",
+      "start": 1596.36,
+      "duration": 3.919
+    },
+    {
+      "text": "einfach eigenes Betriebssystem drauf",
+      "start": 1598.6,
+      "duration": 3.4
+    },
+    {
+      "text": "installieren und das hast du tatsächlich",
+      "start": 1600.279,
+      "duration": 3.76
+    },
+    {
+      "text": "bei den wenigsten Nassherstellern. Die",
+      "start": 1602.0,
+      "duration": 4.159
+    },
+    {
+      "text": "setzen oft auf integrierte",
+      "start": 1604.039,
+      "duration": 3.841
+    },
+    {
+      "text": "Speicherlösung, was das Betriebssystem",
+      "start": 1606.159,
+      "duration": 3.441
+    },
+    {
+      "text": "angeht. Und bei mir hat jetzt den",
+      "start": 1607.88,
+      "duration": 3.64
+    },
+    {
+      "text": "produktiven Platz hier neben meinem",
+      "start": 1609.6,
+      "duration": 4.199
+    },
+    {
+      "text": "Refunden. Aber auch in der Community",
+      "start": 1611.52,
+      "duration": 4.2
+    },
+    {
+      "text": "kommt das Thema wahnsinnig gut an und",
+      "start": 1613.799,
+      "duration": 4.041
+    },
+    {
+      "text": "ihr seid ziemlich ziemlich interessiert",
+      "start": 1615.72,
+      "duration": 4.559
+    },
+    {
+      "text": "an dieser ganzen Nassthematik. Solltest",
+      "start": 1617.84,
+      "duration": 3.719
+    },
+    {
+      "text": "du mir also noch nicht auf den",
+      "start": 1620.279,
+      "duration": 3.4
+    },
+    {
+      "text": "Kursformplattformen folgen wie Instagram",
+      "start": 1621.559,
+      "duration": 3.84
+    },
+    {
+      "text": "oder TikTok, da bin ich als Flotomation",
+      "start": 1623.679,
+      "duration": 4.041
+    },
+    {
+      "text": "ebenfalls unterwegs. Folg mir da gerne.",
+      "start": 1625.399,
+      "duration": 4.16
+    },
+    {
+      "text": "Nicht nur der Blick in Richtung Green",
+      "start": 1627.72,
+      "duration": 3.319
+    },
+    {
+      "text": "lohnt sich, sondern guck auch immer mal",
+      "start": 1629.559,
+      "duration": 3.881
+    },
+    {
+      "text": "gerne auf die aktuellen Amazon Aktionen.",
+      "start": 1631.039,
+      "duration": 4.841
+    },
+    {
+      "text": "Ich verlinke dir jetzt die aktuelle",
+      "start": 1633.44,
+      "duration": 4.2
+    },
+    {
+      "text": "Amazon Seite einmal hier unten in der",
+      "start": 1635.88,
+      "duration": 4.76
+    },
+    {
+      "text": "Videobeschreibung. Aber Amazon hat immer",
+      "start": 1637.64,
+      "duration": 5.72
+    },
+    {
+      "text": "mal wieder Aktionen, wenn es bis zu 20%",
+      "start": 1640.64,
+      "duration": 4.159
+    },
+    {
+      "text": "Rabatt auf die Nasses gibt, was",
+      "start": 1643.36,
+      "duration": 3.52
+    },
+    {
+      "text": "tatsächlich noch mal ein ziemlich großer",
+      "start": 1644.799,
+      "duration": 4.12
+    },
+    {
+      "text": "Anteil von den Kosten für dieses Nasses.",
+      "start": 1646.88,
+      "duration": 4.12
+    },
+    {
+      "text": "Ich hoffe dir dieses Video gefallen. Es",
+      "start": 1648.919,
+      "duration": 4.801
+    },
+    {
+      "text": "war etwas dabei für dich und bis zum",
+      "start": 1651.0,
+      "duration": 6.08
+    },
+    {
+      "text": "nächsten Video. Dan Flo.",
+      "start": 1653.72,
+      "duration": 3.36
+    }
+  ]
+}

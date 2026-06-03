@@ -1,0 +1,657 @@
+import Fastify from "fastify";
+import fastifyStatic from "@fastify/static";
+import { resolve } from "node:path";
+import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, comments, commentsMeta, eq, desc, sql, and } from "@datenkrake/db";
+import { env, createLogger } from "@datenkrake/shared";
+import { createMetrics } from "./metrics.js";
+import { getCorpusLists } from "./corpus-lists.js";
+import { getLongestCommentWords } from "./comment-words.js";
+import { getAlliterations } from "./alliterations.js";
+import { computeOverallStats } from "./stats.js";
+import { computeCommentStats } from "./comment-stats.js";
+import { computeThumbnailStats } from "./thumbnail-stats.js";
+import { computePublishing } from "./publishing.js";
+import { search, type Scope } from "./search.js";
+import {
+  getNetwork,
+  getCommenterNetwork,
+  getKeywordNetwork,
+  getGraph,
+  GRAPH_SCOPES,
+  toGexf,
+  toNodesCsv,
+  toEdgesCsv,
+  commenterGexf,
+  commenterNodesCsv,
+  commenterEdgesCsv,
+  keywordGexf,
+  keywordNodesCsv,
+  keywordEdgesCsv,
+  graphGexf,
+  graphNodesCsv,
+  graphEdgesCsv,
+} from "./network.js";
+
+const log = createLogger("api");
+const db = createDb(env.DATABASE_URL());
+const metrics = createMetrics(db, env.REDIS_URL());
+
+const app = Fastify({ logger: false });
+
+// Surface the actual exception in docker logs instead of a silent 500.
+app.setErrorHandler((err: Error, req, reply) => {
+  log.error(`${req.method} ${req.url} -> ${err.message}`);
+  if (err.stack) log.error(err.stack.split("\n").slice(0, 6).join("\n"));
+  reply.status(500).send({ error: err.message });
+});
+
+await app.register(fastifyStatic, {
+  root: resolve(env.THUMB_DIR()),
+  prefix: "/thumbs/",
+  decorateReply: false,
+});
+
+app.get("/health", async () => ({ ok: true, ts: new Date().toISOString() }));
+
+app.get("/stats", async () => computeOverallStats(db));
+
+app.get("/comment-stats", async () => computeCommentStats(db));
+
+app.get<{ Querystring: { channel?: string } }>("/thumbnail-stats", async (req) =>
+  computeThumbnailStats(db, req.query.channel),
+);
+
+app.get("/metrics", async (_req, reply) => {
+  await metrics.refresh();
+  reply.header("Content-Type", metrics.registry.contentType);
+  return metrics.registry.metrics();
+});
+
+app.get("/channels", async () => {
+  const rows = await db.execute<{
+    id: string;
+    handle: string | null;
+    title: string | null;
+    subscribers: number | null;
+    total_views: number | null;
+    video_count: number | null;
+    tracked_videos: number;
+  }>(sql`
+    SELECT
+      c.id, c.handle, c.title,
+      cs.subscribers, cs.total_views, cs.video_count,
+      (SELECT count(*) FROM ${videos} v WHERE v.channel_id = c.id) AS tracked_videos
+    FROM ${channels} c
+    LEFT JOIN LATERAL (
+      SELECT subscribers, total_views, video_count
+      FROM ${channelStats}
+      WHERE channel_id = c.id
+      ORDER BY observed_at DESC
+      LIMIT 1
+    ) cs ON true
+    ORDER BY cs.subscribers DESC NULLS LAST, c.title
+  `);
+  return { channels: rows };
+});
+
+app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
+  const id = req.params.id;
+  const channel = (await db.select().from(channels).where(eq(channels.id, id)))[0];
+  if (!channel) return { error: "not found" };
+
+  const vids = await db.execute<{
+    id: string;
+    title: string | null;
+    published_at: string | null;
+    duration_s: number | null;
+    is_short: boolean | null;
+    tier: string;
+    views: number | null;
+    variant_count: number;
+    thumb_count: number;
+  }>(sql`
+    SELECT
+      v.id, ct.title, v.published_at, v.duration_s, v.is_short, v.tier,
+      vs.views,
+      (SELECT count(DISTINCT title_id) FROM ${videoVariants} vv WHERE vv.video_id = v.id) AS variant_count,
+      (SELECT count(*) FROM ${thumbnails} t WHERE t.video_id = v.id) AS thumb_count
+    FROM ${videos} v
+    LEFT JOIN LATERAL (
+      SELECT title FROM ${videoTitles}
+      WHERE video_id = v.id AND is_canonical = true
+      ORDER BY last_seen_at DESC LIMIT 1
+    ) ct ON true
+    LEFT JOIN LATERAL (
+      SELECT views FROM ${videoStats}
+      WHERE video_id = v.id
+      ORDER BY observed_at DESC LIMIT 1
+    ) vs ON true
+    WHERE v.channel_id = ${id}
+    ORDER BY v.published_at DESC NULLS LAST
+    LIMIT 5000
+  `);
+
+  const subSeries = await db.execute<{ observed_at: string; subscribers: number | null }>(sql`
+    SELECT observed_at, subscribers FROM ${channelStats}
+    WHERE channel_id = ${id}
+    ORDER BY observed_at DESC LIMIT 500
+  `);
+
+  // publishing time: weekday × hour heatmap (Europe/Berlin), scoped to this channel.
+  const heatmapRows = await db.execute<{ dow: number; hour: number; n: number }>(sql`
+    SELECT
+      EXTRACT(ISODOW FROM (published_at AT TIME ZONE 'Europe/Berlin'))::int AS dow,
+      EXTRACT(HOUR   FROM (published_at AT TIME ZONE 'Europe/Berlin'))::int AS hour,
+      count(*)::int AS n
+    FROM ${videos}
+    WHERE channel_id = ${id} AND published_at IS NOT NULL
+    GROUP BY 1, 2
+  `);
+  const heatGrid: number[][] = Array.from({ length: 7 }, () => new Array(24).fill(0));
+  for (const r of heatmapRows) {
+    const dow = Number(r.dow);
+    const hour = Number(r.hour);
+    if (dow >= 1 && dow <= 7 && hour >= 0 && hour <= 23) heatGrid[dow - 1]![hour] = Number(r.n);
+  }
+  const heatmap: Array<{ dow: number; hour: number; count: number }> = [];
+  let peakDow = 1;
+  let peakHour = 0;
+  let peakN = -1;
+  let totalDated = 0;
+  for (let d = 0; d < 7; d++) {
+    for (let h = 0; h < 24; h++) {
+      const n = heatGrid[d]![h]!;
+      totalDated += n;
+      heatmap.push({ dow: d + 1, hour: h, count: n });
+      if (n > peakN) { peakN = n; peakDow = d + 1; peakHour = h; }
+    }
+  }
+
+  return {
+    channel,
+    videos: vids,
+    subscriberSeries: subSeries,
+    publishing: { n: totalDated, peakDow, peakHour, heatmap },
+    publishingDetail: await computePublishing(db, id),
+  };
+});
+
+app.get<{ Params: { id: string } }>("/videos/:id", async (req) => {
+  const id = req.params.id;
+  const video = (await db.select().from(videos).where(eq(videos.id, id)))[0];
+  if (!video) return { error: "not found" };
+
+  const titles = await db.select().from(videoTitles).where(eq(videoTitles.videoId, id)).orderBy(desc(videoTitles.lastSeenAt));
+  const thumbs = await db.select().from(thumbnails).where(eq(thumbnails.videoId, id)).orderBy(desc(thumbnails.lastSeenAt));
+  const variants = await db.select().from(videoVariants).where(eq(videoVariants.videoId, id)).orderBy(desc(videoVariants.lastSeenAt));
+  const stats = await db.select().from(videoStats).where(eq(videoStats.videoId, id)).orderBy(desc(videoStats.observedAt)).limit(500);
+
+  return { video, titles, thumbnails: thumbs, variants, stats };
+});
+
+app.get<{ Params: { id: string } }>("/videos/:id/transcript", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(transcripts).where(eq(transcripts.videoId, id)).limit(1))[0];
+  if (!row) return { status: "not_fetched" as const };
+  if (row.noTranscript) return { status: "unavailable" as const };
+  return {
+    status: "ok" as const,
+    lang: row.lang,
+    isGenerated: row.isGenerated,
+    isTranslated: row.isTranslated,
+    fetchedAt: row.fetchedAt,
+    segments: row.segments,
+  };
+});
+
+app.get<{ Params: { id: string } }>("/videos/:id/analysis", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(analysisVideo).where(eq(analysisVideo.videoId, id)).limit(1))[0];
+  if (!row) return { status: "not_ready" as const };
+  return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
+});
+
+app.get<{ Params: { id: string } }>("/channels/:id/analysis", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(analysisChannel).where(eq(analysisChannel.channelId, id)).limit(1))[0];
+  if (!row) return { status: "not_ready" as const };
+  return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
+});
+
+app.get<{ Params: { id: string } }>("/videos/:id/comments-analysis", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(analysisCommentsVideo).where(eq(analysisCommentsVideo.videoId, id)).limit(1))[0];
+  if (!row) return { status: "not_ready" as const };
+  return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
+});
+
+app.get<{ Params: { id: string } }>("/channels/:id/comments-analysis", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(analysisCommentsChannel).where(eq(analysisCommentsChannel.channelId, id)).limit(1))[0];
+  if (!row) return { status: "not_ready" as const };
+  return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
+});
+
+app.get<{ Params: { id: string } }>("/videos/:id/comments", async (req) => {
+  const id = req.params.id;
+  const meta = (await db.select().from(commentsMeta).where(eq(commentsMeta.videoId, id)).limit(1))[0];
+  if (!meta) return { status: "not_fetched" as const };
+  if (meta.commentsDisabled) return { status: "disabled" as const, lastFetchedAt: meta.lastFetchedAt };
+  // Take the top 80 threads by their top-level comment's likes, then return each
+  // top-level comment immediately followed by its replies (replies ranked by likes).
+  const rows = await db.execute<{
+    id: string;
+    video_id: string;
+    parent_id: string | null;
+    reply_level: number;
+    author_name: string | null;
+    author_channel_id: string | null;
+    author_is_creator: boolean | null;
+    author_is_verified: boolean | null;
+    text: string | null;
+    like_count: number | null;
+    reply_count: number | null;
+    is_hearted: boolean | null;
+    published_time_text: string | null;
+    rank_snapshot: number | null;
+    first_seen_at: Date;
+    last_seen_at: Date;
+    observation_n: number;
+  }>(sql`
+    WITH ranked_threads AS (
+      SELECT id, ROW_NUMBER() OVER (ORDER BY like_count DESC NULLS LAST, first_seen_at DESC) AS rn
+      FROM ${comments}
+      WHERE video_id = ${id} AND reply_level = 0
+    )
+    SELECT c.*
+    FROM ${comments} c
+    JOIN ranked_threads rt ON rt.id = COALESCE(c.parent_id, c.id)
+    WHERE c.video_id = ${id} AND rt.rn <= 80
+    ORDER BY rt.rn, c.reply_level, c.like_count DESC NULLS LAST, c.first_seen_at
+  `);
+  return {
+    status: "ok" as const,
+    lastFetchedAt: meta.lastFetchedAt,
+    totalFetched: meta.totalFetched,
+    comments: rows.map((r) => ({
+      id: r.id,
+      videoId: r.video_id,
+      parentId: r.parent_id,
+      replyLevel: Number(r.reply_level),
+      authorName: r.author_name,
+      authorChannelId: r.author_channel_id,
+      authorIsCreator: r.author_is_creator,
+      authorIsVerified: r.author_is_verified,
+      text: r.text,
+      likeCount: r.like_count,
+      replyCount: r.reply_count,
+      isHearted: r.is_hearted,
+      publishedTimeText: r.published_time_text,
+      rankSnapshot: r.rank_snapshot,
+      firstSeenAt: r.first_seen_at,
+      lastSeenAt: r.last_seen_at,
+      observationN: Number(r.observation_n),
+    })),
+  };
+});
+
+app.get<{ Querystring: { q?: string; scope?: string; limit?: string } }>("/search", async (req) => {
+  const q = req.query.q ?? "";
+  const scopeRaw = req.query.scope ?? "all";
+  const scope: Scope = (["all", "comments", "users", "transcripts"] as const).includes(scopeRaw as Scope)
+    ? (scopeRaw as Scope)
+    : "all";
+  const limit = Math.min(parseInt(req.query.limit ?? "200", 10) || 200, 500);
+  return search(db, q, scope, limit);
+});
+
+app.get<{ Querystring: { limit?: string } }>("/top-words", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "200", 10) || 200, 500);
+  const lists = await getCorpusLists(db);
+  return { words: lists.topWords.slice(0, limit), computedAt: new Date(lists.computedAt).toISOString() };
+});
+
+app.get<{ Querystring: { limit?: string } }>("/commentators", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "200", 10) || 200, 500);
+  const rows = await db.execute<{
+    commenter_key: string;
+    author_name: string | null;
+    author_channel_id: string | null;
+    total_comments: number;
+    total_likes: number;
+    channel_count: number;
+    video_count: number;
+    hearted_count: number;
+    channels: Array<{ channel_id: string; channel_title: string | null; count: number }>;
+  }>(sql`
+    WITH per_commenter_channel AS (
+      SELECT
+        COALESCE(co.author_channel_id, 'name:' || co.author_name) AS commenter_key,
+        co.author_name,
+        co.author_channel_id,
+        v.channel_id,
+        COUNT(*)::int AS n,
+        SUM(COALESCE(co.like_count, 0))::int AS likes,
+        SUM(CASE WHEN co.is_hearted THEN 1 ELSE 0 END)::int AS hearted,
+        COUNT(DISTINCT co.video_id)::int AS videos
+      FROM comments co
+      JOIN videos v ON v.id = co.video_id
+      WHERE co.author_name IS NOT NULL
+      GROUP BY 1, 2, 3, 4
+    ),
+    totals AS (
+      SELECT
+        commenter_key,
+        MAX(author_name) AS author_name,
+        MAX(author_channel_id) AS author_channel_id,
+        SUM(n)::int AS total_comments,
+        SUM(likes)::int AS total_likes,
+        SUM(hearted)::int AS hearted_count,
+        SUM(videos)::int AS video_count,
+        COUNT(DISTINCT channel_id)::int AS channel_count
+      FROM per_commenter_channel
+      GROUP BY commenter_key
+      HAVING SUM(n) >= 2
+    ),
+    ranked AS (
+      SELECT * FROM totals
+      ORDER BY total_comments DESC, total_likes DESC
+      LIMIT ${limit}
+    )
+    SELECT
+      r.commenter_key,
+      r.author_name,
+      r.author_channel_id,
+      r.total_comments,
+      r.total_likes,
+      r.hearted_count,
+      r.channel_count,
+      r.video_count,
+      COALESCE(
+        (
+          SELECT jsonb_agg(jsonb_build_object(
+            'channel_id', pcc.channel_id,
+            'channel_title', ch.title,
+            'count', pcc.n
+          ) ORDER BY pcc.n DESC)
+          FROM per_commenter_channel pcc
+          LEFT JOIN channels ch ON ch.id = pcc.channel_id
+          WHERE pcc.commenter_key = r.commenter_key
+        ),
+        '[]'::jsonb
+      ) AS channels
+    FROM ranked r
+    ORDER BY r.total_comments DESC, r.total_likes DESC
+  `);
+
+  const summary = await db.execute<{
+    total_commenters: number;
+    single_channel: number;
+    multi_channel: number;
+    total_comments: number;
+  }>(sql`
+    WITH per_commenter AS (
+      SELECT
+        COALESCE(co.author_channel_id, 'name:' || co.author_name) AS commenter_key,
+        COUNT(DISTINCT v.channel_id) AS channel_count,
+        COUNT(*) AS n
+      FROM comments co
+      JOIN videos v ON v.id = co.video_id
+      WHERE co.author_name IS NOT NULL
+      GROUP BY 1
+    )
+    SELECT
+      COUNT(*)::int AS total_commenters,
+      SUM(CASE WHEN channel_count = 1 THEN 1 ELSE 0 END)::int AS single_channel,
+      SUM(CASE WHEN channel_count > 1 THEN 1 ELSE 0 END)::int AS multi_channel,
+      SUM(n)::int AS total_comments
+    FROM per_commenter
+  `);
+
+  return {
+    commenters: rows,
+    summary: summary[0] ?? { total_commenters: 0, single_channel: 0, multi_channel: 0, total_comments: 0 },
+  };
+});
+
+app.get<{ Querystring: { limit?: string } }>("/longest-words", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "50", 10) || 50, 200);
+  const rows = await db.execute<{
+    word: string;
+    len: number;
+    video_id: string;
+    channel_id: string;
+    channel_title: string | null;
+    video_title: string | null;
+    first_ts: number | null;
+  }>(sql`
+    WITH all_words AS (
+      SELECT
+        av.video_id,
+        elem->>'word' AS word,
+        (elem->>'len')::int AS len
+      FROM ${analysisVideo} av,
+           jsonb_array_elements(av.data->'longestWords') AS elem
+    ),
+    top_per_word AS (
+      SELECT DISTINCT ON (LOWER(word)) word, len, video_id
+      FROM all_words
+      ORDER BY LOWER(word), len DESC
+    ),
+    top_n AS (
+      SELECT word, len, video_id FROM top_per_word
+      ORDER BY len DESC, LOWER(word)
+      LIMIT ${limit}
+    )
+    SELECT
+      tw.word,
+      tw.len,
+      tw.video_id,
+      v.channel_id,
+      c.title AS channel_title,
+      ct.title AS video_title,
+      (
+        SELECT FLOOR((seg->>'start')::float)::int
+        FROM transcripts t,
+             jsonb_array_elements(t.segments) seg
+        WHERE t.video_id = tw.video_id
+          AND LOWER(seg->>'text') LIKE '%' || LOWER(tw.word) || '%'
+        ORDER BY (seg->>'start')::float ASC
+        LIMIT 1
+      ) AS first_ts
+    FROM top_n tw
+    JOIN ${videos} v ON v.id = tw.video_id
+    JOIN ${channels} c ON c.id = v.channel_id
+    LEFT JOIN LATERAL (
+      SELECT title FROM ${videoTitles}
+      WHERE video_id = tw.video_id AND is_canonical = TRUE
+      ORDER BY last_seen_at DESC LIMIT 1
+    ) ct ON TRUE
+    ORDER BY tw.len DESC, LOWER(tw.word)
+  `);
+  return { words: rows };
+});
+
+app.get<{ Querystring: { limit?: string } }>("/longest-comment-words", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "200", 10) || 200, 500);
+  const lists = await getLongestCommentWords(db);
+  return { words: lists.words.slice(0, limit), computedAt: new Date(lists.computedAt).toISOString() };
+});
+
+app.get<{ Querystring: { limit?: string } }>("/alliterations", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "200", 10) || 200, 500);
+  const lists = await getAlliterations(db);
+  return {
+    titles: lists.titles.slice(0, limit),
+    comments: lists.comments.slice(0, limit),
+    transcripts: lists.transcripts.slice(0, limit),
+    computedAt: new Date(lists.computedAt).toISOString(),
+  };
+});
+
+// Channel co-commenter network (cached in analysis_network by the worker).
+app.get("/network", async () => {
+  const g = await getNetwork(db);
+  if (!g) return { status: "not_ready" as const };
+  return { status: "ok" as const, ...g };
+});
+
+app.get("/network/export.gexf", async (_req, reply) => {
+  const g = await getNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "application/gexf+xml; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-channel-network.gexf"');
+  return toGexf(g);
+});
+
+app.get("/network/nodes.csv", async (_req, reply) => {
+  const g = await getNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "text/csv; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-channel-nodes.csv"');
+  return toNodesCsv(g);
+});
+
+app.get("/network/edges.csv", async (_req, reply) => {
+  const g = await getNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "text/csv; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-channel-edges.csv"');
+  return toEdgesCsv(g);
+});
+
+// Commenter↔channel network (cross-channel commenters, community-coloured).
+app.get("/network/commenters", async () => {
+  const g = await getCommenterNetwork(db);
+  if (!g) return { status: "not_ready" as const };
+  return { status: "ok" as const, ...g };
+});
+
+app.get("/network/commenters/export.gexf", async (_req, reply) => {
+  const g = await getCommenterNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "application/gexf+xml; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-commenter-network.gexf"');
+  return commenterGexf(db, g);
+});
+
+app.get("/network/commenters/nodes.csv", async (_req, reply) => {
+  const g = await getCommenterNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "text/csv; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-commenter-nodes.csv"');
+  return commenterNodesCsv(g);
+});
+
+app.get("/network/commenters/edges.csv", async (_req, reply) => {
+  const g = await getCommenterNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "text/csv; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-commenter-edges.csv"');
+  return commenterEdgesCsv(db, g);
+});
+
+// Keyword map (important words from titles/transcripts/comments, placed by channel).
+app.get("/network/keywords", async () => {
+  const g = await getKeywordNetwork(db);
+  if (!g) return { status: "not_ready" as const };
+  return { status: "ok" as const, ...g };
+});
+
+app.get("/network/keywords/export.gexf", async (_req, reply) => {
+  const g = await getKeywordNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "application/gexf+xml; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-keyword-map.gexf"');
+  return keywordGexf(g);
+});
+
+app.get("/network/keywords/nodes.csv", async (_req, reply) => {
+  const g = await getKeywordNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "text/csv; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-keyword-nodes.csv"');
+  return keywordNodesCsv(g);
+});
+
+app.get("/network/keywords/edges.csv", async (_req, reply) => {
+  const g = await getKeywordNetwork(db);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  reply.header("Content-Type", "text/csv; charset=utf-8");
+  reply.header("Content-Disposition", 'attachment; filename="datenkrake-keyword-edges.csv"');
+  return keywordEdgesCsv(g);
+});
+
+// Generic content/visual maps: brands, transcript_terms, thumbnails — optionally
+// suffixed with ":<channelId>" for the per-channel variants.
+function asScope(s: string): string | null {
+  const base = s.split(":")[0]!;
+  return (GRAPH_SCOPES as readonly string[]).includes(base) && /^[\w:-]+$/.test(s) ? s : null;
+}
+
+app.get<{ Params: { scope: string } }>("/graph/:scope", async (req, reply) => {
+  const scope = asScope(req.params.scope);
+  if (!scope) return reply.status(404).send({ error: "unknown scope" });
+  const g = await getGraph(db, scope);
+  if (!g) return { status: "not_ready" as const };
+  return { status: "ok" as const, ...g };
+});
+
+app.get<{ Params: { scope: string; file: string } }>("/graph/:scope/:file", async (req, reply) => {
+  const scope = asScope(req.params.scope);
+  if (!scope) return reply.status(404).send({ error: "unknown scope" });
+  const g = await getGraph(db, scope);
+  if (!g) return reply.status(404).send({ error: "not ready" });
+  const file = req.params.file;
+  if (file === "export.gexf") {
+    reply.header("Content-Type", "application/gexf+xml; charset=utf-8");
+    reply.header("Content-Disposition", `attachment; filename="datenkrake-${scope}.gexf"`);
+    return graphGexf(g);
+  }
+  if (file === "nodes.csv") {
+    reply.header("Content-Type", "text/csv; charset=utf-8");
+    reply.header("Content-Disposition", `attachment; filename="datenkrake-${scope}-nodes.csv"`);
+    return graphNodesCsv(g);
+  }
+  if (file === "edges.csv") {
+    reply.header("Content-Type", "text/csv; charset=utf-8");
+    reply.header("Content-Disposition", `attachment; filename="datenkrake-${scope}-edges.csv"`);
+    return graphEdgesCsv(g);
+  }
+  return reply.status(404).send({ error: "unknown file" });
+});
+
+app.get<{ Querystring: { limit?: string } }>("/recent-changes", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "50", 10) || 50, 200);
+  const rows = await db.execute<{
+    kind: "title" | "thumbnail";
+    video_id: string;
+    channel_id: string;
+    channel_title: string | null;
+    detail: string;
+    first_seen_at: string;
+  }>(sql`
+    (
+      SELECT 'title'::text AS kind, vt.video_id, v.channel_id, c.title AS channel_title,
+             vt.title AS detail, vt.first_seen_at
+      FROM ${videoTitles} vt
+      JOIN ${videos} v ON v.id = vt.video_id
+      JOIN ${channels} c ON c.id = v.channel_id
+    )
+    UNION ALL
+    (
+      SELECT 'thumbnail'::text AS kind, t.video_id, v.channel_id, c.title AS channel_title,
+             t.storage_path AS detail, t.first_seen_at
+      FROM ${thumbnails} t
+      JOIN ${videos} v ON v.id = t.video_id
+      JOIN ${channels} c ON c.id = v.channel_id
+    )
+    ORDER BY first_seen_at DESC
+    LIMIT ${limit}
+  `);
+  return { changes: rows };
+});
+
+const port = env.API_PORT();
+await app.listen({ host: "0.0.0.0", port });
+log.info(`api on :${port}`);

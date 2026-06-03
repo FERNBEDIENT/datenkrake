@@ -1,0 +1,28 @@
+{
+  "name": "datenkrake",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev:db": "docker compose -f infra/compose.dev.yml up -d",
+    "dev:db:down": "docker compose -f infra/compose.dev.yml down",
+    "dev:db:logs": "docker compose -f infra/compose.dev.yml logs -f",
+    "dev:api": "pnpm --filter @datenkrake/api dev",
+    "dev:web": "pnpm --filter @datenkrake/web dev",
+    "dev:worker": "pnpm --filter @datenkrake/worker dev",
+    "db:migrate": "pnpm --filter @datenkrake/db migrate",
+    "db:generate": "pnpm --filter @datenkrake/db generate",
+    "db:studio": "pnpm --filter @datenkrake/db studio",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.0.0",
+    "@types/node": "^22.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

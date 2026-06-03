@@ -1,0 +1,1916 @@
+{
+  "video_id": "s4cWnIPoc4c",
+  "title": "The Switchbot S20 in Home Assistant and the endurance test in the garage",
+  "url": "https://www.youtube.com/watch?v=s4cWnIPoc4c",
+  "upload_date": null,
+  "duration": 831.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Herzlich willkommen zu diesem neuen",
+      "start": 0.399,
+      "duration": 3.721
+    },
+    {
+      "text": "Video. In diesem Video soll es mal um",
+      "start": 1.839,
+      "duration": 4.401
+    },
+    {
+      "text": "diesen Kollegen hier gehen, den",
+      "start": 4.12,
+      "duration": 4.68
+    },
+    {
+      "text": "Switchbot S20",
+      "start": 6.24,
+      "duration": 4.12
+    },
+    {
+      "text": "Staubsaugroboter bzw.",
+      "start": 8.8,
+      "duration": 3.839
+    },
+    {
+      "text": "Bodenreinigungsroboter.",
+      "start": 10.36,
+      "duration": 4.64
+    },
+    {
+      "text": "Switchbot",
+      "start": 12.639,
+      "duration": 4.361
+    },
+    {
+      "text": "Switchbot hat nämlich meine Hilfer aus",
+      "start": 15.0,
+      "duration": 4.039
+    },
+    {
+      "text": "Griechenland erhört. Da habe ich ja",
+      "start": 17.0,
+      "duration": 3.72
+    },
+    {
+      "text": "einen Shopsockroboter gekauft, mit dem",
+      "start": 19.039,
+      "duration": 3.08
+    },
+    {
+      "text": "ich nicht ganz so zufrieden bin. Und",
+      "start": 20.72,
+      "duration": 3.319
+    },
+    {
+      "text": "Switchb hat gesagt, dann verschickt den",
+      "start": 22.119,
+      "duration": 3.641
+    },
+    {
+      "text": "doch nächstes Jahr gerne mal mit nach",
+      "start": 24.039,
+      "duration": 4.681
+    },
+    {
+      "text": "Griechenland. Bis dahin wird der hier",
+      "start": 25.76,
+      "duration": 5.2
+    },
+    {
+      "text": "mal ein bisschen in der Wohnung saugen,",
+      "start": 28.72,
+      "duration": 3.6
+    },
+    {
+      "text": "aber ich habe noch einen ganz besonderen",
+      "start": 30.96,
+      "duration": 3.32
+    },
+    {
+      "text": "Uscase für mich gefunden. Nämlich soll",
+      "start": 32.32,
+      "duration": 4.44
+    },
+    {
+      "text": "der sich im Herbst ein bisschen um",
+      "start": 34.28,
+      "duration": 4.52
+    },
+    {
+      "text": "unsere Garage kümmern und sich da mal um",
+      "start": 36.76,
+      "duration": 4.04
+    },
+    {
+      "text": "das Ungeziefer und ein paar Blätter",
+      "start": 38.8,
+      "duration": 3.68
+    },
+    {
+      "text": "kümmern dürfen. Wir gucken mal, ob das",
+      "start": 40.8,
+      "duration": 3.079
+    },
+    {
+      "text": "vielleicht sogar ein Stressstest für",
+      "start": 42.48,
+      "duration": 3.399
+    },
+    {
+      "text": "diesen Staubsaugroboter werden wird,",
+      "start": 43.879,
+      "duration": 3.721
+    },
+    {
+      "text": "aber wie ich diese Automatisierung",
+      "start": 45.879,
+      "duration": 3.16
+    },
+    {
+      "text": "angerichtet habe, wie der",
+      "start": 47.6,
+      "duration": 3.0
+    },
+    {
+      "text": "Staubsaugroboter sich in Home Assistent",
+      "start": 49.039,
+      "duration": 3.241
+    },
+    {
+      "text": "integriert, darin soll es jetzt",
+      "start": 50.6,
+      "duration": 3.599
+    },
+    {
+      "text": "vorrangig in diesem Video hier gehen.",
+      "start": 52.28,
+      "duration": 5.4
+    },
+    {
+      "text": "Bleib also gerne dran.",
+      "start": 54.199,
+      "duration": 3.481
+    },
+    {
+      "text": "Gucken wir uns mal die Hardware an.",
+      "start": 58.719,
+      "duration": 5.84
+    },
+    {
+      "text": "Navigation passiert über leider. Den",
+      "start": 61.239,
+      "duration": 5.681
+    },
+    {
+      "text": "Turm haben wir hier oben und die Kamera",
+      "start": 64.559,
+      "duration": 4.24
+    },
+    {
+      "text": "hier vorne. Das ist eine KI gestützte",
+      "start": 66.92,
+      "duration": 3.6
+    },
+    {
+      "text": "Kamera, die zur Hinderniserkennung",
+      "start": 68.799,
+      "duration": 3.721
+    },
+    {
+      "text": "dient. Die wird flankiert von zwei",
+      "start": 70.52,
+      "duration": 3.76
+    },
+    {
+      "text": "hellen LEDs. Wenn es mal etwas dunkler",
+      "start": 72.52,
+      "duration": 3.56
+    },
+    {
+      "text": "wird, strahlt er sich auch immer gerne",
+      "start": 74.28,
+      "duration": 4.28
+    },
+    {
+      "text": "den Weg noch mal aus.",
+      "start": 76.08,
+      "duration": 3.96
+    },
+    {
+      "text": "Mit dem Blick hier unten haben wir noch",
+      "start": 78.56,
+      "duration": 4.239
+    },
+    {
+      "text": "weitere Sensoren, der Bumm und die",
+      "start": 80.04,
+      "duration": 5.759
+    },
+    {
+      "text": "Fallsensoren hier oben, damit er keine",
+      "start": 82.799,
+      "duration": 5.0
+    },
+    {
+      "text": "Treppen runterstürzt. Dann haben wir",
+      "start": 85.799,
+      "duration": 5.601
+    },
+    {
+      "text": "hier die Bürste, die ähm ist Tanglefree,",
+      "start": 87.799,
+      "duration": 5.841
+    },
+    {
+      "text": "also kümmert sich darum, dass die Haare",
+      "start": 91.4,
+      "duration": 4.12
+    },
+    {
+      "text": "auch sauber abtransportiert werden,",
+      "start": 93.64,
+      "duration": 5.479
+    },
+    {
+      "text": "genauso wie die normale Saugrolle. Die",
+      "start": 95.52,
+      "duration": 5.48
+    },
+    {
+      "text": "kommen sehr, sehr gut mit Haaren hier",
+      "start": 99.119,
+      "duration": 3.841
+    },
+    {
+      "text": "von meinen ja doch langhaarigen",
+      "start": 101.0,
+      "duration": 4.68
+    },
+    {
+      "text": "Mitbewohnern hier äh sehr sehr gut klar.",
+      "start": 102.96,
+      "duration": 4.519
+    },
+    {
+      "text": "Die Haare werden direkt abgesaugt und",
+      "start": 105.68,
+      "duration": 3.119
+    },
+    {
+      "text": "landen auch drin. Also hier haben wir",
+      "start": 107.479,
+      "duration": 4.161
+    },
+    {
+      "text": "noch keine Haare eingesammelt.",
+      "start": 108.799,
+      "duration": 6.761
+    },
+    {
+      "text": "Dann haben wir hier das Besondere an",
+      "start": 111.64,
+      "duration": 6.32
+    },
+    {
+      "text": "diesem Staubsaugroboter. Ich kannte bis",
+      "start": 115.56,
+      "duration": 6.4
+    },
+    {
+      "text": "dato nur die zwei drehenden Wischmops.",
+      "start": 117.96,
+      "duration": 5.68
+    },
+    {
+      "text": "Hier haben wir jetzt erstmalig für mich",
+      "start": 121.96,
+      "duration": 5.36
+    },
+    {
+      "text": "zumindest mal eine Rolle. Schön gelöst",
+      "start": 123.64,
+      "duration": 5.319
+    },
+    {
+      "text": "ist, dass die dauerhaft während des",
+      "start": 127.32,
+      "duration": 3.24
+    },
+    {
+      "text": "Reinigungsvorgangs",
+      "start": 128.959,
+      "duration": 3.36
+    },
+    {
+      "text": "auch sauber gehalten wird. Das heißt,",
+      "start": 130.56,
+      "duration": 4.399
+    },
+    {
+      "text": "die wird die ganze Zeit befeuchtet und",
+      "start": 132.319,
+      "duration": 4.961
+    },
+    {
+      "text": "ausgespült und gereinigt und das",
+      "start": 134.959,
+      "duration": 4.0
+    },
+    {
+      "text": "Dreckwasser landet dann quasi hier in",
+      "start": 137.28,
+      "duration": 4.56
+    },
+    {
+      "text": "ein Extrabehälter. finde ich ganz gut,",
+      "start": 138.959,
+      "duration": 4.56
+    },
+    {
+      "text": "denn dadurch fährt er nicht nach jedem",
+      "start": 141.84,
+      "duration": 4.2
+    },
+    {
+      "text": "Raum einmal seine Möppe ausspülen,",
+      "start": 143.519,
+      "duration": 4.161
+    },
+    {
+      "text": "sondern ist dadurch auch noch mal ein",
+      "start": 146.04,
+      "duration": 3.72
+    },
+    {
+      "text": "bisschen schneller beim Reinigen. Der",
+      "start": 147.68,
+      "duration": 3.88
+    },
+    {
+      "text": "füllt nämlich einmal nur hier hinten",
+      "start": 149.76,
+      "duration": 4.6
+    },
+    {
+      "text": "seinen Wassertank auf und sobald der",
+      "start": 151.56,
+      "duration": 4.28
+    },
+    {
+      "text": "leer ist, fährt er dann eben in die",
+      "start": 154.36,
+      "duration": 2.92
+    },
+    {
+      "text": "Station und holt sich da noch mal",
+      "start": 155.84,
+      "duration": 4.44
+    },
+    {
+      "text": "Frischwasser.",
+      "start": 157.28,
+      "duration": 3.0
+    },
+    {
+      "text": "Was ich dann noch recht gelungen finde,",
+      "start": 160.48,
+      "duration": 4.479
+    },
+    {
+      "text": "ist dieser Knopf hier. Der mit dem",
+      "start": 162.159,
+      "duration": 4.881
+    },
+    {
+      "text": "kannst du am Gerät selber die",
+      "start": 164.959,
+      "duration": 4.161
+    },
+    {
+      "text": "Reinigungsmodus quasi hinterher",
+      "start": 167.04,
+      "duration": 4.8
+    },
+    {
+      "text": "schalten. Das heißt, zwischen wischen",
+      "start": 169.12,
+      "duration": 4.88
+    },
+    {
+      "text": "und saugen kannst du hier differenzieren",
+      "start": 171.84,
+      "duration": 4.0
+    },
+    {
+      "text": "und das direkt am Gerät, falls du mal",
+      "start": 174.0,
+      "duration": 3.879
+    },
+    {
+      "text": "die App nicht benutzen möchtest. Finde",
+      "start": 175.84,
+      "duration": 3.36
+    },
+    {
+      "text": "ich auf jeden Fall einen sehr, sehr",
+      "start": 177.879,
+      "duration": 4.761
+    },
+    {
+      "text": "schicken Weg. Zur Vollständigkeit halber",
+      "start": 179.2,
+      "duration": 5.64
+    },
+    {
+      "text": "haben wir dann noch hier den",
+      "start": 182.64,
+      "duration": 4.76
+    },
+    {
+      "text": "Staubbeehälter. Der Staubbehälter, den",
+      "start": 184.84,
+      "duration": 5.28
+    },
+    {
+      "text": "wirst du hoffentlich auch kaum sehen,",
+      "start": 187.4,
+      "duration": 4.04
+    },
+    {
+      "text": "denn die Station, mit der",
+      "start": 190.12,
+      "duration": 3.399
+    },
+    {
+      "text": "Staubsaugroboter kommt, hat einen",
+      "start": 191.44,
+      "duration": 4.28
+    },
+    {
+      "text": "Staubbeutel und da wird er quasi auch",
+      "start": 193.519,
+      "duration": 4.44
+    },
+    {
+      "text": "immer abgesaugt. Das Absaugen findet",
+      "start": 195.72,
+      "duration": 5.96
+    },
+    {
+      "text": "dann über diese Klappe hier statt und",
+      "start": 197.959,
+      "duration": 5.28
+    },
+    {
+      "text": "hier rüber wird dann der Staub einmal in",
+      "start": 201.68,
+      "duration": 3.6
+    },
+    {
+      "text": "die Station gesaugt.",
+      "start": 203.239,
+      "duration": 5.441
+    },
+    {
+      "text": "Der Wischmob, der kein Wischmob ist,",
+      "start": 205.28,
+      "duration": 5.679
+    },
+    {
+      "text": "sondern eine Rolle, der wird an der",
+      "start": 208.68,
+      "duration": 5.199
+    },
+    {
+      "text": "Station auch mit 50° quasi getrocknet,",
+      "start": 210.959,
+      "duration": 4.961
+    },
+    {
+      "text": "so dass das hier auch nicht muffen",
+      "start": 213.879,
+      "duration": 3.201
+    },
+    {
+      "text": "sollte. Aber jetzt kommt das Ding",
+      "start": 215.92,
+      "duration": 2.879
+    },
+    {
+      "text": "erstmal wieder hier hin. Durch die ganze",
+      "start": 217.08,
+      "duration": 4.84
+    },
+    {
+      "text": "Technik ist das Gerät recht schwer, aber",
+      "start": 218.799,
+      "duration": 4.961
+    },
+    {
+      "text": "wie oft hebt man seinen Stopsaugroboter",
+      "start": 221.92,
+      "duration": 4.08
+    },
+    {
+      "text": "schon durch die Gegend? Aber so eine",
+      "start": 223.76,
+      "duration": 5.679
+    },
+    {
+      "text": "Pumpe und",
+      "start": 226.0,
+      "duration": 5.56
+    },
+    {
+      "text": "Waschanlage, die brauchen natürlich",
+      "start": 229.439,
+      "duration": 3.761
+    },
+    {
+      "text": "entsprechendes Gewicht und ich habe es",
+      "start": 231.56,
+      "duration": 3.64
+    },
+    {
+      "text": "schon im Intro angedeutet. Natürlich",
+      "start": 233.2,
+      "duration": 3.879
+    },
+    {
+      "text": "wurde mir das Gerät hier zur Verfügung",
+      "start": 235.2,
+      "duration": 4.119
+    },
+    {
+      "text": "gestellt. Erstmal danke an Switchbot für",
+      "start": 237.079,
+      "duration": 4.121
+    },
+    {
+      "text": "das bereitstellen. Das Gerät kam direkt",
+      "start": 239.319,
+      "duration": 4.441
+    },
+    {
+      "text": "von Switchbot und ist dementsprechend",
+      "start": 241.2,
+      "duration": 4.959
+    },
+    {
+      "text": "hier auch als Werbung deklariert. Ich",
+      "start": 243.76,
+      "duration": 4.399
+    },
+    {
+      "text": "habe die Station ja schon angesprochen.",
+      "start": 246.159,
+      "duration": 4.761
+    },
+    {
+      "text": "Ich habe mir von Switchbot die normale",
+      "start": 248.159,
+      "duration": 5.241
+    },
+    {
+      "text": "Station liefern lassen. Das heißt, wir",
+      "start": 250.92,
+      "duration": 4.159
+    },
+    {
+      "text": "haben hier einen Frischwassertank und",
+      "start": 253.4,
+      "duration": 4.48
+    },
+    {
+      "text": "einen Abwassertank und dann noch einen",
+      "start": 255.079,
+      "duration": 4.88
+    },
+    {
+      "text": "Staubbeutel inkludiert. Der ist dann",
+      "start": 257.88,
+      "duration": 3.84
+    },
+    {
+      "text": "auch für die Trocknung zuständig und",
+      "start": 259.959,
+      "duration": 4.721
+    },
+    {
+      "text": "normalerweise eben auch fürs Laden. Ähm",
+      "start": 261.72,
+      "duration": 5.44
+    },
+    {
+      "text": "was Schport auch noch anbietet, ist eine",
+      "start": 264.68,
+      "duration": 5.12
+    },
+    {
+      "text": "Station mit Frischwasser und",
+      "start": 267.16,
+      "duration": 4.319
+    },
+    {
+      "text": "Abwasseranschlüssen.",
+      "start": 269.8,
+      "duration": 3.04
+    },
+    {
+      "text": "Das heißt, die ist dann recht kompakt",
+      "start": 271.479,
+      "duration": 4.121
+    },
+    {
+      "text": "und kann dann auch wirklich fest an",
+      "start": 272.84,
+      "duration": 4.56
+    },
+    {
+      "text": "deinen Abwasseranschlüssen,",
+      "start": 275.6,
+      "duration": 3.879
+    },
+    {
+      "text": "dein Zuwasserleitung quasi angeschlossen",
+      "start": 277.4,
+      "duration": 4.76
+    },
+    {
+      "text": "werden. Da das bei mir in der Garage",
+      "start": 279.479,
+      "duration": 4.481
+    },
+    {
+      "text": "bzw. auch in Griechenland keine",
+      "start": 282.16,
+      "duration": 3.44
+    },
+    {
+      "text": "Verwendung finden wird, habe ich jetzt",
+      "start": 283.96,
+      "duration": 3.6
+    },
+    {
+      "text": "erstmal auf die normale Station gesetzt.",
+      "start": 285.6,
+      "duration": 3.36
+    },
+    {
+      "text": "Die erste Anrichtung passiert dann",
+      "start": 287.56,
+      "duration": 3.479
+    },
+    {
+      "text": "direkt in der Switchbot App. Das Gerät",
+      "start": 288.96,
+      "duration": 4.44
+    },
+    {
+      "text": "funkt erstmal über Bluetooth. Das heißt,",
+      "start": 291.039,
+      "duration": 4.6
+    },
+    {
+      "text": "die die App findet das Gerät dann",
+      "start": 293.4,
+      "duration": 4.0
+    },
+    {
+      "text": "erstmal über Bluetooth und lässt sich",
+      "start": 295.639,
+      "duration": 3.801
+    },
+    {
+      "text": "initial damit verbinden, lässt sich dann",
+      "start": 297.4,
+      "duration": 4.239
+    },
+    {
+      "text": "in dein WLAN integrieren und schon kann",
+      "start": 299.44,
+      "duration": 4.44
+    },
+    {
+      "text": "es mit dem Staubsaugroboter quasi auch",
+      "start": 301.639,
+      "duration": 5.881
+    },
+    {
+      "text": "direkt losgehen. Äh zum Unboxing nichts",
+      "start": 303.88,
+      "duration": 5.84
+    },
+    {
+      "text": "spektakuläres. Der Straubsaugroboter ist",
+      "start": 307.52,
+      "duration": 5.119
+    },
+    {
+      "text": "wirklich gut verpackt, aber das erspeich",
+      "start": 309.72,
+      "duration": 4.96
+    },
+    {
+      "text": "einmal kurz. Nachdem das Gerät in deinem",
+      "start": 312.639,
+      "duration": 4.081
+    },
+    {
+      "text": "WLAN integriert wurde, kannst du dann",
+      "start": 314.68,
+      "duration": 4.12
+    },
+    {
+      "text": "auch direkt einmal loslegen und den",
+      "start": 316.72,
+      "duration": 4.039
+    },
+    {
+      "text": "Staubsaugroboter die Wohnung erkunden",
+      "start": 318.8,
+      "duration": 3.64
+    },
+    {
+      "text": "lassen. Das funktioniert tatsächlich",
+      "start": 320.759,
+      "duration": 3.56
+    },
+    {
+      "text": "sehr gut und sehr schnell. Der",
+      "start": 322.44,
+      "duration": 3.4
+    },
+    {
+      "text": "Schopsackroboter fährt quasi einmal",
+      "start": 324.319,
+      "duration": 3.361
+    },
+    {
+      "text": "durch die Türen und lugt immer so ein",
+      "start": 325.84,
+      "duration": 3.0
+    },
+    {
+      "text": "bisschen in die Ecken mit dem",
+      "start": 327.68,
+      "duration": 2.72
+    },
+    {
+      "text": "Leidersensor und du siehst auch, wie",
+      "start": 328.84,
+      "duration": 3.56
+    },
+    {
+      "text": "sich die Karte immer weiter aufbaut und",
+      "start": 330.4,
+      "duration": 3.6
+    },
+    {
+      "text": "das hat er auch recht zügig hier",
+      "start": 332.4,
+      "duration": 4.6
+    },
+    {
+      "text": "erledigt auf knapp 110 m² sind es hier",
+      "start": 334.0,
+      "duration": 5.6
+    },
+    {
+      "text": "bei auch in knapp 5 Minuten einmal durch",
+      "start": 337.0,
+      "duration": 4.0
+    },
+    {
+      "text": "und danach konnte ich die Karte",
+      "start": 339.6,
+      "duration": 3.28
+    },
+    {
+      "text": "verwenden und entsprechend dann die",
+      "start": 341.0,
+      "duration": 3.52
+    },
+    {
+      "text": "Räume auch einpflegen, sodass der",
+      "start": 342.88,
+      "duration": 3.039
+    },
+    {
+      "text": "Stopsaugroboter auch weiß in welchem",
+      "start": 344.52,
+      "duration": 3.28
+    },
+    {
+      "text": "Raum er sich befindet. zur Reinigung",
+      "start": 345.919,
+      "duration": 4.441
+    },
+    {
+      "text": "selber. Saugen tut der Stoffsaugroboter",
+      "start": 347.8,
+      "duration": 4.8
+    },
+    {
+      "text": "wirklich gut. Und was besonders gut",
+      "start": 350.36,
+      "duration": 3.92
+    },
+    {
+      "text": "funktioniert, ist eben das Wischen mit",
+      "start": 352.6,
+      "duration": 3.48
+    },
+    {
+      "text": "der Rolle. Dadurch, dass die Rolle zum",
+      "start": 354.28,
+      "duration": 4.0
+    },
+    {
+      "text": "einen dauerhaft befeuchtet wird und",
+      "start": 356.08,
+      "duration": 3.8
+    },
+    {
+      "text": "gereinigt wird, verschleppt er eben",
+      "start": 358.28,
+      "duration": 3.56
+    },
+    {
+      "text": "nicht die ganze Zeit irgendwelchen Dreck",
+      "start": 359.88,
+      "duration": 4.24
+    },
+    {
+      "text": "über den Boden und mit einem Kilo",
+      "start": 361.84,
+      "duration": 4.56
+    },
+    {
+      "text": "Anpressdruck sorgt er sich dann auch um",
+      "start": 364.12,
+      "duration": 4.639
+    },
+    {
+      "text": "etwas härtere Verschmutzungen. Was recht",
+      "start": 366.4,
+      "duration": 5.079
+    },
+    {
+      "text": "gewöhnungsbedürftig ist, ist das Motor",
+      "start": 368.759,
+      "duration": 4.88
+    },
+    {
+      "text": "aufheulen auf Teppichen. Da kommt's",
+      "start": 371.479,
+      "duration": 4.681
+    },
+    {
+      "text": "immer zu einer Sinuskurvenmäßigen",
+      "start": 373.639,
+      "duration": 4.28
+    },
+    {
+      "text": "Lautstärke, weil er immer wieder den",
+      "start": 376.16,
+      "duration": 3.8
+    },
+    {
+      "text": "Motor aufhollen lässt, äh weil er den",
+      "start": 377.919,
+      "duration": 5.321
+    },
+    {
+      "text": "Teppich erkennt.",
+      "start": 379.96,
+      "duration": 3.28
+    },
+    {
+      "text": "Und bei einer Raumreinigung hier bei uns",
+      "start": 386.12,
+      "duration": 4.919
+    },
+    {
+      "text": "im Kinderzimmer, da hatte ich ein",
+      "start": 388.479,
+      "duration": 4.44
+    },
+    {
+      "text": "komisches Phänomen. Der hat nämlich",
+      "start": 391.039,
+      "duration": 5.0
+    },
+    {
+      "text": "einfach mal kurz ins Zimmer geguckt, hat",
+      "start": 392.919,
+      "duration": 4.441
+    },
+    {
+      "text": "dann eine Ecke gereinigt, hat dann",
+      "start": 396.039,
+      "duration": 3.521
+    },
+    {
+      "text": "gesagt, ich bin fertig. Beim zweiten Mal",
+      "start": 397.36,
+      "duration": 4.32
+    },
+    {
+      "text": "ist er dann eine Schlangellinie durch",
+      "start": 399.56,
+      "duration": 4.759
+    },
+    {
+      "text": "das zugestellte Kinderzimmer gefahren,",
+      "start": 401.68,
+      "duration": 5.32
+    },
+    {
+      "text": "hat aber keine Ecken oder so gereinigt.",
+      "start": 404.319,
+      "duration": 5.241
+    },
+    {
+      "text": "Das war tatsächlich etwas merkwürdig,",
+      "start": 407.0,
+      "duration": 5.12
+    },
+    {
+      "text": "aber da war wahrscheinlich zu viel los",
+      "start": 409.56,
+      "duration": 4.44
+    },
+    {
+      "text": "im Kinderzimmer. Wenn du den",
+      "start": 412.12,
+      "duration": 3.6
+    },
+    {
+      "text": "Staubsaugroboter von Home Assistant",
+      "start": 414.0,
+      "duration": 3.639
+    },
+    {
+      "text": "losgelöst betreiben möchtest, da wirst",
+      "start": 415.72,
+      "duration": 3.319
+    },
+    {
+      "text": "du aber wahrscheinlich nicht hier auf",
+      "start": 417.639,
+      "duration": 3.24
+    },
+    {
+      "text": "dem Kanal landen, dann kannst du da auch",
+      "start": 419.039,
+      "duration": 4.28
+    },
+    {
+      "text": "Zeitpläne in der App hinterlegen und den",
+      "start": 420.879,
+      "duration": 4.521
+    },
+    {
+      "text": "Staubsaugroboter quasi auch direkt",
+      "start": 423.319,
+      "duration": 4.921
+    },
+    {
+      "text": "losgelöst von allem äh quasi starten.",
+      "start": 425.4,
+      "duration": 4.16
+    },
+    {
+      "text": "Aber wir wollen das Ganze ja in Home",
+      "start": 428.24,
+      "duration": 3.72
+    },
+    {
+      "text": "Assistant integrieren und dadurch, dass",
+      "start": 429.56,
+      "duration": 4.68
+    },
+    {
+      "text": "Switchpot mit Home Assistant durch Works",
+      "start": 431.96,
+      "duration": 4.6
+    },
+    {
+      "text": "with Home Assistant mittlerweile ja auch",
+      "start": 434.24,
+      "duration": 4.16
+    },
+    {
+      "text": "ganz gut zusammenarbeitet, haben wir",
+      "start": 436.56,
+      "duration": 4.919
+    },
+    {
+      "text": "hier weniger Probleme. Was ich sehr",
+      "start": 438.4,
+      "duration": 5.4
+    },
+    {
+      "text": "begrüßt habe, war das Update auf Meta",
+      "start": 441.479,
+      "duration": 3.881
+    },
+    {
+      "text": "1.4.",
+      "start": 443.8,
+      "duration": 3.399
+    },
+    {
+      "text": "Darüber lässt sich der Staubsaugrobater",
+      "start": 445.36,
+      "duration": 3.8
+    },
+    {
+      "text": "wirklich tadellos, z.B. in Apple Home",
+      "start": 447.199,
+      "duration": 4.601
+    },
+    {
+      "text": "integrieren. Du kannst dann quasi über",
+      "start": 449.16,
+      "duration": 4.159
+    },
+    {
+      "text": "die Switchboard App direkt den",
+      "start": 451.8,
+      "duration": 5.239
+    },
+    {
+      "text": "Staubsauger in Meta in die Apple Home",
+      "start": 453.319,
+      "duration": 5.44
+    },
+    {
+      "text": "App oder eben in Home Assistant auch",
+      "start": 457.039,
+      "duration": 4.081
+    },
+    {
+      "text": "freigeben. Das habe ich auch getan. In",
+      "start": 458.759,
+      "duration": 3.921
+    },
+    {
+      "text": "der Apple Home App gar kein Problem. Du",
+      "start": 461.12,
+      "duration": 4.199
+    },
+    {
+      "text": "hast durch App den Metaststandard 1.4",
+      "start": 462.68,
+      "duration": 4.359
+    },
+    {
+      "text": "dann entsprechend auch die Räume zur",
+      "start": 465.319,
+      "duration": 3.761
+    },
+    {
+      "text": "Auswahl und kannst dann da auch den",
+      "start": 467.039,
+      "duration": 3.921
+    },
+    {
+      "text": "Staubsaugroboter in die einzelnen Räume",
+      "start": 469.08,
+      "duration": 4.2
+    },
+    {
+      "text": "schicken und eine Einzelraumreinigung",
+      "start": 470.96,
+      "duration": 4.16
+    },
+    {
+      "text": "anstoßen. Bei Homeson sieht das noch",
+      "start": 473.28,
+      "duration": 5.039
+    },
+    {
+      "text": "etwas reduzierter aus. Homeson ist zwar",
+      "start": 475.12,
+      "duration": 5.079
+    },
+    {
+      "text": "eine der Plattform, die Metal noch",
+      "start": 478.319,
+      "duration": 3.961
+    },
+    {
+      "text": "vorrangig am besten unterstützt,",
+      "start": 480.199,
+      "duration": 3.521
+    },
+    {
+      "text": "allerdings haben wir das Feature der",
+      "start": 482.28,
+      "duration": 3.759
+    },
+    {
+      "text": "Einzelraumreinigung, die",
+      "start": 483.72,
+      "duration": 4.84
+    },
+    {
+      "text": "Staubsaugroboter in 1.4 eben",
+      "start": 486.039,
+      "duration": 4.361
+    },
+    {
+      "text": "unterstützen, noch nicht integriert. Da",
+      "start": 488.56,
+      "duration": 3.479
+    },
+    {
+      "text": "sind sie gerade auf dem Weg, aber die",
+      "start": 490.4,
+      "duration": 3.4
+    },
+    {
+      "text": "Entwickler haben da wohl gerade",
+      "start": 492.039,
+      "duration": 3.361
+    },
+    {
+      "text": "Schwierigkeiten, die einzelnen Pull",
+      "start": 493.8,
+      "duration": 3.64
+    },
+    {
+      "text": "Requests auch ins System zu bekommen.",
+      "start": 495.4,
+      "duration": 4.359
+    },
+    {
+      "text": "Aber wenn, dann soll das Ding natürlich",
+      "start": 497.44,
+      "duration": 4.68
+    },
+    {
+      "text": "auch sauber und gut funktionieren. Wenn",
+      "start": 499.759,
+      "duration": 4.641
+    },
+    {
+      "text": "wir uns den Stopsaugroboter mal kurz",
+      "start": 502.12,
+      "duration": 4.32
+    },
+    {
+      "text": "hier in Home Assistant anschauen, ich",
+      "start": 504.4,
+      "duration": 5.28
+    },
+    {
+      "text": "habe ihn in über Meta integriert und das",
+      "start": 506.44,
+      "duration": 4.64
+    },
+    {
+      "text": "funktioniert tatsächlich auch sehr sehr",
+      "start": 509.68,
+      "duration": 3.08
+    },
+    {
+      "text": "unkompliziert. Du fügst einfach ein",
+      "start": 511.08,
+      "duration": 4.12
+    },
+    {
+      "text": "neues Metaggerät hinzu und lässt dann",
+      "start": 512.76,
+      "duration": 3.839
+    },
+    {
+      "text": "den Code über die Switchboard App",
+      "start": 515.2,
+      "duration": 2.68
+    },
+    {
+      "text": "generieren und kannst den dann",
+      "start": 516.599,
+      "duration": 2.92
+    },
+    {
+      "text": "entsprechend einfügen. Was wir jetzt",
+      "start": 517.88,
+      "duration": 2.76
+    },
+    {
+      "text": "gerade sehen ist, dass der",
+      "start": 519.519,
+      "duration": 2.76
+    },
+    {
+      "text": "Stopsaugroboter einen Fehler hat. Kein",
+      "start": 520.64,
+      "duration": 3.079
+    },
+    {
+      "text": "Wunder, der steht ja auch gerade hinter",
+      "start": 522.279,
+      "duration": 3.641
+    },
+    {
+      "text": "mir, wie du gerade gesehen hast. Deshalb",
+      "start": 523.719,
+      "duration": 3.761
+    },
+    {
+      "text": "beschwert er sich hier gerade.",
+      "start": 525.92,
+      "duration": 3.8
+    },
+    {
+      "text": "Rudimentäre Befehle sind hier möglich.",
+      "start": 527.48,
+      "duration": 3.919
+    },
+    {
+      "text": "Du kannst den starten, pausieren,",
+      "start": 529.72,
+      "duration": 4.2
+    },
+    {
+      "text": "stoppen und zurück zum Doc schicken und",
+      "start": 531.399,
+      "duration": 4.641
+    },
+    {
+      "text": "du bekommst immer einen Sensor mit",
+      "start": 533.92,
+      "duration": 3.72
+    },
+    {
+      "text": "dabei, wie gerade der Betriebszustand",
+      "start": 536.04,
+      "duration": 2.76
+    },
+    {
+      "text": "ist. Das heißt, ist er gerade am",
+      "start": 537.64,
+      "duration": 2.96
+    },
+    {
+      "text": "Reinigen, hat er einen Fehler und kannst",
+      "start": 538.8,
+      "duration": 3.92
+    },
+    {
+      "text": "darauf entsprechend dann reagieren. Das",
+      "start": 540.6,
+      "duration": 3.799
+    },
+    {
+      "text": "ebenso auch noch die Möglichkeit, den",
+      "start": 542.72,
+      "duration": 4.119
+    },
+    {
+      "text": "Reinigungsmodus quasi einmal zu",
+      "start": 544.399,
+      "duration": 5.041
+    },
+    {
+      "text": "modifizieren. Also, wie stark soll er",
+      "start": 546.839,
+      "duration": 4.761
+    },
+    {
+      "text": "denn jetzt saugen? Ich habe ihn zuerst",
+      "start": 549.44,
+      "duration": 3.92
+    },
+    {
+      "text": "in Home Assistant integriert. Wenn du",
+      "start": 551.6,
+      "duration": 3.32
+    },
+    {
+      "text": "das Gerät dann noch mal in Apple Home",
+      "start": 553.36,
+      "duration": 3.0
+    },
+    {
+      "text": "nutzen möchtest, dann kannst du das",
+      "start": 554.92,
+      "duration": 4.039
+    },
+    {
+      "text": "Gerät hier teilen und kannst dann quasi",
+      "start": 556.36,
+      "duration": 5.32
+    },
+    {
+      "text": "hier einen neuen Metacode generieren.",
+      "start": 558.959,
+      "duration": 4.56
+    },
+    {
+      "text": "Ähm, das habe ich auch getan und darüber",
+      "start": 561.68,
+      "duration": 4.2
+    },
+    {
+      "text": "lässt sich dann eben entsprechend auch",
+      "start": 563.519,
+      "duration": 4.681
+    },
+    {
+      "text": "die Apple Home App benutzen. Ich zeig's",
+      "start": 565.88,
+      "duration": 4.0
+    },
+    {
+      "text": "dir hier mal kurz. Kannst du die",
+      "start": 568.2,
+      "duration": 3.8
+    },
+    {
+      "text": "Raumreinigung quasi auch einmal",
+      "start": 569.88,
+      "duration": 3.68
+    },
+    {
+      "text": "ansteuern. Ich würde sagen, wir gucken",
+      "start": 572.0,
+      "duration": 3.16
+    },
+    {
+      "text": "jetzt mal, dass wir das Gerät in der",
+      "start": 573.56,
+      "duration": 4.24
+    },
+    {
+      "text": "Garage installiert bekommen sodass wir",
+      "start": 575.16,
+      "duration": 4.32
+    },
+    {
+      "text": "dann auch im Anschluss uns um die",
+      "start": 577.8,
+      "duration": 5.96
+    },
+    {
+      "text": "Automatisierung kümmern können.",
+      "start": 579.48,
+      "duration": 4.28
+    },
+    {
+      "text": "Innerhalb der Garage sieht's tatsächlich",
+      "start": 587.279,
+      "duration": 5.12
+    },
+    {
+      "text": "jetzt so aus, absatz von den Kamas, die",
+      "start": 589.079,
+      "duration": 5.121
+    },
+    {
+      "text": "hier aufnehmen. Der Boden ist jetzt",
+      "start": 592.399,
+      "duration": 3.321
+    },
+    {
+      "text": "gerade freigeräumt, das heißt, ich werde",
+      "start": 594.2,
+      "duration": 4.12
+    },
+    {
+      "text": "jetzt gleich einmal den Switchpot in den",
+      "start": 595.72,
+      "duration": 4.92
+    },
+    {
+      "text": "Lernmodus für diesen Raum hier stecken.",
+      "start": 598.32,
+      "duration": 3.56
+    },
+    {
+      "text": "Das Ganze, falls ihr euch wundern",
+      "start": 600.64,
+      "duration": 3.52
+    },
+    {
+      "text": "solltet, das Ganze passiert hier über",
+      "start": 601.88,
+      "duration": 5.12
+    },
+    {
+      "text": "DLAN und da hinten hängt noch ein Access",
+      "start": 604.16,
+      "duration": 4.88
+    },
+    {
+      "text": "Point von Unify. Das ganze ist ein",
+      "start": 607.0,
+      "duration": 5.32
+    },
+    {
+      "text": "separates Vladen und darüber kommt aber",
+      "start": 609.04,
+      "duration": 5.96
+    },
+    {
+      "text": "der S20 trotzdem hinweg. Das heißt, der",
+      "start": 612.32,
+      "duration": 5.0
+    },
+    {
+      "text": "darf jetzt hier einmal auch per Metter",
+      "start": 615.0,
+      "duration": 4.8
+    },
+    {
+      "text": "in unserem Netzwerk in separierten",
+      "start": 617.32,
+      "duration": 5.639
+    },
+    {
+      "text": "Vlands sich hier um herkümmern. Das",
+      "start": 619.8,
+      "duration": 4.68
+    },
+    {
+      "text": "heißt, ich schick den jetzt einmal los",
+      "start": 622.959,
+      "duration": 2.601
+    },
+    {
+      "text": "und der wird jetzt einmal in den",
+      "start": 624.48,
+      "duration": 3.039
+    },
+    {
+      "text": "Lernmodus versetzt. In Anbetracht des",
+      "start": 625.56,
+      "duration": 3.88
+    },
+    {
+      "text": "überschaubaren Raums war das Anlehen als",
+      "start": 627.519,
+      "duration": 3.481
+    },
+    {
+      "text": "auch der erste Reinigungsvorgang",
+      "start": 629.44,
+      "duration": 3.44
+    },
+    {
+      "text": "natürlich auch schnell erledigt und dann",
+      "start": 631.0,
+      "duration": 2.839
+    },
+    {
+      "text": "wurde das Gerät auch schon wieder",
+      "start": 632.88,
+      "duration": 2.28
+    },
+    {
+      "text": "rückwärts eingeparkt und ich konnte",
+      "start": 633.839,
+      "duration": 2.921
+    },
+    {
+      "text": "wieder hoch. Für die Automatisierung",
+      "start": 635.16,
+      "duration": 3.479
+    },
+    {
+      "text": "starten wir einmal nackig, würde ich",
+      "start": 636.76,
+      "duration": 4.96
+    },
+    {
+      "text": "sagen. Den Auslöser wollen wir mal auf",
+      "start": 638.639,
+      "duration": 6.601
+    },
+    {
+      "text": "den Zustand der Garage. Wir machen mal",
+      "start": 641.72,
+      "duration": 6.359
+    },
+    {
+      "text": "das Garagentor müsste es sein. Da haben",
+      "start": 645.24,
+      "duration": 6.159
+    },
+    {
+      "text": "wir's. das bei mir Cover Entity über",
+      "start": 648.079,
+      "duration": 5.401
+    },
+    {
+      "text": "einen Rademacheraktor",
+      "start": 651.399,
+      "duration": 4.321
+    },
+    {
+      "text": "und da wollen wir von offen",
+      "start": 653.48,
+      "duration": 4.76
+    },
+    {
+      "text": "zugeschlossen",
+      "start": 655.72,
+      "duration": 7.64
+    },
+    {
+      "text": "das Ganze auslösen lassen, aber nur",
+      "start": 658.24,
+      "duration": 7.92
+    },
+    {
+      "text": "wenn wir das Auto nicht in der Garage",
+      "start": 663.36,
+      "duration": 5.24
+    },
+    {
+      "text": "haben. Das ist wiederum ein Sensor, den",
+      "start": 666.16,
+      "duration": 3.96
+    },
+    {
+      "text": "ich selbst gebaut habe, ein ESP Home",
+      "start": 668.6,
+      "duration": 3.52
+    },
+    {
+      "text": "Sensor mit Ultraschallsensor. Ich habe",
+      "start": 670.12,
+      "duration": 3.88
+    },
+    {
+      "text": "dazu auch mal ein Short gemacht. Ähm,",
+      "start": 672.12,
+      "duration": 3.76
+    },
+    {
+      "text": "das Ganze funktioniert tatsächlich sehr,",
+      "start": 674.0,
+      "duration": 5.04
+    },
+    {
+      "text": "sehr gut. Und so erfahren wir dann, ob",
+      "start": 675.88,
+      "duration": 4.759
+    },
+    {
+      "text": "das Auto auch in der Garage ist an",
+      "start": 679.04,
+      "duration": 4.4
+    },
+    {
+      "text": "unserer Stelle. Und das soll natürlich",
+      "start": 680.639,
+      "duration": 4.121
+    },
+    {
+      "text": "nicht so sein. Damit wir das Ganze",
+      "start": 683.44,
+      "duration": 2.12
+    },
+    {
+      "text": "vielleicht noch mal ein bisschen",
+      "start": 684.76,
+      "duration": 4.04
+    },
+    {
+      "text": "absichern, sollte das Tor vielleicht",
+      "start": 685.56,
+      "duration": 4.92
+    },
+    {
+      "text": "auch",
+      "start": 688.8,
+      "duration": 4.68
+    },
+    {
+      "text": "5 Minuten lang geschlossen sein und 5",
+      "start": 690.48,
+      "duration": 6.159
+    },
+    {
+      "text": "Minuten lang frei sein, so dass wir da",
+      "start": 693.48,
+      "duration": 4.96
+    },
+    {
+      "text": "noch mal eine Absicherung haben. Nicht,",
+      "start": 696.639,
+      "duration": 3.721
+    },
+    {
+      "text": "dass ich das Tor einfach nur mal kurz",
+      "start": 698.44,
+      "duration": 3.92
+    },
+    {
+      "text": "schließe, der Sensor vielleicht das Auto",
+      "start": 700.36,
+      "duration": 4.279
+    },
+    {
+      "text": "gerade nicht sauber erkennt, aber so",
+      "start": 702.36,
+      "duration": 4.0
+    },
+    {
+      "text": "haben wir zumindest eine Sicherung.",
+      "start": 704.639,
+      "duration": 2.841
+    },
+    {
+      "text": "Meine, er würde auch unter das Auto",
+      "start": 706.36,
+      "duration": 3.64
+    },
+    {
+      "text": "passen. Das Auto ist relativ hoch. Aber",
+      "start": 707.48,
+      "duration": 4.44
+    },
+    {
+      "text": "ne, lieber die leere Garage einmal",
+      "start": 710.0,
+      "duration": 3.6
+    },
+    {
+      "text": "sauber machen. Und was wollen wir dann",
+      "start": 711.92,
+      "duration": 5.359
+    },
+    {
+      "text": "machen? Wir wollen den Vacum Start",
+      "start": 713.6,
+      "duration": 6.799
+    },
+    {
+      "text": "Service ausführen und wollen hier den",
+      "start": 717.279,
+      "duration": 6.12
+    },
+    {
+      "text": "S20 ausführen",
+      "start": 720.399,
+      "duration": 5.481
+    },
+    {
+      "text": "und speichern das Ganze ab. Und wir",
+      "start": 723.399,
+      "duration": 7.68
+    },
+    {
+      "text": "wollen, dass der Switchbot S20 saugt,",
+      "start": 725.88,
+      "duration": 7.959
+    },
+    {
+      "text": "wenn die Garage geschlossen wird. Keren",
+      "start": 731.079,
+      "duration": 4.32
+    },
+    {
+      "text": "Nachtrag noch. Ich habe noch zwei",
+      "start": 733.839,
+      "duration": 3.0
+    },
+    {
+      "text": "Absicherungen reingemacht, damit der",
+      "start": 735.399,
+      "duration": 4.161
+    },
+    {
+      "text": "Staubsauger nicht ganz zu oft fährt.",
+      "start": 736.839,
+      "duration": 4.401
+    },
+    {
+      "text": "Also, erstmal habe ich die Überprüfung",
+      "start": 739.56,
+      "duration": 4.079
+    },
+    {
+      "text": "der Wallbox, dass diese auch noch mal",
+      "start": 741.24,
+      "duration": 6.399
+    },
+    {
+      "text": "dazu ähm den Sensorwert kein Fahrzeug",
+      "start": 743.639,
+      "duration": 6.44
+    },
+    {
+      "text": "verbunden ausgibt. Noch mal zusätzliche",
+      "start": 747.639,
+      "duration": 4.64
+    },
+    {
+      "text": "Absicherung und ich möchte die",
+      "start": 750.079,
+      "duration": 3.681
+    },
+    {
+      "text": "Automatisierung nur einmal pro Woche",
+      "start": 752.279,
+      "duration": 3.24
+    },
+    {
+      "text": "laufen lassen. Das heißt, ich gucke auf",
+      "start": 753.76,
+      "duration": 4.0
+    },
+    {
+      "text": "das Last Trigger diese Automatisierung",
+      "start": 755.519,
+      "duration": 4.721
+    },
+    {
+      "text": "und guck somit, dass die Automatisierung",
+      "start": 757.76,
+      "duration": 4.72
+    },
+    {
+      "text": "nur einmal in der Woche tatsächlich auch",
+      "start": 760.24,
+      "duration": 5.2
+    },
+    {
+      "text": "startet. Vielleicht kennst du mein Video",
+      "start": 762.48,
+      "duration": 4.32
+    },
+    {
+      "text": "schaffe erstmal Grundlagen und",
+      "start": 765.44,
+      "duration": 4.04
+    },
+    {
+      "text": "Automatisierungen. Das ist eine das",
+      "start": 766.8,
+      "duration": 4.039
+    },
+    {
+      "text": "grundliegende Video, was ich hier",
+      "start": 769.48,
+      "duration": 3.0
+    },
+    {
+      "text": "hochgeladen habe und da geht's unter",
+      "start": 770.839,
+      "duration": 3.321
+    },
+    {
+      "text": "anderem darum, eine Datenlage zu",
+      "start": 772.48,
+      "duration": 3.68
+    },
+    {
+      "text": "schaffen. Und du siehst, ich habe jetzt",
+      "start": 774.16,
+      "duration": 4.56
+    },
+    {
+      "text": "mehrere Geräte und möchte eigentlich nur",
+      "start": 776.16,
+      "duration": 4.28
+    },
+    {
+      "text": "mich um den Staubsauger kümmern, aber",
+      "start": 778.72,
+      "duration": 3.16
+    },
+    {
+      "text": "mir kommen jetzt verschiedenste",
+      "start": 780.44,
+      "duration": 3.44
+    },
+    {
+      "text": "Sensorwerte natürlich auch noch mal",
+      "start": 781.88,
+      "duration": 3.8
+    },
+    {
+      "text": "zugute, dass ich die habe und kann jetzt",
+      "start": 783.88,
+      "duration": 4.16
+    },
+    {
+      "text": "hier die Automatisierung entsprechend",
+      "start": 785.68,
+      "duration": 4.68
+    },
+    {
+      "text": "auch noch an den Tagesbedarf knüpfen.",
+      "start": 788.04,
+      "duration": 3.88
+    },
+    {
+      "text": "Ich empfehle dir das Video mal und",
+      "start": 790.36,
+      "duration": 3.96
+    },
+    {
+      "text": "verknüppe es dir hier oben. Vielen Dank",
+      "start": 791.92,
+      "duration": 4.44
+    },
+    {
+      "text": "fürs Einschalten zu und dran bleiben in",
+      "start": 794.32,
+      "duration": 3.8
+    },
+    {
+      "text": "diesem Video. Möchtest du noch mehr von",
+      "start": 796.36,
+      "duration": 3.44
+    },
+    {
+      "text": "mir sehen, dann steig doch gerne auch",
+      "start": 798.12,
+      "duration": 3.88
+    },
+    {
+      "text": "auf Instagram und TikTok mit ein, denn",
+      "start": 799.8,
+      "duration": 4.039
+    },
+    {
+      "text": "da bespiele ich natürlich die Plattform",
+      "start": 802.0,
+      "duration": 3.68
+    },
+    {
+      "text": "auch noch mal mit Kurzvideos. Was sagst",
+      "start": 803.839,
+      "duration": 3.321
+    },
+    {
+      "text": "du? Braucht man einen Staubsaugroboter",
+      "start": 805.68,
+      "duration": 3.92
+    },
+    {
+      "text": "in der Garage? Wahrscheinlich eher",
+      "start": 807.16,
+      "duration": 4.88
+    },
+    {
+      "text": "nicht, aber ich wollte mal dafür sorgen,",
+      "start": 809.6,
+      "duration": 3.96
+    },
+    {
+      "text": "dass dieser Staubsaugroboter sich auch",
+      "start": 812.04,
+      "duration": 4.359
+    },
+    {
+      "text": "mal in anderen Gefilden als Wohnungen,",
+      "start": 813.56,
+      "duration": 4.279
+    },
+    {
+      "text": "Pakettböden und Teppichen",
+      "start": 816.399,
+      "duration": 3.481
+    },
+    {
+      "text": "auseinandersetzen darf. Und das hat er",
+      "start": 817.839,
+      "duration": 4.161
+    },
+    {
+      "text": "doch ganz gut hinbekommen. Solltest du",
+      "start": 819.88,
+      "duration": 4.44
+    },
+    {
+      "text": "auch den S20 einmal dir besorgen wollen,",
+      "start": 822.0,
+      "duration": 4.32
+    },
+    {
+      "text": "dann findest du den Link in unten in der",
+      "start": 824.32,
+      "duration": 3.759
+    },
+    {
+      "text": "Beschreibung. Vielen Dank fürs",
+      "start": 826.32,
+      "duration": 4.759
+    },
+    {
+      "text": "Zuschauen.",
+      "start": 828.079,
+      "duration": 3.0
+    }
+  ]
+}

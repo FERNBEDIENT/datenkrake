@@ -1,0 +1,2646 @@
+{
+  "video_id": "39H9xhUJ_HU",
+  "title": "UniFi Protect 7.0 | Was sind die neuen Kameraüberwachungsfeatures?",
+  "url": "https://www.youtube.com/watch?v=39H9xhUJ_HU",
+  "upload_date": null,
+  "duration": 991.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 0.12,
+      "duration": 2.559
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 1.48,
+      "duration": 2.92
+    },
+    {
+      "text": "eingeschaltet hast. Heute geht es um",
+      "start": 2.679,
+      "duration": 4.521
+    },
+    {
+      "text": "Unify, genauer gesagt um Unify Protect",
+      "start": 4.4,
+      "duration": 5.4
+    },
+    {
+      "text": "Version 7.0. Da hat Unifi was Neues",
+      "start": 7.2,
+      "duration": 4.0
+    },
+    {
+      "text": "rausgehauen und wir schauen uns jetzt",
+      "start": 9.8,
+      "duration": 2.879
+    },
+    {
+      "text": "mal in diesem Video ein bisschen an, was",
+      "start": 11.2,
+      "duration": 2.96
+    },
+    {
+      "text": "gibt's für neue Features und mein",
+      "start": 12.679,
+      "duration": 2.801
+    },
+    {
+      "text": "letztes Protect Video ist ja auch schon",
+      "start": 14.16,
+      "duration": 2.76
+    },
+    {
+      "text": "bisschen her. Wir schauen auch allgemein",
+      "start": 15.48,
+      "duration": 3.04
+    },
+    {
+      "text": "noch mal drauf, was gibt's für neue",
+      "start": 16.92,
+      "duration": 3.68
+    },
+    {
+      "text": "Möglichkeiten. Ich grundsätzlich kann",
+      "start": 18.52,
+      "duration": 3.759
+    },
+    {
+      "text": "man sagen, dass dieses Update so ein",
+      "start": 20.6,
+      "duration": 3.36
+    },
+    {
+      "text": "bisschen auch unter diesen ganzen AI",
+      "start": 22.279,
+      "duration": 3.441
+    },
+    {
+      "text": "Geschichten steht, dass es da neue",
+      "start": 23.96,
+      "duration": 3.399
+    },
+    {
+      "text": "Möglichkeiten gibt. Wir haben neue",
+      "start": 25.72,
+      "duration": 3.319
+    },
+    {
+      "text": "Möglichkeiten Dashboard aufzubauen, wir",
+      "start": 27.359,
+      "duration": 3.76
+    },
+    {
+      "text": "können die Kameras neu gruppieren und",
+      "start": 29.039,
+      "duration": 3.881
+    },
+    {
+      "text": "sortieren. Also, da ist vieles cooles",
+      "start": 31.119,
+      "duration": 3.081
+    },
+    {
+      "text": "dabei, was wir uns in diesem Video mal",
+      "start": 32.92,
+      "duration": 2.52
+    },
+    {
+      "text": "ein bisschen näher anschauen würden. Und",
+      "start": 34.2,
+      "duration": 2.44
+    },
+    {
+      "text": "ich würde sagen, wir starten direkt rein",
+      "start": 35.44,
+      "duration": 4.4
+    },
+    {
+      "text": "in den Screencast.",
+      "start": 36.64,
+      "duration": 3.2
+    },
+    {
+      "text": "[musik]",
+      "start": 41.265,
+      "duration": 2.02
+    },
+    {
+      "text": "Starten wir also rein und legen los und",
+      "start": 44.6,
+      "duration": 4.88
+    },
+    {
+      "text": "schauen uns mal die neue Unify Protect 7",
+      "start": 46.64,
+      "duration": 5.12
+    },
+    {
+      "text": "Version an. Ich habe das jetzt so",
+      "start": 49.48,
+      "duration": 3.68
+    },
+    {
+      "text": "gemacht, dass ich jetzt hier einmal z.B.",
+      "start": 51.76,
+      "duration": 2.599
+    },
+    {
+      "text": "den Blogartikel aufgemacht habe. Wir",
+      "start": 53.16,
+      "duration": 2.559
+    },
+    {
+      "text": "werden uns die Release Notes anschauen",
+      "start": 54.359,
+      "duration": 3.52
+    },
+    {
+      "text": "und wir werden natürlich auch einmal in",
+      "start": 55.719,
+      "duration": 4.16
+    },
+    {
+      "text": "Unify selber reingucken, weil ich ja",
+      "start": 57.879,
+      "duration": 4.441
+    },
+    {
+      "text": "mehrere Unify Gateways am Start habe,",
+      "start": 59.879,
+      "duration": 4.401
+    },
+    {
+      "text": "unter anderem auch eine bei uns im Büro,",
+      "start": 62.32,
+      "duration": 3.64
+    },
+    {
+      "text": "äh wo wir dann auch Kameras haben, wo",
+      "start": 64.28,
+      "duration": 3.12
+    },
+    {
+      "text": "wir das Ganze dann auch mal zeigen",
+      "start": 65.96,
+      "duration": 2.68
+    },
+    {
+      "text": "können und wo ich auch vielleicht das",
+      "start": 67.4,
+      "duration": 3.16
+    },
+    {
+      "text": "eine oder andere mal darstellen kann.",
+      "start": 68.64,
+      "duration": 3.08
+    },
+    {
+      "text": "Zunächst mal haben wir hier diesen",
+      "start": 70.56,
+      "duration": 3.32
+    },
+    {
+      "text": "Blogintrag von Unif selber, wo noch mal",
+      "start": 71.72,
+      "duration": 3.96
+    },
+    {
+      "text": "alles so ein bisschen oberflächlich",
+      "start": 73.88,
+      "duration": 3.8
+    },
+    {
+      "text": "zusammengefasst wird. Im Premier geht's",
+      "start": 75.68,
+      "duration": 3.84
+    },
+    {
+      "text": "z.B. Dashboard. Dann haben wir hier noch",
+      "start": 77.68,
+      "duration": 3.88
+    },
+    {
+      "text": "diesen Smart Context mit dem",
+      "start": 79.52,
+      "duration": 5.52
+    },
+    {
+      "text": "Zusammenfassen von visuellen äh ähm",
+      "start": 81.56,
+      "duration": 5.84
+    },
+    {
+      "text": "Erkennungssachen, wo dann auch ähm eine",
+      "start": 85.04,
+      "duration": 4.28
+    },
+    {
+      "text": "Person, die mehrmals erkannt wird, auch",
+      "start": 87.4,
+      "duration": 3.24
+    },
+    {
+      "text": "zusammengefasst wird, s dass man da",
+      "start": 89.32,
+      "duration": 3.479
+    },
+    {
+      "text": "wirklich sich das ganz einfach anschauen",
+      "start": 90.64,
+      "duration": 4.0
+    },
+    {
+      "text": "kann. äh genauso wie wir jetzt hier eine",
+      "start": 92.799,
+      "duration": 5.0
+    },
+    {
+      "text": "private AI Power Search haben, mit den",
+      "start": 94.64,
+      "duration": 5.64
+    },
+    {
+      "text": "Möglichkeiten hier dann auch sogar Fade",
+      "start": 97.799,
+      "duration": 4.761
+    },
+    {
+      "text": "tracken zu können, sofern das möglich",
+      "start": 100.28,
+      "duration": 4.32
+    },
+    {
+      "text": "ist. Ähm, das sind so erstmal so ein",
+      "start": 102.56,
+      "duration": 4.36
+    },
+    {
+      "text": "paar Ober über Oberbegriffe oder",
+      "start": 104.6,
+      "duration": 3.96
+    },
+    {
+      "text": "Oberthemen, die letztendlich Unify",
+      "start": 106.92,
+      "duration": 3.76
+    },
+    {
+      "text": "Protect 7.0 mitbringt. Die werden wir",
+      "start": 108.56,
+      "duration": 3.159
+    },
+    {
+      "text": "uns aber gleich ein bisschen mehr näher",
+      "start": 110.68,
+      "duration": 2.52
+    },
+    {
+      "text": "im Detail anschauen. Ich habe hier auch",
+      "start": 111.719,
+      "duration": 3.68
+    },
+    {
+      "text": "noch mal die Release Notes eingefügt ähm",
+      "start": 113.2,
+      "duration": 5.04
+    },
+    {
+      "text": "von der Version 7.08, 088,",
+      "start": 115.399,
+      "duration": 4.32
+    },
+    {
+      "text": "die ist jetzt vor 9 Tagen ist jetzt mal",
+      "start": 118.24,
+      "duration": 3.68
+    },
+    {
+      "text": "geupdatet worden. Äh, das geht bei Unify",
+      "start": 119.719,
+      "duration": 3.36
+    },
+    {
+      "text": "immer super schnell, dass man da",
+      "start": 121.92,
+      "duration": 2.479
+    },
+    {
+      "text": "irgendwie eine neue Version hat. Und",
+      "start": 123.079,
+      "duration": 3.08
+    },
+    {
+      "text": "hier haben wir aber so ein paar Sachen,",
+      "start": 124.399,
+      "duration": 3.121
+    },
+    {
+      "text": "die da drin stehen. Auch das werde ich",
+      "start": 126.159,
+      "duration": 2.281
+    },
+    {
+      "text": "euch unten in die Videobeschreibung",
+      "start": 127.52,
+      "duration": 1.799
+    },
+    {
+      "text": "packen, so dass ihr das auch noch mal",
+      "start": 128.44,
+      "duration": 2.64
+    },
+    {
+      "text": "gerne nachlesen könnt, weil ich werde",
+      "start": 129.319,
+      "duration": 3.0
+    },
+    {
+      "text": "jetzt hier nicht alles vorstellen, weil",
+      "start": 131.08,
+      "duration": 3.36
+    },
+    {
+      "text": "das würde den Rahmen des Videos",
+      "start": 132.319,
+      "duration": 3.721
+    },
+    {
+      "text": "sprengen. So, wir starten jetzt mal",
+      "start": 134.44,
+      "duration": 2.6
+    },
+    {
+      "text": "rein, gucken jetzt mal in unser",
+      "start": 136.04,
+      "duration": 3.12
+    },
+    {
+      "text": "Dashboard. Ich bin jetzt hier in der",
+      "start": 137.04,
+      "duration": 4.16
+    },
+    {
+      "text": "Unify Protect App auf unserer Dream",
+      "start": 139.16,
+      "duration": 3.799
+    },
+    {
+      "text": "Machine. Wir bei uns im Büro und wir",
+      "start": 141.2,
+      "duration": 4.64
+    },
+    {
+      "text": "sehen hier z.B. insgesamt fünf Kameras",
+      "start": 142.959,
+      "duration": 4.681
+    },
+    {
+      "text": "und ich glaube so das größte Feature,",
+      "start": 145.84,
+      "duration": 3.2
+    },
+    {
+      "text": "was jetzt in dieser Version neu ist,",
+      "start": 147.64,
+      "duration": 3.04
+    },
+    {
+      "text": "ist, dass ich diese diese Ansicht ein",
+      "start": 149.04,
+      "duration": 2.8
+    },
+    {
+      "text": "bisschen anpassen kann. So, wenn ich",
+      "start": 150.68,
+      "duration": 3.0
+    },
+    {
+      "text": "jetzt hier z.B. drauf klicke, kann ich",
+      "start": 151.84,
+      "duration": 3.6
+    },
+    {
+      "text": "die einzelnen Kameras jetzt erstmal ein",
+      "start": 153.68,
+      "duration": 3.44
+    },
+    {
+      "text": "bisschen anordnen und sehe dann hier",
+      "start": 155.44,
+      "duration": 3.28
+    },
+    {
+      "text": "unten in der Ecke auch so einen blauen",
+      "start": 157.12,
+      "duration": 3.839
+    },
+    {
+      "text": "Punkt. Ähm, das coole ist hierbei, ich",
+      "start": 158.72,
+      "duration": 3.68
+    },
+    {
+      "text": "kann ja dann auch die Größe variieren.",
+      "start": 160.959,
+      "duration": 3.28
+    },
+    {
+      "text": "Das heißt, ich kann z.B. sagen, diese",
+      "start": 162.4,
+      "duration": 3.119
+    },
+    {
+      "text": "Kamera hier an der rechten Seite",
+      "start": 164.239,
+      "duration": 2.321
+    },
+    {
+      "text": "interessiert mich nicht, die möchte ich",
+      "start": 165.519,
+      "duration": 2.921
+    },
+    {
+      "text": "ein bisschen kleiner machen. Ähm, diese",
+      "start": 166.56,
+      "duration": 3.52
+    },
+    {
+      "text": "Kamera ist z.B. ganz wichtig für mich,",
+      "start": 168.44,
+      "duration": 3.12
+    },
+    {
+      "text": "damit ich immer sehen kann, wer da so",
+      "start": 170.08,
+      "duration": 3.239
+    },
+    {
+      "text": "vor der Tür steht. Ähm, die andere",
+      "start": 171.56,
+      "duration": 3.08
+    },
+    {
+      "text": "Kamera im Lager mache ich auch ein",
+      "start": 173.319,
+      "duration": 3.041
+    },
+    {
+      "text": "bisschen kleiner. Äh, sodass man sich",
+      "start": 174.64,
+      "duration": 4.239
+    },
+    {
+      "text": "hier z.B. ganz entspannt ein schönes",
+      "start": 176.36,
+      "duration": 3.84
+    },
+    {
+      "text": "Dashboard zusammenbauen kann. Wir",
+      "start": 178.879,
+      "duration": 2.201
+    },
+    {
+      "text": "schieben das mal hier so ein bisschen",
+      "start": 180.2,
+      "duration": 2.959
+    },
+    {
+      "text": "hin und her. Ähm, und dann könnt ihr",
+      "start": 181.08,
+      "duration": 3.68
+    },
+    {
+      "text": "euch da was cooles zusammenbauen. Wir",
+      "start": 183.159,
+      "duration": 3.201
+    },
+    {
+      "text": "sehen hier, das ist wirklich alles schon",
+      "start": 184.76,
+      "duration": 3.24
+    },
+    {
+      "text": "super einfach und easy. Wir könnten",
+      "start": 186.36,
+      "duration": 2.84
+    },
+    {
+      "text": "jetzt z.B. sagen, wir wollen das Ding",
+      "start": 188.0,
+      "duration": 3.04
+    },
+    {
+      "text": "ein bisschen größer oder dann hier unten",
+      "start": 189.2,
+      "duration": 3.72
+    },
+    {
+      "text": "das Lager ein bisschen größer und hier",
+      "start": 191.04,
+      "duration": 3.44
+    },
+    {
+      "text": "die Postablage. So und dann können wir",
+      "start": 192.92,
+      "duration": 3.319
+    },
+    {
+      "text": "das Ganze speichern und dann ist das so",
+      "start": 194.48,
+      "duration": 3.08
+    },
+    {
+      "text": "abgespeichert und dann kann ich mir",
+      "start": 196.239,
+      "duration": 2.881
+    },
+    {
+      "text": "wirklich auch die Kameras so",
+      "start": 197.56,
+      "duration": 3.16
+    },
+    {
+      "text": "zusammenstellen, wie ich das",
+      "start": 199.12,
+      "duration": 3.36
+    },
+    {
+      "text": "letztendlich auch brauche und das ist",
+      "start": 200.72,
+      "duration": 3.599
+    },
+    {
+      "text": "auf jeden Fall schon cooles Feature.",
+      "start": 202.48,
+      "duration": 3.119
+    },
+    {
+      "text": "Hier auf der linken Seite haben wir noch",
+      "start": 204.319,
+      "duration": 3.64
+    },
+    {
+      "text": "mal alle Informationen angezeigt. Hier",
+      "start": 205.599,
+      "duration": 3.64
+    },
+    {
+      "text": "sehen wir z.B. welche aktuelle",
+      "start": 207.959,
+      "duration": 3.681
+    },
+    {
+      "text": "Protectvion auf dem der Dream Machine",
+      "start": 209.239,
+      "duration": 4.841
+    },
+    {
+      "text": "installiert ist und welche Unify",
+      "start": 211.64,
+      "duration": 4.44
+    },
+    {
+      "text": "Version. Ähm und es wird so sein, dass",
+      "start": 214.08,
+      "duration": 4.32
+    },
+    {
+      "text": "man hier bei den neueren Unifires",
+      "start": 216.08,
+      "duration": 4.439
+    },
+    {
+      "text": "Version die Version zurückspielen kann,",
+      "start": 218.4,
+      "duration": 3.479
+    },
+    {
+      "text": "wenn man merkt, okay, das funktioniert",
+      "start": 220.519,
+      "duration": 2.961
+    },
+    {
+      "text": "nicht so, wie es sein soll. Vielleicht",
+      "start": 221.879,
+      "duration": 3.44
+    },
+    {
+      "text": "ist das der Hintergrund, dass es bei der",
+      "start": 223.48,
+      "duration": 2.959
+    },
+    {
+      "text": "einen oder anderen Geld wä nicht so",
+      "start": 225.319,
+      "duration": 2.681
+    },
+    {
+      "text": "funktioniert und man die Option hat,",
+      "start": 226.439,
+      "duration": 3.681
+    },
+    {
+      "text": "dann hier zurückzuspringen. Dann gibt's",
+      "start": 228.0,
+      "duration": 3.84
+    },
+    {
+      "text": "hier noch den Punkt aktive Sessions. Und",
+      "start": 230.12,
+      "duration": 2.88
+    },
+    {
+      "text": "was ich auch cool finde, ist diese",
+      "start": 231.84,
+      "duration": 2.399
+    },
+    {
+      "text": "Rehime Bitweight. Ich weiß nicht, ob ich",
+      "start": 233.0,
+      "duration": 2.439
+    },
+    {
+      "text": "das beim letzten Mal gezeigt habe. Das",
+      "start": 234.239,
+      "duration": 2.72
+    },
+    {
+      "text": "finde ich aber ganz gut, um zu sehen,",
+      "start": 235.439,
+      "duration": 2.961
+    },
+    {
+      "text": "wie die Verbindung ist. Ich bin jetzt",
+      "start": 236.959,
+      "duration": 3.241
+    },
+    {
+      "text": "hier über Internet mit der Dream Machine",
+      "start": 238.4,
+      "duration": 4.199
+    },
+    {
+      "text": "Pro hier im Büro verbunden. Äh und dann",
+      "start": 240.2,
+      "duration": 3.879
+    },
+    {
+      "text": "gibt's natürlich dann noch weitere",
+      "start": 242.599,
+      "duration": 2.92
+    },
+    {
+      "text": "Optionen. Hier sehe ich z.B. noch die",
+      "start": 244.079,
+      "duration": 3.44
+    },
+    {
+      "text": "ganzen Kameras, welche am aktivsten ist",
+      "start": 245.519,
+      "duration": 3.961
+    },
+    {
+      "text": "und wir haben auch jetzt da mittlerweile",
+      "start": 247.519,
+      "duration": 3.881
+    },
+    {
+      "text": "schon Superlink Sensoren am Start. Das",
+      "start": 249.48,
+      "duration": 3.44
+    },
+    {
+      "text": "heißt, wir können hier auch sehen, seit",
+      "start": 251.4,
+      "duration": 4.28
+    },
+    {
+      "text": "wann die Tür zu ist und wann da was",
+      "start": 252.92,
+      "duration": 4.4
+    },
+    {
+      "text": "passiert ist. Schauen wir uns noch diese",
+      "start": 255.68,
+      "duration": 3.279
+    },
+    {
+      "text": "drei weiteren Punkte an. Das ist einmal",
+      "start": 257.32,
+      "duration": 4.319
+    },
+    {
+      "text": "diese Offside Archivierung und dann das",
+      "start": 258.959,
+      "duration": 5.161
+    },
+    {
+      "text": "Nass Share Drive used for Offside",
+      "start": 261.639,
+      "duration": 4.56
+    },
+    {
+      "text": "Archivierung und Intelligence Section",
+      "start": 264.12,
+      "duration": 5.079
+    },
+    {
+      "text": "für related Settings. So, das findet ihr",
+      "start": 266.199,
+      "duration": 4.601
+    },
+    {
+      "text": "ganz einfach, indem ihr hier auf",
+      "start": 269.199,
+      "duration": 3.321
+    },
+    {
+      "text": "Settings klickt und dann gibt's hier",
+      "start": 270.8,
+      "duration": 3.64
+    },
+    {
+      "text": "oben so ein paar einzelne Punkte. Wir",
+      "start": 272.52,
+      "duration": 3.119
+    },
+    {
+      "text": "starten mal mit General, weil ich hier",
+      "start": 274.44,
+      "duration": 2.479
+    },
+    {
+      "text": "noch euch was zeigen wollte. Dieser",
+      "start": 275.639,
+      "duration": 3.321
+    },
+    {
+      "text": "Alarm Manager Mode, der ist auch neu.",
+      "start": 276.919,
+      "duration": 4.12
+    },
+    {
+      "text": "Das heißt, ich kann hier sagen, der soll",
+      "start": 278.96,
+      "duration": 4.16
+    },
+    {
+      "text": "Alarmmanager, also Alarme, die ich ja im",
+      "start": 281.039,
+      "duration": 4.6
+    },
+    {
+      "text": "im Case Manager definiere, lokal",
+      "start": 283.12,
+      "duration": 5.079
+    },
+    {
+      "text": "aufrufen oder global. Das heißt, Univer",
+      "start": 285.639,
+      "duration": 3.921
+    },
+    {
+      "text": "geht ja hier auch klar diesen Weg zu",
+      "start": 288.199,
+      "duration": 2.521
+    },
+    {
+      "text": "sagen, okay, ich habe nicht nur einen",
+      "start": 289.56,
+      "duration": 2.32
+    },
+    {
+      "text": "Standort, sondern ich habe zehn",
+      "start": 290.72,
+      "duration": 2.96
+    },
+    {
+      "text": "Standorte und da möchte ich von allen",
+      "start": 291.88,
+      "duration": 3.84
+    },
+    {
+      "text": "zehn Standorten in dem neuen Zeanager",
+      "start": 293.68,
+      "duration": 3.6
+    },
+    {
+      "text": "sehen, okay, da gibt's jetzt irgendwie",
+      "start": 295.72,
+      "duration": 2.759
+    },
+    {
+      "text": "gerade ein Alarm, da muss ich mal rein",
+      "start": 297.28,
+      "duration": 2.96
+    },
+    {
+      "text": "und müss mir das Ganze mal angucken. Das",
+      "start": 298.479,
+      "duration": 3.56
+    },
+    {
+      "text": "kann man hier auf dieser an dieser Ebene",
+      "start": 300.24,
+      "duration": 3.48
+    },
+    {
+      "text": "entsprechend einstellen. Dann geht's",
+      "start": 302.039,
+      "duration": 3.361
+    },
+    {
+      "text": "weiter mit Intelligence. Das ist",
+      "start": 303.72,
+      "duration": 4.12
+    },
+    {
+      "text": "letztendlich diese lokale AI, die Unify",
+      "start": 305.4,
+      "duration": 4.84
+    },
+    {
+      "text": "jetzt am Start hat, die z.B. Dinge",
+      "start": 307.84,
+      "duration": 4.359
+    },
+    {
+      "text": "erkennt, wie Personen, wie Autos, wie",
+      "start": 310.24,
+      "duration": 4.16
+    },
+    {
+      "text": "Tiere, wie Kennzeichen. Ähm und das",
+      "start": 312.199,
+      "duration": 4.0
+    },
+    {
+      "text": "coole ist hierbei, man kann das, wenn",
+      "start": 314.4,
+      "duration": 2.72
+    },
+    {
+      "text": "man oben noch ein bisschen Geld",
+      "start": 316.199,
+      "duration": 2.921
+    },
+    {
+      "text": "reinwirft, entsprechend für seine",
+      "start": 317.12,
+      "duration": 4.359
+    },
+    {
+      "text": "bestehende Hardware nachrüsten. Das geht",
+      "start": 319.12,
+      "duration": 4.919
+    },
+    {
+      "text": "mit diesem AI Key. Äh, der ist nicht",
+      "start": 321.479,
+      "duration": 4.321
+    },
+    {
+      "text": "ganz günstig, aber das coole ist bei",
+      "start": 324.039,
+      "duration": 4.201
+    },
+    {
+      "text": "diesem AI Key, man kann auch jegliche",
+      "start": 325.8,
+      "duration": 3.839
+    },
+    {
+      "text": "Kameras nehmen. Das heißt, ihr könnt",
+      "start": 328.24,
+      "duration": 3.76
+    },
+    {
+      "text": "auch z.B., wenn ihr Onbrif Kameras habt,",
+      "start": 329.639,
+      "duration": 4.721
+    },
+    {
+      "text": "äh z.B. die Rien Kameras, die ihr noch",
+      "start": 332.0,
+      "duration": 4.039
+    },
+    {
+      "text": "nachträglich noch mit einbindet, können",
+      "start": 334.36,
+      "duration": 3.36
+    },
+    {
+      "text": "der kann der Iiki auch diese",
+      "start": 336.039,
+      "duration": 3.6
+    },
+    {
+      "text": "Funktionalitäten übernehmen, dass der",
+      "start": 337.72,
+      "duration": 3.759
+    },
+    {
+      "text": "auch Personen dann darüber erkennt.",
+      "start": 339.639,
+      "duration": 2.921
+    },
+    {
+      "text": "Letztendlich ist es nichts anderes als",
+      "start": 341.479,
+      "duration": 4.56
+    },
+    {
+      "text": "ein kleiner Computer, der ähm die ganzen",
+      "start": 342.56,
+      "duration": 5.68
+    },
+    {
+      "text": "Daten verarbeitet und das könnte man",
+      "start": 346.039,
+      "duration": 3.841
+    },
+    {
+      "text": "dann hier ganz einfach be Netzwerk",
+      "start": 348.24,
+      "duration": 4.56
+    },
+    {
+      "text": "einbinden und da dann letztendlich die",
+      "start": 349.88,
+      "duration": 5.319
+    },
+    {
+      "text": "ganzen Erkennungen durchführen, wie z.B.",
+      "start": 352.8,
+      "duration": 4.2
+    },
+    {
+      "text": "Face ID oder auch halt wie gesagt das",
+      "start": 355.199,
+      "duration": 4.321
+    },
+    {
+      "text": "Erkennen von Nummernchildern und auch",
+      "start": 357.0,
+      "duration": 4.759
+    },
+    {
+      "text": "das theoretisch sogar Konversationen",
+      "start": 359.52,
+      "duration": 3.88
+    },
+    {
+      "text": "analysieren, aber da bin ich dann auch",
+      "start": 361.759,
+      "duration": 2.641
+    },
+    {
+      "text": "schon ein bisschen, dass ich sage, ja,",
+      "start": 363.4,
+      "duration": 2.6
+    },
+    {
+      "text": "okay, soweit würde ich dann noch nicht",
+      "start": 364.4,
+      "duration": 3.32
+    },
+    {
+      "text": "gehen. Und am Ende kann man da",
+      "start": 366.0,
+      "duration": 3.72
+    },
+    {
+      "text": "entsprechende Alarme und Notifications",
+      "start": 367.72,
+      "duration": 3.72
+    },
+    {
+      "text": "draus bauen. Jetzt fragt ihr euch",
+      "start": 369.72,
+      "duration": 3.72
+    },
+    {
+      "text": "sicher, okay, wie viele AI Keys brauche",
+      "start": 371.44,
+      "duration": 3.479
+    },
+    {
+      "text": "ich denn, um das Ganze zu betreiben? Und",
+      "start": 373.44,
+      "duration": 3.0
+    },
+    {
+      "text": "dafür habe ich hier noch mal diese Setup",
+      "start": 374.919,
+      "duration": 3.521
+    },
+    {
+      "text": "Seite aufgemacht. Ähm, es ist so, dass",
+      "start": 376.44,
+      "duration": 4.039
+    },
+    {
+      "text": "diese AI Key letztendlich ja, wie",
+      "start": 378.44,
+      "duration": 3.44
+    },
+    {
+      "text": "gesagt, ein kleiner Minomputer ist, wo",
+      "start": 380.479,
+      "duration": 3.801
+    },
+    {
+      "text": "dann lokale AI drauf läuft, die dann",
+      "start": 381.88,
+      "duration": 4.8
+    },
+    {
+      "text": "diese ganzen Dinge verarbeitet. Hier",
+      "start": 384.28,
+      "duration": 3.639
+    },
+    {
+      "text": "sehen wir noch mal, welche Funktionen",
+      "start": 386.68,
+      "duration": 4.4
+    },
+    {
+      "text": "das Ganze hat und es ist so, dass diese",
+      "start": 387.919,
+      "duration": 7.081
+    },
+    {
+      "text": "dass dieser AI Key letztendlich für 1000",
+      "start": 391.08,
+      "duration": 6.839
+    },
+    {
+      "text": "ja, für 1000 Geschichten in der Stunde",
+      "start": 395.0,
+      "duration": 4.88
+    },
+    {
+      "text": "ausgelegt ist. Da ist hier noch mal ein",
+      "start": 397.919,
+      "duration": 4.361
+    },
+    {
+      "text": "guter eine gute Frage, ne? How many",
+      "start": 399.88,
+      "duration": 4.599
+    },
+    {
+      "text": "cameras can I key support? Und hier kann",
+      "start": 402.28,
+      "duration": 4.56
+    },
+    {
+      "text": "man sagen, er kann 1000 Smart Detection",
+      "start": 404.479,
+      "duration": 4.44
+    },
+    {
+      "text": "pro Stunde. Äh, das ist natürlich die",
+      "start": 406.84,
+      "duration": 5.72
+    },
+    {
+      "text": "Frage, wie äh viele wie viele wie viel",
+      "start": 408.919,
+      "duration": 5.28
+    },
+    {
+      "text": "passiert auch wirklich, ne? Also das ist",
+      "start": 412.56,
+      "duration": 3.039
+    },
+    {
+      "text": "halt nicht so, dass es auf die Kameras",
+      "start": 414.199,
+      "duration": 3.56
+    },
+    {
+      "text": "begrenzt ist, sondern diese 1000 Smart",
+      "start": 415.599,
+      "duration": 4.28
+    },
+    {
+      "text": "Detections pro Stunde äh in Summe über",
+      "start": 417.759,
+      "duration": 4.201
+    },
+    {
+      "text": "alle Kameras. Ich glaube, das kriegt man",
+      "start": 419.879,
+      "duration": 4.401
+    },
+    {
+      "text": "schon bei, ich sag mal, Bereichen, wo",
+      "start": 421.96,
+      "duration": 5.28
+    },
+    {
+      "text": "wirklich viel los ist, schnell hin. Ähm,",
+      "start": 424.28,
+      "duration": 4.199
+    },
+    {
+      "text": "aber man kann natürlich auch noch",
+      "start": 427.24,
+      "duration": 4.12
+    },
+    {
+      "text": "weitere IKEY hinzufügen. Ähm, mit den",
+      "start": 428.479,
+      "duration": 5.321
+    },
+    {
+      "text": "neuen G6 Edge Kameras ist es so, dass",
+      "start": 431.36,
+      "duration": 4.6
+    },
+    {
+      "text": "die dann letztendlich das Ganze schon",
+      "start": 433.8,
+      "duration": 3.92
+    },
+    {
+      "text": "integriert haben. Wenn wir hier einmal",
+      "start": 435.96,
+      "duration": 3.679
+    },
+    {
+      "text": "noch mal auf Kamera Security gehen, dann",
+      "start": 437.72,
+      "duration": 4.08
+    },
+    {
+      "text": "sehen wir hier z.B., ich gehe noch mal",
+      "start": 439.639,
+      "duration": 4.24
+    },
+    {
+      "text": "auf die Startseite hier zurück. dass wir",
+      "start": 441.8,
+      "duration": 3.799
+    },
+    {
+      "text": "uns das Ganze einmal anschauen können.",
+      "start": 443.879,
+      "duration": 4.04
+    },
+    {
+      "text": "Kamera Security. Äh, da gibt's ja jetzt",
+      "start": 445.599,
+      "duration": 5.0
+    },
+    {
+      "text": "die G6 Edge. Die sind aber hier, glaube",
+      "start": 447.919,
+      "duration": 4.041
+    },
+    {
+      "text": "ich, noch gar nicht gelistet. Genau, die",
+      "start": 450.599,
+      "duration": 3.241
+    },
+    {
+      "text": "sind nämlich im Block noch hier drin. Da",
+      "start": 451.96,
+      "duration": 3.76
+    },
+    {
+      "text": "müssen wir hier einmal zurückgehen. Äh",
+      "start": 453.84,
+      "duration": 4.359
+    },
+    {
+      "text": "und dann sehen wir hier genau diese G6",
+      "start": 455.72,
+      "duration": 5.159
+    },
+    {
+      "text": "Edge und die haben z.B. diesen AI Key",
+      "start": 458.199,
+      "duration": 4.84
+    },
+    {
+      "text": "schon integriert. äh sodass man dann",
+      "start": 460.879,
+      "duration": 3.6
+    },
+    {
+      "text": "hier das nicht mehr kaufen muss. Ich bin",
+      "start": 463.039,
+      "duration": 2.88
+    },
+    {
+      "text": "aber gespannt, die sind wie gesagt ganz",
+      "start": 464.479,
+      "duration": 3.56
+    },
+    {
+      "text": "neu, äh was die dann auch am Ende kosten",
+      "start": 465.919,
+      "duration": 3.4
+    },
+    {
+      "text": "werden und wie die dann auch",
+      "start": 468.039,
+      "duration": 2.84
+    },
+    {
+      "text": "funktionieren. Cooler Vorteil bei denen",
+      "start": 469.319,
+      "duration": 3.081
+    },
+    {
+      "text": "ist halt natürlich, man hat da auch noch",
+      "start": 470.879,
+      "duration": 3.841
+    },
+    {
+      "text": "mal eine Radarfunktion drin, also Radar,",
+      "start": 472.4,
+      "duration": 3.72
+    },
+    {
+      "text": "dass man halt dann auch noch mal sogar",
+      "start": 474.72,
+      "duration": 2.759
+    },
+    {
+      "text": "tracken kann, wie schnell gewisse",
+      "start": 476.12,
+      "duration": 3.44
+    },
+    {
+      "text": "Objekte, Autos oder Personen über ein",
+      "start": 477.479,
+      "duration": 3.84
+    },
+    {
+      "text": "Parkplatz laufen. Also, das sind",
+      "start": 479.56,
+      "duration": 3.72
+    },
+    {
+      "text": "wirklich schon coole Möglichkeiten, die",
+      "start": 481.319,
+      "duration": 3.521
+    },
+    {
+      "text": "Unifiler bietet. Der nächste Punkt, den",
+      "start": 483.28,
+      "duration": 3.44
+    },
+    {
+      "text": "wir hier haben, ist onside Retention.",
+      "start": 484.84,
+      "duration": 2.84
+    },
+    {
+      "text": "Das ist eigentlich auch noch mal eine",
+      "start": 486.72,
+      "duration": 2.879
+    },
+    {
+      "text": "coole Geschichte. Wir haben ja hier z.B.",
+      "start": 487.68,
+      "duration": 3.479
+    },
+    {
+      "text": "bei uns in der Dre Machine Pro einfach",
+      "start": 489.599,
+      "duration": 4.801
+    },
+    {
+      "text": "eine 4 TB Festplatte drin und wir sehen",
+      "start": 491.159,
+      "duration": 5.561
+    },
+    {
+      "text": "hier äh die älteste Aufnahme ist ein",
+      "start": 494.4,
+      "duration": 4.84
+    },
+    {
+      "text": "Monat alt und hier baut Unify",
+      "start": 496.72,
+      "duration": 4.52
+    },
+    {
+      "text": "letztendlich so eine so eine tolle ähm",
+      "start": 499.24,
+      "duration": 6.6
+    },
+    {
+      "text": "ja Storage äh Adjustierung, um das Ganze",
+      "start": 501.24,
+      "duration": 6.399
+    },
+    {
+      "text": "halt noch mal besser aufzubauen. Man",
+      "start": 505.84,
+      "duration": 3.52
+    },
+    {
+      "text": "kann hier auch ähnlich wie man es jetzt",
+      "start": 507.639,
+      "duration": 4.081
+    },
+    {
+      "text": "bei z.B. bei beim WiFi kennt mit den",
+      "start": 509.36,
+      "duration": 3.679
+    },
+    {
+      "text": "unterschiedlichen Geschwindigkeiten kann",
+      "start": 511.72,
+      "duration": 3.439
+    },
+    {
+      "text": "man hier auch sagen, okay, ich will z.B.",
+      "start": 513.039,
+      "duration": 3.961
+    },
+    {
+      "text": "ein ausbalanciertes",
+      "start": 515.159,
+      "duration": 3.88
+    },
+    {
+      "text": "Storage Management, also das heißt, dass",
+      "start": 517.0,
+      "duration": 6.32
+    },
+    {
+      "text": "50% Storage für für gute Kameraqualität",
+      "start": 519.039,
+      "duration": 7.001
+    },
+    {
+      "text": "genutzt werden und 50% für weniger gute.",
+      "start": 523.32,
+      "duration": 4.24
+    },
+    {
+      "text": "Das hat den Vorteil, dass man z.B. sagen",
+      "start": 526.04,
+      "duration": 4.72
+    },
+    {
+      "text": "kann, okay, ich kann 228 Tage zurück das",
+      "start": 527.56,
+      "duration": 4.64
+    },
+    {
+      "text": "aufnehmen. Ähm, es wird dann ja",
+      "start": 530.76,
+      "duration": 3.12
+    },
+    {
+      "text": "wahrscheinlich so sein, dass man äh",
+      "start": 532.2,
+      "duration": 3.6
+    },
+    {
+      "text": "natürlich die ersten 19 Tage die High",
+      "start": 533.88,
+      "duration": 3.92
+    },
+    {
+      "text": "Quality hat und das dann immer runter",
+      "start": 535.8,
+      "duration": 3.52
+    },
+    {
+      "text": "komprimiert wird, sodass man das hier",
+      "start": 537.8,
+      "duration": 3.719
+    },
+    {
+      "text": "wirklich entsprechend so konfigurieren",
+      "start": 539.32,
+      "duration": 3.199
+    },
+    {
+      "text": "kann, wie man das haben will, um auch",
+      "start": 541.519,
+      "duration": 3.081
+    },
+    {
+      "text": "das maximale hier rauszuholen. Dann",
+      "start": 542.519,
+      "duration": 3.801
+    },
+    {
+      "text": "gibt's maximal Retention, das heißt,",
+      "start": 544.6,
+      "duration": 4.04
+    },
+    {
+      "text": "hier könnte ich sogar bis zu 410 Tage",
+      "start": 546.32,
+      "duration": 4.48
+    },
+    {
+      "text": "dann aufnehmen bzw. Weise wird das dann",
+      "start": 548.64,
+      "duration": 3.4
+    },
+    {
+      "text": "drauf sein oder ich kann halt custom",
+      "start": 550.8,
+      "duration": 2.92
+    },
+    {
+      "text": "machen und kann das dann hier selber hin",
+      "start": 552.04,
+      "duration": 2.72
+    },
+    {
+      "text": "und her schieben und mir dann",
+      "start": 553.72,
+      "duration": 3.359
+    },
+    {
+      "text": "einstellen, okay, für wie viel brauche",
+      "start": 554.76,
+      "duration": 3.84
+    },
+    {
+      "text": "ich das denn, ne? Das könnte man hier",
+      "start": 557.079,
+      "duration": 3.521
+    },
+    {
+      "text": "auch auf smart einstellen oder man sagt,",
+      "start": 558.6,
+      "duration": 3.44
+    },
+    {
+      "text": "okay, es gibt kein Limit, so wie wir es",
+      "start": 560.6,
+      "duration": 3.12
+    },
+    {
+      "text": "gerade aktuell gestellt haben oder ein",
+      "start": 562.04,
+      "duration": 4.32
+    },
+    {
+      "text": "Fix HQ Storage, dann kann ich auch",
+      "start": 563.72,
+      "duration": 4.92
+    },
+    {
+      "text": "sagen, okay, ich will mindestens ein",
+      "start": 566.36,
+      "duration": 4.919
+    },
+    {
+      "text": "High Quality, also mindestens drei Tage",
+      "start": 568.64,
+      "duration": 4.52
+    },
+    {
+      "text": "High Quality Aufnahmen gespeichert haben",
+      "start": 571.279,
+      "duration": 3.601
+    },
+    {
+      "text": "und danach kann das dann gerne in Low",
+      "start": 573.16,
+      "duration": 3.64
+    },
+    {
+      "text": "Quality umgewandelt werden. Das ist",
+      "start": 574.88,
+      "duration": 4.28
+    },
+    {
+      "text": "immer die Frage, wie was ihr dafürlich",
+      "start": 576.8,
+      "duration": 3.719
+    },
+    {
+      "text": "für eine Strategie habt oder wenn ihr",
+      "start": 579.16,
+      "duration": 2.88
+    },
+    {
+      "text": "sagt, okay, bei uns ist jeden Tag jemand",
+      "start": 580.519,
+      "duration": 2.841
+    },
+    {
+      "text": "im Büro, dann braucht man das",
+      "start": 582.04,
+      "duration": 3.84
+    },
+    {
+      "text": "theoretisch auch nicht über fünf Tage,",
+      "start": 583.36,
+      "duration": 4.36
+    },
+    {
+      "text": "sondern reicht theoretisch ein Tag. Weil",
+      "start": 585.88,
+      "duration": 3.76
+    },
+    {
+      "text": "meistens, wenn irgendwas ist, kriegt man",
+      "start": 587.72,
+      "duration": 3.16
+    },
+    {
+      "text": "das ja dann meistens am nächsten Tag",
+      "start": 589.64,
+      "duration": 3.04
+    },
+    {
+      "text": "schon mit. Äh, das kann man natürlich so",
+      "start": 590.88,
+      "duration": 3.199
+    },
+    {
+      "text": "konfigurieren, wie man das haben möchte.",
+      "start": 592.68,
+      "duration": 2.839
+    },
+    {
+      "text": "Der nächste Punkt ist Offside",
+      "start": 594.079,
+      "duration": 2.961
+    },
+    {
+      "text": "Archivierung, weil aktuell liegt ja",
+      "start": 595.519,
+      "duration": 3.721
+    },
+    {
+      "text": "lokal wirklich alles bei uns auf der auf",
+      "start": 597.04,
+      "duration": 4.44
+    },
+    {
+      "text": "der Dream Machine Pro. Man kann aber",
+      "start": 599.24,
+      "duration": 4.08
+    },
+    {
+      "text": "hier entsprechende Storage Services",
+      "start": 601.48,
+      "duration": 3.72
+    },
+    {
+      "text": "auswählen, wo man das Ganze speichert.",
+      "start": 603.32,
+      "duration": 3.92
+    },
+    {
+      "text": "Google Drive, OneDrive, Dropbox oder",
+      "start": 605.2,
+      "duration": 4.319
+    },
+    {
+      "text": "auch nass. Weiß ich, wo ich ehrlich bin,",
+      "start": 607.24,
+      "duration": 3.599
+    },
+    {
+      "text": "äh da das verstehe ich noch nicht so",
+      "start": 609.519,
+      "duration": 3.601
+    },
+    {
+      "text": "ganz. Wir haben ja hier z.B. jetzt im",
+      "start": 610.839,
+      "duration": 7.161
+    },
+    {
+      "text": "Büro auch ne Unify unas 8 Pro am Start.",
+      "start": 613.12,
+      "duration": 6.52
+    },
+    {
+      "text": "Äh warum ich jetzt hier bei Nass erstmal",
+      "start": 618.0,
+      "duration": 3.16
+    },
+    {
+      "text": "alle selber eintippen muss, warum er mir",
+      "start": 619.64,
+      "duration": 2.879
+    },
+    {
+      "text": "nicht hier vorschlagt, hey, du hast doch",
+      "start": 621.16,
+      "duration": 3.4
+    },
+    {
+      "text": "ein Unify Nass irgendwie am Start,",
+      "start": 622.519,
+      "duration": 3.641
+    },
+    {
+      "text": "willst du das nicht daraus sichern? Weil",
+      "start": 624.56,
+      "duration": 3.719
+    },
+    {
+      "text": "das wäre natürlich der logische Schritt",
+      "start": 626.16,
+      "duration": 3.84
+    },
+    {
+      "text": "zu sagen, okay, wir machen das. Ich",
+      "start": 628.279,
+      "duration": 2.961
+    },
+    {
+      "text": "könnte mir vorstellen, dass das",
+      "start": 630.0,
+      "duration": 2.36
+    },
+    {
+      "text": "wahrscheinlich schon auf der Roadmap",
+      "start": 631.24,
+      "duration": 3.44
+    },
+    {
+      "text": "steht für das Uni Drive, ähm aber es",
+      "start": 632.36,
+      "duration": 4.32
+    },
+    {
+      "text": "aktuell nicht so viel ausgerollt wird,",
+      "start": 634.68,
+      "duration": 3.48
+    },
+    {
+      "text": "weil ich habe das Gefühl, dass die",
+      "start": 636.68,
+      "duration": 3.12
+    },
+    {
+      "text": "Entwicklung von der Networapplikation",
+      "start": 638.16,
+      "duration": 4.44
+    },
+    {
+      "text": "und von der Protectvion forciert wird",
+      "start": 639.8,
+      "duration": 5.12
+    },
+    {
+      "text": "und so Unifi Drive eher so ein, ich sag",
+      "start": 642.6,
+      "duration": 3.52
+    },
+    {
+      "text": "mal, Side Project von irgendeinem",
+      "start": 644.92,
+      "duration": 2.4
+    },
+    {
+      "text": "Entwickler ist, wo man sagt, ja, komm",
+      "start": 646.12,
+      "duration": 2.519
+    },
+    {
+      "text": "hier, kannst du mal mit einbauen. Also,",
+      "start": 647.32,
+      "duration": 2.72
+    },
+    {
+      "text": "dann merkt man, das wird noch so ein",
+      "start": 648.639,
+      "duration": 3.401
+    },
+    {
+      "text": "bisschen stiefmütterlich behandelt. Dann",
+      "start": 650.04,
+      "duration": 3.4
+    },
+    {
+      "text": "will ich euch noch zwei Sachen zeigen.",
+      "start": 652.04,
+      "duration": 3.479
+    },
+    {
+      "text": "Zum einen einmal Edit Motion pass",
+      "start": 653.44,
+      "duration": 5.56
+    },
+    {
+      "text": "overlay on Thumbnails und Playback",
+      "start": 655.519,
+      "duration": 5.641
+    },
+    {
+      "text": "bzw. BWE hier auch diese Punkt @ Tag",
+      "start": 659.0,
+      "duration": 4.24
+    },
+    {
+      "text": "Manager for Device Organizations. Was",
+      "start": 661.16,
+      "duration": 4.08
+    },
+    {
+      "text": "heißt das jetzt konkret? Also, wir haben",
+      "start": 663.24,
+      "duration": 4.36
+    },
+    {
+      "text": "ja hier unsere ganzen Kameras und ihr",
+      "start": 665.24,
+      "duration": 3.64
+    },
+    {
+      "text": "seht ja schon, wir haben sie gebenannt",
+      "start": 667.6,
+      "duration": 3.919
+    },
+    {
+      "text": "mit Eingang Büro, Eingang Lager, Lager",
+      "start": 668.88,
+      "duration": 5.079
+    },
+    {
+      "text": "hinten, was ja jetzt irgendwie ziemlich",
+      "start": 671.519,
+      "duration": 3.921
+    },
+    {
+      "text": "nervig ist. So, jetzt haben gibt's hier",
+      "start": 673.959,
+      "duration": 2.721
+    },
+    {
+      "text": "auf der linken Seite die Möglichkeit zu",
+      "start": 675.44,
+      "duration": 2.44
+    },
+    {
+      "text": "sagen, okay, ich kann einen Tag",
+      "start": 676.68,
+      "duration": 3.12
+    },
+    {
+      "text": "generieren und kann jetzt z.B. alle",
+      "start": 677.88,
+      "duration": 3.44
+    },
+    {
+      "text": "Kameras und alle Geräte, die sich in",
+      "start": 679.8,
+      "duration": 3.039
+    },
+    {
+      "text": "einem Raum befinden, einem Tech",
+      "start": 681.32,
+      "duration": 2.84
+    },
+    {
+      "text": "hinzufügen. Also, ich könnte jetzt z.B.",
+      "start": 682.839,
+      "duration": 5.12
+    },
+    {
+      "text": "sagen, Lager hinten, äh Einganglager",
+      "start": 684.16,
+      "duration": 5.96
+    },
+    {
+      "text": "und vielleicht Türsensorlager. Äh, die",
+      "start": 687.959,
+      "duration": 3.44
+    },
+    {
+      "text": "fasse ich jetzt mal zusammen und nenn",
+      "start": 690.12,
+      "duration": 3.08
+    },
+    {
+      "text": "das Ganze dann einfach mal Lager. So,",
+      "start": 691.399,
+      "duration": 3.961
+    },
+    {
+      "text": "dann haben wir das hier hinzugefügt und",
+      "start": 693.2,
+      "duration": 4.199
+    },
+    {
+      "text": "dann habe ich die hier als eigenen Tag",
+      "start": 695.36,
+      "duration": 3.96
+    },
+    {
+      "text": "hinterlegt und kann mir diese jederzeit",
+      "start": 697.399,
+      "duration": 3.281
+    },
+    {
+      "text": "anzeigen lassen. Was ich mir jetzt noch",
+      "start": 699.32,
+      "duration": 2.8
+    },
+    {
+      "text": "wünschen würde, dass jetzt in dieser",
+      "start": 700.68,
+      "duration": 3.399
+    },
+    {
+      "text": "Übersicht das Ganze auch so ein bisschen",
+      "start": 702.12,
+      "duration": 4.279
+    },
+    {
+      "text": "gruppiert dargestellt wird, sodass man",
+      "start": 704.079,
+      "duration": 4.921
+    },
+    {
+      "text": "hier wirklich nur ähm auch die einzelnen",
+      "start": 706.399,
+      "duration": 4.321
+    },
+    {
+      "text": "äh Text so ein bisschen sieht. Ich kann",
+      "start": 709.0,
+      "duration": 2.92
+    },
+    {
+      "text": "die dann hier hinzufügen und kann mir",
+      "start": 710.72,
+      "duration": 2.72
+    },
+    {
+      "text": "das letztendlich anzeigen lassen. Ist",
+      "start": 711.92,
+      "duration": 2.8
+    },
+    {
+      "text": "halt wirklich sehr hilfreich, wenn ich",
+      "start": 713.44,
+      "duration": 2.88
+    },
+    {
+      "text": "unterschiedliche Räume mit",
+      "start": 714.72,
+      "duration": 3.4
+    },
+    {
+      "text": "unterschiedlichen Anzahl von Geräten",
+      "start": 716.32,
+      "duration": 3.8
+    },
+    {
+      "text": "habe, dann kann ich das so ganz einfach",
+      "start": 718.12,
+      "duration": 3.32
+    },
+    {
+      "text": "machen. So, jetzt würde ich sagen,",
+      "start": 720.12,
+      "duration": 2.8
+    },
+    {
+      "text": "schauen wir uns noch mal einmal kurz das",
+      "start": 721.44,
+      "duration": 4.0
+    },
+    {
+      "text": "Overlay an hier am Eingang vom Büro. Da",
+      "start": 722.92,
+      "duration": 3.52
+    },
+    {
+      "text": "gehe ich noch einmal hier in die",
+      "start": 725.44,
+      "duration": 3.44
+    },
+    {
+      "text": "Playback Sektion und dann gibt's hier",
+      "start": 726.44,
+      "duration": 4.16
+    },
+    {
+      "text": "oben die Möglichkeit, das Ganze",
+      "start": 728.88,
+      "duration": 3.399
+    },
+    {
+      "text": "anzupassen bzw. Weise müssen wir da",
+      "start": 730.6,
+      "duration": 3.96
+    },
+    {
+      "text": "einmal hier in den Playback Modus rein.",
+      "start": 732.279,
+      "duration": 4.201
+    },
+    {
+      "text": "So und da habe ich jetzt hier oben noch",
+      "start": 734.56,
+      "duration": 4.12
+    },
+    {
+      "text": "mehrere Möglichkeiten äh entsprechend",
+      "start": 736.48,
+      "duration": 3.96
+    },
+    {
+      "text": "das hinzuzufügen. Ich kann hier z.B.",
+      "start": 738.68,
+      "duration": 4.0
+    },
+    {
+      "text": "jetzt diesen Pass aktivieren, wenn",
+      "start": 740.44,
+      "duration": 4.16
+    },
+    {
+      "text": "dieses Feature freigeschaltet ist und",
+      "start": 742.68,
+      "duration": 3.8
+    },
+    {
+      "text": "ich habe hier die Möglichkeit eine",
+      "start": 744.6,
+      "duration": 4.52
+    },
+    {
+      "text": "Heapmap zu erstellen, z.B. mit allen äh",
+      "start": 746.48,
+      "duration": 4.799
+    },
+    {
+      "text": "ä Motions und sehe dann hier, okay, in",
+      "start": 749.12,
+      "duration": 3.88
+    },
+    {
+      "text": "dem Bereich war jetzt die meiste",
+      "start": 751.279,
+      "duration": 4.401
+    },
+    {
+      "text": "Aktivität während der letzten Woche z.B.",
+      "start": 753.0,
+      "duration": 3.72
+    },
+    {
+      "text": "ähm und dann kann man das so",
+      "start": 755.68,
+      "duration": 2.24
+    },
+    {
+      "text": "konfigurieren, wie man es haben möchte.",
+      "start": 756.72,
+      "duration": 1.96
+    },
+    {
+      "text": "Ich finde, das ist auch noch mal ein",
+      "start": 757.92,
+      "duration": 2.4
+    },
+    {
+      "text": "ganz guter Hinweis, gerade wenn man",
+      "start": 758.68,
+      "duration": 3.92
+    },
+    {
+      "text": "große Umgebung hat. zum zu gucken, okay,",
+      "start": 760.32,
+      "duration": 4.12
+    },
+    {
+      "text": "bin ich vielleicht mit meiner mit meinem",
+      "start": 762.6,
+      "duration": 3.64
+    },
+    {
+      "text": "Kamerabild zu weit links oder zu weit",
+      "start": 764.44,
+      "duration": 2.759
+    },
+    {
+      "text": "rechts, kann ich noch was ein bisschen",
+      "start": 766.24,
+      "duration": 2.92
+    },
+    {
+      "text": "korrigieren, weil wenn die Kamera zu",
+      "start": 767.199,
+      "duration": 2.961
+    },
+    {
+      "text": "weit nach oben zeigt, dann habe ich",
+      "start": 769.16,
+      "duration": 2.16
+    },
+    {
+      "text": "vielleicht unten ganz viel, aber sehe",
+      "start": 770.16,
+      "duration": 2.679
+    },
+    {
+      "text": "vielleicht einige Sachen nicht. Also das",
+      "start": 771.32,
+      "duration": 2.44
+    },
+    {
+      "text": "kann man sich auf jeden Fall auch noch",
+      "start": 772.839,
+      "duration": 2.481
+    },
+    {
+      "text": "mal anschauen. Und wie gesagt, wenn",
+      "start": 773.76,
+      "duration": 3.48
+    },
+    {
+      "text": "dieses E Feature dann da ist, dann könnt",
+      "start": 775.32,
+      "duration": 3.92
+    },
+    {
+      "text": "ihr dann hier auch diesen Pass, wo dann",
+      "start": 777.24,
+      "duration": 3.48
+    },
+    {
+      "text": "letztendlich das ganze, wo man sehen",
+      "start": 779.24,
+      "duration": 2.959
+    },
+    {
+      "text": "kann, wie die Leute lang gelaufen sind,",
+      "start": 780.72,
+      "duration": 2.919
+    },
+    {
+      "text": "dann sich anzeigen lassen. Dann gibt's",
+      "start": 782.199,
+      "duration": 3.361
+    },
+    {
+      "text": "hier unter dem Tab Find Anything auch",
+      "start": 783.639,
+      "duration": 3.801
+    },
+    {
+      "text": "noch ein bisschen eine Neuerung. Zum",
+      "start": 785.56,
+      "duration": 3.279
+    },
+    {
+      "text": "einen, ich hatte euch ja gerade erzählt,",
+      "start": 787.44,
+      "duration": 2.959
+    },
+    {
+      "text": "diese Text, die kann man jetzt hier z.B.",
+      "start": 788.839,
+      "duration": 2.881
+    },
+    {
+      "text": "Spel auch auswählen und sagen, okay,",
+      "start": 790.399,
+      "duration": 3.401
+    },
+    {
+      "text": "zeigt mir hier nur den Tag an. Das ist",
+      "start": 791.72,
+      "duration": 3.44
+    },
+    {
+      "text": "halt einfacher, wenn man wirklich dann",
+      "start": 793.8,
+      "duration": 2.92
+    },
+    {
+      "text": "Kameras hat, die man dann letztlich",
+      "start": 795.16,
+      "duration": 2.799
+    },
+    {
+      "text": "gruppieren möchte. Und es gibt jetzt",
+      "start": 796.72,
+      "duration": 4.08
+    },
+    {
+      "text": "hier den Filter zwischen Smart, Basic",
+      "start": 797.959,
+      "duration": 5.721
+    },
+    {
+      "text": "und All. Da ist es immer so, dass je",
+      "start": 800.8,
+      "duration": 4.76
+    },
+    {
+      "text": "nachdem wie hoch die Wahrscheinlichkeit",
+      "start": 803.68,
+      "duration": 4.12
+    },
+    {
+      "text": "ist, dass es eine Person ist und Basic",
+      "start": 805.56,
+      "duration": 3.88
+    },
+    {
+      "text": "ist einfach wirklich, wo es wirklich",
+      "start": 807.8,
+      "duration": 3.44
+    },
+    {
+      "text": "eine geringe Wahrscheinlichkeit einer",
+      "start": 809.44,
+      "duration": 3.24
+    },
+    {
+      "text": "Bewegung gibt, das wird dann",
+      "start": 811.24,
+      "duration": 2.48
+    },
+    {
+      "text": "letztendlich angezeigt. Das kann man",
+      "start": 812.68,
+      "duration": 2.76
+    },
+    {
+      "text": "sich dann hier auch entsprechend",
+      "start": 813.72,
+      "duration": 3.52
+    },
+    {
+      "text": "konfigurieren und dann auch das ganze",
+      "start": 815.44,
+      "duration": 3.56
+    },
+    {
+      "text": "ein bisschen höher drehen, um zu sagen,",
+      "start": 817.24,
+      "duration": 4.08
+    },
+    {
+      "text": "okay, wie wahrscheinlich wie äh ist denn",
+      "start": 819.0,
+      "duration": 4.76
+    },
+    {
+      "text": "wirklich jetzt auch die AI sich hier an",
+      "start": 821.32,
+      "duration": 3.6
+    },
+    {
+      "text": "dieser Stelle, dass es da sich um",
+      "start": 823.76,
+      "duration": 2.519
+    },
+    {
+      "text": "Bewegung handelt. Das wollte ich an",
+      "start": 824.92,
+      "duration": 2.76
+    },
+    {
+      "text": "dieser Stelle euch auch noch mal zeigen.",
+      "start": 826.279,
+      "duration": 2.841
+    },
+    {
+      "text": "Kommen wir abschließend noch zu meinem",
+      "start": 827.68,
+      "duration": 5.0
+    },
+    {
+      "text": "persönlichen Fazit zum Uni Protect 7.0",
+      "start": 829.12,
+      "duration": 5.36
+    },
+    {
+      "text": "Version. Ich muss sagen, da hat Unify",
+      "start": 832.68,
+      "duration": 3.519
+    },
+    {
+      "text": "wieder ein paar coole neue Features",
+      "start": 834.48,
+      "duration": 3.719
+    },
+    {
+      "text": "rausgehauen. Wie gesagt, was ich nicht",
+      "start": 836.199,
+      "duration": 3.88
+    },
+    {
+      "text": "ganz verstehe, ist, dass sie z.B. diese",
+      "start": 838.199,
+      "duration": 4.44
+    },
+    {
+      "text": "Kompatibilität mit dem Unify Drive, also",
+      "start": 840.079,
+      "duration": 4.721
+    },
+    {
+      "text": "mit der eigenen Nass von Unify da nicht",
+      "start": 842.639,
+      "duration": 3.801
+    },
+    {
+      "text": "irgendwie näher zusammenbringen. Klar,",
+      "start": 844.8,
+      "duration": 2.719
+    },
+    {
+      "text": "sie haben wieder viel Hardware",
+      "start": 846.44,
+      "duration": 2.48
+    },
+    {
+      "text": "rausgehauen, die Software ein bisschen",
+      "start": 847.519,
+      "duration": 3.721
+    },
+    {
+      "text": "geupdatet, aber es ist auch so gerade so",
+      "start": 848.92,
+      "duration": 4.44
+    },
+    {
+      "text": "so Themen wie mit dem AI Key finde ich",
+      "start": 851.24,
+      "duration": 3.32
+    },
+    {
+      "text": "es ein bisschen schwierig, wenn man",
+      "start": 853.36,
+      "duration": 2.719
+    },
+    {
+      "text": "immer wieder neue Hardware kaufen muss,",
+      "start": 854.56,
+      "duration": 3.48
+    },
+    {
+      "text": "um dann gewisse Funktionen nutzen zu",
+      "start": 856.079,
+      "duration": 3.0
+    },
+    {
+      "text": "können. Da würde ich mich freuen, wenn",
+      "start": 858.04,
+      "duration": 3.039
+    },
+    {
+      "text": "Sie das irgendwie einfach zukünftig auch",
+      "start": 859.079,
+      "duration": 3.521
+    },
+    {
+      "text": "Softwareeseitig ein bisschen nachziehen.",
+      "start": 861.079,
+      "duration": 3.081
+    },
+    {
+      "text": "Klar, sie wollen natürlich mehr Hardware",
+      "start": 862.6,
+      "duration": 2.679
+    },
+    {
+      "text": "verkaufen, das kann ich irgendwie",
+      "start": 864.16,
+      "duration": 2.479
+    },
+    {
+      "text": "gewisserweise verstehen, weil davon",
+      "start": 865.279,
+      "duration": 3.521
+    },
+    {
+      "text": "leben sie letztendlich auch. Aber ich",
+      "start": 866.639,
+      "duration": 3.841
+    },
+    {
+      "text": "finde, wenn man dann wirklich vorher",
+      "start": 868.8,
+      "duration": 3.52
+    },
+    {
+      "text": "schon 250 € für eine Kamera ausgegeben",
+      "start": 870.48,
+      "duration": 3.2
+    },
+    {
+      "text": "hat, dann erwartet man ja auch eine",
+      "start": 872.32,
+      "duration": 3.079
+    },
+    {
+      "text": "gewisse Update Fähigkeit über die",
+      "start": 873.68,
+      "duration": 3.64
+    },
+    {
+      "text": "nächsten Jahre. Klar, hier und da ist es",
+      "start": 875.399,
+      "duration": 3.56
+    },
+    {
+      "text": "auf jeden Fall möglich. Ich find es aber",
+      "start": 877.32,
+      "duration": 2.84
+    },
+    {
+      "text": "cool, dass man jetzt da viele neue",
+      "start": 878.959,
+      "duration": 2.601
+    },
+    {
+      "text": "Möglichkeiten hat, wie z.B. diese",
+      "start": 880.16,
+      "duration": 3.44
+    },
+    {
+      "text": "Dashboards individuell zusammenzubauen.",
+      "start": 881.56,
+      "duration": 3.68
+    },
+    {
+      "text": "So kann man wirklich sich individuell",
+      "start": 883.6,
+      "duration": 3.2
+    },
+    {
+      "text": "was bauen, was man letztendlich",
+      "start": 885.24,
+      "duration": 3.64
+    },
+    {
+      "text": "jederzeit nutzen kann, weil für jeden",
+      "start": 886.8,
+      "duration": 3.959
+    },
+    {
+      "text": "nicht unbedingt jede Kamera super",
+      "start": 888.88,
+      "duration": 3.12
+    },
+    {
+      "text": "wichtig ist und man das dann in der",
+      "start": 890.759,
+      "duration": 3.121
+    },
+    {
+      "text": "Größe sehr gut einstellen kann. Des",
+      "start": 892.0,
+      "duration": 3.16
+    },
+    {
+      "text": "weiteren finde ich wie gesagt diese",
+      "start": 893.88,
+      "duration": 3.12
+    },
+    {
+      "text": "ganze Erkennung mega spannend, auch",
+      "start": 895.16,
+      "duration": 3.84
+    },
+    {
+      "text": "gerade diese AI Geschichten, wo man dann",
+      "start": 897.0,
+      "duration": 3.959
+    },
+    {
+      "text": "alles erkennen kann und auch mit dem",
+      "start": 899.0,
+      "duration": 4.519
+    },
+    {
+      "text": "Case Manager z.B. dann gewisse Sachen",
+      "start": 900.959,
+      "duration": 4.521
+    },
+    {
+      "text": "analysieren kann und diesen Alarm dann",
+      "start": 903.519,
+      "duration": 4.041
+    },
+    {
+      "text": "auch global über alle Standorte",
+      "start": 905.48,
+      "duration": 4.76
+    },
+    {
+      "text": "irgendwie ja verteilen kann bzw. dann",
+      "start": 907.56,
+      "duration": 4.719
+    },
+    {
+      "text": "eine Masteransicht hat, wo dann wirklich",
+      "start": 910.24,
+      "duration": 3.719
+    },
+    {
+      "text": "alle Standorte drin sind. Jetzt würde",
+      "start": 912.279,
+      "duration": 2.92
+    },
+    {
+      "text": "ich von dir gerne mal wissen, hast du",
+      "start": 913.959,
+      "duration": 3.56
+    },
+    {
+      "text": "Unify Project im Einsatz? Wenn ja, wie",
+      "start": 915.199,
+      "duration": 4.161
+    },
+    {
+      "text": "viel Kameras und vielleicht in welcher",
+      "start": 917.519,
+      "duration": 4.041
+    },
+    {
+      "text": "Umgebung? Ist es eher privat im z.B.",
+      "start": 919.36,
+      "duration": 4.52
+    },
+    {
+      "text": "Eigenheim oder in der Firma, wo ein",
+      "start": 921.56,
+      "duration": 3.88
+    },
+    {
+      "text": "große Firma ist, wo man dann vielleicht",
+      "start": 923.88,
+      "duration": 3.36
+    },
+    {
+      "text": "ein großes Werksgelände mit überwachen",
+      "start": 925.44,
+      "duration": 3.04
+    },
+    {
+      "text": "kann. Würde mich mal interessieren,",
+      "start": 927.24,
+      "duration": 2.76
+    },
+    {
+      "text": "welches Projekt du da mit Unifir",
+      "start": 928.48,
+      "duration": 3.32
+    },
+    {
+      "text": "Protection umgesetzt hast und was du",
+      "start": 930.0,
+      "duration": 3.639
+    },
+    {
+      "text": "vielleicht auch lebst. äh gerne deine",
+      "start": 931.8,
+      "duration": 3.44
+    },
+    {
+      "text": "Erfahrung in den Kommentaren teilen.",
+      "start": 933.639,
+      "duration": 3.161
+    },
+    {
+      "text": "Wenn du wissen möchtest, was abseits von",
+      "start": 935.24,
+      "duration": 3.24
+    },
+    {
+      "text": "diesem YouTube-Kanal alles passiert,",
+      "start": 936.8,
+      "duration": 3.039
+    },
+    {
+      "text": "dann check auch gerne meinen",
+      "start": 938.48,
+      "duration": 2.56
+    },
+    {
+      "text": "Instagramkanal ab. Dann nehme ich dich",
+      "start": 939.839,
+      "duration": 2.8
+    },
+    {
+      "text": "so ein bisschen mit hinter die Kulissen,",
+      "start": 941.04,
+      "duration": 2.76
+    },
+    {
+      "text": "zeige dir so ein bisschen, was als",
+      "start": 942.639,
+      "duration": 3.161
+    },
+    {
+      "text": "nächstes bei mir auf dem Tisch liegt. Äh",
+      "start": 943.8,
+      "duration": 4.0
+    },
+    {
+      "text": "Dinge aus dem Alltag, sei es, dass wir",
+      "start": 945.8,
+      "duration": 3.76
+    },
+    {
+      "text": "z.B. neues bei Konkraftwerk haben oder",
+      "start": 947.8,
+      "duration": 3.479
+    },
+    {
+      "text": "irgendwelche Dinge, die im Alltag",
+      "start": 949.56,
+      "duration": 3.56
+    },
+    {
+      "text": "passiert sind, die ich gerne zeitnah mit",
+      "start": 951.279,
+      "duration": 2.721
+    },
+    {
+      "text": "euch teilen möchte oder auch",
+      "start": 953.12,
+      "duration": 2.959
+    },
+    {
+      "text": "irgendwelche spannenden News, die haue",
+      "start": 954.0,
+      "duration": 3.839
+    },
+    {
+      "text": "ich da auch mal raus. Den Link zu meinem",
+      "start": 956.079,
+      "duration": 3.161
+    },
+    {
+      "text": "Instagramkanal findet ihr unten in der",
+      "start": 957.839,
+      "duration": 3.0
+    },
+    {
+      "text": "Videobeschreibung. Wenn ihr das Video zu",
+      "start": 959.24,
+      "duration": 4.12
+    },
+    {
+      "text": "Unify Protect 7.0 0 gefallen hat, würde",
+      "start": 960.839,
+      "duration": 3.521
+    },
+    {
+      "text": "ich mich mega freuen, wenn du einen",
+      "start": 963.36,
+      "duration": 2.479
+    },
+    {
+      "text": "Daumen hoch gibst, den Kanal abonnierst",
+      "start": 964.36,
+      "duration": 3.08
+    },
+    {
+      "text": "und natürlich die Glocke läutest, damit",
+      "start": 965.839,
+      "duration": 2.8
+    },
+    {
+      "text": "du zukünftig benachrichtigt wirst,",
+      "start": 967.44,
+      "duration": 3.04
+    },
+    {
+      "text": "sobald ich ein neues Video hochlade. Ich",
+      "start": 968.639,
+      "duration": 3.12
+    },
+    {
+      "text": "bedanke mich bei dir fürs Zuschauen und",
+      "start": 970.48,
+      "duration": 5.359
+    },
+    {
+      "text": "sage ciao bis zum nächsten Mal.",
+      "start": 971.759,
+      "duration": 4.08
+    },
+    {
+      "text": "โ",
+      "start": 984.0,
+      "duration": 3.0
+    }
+  ]
+}

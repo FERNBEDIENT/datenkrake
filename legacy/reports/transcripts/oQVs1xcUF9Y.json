@@ -1,0 +1,2626 @@
+{
+  "video_id": "oQVs1xcUF9Y",
+  "title": "Homey Energy Tab + Energy Dongle | Understand the energy behavior of your smart home",
+  "url": "https://www.youtube.com/watch?v=oQVs1xcUF9Y",
+  "upload_date": null,
+  "duration": 903.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Pro hat ein neues Energiefeature",
+      "start": 0.32,
+      "duration": 3.599
+    },
+    {
+      "text": "eingeführt. Was das genau bedeutet und",
+      "start": 2.12,
+      "duration": 3.239
+    },
+    {
+      "text": "wie man intelligent seinen",
+      "start": 3.919,
+      "duration": 2.92
+    },
+    {
+      "text": "Stromverbrauch in seinem Haushalt",
+      "start": 5.359,
+      "duration": 2.681
+    },
+    {
+      "text": "tracken kann, genau das schauen wir",
+      "start": 6.839,
+      "duration": 2.991
+    },
+    {
+      "text": "jetzt an in diesem",
+      "start": 8.04,
+      "duration": 6.559
+    },
+    {
+      "text": "[Musik]",
+      "start": 9.83,
+      "duration": 6.97
+    },
+    {
+      "text": "Video. Hallo und herzlich willkommen zu",
+      "start": 14.599,
+      "duration": 3.52
+    },
+    {
+      "text": "diesem neuen Video. Schön, dass du",
+      "start": 16.8,
+      "duration": 2.76
+    },
+    {
+      "text": "wieder eingeschaltet hast. Wir schauen",
+      "start": 18.119,
+      "duration": 3.481
+    },
+    {
+      "text": "uns heute den Homi Pro an. Genauer",
+      "start": 19.56,
+      "duration": 3.76
+    },
+    {
+      "text": "gesagt, schauen wir uns das Energiethema",
+      "start": 21.6,
+      "duration": 3.999
+    },
+    {
+      "text": "an, weil Homipro hat nämlich einen neuen",
+      "start": 23.32,
+      "duration": 3.76
+    },
+    {
+      "text": "Hardware Dongle rausgebracht und zwar",
+      "start": 25.599,
+      "duration": 3.321
+    },
+    {
+      "text": "den Energy Dongle und den werden wir uns",
+      "start": 27.08,
+      "duration": 3.599
+    },
+    {
+      "text": "ein bisschen im Detail in diesem Video",
+      "start": 28.92,
+      "duration": 3.44
+    },
+    {
+      "text": "mal anschauen zu gucken, okay, wo kann",
+      "start": 30.679,
+      "duration": 3.081
+    },
+    {
+      "text": "man den letztendlich am smarten",
+      "start": 32.36,
+      "duration": 3.48
+    },
+    {
+      "text": "Stromzähler anschließen und zusätzlich",
+      "start": 33.76,
+      "duration": 3.2
+    },
+    {
+      "text": "werden wir jetzt auf der Software Seite",
+      "start": 35.84,
+      "duration": 2.8
+    },
+    {
+      "text": "auch mal anschauen, was der neue",
+      "start": 36.96,
+      "duration": 4.4
+    },
+    {
+      "text": "Energietab in der Homipo App alles zu",
+      "start": 38.64,
+      "duration": 4.2
+    },
+    {
+      "text": "entdecken hat, was man da einstellen",
+      "start": 41.36,
+      "duration": 3.12
+    },
+    {
+      "text": "kann, wie man da auch seine seinen",
+      "start": 42.84,
+      "duration": 2.64
+    },
+    {
+      "text": "Stromverbrauch so ein bisschen",
+      "start": 44.48,
+      "duration": 2.52
+    },
+    {
+      "text": "analysieren kann, was man dafür machen",
+      "start": 45.48,
+      "duration": 3.28
+    },
+    {
+      "text": "muss und was vielleicht noch nicht geht.",
+      "start": 47.0,
+      "duration": 2.76
+    },
+    {
+      "text": "Das schauen wir uns jetzt mal in diesem",
+      "start": 48.76,
+      "duration": 2.279
+    },
+    {
+      "text": "Video so ein bisschen näher im Detail an",
+      "start": 49.76,
+      "duration": 2.479
+    },
+    {
+      "text": "und ich würde sagen, wir starten rein in",
+      "start": 51.039,
+      "duration": 2.641
+    },
+    {
+      "text": "den Screencast. Starten wir zunächst",
+      "start": 52.239,
+      "duration": 3.201
+    },
+    {
+      "text": "einmal rein und ich zeige euch jetzt mal",
+      "start": 53.68,
+      "duration": 3.679
+    },
+    {
+      "text": "zunächst erstmal die Hardware und zwar",
+      "start": 55.44,
+      "duration": 4.119
+    },
+    {
+      "text": "den Hom Energy Dongle. Das ist ein neues",
+      "start": 57.359,
+      "duration": 4.641
+    },
+    {
+      "text": "Stück Hardware, was Homi Pro entwickelt",
+      "start": 59.559,
+      "duration": 5.081
+    },
+    {
+      "text": "hat, um die Energie zu überwachen und",
+      "start": 62.0,
+      "duration": 4.56
+    },
+    {
+      "text": "deine Einsparung zu maximieren, so wie",
+      "start": 64.64,
+      "duration": 3.72
+    },
+    {
+      "text": "es hier jetzt dargestellt wird. Ich",
+      "start": 66.56,
+      "duration": 3.4
+    },
+    {
+      "text": "zeige euch das jetzt an der Seite, weil",
+      "start": 68.36,
+      "duration": 3.24
+    },
+    {
+      "text": "ich selber kein Smart Mieter habe mit",
+      "start": 69.96,
+      "duration": 3.839
+    },
+    {
+      "text": "diesem P1 Port. Deswegen gehen wir hier",
+      "start": 71.6,
+      "duration": 3.519
+    },
+    {
+      "text": "mal einmal zusammen durch und ich zeige",
+      "start": 73.799,
+      "duration": 2.521
+    },
+    {
+      "text": "euch mal, was es vielleicht auch für",
+      "start": 75.119,
+      "duration": 2.761
+    },
+    {
+      "text": "Alternativen gibt. Ähm, wir haben jetzt",
+      "start": 76.32,
+      "duration": 3.439
+    },
+    {
+      "text": "erstmal hier äh die Webseite. Da sehen",
+      "start": 77.88,
+      "duration": 3.44
+    },
+    {
+      "text": "wir jetzt hier zunächst einmal das",
+      "start": 79.759,
+      "duration": 2.561
+    },
+    {
+      "text": "Dashboard. Das werden wir uns gleich",
+      "start": 81.32,
+      "duration": 2.08
+    },
+    {
+      "text": "auch noch mal in der App anschauen, weil",
+      "start": 82.32,
+      "duration": 2.72
+    },
+    {
+      "text": "bei mir mit dem Tipbber Puls das nämlich",
+      "start": 83.4,
+      "duration": 3.56
+    },
+    {
+      "text": "auch sehr gut funktioniert und den kann",
+      "start": 85.04,
+      "duration": 3.48
+    },
+    {
+      "text": "man quasi einfach in den smarten",
+      "start": 86.96,
+      "duration": 3.68
+    },
+    {
+      "text": "Stromzeller reinstecken und dann",
+      "start": 88.52,
+      "duration": 3.599
+    },
+    {
+      "text": "letztendlich genau analysieren, was",
+      "start": 90.64,
+      "duration": 3.24
+    },
+    {
+      "text": "eigentlich im Haushalt passiert. Hier",
+      "start": 92.119,
+      "duration": 3.521
+    },
+    {
+      "text": "sehen wir es einmal, der wird quasi so",
+      "start": 93.88,
+      "duration": 3.199
+    },
+    {
+      "text": "angesteckt und da fragt ihr euch jetzt",
+      "start": 95.64,
+      "duration": 3.119
+    },
+    {
+      "text": "sicher, okay, ist jetzt mein smarter",
+      "start": 97.079,
+      "duration": 3.04
+    },
+    {
+      "text": "Ziler, wenn ihr einen habt, überhaupt",
+      "start": 98.759,
+      "duration": 2.601
+    },
+    {
+      "text": "kompatibel? Da gehen wir mal hier auf",
+      "start": 100.119,
+      "duration": 2.601
+    },
+    {
+      "text": "die nächste Seite und da sehen wir",
+      "start": 101.36,
+      "duration": 3.039
+    },
+    {
+      "text": "erstmal. Okay, man braucht diesen P1",
+      "start": 102.72,
+      "duration": 4.679
+    },
+    {
+      "text": "Port. Ist so ein bisschen wie einen RJ45",
+      "start": 104.399,
+      "duration": 5.201
+    },
+    {
+      "text": "Port ist hier in diesem Fall ein RJ12",
+      "start": 107.399,
+      "duration": 3.201
+    },
+    {
+      "text": "Plug.",
+      "start": 109.6,
+      "duration": 2.839
+    },
+    {
+      "text": "S, dass man dann auch da letztendlich",
+      "start": 110.6,
+      "duration": 3.519
+    },
+    {
+      "text": "diesen Smart Meet oder diesen dieses",
+      "start": 112.439,
+      "duration": 3.36
+    },
+    {
+      "text": "Energy Dongle von Home Pro reinstecken",
+      "start": 114.119,
+      "duration": 3.241
+    },
+    {
+      "text": "kann. So und hier seht ihr jetzt z.B.",
+      "start": 115.799,
+      "duration": 3.721
+    },
+    {
+      "text": "die Liste von allen getesteten Smart",
+      "start": 117.36,
+      "duration": 4.24
+    },
+    {
+      "text": "Meeters. Aktuell ist es so, dass diese",
+      "start": 119.52,
+      "duration": 4.0
+    },
+    {
+      "text": "ähm Smart Meeters oder diese Geschichten",
+      "start": 121.6,
+      "duration": 3.839
+    },
+    {
+      "text": "primär halt in leider anderen Ländern",
+      "start": 123.52,
+      "duration": 3.199
+    },
+    {
+      "text": "schon ausgerollt sind. Da sind leider",
+      "start": 125.439,
+      "duration": 2.68
+    },
+    {
+      "text": "unsere europäischen Nachbarn bisschen",
+      "start": 126.719,
+      "duration": 2.921
+    },
+    {
+      "text": "schneller. Wir sind ja hier auch Holland",
+      "start": 128.119,
+      "duration": 2.92
+    },
+    {
+      "text": "und äh natürlich auch Schweden,",
+      "start": 129.64,
+      "duration": 3.2
+    },
+    {
+      "text": "Dänemark, die skandinavischen Länder",
+      "start": 131.039,
+      "duration": 3.001
+    },
+    {
+      "text": "sind da natürlich alle dabei. Und hier",
+      "start": 132.84,
+      "duration": 2.56
+    },
+    {
+      "text": "ist auch noch mal eine komplette Liste,",
+      "start": 134.04,
+      "duration": 3.44
+    },
+    {
+      "text": "welche Smart Meeters kompatibel sind.",
+      "start": 135.4,
+      "duration": 3.52
+    },
+    {
+      "text": "Ähm was ihr auch da machen müsst, ihr",
+      "start": 137.48,
+      "duration": 2.839
+    },
+    {
+      "text": "müsst dann natürlich auch den P1",
+      "start": 138.92,
+      "duration": 3.0
+    },
+    {
+      "text": "Portsprechend aktivieren. Das ist",
+      "start": 140.319,
+      "duration": 2.961
+    },
+    {
+      "text": "natürlich immer abhängig, was ihr gerade",
+      "start": 141.92,
+      "duration": 3.28
+    },
+    {
+      "text": "für ein äh Anschluss habt oder für ein",
+      "start": 143.28,
+      "duration": 3.4
+    },
+    {
+      "text": "Smart Meeter. Äh das scrollen wir weiter",
+      "start": 145.2,
+      "duration": 3.88
+    },
+    {
+      "text": "runter. Es gibt dann auch diesen HNP ähm",
+      "start": 146.68,
+      "duration": 4.32
+    },
+    {
+      "text": "der auch letztendlich quasi ähnlich",
+      "start": 149.08,
+      "duration": 3.76
+    },
+    {
+      "text": "kompatibel ist. Und da müsst ihr einfach",
+      "start": 151.0,
+      "duration": 3.76
+    },
+    {
+      "text": "mal gucken, wie das für euch am besten",
+      "start": 152.84,
+      "duration": 4.2
+    },
+    {
+      "text": "passt. Dann gehen wir weiter. Ähm, wenn",
+      "start": 154.76,
+      "duration": 4.24
+    },
+    {
+      "text": "jetzt noch mal so ein bisschen konkret",
+      "start": 157.04,
+      "duration": 4.64
+    },
+    {
+      "text": "auf Typen der Smart Mieter oder welche,",
+      "start": 159.0,
+      "duration": 4.2
+    },
+    {
+      "text": "ich sag mal, Möglichkeiten habe ich",
+      "start": 161.68,
+      "duration": 3.24
+    },
+    {
+      "text": "quasi von meinem Smart Mieter oder von",
+      "start": 163.2,
+      "duration": 3.56
+    },
+    {
+      "text": "meinem Stromzähler, sei es digital oder",
+      "start": 164.92,
+      "duration": 3.28
+    },
+    {
+      "text": "Smart, letztendlich die Daten",
+      "start": 166.76,
+      "duration": 2.96
+    },
+    {
+      "text": "auszulesen. Klar, die beste Variante",
+      "start": 168.2,
+      "duration": 2.92
+    },
+    {
+      "text": "ist, wenn ich einen Smart Mieter habe,",
+      "start": 169.72,
+      "duration": 3.36
+    },
+    {
+      "text": "der diesen P1 Port hat, mit dem ich dann",
+      "start": 171.12,
+      "duration": 3.759
+    },
+    {
+      "text": "letztendlich die Daten z.B. über dieses",
+      "start": 173.08,
+      "duration": 3.48
+    },
+    {
+      "text": "Homy Energy Dungle auslesen kann. Dann",
+      "start": 174.879,
+      "duration": 3.44
+    },
+    {
+      "text": "gibt's ja auch noch weitere Varianten,",
+      "start": 176.56,
+      "duration": 3.319
+    },
+    {
+      "text": "dass ich z.B. hier einen Han Reader",
+      "start": 178.319,
+      "duration": 3.361
+    },
+    {
+      "text": "habe, also dieses Home Area Network",
+      "start": 179.879,
+      "duration": 3.561
+    },
+    {
+      "text": "Readers, wo ich dann auch ein Port habe",
+      "start": 181.68,
+      "duration": 3.44
+    },
+    {
+      "text": "und das letztendlich dann auslesen kann,",
+      "start": 183.44,
+      "duration": 2.96
+    },
+    {
+      "text": "den Energieverbrauch. Hier sehen wir",
+      "start": 185.12,
+      "duration": 3.399
+    },
+    {
+      "text": "auch bei welchen in welchen Ländern das",
+      "start": 186.4,
+      "duration": 4.32
+    },
+    {
+      "text": "quasi üblich ist. Und dann Optical Puls",
+      "start": 188.519,
+      "duration": 3.321
+    },
+    {
+      "text": "Reader, das ist ja auch das, was ich",
+      "start": 190.72,
+      "duration": 2.48
+    },
+    {
+      "text": "habe. Wir sehen ja hier z.B. ein",
+      "start": 191.84,
+      "duration": 3.44
+    },
+    {
+      "text": "digitalen Stromzähler, wo ich einfach",
+      "start": 193.2,
+      "duration": 4.36
+    },
+    {
+      "text": "über den IRPort den aktuellen",
+      "start": 195.28,
+      "duration": 4.08
+    },
+    {
+      "text": "Stromverbrauch letztendlich auslesen",
+      "start": 197.56,
+      "duration": 4.12
+    },
+    {
+      "text": "kann. Ähm und das sind letzend nicht die",
+      "start": 199.36,
+      "duration": 3.439
+    },
+    {
+      "text": "Varianten. Da gibt's auch noch hier",
+      "start": 201.68,
+      "duration": 3.639
+    },
+    {
+      "text": "diese Clem Readers, wo ich dann z.B.",
+      "start": 202.799,
+      "duration": 4.52
+    },
+    {
+      "text": "direkt an die drei Phasen gehe und dann",
+      "start": 205.319,
+      "duration": 4.64
+    },
+    {
+      "text": "z.B. mit so einem Chelly 3M Pro dann",
+      "start": 207.319,
+      "duration": 4.2
+    },
+    {
+      "text": "letztendlich die Sachen auslese. Ähm,",
+      "start": 209.959,
+      "duration": 4.161
+    },
+    {
+      "text": "das wäre z.B. eine Variante und äh da",
+      "start": 211.519,
+      "duration": 4.521
+    },
+    {
+      "text": "ist jetzt auch die Frage, was gibt's da",
+      "start": 214.12,
+      "duration": 3.36
+    },
+    {
+      "text": "für weitere Möglichkeiten, weil ja wie",
+      "start": 216.04,
+      "duration": 2.6
+    },
+    {
+      "text": "gesagt jeder von nicht jeder",
+      "start": 217.48,
+      "duration": 2.319
+    },
+    {
+      "text": "wahrscheinlich ein Smart Mieter hat.",
+      "start": 218.64,
+      "duration": 2.4
+    },
+    {
+      "text": "Auch hier hat Tomi Pro so ein kleinen",
+      "start": 219.799,
+      "duration": 3.16
+    },
+    {
+      "text": "Besty Guide zusammengestellt. Machen sie",
+      "start": 221.04,
+      "duration": 2.759
+    },
+    {
+      "text": "natürlich auch nicht ganz",
+      "start": 222.959,
+      "duration": 2.601
+    },
+    {
+      "text": "ungeigennützig, um auch natürlich ihren",
+      "start": 223.799,
+      "duration": 4.921
+    },
+    {
+      "text": "Homie Pro oder Homie Energy Dongle da so",
+      "start": 225.56,
+      "duration": 5.239
+    },
+    {
+      "text": "ein bisschen quasi anzupreisen, was ja",
+      "start": 228.72,
+      "duration": 3.159
+    },
+    {
+      "text": "auch vollkommen okay ist. Was ich aber",
+      "start": 230.799,
+      "duration": 2.321
+    },
+    {
+      "text": "trotzdem cool finde, dass sie auch alle",
+      "start": 231.879,
+      "duration": 3.28
+    },
+    {
+      "text": "anderen so ein bisschen auf auf listen",
+      "start": 233.12,
+      "duration": 3.44
+    },
+    {
+      "text": "und was sehr cool ist, man sieht auch",
+      "start": 235.159,
+      "duration": 3.561
+    },
+    {
+      "text": "hier den den Typ, was es für ein was ich",
+      "start": 236.56,
+      "duration": 3.64
+    },
+    {
+      "text": "für eine Art habe, die ganzen Sachen",
+      "start": 238.72,
+      "duration": 3.079
+    },
+    {
+      "text": "auszulesen und welches Protokoll wird",
+      "start": 240.2,
+      "duration": 3.64
+    },
+    {
+      "text": "unterstützt und hier ist es z.B. so, ich",
+      "start": 241.799,
+      "duration": 3.841
+    },
+    {
+      "text": "habe ja z.B. den Tiber Palz hier unten.",
+      "start": 243.84,
+      "duration": 2.8
+    },
+    {
+      "text": "Äh, ich finde, kann man hier auch noch",
+      "start": 245.64,
+      "duration": 2.36
+    },
+    {
+      "text": "mal sehr gut vergleichen, was ist jetzt",
+      "start": 246.64,
+      "duration": 2.64
+    },
+    {
+      "text": "für einen auch preislich irgendwie",
+      "start": 248.0,
+      "duration": 3.92
+    },
+    {
+      "text": "interessant was gibt's da noch für für",
+      "start": 249.28,
+      "duration": 4.519
+    },
+    {
+      "text": "andere Hersteller, die letztendlich was",
+      "start": 251.92,
+      "duration": 3.92
+    },
+    {
+      "text": "machen. Iote hat auch einen Shelly",
+      "start": 253.799,
+      "duration": 4.4
+    },
+    {
+      "text": "natürlich mit dem Proem, sodass man da",
+      "start": 255.84,
+      "duration": 3.56
+    },
+    {
+      "text": "natürlich dann auch überlegen kann, was",
+      "start": 258.199,
+      "duration": 2.681
+    },
+    {
+      "text": "für einen dann sinnvoll ist. Also man",
+      "start": 259.4,
+      "duration": 3.16
+    },
+    {
+      "text": "braucht nicht zwangsläufig ein Smart",
+      "start": 260.88,
+      "duration": 3.52
+    },
+    {
+      "text": "Mieter, um halt auch diesen Energy Tab",
+      "start": 262.56,
+      "duration": 3.28
+    },
+    {
+      "text": "vom Homi Pro nutzen zu können. Ich",
+      "start": 264.4,
+      "duration": 2.84
+    },
+    {
+      "text": "find's sehr cool, dass Homip Pro hier",
+      "start": 265.84,
+      "duration": 3.4
+    },
+    {
+      "text": "auch noch weitergedacht hat, weil ja zum",
+      "start": 267.24,
+      "duration": 3.84
+    },
+    {
+      "text": "Thema Energie nicht nur der smarte",
+      "start": 269.24,
+      "duration": 3.519
+    },
+    {
+      "text": "Stromzähler gehört, sondern z.B. auch",
+      "start": 271.08,
+      "duration": 3.24
+    },
+    {
+      "text": "ein bisschen PV und hat dann hier auch",
+      "start": 272.759,
+      "duration": 3.16
+    },
+    {
+      "text": "so ein Best Buying Guide für das Thema",
+      "start": 274.32,
+      "duration": 3.56
+    },
+    {
+      "text": "Solarpanels eingebaut, wo man dann",
+      "start": 275.919,
+      "duration": 3.28
+    },
+    {
+      "text": "letztendlich auch schon sieht, dass so",
+      "start": 277.88,
+      "duration": 3.92
+    },
+    {
+      "text": "die gängigen großen ähm Wechselrichter",
+      "start": 279.199,
+      "duration": 4.921
+    },
+    {
+      "text": "hier entsprechend mit integriert sind.",
+      "start": 281.8,
+      "duration": 3.399
+    },
+    {
+      "text": "Was ich mir an dieser Stelle wünschen",
+      "start": 284.12,
+      "duration": 2.16
+    },
+    {
+      "text": "würde, wenn man auch kleinere",
+      "start": 285.199,
+      "duration": 2.921
+    },
+    {
+      "text": "Balkonkraftwerke damit integrieren",
+      "start": 286.28,
+      "duration": 3.359
+    },
+    {
+      "text": "könnte. Also ich so ein so ein Hom Miles",
+      "start": 288.12,
+      "duration": 3.0
+    },
+    {
+      "text": "vermisse ich hier z.B. so ein bisschen,",
+      "start": 289.639,
+      "duration": 2.761
+    },
+    {
+      "text": "sodass man da auch wirklich sagen kann,",
+      "start": 291.12,
+      "duration": 2.68
+    },
+    {
+      "text": "okay, nicht jeder von uns hat jetzt hier",
+      "start": 292.4,
+      "duration": 3.32
+    },
+    {
+      "text": "irgendwie eine fette PV-Alage auf dem",
+      "start": 293.8,
+      "duration": 3.56
+    },
+    {
+      "text": "Dach und so ein entsprechend großen",
+      "start": 295.72,
+      "duration": 3.08
+    },
+    {
+      "text": "Wechselrichter, sodass ich mir das hier",
+      "start": 297.36,
+      "duration": 3.16
+    },
+    {
+      "text": "gewünscht hätte, dass sie dann natürlich",
+      "start": 298.8,
+      "duration": 3.04
+    },
+    {
+      "text": "auch weiter integrieren. Auf der anderen",
+      "start": 300.52,
+      "duration": 2.48
+    },
+    {
+      "text": "Seite sind sie wahrscheinlich auch schon",
+      "start": 301.84,
+      "duration": 3.199
+    },
+    {
+      "text": "dabei, das zu integrieren und da noch",
+      "start": 303.0,
+      "duration": 3.72
+    },
+    {
+      "text": "weitere auch kleinere Systeme",
+      "start": 305.039,
+      "duration": 3.361
+    },
+    {
+      "text": "entsprechend mit einzubinden. Neben den",
+      "start": 306.72,
+      "duration": 3.68
+    },
+    {
+      "text": "Wechselrichtern für PVM Module haben sie",
+      "start": 308.4,
+      "duration": 4.2
+    },
+    {
+      "text": "auch das Thema Energiespeicher mit",
+      "start": 310.4,
+      "duration": 4.079
+    },
+    {
+      "text": "integriert. Das finde ich auch sehr gut.",
+      "start": 312.6,
+      "duration": 2.879
+    },
+    {
+      "text": "Auch da haben sie so ein ganz kleinen",
+      "start": 314.479,
+      "duration": 2.521
+    },
+    {
+      "text": "Besty Guide hier so mit reingepackt, wo",
+      "start": 315.479,
+      "duration": 3.44
+    },
+    {
+      "text": "ihr dann schon mal sehen könnt, welche",
+      "start": 317.0,
+      "duration": 4.12
+    },
+    {
+      "text": "Batteriespeicher da verfügbar sind. Da",
+      "start": 318.919,
+      "duration": 3.201
+    },
+    {
+      "text": "sind aktuell auch wie bei den",
+      "start": 321.12,
+      "duration": 2.32
+    },
+    {
+      "text": "Wechselrichtern eher die größeren",
+      "start": 322.12,
+      "duration": 3.4
+    },
+    {
+      "text": "Systeme mit integriert, sei es von",
+      "start": 323.44,
+      "duration": 3.52
+    },
+    {
+      "text": "Ecoflow, so ein Power Ocean, so ein",
+      "start": 325.52,
+      "duration": 3.84
+    },
+    {
+      "text": "Huawei Solar Edge oder auch Sonnen. Also",
+      "start": 326.96,
+      "duration": 4.28
+    },
+    {
+      "text": "da haben wir wirklich ein komplett",
+      "start": 329.36,
+      "duration": 4.0
+    },
+    {
+      "text": "breite breite Produktpalette. Hier würde",
+      "start": 331.24,
+      "duration": 3.399
+    },
+    {
+      "text": "ich mir aber auch wünschen, genauso wie",
+      "start": 333.36,
+      "duration": 2.76
+    },
+    {
+      "text": "bei den Perform Modulen, dass auch hier",
+      "start": 334.639,
+      "duration": 2.921
+    },
+    {
+      "text": "kleinere diese ganzen kleinen",
+      "start": 336.12,
+      "duration": 2.919
+    },
+    {
+      "text": "Balkonkraftwerkspeicher, ne, sei es ein",
+      "start": 337.56,
+      "duration": 3.16
+    },
+    {
+      "text": "Ankerolic, sei es ein Ecoflow, sei es",
+      "start": 339.039,
+      "duration": 3.681
+    },
+    {
+      "text": "ein Sendur etc. etc., wenn sie die halt",
+      "start": 340.72,
+      "duration": 3.319
+    },
+    {
+      "text": "auch mit integrieren können, weil ich",
+      "start": 342.72,
+      "duration": 3.4
+    },
+    {
+      "text": "glaube auch da gibt's natürlich von bis,",
+      "start": 344.039,
+      "duration": 4.16
+    },
+    {
+      "text": "ne? Der eine hat ein fettes Haus mit PV",
+      "start": 346.12,
+      "duration": 4.96
+    },
+    {
+      "text": "und so äh Batteriespeicher mit am Start.",
+      "start": 348.199,
+      "duration": 4.601
+    },
+    {
+      "text": "Ähm ich z.B. habe jetzt wirklich hier in",
+      "start": 351.08,
+      "duration": 2.88
+    },
+    {
+      "text": "der Mietwohnung wirklich nur die",
+      "start": 352.8,
+      "duration": 2.519
+    },
+    {
+      "text": "Möglichkeiten bei Konkraftwerk und ein",
+      "start": 353.96,
+      "duration": 2.6
+    },
+    {
+      "text": "kleinen Speicher zu integrieren. Da",
+      "start": 355.319,
+      "duration": 2.641
+    },
+    {
+      "text": "würde ich mich natürlich mega freuen,",
+      "start": 356.56,
+      "duration": 2.44
+    },
+    {
+      "text": "wenn das natürlich auch dann",
+      "start": 357.96,
+      "duration": 2.76
+    },
+    {
+      "text": "entsprechend in der Energieapp und dem",
+      "start": 359.0,
+      "duration": 3.6
+    },
+    {
+      "text": "Energietab der Home Pro App dann",
+      "start": 360.72,
+      "duration": 3.72
+    },
+    {
+      "text": "auftauchen würde. Das würde ich mir",
+      "start": 362.6,
+      "duration": 2.879
+    },
+    {
+      "text": "wünschen, wenn das in Zukunft",
+      "start": 364.44,
+      "duration": 2.68
+    },
+    {
+      "text": "hoffentlich noch entwickelt wird. Und äh",
+      "start": 365.479,
+      "duration": 3.401
+    },
+    {
+      "text": "wenn ihr da vielleicht mehr wisst oder",
+      "start": 367.12,
+      "duration": 3.12
+    },
+    {
+      "text": "vielleicht spannende Beiträge findet,",
+      "start": 368.88,
+      "duration": 2.039
+    },
+    {
+      "text": "könnt ihr die auch gerne in die",
+      "start": 370.24,
+      "duration": 2.0
+    },
+    {
+      "text": "Kommentare schreiben. Ein Element in",
+      "start": 370.919,
+      "duration": 3.321
+    },
+    {
+      "text": "dieser Reihe fehlt noch natürlich hier",
+      "start": 372.24,
+      "duration": 3.76
+    },
+    {
+      "text": "die Wallboxen, die man da auch",
+      "start": 374.24,
+      "duration": 3.32
+    },
+    {
+      "text": "entsprechend integrieren kann in Home",
+      "start": 376.0,
+      "duration": 2.56
+    },
+    {
+      "text": "Pro. Auch hier gibt's wieder diesen",
+      "start": 377.56,
+      "duration": 2.359
+    },
+    {
+      "text": "Besty Guide. Ich scroll einmal runter",
+      "start": 378.56,
+      "duration": 2.639
+    },
+    {
+      "text": "bis zu der Liste und hier muss ich",
+      "start": 379.919,
+      "duration": 3.0
+    },
+    {
+      "text": "sagen, hat auch auch schon die",
+      "start": 381.199,
+      "duration": 4.481
+    },
+    {
+      "text": "gängigsten Wallboxen mit dabei. Klar",
+      "start": 382.919,
+      "duration": 4.72
+    },
+    {
+      "text": "mehr ist immer gut. Ich habe z.B. jetzt",
+      "start": 385.68,
+      "duration": 4.12
+    },
+    {
+      "text": "hier von easy so eine Wallbox oder Goe",
+      "start": 387.639,
+      "duration": 4.0
+    },
+    {
+      "text": "gibt's auch am Start. Tesla Wall Wall",
+      "start": 389.8,
+      "duration": 3.64
+    },
+    {
+      "text": "Connect oder Septake Go sind ja alles",
+      "start": 391.639,
+      "duration": 3.84
+    },
+    {
+      "text": "bekannte Marken. Genau. Die kann man",
+      "start": 393.44,
+      "duration": 4.159
+    },
+    {
+      "text": "sich natürlich auch ganz easy mit in den",
+      "start": 395.479,
+      "duration": 4.201
+    },
+    {
+      "text": "Home Pro integrieren. Und ich würde",
+      "start": 397.599,
+      "duration": 3.641
+    },
+    {
+      "text": "sagen, wir springen jetzt einfach mal in",
+      "start": 399.68,
+      "duration": 3.6
+    },
+    {
+      "text": "die Energieapp vom Home Pro und schauen",
+      "start": 401.24,
+      "duration": 3.399
+    },
+    {
+      "text": "uns mal an, was man sich da so anzeigen",
+      "start": 403.28,
+      "duration": 2.919
+    },
+    {
+      "text": "lassen kann. Die Home Pro App habe ich",
+      "start": 404.639,
+      "duration": 3.521
+    },
+    {
+      "text": "ja in diversen weiteren Videos schon",
+      "start": 406.199,
+      "duration": 3.84
+    },
+    {
+      "text": "vorgestellt und genau gezeigt, was ihr",
+      "start": 408.16,
+      "duration": 3.599
+    },
+    {
+      "text": "wo einstellen könnt. Falls ihr das noch",
+      "start": 410.039,
+      "duration": 3.16
+    },
+    {
+      "text": "nicht kennt, schaut doch gerne mal oben",
+      "start": 411.759,
+      "duration": 3.041
+    },
+    {
+      "text": "rechts im Eck in die Playlist. Da habe",
+      "start": 413.199,
+      "duration": 3.601
+    },
+    {
+      "text": "ich Tutorial Serie eingefügt zum Home",
+      "start": 414.8,
+      "duration": 3.32
+    },
+    {
+      "text": "Pro, wo ihr wirklich noch mal wirklich",
+      "start": 416.8,
+      "duration": 3.48
+    },
+    {
+      "text": "von Grund auf alles erklärt bekommt, wie",
+      "start": 418.12,
+      "duration": 3.6
+    },
+    {
+      "text": "man die einrichtet, was man hier für",
+      "start": 420.28,
+      "duration": 2.88
+    },
+    {
+      "text": "Möglichkeiten auch in der Homel Pro App",
+      "start": 421.72,
+      "duration": 3.4
+    },
+    {
+      "text": "hat. Wir schauen uns aber jetzt diesen",
+      "start": 423.16,
+      "duration": 3.84
+    },
+    {
+      "text": "Energietab an, der neu dazu gekommen ist",
+      "start": 425.12,
+      "duration": 3.32
+    },
+    {
+      "text": "und das sieht schon ganz cool aus. Das",
+      "start": 427.0,
+      "duration": 2.879
+    },
+    {
+      "text": "coole ist, heute kann ich euch das echt",
+      "start": 428.44,
+      "duration": 2.92
+    },
+    {
+      "text": "gut zeigen, weil ich gerade auch noch",
+      "start": 429.879,
+      "duration": 3.241
+    },
+    {
+      "text": "mein Elektroauto lade, die Sonne gerade",
+      "start": 431.36,
+      "duration": 3.959
+    },
+    {
+      "text": "richtig ballert und der Strompreis bei",
+      "start": 433.12,
+      "duration": 4.56
+    },
+    {
+      "text": "Tiber aktuell, schauen wir mal bei 10",
+      "start": 435.319,
+      "duration": 4.921
+    },
+    {
+      "text": "Cent liegt, was extrem günstig ist und",
+      "start": 437.68,
+      "duration": 4.88
+    },
+    {
+      "text": "heute noch auf 4 Cent runtergehen wird.",
+      "start": 440.24,
+      "duration": 3.92
+    },
+    {
+      "text": "Falls ihr auch zu Tibber mehr wissen",
+      "start": 442.56,
+      "duration": 3.039
+    },
+    {
+      "text": "wollt, schaut auch gerne mal den Link in",
+      "start": 444.16,
+      "duration": 2.96
+    },
+    {
+      "text": "der Videobeschreibung. Da könnt ihr auch",
+      "start": 445.599,
+      "duration": 3.241
+    },
+    {
+      "text": "gerne mal das Video zu anschauen, was",
+      "start": 447.12,
+      "duration": 3.44
+    },
+    {
+      "text": "Tip Hahaupt ist. Ich werde hier quasi",
+      "start": 448.84,
+      "duration": 3.199
+    },
+    {
+      "text": "stündlich abgerechnet und gleich",
+      "start": 450.56,
+      "duration": 3.44
+    },
+    {
+      "text": "natürlich, wenn der Strompreis auf 4",
+      "start": 452.039,
+      "duration": 3.16
+    },
+    {
+      "text": "Cent geht, werde ich wahrscheinlich das",
+      "start": 454.0,
+      "duration": 2.479
+    },
+    {
+      "text": "Auto noch mal höher stellen, damit da",
+      "start": 455.199,
+      "duration": 3.241
+    },
+    {
+      "text": "wirklich in der Stunde das Auto auch",
+      "start": 456.479,
+      "duration": 3.72
+    },
+    {
+      "text": "komplett vollgeladen wird und ich",
+      "start": 458.44,
+      "duration": 3.12
+    },
+    {
+      "text": "natürlich da möglichst wenig für",
+      "start": 460.199,
+      "duration": 2.801
+    },
+    {
+      "text": "ausgebe. So, wir sehen jetzt hier diese",
+      "start": 461.56,
+      "duration": 2.88
+    },
+    {
+      "text": "Animation ist echt auch ganz cool",
+      "start": 463.0,
+      "duration": 2.639
+    },
+    {
+      "text": "gemacht. Kennt man mittlerweile ja auch",
+      "start": 464.44,
+      "duration": 3.159
+    },
+    {
+      "text": "aus diversen anderen Energieapps. Äh",
+      "start": 465.639,
+      "duration": 3.921
+    },
+    {
+      "text": "wenn ich jetzt z.B. mal hier kurz in",
+      "start": 467.599,
+      "duration": 4.801
+    },
+    {
+      "text": "mein äh mein äh Anker reingehe, sieht",
+      "start": 469.56,
+      "duration": 4.28
+    },
+    {
+      "text": "die Animation genauso aus. Wir haben",
+      "start": 472.4,
+      "duration": 3.32
+    },
+    {
+      "text": "hier auch gerade 800 Watt, die ich",
+      "start": 473.84,
+      "duration": 3.28
+    },
+    {
+      "text": "gerade reingebe, um das so ein bisschen",
+      "start": 475.72,
+      "duration": 3.12
+    },
+    {
+      "text": "auszugleichen, weil bei mir ist es egal,",
+      "start": 477.12,
+      "duration": 3.079
+    },
+    {
+      "text": "ob der Speicher jetzt",
+      "start": 478.84,
+      "duration": 4.0
+    },
+    {
+      "text": "heute Mittag um 13 Uhr oder erst um 16",
+      "start": 480.199,
+      "duration": 4.161
+    },
+    {
+      "text": "Uhr voll ist. Also, das reicht auf jeden",
+      "start": 482.84,
+      "duration": 3.039
+    },
+    {
+      "text": "Fall noch bis zum Ende des Tages. Ich",
+      "start": 484.36,
+      "duration": 2.92
+    },
+    {
+      "text": "will aber gucken, dass ich diese 800",
+      "start": 485.879,
+      "duration": 3.16
+    },
+    {
+      "text": "Watt jetzt gerade voll ausnutze, um da",
+      "start": 487.28,
+      "duration": 3.319
+    },
+    {
+      "text": "letztendlich auch mein Elektroauto laden",
+      "start": 489.039,
+      "duration": 2.801
+    },
+    {
+      "text": "zu können. So, da haben wir jetzt hier",
+      "start": 490.599,
+      "duration": 2.641
+    },
+    {
+      "text": "den die Übersicht. Ich kann hier oben",
+      "start": 491.84,
+      "duration": 3.199
+    },
+    {
+      "text": "auch noch auf, wenn ich auf 8,1",
+      "start": 493.24,
+      "duration": 3.079
+    },
+    {
+      "text": "Kowattstunden drauf gehe, kann ich",
+      "start": 495.039,
+      "duration": 3.081
+    },
+    {
+      "text": "sagen, wie viel Kilowattstunden wurden",
+      "start": 496.319,
+      "duration": 3.72
+    },
+    {
+      "text": "importiert, wie viel wurde exportiert.",
+      "start": 498.12,
+      "duration": 3.44
+    },
+    {
+      "text": "Das macht natürlich in dem Fall nur",
+      "start": 500.039,
+      "duration": 3.681
+    },
+    {
+      "text": "Sinn, wenn ihr auch ein eine Solaranlage",
+      "start": 501.56,
+      "duration": 3.88
+    },
+    {
+      "text": "habt oder eine PVAlage, die dann auch",
+      "start": 503.72,
+      "duration": 3.72
+    },
+    {
+      "text": "hier mit integriert ist. Wie gesagt, ich",
+      "start": 505.44,
+      "duration": 3.8
+    },
+    {
+      "text": "würde mich halt mega freuen, wenn Homip",
+      "start": 507.44,
+      "duration": 3.68
+    },
+    {
+      "text": "Pro das auch noch für kleinere Anlagen,",
+      "start": 509.24,
+      "duration": 3.799
+    },
+    {
+      "text": "für kleinere für Mikrowselrichter",
+      "start": 511.12,
+      "duration": 4.08
+    },
+    {
+      "text": "entsprechend auch öffnen würde und bzw.",
+      "start": 513.039,
+      "duration": 3.401
+    },
+    {
+      "text": "Weise da auch mit den Herstellern",
+      "start": 515.2,
+      "duration": 2.8
+    },
+    {
+      "text": "spricht, dass sie das integrieren. Aber",
+      "start": 516.44,
+      "duration": 2.959
+    },
+    {
+      "text": "wir kennen es ja, Andreas Schmitz hat ja",
+      "start": 518.0,
+      "duration": 2.76
+    },
+    {
+      "text": "auch schon in seinen diversen Videos",
+      "start": 519.399,
+      "duration": 3.64
+    },
+    {
+      "text": "gesagt, ähm dass leider die Hersteller",
+      "start": 520.76,
+      "duration": 4.519
+    },
+    {
+      "text": "da ihr ihr so eine eigene Insel bauen",
+      "start": 523.039,
+      "duration": 3.961
+    },
+    {
+      "text": "und man mit Cloud Anbindung da immer",
+      "start": 525.279,
+      "duration": 3.201
+    },
+    {
+      "text": "arbeiten muss und keiner irgendwie",
+      "start": 527.0,
+      "duration": 3.04
+    },
+    {
+      "text": "wirklich eine API zur Verfügung stellt,",
+      "start": 528.48,
+      "duration": 3.359
+    },
+    {
+      "text": "damit man das z.B. hier in so Homie Pro",
+      "start": 530.04,
+      "duration": 3.08
+    },
+    {
+      "text": "integrieren kann. Wenn wir jetzt hier",
+      "start": 531.839,
+      "duration": 2.401
+    },
+    {
+      "text": "weiter runter scrollen, sehen wir hier",
+      "start": 533.12,
+      "duration": 3.6
+    },
+    {
+      "text": "einmal die Übersicht des Tages, wie viel",
+      "start": 534.24,
+      "duration": 5.48
+    },
+    {
+      "text": "Kilowatt ich wann verbraucht habe und da",
+      "start": 536.72,
+      "duration": 4.239
+    },
+    {
+      "text": "natürlich dann auch wie viel man",
+      "start": 539.72,
+      "duration": 2.88
+    },
+    {
+      "text": "insgesamt importiert hat. Ihr könnt hier",
+      "start": 540.959,
+      "duration": 2.961
+    },
+    {
+      "text": "oben rechts in der Ecke auch noch mal",
+      "start": 542.6,
+      "duration": 3.52
+    },
+    {
+      "text": "das Datum ändern. Könnt ihr natürlich",
+      "start": 543.92,
+      "duration": 4.0
+    },
+    {
+      "text": "auch Wochenansicht machen, z.B. wenn ich",
+      "start": 546.12,
+      "duration": 3.64
+    },
+    {
+      "text": "jetzt mir auf Wochenansicht gesehe, dann",
+      "start": 547.92,
+      "duration": 3.2
+    },
+    {
+      "text": "hat ihr das fastet das schön zusammen",
+      "start": 549.76,
+      "duration": 2.8
+    },
+    {
+      "text": "und ihr könnt schon schön anschauen, wie",
+      "start": 551.12,
+      "duration": 2.959
+    },
+    {
+      "text": "viel Kilowattstunden habe ich denn jetzt",
+      "start": 552.56,
+      "duration": 3.76
+    },
+    {
+      "text": "hier pro Tag so verbraucht. Ähm, ich",
+      "start": 554.079,
+      "duration": 3.32
+    },
+    {
+      "text": "würde sagen, wir gehen mal wieder zurück",
+      "start": 556.32,
+      "duration": 3.04
+    },
+    {
+      "text": "auf die Tagesansicht. Wie gesagt, ist",
+      "start": 557.399,
+      "duration": 3.481
+    },
+    {
+      "text": "super einfach zu bedienen und wenn ich",
+      "start": 559.36,
+      "duration": 2.76
+    },
+    {
+      "text": "hier mal weiter runter scroll, dann sehe",
+      "start": 560.88,
+      "duration": 2.959
+    },
+    {
+      "text": "ich hier meine Spitzenverbraucher. Ich",
+      "start": 562.12,
+      "duration": 3.399
+    },
+    {
+      "text": "gehe mal hier auf alle Anzeigen und dann",
+      "start": 563.839,
+      "duration": 4.081
+    },
+    {
+      "text": "sieht man hier z.B., Ne, die Wallbox hat",
+      "start": 565.519,
+      "duration": 5.241
+    },
+    {
+      "text": "mit 5,7 Kowattstunden heute den die",
+      "start": 567.92,
+      "duration": 4.599
+    },
+    {
+      "text": "meiste den meisten Stromverbrauch",
+      "start": 570.76,
+      "duration": 3.84
+    },
+    {
+      "text": "bisher. Waschmaschine ist mit 240",
+      "start": 572.519,
+      "duration": 3.921
+    },
+    {
+      "text": "Wattstunden auf Platz 2, dann kommt der",
+      "start": 574.6,
+      "duration": 3.56
+    },
+    {
+      "text": "Kühlschrank, die Lüftung und auch die",
+      "start": 576.44,
+      "duration": 3.0
+    },
+    {
+      "text": "Kaffeemaschine. Das finde ich nämlich",
+      "start": 578.16,
+      "duration": 3.4
+    },
+    {
+      "text": "extrem cool. Wie haben wir das gelöst",
+      "start": 579.44,
+      "duration": 3.399
+    },
+    {
+      "text": "oder wie habe ich das gelöst? Ich habe",
+      "start": 581.56,
+      "duration": 3.8
+    },
+    {
+      "text": "einfach bei jedem Gerät letztendlich so",
+      "start": 582.839,
+      "duration": 3.801
+    },
+    {
+      "text": "ein Zwischenstecker reingemacht. Also",
+      "start": 585.36,
+      "duration": 3.28
+    },
+    {
+      "text": "die sind die Geräte an sich können sind",
+      "start": 586.64,
+      "duration": 3.439
+    },
+    {
+      "text": "da nicht intelligent, aber ich habe",
+      "start": 588.64,
+      "duration": 2.68
+    },
+    {
+      "text": "einfach so ein Standard Akara",
+      "start": 590.079,
+      "duration": 2.921
+    },
+    {
+      "text": "Zwischenstecker eingebaut, den ich mir",
+      "start": 591.32,
+      "duration": 3.6
+    },
+    {
+      "text": "anschauen kann. Ähm genau. Also das ist",
+      "start": 593.0,
+      "duration": 4.16
+    },
+    {
+      "text": "auf jeden Fall sehr gut. äh gelöst hier.",
+      "start": 594.92,
+      "duration": 3.56
+    },
+    {
+      "text": "Wir haben hier unten noch weitere",
+      "start": 597.16,
+      "duration": 3.48
+    },
+    {
+      "text": "Steckdosen, die ich quasi die Smarts",
+      "start": 598.48,
+      "duration": 4.12
+    },
+    {
+      "text": "sind. TV haben wir natürlich TV im",
+      "start": 600.64,
+      "duration": 3.84
+    },
+    {
+      "text": "Schlafzimmer etc. Genau. Dann kann ich",
+      "start": 602.6,
+      "duration": 3.08
+    },
+    {
+      "text": "mir das so anschauen. Jetzt vielleicht",
+      "start": 604.48,
+      "duration": 2.88
+    },
+    {
+      "text": "noch die Frage, wie kommen diese Preise",
+      "start": 605.68,
+      "duration": 3.36
+    },
+    {
+      "text": "zustande? Wenn ihr hier ganz runter",
+      "start": 607.36,
+      "duration": 2.919
+    },
+    {
+      "text": "scrollt, könnt ihr unten einmal auf",
+      "start": 609.04,
+      "duration": 3.64
+    },
+    {
+      "text": "anpassen gehen und könnt hier z.B. den",
+      "start": 610.279,
+      "duration": 3.881
+    },
+    {
+      "text": "Strompreis einstellen. Ich habe es jetzt",
+      "start": 612.68,
+      "duration": 5.0
+    },
+    {
+      "text": "erstmal ganz äh grob mit 30 Cent pro",
+      "start": 614.16,
+      "duration": 5.96
+    },
+    {
+      "text": "Kilowattstunde äh entsprechend äh äh",
+      "start": 617.68,
+      "duration": 4.44
+    },
+    {
+      "text": "deklariert. Es gibt auch den Punkt",
+      "start": 620.12,
+      "duration": 3.44
+    },
+    {
+      "text": "Dynamic, der ist leider noch nicht",
+      "start": 622.12,
+      "duration": 2.8
+    },
+    {
+      "text": "verfügbar. Da würde ich mich natürlich",
+      "start": 623.56,
+      "duration": 3.0
+    },
+    {
+      "text": "freuen, wenn dann auch Tibber",
+      "start": 624.92,
+      "duration": 3.4
+    },
+    {
+      "text": "letztendlich mit dem Homi Pro spricht.",
+      "start": 626.56,
+      "duration": 3.399
+    },
+    {
+      "text": "Ich kann I ja schon verbinden. Ähm, das",
+      "start": 628.32,
+      "duration": 3.36
+    },
+    {
+      "text": "kann man halt dann auch mal äh gucken.",
+      "start": 629.959,
+      "duration": 2.481
+    },
+    {
+      "text": "Also, ich denke mal, das wird",
+      "start": 631.68,
+      "duration": 2.599
+    },
+    {
+      "text": "wahrscheinlich dann ja von Homipro auch",
+      "start": 632.44,
+      "duration": 3.399
+    },
+    {
+      "text": "integriert. Was aber auch cool ist, das",
+      "start": 634.279,
+      "duration": 3.0
+    },
+    {
+      "text": "wollte ich ja auch zeigen, man kann hier",
+      "start": 635.839,
+      "duration": 3.761
+    },
+    {
+      "text": "sogar Gas und Wassertarife einbauen. Das",
+      "start": 637.279,
+      "duration": 4.441
+    },
+    {
+      "text": "coole ist hier, wenn ihr z.B. den Energy",
+      "start": 639.6,
+      "duration": 4.16
+    },
+    {
+      "text": "Dogle über den P1 Port dann anschließt",
+      "start": 641.72,
+      "duration": 4.52
+    },
+    {
+      "text": "und euer Energy oder Smart Meeter auch",
+      "start": 643.76,
+      "duration": 4.56
+    },
+    {
+      "text": "diese Sachen mit angebt, dann könnt ihr",
+      "start": 646.24,
+      "duration": 3.36
+    },
+    {
+      "text": "das sogar auch hier mit tracken. Das",
+      "start": 648.32,
+      "duration": 2.639
+    },
+    {
+      "text": "finde ich echt cool und würde mich",
+      "start": 649.6,
+      "duration": 2.84
+    },
+    {
+      "text": "natürlich interessieren, wie das weiter",
+      "start": 650.959,
+      "duration": 3.041
+    },
+    {
+      "text": "funktioniert. Ähm vielleicht kann man",
+      "start": 652.44,
+      "duration": 3.12
+    },
+    {
+      "text": "das auch sogar noch anders integrieren,",
+      "start": 654.0,
+      "duration": 2.519
+    },
+    {
+      "text": "aber ich denke mal, da sind wir jetzt",
+      "start": 655.56,
+      "duration": 2.32
+    },
+    {
+      "text": "gerade erstmal am Anfang und wenn es da",
+      "start": 656.519,
+      "duration": 2.481
+    },
+    {
+      "text": "Updates gibt, würde ich euch die",
+      "start": 657.88,
+      "duration": 2.56
+    },
+    {
+      "text": "entsprechend zeigen. Dann haben wir hier",
+      "start": 659.0,
+      "duration": 3.079
+    },
+    {
+      "text": "auch noch Solarmodule anschließend. Das",
+      "start": 660.44,
+      "duration": 3.079
+    },
+    {
+      "text": "ist ja das, was ich euch gerade schon",
+      "start": 662.079,
+      "duration": 3.76
+    },
+    {
+      "text": "Rechner gezeigt habe. Ähm letztendlich",
+      "start": 663.519,
+      "duration": 3.521
+    },
+    {
+      "text": "kann man dann die gängigen",
+      "start": 665.839,
+      "duration": 2.721
+    },
+    {
+      "text": "Wechselrichter von den großen",
+      "start": 667.04,
+      "duration": 3.2
+    },
+    {
+      "text": "entsprechend integrieren. Ähm und ihr",
+      "start": 668.56,
+      "duration": 3.56
+    },
+    {
+      "text": "seht ja auch hier ganz oben noch mal den",
+      "start": 670.24,
+      "duration": 3.399
+    },
+    {
+      "text": "Puls, also das ist der Tipberpuls. Wenn",
+      "start": 672.12,
+      "duration": 2.88
+    },
+    {
+      "text": "ich da drauf gehe, wandere ich dann in",
+      "start": 673.639,
+      "duration": 2.921
+    },
+    {
+      "text": "dieser Ansicht und sehe dann hier ganz",
+      "start": 675.0,
+      "duration": 3.959
+    },
+    {
+      "text": "genau, wie viel Kilowattstunden habe ich",
+      "start": 676.56,
+      "duration": 4.519
+    },
+    {
+      "text": "importiert insgesamt wie viel Watt",
+      "start": 678.959,
+      "duration": 3.641
+    },
+    {
+      "text": "verbrauche ich gerade. Also das haben",
+      "start": 681.079,
+      "duration": 3.44
+    },
+    {
+      "text": "sie wirklich schon schön gemacht und ich",
+      "start": 682.6,
+      "duration": 3.16
+    },
+    {
+      "text": "finde es auch eine sehr gute App, um",
+      "start": 684.519,
+      "duration": 2.88
+    },
+    {
+      "text": "auch nach oder ein sehr guten Datab, um",
+      "start": 685.76,
+      "duration": 3.12
+    },
+    {
+      "text": "auch nachzuvollziehen, was habe ich",
+      "start": 687.399,
+      "duration": 3.041
+    },
+    {
+      "text": "verbraucht und was mir persönlich ganz",
+      "start": 688.88,
+      "duration": 2.88
+    },
+    {
+      "text": "gut gefällt, ist wie gesagt mit",
+      "start": 690.44,
+      "duration": 2.399
+    },
+    {
+      "text": "Spitzenverbraucher, aber wenn ich hier",
+      "start": 691.76,
+      "duration": 2.319
+    },
+    {
+      "text": "alle anzeige, kann ich dann auch mal",
+      "start": 692.839,
+      "duration": 3.041
+    },
+    {
+      "text": "sehen, alles klar, mein Kühlschrank hat",
+      "start": 694.079,
+      "duration": 4.2
+    },
+    {
+      "text": "heute 230 Wattstunden verbraucht. Ähm,",
+      "start": 695.88,
+      "duration": 4.079
+    },
+    {
+      "text": "also das kann man wirklich auf jeden",
+      "start": 698.279,
+      "duration": 2.841
+    },
+    {
+      "text": "Fall sich sehr gut anschauen. Ich habe",
+      "start": 699.959,
+      "duration": 2.641
+    },
+    {
+      "text": "das aktuell so, dass ich das quasi über",
+      "start": 701.12,
+      "duration": 3.719
+    },
+    {
+      "text": "einen Homie Proow in der Excelliste oder",
+      "start": 702.6,
+      "duration": 4.12
+    },
+    {
+      "text": "ein cool Spreadsheet reinkippe. Aber ist",
+      "start": 704.839,
+      "duration": 3.0
+    },
+    {
+      "text": "natürlich cooler, wenn man hier dann auf",
+      "start": 706.72,
+      "duration": 2.559
+    },
+    {
+      "text": "dem Sofa auch mal kurz reinschauen kann",
+      "start": 707.839,
+      "duration": 2.921
+    },
+    {
+      "text": "und gucken kann, wie viel Strom habe ich",
+      "start": 709.279,
+      "duration": 2.441
+    },
+    {
+      "text": "heute eigentlich verbraucht? Wir",
+      "start": 710.76,
+      "duration": 2.6
+    },
+    {
+      "text": "abschließend zu meinem persönlichen",
+      "start": 711.72,
+      "duration": 3.76
+    },
+    {
+      "text": "Fazit zu dieser ganzen Energy Geschichte",
+      "start": 713.36,
+      "duration": 3.96
+    },
+    {
+      "text": "von Homie Pro. Ich finde die Initiative",
+      "start": 715.48,
+      "duration": 2.96
+    },
+    {
+      "text": "richtig gut und es ist genau der",
+      "start": 717.32,
+      "duration": 2.48
+    },
+    {
+      "text": "richtige Weg zu sagen, okay, wir gehen",
+      "start": 718.44,
+      "duration": 2.839
+    },
+    {
+      "text": "jetzt auch auf das Thema Energie,",
+      "start": 719.8,
+      "duration": 2.839
+    },
+    {
+      "text": "versuchen das mehr in die App zu",
+      "start": 721.279,
+      "duration": 2.841
+    },
+    {
+      "text": "integrieren, dass man jetzt am Ende",
+      "start": 722.639,
+      "duration": 3.32
+    },
+    {
+      "text": "nicht fünf unterschiedliche Apps auf dem",
+      "start": 724.12,
+      "duration": 3.36
+    },
+    {
+      "text": "Handy hat, um dann immer zu tracken, was",
+      "start": 725.959,
+      "duration": 3.44
+    },
+    {
+      "text": "wo passiert, sondern wirklich das alles",
+      "start": 727.48,
+      "duration": 3.64
+    },
+    {
+      "text": "in einer App drin ist. Da muss man",
+      "start": 729.399,
+      "duration": 3.44
+    },
+    {
+      "text": "allerdings sagen, diesen Energy Dongle,",
+      "start": 731.12,
+      "duration": 3.0
+    },
+    {
+      "text": "den kann man letztendlich installieren,",
+      "start": 732.839,
+      "duration": 3.721
+    },
+    {
+      "text": "wenn man ein P1 Schnittstelle hat. Da",
+      "start": 734.12,
+      "duration": 4.159
+    },
+    {
+      "text": "aber die große Frage, die leider in",
+      "start": 736.56,
+      "duration": 2.719
+    },
+    {
+      "text": "Deutschland so ein bisschen schwierig",
+      "start": 738.279,
+      "duration": 3.12
+    },
+    {
+      "text": "ist, dieser Smart Meter Rollout. Äh,",
+      "start": 739.279,
+      "duration": 4.24
+    },
+    {
+      "text": "wenn ihr da mal quasi bei dem CEO von",
+      "start": 741.399,
+      "duration": 4.361
+    },
+    {
+      "text": "Tiber mal reinschaut auf LinkedIn, äh da",
+      "start": 743.519,
+      "duration": 3.76
+    },
+    {
+      "text": "gibt's auch regelmäßig Debatten, dass",
+      "start": 745.76,
+      "duration": 3.879
+    },
+    {
+      "text": "dieser Smart Mieter aus Rollout einfach",
+      "start": 747.279,
+      "duration": 4.201
+    },
+    {
+      "text": "noch sehr schleppend ist in Deutschland",
+      "start": 749.639,
+      "duration": 3.041
+    },
+    {
+      "text": "im Vergleich zu anderen Ländern, die",
+      "start": 751.48,
+      "duration": 2.799
+    },
+    {
+      "text": "quasi schon weiter sind und fast schon",
+      "start": 752.68,
+      "duration": 3.36
+    },
+    {
+      "text": "fertig sind. Äh da ist natürlich so",
+      "start": 754.279,
+      "duration": 3.961
+    },
+    {
+      "text": "dieser Energy Jungle perfekt, aber es",
+      "start": 756.04,
+      "duration": 4.039
+    },
+    {
+      "text": "gibt ja auch die Möglichkeit mit einer",
+      "start": 758.24,
+      "duration": 3.8
+    },
+    {
+      "text": "Alternativlösung letztendlich die Daten",
+      "start": 760.079,
+      "duration": 3.32
+    },
+    {
+      "text": "auszulesen. Habe ich euch ja gerade so",
+      "start": 762.04,
+      "duration": 3.0
+    },
+    {
+      "text": "ein bisschen mal gezeigt. Äh, also das",
+      "start": 763.399,
+      "duration": 2.841
+    },
+    {
+      "text": "könnt ihr auf jeden Fall machen. In",
+      "start": 765.04,
+      "duration": 2.32
+    },
+    {
+      "text": "meinem Fall ist es so, ich habe ja",
+      "start": 766.24,
+      "duration": 2.36
+    },
+    {
+      "text": "sowieso den Tipper Halt, der",
+      "start": 767.36,
+      "duration": 2.88
+    },
+    {
+      "text": "letztendlich auch diese IR-Schnittstelle",
+      "start": 768.6,
+      "duration": 4.0
+    },
+    {
+      "text": "ausliest und das dann integriert. Das",
+      "start": 770.24,
+      "duration": 3.8
+    },
+    {
+      "text": "habe ich ja auch schon so mit im Homip",
+      "start": 772.6,
+      "duration": 3.44
+    },
+    {
+      "text": "Pro integriert. Ähm, aber natürlich ist",
+      "start": 774.04,
+      "duration": 3.599
+    },
+    {
+      "text": "es jetzt nicht ganz nativ ein Energy",
+      "start": 776.04,
+      "duration": 3.359
+    },
+    {
+      "text": "Dongle. Also von daher muss man mal",
+      "start": 777.639,
+      "duration": 3.0
+    },
+    {
+      "text": "gucken, wie das für einen passt.",
+      "start": 779.399,
+      "duration": 2.401
+    },
+    {
+      "text": "Grundsätzlich muss ich sagen, ist aber",
+      "start": 780.639,
+      "duration": 2.88
+    },
+    {
+      "text": "cool, dass es diesen Energie Tab gibt.",
+      "start": 781.8,
+      "duration": 3.24
+    },
+    {
+      "text": "Ich würde mir halt wer noch wünschen,",
+      "start": 783.519,
+      "duration": 3.601
+    },
+    {
+      "text": "wenn jetzt noch mehr auch Hersteller von",
+      "start": 785.04,
+      "duration": 3.599
+    },
+    {
+      "text": "bei Konkaufwerken oder auch Hersteller",
+      "start": 787.12,
+      "duration": 3.76
+    },
+    {
+      "text": "von Wechselrichter entsprechend mit",
+      "start": 788.639,
+      "duration": 3.361
+    },
+    {
+      "text": "integriert werden und da die",
+      "start": 790.88,
+      "duration": 3.399
+    },
+    {
+      "text": "Kompatibilität nach oben geht. Aber das",
+      "start": 792.0,
+      "duration": 4.16
+    },
+    {
+      "text": "coole ist, Homie Pro ist da ja auch sehr",
+      "start": 794.279,
+      "duration": 4.081
+    },
+    {
+      "text": "so Community und mäßig unterwegs und",
+      "start": 796.16,
+      "duration": 3.679
+    },
+    {
+      "text": "nimmt natürlich da auch Feedback von der",
+      "start": 798.36,
+      "duration": 3.279
+    },
+    {
+      "text": "Community an. Sodass man natürlich hier",
+      "start": 799.839,
+      "duration": 4.081
+    },
+    {
+      "text": "auch sagen kann, dass z.B. Ankleix,",
+      "start": 801.639,
+      "duration": 5.041
+    },
+    {
+      "text": "Ecoflow und diverse weitere ähm",
+      "start": 803.92,
+      "duration": 4.56
+    },
+    {
+      "text": "Hersteller von so Batteriespeichern auch",
+      "start": 806.68,
+      "duration": 3.76
+    },
+    {
+      "text": "in ständigen Gesprächen mit mit Hom Pro",
+      "start": 808.48,
+      "duration": 3.719
+    },
+    {
+      "text": "sind, sodass man hoffen kann, dass da",
+      "start": 810.44,
+      "duration": 3.92
+    },
+    {
+      "text": "bald was kommt. Wenn da was kommt, äh",
+      "start": 812.199,
+      "duration": 3.401
+    },
+    {
+      "text": "werde ich natürlich darüber berichten",
+      "start": 814.36,
+      "duration": 2.839
+    },
+    {
+      "text": "und ich hoffe, dass ich mein Anka Solix",
+      "start": 815.6,
+      "duration": 3.64
+    },
+    {
+      "text": "Solarbank 2 dann auch entsprechend in",
+      "start": 817.199,
+      "duration": 3.601
+    },
+    {
+      "text": "die Homipro App integrieren kann. Jetzt",
+      "start": 819.24,
+      "duration": 2.92
+    },
+    {
+      "text": "würde ich von dir gerne mal wissen, hast",
+      "start": 820.8,
+      "duration": 2.96
+    },
+    {
+      "text": "du zu Hause vielleicht schon einen Smart",
+      "start": 822.16,
+      "duration": 3.0
+    },
+    {
+      "text": "Mieter? Kannst du das vielleicht schon",
+      "start": 823.76,
+      "duration": 3.16
+    },
+    {
+      "text": "nutzen? Wä das Energy Dongle was für",
+      "start": 825.16,
+      "duration": 3.359
+    },
+    {
+      "text": "dich? Oder hast du auch schon Homipo am",
+      "start": 826.92,
+      "duration": 3.24
+    },
+    {
+      "text": "Start? Wie sind deine Erfahrung damit?",
+      "start": 828.519,
+      "duration": 3.081
+    },
+    {
+      "text": "Schreib auch gerne deine Fragen unter",
+      "start": 830.16,
+      "duration": 3.2
+    },
+    {
+      "text": "dieses Video in die Kommentare und dann",
+      "start": 831.6,
+      "duration": 3.28
+    },
+    {
+      "text": "können wir da gerne fleißig diskutieren.",
+      "start": 833.36,
+      "duration": 3.24
+    },
+    {
+      "text": "Solltest du jetzt weitere coole Videos",
+      "start": 834.88,
+      "duration": 3.519
+    },
+    {
+      "text": "zum Thema Hom Pro suchen, wie man",
+      "start": 836.6,
+      "duration": 3.2
+    },
+    {
+      "text": "vielleicht auch den Hom Pro installiert",
+      "start": 838.399,
+      "duration": 3.041
+    },
+    {
+      "text": "und einrichtet, dann check auch gerne",
+      "start": 839.8,
+      "duration": 3.399
+    },
+    {
+      "text": "mal oben rechts im Eck meine Playliste",
+      "start": 841.44,
+      "duration": 3.639
+    },
+    {
+      "text": "ab. Da habe ich ganz viele coole Homip",
+      "start": 843.199,
+      "duration": 4.281
+    },
+    {
+      "text": "Pro Tutorial Videos eingefügt bzw.",
+      "start": 845.079,
+      "duration": 3.641
+    },
+    {
+      "text": "verlinkt und da könnt ihr gerne mal",
+      "start": 847.48,
+      "duration": 3.039
+    },
+    {
+      "text": "reinschauen. Alle wichtigen Links zum",
+      "start": 848.72,
+      "duration": 4.239
+    },
+    {
+      "text": "Energy Dongle, zu Homip Pro etc. findest",
+      "start": 850.519,
+      "duration": 3.56
+    },
+    {
+      "text": "du unten in der Videobeschreibung. Da",
+      "start": 852.959,
+      "duration": 2.201
+    },
+    {
+      "text": "habe ich noch mal alles entsprechend",
+      "start": 854.079,
+      "duration": 2.44
+    },
+    {
+      "text": "verlinkt, falls du da noch weitere",
+      "start": 855.16,
+      "duration": 2.799
+    },
+    {
+      "text": "Informationen brauchst. Für einen Blick",
+      "start": 856.519,
+      "duration": 2.921
+    },
+    {
+      "text": "hinter die Kulissen kann ich dir auch",
+      "start": 857.959,
+      "duration": 3.201
+    },
+    {
+      "text": "meinen Instagramkanal empfehlen. Da",
+      "start": 859.44,
+      "duration": 3.0
+    },
+    {
+      "text": "könnt gibt's immer so ein paar Themen,",
+      "start": 861.16,
+      "duration": 2.72
+    },
+    {
+      "text": "wie z.B. was kommt als nächstes auf",
+      "start": 862.44,
+      "duration": 2.8
+    },
+    {
+      "text": "meinem YouTube-Kanal oder ich zeige auch",
+      "start": 863.88,
+      "duration": 3.319
+    },
+    {
+      "text": "mal, wie ich mein Balkonkraftwerk umbaue",
+      "start": 865.24,
+      "duration": 3.8
+    },
+    {
+      "text": "etc. etc. Also, da könnt ihr mir gerne",
+      "start": 867.199,
+      "duration": 2.921
+    },
+    {
+      "text": "folgen. Den Link zu meinem",
+      "start": 869.04,
+      "duration": 2.719
+    },
+    {
+      "text": "Instagramkanal findet ihr unten in der",
+      "start": 870.12,
+      "duration": 3.36
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir dieses Video",
+      "start": 871.759,
+      "duration": 2.841
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 873.48,
+      "duration": 2.56
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 874.6,
+      "duration": 3.039
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 876.04,
+      "duration": 3.2
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 877.639,
+      "duration": 3.241
+    },
+    {
+      "text": "beneigt wirst, sobald ich ein neues",
+      "start": 879.24,
+      "duration": 3.12
+    },
+    {
+      "text": "Video hochlade. Ich bedanke mich bei dir",
+      "start": 880.88,
+      "duration": 3.04
+    },
+    {
+      "text": "fürs Zuschauen und sage ciao bis zum",
+      "start": 882.36,
+      "duration": 4.4
+    },
+    {
+      "text": "nächsten Mal.",
+      "start": 883.92,
+      "duration": 9.96
+    },
+    {
+      "text": "[Musik]",
+      "start": 886.76,
+      "duration": 10.06
+    },
+    {
+      "text": "Oh.",
+      "start": 893.88,
+      "duration": 5.999
+    },
+    {
+      "text": "[Musik]",
+      "start": 896.82,
+      "duration": 3.059
+    }
+  ]
+}

@@ -1,0 +1,2611 @@
+{
+  "video_id": "pSehWIF-NPs",
+  "title": "Reolink TrackFlex: What will change in surveillance technology in 2026?",
+  "url": "https://www.youtube.com/watch?v=pSehWIF-NPs",
+  "upload_date": null,
+  "duration": 928.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Hier im Hintergrund seht ihr die Reolink",
+      "start": 0.08,
+      "duration": 3.96
+    },
+    {
+      "text": "Trackflex Flatlight WFi. Was die kann,",
+      "start": 1.599,
+      "duration": 3.561
+    },
+    {
+      "text": "wie man die hier in der Praxis",
+      "start": 4.04,
+      "duration": 2.48
+    },
+    {
+      "text": "installiert, genau das schauen wir uns",
+      "start": 5.16,
+      "duration": 4.88
+    },
+    {
+      "text": "an in diesem Video.",
+      "start": 6.52,
+      "duration": 3.52
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 14.839,
+      "duration": 2.481
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 16.16,
+      "duration": 2.52
+    },
+    {
+      "text": "eingeschaltet hast. Heute geht es um das",
+      "start": 17.32,
+      "duration": 3.199
+    },
+    {
+      "text": "Thema Videoerwachung. Genauer gesagt um",
+      "start": 18.68,
+      "duration": 3.599
+    },
+    {
+      "text": "diese Kamera. Das ist die Reolink",
+      "start": 20.519,
+      "duration": 4.241
+    },
+    {
+      "text": "Trackflex Flatlight WiFi. Eine richtig",
+      "start": 22.279,
+      "duration": 4.84
+    },
+    {
+      "text": "coole Kamera, die wirklich auch PTZ",
+      "start": 24.76,
+      "duration": 4.32
+    },
+    {
+      "text": "kann, also Panthild Zoom. Das heißt, wir",
+      "start": 27.119,
+      "duration": 4.041
+    },
+    {
+      "text": "können hier wirklich fast 360°",
+      "start": 29.08,
+      "duration": 3.6
+    },
+    {
+      "text": "überwachen. Die werden wir in diesem",
+      "start": 31.16,
+      "duration": 3.079
+    },
+    {
+      "text": "Video zusammen konfigurieren. Wir werden",
+      "start": 32.68,
+      "duration": 3.44
+    },
+    {
+      "text": "sie uns erstmal anschauen und dann auch",
+      "start": 34.239,
+      "duration": 3.441
+    },
+    {
+      "text": "installieren. Ich habe einen Kumpel",
+      "start": 36.12,
+      "duration": 2.8
+    },
+    {
+      "text": "gefunden, der gesagt hat: \"Hey, ich baue",
+      "start": 37.68,
+      "duration": 2.84
+    },
+    {
+      "text": "die bei mir dran und die werden wir bei",
+      "start": 38.92,
+      "duration": 3.319
+    },
+    {
+      "text": "ihm dann zu Hause installieren und dann",
+      "start": 40.52,
+      "duration": 3.199
+    },
+    {
+      "text": "kriegt ihr so ein paar Einblicke aus der",
+      "start": 42.239,
+      "duration": 2.881
+    },
+    {
+      "text": "Praxis, was man mit der Kamera alles",
+      "start": 43.719,
+      "duration": 3.041
+    },
+    {
+      "text": "machen kann, wie auch wie hell auch",
+      "start": 45.12,
+      "duration": 3.759
+    },
+    {
+      "text": "diese Flatlights hier oben dran sind und",
+      "start": 46.76,
+      "duration": 4.76
+    },
+    {
+      "text": "wie das auch mit dem Zoom und dem ganzen",
+      "start": 48.879,
+      "duration": 4.16
+    },
+    {
+      "text": "Steuerung funktioniert.\" Genau das",
+      "start": 51.52,
+      "duration": 2.519
+    },
+    {
+      "text": "schauen wir uns an und ich würde sagen,",
+      "start": 53.039,
+      "duration": 2.281
+    },
+    {
+      "text": "los geht's. Hier seht ihr den",
+      "start": 54.039,
+      "duration": 3.241
+    },
+    {
+      "text": "Lieferumfang, der Reolink Trackflex",
+      "start": 55.32,
+      "duration": 3.6
+    },
+    {
+      "text": "Flatlight WiFi. Wir haben zunächst",
+      "start": 57.28,
+      "duration": 2.84
+    },
+    {
+      "text": "einmal hier die Kamera, die werden wir",
+      "start": 58.92,
+      "duration": 2.36
+    },
+    {
+      "text": "uns gleich noch mal ein bisschen näher",
+      "start": 60.12,
+      "duration": 3.119
+    },
+    {
+      "text": "im Detail anschauen. Dann haben wir hier",
+      "start": 61.28,
+      "duration": 3.64
+    },
+    {
+      "text": "noch so eine kleine Schablone, die ich",
+      "start": 63.239,
+      "duration": 3.601
+    },
+    {
+      "text": "nutzen kann, um diese Blende",
+      "start": 64.92,
+      "duration": 3.4
+    },
+    {
+      "text": "letztendlich an der Wand anzubringen, an",
+      "start": 66.84,
+      "duration": 3.04
+    },
+    {
+      "text": "die Halterung, damit die Kamera dann",
+      "start": 68.32,
+      "duration": 4.08
+    },
+    {
+      "text": "auch gut aufgehängt ist. Dann haben wir",
+      "start": 69.88,
+      "duration": 4.44
+    },
+    {
+      "text": "hier noch so eine Stromkabel dabei, weil",
+      "start": 72.4,
+      "duration": 3.84
+    },
+    {
+      "text": "die Kamera über 220 Volt läuft. Das",
+      "start": 74.32,
+      "duration": 3.159
+    },
+    {
+      "text": "schauen wir uns gleich auch noch mal an.",
+      "start": 76.24,
+      "duration": 3.8
+    },
+    {
+      "text": "Dann ein kleines USB-Cabel, was ich",
+      "start": 77.479,
+      "duration": 4.441
+    },
+    {
+      "text": "nutzen kann, um die Kamera erstmalig zu",
+      "start": 80.04,
+      "duration": 4.119
+    },
+    {
+      "text": "initialisieren. Dann gibt's hier passend",
+      "start": 81.92,
+      "duration": 3.879
+    },
+    {
+      "text": "auch Dübel dazu. Wir haben hier noch",
+      "start": 84.159,
+      "duration": 3.081
+    },
+    {
+      "text": "einen kleinen Imbus, den brauchen wir",
+      "start": 85.799,
+      "duration": 2.96
+    },
+    {
+      "text": "gleich auch noch. Und hier noch so ein",
+      "start": 87.24,
+      "duration": 3.4
+    },
+    {
+      "text": "paar weitere Schrauben, genauso wie hier",
+      "start": 88.759,
+      "duration": 3.521
+    },
+    {
+      "text": "eine Bedienungsanleitung und auch hier",
+      "start": 90.64,
+      "duration": 3.6
+    },
+    {
+      "text": "so kleine Wiruts, wobei ich die nicht",
+      "start": 92.28,
+      "duration": 3.4
+    },
+    {
+      "text": "verwenden werde, weil ich natürlich",
+      "start": 94.24,
+      "duration": 2.839
+    },
+    {
+      "text": "Wagoklemmen einsetzen werde, um das",
+      "start": 95.68,
+      "duration": 2.799
+    },
+    {
+      "text": "Ganze dann auch entsprechend verbinden",
+      "start": 97.079,
+      "duration": 2.641
+    },
+    {
+      "text": "zu können. Schauen wir uns jetzt mal die",
+      "start": 98.479,
+      "duration": 3.32
+    },
+    {
+      "text": "Reolink Trackflex ein bisschen näher im",
+      "start": 99.72,
+      "duration": 4.48
+    },
+    {
+      "text": "Detail an. Was sofort auffällt, sind die",
+      "start": 101.799,
+      "duration": 4.441
+    },
+    {
+      "text": "zwei Objektive, die wir vorne dran",
+      "start": 104.2,
+      "duration": 3.519
+    },
+    {
+      "text": "haben. Das coole hierbei ist, wir haben",
+      "start": 106.24,
+      "duration": 4.6
+    },
+    {
+      "text": "ein 4K 8 Megapixel Weitwinkelobjektiv,",
+      "start": 107.719,
+      "duration": 4.881
+    },
+    {
+      "text": "sodass man wirklich sehr viel Fläche",
+      "start": 110.84,
+      "duration": 4.8
+    },
+    {
+      "text": "sehen kann und das andere ist ein 2K 4",
+      "start": 112.6,
+      "duration": 5.559
+    },
+    {
+      "text": "Megapixel Zoom Objektiv. Damit kann man",
+      "start": 115.64,
+      "duration": 4.6
+    },
+    {
+      "text": "wirklich auch gut ranzoomen. Und",
+      "start": 118.159,
+      "duration": 4.24
+    },
+    {
+      "text": "grundsätzlich ist es ja eine PTZ Kamera",
+      "start": 120.24,
+      "duration": 3.36
+    },
+    {
+      "text": "und vielleicht weiß der ein oder andere",
+      "start": 122.399,
+      "duration": 3.241
+    },
+    {
+      "text": "von euch noch nicht, was das ist. PTZ",
+      "start": 123.6,
+      "duration": 4.32
+    },
+    {
+      "text": "steht für Pantilt Zoom. Das heißt, ich",
+      "start": 125.64,
+      "duration": 5.16
+    },
+    {
+      "text": "kann sowohl horizontal als auch vertikal",
+      "start": 127.92,
+      "duration": 5.2
+    },
+    {
+      "text": "schwenken und natürlich ranzoomen. Also,",
+      "start": 130.8,
+      "duration": 3.96
+    },
+    {
+      "text": "das ist auf jeden Fall eine solide",
+      "start": 133.12,
+      "duration": 3.96
+    },
+    {
+      "text": "Sache. Wenn wir jetzt mal in diese Mitte",
+      "start": 134.76,
+      "duration": 3.88
+    },
+    {
+      "text": "reingucken, haben wir ganz oben zwischen",
+      "start": 137.08,
+      "duration": 3.4
+    },
+    {
+      "text": "den beiden Linsen einmal den das",
+      "start": 138.64,
+      "duration": 4.08
+    },
+    {
+      "text": "Infrarotlicht. Da drunter ist ein ganz",
+      "start": 140.48,
+      "duration": 4.24
+    },
+    {
+      "text": "kleines Anzeigelicht und da drunter",
+      "start": 142.72,
+      "duration": 3.56
+    },
+    {
+      "text": "befindet sich noch mal das Mikrofon. So",
+      "start": 144.72,
+      "duration": 4.76
+    },
+    {
+      "text": "eine Reihe von drei Stück. Und oben auf",
+      "start": 146.28,
+      "duration": 5.319
+    },
+    {
+      "text": "der weißen Fläche haben wir dann diese",
+      "start": 149.48,
+      "duration": 4.839
+    },
+    {
+      "text": "Pir Sensoren, die dazu da sind",
+      "start": 151.599,
+      "duration": 4.961
+    },
+    {
+      "text": "Bewegungen zu erkennen. Das hat halt den",
+      "start": 154.319,
+      "duration": 4.241
+    },
+    {
+      "text": "Vorteil, wenn eure Kamera quasi gerade",
+      "start": 156.56,
+      "duration": 4.16
+    },
+    {
+      "text": "in einem anderen Richtung ausgerichtet",
+      "start": 158.56,
+      "duration": 3.84
+    },
+    {
+      "text": "ist äh und auf der anderen Seite",
+      "start": 160.72,
+      "duration": 3.159
+    },
+    {
+      "text": "irgendwas erkannt wird, dann schwenkt",
+      "start": 162.4,
+      "duration": 3.08
+    },
+    {
+      "text": "die automatisch rüber. Das ist noch mal",
+      "start": 163.879,
+      "duration": 3.761
+    },
+    {
+      "text": "zusätzliche Kontrolle äh um letztendlich",
+      "start": 165.48,
+      "duration": 4.16
+    },
+    {
+      "text": "auch Objekte dann schnellstmöglich zu",
+      "start": 167.64,
+      "duration": 3.92
+    },
+    {
+      "text": "erkennen. Da drüber sehen wir dann die",
+      "start": 169.64,
+      "duration": 4.679
+    },
+    {
+      "text": "zwei Lichtflächen. Die haben insgesamt",
+      "start": 171.56,
+      "duration": 4.959
+    },
+    {
+      "text": "3000 Lumen Lichtstärke, also das ist auf",
+      "start": 174.319,
+      "duration": 4.0
+    },
+    {
+      "text": "jeden Fall schon ordentlich und ich kann",
+      "start": 176.519,
+      "duration": 3.401
+    },
+    {
+      "text": "hier sogar die Temperatur, die",
+      "start": 178.319,
+      "duration": 3.64
+    },
+    {
+      "text": "Farbtemperatur einstellen von 3000",
+      "start": 179.92,
+      "duration": 4.48
+    },
+    {
+      "text": "Kelvin, was kaltweiß ist, bis 6000",
+      "start": 181.959,
+      "duration": 4.881
+    },
+    {
+      "text": "Kelvin, was warmweiß ist. Das ganze ist",
+      "start": 184.4,
+      "duration": 4.479
+    },
+    {
+      "text": "IP66, das heißt, da passiert auch",
+      "start": 186.84,
+      "duration": 3.72
+    },
+    {
+      "text": "nichts. Wir haben hier ganz klassisch",
+      "start": 188.879,
+      "duration": 6.161
+    },
+    {
+      "text": "WiFi 6 verbaut mit 2,4 GHz und 6 und 5",
+      "start": 190.56,
+      "duration": 6.44
+    },
+    {
+      "text": "GHz. Entschuldigung. Auf der Unterseite",
+      "start": 195.04,
+      "duration": 3.6
+    },
+    {
+      "text": "der Kamera gibt es noch weitere",
+      "start": 197.0,
+      "duration": 3.36
+    },
+    {
+      "text": "Möglichkeiten. Wir haben hier einmal den",
+      "start": 198.64,
+      "duration": 4.159
+    },
+    {
+      "text": "SD-Kartenslot für die Micro SD-Karte,",
+      "start": 200.36,
+      "duration": 5.439
+    },
+    {
+      "text": "die bis zu 512 GB groß sein kann, wo",
+      "start": 202.799,
+      "duration": 4.761
+    },
+    {
+      "text": "dann die Kameraufzeichnung gespeichert",
+      "start": 205.799,
+      "duration": 2.681
+    },
+    {
+      "text": "werden kann. Die könnt ihr auch",
+      "start": 207.56,
+      "duration": 2.879
+    },
+    {
+      "text": "jederzeit z.B. rausnehmen und bei euch",
+      "start": 208.48,
+      "duration": 3.399
+    },
+    {
+      "text": "am Rechner anschließen, um natürlich",
+      "start": 210.439,
+      "duration": 2.761
+    },
+    {
+      "text": "dann noch ein bisschen die Recherche zu",
+      "start": 211.879,
+      "duration": 3.08
+    },
+    {
+      "text": "gehen, ähm oder um halt alter die",
+      "start": 213.2,
+      "duration": 3.72
+    },
+    {
+      "text": "Dateien dann da drauf zu speichern.",
+      "start": 214.959,
+      "duration": 3.081
+    },
+    {
+      "text": "Rechts daneben haben wir einen",
+      "start": 216.92,
+      "duration": 3.2
+    },
+    {
+      "text": "USB-Canschluss, sodass ich die Kamera",
+      "start": 218.04,
+      "duration": 3.559
+    },
+    {
+      "text": "auch bevor ich sie wirklich ans normale",
+      "start": 220.12,
+      "duration": 3.16
+    },
+    {
+      "text": "220 Voltnetz anschließen kann, auch",
+      "start": 221.599,
+      "duration": 3.681
+    },
+    {
+      "text": "schon mal letztendlich vorkonfigurieren",
+      "start": 223.28,
+      "duration": 4.44
+    },
+    {
+      "text": "kann und mit Strom versorgen kann, aber",
+      "start": 225.28,
+      "duration": 3.959
+    },
+    {
+      "text": "das wird natürlich hinterher, wenn im",
+      "start": 227.72,
+      "duration": 2.76
+    },
+    {
+      "text": "wenn die im normalen Betrieb läuft,",
+      "start": 229.239,
+      "duration": 2.441
+    },
+    {
+      "text": "nicht mehr möglich sein. Aber zum",
+      "start": 230.48,
+      "duration": 2.88
+    },
+    {
+      "text": "Vorkonfigurieren ist das überhaupt kein",
+      "start": 231.68,
+      "duration": 3.479
+    },
+    {
+      "text": "Problem. Sollte die Kamera sich mal",
+      "start": 233.36,
+      "duration": 3.519
+    },
+    {
+      "text": "softwareitig aufgehängt haben, gibt's da",
+      "start": 235.159,
+      "duration": 2.681
+    },
+    {
+      "text": "unten drunter so ein ganz kleines",
+      "start": 236.879,
+      "duration": 2.521
+    },
+    {
+      "text": "Löchlein, wo ich dann mit einer mit so",
+      "start": 237.84,
+      "duration": 3.239
+    },
+    {
+      "text": "einer Art Büroklammer reindrücken kann.",
+      "start": 239.4,
+      "duration": 2.72
+    },
+    {
+      "text": "Die ist auch mitgeliefert, hatte ich",
+      "start": 241.079,
+      "duration": 1.681
+    },
+    {
+      "text": "euch ja auch gerade schon im",
+      "start": 242.12,
+      "duration": 2.6
+    },
+    {
+      "text": "Lieferumfang gezeigt. Und dann könnt ihr",
+      "start": 242.76,
+      "duration": 3.72
+    },
+    {
+      "text": "die Kamera ganz einfach resetten. Wie",
+      "start": 244.72,
+      "duration": 3.439
+    },
+    {
+      "text": "baue ich jetzt die Kamera von einer",
+      "start": 246.48,
+      "duration": 3.679
+    },
+    {
+      "text": "Wandmontage zu einer Deckenmontage um?",
+      "start": 248.159,
+      "duration": 3.401
+    },
+    {
+      "text": "Das ist eigentlich ganz einfach. Ihr",
+      "start": 250.159,
+      "duration": 2.92
+    },
+    {
+      "text": "müsst nur mit dem Imboschlüssel diese",
+      "start": 251.56,
+      "duration": 2.759
+    },
+    {
+      "text": "Schraube, diese große Schraube hier in",
+      "start": 253.079,
+      "duration": 2.36
+    },
+    {
+      "text": "der Mitte einmal lösen. Das habe ich",
+      "start": 254.319,
+      "duration": 2.32
+    },
+    {
+      "text": "schon mal gemacht. Die nehmen wir mal",
+      "start": 255.439,
+      "duration": 3.04
+    },
+    {
+      "text": "zur Seite. Äh, dann müsst ihr mit einem",
+      "start": 256.639,
+      "duration": 3.681
+    },
+    {
+      "text": "Uma Schraubendreher diese zwei kleinen",
+      "start": 258.479,
+      "duration": 2.961
+    },
+    {
+      "text": "Schrauben lösen. Der Schraubendreher ist",
+      "start": 260.32,
+      "duration": 3.0
+    },
+    {
+      "text": "nicht im Lieferumfang enthalten und dann",
+      "start": 261.44,
+      "duration": 2.96
+    },
+    {
+      "text": "könnt ihr das Ganze einfach so nach",
+      "start": 263.32,
+      "duration": 3.2
+    },
+    {
+      "text": "vorne abnehmen. Äh, könnt dann das Ganze",
+      "start": 264.4,
+      "duration": 3.799
+    },
+    {
+      "text": "so abnehmen und dann sehen wir hier",
+      "start": 266.52,
+      "duration": 2.88
+    },
+    {
+      "text": "haben wir hier die Möglichkeit, das",
+      "start": 268.199,
+      "duration": 2.601
+    },
+    {
+      "text": "Ganze einfach oben drauf zu machen. Also",
+      "start": 269.4,
+      "duration": 2.359
+    },
+    {
+      "text": "schieb das Ganze hier so ein bisschen",
+      "start": 270.8,
+      "duration": 2.48
+    },
+    {
+      "text": "runter, dann habe ich das auf der",
+      "start": 271.759,
+      "duration": 3.121
+    },
+    {
+      "text": "Oberseite und dann sieht man hier haben",
+      "start": 273.28,
+      "duration": 2.96
+    },
+    {
+      "text": "wir genau die gleichen Möglichkeiten.",
+      "start": 274.88,
+      "duration": 2.64
+    },
+    {
+      "text": "Hier schraube ich jetzt wieder die",
+      "start": 276.24,
+      "duration": 3.399
+    },
+    {
+      "text": "Schraube einmal rein. Äh und dann ist",
+      "start": 277.52,
+      "duration": 3.32
+    },
+    {
+      "text": "das Ganze eigentlich fest und dann habe",
+      "start": 279.639,
+      "duration": 2.84
+    },
+    {
+      "text": "ich das quasi die Möglichkeit, das so",
+      "start": 280.84,
+      "duration": 3.16
+    },
+    {
+      "text": "unter einer Decke runterzuschrauben. Und",
+      "start": 282.479,
+      "duration": 3.241
+    },
+    {
+      "text": "das war ich echt ganz einfach. Wenn ihr",
+      "start": 284.0,
+      "duration": 3.639
+    },
+    {
+      "text": "die Kamera jetzt an Ort und Stelle mit",
+      "start": 285.72,
+      "duration": 3.479
+    },
+    {
+      "text": "Strom verbinden wollt, kann ich euch",
+      "start": 287.639,
+      "duration": 3.28
+    },
+    {
+      "text": "empfehlen auf jeden Fall nicht diese",
+      "start": 289.199,
+      "duration": 3.361
+    },
+    {
+      "text": "mitgelieferte Lüsterklemme zu nehmen,",
+      "start": 290.919,
+      "duration": 3.28
+    },
+    {
+      "text": "weil die einfach viel zu klein ist und",
+      "start": 292.56,
+      "duration": 3.28
+    },
+    {
+      "text": "Lüsterklemmen eh nicht gut sind.",
+      "start": 294.199,
+      "duration": 2.801
+    },
+    {
+      "text": "Deswegen kann ich euch empfehlen, holt",
+      "start": 295.84,
+      "duration": 3.72
+    },
+    {
+      "text": "euch am besten hier so kleine 221 von",
+      "start": 297.0,
+      "duration": 3.52
+    },
+    {
+      "text": "VAGO, das sind so kleine",
+      "start": 299.56,
+      "duration": 2.52
+    },
+    {
+      "text": "Durchgangsverbinder, die ich ganz",
+      "start": 300.52,
+      "duration": 3.6
+    },
+    {
+      "text": "einfach hier drauf machen kann und dann",
+      "start": 302.08,
+      "duration": 4.64
+    },
+    {
+      "text": "die Leitung ganz einfach verbinden kann.",
+      "start": 304.12,
+      "duration": 4.84
+    },
+    {
+      "text": "So klipst man das ganze dran und dann",
+      "start": 306.72,
+      "duration": 3.6
+    },
+    {
+      "text": "kann ich das hier mit der anderen Seite",
+      "start": 308.96,
+      "duration": 3.679
+    },
+    {
+      "text": "mit dem Stromkabel auch entsprechend",
+      "start": 310.32,
+      "duration": 3.92
+    },
+    {
+      "text": "verbinden. Mach das hier einfach rein,",
+      "start": 312.639,
+      "duration": 3.241
+    },
+    {
+      "text": "klack das rum und dann hält das. Das",
+      "start": 314.24,
+      "duration": 2.84
+    },
+    {
+      "text": "kann ich dann hier natürlich wunderbar",
+      "start": 315.88,
+      "duration": 2.48
+    },
+    {
+      "text": "noch durchfädeln. Das passt auf jeden",
+      "start": 317.08,
+      "duration": 3.0
+    },
+    {
+      "text": "Fall auch von der Größe und auch da",
+      "start": 318.36,
+      "duration": 3.08
+    },
+    {
+      "text": "wichtig, ne, ihr solltet schon wissen,",
+      "start": 320.08,
+      "duration": 3.16
+    },
+    {
+      "text": "was ihr da tut. Auch der Disclaimer hier",
+      "start": 321.44,
+      "duration": 3.24
+    },
+    {
+      "text": "an dieser Stelle, dass das wirklich",
+      "start": 323.24,
+      "duration": 3.079
+    },
+    {
+      "text": "eigentlich am besten nur euer Elektriker",
+      "start": 324.68,
+      "duration": 3.519
+    },
+    {
+      "text": "macht oder eine und Person, die",
+      "start": 326.319,
+      "duration": 3.481
+    },
+    {
+      "text": "entsprechend fachterwiesen ist. Das nur",
+      "start": 328.199,
+      "duration": 3.44
+    },
+    {
+      "text": "an dieser Stelle als kleiner Hinweis.",
+      "start": 329.8,
+      "duration": 3.399
+    },
+    {
+      "text": "Ähm und dann könnt ihr das ganz einfach",
+      "start": 331.639,
+      "duration": 3.481
+    },
+    {
+      "text": "an Or und Stelle sicher mit dem Strom",
+      "start": 333.199,
+      "duration": 3.361
+    },
+    {
+      "text": "verbinden. Die Kamera ist jetzt",
+      "start": 335.12,
+      "duration": 2.88
+    },
+    {
+      "text": "hochgefahren und wir sehen hier vorne",
+      "start": 336.56,
+      "duration": 2.6
+    },
+    {
+      "text": "leuchtet auch so ein ganz kleines",
+      "start": 338.0,
+      "duration": 2.96
+    },
+    {
+      "text": "Lichtchen, das heißt: \"Hey, die ist an.\"",
+      "start": 339.16,
+      "duration": 3.36
+    },
+    {
+      "text": "Äh, auf der Oberseite hier oben links",
+      "start": 340.96,
+      "duration": 3.64
+    },
+    {
+      "text": "ist jetzt quasi ein QR-Code und den kann",
+      "start": 342.52,
+      "duration": 3.48
+    },
+    {
+      "text": "ich einfach mit meiner Rolink App",
+      "start": 344.6,
+      "duration": 3.2
+    },
+    {
+      "text": "einscannen und auf der Riolink App, wenn",
+      "start": 346.0,
+      "duration": 3.28
+    },
+    {
+      "text": "man dann die sich runtergeladen hat,",
+      "start": 347.8,
+      "duration": 3.8
+    },
+    {
+      "text": "klickt man oben rechts auf das auf",
+      "start": 349.28,
+      "duration": 3.96
+    },
+    {
+      "text": "dieses kleine Plus und dann gehen wir",
+      "start": 351.6,
+      "duration": 3.879
+    },
+    {
+      "text": "einmal oben Richtung der Kamera. Man",
+      "start": 353.24,
+      "duration": 3.04
+    },
+    {
+      "text": "hört sie jetzt auch gerade im",
+      "start": 355.479,
+      "duration": 2.521
+    },
+    {
+      "text": "Hintergrund, dass sie sich jetzt",
+      "start": 356.28,
+      "duration": 4.16
+    },
+    {
+      "text": "eingerichtet hat. Und jetzt können wir",
+      "start": 358.0,
+      "duration": 3.6
+    },
+    {
+      "text": "natürlich das Ganze hier auch",
+      "start": 360.44,
+      "duration": 2.879
+    },
+    {
+      "text": "entsprechend konfigurieren. Ich kann",
+      "start": 361.6,
+      "duration": 3.96
+    },
+    {
+      "text": "sagen WLAN über Bluetooth konfigurieren.",
+      "start": 363.319,
+      "duration": 3.401
+    },
+    {
+      "text": "Genau. Und das habe ich jetzt ja schon",
+      "start": 365.56,
+      "duration": 3.28
+    },
+    {
+      "text": "gemacht. Ähm und wir gehen jetzt mal auf",
+      "start": 366.72,
+      "duration": 5.039
+    },
+    {
+      "text": "WLAN über das ganz einzustellen. Dann",
+      "start": 368.84,
+      "duration": 4.84
+    },
+    {
+      "text": "gehe ich hier auf weiter und sage hier,",
+      "start": 371.759,
+      "duration": 4.121
+    },
+    {
+      "text": "ich stimme zu und klick hier einmal auf",
+      "start": 373.68,
+      "duration": 3.919
+    },
+    {
+      "text": "weiter und dann wird das Gerät",
+      "start": 375.88,
+      "duration": 3.039
+    },
+    {
+      "text": "verbunden. Dann hört die hoffentlich",
+      "start": 377.599,
+      "duration": 4.081
+    },
+    {
+      "text": "auch gleich auf zu reden. Ähm, dann",
+      "start": 378.919,
+      "duration": 3.921
+    },
+    {
+      "text": "sehen wir jetzt, okay, die ist",
+      "start": 381.68,
+      "duration": 2.919
+    },
+    {
+      "text": "verbunden. Da müssen wir mal gucken. Die",
+      "start": 382.84,
+      "duration": 3.16
+    },
+    {
+      "text": "wird sich wahrscheinlich jetzt genau",
+      "start": 384.599,
+      "duration": 3.281
+    },
+    {
+      "text": "initialisiert sich jetzt einmal und dann",
+      "start": 386.0,
+      "duration": 3.039
+    },
+    {
+      "text": "kann ich das letztendlich mit meinem",
+      "start": 387.88,
+      "duration": 3.319
+    },
+    {
+      "text": "lokalen WLAN verbunden verbinden. Und",
+      "start": 389.039,
+      "duration": 3.041
+    },
+    {
+      "text": "das mache ich jetzt einmal und dann",
+      "start": 391.199,
+      "duration": 2.84
+    },
+    {
+      "text": "sehen wir uns gleich wieder.",
+      "start": 392.08,
+      "duration": 3.519
+    },
+    {
+      "text": "Jetzt habe ich hier alles eingerichtet",
+      "start": 394.039,
+      "duration": 3.041
+    },
+    {
+      "text": "und klick einmal auf weiter und dann",
+      "start": 395.599,
+      "duration": 3.361
+    },
+    {
+      "text": "wird quasi das ganze jetzt die Kamera",
+      "start": 397.08,
+      "duration": 3.839
+    },
+    {
+      "text": "mit dem WLAN verbunden. Das kann immer",
+      "start": 398.96,
+      "duration": 3.88
+    },
+    {
+      "text": "ein bisschen dauern und dann ist die",
+      "start": 400.919,
+      "duration": 2.961
+    },
+    {
+      "text": "Initialisierung eigentlich schon so gut",
+      "start": 402.84,
+      "duration": 2.56
+    },
+    {
+      "text": "wie abgeschlossen. Wir sind jetzt im",
+      "start": 403.88,
+      "duration": 2.64
+    },
+    {
+      "text": "Auto des Geschehens und ihr seht im",
+      "start": 405.4,
+      "duration": 2.6
+    },
+    {
+      "text": "Hintergrund ist mein Kumpel schon dabei",
+      "start": 406.52,
+      "duration": 3.079
+    },
+    {
+      "text": "hier auf die Leiter zu klettern und er",
+      "start": 408.0,
+      "duration": 3.12
+    },
+    {
+      "text": "hat schon bestehende regul Kameras hier",
+      "start": 409.599,
+      "duration": 2.761
+    },
+    {
+      "text": "in seinem Haus. Äh, wir werden jetzt",
+      "start": 411.12,
+      "duration": 4.24
+    },
+    {
+      "text": "hier oben quasi die Kamera ersetzen,",
+      "start": 412.36,
+      "duration": 4.679
+    },
+    {
+      "text": "werden da letztendlich hier die neue",
+      "start": 415.36,
+      "duration": 3.559
+    },
+    {
+      "text": "Trackflex installieren, um dann hier",
+      "start": 417.039,
+      "duration": 3.241
+    },
+    {
+      "text": "auch so ein bisschen den kompletten Hof",
+      "start": 418.919,
+      "duration": 3.72
+    },
+    {
+      "text": "mit drin zu haben, zu schwenken. Und ich",
+      "start": 420.28,
+      "duration": 3.599
+    },
+    {
+      "text": "würde sagen, wir legen mal los und dann",
+      "start": 422.639,
+      "duration": 3.041
+    },
+    {
+      "text": "sehen wir uns später wieder. Eine Sache",
+      "start": 423.879,
+      "duration": 2.76
+    },
+    {
+      "text": "möchte euch noch zeigen, die ich ein",
+      "start": 425.68,
+      "duration": 2.12
+    },
+    {
+      "text": "bisschen blöd finde bei der Halterung.",
+      "start": 426.639,
+      "duration": 3.321
+    },
+    {
+      "text": "Man hat hier vorne jetzt den Auslass für",
+      "start": 427.8,
+      "duration": 4.519
+    },
+    {
+      "text": "das Kabel. Der geht aber vorne raus.",
+      "start": 429.96,
+      "duration": 3.2
+    },
+    {
+      "text": "Also, ich hätte es mir gewünscht, wenn",
+      "start": 432.319,
+      "duration": 2.481
+    },
+    {
+      "text": "es hinten rausgeht, wir machen das jetzt",
+      "start": 433.16,
+      "duration": 3.4
+    },
+    {
+      "text": "so, dass wir hier auf der Oberseite das",
+      "start": 434.8,
+      "duration": 3.92
+    },
+    {
+      "text": "Kabel oben raus lösen und dann oben so",
+      "start": 436.56,
+      "duration": 4.039
+    },
+    {
+      "text": "einen kleinen Holz Vorsprung gebaut",
+      "start": 438.72,
+      "duration": 3.24
+    },
+    {
+      "text": "haben, wo dann das Kabel durchgeführt",
+      "start": 440.599,
+      "duration": 2.921
+    },
+    {
+      "text": "wird und das ganze schiebt man ja so",
+      "start": 441.96,
+      "duration": 3.28
+    },
+    {
+      "text": "nach vorne raus und kann das dann hier",
+      "start": 443.52,
+      "duration": 3.6
+    },
+    {
+      "text": "einfach aufmachen. Und hier ist noch so",
+      "start": 445.24,
+      "duration": 4.6
+    },
+    {
+      "text": "eine kleine Halterung, wo ich das Ganze",
+      "start": 447.12,
+      "duration": 5.4
+    },
+    {
+      "text": "dann auch hier theoretisch fest halten",
+      "start": 449.84,
+      "duration": 3.96
+    },
+    {
+      "text": "kann, um bevor ich es dann irgendwie",
+      "start": 452.52,
+      "duration": 2.799
+    },
+    {
+      "text": "reinklipse und dann sauber anschließen",
+      "start": 453.8,
+      "duration": 4.519
+    },
+    {
+      "text": "kann.",
+      "start": 455.319,
+      "duration": 3.0
+    },
+    {
+      "text": "Die Kamera ist jetzt erfolgreich",
+      "start": 474.0,
+      "duration": 2.28
+    },
+    {
+      "text": "installiert. Was ist mir noch",
+      "start": 475.319,
+      "duration": 2.761
+    },
+    {
+      "text": "aufgefallen bei der Installation, ihr",
+      "start": 476.28,
+      "duration": 3.0
+    },
+    {
+      "text": "braucht ein bisschen Geduld. Also, wenn",
+      "start": 478.08,
+      "duration": 2.559
+    },
+    {
+      "text": "ihr sie anschließt, dann kann es",
+      "start": 479.28,
+      "duration": 2.68
+    },
+    {
+      "text": "irgendwie so bis zu 30 Sekunden dauern,",
+      "start": 480.639,
+      "duration": 3.041
+    },
+    {
+      "text": "bis sie wirklich reagiert. Also lasst",
+      "start": 481.96,
+      "duration": 3.519
+    },
+    {
+      "text": "euch da nicht verwirren. Ähm, ich bin",
+      "start": 483.68,
+      "duration": 2.6
+    },
+    {
+      "text": "jetzt hier auch gerade schon ein",
+      "start": 485.479,
+      "duration": 1.881
+    },
+    {
+      "text": "bisschen in der ReLink App, um euch ein",
+      "start": 486.28,
+      "duration": 2.08
+    },
+    {
+      "text": "bisschen zu zeigen, was hier passiert.",
+      "start": 487.36,
+      "duration": 2.04
+    },
+    {
+      "text": "Ihr seht mich auch so ein bisschen hier",
+      "start": 488.36,
+      "duration": 3.279
+    },
+    {
+      "text": "in der App und was ich ganz cool finde,",
+      "start": 489.4,
+      "duration": 3.519
+    },
+    {
+      "text": "äh man sieht hier sofort, ich habe hier",
+      "start": 491.639,
+      "duration": 2.721
+    },
+    {
+      "text": "beide Kameralinsen und man sieht sofort,",
+      "start": 492.919,
+      "duration": 3.041
+    },
+    {
+      "text": "wenn ich hier rumlaufe äh und so ein",
+      "start": 494.36,
+      "duration": 2.64
+    },
+    {
+      "text": "bisschen in die Kamera gucke, dann",
+      "start": 495.96,
+      "duration": 2.84
+    },
+    {
+      "text": "verfolgt er mich auch. Ähm, wir müssen",
+      "start": 497.0,
+      "duration": 2.479
+    },
+    {
+      "text": "natürlich hier noch ein bisschen",
+      "start": 498.8,
+      "duration": 2.079
+    },
+    {
+      "text": "einstellen. Die Straße wird natürlich",
+      "start": 499.479,
+      "duration": 3.961
+    },
+    {
+      "text": "dann noch mit einer Privacy Maske äh",
+      "start": 500.879,
+      "duration": 4.481
+    },
+    {
+      "text": "gefüllt, sodass man dann hier auch nur",
+      "start": 503.44,
+      "duration": 3.599
+    },
+    {
+      "text": "das Grundstück sehen kann. Aber der",
+      "start": 505.36,
+      "duration": 3.04
+    },
+    {
+      "text": "Schwenkbereich an sich ist schon echt",
+      "start": 507.039,
+      "duration": 3.6
+    },
+    {
+      "text": "ganz cool. Wir sehen ja auch hier, ne,",
+      "start": 508.4,
+      "duration": 3.759
+    },
+    {
+      "text": "schwenkt auch immer automatisch mit,",
+      "start": 510.639,
+      "duration": 2.84
+    },
+    {
+      "text": "macht das Ganze auch größer. Also haben",
+      "start": 512.159,
+      "duration": 2.721
+    },
+    {
+      "text": "wir wirklich",
+      "start": 513.479,
+      "duration": 3.24
+    },
+    {
+      "text": "kaum tote Winkel. Klar, direkt hier",
+      "start": 514.88,
+      "duration": 2.88
+    },
+    {
+      "text": "unter der Kamera. Also, wenn ich jetzt",
+      "start": 516.719,
+      "duration": 2.44
+    },
+    {
+      "text": "mal hier wirklich hier ganz unten",
+      "start": 517.76,
+      "duration": 3.079
+    },
+    {
+      "text": "hingehe, dann sind wir natürlich in dem",
+      "start": 519.159,
+      "duration": 3.0
+    },
+    {
+      "text": "Bereich, der schon schwierig wird, aber",
+      "start": 520.839,
+      "duration": 2.961
+    },
+    {
+      "text": "auch da kommt sie immer noch sehr gut",
+      "start": 522.159,
+      "duration": 3.441
+    },
+    {
+      "text": "ran. Ähm, also da gibt's halt wirklich",
+      "start": 523.8,
+      "duration": 4.44
+    },
+    {
+      "text": "nur sehr, sehr wenige tote Winkel. Ähm,",
+      "start": 525.6,
+      "duration": 3.72
+    },
+    {
+      "text": "aber so grundsätzlich muss ich sagen,",
+      "start": 528.24,
+      "duration": 2.48
+    },
+    {
+      "text": "ist das schon ganz cool. Da kann man auf",
+      "start": 529.32,
+      "duration": 2.28
+    },
+    {
+      "text": "jeden Fall schon viel einstellen, auch",
+      "start": 530.72,
+      "duration": 2.44
+    },
+    {
+      "text": "gerade mit diesen zwei Linsen. Äh, ihr",
+      "start": 531.6,
+      "duration": 3.0
+    },
+    {
+      "text": "habt, wenn ihr einmal oben auf diese",
+      "start": 533.16,
+      "duration": 2.679
+    },
+    {
+      "text": "kleinen Dinger drauf klebt, auch die",
+      "start": 534.6,
+      "duration": 3.44
+    },
+    {
+      "text": "Möglichkeit, das Ganze äh so zu machen,",
+      "start": 535.839,
+      "duration": 4.361
+    },
+    {
+      "text": "dass ihr eine Kamera habt und könnt dann",
+      "start": 538.04,
+      "duration": 3.44
+    },
+    {
+      "text": "nach rechts weiben für die nächste",
+      "start": 540.2,
+      "duration": 3.0
+    },
+    {
+      "text": "Kamera, sass ihr euch ja auch diese",
+      "start": 541.48,
+      "duration": 3.12
+    },
+    {
+      "text": "Streams einzeln anzeigen könnt. Und ich",
+      "start": 543.2,
+      "duration": 3.4
+    },
+    {
+      "text": "habe jetzt auch mal diese Beta KI",
+      "start": 544.6,
+      "duration": 4.2
+    },
+    {
+      "text": "Erkennung eingeschaltet. S, dass man",
+      "start": 546.6,
+      "duration": 3.799
+    },
+    {
+      "text": "hier auch dann bei dem bei der normalen",
+      "start": 548.8,
+      "duration": 3.159
+    },
+    {
+      "text": "Kamera erkennt, okay, ich bin jetzt hier",
+      "start": 550.399,
+      "duration": 2.721
+    },
+    {
+      "text": "eine Person, ne, ich kann jetzt hier mal",
+      "start": 551.959,
+      "duration": 3.081
+    },
+    {
+      "text": "in die Kamera winken. Und äh dann hat",
+      "start": 553.12,
+      "duration": 3.6
+    },
+    {
+      "text": "man da auf jeden Fall solide",
+      "start": 555.04,
+      "duration": 3.0
+    },
+    {
+      "text": "Aufzeichnung. kann sich das Ganze",
+      "start": 556.72,
+      "duration": 2.92
+    },
+    {
+      "text": "angucken und wir können uns ja gerne",
+      "start": 558.04,
+      "duration": 3.039
+    },
+    {
+      "text": "noch mal angucken, was man hier in der",
+      "start": 559.64,
+      "duration": 2.759
+    },
+    {
+      "text": "App noch alles so einstellen kann.",
+      "start": 561.079,
+      "duration": 2.88
+    },
+    {
+      "text": "Schauen wir uns jetzt mal in der Reolink",
+      "start": 562.399,
+      "duration": 3.281
+    },
+    {
+      "text": "App an, welche Möglichkeiten die Kamera",
+      "start": 563.959,
+      "duration": 3.241
+    },
+    {
+      "text": "bietet, welche Einstellmöglichkeiten es",
+      "start": 565.68,
+      "duration": 3.64
+    },
+    {
+      "text": "hier noch gibt und was ihr ähm ja bauen",
+      "start": 567.2,
+      "duration": 3.6
+    },
+    {
+      "text": "könnt. Grundsätzlich ist es so, haben",
+      "start": 569.32,
+      "duration": 3.44
+    },
+    {
+      "text": "wir jetzt hier einmal die erste Kamera,",
+      "start": 570.8,
+      "duration": 3.599
+    },
+    {
+      "text": "die kann ich z.B. hier unten über dieses",
+      "start": 572.76,
+      "duration": 4.24
+    },
+    {
+      "text": "PTZ nach oben oder nach unten bewegen.",
+      "start": 574.399,
+      "duration": 3.601
+    },
+    {
+      "text": "Das dauert natürlich immer so ein",
+      "start": 577.0,
+      "duration": 2.12
+    },
+    {
+      "text": "bisschen, weil ich jetzt natürlich auch",
+      "start": 578.0,
+      "duration": 3.04
+    },
+    {
+      "text": "remote bin, so dass man äh dass das in",
+      "start": 579.12,
+      "duration": 3.159
+    },
+    {
+      "text": "ein zwe Sekunden dauert, wobei ich",
+      "start": 581.04,
+      "duration": 2.72
+    },
+    {
+      "text": "grundsätzlich sagen muss, dass das schon",
+      "start": 582.279,
+      "duration": 3.56
+    },
+    {
+      "text": "ganz gut ist. Ähm, in der Kamera sind ja",
+      "start": 583.76,
+      "duration": 3.759
+    },
+    {
+      "text": "zwei Linsen verbaut. Das heißt, wir",
+      "start": 585.839,
+      "duration": 3.601
+    },
+    {
+      "text": "haben hier auch die Möglichkeit äh",
+      "start": 587.519,
+      "duration": 4.241
+    },
+    {
+      "text": "unterschiedliche äh Ansichten zu wählen.",
+      "start": 589.44,
+      "duration": 4.04
+    },
+    {
+      "text": "Das heißt, ich kann hier einmal drauf",
+      "start": 591.76,
+      "duration": 4.04
+    },
+    {
+      "text": "klicken und dann habe ich z.B. beide",
+      "start": 593.48,
+      "duration": 3.919
+    },
+    {
+      "text": "Linsen, also einmal die Zoomlinse unten",
+      "start": 595.8,
+      "duration": 3.68
+    },
+    {
+      "text": "und einmal oben die Weitwinkellinse,",
+      "start": 597.399,
+      "duration": 3.401
+    },
+    {
+      "text": "dass ich hier unterschiedliche Sachen",
+      "start": 599.48,
+      "duration": 2.96
+    },
+    {
+      "text": "vornehmen kann. Das würde ich jetzt aber",
+      "start": 600.8,
+      "duration": 3.039
+    },
+    {
+      "text": "einmal wieder zurückbauen, sodass man",
+      "start": 602.44,
+      "duration": 2.72
+    },
+    {
+      "text": "das quasi hier sehen kann. Ihr könnt,",
+      "start": 603.839,
+      "duration": 2.68
+    },
+    {
+      "text": "wenn ihr nach rechts swipt, auch",
+      "start": 605.16,
+      "duration": 4.119
+    },
+    {
+      "text": "zwischen Zoomlinse und der äh normalen",
+      "start": 606.519,
+      "duration": 4.401
+    },
+    {
+      "text": "Weitwinkellinse wechseln. Hier sehen wir",
+      "start": 609.279,
+      "duration": 3.24
+    },
+    {
+      "text": "es ja noch mal einmal. Äh, also das",
+      "start": 610.92,
+      "duration": 3.159
+    },
+    {
+      "text": "passt an der Stelle. Ähm, wir gehen hier",
+      "start": 612.519,
+      "duration": 2.921
+    },
+    {
+      "text": "unten einmal noch auf PTZ. Da, wie",
+      "start": 614.079,
+      "duration": 2.801
+    },
+    {
+      "text": "gesagt, könnte man schwenken. Was auch",
+      "start": 615.44,
+      "duration": 3.04
+    },
+    {
+      "text": "cool ist, man kann hier Wachpunkte",
+      "start": 616.88,
+      "duration": 3.36
+    },
+    {
+      "text": "definieren, wo ich genau sagen kann,",
+      "start": 618.48,
+      "duration": 4.2
+    },
+    {
+      "text": "okay, wo soll er immer gucken? Äh, das",
+      "start": 620.24,
+      "duration": 4.24
+    },
+    {
+      "text": "kann ich hier entsprechend einstellen.",
+      "start": 622.68,
+      "duration": 3.2
+    },
+    {
+      "text": "Kann auch sagen, wann er zurückkehren",
+      "start": 624.48,
+      "duration": 3.68
+    },
+    {
+      "text": "soll. Wenn jetzt z.B. hier vorne eine",
+      "start": 625.88,
+      "duration": 3.72
+    },
+    {
+      "text": "Bewegung ist und links irgendwas ist,",
+      "start": 628.16,
+      "duration": 2.88
+    },
+    {
+      "text": "dass er dann wieder zurückkehren soll.",
+      "start": 629.6,
+      "duration": 3.32
+    },
+    {
+      "text": "Oder ich kann Presets bauen und kann",
+      "start": 631.04,
+      "duration": 4.359
+    },
+    {
+      "text": "sagen, okay, ich will jetzt z.B. einmal",
+      "start": 632.92,
+      "duration": 4.08
+    },
+    {
+      "text": "hier hinten links z.B. für die Garage",
+      "start": 635.399,
+      "duration": 3.281
+    },
+    {
+      "text": "einmal als Presetpunkt haben, s, dass",
+      "start": 637.0,
+      "duration": 2.959
+    },
+    {
+      "text": "ich hier ganz einfach durchwechseln",
+      "start": 638.68,
+      "duration": 2.76
+    },
+    {
+      "text": "kann, um mal ganz kurz an gewissen",
+      "start": 639.959,
+      "duration": 3.201
+    },
+    {
+      "text": "Punkten mir das Ganze anschauen zu",
+      "start": 641.44,
+      "duration": 2.92
+    },
+    {
+      "text": "können. Dann können wir hier noch",
+      "start": 643.16,
+      "duration": 2.919
+    },
+    {
+      "text": "kalibrieren. Also, das ist eigentlich",
+      "start": 644.36,
+      "duration": 3.52
+    },
+    {
+      "text": "soweit eigentlich ganz einfach. Kennt",
+      "start": 646.079,
+      "duration": 3.961
+    },
+    {
+      "text": "man ja von Riolink. So, dann haben wir",
+      "start": 647.88,
+      "duration": 3.72
+    },
+    {
+      "text": "hier noch einmal die Einstellung. Da",
+      "start": 650.04,
+      "duration": 3.239
+    },
+    {
+      "text": "gehen wir auch noch mal einmal rein. Ist",
+      "start": 651.6,
+      "duration": 3.64
+    },
+    {
+      "text": "ja eine Micro SD-Karte drin, sodass wir",
+      "start": 653.279,
+      "duration": 3.56
+    },
+    {
+      "text": "dann hier auch gucken können. Der lärt",
+      "start": 655.24,
+      "duration": 3.68
+    },
+    {
+      "text": "jetzt einmal ganz kurz.",
+      "start": 656.839,
+      "duration": 3.12
+    },
+    {
+      "text": "Hier werden mir die üblichen",
+      "start": 658.92,
+      "duration": 3.159
+    },
+    {
+      "text": "Informationen eigentlich angezeigt, wie",
+      "start": 659.959,
+      "duration": 4.201
+    },
+    {
+      "text": "z.B. welchem WLAN, Display, Audio,",
+      "start": 662.079,
+      "duration": 3.641
+    },
+    {
+      "text": "Licht. Äh, bei Licht können wir noch mal",
+      "start": 664.16,
+      "duration": 3.239
+    },
+    {
+      "text": "einmal eingehen. Da kann man hier z.B.",
+      "start": 665.72,
+      "duration": 3.799
+    },
+    {
+      "text": "Flutlicht noch mal konfigurieren. Auch",
+      "start": 667.399,
+      "duration": 3.24
+    },
+    {
+      "text": "die Farbtemperatur können wir hier",
+      "start": 669.519,
+      "duration": 2.88
+    },
+    {
+      "text": "einstellen. Also das können wir hier so",
+      "start": 670.639,
+      "duration": 3.2
+    },
+    {
+      "text": "konfigurieren, wir das haben wollen. Äh,",
+      "start": 672.399,
+      "duration": 3.601
+    },
+    {
+      "text": "wir können Automodus machen oder hier in",
+      "start": 673.839,
+      "duration": 3.201
+    },
+    {
+      "text": "diesem Fall haben wir es flutlich jetzt",
+      "start": 676.0,
+      "duration": 2.68
+    },
+    {
+      "text": "so eingestellt wie ein normaler",
+      "start": 677.04,
+      "duration": 3.64
+    },
+    {
+      "text": "Bewegungsmelder s, dass wenn irgendeine",
+      "start": 678.68,
+      "duration": 3.48
+    },
+    {
+      "text": "Bewegung getrackt wird, das Licht",
+      "start": 680.68,
+      "duration": 3.36
+    },
+    {
+      "text": "automatisch angeht. Das könnt ihr aber",
+      "start": 682.16,
+      "duration": 3.2
+    },
+    {
+      "text": "konfigurieren, wie ihr das für euren",
+      "start": 684.04,
+      "duration": 3.12
+    },
+    {
+      "text": "Fall am besten braucht. Dann haben wir",
+      "start": 685.36,
+      "duration": 3.599
+    },
+    {
+      "text": "hier noch Bewegungsalarm. Äh, da gibt's",
+      "start": 687.16,
+      "duration": 4.119
+    },
+    {
+      "text": "auch diese z.B. Bewegungsmarkierung.",
+      "start": 688.959,
+      "duration": 3.841
+    },
+    {
+      "text": "Äh, da gibt's die Möglichkeit dann",
+      "start": 691.279,
+      "duration": 3.36
+    },
+    {
+      "text": "wirklich Objekte zu erkennen. Da können",
+      "start": 692.8,
+      "duration": 3.08
+    },
+    {
+      "text": "wir dann auch auswählen, was er denn",
+      "start": 694.639,
+      "duration": 3.281
+    },
+    {
+      "text": "tracken soll. Wir können hier Personen,",
+      "start": 695.88,
+      "duration": 3.6
+    },
+    {
+      "text": "Fahrzeug, Tiere und können auch da die",
+      "start": 697.92,
+      "duration": 3.12
+    },
+    {
+      "text": "Prioritäten einstellen. Also, das ist,",
+      "start": 699.48,
+      "duration": 2.919
+    },
+    {
+      "text": "glaube ich, ganz cool, dass man sagen",
+      "start": 701.04,
+      "duration": 2.88
+    },
+    {
+      "text": "kann, okay, ich we erstes auf jeden Fall",
+      "start": 702.399,
+      "duration": 4.24
+    },
+    {
+      "text": "Personen vor Autos tracken. Ähm, genau.",
+      "start": 703.92,
+      "duration": 3.359
+    },
+    {
+      "text": "Dann haben wir hier noch einen",
+      "start": 706.639,
+      "duration": 2.801
+    },
+    {
+      "text": "horizontalen Verfolgungsbereich. Hilft",
+      "start": 707.279,
+      "duration": 4.0
+    },
+    {
+      "text": "natürlich dann auch, wenn ihr z.B. auf",
+      "start": 709.44,
+      "duration": 3.12
+    },
+    {
+      "text": "irgendeiner Seite eine komplette Wand",
+      "start": 711.279,
+      "duration": 2.481
+    },
+    {
+      "text": "habt und sagt, okay, da macht's eh",
+      "start": 712.56,
+      "duration": 2.64
+    },
+    {
+      "text": "keinen Sinn, dann könnt ihr hier auch",
+      "start": 713.76,
+      "duration": 3.319
+    },
+    {
+      "text": "den Schwenkbereich so ein bisschen",
+      "start": 715.2,
+      "duration": 3.439
+    },
+    {
+      "text": "begrenzen. Also, da hat man wirklich",
+      "start": 717.079,
+      "duration": 3.44
+    },
+    {
+      "text": "sehr viele Möglichkeiten. Ähm man kann",
+      "start": 718.639,
+      "duration": 3.681
+    },
+    {
+      "text": "die Empfindlichkeiten einstellen, wie",
+      "start": 720.519,
+      "duration": 3.32
+    },
+    {
+      "text": "hoch die Bewegungserkennung sein soll.",
+      "start": 722.32,
+      "duration": 2.759
+    },
+    {
+      "text": "Intelligente Erkennung kann man auch",
+      "start": 723.839,
+      "duration": 2.361
+    },
+    {
+      "text": "einstellen und hier könnt ihr auch noch",
+      "start": 725.079,
+      "duration": 3.361
+    },
+    {
+      "text": "mal individuell pro Typ einstellen, wie",
+      "start": 726.2,
+      "duration": 3.92
+    },
+    {
+      "text": "hoch die Erkennung sein soll. Ich könnte",
+      "start": 728.44,
+      "duration": 3.44
+    },
+    {
+      "text": "z.B. hier jetzt bei beim Mittel ein",
+      "start": 730.12,
+      "duration": 3.079
+    },
+    {
+      "text": "bisschen das Ganze höher machen bei",
+      "start": 731.88,
+      "duration": 3.319
+    },
+    {
+      "text": "Personen, sodass man wirklich, dass der",
+      "start": 733.199,
+      "duration": 3.561
+    },
+    {
+      "text": "Alarm früher auslöst. Aber das könnt ihr",
+      "start": 735.199,
+      "duration": 2.76
+    },
+    {
+      "text": "dann mal so ein bisschen beobachten, was",
+      "start": 736.76,
+      "duration": 2.36
+    },
+    {
+      "text": "für euch da am besten passt. Ich würde",
+      "start": 737.959,
+      "duration": 2.281
+    },
+    {
+      "text": "es jetzt erstmal auf die Mittelwerte",
+      "start": 739.12,
+      "duration": 2.56
+    },
+    {
+      "text": "lassen und dann habt ihr da auf jeden",
+      "start": 740.24,
+      "duration": 3.44
+    },
+    {
+      "text": "Fall eine solide Geschichte. Ähm, es",
+      "start": 741.68,
+      "duration": 2.519
+    },
+    {
+      "text": "gibt hier auch diese",
+      "start": 743.68,
+      "duration": 1.959
+    },
+    {
+      "text": "Nichterkennungszonen, das werden wir",
+      "start": 744.199,
+      "duration": 2.961
+    },
+    {
+      "text": "gleich auch noch einstellen für die für",
+      "start": 745.639,
+      "duration": 2.841
+    },
+    {
+      "text": "die Straße natürlich, damit da auch",
+      "start": 747.16,
+      "duration": 3.2
+    },
+    {
+      "text": "nichts äh ja außerhalb der des",
+      "start": 748.48,
+      "duration": 3.359
+    },
+    {
+      "text": "Bereiches, sondern nur die Sachen auf",
+      "start": 750.36,
+      "duration": 3.12
+    },
+    {
+      "text": "dem Grundstück gezeigt werden. Genau,",
+      "start": 751.839,
+      "duration": 2.36
+    },
+    {
+      "text": "das sind so ein bisschen die",
+      "start": 753.48,
+      "duration": 1.96
+    },
+    {
+      "text": "Möglichkeiten, die man hat. Man hat auch",
+      "start": 754.199,
+      "duration": 2.921
+    },
+    {
+      "text": "cool hier so ein Zeitraffer Timelapse,",
+      "start": 755.44,
+      "duration": 3.92
+    },
+    {
+      "text": "wo man sowas sehen kann und es gibt auch",
+      "start": 757.12,
+      "duration": 4.0
+    },
+    {
+      "text": "noch die Möglichkeit hier so eine KI",
+      "start": 759.36,
+      "duration": 4.44
+    },
+    {
+      "text": "Tracking zu nutzen, sodass man auch da",
+      "start": 761.12,
+      "duration": 4.04
+    },
+    {
+      "text": "suchen kann. Okay, ich will jetzt hier",
+      "start": 763.8,
+      "duration": 3.56
+    },
+    {
+      "text": "z.B. unter Wiedergabe reinklicken und",
+      "start": 765.16,
+      "duration": 4.2
+    },
+    {
+      "text": "habe hier oben z.B. die Lupe kann da",
+      "start": 767.36,
+      "duration": 3.2
+    },
+    {
+      "text": "reinklicken oben rechts in der Ecke und",
+      "start": 769.36,
+      "duration": 2.599
+    },
+    {
+      "text": "kann dann hier wirklich so eine KI",
+      "start": 770.56,
+      "duration": 2.68
+    },
+    {
+      "text": "Videosuche machen und sagen: \"Okay,",
+      "start": 771.959,
+      "duration": 4.12
+    },
+    {
+      "text": "zeigt mir alle Personen mit gelber Mütze",
+      "start": 773.24,
+      "duration": 6.0
+    },
+    {
+      "text": "an oder mit äh gelben Fahrzeuge, wenn",
+      "start": 776.079,
+      "duration": 5.241
+    },
+    {
+      "text": "ich jetzt z.B. DLMAN habe, dann kann ich",
+      "start": 779.24,
+      "duration": 4.039
+    },
+    {
+      "text": "das hier z.B. einmal tracken, um genau",
+      "start": 781.32,
+      "duration": 3.639
+    },
+    {
+      "text": "irgendwelche Sachen zu suchen. Also, das",
+      "start": 783.279,
+      "duration": 3.8
+    },
+    {
+      "text": "hat ähm Reolink schon ganz gut",
+      "start": 784.959,
+      "duration": 3.68
+    },
+    {
+      "text": "realisiert. Kommen wir jetzt zu meinem",
+      "start": 787.079,
+      "duration": 3.76
+    },
+    {
+      "text": "persönlichen Fazit zu Reolink Trackflex",
+      "start": 788.639,
+      "duration": 3.921
+    },
+    {
+      "text": "Flatlight WiFi. Das ist wirklich eine",
+      "start": 790.839,
+      "duration": 3.481
+    },
+    {
+      "text": "sehr solide Kameraüberwachung für alle",
+      "start": 792.56,
+      "duration": 3.279
+    },
+    {
+      "text": "von euch, die sagen: \"Hey, ich brauche",
+      "start": 794.32,
+      "duration": 3.28
+    },
+    {
+      "text": "eine Standalone Kamera, die ich irgendwo",
+      "start": 795.839,
+      "duration": 3.521
+    },
+    {
+      "text": "an meinem Hof dranchrauben kann, um zu",
+      "start": 797.6,
+      "duration": 3.72
+    },
+    {
+      "text": "sehen, was passiert da.\" Ich finde das",
+      "start": 799.36,
+      "duration": 3.919
+    },
+    {
+      "text": "cool, dass man diese Schwenkfunktion hat",
+      "start": 801.32,
+      "duration": 3.6
+    },
+    {
+      "text": "dann auch immer sofort ganz genau weiß,",
+      "start": 803.279,
+      "duration": 3.8
+    },
+    {
+      "text": "okay, was passiert wo? Und auch diese",
+      "start": 804.92,
+      "duration": 3.96
+    },
+    {
+      "text": "Pir Sensoren, die wirklich erkennen,",
+      "start": 807.079,
+      "duration": 3.76
+    },
+    {
+      "text": "okay, links von mir ist jetzt z.B. oder",
+      "start": 808.88,
+      "duration": 4.199
+    },
+    {
+      "text": "von euer aus gesehen rechts äh die eine",
+      "start": 810.839,
+      "duration": 4.041
+    },
+    {
+      "text": "Person und die Kamera der Kamera",
+      "start": 813.079,
+      "duration": 3.161
+    },
+    {
+      "text": "Zoombereich ist gerade auf der rechten",
+      "start": 814.88,
+      "duration": 2.56
+    },
+    {
+      "text": "Seite, dann schwenkt der automatisch",
+      "start": 816.24,
+      "duration": 3.2
+    },
+    {
+      "text": "rüber, sodass man wirklich hier den",
+      "start": 817.44,
+      "duration": 4.24
+    },
+    {
+      "text": "kompletten Hof auch super einsehen kann.",
+      "start": 819.44,
+      "duration": 3.759
+    },
+    {
+      "text": "Ich sehe gerade diesen Anwendungsbereich",
+      "start": 821.68,
+      "duration": 3.279
+    },
+    {
+      "text": "bei dieser Kamera, wenn ich z.B. ja",
+      "start": 823.199,
+      "duration": 3.401
+    },
+    {
+      "text": "schon eine bestehende Installation habe,",
+      "start": 824.959,
+      "duration": 3.161
+    },
+    {
+      "text": "also wenn ich z.B. eine alte",
+      "start": 826.6,
+      "duration": 3.32
+    },
+    {
+      "text": "Leuchtstoffröhre am Hof habe, um den Hof",
+      "start": 828.12,
+      "duration": 3.44
+    },
+    {
+      "text": "ein bisschen auszuleuchten, kann ich die",
+      "start": 829.92,
+      "duration": 4.039
+    },
+    {
+      "text": "einfach dann ersetzen und da dann die",
+      "start": 831.56,
+      "duration": 3.639
+    },
+    {
+      "text": "Greolin Kamera entsprechend",
+      "start": 833.959,
+      "duration": 2.761
+    },
+    {
+      "text": "installieren. Jetzt würde ich von euch",
+      "start": 835.199,
+      "duration": 2.88
+    },
+    {
+      "text": "ger mal wissen, was sagt ihr zu dieser",
+      "start": 836.72,
+      "duration": 2.88
+    },
+    {
+      "text": "Kamera? Habt ihr noch weitere Fragen?",
+      "start": 838.079,
+      "duration": 2.68
+    },
+    {
+      "text": "Möchtet ihr noch gerne was wissen, dann",
+      "start": 839.6,
+      "duration": 2.44
+    },
+    {
+      "text": "schreibt gerne ein Kommentar unter",
+      "start": 840.759,
+      "duration": 3.64
+    },
+    {
+      "text": "dieses Video. Wenn du gerade mitten in",
+      "start": 842.04,
+      "duration": 4.479
+    },
+    {
+      "text": "der Renovierung deines Eigenheim steckst",
+      "start": 844.399,
+      "duration": 3.601
+    },
+    {
+      "text": "und vielleicht auf der Suche nach einer",
+      "start": 846.519,
+      "duration": 3.641
+    },
+    {
+      "text": "passenden Netzwerkplanung bist und kurz",
+      "start": 848.0,
+      "duration": 3.759
+    },
+    {
+      "text": "vor Verzweifeln bist, dann check auch",
+      "start": 850.16,
+      "duration": 3.679
+    },
+    {
+      "text": "gerne mein neues Ebook aus. Da habe ich",
+      "start": 851.759,
+      "duration": 3.401
+    },
+    {
+      "text": "so ein bisschen meine Erfahrung aus den",
+      "start": 853.839,
+      "duration": 2.721
+    },
+    {
+      "text": "letzten Jahren Heimnetzwerk",
+      "start": 855.16,
+      "duration": 3.0
+    },
+    {
+      "text": "zusammengefasst in einem kompakten",
+      "start": 856.56,
+      "duration": 3.32
+    },
+    {
+      "text": "Ebook. Wirklich ohne großes",
+      "start": 858.16,
+      "duration": 3.84
+    },
+    {
+      "text": "Fachinesisch, einfach wirklich Hands on",
+      "start": 859.88,
+      "duration": 3.92
+    },
+    {
+      "text": "aus der Praxis zusammengeschrieben. Wenn",
+      "start": 862.0,
+      "duration": 3.48
+    },
+    {
+      "text": "du davon profitieren möchtest, check",
+      "start": 863.8,
+      "duration": 3.159
+    },
+    {
+      "text": "auch gerne meinen Link unten in der",
+      "start": 865.48,
+      "duration": 3.68
+    },
+    {
+      "text": "Videobeschreibung aus. Und mit Bonus 10",
+      "start": 866.959,
+      "duration": 4.68
+    },
+    {
+      "text": "kriegst du 10 % Rabatt auf dieses Ebook.",
+      "start": 869.16,
+      "duration": 3.799
+    },
+    {
+      "text": "Also gerne mal unten den Link abchecken,",
+      "start": 871.639,
+      "duration": 2.521
+    },
+    {
+      "text": "da gibt's weitere Informationen zu",
+      "start": 872.959,
+      "duration": 2.961
+    },
+    {
+      "text": "diesem Ebook. Wenn du darüber hinaus",
+      "start": 874.16,
+      "duration": 3.84
+    },
+    {
+      "text": "weitere Informationen zum Thema Smart",
+      "start": 875.92,
+      "duration": 3.88
+    },
+    {
+      "text": "Home oder auch Reolink haben möchtest,",
+      "start": 878.0,
+      "duration": 3.48
+    },
+    {
+      "text": "dann check auch gerne meine weitere",
+      "start": 879.8,
+      "duration": 3.039
+    },
+    {
+      "text": "YouTube Playlist ab. Da habe ich so ein",
+      "start": 881.48,
+      "duration": 3.08
+    },
+    {
+      "text": "bisschen das Thema Smart Home noch mal",
+      "start": 882.839,
+      "duration": 3.321
+    },
+    {
+      "text": "aufgegriffen. Sei es irgendwie Tibber,",
+      "start": 884.56,
+      "duration": 3.48
+    },
+    {
+      "text": "sei es Reolink Kameras, sei es auch",
+      "start": 886.16,
+      "duration": 3.52
+    },
+    {
+      "text": "Unify, da gibt's ganz viele coole Sachen",
+      "start": 888.04,
+      "duration": 2.919
+    },
+    {
+      "text": "zu entdecken. Check gerne mal oben",
+      "start": 889.68,
+      "duration": 2.68
+    },
+    {
+      "text": "rechts im Eck meine Playlist ab oder",
+      "start": 890.959,
+      "duration": 2.401
+    },
+    {
+      "text": "klick unten den Link in der",
+      "start": 892.36,
+      "duration": 2.839
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir das Video zu",
+      "start": 893.36,
+      "duration": 3.839
+    },
+    {
+      "text": "Realink Trackflex Flatlight WiFi",
+      "start": 895.199,
+      "duration": 3.32
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 897.199,
+      "duration": 2.681
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 898.519,
+      "duration": 2.921
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 899.88,
+      "duration": 3.04
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 901.44,
+      "duration": 2.68
+    },
+    {
+      "text": "benachrichtigt wirst, sobald ich ein",
+      "start": 902.92,
+      "duration": 2.719
+    },
+    {
+      "text": "neues Video hochlade. Ich bedanke mich",
+      "start": 904.12,
+      "duration": 3.12
+    },
+    {
+      "text": "bei dir fürs Zuschauen und sage ciao bis",
+      "start": 905.639,
+      "duration": 4.961
+    },
+    {
+      "text": "zum nächsten Mal.",
+      "start": 907.24,
+      "duration": 3.36
+    },
+    {
+      "text": "โ",
+      "start": 921.04,
+      "duration": 3.0
+    }
+  ]
+}

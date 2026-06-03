@@ -1,0 +1,4446 @@
+{
+  "video_id": "QsaY2-KrehY",
+  "title": "UniFi UNAS 2 Tutorial | NAS for Beginners from UniFi | UniFi Drive Application",
+  "url": "https://www.youtube.com/watch?v=QsaY2-KrehY",
+  "upload_date": null,
+  "duration": 1593.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "Das hier ist die Unify Unas 2. Ganz neu",
+      "start": 0.12,
+      "duration": 5.08
+    },
+    {
+      "text": "eingetroffen. Was die Unify Unas 2 kann,",
+      "start": 2.6,
+      "duration": 4.04
+    },
+    {
+      "text": "wie man sie konfiguriert und welche",
+      "start": 5.2,
+      "duration": 2.88
+    },
+    {
+      "text": "Einstellmöglichkeiten ich habe, genau",
+      "start": 6.64,
+      "duration": 3.59
+    },
+    {
+      "text": "das schauen wir uns an in diesem Video.",
+      "start": 8.08,
+      "duration": 7.75
+    },
+    {
+      "text": "[Musik]",
+      "start": 10.23,
+      "duration": 5.6
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 16.119,
+      "duration": 2.721
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 17.6,
+      "duration": 3.12
+    },
+    {
+      "text": "eingeschaltet hast. Heute geht es um die",
+      "start": 18.84,
+      "duration": 4.24
+    },
+    {
+      "text": "UNS 2. Unify hat wieder ordentliches",
+      "start": 20.72,
+      "duration": 4.559
+    },
+    {
+      "text": "Produkt Highlights rausgehauen. Eine",
+      "start": 23.08,
+      "duration": 5.48
+    },
+    {
+      "text": "komplett neue Nassserie von der UNas 2",
+      "start": 25.279,
+      "duration": 5.601
+    },
+    {
+      "text": "über UNS 8. Unas 4, also haben wir ja",
+      "start": 28.56,
+      "duration": 3.679
+    },
+    {
+      "text": "schön was gesehen, was Univer",
+      "start": 30.88,
+      "duration": 2.4
+    },
+    {
+      "text": "rausgehauen habe und ich habe mir",
+      "start": 32.239,
+      "duration": 2.281
+    },
+    {
+      "text": "gedacht, komm, ich bestelle direkt mal",
+      "start": 33.28,
+      "duration": 3.24
+    },
+    {
+      "text": "die erste kleine Nass, um die mit euch",
+      "start": 34.52,
+      "duration": 3.039
+    },
+    {
+      "text": "mal ein bisschen zu testen. Also, ich",
+      "start": 36.52,
+      "duration": 2.199
+    },
+    {
+      "text": "habe ja auch keine Kosten und Mühen",
+      "start": 37.559,
+      "duration": 2.801
+    },
+    {
+      "text": "geschellt, die direkt bestellt und ich",
+      "start": 38.719,
+      "duration": 3.36
+    },
+    {
+      "text": "glaube gefühlt nach 3 4 Stunden war sie",
+      "start": 40.36,
+      "duration": 3.359
+    },
+    {
+      "text": "auch schon ausverkauft. Deswegen bin ich",
+      "start": 42.079,
+      "duration": 2.881
+    },
+    {
+      "text": "froh, dass ich noch eine ergattern",
+      "start": 43.719,
+      "duration": 2.641
+    },
+    {
+      "text": "konnte. Wir schauen uns jetzt mal in",
+      "start": 44.96,
+      "duration": 3.64
+    },
+    {
+      "text": "diesem Video an, wie man diese UNas 2",
+      "start": 46.36,
+      "duration": 3.56
+    },
+    {
+      "text": "eigentlich konfiguriert, wie sie",
+      "start": 48.6,
+      "duration": 2.639
+    },
+    {
+      "text": "vielleicht auch im Vergleich zu einer",
+      "start": 49.92,
+      "duration": 3.04
+    },
+    {
+      "text": "Sciology abschneidet oder welche",
+      "start": 51.239,
+      "duration": 3.721
+    },
+    {
+      "text": "Möglichkeiten der Konfiguration ich habe",
+      "start": 52.96,
+      "duration": 3.64
+    },
+    {
+      "text": "und was mir vielleicht aufgefallen ist,",
+      "start": 54.96,
+      "duration": 2.84
+    },
+    {
+      "text": "was man vielleicht beachten sollte,",
+      "start": 56.6,
+      "duration": 3.2
+    },
+    {
+      "text": "bevor man so ein UNas 2 kauft. Genau das",
+      "start": 57.8,
+      "duration": 3.04
+    },
+    {
+      "text": "schauen wir uns an in dem Video und ich",
+      "start": 59.8,
+      "duration": 2.16
+    },
+    {
+      "text": "würde sagen, wir starten rein in den",
+      "start": 60.84,
+      "duration": 3.2
+    },
+    {
+      "text": "Screencast. Bevor ich euch die Unas 2",
+      "start": 61.96,
+      "duration": 3.8
+    },
+    {
+      "text": "mal ein bisschen Detail zeige, schauen",
+      "start": 64.04,
+      "duration": 3.0
+    },
+    {
+      "text": "wir uns zunächst einmal an, was sind",
+      "start": 65.76,
+      "duration": 2.6
+    },
+    {
+      "text": "eigentlich die Unterschiede der",
+      "start": 67.04,
+      "duration": 3.64
+    },
+    {
+      "text": "einzelnen NAS, die jetzt Unify hier",
+      "start": 68.36,
+      "duration": 4.24
+    },
+    {
+      "text": "vorgestellt hab und worauf müsst ihr so",
+      "start": 70.68,
+      "duration": 3.799
+    },
+    {
+      "text": "ein bisschen achten. Das Gute ist, ich",
+      "start": 72.6,
+      "duration": 3.519
+    },
+    {
+      "text": "wollte eigentlich erst eine Slide für",
+      "start": 74.479,
+      "duration": 3.0
+    },
+    {
+      "text": "euch bauen, aber Uniy hat das hier",
+      "start": 76.119,
+      "duration": 3.601
+    },
+    {
+      "text": "wirklich schon perfekt visualisiert, s",
+      "start": 77.479,
+      "duration": 3.441
+    },
+    {
+      "text": "dass wir einmal hier runter scrollen und",
+      "start": 79.72,
+      "duration": 3.24
+    },
+    {
+      "text": "dann sehen wir hier schon alle NAS, die",
+      "start": 80.92,
+      "duration": 4.6
+    },
+    {
+      "text": "bisher auf dem Markt sind bzw. die Unify",
+      "start": 82.96,
+      "duration": 5.0
+    },
+    {
+      "text": "jetzt gelauncht hat. Ähm, ich habe diese",
+      "start": 85.52,
+      "duration": 4.84
+    },
+    {
+      "text": "Unify NAS auch schon auf dem Unify World",
+      "start": 87.96,
+      "duration": 3.6
+    },
+    {
+      "text": "Conference gesehen. Das war eigentlich",
+      "start": 90.36,
+      "duration": 2.719
+    },
+    {
+      "text": "ganz spannend. Ich wusste, dass da schon",
+      "start": 91.56,
+      "duration": 2.839
+    },
+    {
+      "text": "irgendwas kommen. Sie haben natürlich",
+      "start": 93.079,
+      "duration": 3.04
+    },
+    {
+      "text": "noch nicht so viel verraten wie jetzt.",
+      "start": 94.399,
+      "duration": 3.961
+    },
+    {
+      "text": "Also technisch war da noch nicht viel äh",
+      "start": 96.119,
+      "duration": 3.32
+    },
+    {
+      "text": "wurde da noch nicht so viel drüber",
+      "start": 98.36,
+      "duration": 3.16
+    },
+    {
+      "text": "gesprochen, aber man muss dazu sagen,",
+      "start": 99.439,
+      "duration": 3.64
+    },
+    {
+      "text": "das hat auf jeden Fall schon mal",
+      "start": 101.52,
+      "duration": 2.639
+    },
+    {
+      "text": "ordentlich hier eingeschlagen, muss ich",
+      "start": 103.079,
+      "duration": 2.281
+    },
+    {
+      "text": "sagen, und das war auf jeden Fall schon",
+      "start": 104.159,
+      "duration": 3.32
+    },
+    {
+      "text": "mal eine Ansage jetzt so und so so viele",
+      "start": 105.36,
+      "duration": 3.68
+    },
+    {
+      "text": "unterschiedliche Nasssysteme hier",
+      "start": 107.479,
+      "duration": 3.521
+    },
+    {
+      "text": "vorzustellen. Wir haben jetzt ja die UNS",
+      "start": 109.04,
+      "duration": 3.92
+    },
+    {
+      "text": "2, das ist die kleinste aktuell, die es",
+      "start": 111.0,
+      "duration": 4.36
+    },
+    {
+      "text": "bei Unify gibt. Ähm da ist es so, dass",
+      "start": 112.96,
+      "duration": 5.64
+    },
+    {
+      "text": "wir hier 2 x 3,5 Zoll HD einbauen",
+      "start": 115.36,
+      "duration": 4.399
+    },
+    {
+      "text": "können. Das werden wir uns gleich noch",
+      "start": 118.6,
+      "duration": 2.08
+    },
+    {
+      "text": "mal ein bisschen näher im Detail",
+      "start": 119.759,
+      "duration": 2.64
+    },
+    {
+      "text": "anschauen. Und wo sind so ein bisschen",
+      "start": 120.68,
+      "duration": 4.32
+    },
+    {
+      "text": "die Unterschiede zu der UNas 4? Ganz",
+      "start": 122.399,
+      "duration": 3.601
+    },
+    {
+      "text": "klar natürlich die Anzahl der",
+      "start": 125.0,
+      "duration": 3.2
+    },
+    {
+      "text": "Festplatten. Wir können mit der UNas 4",
+      "start": 126.0,
+      "duration": 4.039
+    },
+    {
+      "text": "vier Festplatten reinbauen. Und was",
+      "start": 128.2,
+      "duration": 3.36
+    },
+    {
+      "text": "jetzt auch neu ist, es gibt das Ganze in",
+      "start": 130.039,
+      "duration": 3.521
+    },
+    {
+      "text": "weiß und in schwarz. Also für die Leute,",
+      "start": 131.56,
+      "duration": 3.12
+    },
+    {
+      "text": "die sagen, ich will lieber ein schwarzes",
+      "start": 133.56,
+      "duration": 2.759
+    },
+    {
+      "text": "Gehäuse, kann man dann hier letztendlich",
+      "start": 134.68,
+      "duration": 3.44
+    },
+    {
+      "text": "auch wählen. Ähm, was auch noch ein",
+      "start": 136.319,
+      "duration": 3.601
+    },
+    {
+      "text": "Unterschied ist zu zwischen der UNS 4",
+      "start": 138.12,
+      "duration": 3.399
+    },
+    {
+      "text": "und der UNas 2, ist, dass wir hier auch",
+      "start": 139.92,
+      "duration": 3.16
+    },
+    {
+      "text": "noch mal zusätzlich so ein bisschen",
+      "start": 141.519,
+      "duration": 2.72
+    },
+    {
+      "text": "Cashing drin haben. Das heißt, wir haben",
+      "start": 143.08,
+      "duration": 4.96
+    },
+    {
+      "text": "hier zwei NVME SSDs hinten mit drin und",
+      "start": 144.239,
+      "duration": 4.881
+    },
+    {
+      "text": "wir haben dann auch hier die",
+      "start": 148.04,
+      "duration": 2.44
+    },
+    {
+      "text": "Möglichkeit, das Ganze entsprechend",
+      "start": 149.12,
+      "duration": 3.56
+    },
+    {
+      "text": "kompakt zu nutzen. Ähm von dem vom",
+      "start": 150.48,
+      "duration": 3.479
+    },
+    {
+      "text": "Aufbau her werden die wahrscheinlich",
+      "start": 152.68,
+      "duration": 2.559
+    },
+    {
+      "text": "ziemlich ähnlich sein. Die sind",
+      "start": 153.959,
+      "duration": 2.721
+    },
+    {
+      "text": "natürlich ein bisschen größer, weil da",
+      "start": 155.239,
+      "duration": 3.72
+    },
+    {
+      "text": "jetzt vier Pfestplatten rein müssen. Und",
+      "start": 156.68,
+      "duration": 3.88
+    },
+    {
+      "text": "bei der UNas 2 ist es so, dass die",
+      "start": 158.959,
+      "duration": 3.961
+    },
+    {
+      "text": "Festplatten hochgizontal drin sind und",
+      "start": 160.56,
+      "duration": 4.399
+    },
+    {
+      "text": "bei der UNas 4 wahrscheinlich vertikal,",
+      "start": 162.92,
+      "duration": 3.76
+    },
+    {
+      "text": "sodass sie in der Tiefe ein bisschen",
+      "start": 164.959,
+      "duration": 3.521
+    },
+    {
+      "text": "größer sind. Ja, für die Leute, die",
+      "start": 166.68,
+      "duration": 3.839
+    },
+    {
+      "text": "sagen, ja, so ein UNas 4 und UN 2 ist",
+      "start": 168.48,
+      "duration": 2.92
+    },
+    {
+      "text": "schön und gut, ich will lieber ein",
+      "start": 170.519,
+      "duration": 2.72
+    },
+    {
+      "text": "bisschen was größeres haben. Äh, dann",
+      "start": 171.4,
+      "duration": 4.36
+    },
+    {
+      "text": "sind natürlich die UN Pro 4, die UNas",
+      "start": 173.239,
+      "duration": 4.601
+    },
+    {
+      "text": "Pro 8 oder die UN Pro. Da habe ich auch",
+      "start": 175.76,
+      "duration": 3.479
+    },
+    {
+      "text": "schon ja schon mal zu ein Video gemacht.",
+      "start": 177.84,
+      "duration": 2.64
+    },
+    {
+      "text": "Das sind natürlich dann die Sachen, die",
+      "start": 179.239,
+      "duration": 3.601
+    },
+    {
+      "text": "großen Nass, wo ich dann wirklich auch",
+      "start": 180.48,
+      "duration": 3.96
+    },
+    {
+      "text": "einen Serverschrank brauche oder einen",
+      "start": 182.84,
+      "duration": 3.319
+    },
+    {
+      "text": "Netzwerkschrank, wo ich das Ganze dann",
+      "start": 184.44,
+      "duration": 3.92
+    },
+    {
+      "text": "entsprechend einbauen kann. Also von der",
+      "start": 186.159,
+      "duration": 4.401
+    },
+    {
+      "text": "Konnektivität her muss ich sagen, können",
+      "start": 188.36,
+      "duration": 3.879
+    },
+    {
+      "text": "kann die UN 2 und UNAS 4 auf jeden Fall",
+      "start": 190.56,
+      "duration": 4.72
+    },
+    {
+      "text": "auch gut mithalten mit 2,5G R45 Port.",
+      "start": 192.239,
+      "duration": 4.481
+    },
+    {
+      "text": "Klar, die Professional Serie hat dann",
+      "start": 195.28,
+      "duration": 4.16
+    },
+    {
+      "text": "natürlich 10G SFP Plus Port und auch",
+      "start": 196.72,
+      "duration": 5.68
+    },
+    {
+      "text": "teilweise hier 10G A45 Port, je nachdem,",
+      "start": 199.44,
+      "duration": 4.519
+    },
+    {
+      "text": "was ich da haben will. Aber da ist auch",
+      "start": 202.4,
+      "duration": 3.199
+    },
+    {
+      "text": "so, Lieferfähigkeit ist aktuell so, dass",
+      "start": 203.959,
+      "duration": 3.721
+    },
+    {
+      "text": "wirklich nur die UN Pro und die UN 2",
+      "start": 205.599,
+      "duration": 4.401
+    },
+    {
+      "text": "verfügbar ist. Und hier unten sehen wir",
+      "start": 207.68,
+      "duration": 5.16
+    },
+    {
+      "text": "UNas 4 und UN Pro 4, die kommen halt",
+      "start": 210.0,
+      "duration": 4.799
+    },
+    {
+      "text": "dann erst zum Ende des Jahres, teilweise",
+      "start": 212.84,
+      "duration": 3.759
+    },
+    {
+      "text": "auch im Oktober. Mal gucken, wie Unify",
+      "start": 214.799,
+      "duration": 3.481
+    },
+    {
+      "text": "das dann hinbekommt. Ich denke mal, ich",
+      "start": 216.599,
+      "duration": 2.72
+    },
+    {
+      "text": "werde wahrscheinlich hier für mich zu",
+      "start": 218.28,
+      "duration": 3.239
+    },
+    {
+      "text": "Hause auch die UNas 4 hier an Start",
+      "start": 219.319,
+      "duration": 3.881
+    },
+    {
+      "text": "bringen, aber wir würde sagen, schauen",
+      "start": 221.519,
+      "duration": 3.321
+    },
+    {
+      "text": "wir uns jetzt mal an, wie die UNAS im",
+      "start": 223.2,
+      "duration": 3.72
+    },
+    {
+      "text": "Detail aussieht. Das ist der kompakte",
+      "start": 224.84,
+      "duration": 4.52
+    },
+    {
+      "text": "Lieferumfang der Unify Unas 2. Was ist",
+      "start": 226.92,
+      "duration": 4.16
+    },
+    {
+      "text": "alles mit dabei? Klar, zunächst einmal",
+      "start": 229.36,
+      "duration": 3.719
+    },
+    {
+      "text": "das Nasssystem selber. Das werden wir",
+      "start": 231.08,
+      "duration": 2.879
+    },
+    {
+      "text": "uns gleich noch mal ein bisschen näher",
+      "start": 233.079,
+      "duration": 2.8
+    },
+    {
+      "text": "im Detail anschauen, was es da so zu",
+      "start": 233.959,
+      "duration": 3.681
+    },
+    {
+      "text": "entdecken gibt am Gehäuse. Dann kommt",
+      "start": 235.879,
+      "duration": 2.801
+    },
+    {
+      "text": "hier noch so ein ganz klassisches",
+      "start": 237.64,
+      "duration": 2.959
+    },
+    {
+      "text": "Netzwerkkabel mit dabei, auch mit den",
+      "start": 238.68,
+      "duration": 3.72
+    },
+    {
+      "text": "Lighting Funktion. Das heißt, man die",
+      "start": 240.599,
+      "duration": 2.681
+    },
+    {
+      "text": "Stecker sind so ein bisschen",
+      "start": 242.4,
+      "duration": 2.32
+    },
+    {
+      "text": "durchsichtig. Dann gibt's hier noch eine",
+      "start": 243.28,
+      "duration": 2.56
+    },
+    {
+      "text": "Bedienungsanleitung, die man aber ehlich",
+      "start": 244.72,
+      "duration": 2.32
+    },
+    {
+      "text": "gesagt nicht braucht und noch zwei",
+      "start": 245.84,
+      "duration": 2.56
+    },
+    {
+      "text": "kleine Schrauben, wo ich ehrlich gesagt",
+      "start": 247.04,
+      "duration": 3.039
+    },
+    {
+      "text": "nicht weiß, wofür die sind. Wenn der ein",
+      "start": 248.4,
+      "duration": 2.8
+    },
+    {
+      "text": "oder anderes von euch wissen sollte,",
+      "start": 250.079,
+      "duration": 2.44
+    },
+    {
+      "text": "gerne mal in die Kommentare schreiben.",
+      "start": 251.2,
+      "duration": 3.0
+    },
+    {
+      "text": "Und was automatisch instant mit dabei",
+      "start": 252.519,
+      "duration": 3.96
+    },
+    {
+      "text": "ist, ist so ein POE Plus+ Adapter, weil",
+      "start": 254.2,
+      "duration": 5.52
+    },
+    {
+      "text": "die Unas 2 läuft über POE+ sodass ihr",
+      "start": 256.479,
+      "duration": 4.76
+    },
+    {
+      "text": "dann wirklich hier kein Netz in dem",
+      "start": 259.72,
+      "duration": 3.24
+    },
+    {
+      "text": "Sinne braucht, sondern Unif automatisch",
+      "start": 261.239,
+      "duration": 3.921
+    },
+    {
+      "text": "euch hier so ein PW+ Adapter gratis mit",
+      "start": 262.96,
+      "duration": 3.84
+    },
+    {
+      "text": "dazu gibt, sodass ihr das, wenn ihr es",
+      "start": 265.16,
+      "duration": 3.72
+    },
+    {
+      "text": "bestellt, automatisch im Warenkorb zwei",
+      "start": 266.8,
+      "duration": 4.04
+    },
+    {
+      "text": "weitere Artikel drin sind, die natürlich",
+      "start": 268.88,
+      "duration": 3.28
+    },
+    {
+      "text": "nicht extra kosten, sondern das ist,",
+      "start": 270.84,
+      "duration": 2.76
+    },
+    {
+      "text": "finde ich gut, dass Unify das sag direkt",
+      "start": 272.16,
+      "duration": 2.8
+    },
+    {
+      "text": "sagt, pass auf, wir haben hier so ein",
+      "start": 273.6,
+      "duration": 3.36
+    },
+    {
+      "text": "Standard mit POE+, da geben wir einfach",
+      "start": 274.96,
+      "duration": 4.64
+    },
+    {
+      "text": "nur unseren POE+ Adapter mit dabei, der",
+      "start": 276.96,
+      "duration": 5.0
+    },
+    {
+      "text": "60 Watt hat und 10G, so dass ich das",
+      "start": 279.6,
+      "duration": 3.72
+    },
+    {
+      "text": "dann hier auch entspannt nutzen kann.",
+      "start": 281.96,
+      "duration": 2.88
+    },
+    {
+      "text": "Das Ganze kommt hier in so einem schönen",
+      "start": 283.32,
+      "duration": 2.68
+    },
+    {
+      "text": "feinen Karton und ich würde sagen, wir",
+      "start": 284.84,
+      "duration": 3.16
+    },
+    {
+      "text": "schauen uns jetzt mal an, was die UNas 2",
+      "start": 286.0,
+      "duration": 3.8
+    },
+    {
+      "text": "alles zu bieten hat. Starten wir mit der",
+      "start": 288.0,
+      "duration": 3.84
+    },
+    {
+      "text": "Vorderseite von der UNas 2 und schauen",
+      "start": 289.8,
+      "duration": 3.399
+    },
+    {
+      "text": "uns mal ein bisschen näher im Detail an,",
+      "start": 291.84,
+      "duration": 3.24
+    },
+    {
+      "text": "was sich wo befindet. Grundsätzlich",
+      "start": 293.199,
+      "duration": 3.361
+    },
+    {
+      "text": "würde ich sagen, von der Größe her ist",
+      "start": 295.08,
+      "duration": 3.48
+    },
+    {
+      "text": "sie ungefähr so groß wie so ein Gateway",
+      "start": 296.56,
+      "duration": 3.72
+    },
+    {
+      "text": "Max. Ein bisschen klein Stückchen",
+      "start": 298.56,
+      "duration": 4.24
+    },
+    {
+      "text": "tiefer, dafür ein bisschen schmaler. Äh",
+      "start": 300.28,
+      "duration": 3.6
+    },
+    {
+      "text": "und das werden wir uns jetzt mal ein",
+      "start": 302.8,
+      "duration": 2.28
+    },
+    {
+      "text": "bisschen näher im Detail anschauen. Auf",
+      "start": 303.88,
+      "duration": 4.0
+    },
+    {
+      "text": "der Vorderseite sehen wir hier ein 1,47",
+      "start": 305.08,
+      "duration": 4.959
+    },
+    {
+      "text": "Zoll großes Display. Das ist kein",
+      "start": 307.88,
+      "duration": 3.96
+    },
+    {
+      "text": "Touchscreen, das zeigt halt nur die",
+      "start": 310.039,
+      "duration": 3.6
+    },
+    {
+      "text": "entsprechenden Werte an. Das werden wir",
+      "start": 311.84,
+      "duration": 3.04
+    },
+    {
+      "text": "uns später auch noch mal anschauen. Und",
+      "start": 313.639,
+      "duration": 3.041
+    },
+    {
+      "text": "auf der Vorderseite befindet sich unten",
+      "start": 314.88,
+      "duration": 3.96
+    },
+    {
+      "text": "ein USB-Canschluss, wo ich dann z.B.",
+      "start": 316.68,
+      "duration": 4.32
+    },
+    {
+      "text": "externe Festplatten SSDs anschließen",
+      "start": 318.84,
+      "duration": 4.32
+    },
+    {
+      "text": "kann, um Dateien direkt auf die NAS zu",
+      "start": 321.0,
+      "duration": 4.319
+    },
+    {
+      "text": "kopieren. Äh und weiter unten findet",
+      "start": 323.16,
+      "duration": 4.159
+    },
+    {
+      "text": "sich noch eine StatusLED, wo man dann",
+      "start": 325.319,
+      "duration": 4.121
+    },
+    {
+      "text": "immer den aktuellen Status ablesen kann,",
+      "start": 327.319,
+      "duration": 4.841
+    },
+    {
+      "text": "wie gerade der Status dieser nass ist.",
+      "start": 329.44,
+      "duration": 3.879
+    },
+    {
+      "text": "Und das ist auf jeden Fall schon erstmal",
+      "start": 332.16,
+      "duration": 2.64
+    },
+    {
+      "text": "die Vorderseite. Die Rückseite ist",
+      "start": 333.319,
+      "duration": 3.241
+    },
+    {
+      "text": "eigentlich ziemlich unspektakulär, außer",
+      "start": 334.8,
+      "duration": 3.36
+    },
+    {
+      "text": "dass wir hier oben einen kleinen Schlitz",
+      "start": 336.56,
+      "duration": 3.359
+    },
+    {
+      "text": "haben. Der ist nämlich für den Lüfter,",
+      "start": 338.16,
+      "duration": 2.52
+    },
+    {
+      "text": "den werden wir uns gleich noch mal",
+      "start": 339.919,
+      "duration": 2.961
+    },
+    {
+      "text": "anschauen. Der ist quasi hier oben drauf",
+      "start": 340.68,
+      "duration": 3.76
+    },
+    {
+      "text": "eingebaut. Den kann man aber am besten",
+      "start": 342.88,
+      "duration": 2.8
+    },
+    {
+      "text": "sehen, wenn wir uns die Unterseite",
+      "start": 344.44,
+      "duration": 2.319
+    },
+    {
+      "text": "anschauen und da springen wir jetzt mal",
+      "start": 345.68,
+      "duration": 3.56
+    },
+    {
+      "text": "hin. Das ist die Unterseite der Unas 2.",
+      "start": 346.759,
+      "duration": 3.921
+    },
+    {
+      "text": "Wir haben hier auf der linken oberen",
+      "start": 349.24,
+      "duration": 4.079
+    },
+    {
+      "text": "Seite einmal ein POE Plus+ Port mit",
+      "start": 350.68,
+      "duration": 5.639
+    },
+    {
+      "text": "2,5g, sodass wir hier unseren POE Plus+",
+      "start": 353.319,
+      "duration": 4.961
+    },
+    {
+      "text": "Adapter anschließen können, um die Nass",
+      "start": 356.319,
+      "duration": 4.16
+    },
+    {
+      "text": "dann entsprechend mit Strom und Daten zu",
+      "start": 358.28,
+      "duration": 3.96
+    },
+    {
+      "text": "versorgen. Das Gute ist, hierbei braucht",
+      "start": 360.479,
+      "duration": 4.0
+    },
+    {
+      "text": "man dann auch kein extra Switch, der POE",
+      "start": 362.24,
+      "duration": 4.239
+    },
+    {
+      "text": "Plus+ kann, sodass Unify dann hier auf",
+      "start": 364.479,
+      "duration": 3.801
+    },
+    {
+      "text": "jeden Fall das auch gut abgeliefert hat.",
+      "start": 366.479,
+      "duration": 3.241
+    },
+    {
+      "text": "Die Kabel können wir ganz einfach hier",
+      "start": 368.28,
+      "duration": 3.759
+    },
+    {
+      "text": "rausführen. Ähm und sollte sich die das",
+      "start": 369.72,
+      "duration": 3.879
+    },
+    {
+      "text": "nass mal einmal aufgehängt haben, könnt",
+      "start": 372.039,
+      "duration": 3.241
+    },
+    {
+      "text": "ihr das quasi Hardware resetten. Da",
+      "start": 373.599,
+      "duration": 2.801
+    },
+    {
+      "text": "gibt's oben rechts in der Ecke so ein",
+      "start": 375.28,
+      "duration": 2.8
+    },
+    {
+      "text": "ganz kleines Löchlein. Da einfach so",
+      "start": 376.4,
+      "duration": 3.48
+    },
+    {
+      "text": "lange mit einer Büroklammer reindrücken,",
+      "start": 378.08,
+      "duration": 3.16
+    },
+    {
+      "text": "bis vorne auf dem Display steht: \"Hey,",
+      "start": 379.88,
+      "duration": 3.36
+    },
+    {
+      "text": "hier Factory Set, alles zurückgesetzt.\"",
+      "start": 381.24,
+      "duration": 3.239
+    },
+    {
+      "text": "Dann sehen wir hier auf der Unterseite",
+      "start": 383.24,
+      "duration": 3.76
+    },
+    {
+      "text": "noch die einzelnen StatusLEDs für",
+      "start": 384.479,
+      "duration": 4.241
+    },
+    {
+      "text": "Festplatte 1 und 2. Wir können hier",
+      "start": 387.0,
+      "duration": 4.72
+    },
+    {
+      "text": "insgesamt 2 3,5 Zoll Festplatten",
+      "start": 388.72,
+      "duration": 4.24
+    },
+    {
+      "text": "einbauen. Hier gibt's noch eine",
+      "start": 391.72,
+      "duration": 2.36
+    },
+    {
+      "text": "Möglichkeit, das Ganze auch zu",
+      "start": 392.96,
+      "duration": 3.84
+    },
+    {
+      "text": "verriegeln, weil ja das Ganze quasi",
+      "start": 394.08,
+      "duration": 4.92
+    },
+    {
+      "text": "verkehrt rumsteht oder aufrecht s, dass",
+      "start": 396.8,
+      "duration": 3.799
+    },
+    {
+      "text": "hier dann auch nichts rausfallen kann.",
+      "start": 399.0,
+      "duration": 2.8
+    },
+    {
+      "text": "Wenn ich diesen Festplattenbay öffnen",
+      "start": 400.599,
+      "duration": 2.281
+    },
+    {
+      "text": "möchte, drücke ich einfach hier in der",
+      "start": 401.8,
+      "duration": 2.679
+    },
+    {
+      "text": "Mitte diesen Button, ziehe das Ganze so",
+      "start": 402.88,
+      "duration": 3.439
+    },
+    {
+      "text": "nach hinten und dann kann ich das ganz",
+      "start": 404.479,
+      "duration": 3.201
+    },
+    {
+      "text": "einfach rausziehen. Die Festplatten",
+      "start": 406.319,
+      "duration": 3.0
+    },
+    {
+      "text": "bauen wir da gleich auch ein, aber wenn",
+      "start": 407.68,
+      "duration": 3.16
+    },
+    {
+      "text": "man einmal bis zum Ende guckt, sieht man",
+      "start": 409.319,
+      "duration": 3.641
+    },
+    {
+      "text": "da auch den kleinen Lüfter, damit die",
+      "start": 410.84,
+      "duration": 3.56
+    },
+    {
+      "text": "Festplatten natürlich auch entsprechend",
+      "start": 412.96,
+      "duration": 2.359
+    },
+    {
+      "text": "mit",
+      "start": 414.4,
+      "duration": 2.639
+    },
+    {
+      "text": "Luft versorgt werden, das ganze gekühlt",
+      "start": 415.319,
+      "duration": 3.241
+    },
+    {
+      "text": "ist. Macht ja auch Sinn, das an der",
+      "start": 417.039,
+      "duration": 3.321
+    },
+    {
+      "text": "Oberseite zu platzieren, weil warme Luft",
+      "start": 418.56,
+      "duration": 3.479
+    },
+    {
+      "text": "steigt nach oben und kann dann hinten",
+      "start": 420.36,
+      "duration": 4.239
+    },
+    {
+      "text": "raus ganz einfach rausgepostet werden.",
+      "start": 422.039,
+      "duration": 3.6
+    },
+    {
+      "text": "Also, da ist man wirklich ganz gut",
+      "start": 424.599,
+      "duration": 2.0
+    },
+    {
+      "text": "aufgestellt und ich würde sagen, wir",
+      "start": 425.639,
+      "duration": 2.12
+    },
+    {
+      "text": "bauen jetzt mal die Festplatten ein. Ich",
+      "start": 426.599,
+      "duration": 3.561
+    },
+    {
+      "text": "habe die Unas Pro extra ohne Festplatten",
+      "start": 427.759,
+      "duration": 3.681
+    },
+    {
+      "text": "bestellt, weil ich der Meinung bin, dass",
+      "start": 430.16,
+      "duration": 3.159
+    },
+    {
+      "text": "die Festplatten, die Unify dann hier am",
+      "start": 431.44,
+      "duration": 3.8
+    },
+    {
+      "text": "Start hat und damit er mitliefert,",
+      "start": 433.319,
+      "duration": 3.44
+    },
+    {
+      "text": "extrem teuer sind. Und auf dem freien",
+      "start": 435.24,
+      "duration": 2.76
+    },
+    {
+      "text": "Markt kriegt man echt günstig",
+      "start": 436.759,
+      "duration": 2.56
+    },
+    {
+      "text": "irgendwelche Festplatten, auch gerade in",
+      "start": 438.0,
+      "duration": 2.96
+    },
+    {
+      "text": "3,5 Zoll. Ich habe jetzt hier eine",
+      "start": 439.319,
+      "duration": 3.921
+    },
+    {
+      "text": "Ironwolf von Seagate. Ihr könnt auch die",
+      "start": 440.96,
+      "duration": 4.48
+    },
+    {
+      "text": "gerne die Ironwolf Pro kaufen. Ich habe",
+      "start": 443.24,
+      "duration": 3.84
+    },
+    {
+      "text": "jetzt hier nur 1 TB genommen, da kostet",
+      "start": 445.44,
+      "duration": 2.64
+    },
+    {
+      "text": "jetzt so eine Festplatte, glaube ich, um",
+      "start": 447.08,
+      "duration": 3.0
+    },
+    {
+      "text": "die 60 €. Äh, gibt's natürlich in",
+      "start": 448.08,
+      "duration": 4.0
+    },
+    {
+      "text": "unterschiedlichen Kapazitätsgrößen. Ich",
+      "start": 450.08,
+      "duration": 3.08
+    },
+    {
+      "text": "habe jetzt diese Platten auch wirklich",
+      "start": 452.08,
+      "duration": 2.64
+    },
+    {
+      "text": "hier nur zum Testen bestellt, damit ich",
+      "start": 453.16,
+      "duration": 3.159
+    },
+    {
+      "text": "euch das zeigen kann. Äh, ich würde",
+      "start": 454.72,
+      "duration": 2.72
+    },
+    {
+      "text": "jetzt für, wenn ich irgendwann mal eine",
+      "start": 456.319,
+      "duration": 2.961
+    },
+    {
+      "text": "andere Nass habe, da auch entsprechend",
+      "start": 457.44,
+      "duration": 3.64
+    },
+    {
+      "text": "wahrscheinlich auf SSDs gehen. Die kann",
+      "start": 459.28,
+      "duration": 3.4
+    },
+    {
+      "text": "ich aber hier nicht einbauen. Wir haben",
+      "start": 461.08,
+      "duration": 2.88
+    },
+    {
+      "text": "jetzt hier diese Iron Wolf, die kann ich",
+      "start": 462.68,
+      "duration": 2.959
+    },
+    {
+      "text": "quasi ganz einfach reinklicken. Das ist",
+      "start": 463.96,
+      "duration": 2.6
+    },
+    {
+      "text": "eigentlich super einfach. Wir haben ja",
+      "start": 465.639,
+      "duration": 2.801
+    },
+    {
+      "text": "hier dieses dieses Gehäuse, da kann ich",
+      "start": 466.56,
+      "duration": 3.759
+    },
+    {
+      "text": "das einfach so reindrücken und hier an",
+      "start": 468.44,
+      "duration": 3.039
+    },
+    {
+      "text": "der Oberseite haben wir einmal so einen",
+      "start": 470.319,
+      "duration": 2.801
+    },
+    {
+      "text": "kleinen Clips, den ich nach oben drücken",
+      "start": 471.479,
+      "duration": 3.361
+    },
+    {
+      "text": "muss und dann kann ich das da einrasten.",
+      "start": 473.12,
+      "duration": 2.919
+    },
+    {
+      "text": "So und dann ist die schon drin. Also",
+      "start": 474.84,
+      "duration": 3.16
+    },
+    {
+      "text": "komplett wergzeuglos. Und was cool ist,",
+      "start": 476.039,
+      "duration": 3.28
+    },
+    {
+      "text": "wir sehen ja an der Unterseite so ein",
+      "start": 478.0,
+      "duration": 2.52
+    },
+    {
+      "text": "bisschen, dass da auch so ein bisschen",
+      "start": 479.319,
+      "duration": 2.84
+    },
+    {
+      "text": "Schaumstoff ist, damit die Platte",
+      "start": 480.52,
+      "duration": 3.399
+    },
+    {
+      "text": "natürlich auch vernünftig in dem Gehäuse",
+      "start": 482.159,
+      "duration": 3.76
+    },
+    {
+      "text": "liegt, weil die Platten stehen ja so rum",
+      "start": 483.919,
+      "duration": 4.4
+    },
+    {
+      "text": "in dem äh Gehäuse drin. Wir haben hier",
+      "start": 485.919,
+      "duration": 3.361
+    },
+    {
+      "text": "auf der Vorderseite auch noch mal",
+      "start": 488.319,
+      "duration": 2.681
+    },
+    {
+      "text": "jeweils eine Beschriftung mit 1 und 2,",
+      "start": 489.28,
+      "duration": 3.0
+    },
+    {
+      "text": "sodass ihr, wenn ihr wirklich nur eine",
+      "start": 491.0,
+      "duration": 3.24
+    },
+    {
+      "text": "Platte einbaut, das bei eins am besten",
+      "start": 492.28,
+      "duration": 3.68
+    },
+    {
+      "text": "macht. Und dann hier haben wir die zwei",
+      "start": 494.24,
+      "duration": 3.44
+    },
+    {
+      "text": "mit blau. Die können wir quasi auch",
+      "start": 495.96,
+      "duration": 3.16
+    },
+    {
+      "text": "einmal kurz hier so reinsetzen. Das ist",
+      "start": 497.68,
+      "duration": 3.959
+    },
+    {
+      "text": "eigentlich ganz einfach. Dieser dieser",
+      "start": 499.12,
+      "duration": 3.919
+    },
+    {
+      "text": "Käfig wirkt auf mich ein bisschen",
+      "start": 501.639,
+      "duration": 2.801
+    },
+    {
+      "text": "günstig, aber wir sehen ja, wie schnell",
+      "start": 503.039,
+      "duration": 2.961
+    },
+    {
+      "text": "das Ganze jetzt hier drin ist und dann",
+      "start": 504.44,
+      "duration": 2.599
+    },
+    {
+      "text": "ist es so, dass wir hier wie gesagt",
+      "start": 506.0,
+      "duration": 2.72
+    },
+    {
+      "text": "diese farbliche Markierung haben und",
+      "start": 507.039,
+      "duration": 3.321
+    },
+    {
+      "text": "dann kann ich, wenn ich mir mal die nass",
+      "start": 508.72,
+      "duration": 3.199
+    },
+    {
+      "text": "ein bisschen hier ran hole, äh dann auch",
+      "start": 510.36,
+      "duration": 3.0
+    },
+    {
+      "text": "sehe ich hier an der linken und rechten",
+      "start": 511.919,
+      "duration": 2.721
+    },
+    {
+      "text": "Seite sehen wir auch dann wir jetzt die",
+      "start": 513.36,
+      "duration": 2.799
+    },
+    {
+      "text": "Farben, die ich auch hier abgleichen",
+      "start": 514.64,
+      "duration": 3.199
+    },
+    {
+      "text": "kann und dann kann ich das ganze einfach",
+      "start": 516.159,
+      "duration": 3.281
+    },
+    {
+      "text": "und easy hier so reinschieben. Zack,",
+      "start": 517.839,
+      "duration": 2.841
+    },
+    {
+      "text": "dann ist das drin, kann das hier oben",
+      "start": 519.44,
+      "duration": 3.0
+    },
+    {
+      "text": "festmachen. So und setzt it. Also das",
+      "start": 520.68,
+      "duration": 3.68
+    },
+    {
+      "text": "ist wirklich super einfach zu bedienen",
+      "start": 522.44,
+      "duration": 2.959
+    },
+    {
+      "text": "und dann kann man super einfach die",
+      "start": 524.36,
+      "duration": 2.44
+    },
+    {
+      "text": "Festball installieren und das passt",
+      "start": 525.399,
+      "duration": 2.921
+    },
+    {
+      "text": "soweit. Jetzt weiß ich auch, wofür die",
+      "start": 526.8,
+      "duration": 3.12
+    },
+    {
+      "text": "mitgelieferten Schrauben sind. Wir haben",
+      "start": 528.32,
+      "duration": 2.92
+    },
+    {
+      "text": "hier an den Festplatten jeweils immer",
+      "start": 529.92,
+      "duration": 2.64
+    },
+    {
+      "text": "noch mal einmal die Möglichkeit, das",
+      "start": 531.24,
+      "duration": 2.88
+    },
+    {
+      "text": "Ganze festzuschrauben. Einmal für die",
+      "start": 532.56,
+      "duration": 3.08
+    },
+    {
+      "text": "zwei und wenn ich es rumdrehe, einmal",
+      "start": 534.12,
+      "duration": 3.279
+    },
+    {
+      "text": "hier für die ein. Also das könnt ihr",
+      "start": 535.64,
+      "duration": 3.28
+    },
+    {
+      "text": "dann machen, wenn ihr das gerne komplett",
+      "start": 537.399,
+      "duration": 3.0
+    },
+    {
+      "text": "fest installiert haben wollt, aber ich",
+      "start": 538.92,
+      "duration": 2.8
+    },
+    {
+      "text": "muss sagen, es hält auch auf jeden Fall",
+      "start": 540.399,
+      "duration": 2.68
+    },
+    {
+      "text": "so und ist auf jeden Fall auch so sehr",
+      "start": 541.72,
+      "duration": 2.96
+    },
+    {
+      "text": "sicher. Der Vollständigkeit halber würde",
+      "start": 543.079,
+      "duration": 2.88
+    },
+    {
+      "text": "ich euch einmal ganz kurz zeigen, wie",
+      "start": 544.68,
+      "duration": 2.92
+    },
+    {
+      "text": "man so ein POE Plus Adapter od so ein",
+      "start": 545.959,
+      "duration": 3.44
+    },
+    {
+      "text": "Poe Injector eigentlich anschließt. Für",
+      "start": 547.6,
+      "duration": 3.239
+    },
+    {
+      "text": "die Leute, die es noch nicht wissen, wir",
+      "start": 549.399,
+      "duration": 3.321
+    },
+    {
+      "text": "haben ganz normal den POE Adapter hier",
+      "start": 550.839,
+      "duration": 3.721
+    },
+    {
+      "text": "am ganz normale Steckdose angeschlossen",
+      "start": 552.72,
+      "duration": 2.64
+    },
+    {
+      "text": "und dann haben wir hier auf der",
+      "start": 554.56,
+      "duration": 3.0
+    },
+    {
+      "text": "Vorderseite zwei Netzwerkanschlüsse. Der",
+      "start": 555.36,
+      "duration": 4.719
+    },
+    {
+      "text": "linke Anschluss ist für das Datenkabel,",
+      "start": 557.56,
+      "duration": 3.64
+    },
+    {
+      "text": "was ihr quasi jetzt hier im Hintergrund",
+      "start": 560.079,
+      "duration": 2.401
+    },
+    {
+      "text": "seht. Und das seht ihr, das geht hier",
+      "start": 561.2,
+      "duration": 3.8
+    },
+    {
+      "text": "hinten zu meinem Cloud Gateway Max. Das",
+      "start": 562.48,
+      "duration": 3.84
+    },
+    {
+      "text": "ist ja mein Testgateway, wo ich hier",
+      "start": 565.0,
+      "duration": 2.8
+    },
+    {
+      "text": "euch alles mit zeigen kann. So, das",
+      "start": 566.32,
+      "duration": 2.84
+    },
+    {
+      "text": "schließen wir erstmal ganz normal hier",
+      "start": 567.8,
+      "duration": 3.44
+    },
+    {
+      "text": "an dem POE Injector an. Stöpseln da",
+      "start": 569.16,
+      "duration": 3.44
+    },
+    {
+      "text": "letztendlich das dran. Das ist quasi",
+      "start": 571.24,
+      "duration": 3.2
+    },
+    {
+      "text": "damit die Daten erstmal da reinfließen.",
+      "start": 572.6,
+      "duration": 4.32
+    },
+    {
+      "text": "Und der zweite Port ist letztendlich das",
+      "start": 574.44,
+      "duration": 4.839
+    },
+    {
+      "text": "da der Anschluss, wo ich dann mein POE",
+      "start": 576.92,
+      "duration": 3.56
+    },
+    {
+      "text": "Gerät anschließe. Dann nehme ich jetzt",
+      "start": 579.279,
+      "duration": 3.041
+    },
+    {
+      "text": "auch dieses mitgelieferte Kabel, steck",
+      "start": 580.48,
+      "duration": 3.56
+    },
+    {
+      "text": "das hier einfach dran. Und das einzige,",
+      "start": 582.32,
+      "duration": 2.84
+    },
+    {
+      "text": "was ich noch machen muss, ist jetzt hier",
+      "start": 584.04,
+      "duration": 4.12
+    },
+    {
+      "text": "unten äh quasi bei dem Nass unten hier",
+      "start": 585.16,
+      "duration": 5.08
+    },
+    {
+      "text": "dieses äh diesen Netzwerk Stecker",
+      "start": 588.16,
+      "duration": 4.239
+    },
+    {
+      "text": "anstecken, dann das Ganze da reinlegen",
+      "start": 590.24,
+      "duration": 3.4
+    },
+    {
+      "text": "und dann stellen wir den Ganze mal so",
+      "start": 592.399,
+      "duration": 2.761
+    },
+    {
+      "text": "hin und dann dauert das ein paar",
+      "start": 593.64,
+      "duration": 2.879
+    },
+    {
+      "text": "Sekunden und hier sehen wir schon fährt",
+      "start": 595.16,
+      "duration": 2.679
+    },
+    {
+      "text": "das Ding jetzt hoch und dann schauen wir",
+      "start": 596.519,
+      "duration": 3.201
+    },
+    {
+      "text": "uns jetzt mal an und schauen uns mal an,",
+      "start": 597.839,
+      "duration": 2.881
+    },
+    {
+      "text": "wie das ganze aussieht. Die",
+      "start": 599.72,
+      "duration": 3.04
+    },
+    {
+      "text": "Initialisierung der UNas 2 ist jetzt",
+      "start": 600.72,
+      "duration": 3.76
+    },
+    {
+      "text": "abgeschlossen und wir schauen jetzt mal",
+      "start": 602.76,
+      "duration": 3.84
+    },
+    {
+      "text": "direkt hier ins Webinterface rein. Ich",
+      "start": 604.48,
+      "duration": 3.56
+    },
+    {
+      "text": "habe jetzt meinen Laptop direkt in das",
+      "start": 606.6,
+      "duration": 3.72
+    },
+    {
+      "text": "gleiche Netzwerk gehängt, wie die UNas",
+      "start": 608.04,
+      "duration": 4.08
+    },
+    {
+      "text": "drin ist, damit ich da auch lokal",
+      "start": 610.32,
+      "duration": 3.44
+    },
+    {
+      "text": "entsprechend drauf zugreifen kann. Das",
+      "start": 612.12,
+      "duration": 3.36
+    },
+    {
+      "text": "ist immer ganz wichtig, damit ihr auch",
+      "start": 613.76,
+      "duration": 3.56
+    },
+    {
+      "text": "auf die UNAS entsprechend lokal",
+      "start": 615.48,
+      "duration": 3.16
+    },
+    {
+      "text": "zugreifen könnt. Wir schauen uns aber",
+      "start": 617.32,
+      "duration": 3.199
+    },
+    {
+      "text": "gleich mal ganz an, wie das",
+      "start": 618.64,
+      "duration": 3.439
+    },
+    {
+      "text": "funktioniert. Hier oben rechts im Eck",
+      "start": 620.519,
+      "duration": 3.921
+    },
+    {
+      "text": "sehe ich so eine Benachrichtigung. Unas",
+      "start": 622.079,
+      "duration": 4.241
+    },
+    {
+      "text": "2 ist ready to set up und ich kann das",
+      "start": 624.44,
+      "duration": 4.36
+    },
+    {
+      "text": "ganze jetzt mit dem Cloud Gateway Max",
+      "start": 626.32,
+      "duration": 4.44
+    },
+    {
+      "text": "merchen. Dazu klicke ich hier auf Setup",
+      "start": 628.8,
+      "duration": 3.68
+    },
+    {
+      "text": "und merch, dann braucht er mal ein Z",
+      "start": 630.76,
+      "duration": 3.199
+    },
+    {
+      "text": "Sekunden und dann wird das letztendlich",
+      "start": 632.48,
+      "duration": 3.599
+    },
+    {
+      "text": "hier mit in die Konsole oder in diese",
+      "start": 633.959,
+      "duration": 4.241
+    },
+    {
+      "text": "Übersicht hinzugefügt. Die UNAS 2 ist",
+      "start": 636.079,
+      "duration": 4.601
+    },
+    {
+      "text": "jetzt erfolgreich initialisiert und wir",
+      "start": 638.2,
+      "duration": 4.0
+    },
+    {
+      "text": "schauen uns das Ganze jetzt einmal an",
+      "start": 640.68,
+      "duration": 3.839
+    },
+    {
+      "text": "und dazu muss ich lokal erstmal die",
+      "start": 642.2,
+      "duration": 5.079
+    },
+    {
+      "text": "IP-Adresse der UNas 2 oben in dem",
+      "start": 644.519,
+      "duration": 4.241
+    },
+    {
+      "text": "Browser eingeben. Das ist in diesem Fall",
+      "start": 647.279,
+      "duration": 3.321
+    },
+    {
+      "text": "die 192168",
+      "start": 648.76,
+      "duration": 4.04
+    },
+    {
+      "text": "1.163",
+      "start": 650.6,
+      "duration": 4.72
+    },
+    {
+      "text": "und dann erscheint dieses Fenster hier,",
+      "start": 652.8,
+      "duration": 4.76
+    },
+    {
+      "text": "wo ich dann letztendlich die Oberfläche",
+      "start": 655.32,
+      "duration": 5.079
+    },
+    {
+      "text": "der UNas 2 lokal zugreifen kann. der ein",
+      "start": 657.56,
+      "duration": 4.0
+    },
+    {
+      "text": "oder andere kennt es ja vielleicht von",
+      "start": 660.399,
+      "duration": 2.721
+    },
+    {
+      "text": "euch äh von diversen anderen",
+      "start": 661.56,
+      "duration": 3.44
+    },
+    {
+      "text": "Netzwerkgeräten, dass ich so über das",
+      "start": 663.12,
+      "duration": 4.6
+    },
+    {
+      "text": "Webinterface darauf zugreifen kann. So",
+      "start": 665.0,
+      "duration": 4.32
+    },
+    {
+      "text": "und als erstes müssen wir jetzt uns",
+      "start": 667.72,
+      "duration": 2.679
+    },
+    {
+      "text": "erstmal anschauen, dass wir so ein",
+      "start": 669.32,
+      "duration": 2.56
+    },
+    {
+      "text": "Storage Pool bauen, damit ich hier auf",
+      "start": 670.399,
+      "duration": 2.961
+    },
+    {
+      "text": "der linken Seite auch die entsprechenden",
+      "start": 671.88,
+      "duration": 3.24
+    },
+    {
+      "text": "Optionen bekomme. Ich habe jetzt die",
+      "start": 673.36,
+      "duration": 3.08
+    },
+    {
+      "text": "beiden Festplatten ja schon installiert,",
+      "start": 675.12,
+      "duration": 2.159
+    },
+    {
+      "text": "das haben wir ja gerade zusammen",
+      "start": 676.44,
+      "duration": 1.92
+    },
+    {
+      "text": "gemacht. Wenn ich jetzt hier drauf",
+      "start": 677.279,
+      "duration": 2.481
+    },
+    {
+      "text": "klicke, kann ich mir auch noch mal die",
+      "start": 678.36,
+      "duration": 2.84
+    },
+    {
+      "text": "Firmware anzeigen lassen. Ich kann mir",
+      "start": 679.76,
+      "duration": 2.519
+    },
+    {
+      "text": "sehen noch mal anzeigen lassen,",
+      "start": 681.2,
+      "duration": 3.199
+    },
+    {
+      "text": "Geschwindigkeit, Temperatur oder wie",
+      "start": 682.279,
+      "duration": 4.401
+    },
+    {
+      "text": "viele kaputte Sektoren die hat. Das wird",
+      "start": 684.399,
+      "duration": 5.081
+    },
+    {
+      "text": "hier alles sehr minutös aufgeführt. So,",
+      "start": 686.68,
+      "duration": 4.8
+    },
+    {
+      "text": "wir klicken dann hier bei Storage auf",
+      "start": 689.48,
+      "duration": 4.56
+    },
+    {
+      "text": "Storage Pool Status auf Add Drives und",
+      "start": 691.48,
+      "duration": 3.479
+    },
+    {
+      "text": "dann sehen wir hier auf der rechten",
+      "start": 694.04,
+      "duration": 3.28
+    },
+    {
+      "text": "Seite kann ich jetzt hier mein Raid 1",
+      "start": 694.959,
+      "duration": 3.68
+    },
+    {
+      "text": "konfigurieren. Dafür brauche ich",
+      "start": 697.32,
+      "duration": 3.28
+    },
+    {
+      "text": "natürlich beide Platten, um das",
+      "start": 698.639,
+      "duration": 4.041
+    },
+    {
+      "text": "erfolgreich bauen zu können. Das heißt,",
+      "start": 700.6,
+      "duration": 4.919
+    },
+    {
+      "text": "ich habe hier 1 TB an Kapazität und habe",
+      "start": 702.68,
+      "duration": 4.48
+    },
+    {
+      "text": "natürlich dann auch entsprechenden",
+      "start": 705.519,
+      "duration": 3.281
+    },
+    {
+      "text": "Fallback, falls dann irgendwas passiert.",
+      "start": 707.16,
+      "duration": 3.919
+    },
+    {
+      "text": "Er sagt jetzt hier reformatting drives",
+      "start": 708.8,
+      "duration": 4.4
+    },
+    {
+      "text": "to create new storage pool. Das können",
+      "start": 711.079,
+      "duration": 4.281
+    },
+    {
+      "text": "wir auf jeden Fall machen. Und eine",
+      "start": 713.2,
+      "duration": 3.079
+    },
+    {
+      "text": "Erfahrung, die ich gerade auch schon",
+      "start": 715.36,
+      "duration": 2.159
+    },
+    {
+      "text": "gemacht habe, als ich damit ein bisschen",
+      "start": 716.279,
+      "duration": 4.24
+    },
+    {
+      "text": "rumgespielt habe, ist, dass wenn ihr die",
+      "start": 717.519,
+      "duration": 5.521
+    },
+    {
+      "text": "NAS quasi die UNS auf Werkseinstellung",
+      "start": 720.519,
+      "duration": 3.681
+    },
+    {
+      "text": "zurücksetzen wollt, habt ihr da die",
+      "start": 723.04,
+      "duration": 3.56
+    },
+    {
+      "text": "Möglichkeit zu sagen, okay, entweder mit",
+      "start": 724.2,
+      "duration": 4.52
+    },
+    {
+      "text": "den Daten oder ohne, sass man, wenn man",
+      "start": 726.6,
+      "duration": 4.52
+    },
+    {
+      "text": "wirklich irgendwas komplett konfiguriert",
+      "start": 728.72,
+      "duration": 5.4
+    },
+    {
+      "text": "hat, das ganze ähm auf resetten kann und",
+      "start": 731.12,
+      "duration": 4.88
+    },
+    {
+      "text": "dann aber auch die Daten nicht verliert,",
+      "start": 734.12,
+      "duration": 4.24
+    },
+    {
+      "text": "das nur am Rande an dieser Stelle und",
+      "start": 736.0,
+      "duration": 4.079
+    },
+    {
+      "text": "der Rest wird natürlich auch auf dem",
+      "start": 738.36,
+      "duration": 3.96
+    },
+    {
+      "text": "Monitor von dem oder auf dem Display von",
+      "start": 740.079,
+      "duration": 4.721
+    },
+    {
+      "text": "der UNAS 2 entsprechend angezeigt Und",
+      "start": 742.32,
+      "duration": 3.92
+    },
+    {
+      "text": "was ich grundsätzlich sagen muss, also",
+      "start": 744.8,
+      "duration": 2.76
+    },
+    {
+      "text": "das ist wirklich richtig schnell. Ihr",
+      "start": 746.24,
+      "duration": 2.279
+    },
+    {
+      "text": "habt ihr jetzt ja gerade gesehen, ich",
+      "start": 747.56,
+      "duration": 2.04
+    },
+    {
+      "text": "habe hier kurz noch ein bisschen was",
+      "start": 748.519,
+      "duration": 2.68
+    },
+    {
+      "text": "anderes gemacht und der hat jetzt hier",
+      "start": 749.6,
+      "duration": 3.799
+    },
+    {
+      "text": "schon diesen Storage Pool an den Start",
+      "start": 751.199,
+      "duration": 4.281
+    },
+    {
+      "text": "gebracht. Gut, es ist auch nur 1 TB, da",
+      "start": 753.399,
+      "duration": 3.24
+    },
+    {
+      "text": "geht das ganze ein bisschen schneller,",
+      "start": 755.48,
+      "duration": 3.28
+    },
+    {
+      "text": "aber ich muss schon sagen, die UN 2 ist",
+      "start": 756.639,
+      "duration": 3.88
+    },
+    {
+      "text": "schon echt fix. Ähm und da kann man auf",
+      "start": 758.76,
+      "duration": 2.8
+    },
+    {
+      "text": "jeden Fall schon einiges machen. Hier",
+      "start": 760.519,
+      "duration": 3.56
+    },
+    {
+      "text": "sehen wir jetzt z.B. wie viele HDDs für",
+      "start": 761.56,
+      "duration": 4.6
+    },
+    {
+      "text": "Protection sind, welches Rate Level und",
+      "start": 764.079,
+      "duration": 4.32
+    },
+    {
+      "text": "welche Kapazität. Und ihr habt jetzt",
+      "start": 766.16,
+      "duration": 3.72
+    },
+    {
+      "text": "auch gerade gesehen, hier links ist",
+      "start": 768.399,
+      "duration": 3.361
+    },
+    {
+      "text": "jetzt ganz viel Neues dazu gekommen und",
+      "start": 769.88,
+      "duration": 3.12
+    },
+    {
+      "text": "das schauen wir uns jetzt mal an.",
+      "start": 771.76,
+      "duration": 3.68
+    },
+    {
+      "text": "Starten wir hier auf der Startseite von",
+      "start": 773.0,
+      "duration": 5.279
+    },
+    {
+      "text": "der Unify Unas 2 und es ist so, dass",
+      "start": 775.44,
+      "duration": 4.199
+    },
+    {
+      "text": "auch hier ähnlich wie bei einem",
+      "start": 778.279,
+      "duration": 3.201
+    },
+    {
+      "text": "Cloudgate, wer ich hier eine Applikation",
+      "start": 779.639,
+      "duration": 3.32
+    },
+    {
+      "text": "drauf laufen habe, das ist in diesem",
+      "start": 781.48,
+      "duration": 2.919
+    },
+    {
+      "text": "Fall nicht eine Network Applikation,",
+      "start": 782.959,
+      "duration": 3.44
+    },
+    {
+      "text": "sondern eine Drive Applikation, wo dann",
+      "start": 784.399,
+      "duration": 4.081
+    },
+    {
+      "text": "letztendlich alle meine Datei",
+      "start": 786.399,
+      "duration": 3.961
+    },
+    {
+      "text": "Möglichkeiten zur Verfügung stehen und",
+      "start": 788.48,
+      "duration": 3.56
+    },
+    {
+      "text": "die ich dann nutzen kann. Wir haben ja",
+      "start": 790.36,
+      "duration": 2.719
+    },
+    {
+      "text": "eigentlich einen ganz guten Überblick.",
+      "start": 792.04,
+      "duration": 3.52
+    },
+    {
+      "text": "Ich sehe auch hier, dass beide HDDs",
+      "start": 793.079,
+      "duration": 4.721
+    },
+    {
+      "text": "optimal eingebaut sind. Ich sehe hier,",
+      "start": 795.56,
+      "duration": 4.279
+    },
+    {
+      "text": "wie die aktuelle Temperatur äh ich kann",
+      "start": 797.8,
+      "duration": 3.76
+    },
+    {
+      "text": "hier System upptime mir anschauen. Ich",
+      "start": 799.839,
+      "duration": 4.36
+    },
+    {
+      "text": "kann hier z.B. auch den äh Funmodus,",
+      "start": 801.56,
+      "duration": 4.839
+    },
+    {
+      "text": "also den Lüftermodus einstellen. Kann",
+      "start": 804.199,
+      "duration": 4.2
+    },
+    {
+      "text": "sagen, okay, es soll maximale Kühlung",
+      "start": 806.399,
+      "duration": 3.44
+    },
+    {
+      "text": "und",
+      "start": 808.399,
+      "duration": 3.56
+    },
+    {
+      "text": "mehr, also mehr Geräusche. Ich würde es",
+      "start": 809.839,
+      "duration": 3.8
+    },
+    {
+      "text": "immer balanced lassen, weil dann ist sie",
+      "start": 811.959,
+      "duration": 3.0
+    },
+    {
+      "text": "auch wirklich sehr sehr leise. Wir sehen",
+      "start": 813.639,
+      "duration": 3.241
+    },
+    {
+      "text": "hier auch noch mal den Status unseres",
+      "start": 814.959,
+      "duration": 3.281
+    },
+    {
+      "text": "Storage Pool. Wir haben jetzt aktuell",
+      "start": 816.88,
+      "duration": 3.68
+    },
+    {
+      "text": "Version 3.2.10",
+      "start": 818.24,
+      "duration": 4.12
+    },
+    {
+      "text": "installiert und hier habe ich dann jetzt",
+      "start": 820.56,
+      "duration": 3.8
+    },
+    {
+      "text": "die Möglichkeit und sehe z.B. mein",
+      "start": 822.36,
+      "duration": 3.88
+    },
+    {
+      "text": "Shared Drive Example. Wenn ich jetzt",
+      "start": 824.36,
+      "duration": 3.4
+    },
+    {
+      "text": "hier in die Mitte auf oder hier links",
+      "start": 826.24,
+      "duration": 3.2
+    },
+    {
+      "text": "auf all Files gehe, dann sehe ich jetzt",
+      "start": 827.76,
+      "duration": 3.4
+    },
+    {
+      "text": "hier z.B. mein Storage Pool, den ich",
+      "start": 829.44,
+      "duration": 3.0
+    },
+    {
+      "text": "gerade angelegt habe. Ich kann jetzt",
+      "start": 831.16,
+      "duration": 4.28
+    },
+    {
+      "text": "zwar z.B. mal einen neuen geteilten",
+      "start": 832.44,
+      "duration": 4.48
+    },
+    {
+      "text": "Ordner anlegen. Da klicke ich mal hier",
+      "start": 835.44,
+      "duration": 3.56
+    },
+    {
+      "text": "auf New Share Drive und dann nehme ich",
+      "start": 836.92,
+      "duration": 5.24
+    },
+    {
+      "text": "das Ganze jetzt z.B. mal Jans Speicher",
+      "start": 839.0,
+      "duration": 4.759
+    },
+    {
+      "text": "z.B.",
+      "start": 842.16,
+      "duration": 3.119
+    },
+    {
+      "text": "Dann können wir mal gucken. Natürlich",
+      "start": 843.759,
+      "duration": 3.721
+    },
+    {
+      "text": "sind Lehrzeichen nicht erlaubt, deswegen",
+      "start": 845.279,
+      "duration": 4.24
+    },
+    {
+      "text": "nehmen wir hier ein Unterstrich. So und",
+      "start": 847.48,
+      "duration": 3.88
+    },
+    {
+      "text": "dann kann ich jetzt hier sagen, wie groß",
+      "start": 849.519,
+      "duration": 4.0
+    },
+    {
+      "text": "soll denn dieser diese Speicher dieser",
+      "start": 851.36,
+      "duration": 4.159
+    },
+    {
+      "text": "Speicherpil oder dieser dieser Drive",
+      "start": 853.519,
+      "duration": 3.801
+    },
+    {
+      "text": "entsprechend sein. Könnte ich jetzt z.B.",
+      "start": 855.519,
+      "duration": 3.921
+    },
+    {
+      "text": "sagen, der soll jetzt mal z.B. 10 GB",
+      "start": 857.32,
+      "duration": 4.079
+    },
+    {
+      "text": "groß sein und dann kann ich hier sagen",
+      "start": 859.44,
+      "duration": 3.8
+    },
+    {
+      "text": "Add und dann ist das hier einfach",
+      "start": 861.399,
+      "duration": 3.44
+    },
+    {
+      "text": "hinzugefügt und kann den letztendlich",
+      "start": 863.24,
+      "duration": 4.12
+    },
+    {
+      "text": "dann für meine diversen Speicherungen",
+      "start": 864.839,
+      "duration": 4.68
+    },
+    {
+      "text": "nehmen. Kann hier dann auch entsprechend",
+      "start": 867.36,
+      "duration": 4.36
+    },
+    {
+      "text": "einstellen, wer soll Zug drauf haben,",
+      "start": 869.519,
+      "duration": 3.641
+    },
+    {
+      "text": "welche Nutzer. Ich kann mir neue Nutzer",
+      "start": 871.72,
+      "duration": 3.16
+    },
+    {
+      "text": "anlegen. Ich kann aber z.B. auch ein",
+      "start": 873.16,
+      "duration": 3.599
+    },
+    {
+      "text": "Snapshot von diesem Speicher machen.",
+      "start": 874.88,
+      "duration": 3.079
+    },
+    {
+      "text": "Also, da gibt's ganz ganz viele",
+      "start": 876.759,
+      "duration": 2.76
+    },
+    {
+      "text": "Möglichkeiten, die ihr gerne mal",
+      "start": 877.959,
+      "duration": 3.0
+    },
+    {
+      "text": "austesten könnt. Und ich würde sagen,",
+      "start": 879.519,
+      "duration": 3.161
+    },
+    {
+      "text": "ich schließe jetzt einfach mal noch mal",
+      "start": 880.959,
+      "duration": 3.24
+    },
+    {
+      "text": "äh ein bisschen eine Festplatte an,",
+      "start": 882.68,
+      "duration": 3.92
+    },
+    {
+      "text": "USB-Cestplatte direkt vorne, um mal zu",
+      "start": 884.199,
+      "duration": 4.2
+    },
+    {
+      "text": "testen, wie schnell funktioniert das",
+      "start": 886.6,
+      "duration": 2.76
+    },
+    {
+      "text": "Ganze, wie schnell kann ich hier",
+      "start": 888.399,
+      "duration": 2.761
+    },
+    {
+      "text": "wirklich Daten hin und her kopieren. Ich",
+      "start": 889.36,
+      "duration": 5.0
+    },
+    {
+      "text": "habe jetzt mal die UN 2 meine T7 Samsung",
+      "start": 891.16,
+      "duration": 5.239
+    },
+    {
+      "text": "Festplatte, meine SSD angeschlossen. Die",
+      "start": 894.36,
+      "duration": 4.399
+    },
+    {
+      "text": "geht direkt über den USB-Cingang hier",
+      "start": 896.399,
+      "duration": 4.041
+    },
+    {
+      "text": "rein. Wir sehen sie auch schon hier und",
+      "start": 898.759,
+      "duration": 2.921
+    },
+    {
+      "text": "da kann ich dann hier quasi drauf",
+      "start": 900.44,
+      "duration": 3.199
+    },
+    {
+      "text": "klicken und kann mir die Dateien, die",
+      "start": 901.68,
+      "duration": 4.12
+    },
+    {
+      "text": "ich brauche, anzeigen. Ich würde z.B.",
+      "start": 903.639,
+      "duration": 2.961
+    },
+    {
+      "text": "sagen, wir gehen jetzt mal hier in",
+      "start": 905.8,
+      "duration": 2.32
+    },
+    {
+      "text": "YouTube Exports, das sind meine ganzen",
+      "start": 906.6,
+      "duration": 3.2
+    },
+    {
+      "text": "Videos z.B. und dann könnte ich hier",
+      "start": 908.12,
+      "duration": 3.24
+    },
+    {
+      "text": "jetzt mal ein Video auswählen. Nehmen",
+      "start": 909.8,
+      "duration": 4.64
+    },
+    {
+      "text": "wir z.B. mal hier eins mit 1,8 und 1,19",
+      "start": 911.36,
+      "duration": 5.039
+    },
+    {
+      "text": "GB. Dann klicke ich hier auf der rechten",
+      "start": 914.44,
+      "duration": 4.24
+    },
+    {
+      "text": "Seite einmal auf Copy. Kann dann hier",
+      "start": 916.399,
+      "duration": 4.68
+    },
+    {
+      "text": "quasi hochsrollen in meinen obersten",
+      "start": 918.68,
+      "duration": 4.68
+    },
+    {
+      "text": "Ordner mit all Files und wir sind uns ja",
+      "start": 921.079,
+      "duration": 4.041
+    },
+    {
+      "text": "gerade Jan Speicher habe ich ja gerade",
+      "start": 923.36,
+      "duration": 3.36
+    },
+    {
+      "text": "angelegt und dann könnte ich jetzt hier",
+      "start": 925.12,
+      "duration": 3.48
+    },
+    {
+      "text": "z.B. diese Sachen kopieren. Klickt da",
+      "start": 926.72,
+      "duration": 3.44
+    },
+    {
+      "text": "einmal auf Copy und dann werden diese",
+      "start": 928.6,
+      "duration": 3.359
+    },
+    {
+      "text": "Items kopiert und ich muss sagen, das",
+      "start": 930.16,
+      "duration": 4.32
+    },
+    {
+      "text": "geht rucki zuucki. Äh da ist es wirklich",
+      "start": 931.959,
+      "duration": 4.961
+    },
+    {
+      "text": "sehr schnell von der Übertragungsrate.",
+      "start": 934.48,
+      "duration": 3.88
+    },
+    {
+      "text": "Ich sehe leider nicht, wie schnell er",
+      "start": 936.92,
+      "duration": 2.56
+    },
+    {
+      "text": "jetzt schreibt. Das könnten wir mal",
+      "start": 938.36,
+      "duration": 2.44
+    },
+    {
+      "text": "gucken, ob wir das hier üers Dashboard",
+      "start": 939.48,
+      "duration": 4.039
+    },
+    {
+      "text": "sehen könnten, wie viel Geschwindigkeit",
+      "start": 940.8,
+      "duration": 4.719
+    },
+    {
+      "text": "er jetzt da schreibt. Das dauert",
+      "start": 943.519,
+      "duration": 2.8
+    },
+    {
+      "text": "wahrscheinlich immer noch so ein",
+      "start": 945.519,
+      "duration": 2.8
+    },
+    {
+      "text": "bisschen, aber das ging jetzt auch super",
+      "start": 946.319,
+      "duration": 3.0
+    },
+    {
+      "text": "schnell. Wenn ich hier immer noch drauf",
+      "start": 948.319,
+      "duration": 3.08
+    },
+    {
+      "text": "klicke, wurden die Dateien entsprechend",
+      "start": 949.319,
+      "duration": 3.96
+    },
+    {
+      "text": "kopiert. Ähm so, dass ich jetzt hier auf",
+      "start": 951.399,
+      "duration": 4.36
+    },
+    {
+      "text": "all Files gehe, hier sehe, okay, da ist",
+      "start": 953.279,
+      "duration": 5.201
+    },
+    {
+      "text": "ein 3,1 GB drin und jetzt sehe ich hier",
+      "start": 955.759,
+      "duration": 4.161
+    },
+    {
+      "text": "meine beiden Videos. Das coole ist, ich",
+      "start": 958.48,
+      "duration": 2.479
+    },
+    {
+      "text": "kann diese Videos mir jetzt hier",
+      "start": 959.92,
+      "duration": 2.56
+    },
+    {
+      "text": "theoretisch auch anzeigen lassen. Also,",
+      "start": 960.959,
+      "duration": 2.921
+    },
+    {
+      "text": "wenn ich jetzt hier auf Preview gehe,",
+      "start": 962.48,
+      "duration": 3.68
+    },
+    {
+      "text": "sehen wir sofort, zack, läuft das Video.",
+      "start": 963.88,
+      "duration": 3.639
+    },
+    {
+      "text": "Also, das muss ich sagen, das geht",
+      "start": 966.16,
+      "duration": 2.679
+    },
+    {
+      "text": "richtig, richtig schnell. Also, das war",
+      "start": 967.519,
+      "duration": 3.12
+    },
+    {
+      "text": "jetzt quasi instant, ne? Also, da haben",
+      "start": 968.839,
+      "duration": 3.201
+    },
+    {
+      "text": "wir jetzt wirklich nicht irgendwie",
+      "start": 970.639,
+      "duration": 2.801
+    },
+    {
+      "text": "warten müssen. Die Vorschau läuft hier",
+      "start": 972.04,
+      "duration": 3.2
+    },
+    {
+      "text": "auch super durch. Äh, das gleiche kann",
+      "start": 973.44,
+      "duration": 3.519
+    },
+    {
+      "text": "ich dann z.B. auch mit dem anderen mit",
+      "start": 975.24,
+      "duration": 3.2
+    },
+    {
+      "text": "der anderen Datei machen, die ich mir",
+      "start": 976.959,
+      "duration": 3.24
+    },
+    {
+      "text": "anschauen kann. Ähm, genau. Kann dann",
+      "start": 978.44,
+      "duration": 2.8
+    },
+    {
+      "text": "hier noch unterschiedliche Sachen",
+      "start": 980.199,
+      "duration": 3.241
+    },
+    {
+      "text": "auswählen bei den Dateien, ähm dass ich",
+      "start": 981.24,
+      "duration": 4.36
+    },
+    {
+      "text": "sie einmal äh ja, duplizieren kann,",
+      "start": 983.44,
+      "duration": 3.399
+    },
+    {
+      "text": "verschieben kann, kopieren kann,",
+      "start": 985.6,
+      "duration": 3.679
+    },
+    {
+      "text": "downloaden kann, löschen kann, etc. Was",
+      "start": 986.839,
+      "duration": 4.44
+    },
+    {
+      "text": "aber auch cool ist, äh das ist eine",
+      "start": 989.279,
+      "duration": 3.56
+    },
+    {
+      "text": "super Sache, dass ich hier z.B. sagen",
+      "start": 991.279,
+      "duration": 3.36
+    },
+    {
+      "text": "kann, ich kann auch ein Link teilen, ne?",
+      "start": 992.839,
+      "duration": 4.44
+    },
+    {
+      "text": "Das heißt, ich kann hier ein Access Link",
+      "start": 994.639,
+      "duration": 4.281
+    },
+    {
+      "text": "äh eine Access Limit definieren. Ich",
+      "start": 997.279,
+      "duration": 3.721
+    },
+    {
+      "text": "kann sagen, wann dieser Link ablaufen",
+      "start": 998.92,
+      "duration": 4.599
+    },
+    {
+      "text": "soll. Ich kann ein Passwort eingeben.",
+      "start": 1001.0,
+      "duration": 4.079
+    },
+    {
+      "text": "Wie gesagt, das Problem ist hier, dass",
+      "start": 1003.519,
+      "duration": 4.401
+    },
+    {
+      "text": "Remote Access aktuell nicht aktivierbar",
+      "start": 1005.079,
+      "duration": 4.68
+    },
+    {
+      "text": "ist bei mir bei dieser NAS. Das könnte",
+      "start": 1007.92,
+      "duration": 3.44
+    },
+    {
+      "text": "wahrscheinlich daran liegen, dass die",
+      "start": 1009.759,
+      "duration": 3.44
+    },
+    {
+      "text": "das Produkt so neu ist, dass das noch",
+      "start": 1011.36,
+      "duration": 3.52
+    },
+    {
+      "text": "nicht funktioniert. Normalerweise könnt",
+      "start": 1013.199,
+      "duration": 3.56
+    },
+    {
+      "text": "ihr, wenn ihr hier unter Settings geht",
+      "start": 1014.88,
+      "duration": 4.12
+    },
+    {
+      "text": "und dann hier unter Control Panel, dann",
+      "start": 1016.759,
+      "duration": 4.801
+    },
+    {
+      "text": "gibt's hier den Reiter Konsole und hier",
+      "start": 1019.0,
+      "duration": 4.0
+    },
+    {
+      "text": "unten ist ein Punkt, der heißt Remote",
+      "start": 1021.56,
+      "duration": 3.279
+    },
+    {
+      "text": "Access. Da kannst du den kann man",
+      "start": 1023.0,
+      "duration": 3.64
+    },
+    {
+      "text": "aktivieren, dann wird letztendlich auch",
+      "start": 1024.839,
+      "duration": 3.161
+    },
+    {
+      "text": "die Möglichkeit bestehen, dass man dann",
+      "start": 1026.64,
+      "duration": 5.12
+    },
+    {
+      "text": "über ui.com oder unify.com drauf",
+      "start": 1028.0,
+      "duration": 5.799
+    },
+    {
+      "text": "zugreifen kann. Ähm das ist aktuell",
+      "start": 1031.76,
+      "duration": 3.559
+    },
+    {
+      "text": "leider nicht möglich, weil ich immer nur",
+      "start": 1033.799,
+      "duration": 2.88
+    },
+    {
+      "text": "bis der zwei bis zur zwei Faktor",
+      "start": 1035.319,
+      "duration": 3.801
+    },
+    {
+      "text": "Authentifizierung komme und dann äh ja",
+      "start": 1036.679,
+      "duration": 3.961
+    },
+    {
+      "text": "läht er sich immer ein zurecht und sagt,",
+      "start": 1039.12,
+      "duration": 3.439
+    },
+    {
+      "text": "hier hat nicht funktioniert, obwohl es",
+      "start": 1040.64,
+      "duration": 3.919
+    },
+    {
+      "text": "ein richtiger Zweifaktorcode war. Also",
+      "start": 1042.559,
+      "duration": 3.48
+    },
+    {
+      "text": "da scheint aktuell noch nicht was",
+      "start": 1044.559,
+      "duration": 3.561
+    },
+    {
+      "text": "richtig zu sein. Deswegen kann ich euch",
+      "start": 1046.039,
+      "duration": 3.481
+    },
+    {
+      "text": "dann nur eingeschränkt die Funktion",
+      "start": 1048.12,
+      "duration": 3.48
+    },
+    {
+      "text": "zeigen. Aber so könnte man dann z.B.",
+      "start": 1049.52,
+      "duration": 3.399
+    },
+    {
+      "text": "wenn man hier unter Share Links gehen",
+      "start": 1051.6,
+      "duration": 3.199
+    },
+    {
+      "text": "soll, Link erstellen und das dann",
+      "start": 1052.919,
+      "duration": 4.081
+    },
+    {
+      "text": "ähnlich wie bei einem Retransfer oder",
+      "start": 1054.799,
+      "duration": 4.041
+    },
+    {
+      "text": "mit anderen Onlinesten dann letztendlich",
+      "start": 1057.0,
+      "duration": 3.76
+    },
+    {
+      "text": "mit Leuten teilen. Also das funktioniert",
+      "start": 1058.84,
+      "duration": 4.16
+    },
+    {
+      "text": "schon echt ganz gut. Wie gesagt, aktuell",
+      "start": 1060.76,
+      "duration": 4.44
+    },
+    {
+      "text": "ist es leider nicht möglich. Ähm aber",
+      "start": 1063.0,
+      "duration": 3.799
+    },
+    {
+      "text": "hier haben wir noch mal die Dateien und",
+      "start": 1065.2,
+      "duration": 3.0
+    },
+    {
+      "text": "das ist eigentlich eine super Sache.",
+      "start": 1066.799,
+      "duration": 2.521
+    },
+    {
+      "text": "Jetzt haben wir ja ein paar Dateien",
+      "start": 1068.2,
+      "duration": 4.04
+    },
+    {
+      "text": "hochgeladen, sehen wir hier 3,53 GB und",
+      "start": 1069.32,
+      "duration": 4.12
+    },
+    {
+      "text": "jetzt natürlich auch vielleicht für euch",
+      "start": 1072.24,
+      "duration": 2.72
+    },
+    {
+      "text": "die Frage, okay, wie kann ich denn davon",
+      "start": 1073.44,
+      "duration": 3.479
+    },
+    {
+      "text": "jetzt ein Backup anlegen? Dazu gehen wir",
+      "start": 1074.96,
+      "duration": 3.64
+    },
+    {
+      "text": "hier auf Settings und dann gibt's hier",
+      "start": 1076.919,
+      "duration": 3.281
+    },
+    {
+      "text": "oben den Punkt Backup. Und hier könnte",
+      "start": 1078.6,
+      "duration": 5.24
+    },
+    {
+      "text": "ich jetzt sagen, äh Jans Backup äh kann",
+      "start": 1080.2,
+      "duration": 5.28
+    },
+    {
+      "text": "das dann quasi einstellen. Dann sagt",
+      "start": 1083.84,
+      "duration": 3.44
+    },
+    {
+      "text": "fragt er mich natürlich, welche Dateien",
+      "start": 1085.48,
+      "duration": 3.4
+    },
+    {
+      "text": "möchte ich wo backuppen. Dann kann ich",
+      "start": 1087.28,
+      "duration": 2.8
+    },
+    {
+      "text": "hier drauf gehen und könnte sagen",
+      "start": 1088.88,
+      "duration": 3.64
+    },
+    {
+      "text": "Janzpeicher. Kann das hier selektieren,",
+      "start": 1090.08,
+      "duration": 4.64
+    },
+    {
+      "text": "kann dann hier theoretisch eine Remote",
+      "start": 1092.52,
+      "duration": 4.12
+    },
+    {
+      "text": "NAS, also ich könnte eine andere UNAS",
+      "start": 1094.72,
+      "duration": 4.16
+    },
+    {
+      "text": "auswählen und sagen, hier da möchte ich",
+      "start": 1096.64,
+      "duration": 3.68
+    },
+    {
+      "text": "die Sachen jetzt fernsichern. Also ich",
+      "start": 1098.88,
+      "duration": 4.08
+    },
+    {
+      "text": "könnte z.B. die UNAS 2 jetzt mit der",
+      "start": 1100.32,
+      "duration": 4.92
+    },
+    {
+      "text": "UNAS im Büro in Köln verbinden und dann",
+      "start": 1102.96,
+      "duration": 4.8
+    },
+    {
+      "text": "das da letztendlich synchronisieren. Das",
+      "start": 1105.24,
+      "duration": 4.2
+    },
+    {
+      "text": "geht wie gesagt nicht, weil diese Remote",
+      "start": 1107.76,
+      "duration": 3.36
+    },
+    {
+      "text": "Access Funktion leider aktuell bei mir",
+      "start": 1109.44,
+      "duration": 3.64
+    },
+    {
+      "text": "nicht klappt. Ihr könnt aber z.B. auch",
+      "start": 1111.12,
+      "duration": 3.919
+    },
+    {
+      "text": "sowas wie Cloud Services machen. Auch",
+      "start": 1113.08,
+      "duration": 3.16
+    },
+    {
+      "text": "dafür brauche ich natürlich Remote",
+      "start": 1115.039,
+      "duration": 2.321
+    },
+    {
+      "text": "Access",
+      "start": 1116.24,
+      "duration": 3.36
+    },
+    {
+      "text": "Rechte bzw. muss das aktivieren. Da",
+      "start": 1117.36,
+      "duration": 4.12
+    },
+    {
+      "text": "würdet ihr aber dann das ganze z.B.",
+      "start": 1119.6,
+      "duration": 3.959
+    },
+    {
+      "text": "Google Drive, in OneDrive, in Dropbox",
+      "start": 1121.48,
+      "duration": 4.679
+    },
+    {
+      "text": "oder auch Amazon A3 äh dann könnt ihr",
+      "start": 1123.559,
+      "duration": 3.681
+    },
+    {
+      "text": "das da letztendlich hochladen. Das haben",
+      "start": 1126.159,
+      "duration": 2.361
+    },
+    {
+      "text": "wir z.B. bei uns im Büro auch so",
+      "start": 1127.24,
+      "duration": 3.2
+    },
+    {
+      "text": "gemacht, dass wir quasi die UNAS Pro",
+      "start": 1128.52,
+      "duration": 3.68
+    },
+    {
+      "text": "dann mit dem Google Drive synchronisiert",
+      "start": 1130.44,
+      "duration": 3.64
+    },
+    {
+      "text": "haben und das Ganze dann entsprechend äh",
+      "start": 1132.2,
+      "duration": 4.16
+    },
+    {
+      "text": "ja regelmäßig nachts einmal abgeglichen",
+      "start": 1134.08,
+      "duration": 3.959
+    },
+    {
+      "text": "wird. Das coole hierbei ist auch, ich",
+      "start": 1136.36,
+      "duration": 3.24
+    },
+    {
+      "text": "kann zum sowohl ein inkrementelles",
+      "start": 1138.039,
+      "duration": 2.88
+    },
+    {
+      "text": "Backup machen als auch ein volles",
+      "start": 1139.6,
+      "duration": 3.0
+    },
+    {
+      "text": "Backup. Ähm, das ist immer die Frage,",
+      "start": 1140.919,
+      "duration": 3.081
+    },
+    {
+      "text": "was ihr haben wollt. Folder Update ist",
+      "start": 1142.6,
+      "duration": 2.8
+    },
+    {
+      "text": "halt nur, ich ändere irgendwie eine",
+      "start": 1144.0,
+      "duration": 2.919
+    },
+    {
+      "text": "Datei oder dann wird das Ganze",
+      "start": 1145.4,
+      "duration": 3.0
+    },
+    {
+      "text": "letztendlich äh, wenn wenn sich",
+      "start": 1146.919,
+      "duration": 2.681
+    },
+    {
+      "text": "irgendwas verändert hat, wird das",
+      "start": 1148.4,
+      "duration": 3.519
+    },
+    {
+      "text": "geupdatet oder wird das gebackupt. Ihr",
+      "start": 1149.6,
+      "duration": 3.6
+    },
+    {
+      "text": "könnt aber auch sagen, ich will immer",
+      "start": 1151.919,
+      "duration": 3.041
+    },
+    {
+      "text": "alles backuppen. Das könnt ihr natürlich",
+      "start": 1153.2,
+      "duration": 3.04
+    },
+    {
+      "text": "dann so einstellen, wie ihr das haben",
+      "start": 1154.96,
+      "duration": 3.079
+    },
+    {
+      "text": "wollt. Unters Schedule sehen wir dann",
+      "start": 1156.24,
+      "duration": 3.4
+    },
+    {
+      "text": "noch, wann soll das Ganze passieren,",
+      "start": 1158.039,
+      "duration": 4.081
+    },
+    {
+      "text": "täglich, wöchentlich, monatlich. Äh, ihr",
+      "start": 1159.64,
+      "duration": 5.039
+    },
+    {
+      "text": "könnt sagen, das Ganze soll nachts um 3",
+      "start": 1162.12,
+      "duration": 4.08
+    },
+    {
+      "text": "Uhr passieren, z.B. Spiel. Ihr könnt",
+      "start": 1164.679,
+      "duration": 3.921
+    },
+    {
+      "text": "aber auch sagen, hier soll zwischen 2",
+      "start": 1166.2,
+      "duration": 4.56
+    },
+    {
+      "text": "und 4 Uhr passieren. Das kann man dann",
+      "start": 1168.6,
+      "duration": 3.64
+    },
+    {
+      "text": "natürlich so konfigurieren, wie man das",
+      "start": 1170.76,
+      "duration": 3.0
+    },
+    {
+      "text": "haben möchte. Vielleicht fragt ihr euch",
+      "start": 1172.24,
+      "duration": 2.919
+    },
+    {
+      "text": "jetzt, okay, wie kann ich denn auf die",
+      "start": 1173.76,
+      "duration": 3.279
+    },
+    {
+      "text": "Dateien jetzt von meiner UNas 2",
+      "start": 1175.159,
+      "duration": 3.361
+    },
+    {
+      "text": "zugreifen? Da gibt's natürlich auch",
+      "start": 1177.039,
+      "duration": 3.161
+    },
+    {
+      "text": "diverse Filervice Möglichkeiten. Ihr",
+      "start": 1178.52,
+      "duration": 2.96
+    },
+    {
+      "text": "habt zum einen einmal die Möglichkeit",
+      "start": 1180.2,
+      "duration": 3.2
+    },
+    {
+      "text": "über die IP-Adresse über Weba Access",
+      "start": 1181.48,
+      "duration": 3.4
+    },
+    {
+      "text": "drauf zuzugreifen. Das ist das, was ich",
+      "start": 1183.4,
+      "duration": 2.68
+    },
+    {
+      "text": "euch gerade gezeigt habe. Also hier",
+      "start": 1184.88,
+      "duration": 3.159
+    },
+    {
+      "text": "links dieses All Files. Oder ihr könnt",
+      "start": 1186.08,
+      "duration": 3.88
+    },
+    {
+      "text": "das Ganze auch einfach über SMB",
+      "start": 1188.039,
+      "duration": 4.481
+    },
+    {
+      "text": "einbetten. Dazu müsst ihr wie üblich die",
+      "start": 1189.96,
+      "duration": 5.4
+    },
+    {
+      "text": "IP-Adresse entsprechend SMB-mäßig in",
+      "start": 1192.52,
+      "duration": 4.48
+    },
+    {
+      "text": "euer Mac hinzufügen oder auch bei",
+      "start": 1195.36,
+      "duration": 3.16
+    },
+    {
+      "text": "Windows könnt ihr so ganz einfach dort",
+      "start": 1197.0,
+      "duration": 2.919
+    },
+    {
+      "text": "zugreifen und ihr habt auch die",
+      "start": 1198.52,
+      "duration": 3.68
+    },
+    {
+      "text": "Möglichkeit das Ganze mit Time Machine",
+      "start": 1199.919,
+      "duration": 3.481
+    },
+    {
+      "text": "einzurichten. Da gibt's ja auch einen",
+      "start": 1202.2,
+      "duration": 3.44
+    },
+    {
+      "text": "sehr guten Setup Guide. Was man dazu",
+      "start": 1203.4,
+      "duration": 3.399
+    },
+    {
+      "text": "machen muss, ist aber eigentlich ganz",
+      "start": 1205.64,
+      "duration": 2.36
+    },
+    {
+      "text": "einfach. Man muss einfach einen extra",
+      "start": 1206.799,
+      "duration": 3.281
+    },
+    {
+      "text": "Nutzer dafür anlegen. Geht dann in Time",
+      "start": 1208.0,
+      "duration": 3.96
+    },
+    {
+      "text": "Machine rein, gibt da die IP-Adresse mit",
+      "start": 1210.08,
+      "duration": 3.88
+    },
+    {
+      "text": "dem Benutzernamen ein und kann das dann",
+      "start": 1211.96,
+      "duration": 4.199
+    },
+    {
+      "text": "letztendlich gleich sofort updaten und",
+      "start": 1213.96,
+      "duration": 3.52
+    },
+    {
+      "text": "hat dann so immer ein Backup direkt auf",
+      "start": 1216.159,
+      "duration": 3.441
+    },
+    {
+      "text": "seiner UNAS. Zusätzlich habt ihr neben",
+      "start": 1217.48,
+      "duration": 3.76
+    },
+    {
+      "text": "den Backups auch die Möglichkeit",
+      "start": 1219.6,
+      "duration": 3.36
+    },
+    {
+      "text": "Snapshots zu erstellen. Da könnt ihr bis",
+      "start": 1221.24,
+      "duration": 4.679
+    },
+    {
+      "text": "zu 4096 erstellen. Wenn wir jetzt hier",
+      "start": 1222.96,
+      "duration": 4.88
+    },
+    {
+      "text": "z.B. will Jans Speicher aktivieren, dann",
+      "start": 1225.919,
+      "duration": 3.24
+    },
+    {
+      "text": "kann ich da einfach ein Snapshot",
+      "start": 1227.84,
+      "duration": 3.12
+    },
+    {
+      "text": "aktivieren und kann sagen, okay, ich",
+      "start": 1229.159,
+      "duration": 3.281
+    },
+    {
+      "text": "will jetzt irgendwie um irgendeine",
+      "start": 1230.96,
+      "duration": 3.24
+    },
+    {
+      "text": "Wissen Uhrzeit soll ein Snapshot von dem",
+      "start": 1232.44,
+      "duration": 3.56
+    },
+    {
+      "text": "Speicher gemacht werden, damit man den",
+      "start": 1234.2,
+      "duration": 3.68
+    },
+    {
+      "text": "dann zur Not zurücksichern kann. Das ist",
+      "start": 1236.0,
+      "duration": 4.0
+    },
+    {
+      "text": "noch mal eine zweite Möglichkeit, um",
+      "start": 1237.88,
+      "duration": 3.72
+    },
+    {
+      "text": "hier letztendlich ein Backup auf der",
+      "start": 1240.0,
+      "duration": 3.159
+    },
+    {
+      "text": "UNas 2 zu erstellen. Kommen wir zu",
+      "start": 1241.6,
+      "duration": 4.12
+    },
+    {
+      "text": "meinem persönlichen Fazit zu Unify Unas",
+      "start": 1243.159,
+      "duration": 4.481
+    },
+    {
+      "text": "2. Ich muss sagen, grundsätzlich ist die",
+      "start": 1245.72,
+      "duration": 3.8
+    },
+    {
+      "text": "NAS wirklich sehr leistungsstark. Also",
+      "start": 1247.64,
+      "duration": 3.2
+    },
+    {
+      "text": "ich war überrascht, a wie schnell sie",
+      "start": 1249.52,
+      "duration": 3.039
+    },
+    {
+      "text": "hochgefahren ist, b wie schnell dieser",
+      "start": 1250.84,
+      "duration": 4.0
+    },
+    {
+      "text": "Storage Pool, also dieses Zusammenbauen,",
+      "start": 1252.559,
+      "duration": 4.041
+    },
+    {
+      "text": "Initialisieren von diesem Storage Pool",
+      "start": 1254.84,
+      "duration": 3.8
+    },
+    {
+      "text": "in Raid 1 äh von Statten gegangen ist.",
+      "start": 1256.6,
+      "duration": 4.12
+    },
+    {
+      "text": "Das hat keine 2 Minuten gedauert. Das",
+      "start": 1258.64,
+      "duration": 2.88
+    },
+    {
+      "text": "fand ich auf jeden Fall sehr",
+      "start": 1260.72,
+      "duration": 2.28
+    },
+    {
+      "text": "beeindruckend, auch ein bisschen im",
+      "start": 1261.52,
+      "duration": 3.68
+    },
+    {
+      "text": "Vergleich zu unserer großen UNas Pro.",
+      "start": 1263.0,
+      "duration": 3.559
+    },
+    {
+      "text": "Ähm, also da hat Unify auf jeden Fall",
+      "start": 1265.2,
+      "duration": 2.68
+    },
+    {
+      "text": "schon wieder ordentlich was an der",
+      "start": 1266.559,
+      "duration": 3.161
+    },
+    {
+      "text": "Performance gemacht. Das ist natürlich",
+      "start": 1267.88,
+      "duration": 3.64
+    },
+    {
+      "text": "auch sehr, sehr gut. Und ich muss auch",
+      "start": 1269.72,
+      "duration": 4.0
+    },
+    {
+      "text": "sagen, ich finde die extrem leise. Also",
+      "start": 1271.52,
+      "duration": 3.6
+    },
+    {
+      "text": "ich hatte jetzt irgendwie die Erwartung,",
+      "start": 1273.72,
+      "duration": 2.88
+    },
+    {
+      "text": "okay, wenn ich das Ding jetzt anschalte,",
+      "start": 1275.12,
+      "duration": 2.88
+    },
+    {
+      "text": "dann hört man das hier die ganze Zeit",
+      "start": 1276.6,
+      "duration": 2.8
+    },
+    {
+      "text": "und deswegen habe ich mir eigentlich",
+      "start": 1278.0,
+      "duration": 3.48
+    },
+    {
+      "text": "auch entschieden, nur SSDs zu verbauen.",
+      "start": 1279.4,
+      "duration": 3.48
+    },
+    {
+      "text": "Aber ich muss sagen, die ist auf jeden",
+      "start": 1281.48,
+      "duration": 3.64
+    },
+    {
+      "text": "Fall so, dass man sich auch easy im Büro",
+      "start": 1282.88,
+      "duration": 3.88
+    },
+    {
+      "text": "oder auch in Orten aufstellen kann, wo",
+      "start": 1285.12,
+      "duration": 3.4
+    },
+    {
+      "text": "man vielleicht auch sich länger aufhält.",
+      "start": 1286.76,
+      "duration": 2.919
+    },
+    {
+      "text": "Also nicht so, dass man die irgendwie",
+      "start": 1288.52,
+      "duration": 3.08
+    },
+    {
+      "text": "unten im Keller verbauen kann und dann",
+      "start": 1289.679,
+      "duration": 3.081
+    },
+    {
+      "text": "sagen, oh Gott, hoffentlich ist es nicht",
+      "start": 1291.6,
+      "duration": 2.679
+    },
+    {
+      "text": "zu laut. Das kann man aber natürlich",
+      "start": 1292.76,
+      "duration": 3.279
+    },
+    {
+      "text": "alles einstellen auch mit dem äh mit dem",
+      "start": 1294.279,
+      "duration": 3.161
+    },
+    {
+      "text": "Lüftermodus, dass man sagen kann, okay,",
+      "start": 1296.039,
+      "duration": 2.841
+    },
+    {
+      "text": "ich möchte, dass die leise ist. Aber in",
+      "start": 1297.44,
+      "duration": 3.52
+    },
+    {
+      "text": "diesem ausbalancierten Lüftermodus war",
+      "start": 1298.88,
+      "duration": 3.96
+    },
+    {
+      "text": "das Ganze schon gut. Wenn ihr euch die",
+      "start": 1300.96,
+      "duration": 3.839
+    },
+    {
+      "text": "UN 2 holen wollt, ganz wichtiger",
+      "start": 1302.84,
+      "duration": 4.439
+    },
+    {
+      "text": "Hinweis, ihr könnt nur 3,5 Zoll große",
+      "start": 1304.799,
+      "duration": 3.681
+    },
+    {
+      "text": "Festplatten nehmen. Also, wenn ihr jetzt",
+      "start": 1307.279,
+      "duration": 3.121
+    },
+    {
+      "text": "eine SSD da reinbauen wollt, dann geht",
+      "start": 1308.48,
+      "duration": 4.52
+    },
+    {
+      "text": "das mit der UNas 2 nicht. Bei der UNas 4",
+      "start": 1310.4,
+      "duration": 4.92
+    },
+    {
+      "text": "wiederum geht das natürlich. Und was ich",
+      "start": 1313.0,
+      "duration": 3.2
+    },
+    {
+      "text": "auch noch mal an dieser Stelle so ein",
+      "start": 1315.32,
+      "duration": 3.44
+    },
+    {
+      "text": "bisschen erwähnen möchte, die Unify Unas",
+      "start": 1316.2,
+      "duration": 4.959
+    },
+    {
+      "text": "2 hat keine native App. Das ist halt",
+      "start": 1318.76,
+      "duration": 3.64
+    },
+    {
+      "text": "auch grundsätzlich ein Problem bei",
+      "start": 1321.159,
+      "duration": 4.041
+    },
+    {
+      "text": "Unify, dass sie keine Bibology oder",
+      "start": 1322.4,
+      "duration": 5.24
+    },
+    {
+      "text": "Ugreen etc. eine dedizierte DateiP",
+      "start": 1325.2,
+      "duration": 4.04
+    },
+    {
+      "text": "haben, mit der ich dann einfach drauf",
+      "start": 1327.64,
+      "duration": 3.68
+    },
+    {
+      "text": "zugreifen kann. Das geht halt nur über",
+      "start": 1329.24,
+      "duration": 4.24
+    },
+    {
+      "text": "Unify Identity, da kann man sich das",
+      "start": 1331.32,
+      "duration": 4.2
+    },
+    {
+      "text": "dann konfigurieren und darauf zugreifen.",
+      "start": 1333.48,
+      "duration": 3.0
+    },
+    {
+      "text": "Das würde ich mir auf jeden Fall",
+      "start": 1335.52,
+      "duration": 2.48
+    },
+    {
+      "text": "wünschen, dass Unify hier noch mal so",
+      "start": 1336.48,
+      "duration": 3.04
+    },
+    {
+      "text": "eine App nachlegt, damit es auch",
+      "start": 1338.0,
+      "duration": 3.08
+    },
+    {
+      "text": "wirklich für den Heimanwender oder auch",
+      "start": 1339.52,
+      "duration": 3.48
+    },
+    {
+      "text": "für den normalen Nutzer dann wirklich",
+      "start": 1341.08,
+      "duration": 3.959
+    },
+    {
+      "text": "schnell zur Verfügung steht. Zusätzlich",
+      "start": 1343.0,
+      "duration": 4.48
+    },
+    {
+      "text": "kann ich mir aber das Ganze auch äh in",
+      "start": 1345.039,
+      "duration": 3.801
+    },
+    {
+      "text": "meinem Handy, in meinem iPhone, über",
+      "start": 1347.48,
+      "duration": 3.559
+    },
+    {
+      "text": "eine SMB Freigabe natürlich über Dateien",
+      "start": 1348.84,
+      "duration": 4.28
+    },
+    {
+      "text": "hinzufügen. Das ist auf jeden Fall kein",
+      "start": 1351.039,
+      "duration": 3.76
+    },
+    {
+      "text": "Problem. Also, da kann man auf jeden",
+      "start": 1353.12,
+      "duration": 3.439
+    },
+    {
+      "text": "Fall sich überlegen, ob man das so haben",
+      "start": 1354.799,
+      "duration": 3.281
+    },
+    {
+      "text": "möchte. Ich hatte euch ja vorab schon",
+      "start": 1356.559,
+      "duration": 3.24
+    },
+    {
+      "text": "eine Story bei Instagram reingehauen, wo",
+      "start": 1358.08,
+      "duration": 3.8
+    },
+    {
+      "text": "ihr dann schon Fragen zu UNas 2 stellen",
+      "start": 1359.799,
+      "duration": 2.961
+    },
+    {
+      "text": "konnteet. Da habe ich auch ein paar",
+      "start": 1361.88,
+      "duration": 2.12
+    },
+    {
+      "text": "coole Fragen erhalten, die ich jetzt",
+      "start": 1362.76,
+      "duration": 2.72
+    },
+    {
+      "text": "auch noch mal hier an dieser Stelle kurz",
+      "start": 1364.0,
+      "duration": 3.72
+    },
+    {
+      "text": "im Video beantworten möchte. Also zum",
+      "start": 1365.48,
+      "duration": 4.319
+    },
+    {
+      "text": "einen war die der große Credo der",
+      "start": 1367.72,
+      "duration": 3.839
+    },
+    {
+      "text": "Vergleich zu anderen zu einem anderen",
+      "start": 1369.799,
+      "duration": 4.841
+    },
+    {
+      "text": "Nass, also z.B. Syology oder die Frage",
+      "start": 1371.559,
+      "duration": 4.841
+    },
+    {
+      "text": "war auch, kann man virtuell Maschinen",
+      "start": 1374.64,
+      "duration": 3.919
+    },
+    {
+      "text": "drauf laufen lassen? Äh und wie gesagt,",
+      "start": 1376.4,
+      "duration": 3.84
+    },
+    {
+      "text": "wie seht sieht das vom Funktionsumfang",
+      "start": 1378.559,
+      "duration": 4.401
+    },
+    {
+      "text": "aus? Grundsätzlich ist es so, dass NAS",
+      "start": 1380.24,
+      "duration": 5.16
+    },
+    {
+      "text": "z.B. von Syology oder von Ugreen einen",
+      "start": 1382.96,
+      "duration": 4.52
+    },
+    {
+      "text": "ganz anderen Funktionsvielfalt hat, ne?",
+      "start": 1385.4,
+      "duration": 3.519
+    },
+    {
+      "text": "Ich kann bei einer bei einer Sology oder",
+      "start": 1387.48,
+      "duration": 3.16
+    },
+    {
+      "text": "bei einer Green habe ich ja auch in hier",
+      "start": 1388.919,
+      "duration": 3.64
+    },
+    {
+      "text": "schon im Kanal vorgestellt, kann ich mir",
+      "start": 1390.64,
+      "duration": 3.279
+    },
+    {
+      "text": "eine virtuelle Maschine bauen, ich kann",
+      "start": 1392.559,
+      "duration": 4.0
+    },
+    {
+      "text": "Docker Container bauen etc. etc. Das hat",
+      "start": 1393.919,
+      "duration": 4.681
+    },
+    {
+      "text": "die Unify Unas alles nicht. Es ist",
+      "start": 1396.559,
+      "duration": 4.681
+    },
+    {
+      "text": "wirklich nur eine reine Dateiablage.",
+      "start": 1398.6,
+      "duration": 3.76
+    },
+    {
+      "text": "Also ihr könnt euch das so vorstellen,",
+      "start": 1401.24,
+      "duration": 3.12
+    },
+    {
+      "text": "als wenn ihr eine normale Festplatte",
+      "start": 1402.36,
+      "duration": 3.96
+    },
+    {
+      "text": "netzwerkfähig macht und da könnt ihr",
+      "start": 1404.36,
+      "duration": 3.919
+    },
+    {
+      "text": "diese Services nutzen. Der eine von euch",
+      "start": 1406.32,
+      "duration": 2.88
+    },
+    {
+      "text": "sagt vielleicht: \"Hey, ich will auch",
+      "start": 1408.279,
+      "duration": 2.841
+    },
+    {
+      "text": "irgendwelche Dienste haben.\" Dann ist",
+      "start": 1409.2,
+      "duration": 4.88
+    },
+    {
+      "text": "natürlich jetzt die UN Systeme von Unify",
+      "start": 1411.12,
+      "duration": 4.559
+    },
+    {
+      "text": "nicht so gut geeignet. Alle wenn sagt,",
+      "start": 1414.08,
+      "duration": 3.0
+    },
+    {
+      "text": "pass auf, ich will jetzt wirklich nur",
+      "start": 1415.679,
+      "duration": 3.201
+    },
+    {
+      "text": "Dateien haben, die ich irgendwo ablegen",
+      "start": 1417.08,
+      "duration": 3.719
+    },
+    {
+      "text": "kann, was backupen kann, dann ist",
+      "start": 1418.88,
+      "duration": 4.039
+    },
+    {
+      "text": "natürlich die UNAS auf jeden Fall ein",
+      "start": 1420.799,
+      "duration": 4.281
+    },
+    {
+      "text": "guter Weg. Ähm, was wir noch als Frage",
+      "start": 1422.919,
+      "duration": 4.12
+    },
+    {
+      "text": "hatten, ist es möglich Apple Dateien zu",
+      "start": 1425.08,
+      "duration": 4.0
+    },
+    {
+      "text": "nutzen? Ähm, inwi weit es möglich ist,",
+      "start": 1427.039,
+      "duration": 3.041
+    },
+    {
+      "text": "hatte ich ja gerade schon erwähnt. Ihr",
+      "start": 1429.08,
+      "duration": 3.12
+    },
+    {
+      "text": "könnt dann über die SMB Freigabe das",
+      "start": 1430.08,
+      "duration": 4.079
+    },
+    {
+      "text": "letztendlich in eure Files einbauen, auf",
+      "start": 1432.2,
+      "duration": 3.959
+    },
+    {
+      "text": "dem iPhone oder auch auf dem MacBook.",
+      "start": 1434.159,
+      "duration": 3.76
+    },
+    {
+      "text": "Und das dann entsprechend nutzen oder",
+      "start": 1436.159,
+      "duration": 3.64
+    },
+    {
+      "text": "auch Time Machine Backup könnt ihr",
+      "start": 1437.919,
+      "duration": 3.681
+    },
+    {
+      "text": "konfigurieren. Was jetzt, was ich noch",
+      "start": 1439.799,
+      "duration": 2.841
+    },
+    {
+      "text": "nicht ausprobiert habe, ist, ob man",
+      "start": 1441.6,
+      "duration": 2.64
+    },
+    {
+      "text": "irgendwie auch diese Fotoapp damit",
+      "start": 1442.64,
+      "duration": 3.159
+    },
+    {
+      "text": "verknüpfen könnte, dass man letztendlich",
+      "start": 1444.24,
+      "duration": 3.16
+    },
+    {
+      "text": "da auch seine Fotos drauf packen kann.",
+      "start": 1445.799,
+      "duration": 2.721
+    },
+    {
+      "text": "Also ist auf jeden Fall eine spannende",
+      "start": 1447.4,
+      "duration": 2.6
+    },
+    {
+      "text": "Sache. Stefan hat noch geschrieben, der",
+      "start": 1448.52,
+      "duration": 3.159
+    },
+    {
+      "text": "USB-Anschluss ist auch spannend. Genau,",
+      "start": 1450.0,
+      "duration": 2.84
+    },
+    {
+      "text": "Stefan, haben wir uns ja auch gerade mal",
+      "start": 1451.679,
+      "duration": 2.721
+    },
+    {
+      "text": "angeschaut. Muss ich auch sagen, ist",
+      "start": 1452.84,
+      "duration": 3.52
+    },
+    {
+      "text": "auch cool, dass man da diese Option hat,",
+      "start": 1454.4,
+      "duration": 4.04
+    },
+    {
+      "text": "den USB-Anschluss da nutzen zu können.",
+      "start": 1456.36,
+      "duration": 3.919
+    },
+    {
+      "text": "Das hat auch super gut funktioniert. Und",
+      "start": 1458.44,
+      "duration": 3.8
+    },
+    {
+      "text": "wenn man wirklich mal äh sich vorstellt,",
+      "start": 1460.279,
+      "duration": 4.4
+    },
+    {
+      "text": "wenn man z.B. als Hochzeitsfotograf oder",
+      "start": 1462.24,
+      "duration": 4.679
+    },
+    {
+      "text": "als Videograf unterwegs ist, wo man dann",
+      "start": 1464.679,
+      "duration": 4.921
+    },
+    {
+      "text": "unterwegs seine seine USB seine SSD",
+      "start": 1466.919,
+      "duration": 3.841
+    },
+    {
+      "text": "dabei hat und das alles irgendwie",
+      "start": 1469.6,
+      "duration": 2.88
+    },
+    {
+      "text": "schnell rüber kopiert und dann zu Hause",
+      "start": 1470.76,
+      "duration": 3.0
+    },
+    {
+      "text": "ankommen und sag, pass auf, ich stöpse",
+      "start": 1472.48,
+      "duration": 3.0
+    },
+    {
+      "text": "das direkt an, kopiere das einmal rüber,",
+      "start": 1473.76,
+      "duration": 2.96
+    },
+    {
+      "text": "dann habe ich das wirklich direkt noch",
+      "start": 1475.48,
+      "duration": 2.6
+    },
+    {
+      "text": "mal gesichert. Also das ist auf jeden",
+      "start": 1476.72,
+      "duration": 3.12
+    },
+    {
+      "text": "Fall eine gute Sache und sollte man sich",
+      "start": 1478.08,
+      "duration": 2.92
+    },
+    {
+      "text": "anschauen. Du möchtest weitere",
+      "start": 1479.84,
+      "duration": 3.68
+    },
+    {
+      "text": "Informationen zu UNas 2 oder hast Fragen",
+      "start": 1481.0,
+      "duration": 4.279
+    },
+    {
+      "text": "zu der Unas 2, dann schreib die gerne",
+      "start": 1483.52,
+      "duration": 3.8
+    },
+    {
+      "text": "unter das Video in die Kommentare. Das",
+      "start": 1485.279,
+      "duration": 2.841
+    },
+    {
+      "text": "weit habe ich unten in der",
+      "start": 1487.32,
+      "duration": 1.839
+    },
+    {
+      "text": "Videobeschreibung auch noch mal einen",
+      "start": 1488.12,
+      "duration": 2.559
+    },
+    {
+      "text": "Link eingefügt, wo du noch weitere",
+      "start": 1489.159,
+      "duration": 4.161
+    },
+    {
+      "text": "Informationen bekommst zu der UNAS 2 und",
+      "start": 1490.679,
+      "duration": 3.841
+    },
+    {
+      "text": "dann freue ich mich natürlich da auf",
+      "start": 1493.32,
+      "duration": 2.32
+    },
+    {
+      "text": "eine Regeldiskussion, ein",
+      "start": 1494.52,
+      "duration": 2.8
+    },
+    {
+      "text": "Regenaustausch. Wenn du mehr über das",
+      "start": 1495.64,
+      "duration": 3.639
+    },
+    {
+      "text": "Unify Ekosystem erfahren möchtest, sei",
+      "start": 1497.32,
+      "duration": 4.16
+    },
+    {
+      "text": "es über Gateways, Switche, Kameras oder",
+      "start": 1499.279,
+      "duration": 3.88
+    },
+    {
+      "text": "halt auch hier diese Nass, die ich euch",
+      "start": 1501.48,
+      "duration": 3.079
+    },
+    {
+      "text": "gezeigt habe, dann check auch gerne",
+      "start": 1503.159,
+      "duration": 3.441
+    },
+    {
+      "text": "meine ausführliche Unifi ab. Da sind",
+      "start": 1504.559,
+      "duration": 4.161
+    },
+    {
+      "text": "mittlerweile über 50 Tutorials zum Thema",
+      "start": 1506.6,
+      "duration": 3.959
+    },
+    {
+      "text": "Uniy dabei. Da ist bestimmt auch für",
+      "start": 1508.72,
+      "duration": 3.439
+    },
+    {
+      "text": "dich was dabei. Und auch wie gesagt,",
+      "start": 1510.559,
+      "duration": 3.0
+    },
+    {
+      "text": "wenn du darüber hinaus Fragen hast, das",
+      "start": 1512.159,
+      "duration": 2.681
+    },
+    {
+      "text": "gerne unten in die Kommentare",
+      "start": 1513.559,
+      "duration": 3.0
+    },
+    {
+      "text": "reinschreiben. Des weiteren habe ich",
+      "start": 1514.84,
+      "duration": 3.64
+    },
+    {
+      "text": "jetzt ein neues Ebook Launcht. Für alle",
+      "start": 1516.559,
+      "duration": 4.041
+    },
+    {
+      "text": "von euch, die sagen Netzwerkplanung im",
+      "start": 1518.48,
+      "duration": 3.679
+    },
+    {
+      "text": "Eigenheim, da möchte ich mal",
+      "start": 1520.6,
+      "duration": 2.88
+    },
+    {
+      "text": "durchstarten, da weiß ich nicht, was",
+      "start": 1522.159,
+      "duration": 2.4
+    },
+    {
+      "text": "brauch ich kaufen, wie sieht die",
+      "start": 1523.48,
+      "duration": 2.72
+    },
+    {
+      "text": "Netzwerkplanung aus, was muss ich auch",
+      "start": 1524.559,
+      "duration": 3.12
+    },
+    {
+      "text": "beachten? Da habe ich alle meine",
+      "start": 1526.2,
+      "duration": 3.12
+    },
+    {
+      "text": "Erfahrung mal in einem Buch kompakt",
+      "start": 1527.679,
+      "duration": 3.441
+    },
+    {
+      "text": "zusammengeschrieben. Das Ganze gibt's in",
+      "start": 1529.32,
+      "duration": 3.16
+    },
+    {
+      "text": "einem schönen Ebook. Mit dem",
+      "start": 1531.12,
+      "duration": 3.64
+    },
+    {
+      "text": "Gutscheincode Bonus 10 kriegst du 10 %",
+      "start": 1532.48,
+      "duration": 4.439
+    },
+    {
+      "text": "Rabatt auf den Kaufpreis. Also check das",
+      "start": 1534.76,
+      "duration": 3.68
+    },
+    {
+      "text": "gerne mal ab. Des weiteren habe ich noch",
+      "start": 1536.919,
+      "duration": 3.721
+    },
+    {
+      "text": "ein cooles Wörterbuch völlig kostenlos",
+      "start": 1538.44,
+      "duration": 3.56
+    },
+    {
+      "text": "für dich zum Download zur Verfügung",
+      "start": 1540.64,
+      "duration": 3.12
+    },
+    {
+      "text": "gestellt. Also Links dazu findet ihr",
+      "start": 1542.0,
+      "duration": 3.279
+    },
+    {
+      "text": "unten in der Videobeschreibung. Wenn du",
+      "start": 1543.76,
+      "duration": 3.0
+    },
+    {
+      "text": "einen Blick hinter die Kulissen von",
+      "start": 1545.279,
+      "duration": 3.0
+    },
+    {
+      "text": "diesem Kanal werfen möchtest, dann",
+      "start": 1546.76,
+      "duration": 3.36
+    },
+    {
+      "text": "empfehle ich dir meinen Instagramkanal.",
+      "start": 1548.279,
+      "duration": 2.841
+    },
+    {
+      "text": "Da findest du noch weitere",
+      "start": 1550.12,
+      "duration": 2.24
+    },
+    {
+      "text": "Informationen, was hier als nächstes auf",
+      "start": 1551.12,
+      "duration": 2.76
+    },
+    {
+      "text": "dem Tisch liegt oder auch so Fragen wie",
+      "start": 1552.36,
+      "duration": 2.96
+    },
+    {
+      "text": "ihr es ja gerade gemerkt habt. Die",
+      "start": 1553.88,
+      "duration": 2.56
+    },
+    {
+      "text": "stelle ich davor ab, um die dann",
+      "start": 1555.32,
+      "duration": 2.64
+    },
+    {
+      "text": "entsprechend auch hier in meinen Videos",
+      "start": 1556.44,
+      "duration": 3.04
+    },
+    {
+      "text": "verarbeiten zu können. Also check das",
+      "start": 1557.96,
+      "duration": 2.76
+    },
+    {
+      "text": "gerne mal ab. Den Link zu meinem",
+      "start": 1559.48,
+      "duration": 2.6
+    },
+    {
+      "text": "Instagramkanal findest du unten in der",
+      "start": 1560.72,
+      "duration": 2.839
+    },
+    {
+      "text": "Videobeschreibung. Wenn dir das Video zu",
+      "start": 1562.08,
+      "duration": 3.479
+    },
+    {
+      "text": "Unifire Unas 2 gefallen hat, würde ich",
+      "start": 1563.559,
+      "duration": 3.201
+    },
+    {
+      "text": "mich mega freuen, wenn du einen Daumen",
+      "start": 1565.559,
+      "duration": 2.801
+    },
+    {
+      "text": "hoch gibst, den Kanal abonnierst und",
+      "start": 1566.76,
+      "duration": 3.2
+    },
+    {
+      "text": "natürlich die Glocke läutest, damit du",
+      "start": 1568.36,
+      "duration": 3.039
+    },
+    {
+      "text": "zukünftig benachrichtigt wirst, sobald",
+      "start": 1569.96,
+      "duration": 3.0
+    },
+    {
+      "text": "ich ein neues Video hochlade. Ich",
+      "start": 1571.399,
+      "duration": 2.801
+    },
+    {
+      "text": "bedanke mich bei dir fürs Zuschauen und",
+      "start": 1572.96,
+      "duration": 4.48
+    },
+    {
+      "text": "sage ciao bis zum nächsten Mal.",
+      "start": 1574.2,
+      "duration": 11.959
+    },
+    {
+      "text": "[Musik]",
+      "start": 1577.44,
+      "duration": 10.02
+    },
+    {
+      "text": "โ",
+      "start": 1586.159,
+      "duration": 4.4
+    },
+    {
+      "text": "[Musik]",
+      "start": 1587.46,
+      "duration": 3.099
+    }
+  ]
+}

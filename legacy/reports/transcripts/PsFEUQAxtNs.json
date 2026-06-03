@@ -1,0 +1,3171 @@
+{
+  "video_id": "PsFEUQAxtNs",
+  "title": "Building an outdoor distribution box for network equipment | Step-by-step instructions",
+  "url": "https://www.youtube.com/watch?v=PsFEUQAxtNs",
+  "upload_date": null,
+  "duration": 1056.0,
+  "lang": "de",
+  "is_generated": true,
+  "segments": [
+    {
+      "text": "wie man so eine Verteilerbox im",
+      "start": 0.16,
+      "duration": 3.88
+    },
+    {
+      "text": "Außenbereich installiert und wie man da",
+      "start": 1.959,
+      "duration": 3.721
+    },
+    {
+      "text": "sein Unify Netzback Equipment",
+      "start": 4.04,
+      "duration": 3.12
+    },
+    {
+      "text": "unterbringen kann. Genau das schauen wir",
+      "start": 5.68,
+      "duration": 3.23
+    },
+    {
+      "text": "jetzt an in diesem Video.",
+      "start": 7.16,
+      "duration": 7.349
+    },
+    {
+      "text": "[Musik]",
+      "start": 8.91,
+      "duration": 5.599
+    },
+    {
+      "text": "Hallo und herzlich willkommen zu diesem",
+      "start": 14.679,
+      "duration": 2.561
+    },
+    {
+      "text": "neuen Video. Schön, dass du wieder",
+      "start": 16.0,
+      "duration": 2.92
+    },
+    {
+      "text": "eingeschaltet hast. Wir widmen uns heute",
+      "start": 17.24,
+      "duration": 3.4
+    },
+    {
+      "text": "dem Thema Netzwerkgeräte im",
+      "start": 18.92,
+      "duration": 3.48
+    },
+    {
+      "text": "Außenbereich. Es ist ja so, dass der ein",
+      "start": 20.64,
+      "duration": 3.559
+    },
+    {
+      "text": "oder andere von euch vielleicht Switche",
+      "start": 22.4,
+      "duration": 3.799
+    },
+    {
+      "text": "oder Access Points hat, die er quasi im",
+      "start": 24.199,
+      "duration": 4.24
+    },
+    {
+      "text": "Outdoor Area betreiben will, die aber",
+      "start": 26.199,
+      "duration": 3.441
+    },
+    {
+      "text": "natürlich auch vor Wind und Wetter",
+      "start": 28.439,
+      "duration": 2.76
+    },
+    {
+      "text": "geschützt werden sollen. Deswegen bauen",
+      "start": 29.64,
+      "duration": 3.16
+    },
+    {
+      "text": "wir in diesem Video zusammen einen",
+      "start": 31.199,
+      "duration": 3.721
+    },
+    {
+      "text": "kleinen Verteiler, wo eine Ultra Switch",
+      "start": 32.8,
+      "duration": 3.68
+    },
+    {
+      "text": "reinkommt. Wir machen da noch mal ein",
+      "start": 34.92,
+      "duration": 3.639
+    },
+    {
+      "text": "zwei Steckdosen dran und dann schauen",
+      "start": 36.48,
+      "duration": 3.32
+    },
+    {
+      "text": "wir uns am Ende das Ganze an, wie es",
+      "start": 38.559,
+      "duration": 3.0
+    },
+    {
+      "text": "natürlich aussieht in der Praxis, wie",
+      "start": 39.8,
+      "duration": 3.48
+    },
+    {
+      "text": "man es dann letztendlich installiert am",
+      "start": 41.559,
+      "duration": 3.081
+    },
+    {
+      "text": "Balkon. Hintergrund der ganzen",
+      "start": 43.28,
+      "duration": 3.16
+    },
+    {
+      "text": "Geschichte ist, dass ich auf meinem",
+      "start": 44.64,
+      "duration": 4.239
+    },
+    {
+      "text": "Balkon einen kleinen POE Injector plus",
+      "start": 46.44,
+      "duration": 4.04
+    },
+    {
+      "text": "einen kleinen Accesspoint habe, der",
+      "start": 48.879,
+      "duration": 3.721
+    },
+    {
+      "text": "meine Wallbox mit WLAN versorgt und ich",
+      "start": 50.48,
+      "duration": 4.599
+    },
+    {
+      "text": "quasi eine WLANBrücke zwischen Balkon",
+      "start": 52.6,
+      "duration": 4.4
+    },
+    {
+      "text": "und meiner Wohnung drin habe, sass ich",
+      "start": 55.079,
+      "duration": 3.721
+    },
+    {
+      "text": "auch kein Kabel reinziehen muss. Genau",
+      "start": 57.0,
+      "duration": 2.92
+    },
+    {
+      "text": "und das will ich natürlich jetzt ein",
+      "start": 58.8,
+      "duration": 2.399
+    },
+    {
+      "text": "bisschen erweitern, weil ich vielleicht",
+      "start": 59.92,
+      "duration": 2.76
+    },
+    {
+      "text": "noch weitere Access Points oder auch",
+      "start": 61.199,
+      "duration": 3.0
+    },
+    {
+      "text": "vielleicht meine Kamera zum Testen",
+      "start": 62.68,
+      "duration": 3.04
+    },
+    {
+      "text": "draußen hinhängen will und dann nicht",
+      "start": 64.199,
+      "duration": 3.121
+    },
+    {
+      "text": "noch irgendwie am Ende fünf POE",
+      "start": 65.72,
+      "duration": 3.36
+    },
+    {
+      "text": "Injectors auf dem Balkon liegen haben",
+      "start": 67.32,
+      "duration": 3.119
+    },
+    {
+      "text": "will. Und meine Anforderung war auch",
+      "start": 69.08,
+      "duration": 2.8
+    },
+    {
+      "text": "noch, dass ich auch mal ganz einfach",
+      "start": 70.439,
+      "duration": 3.401
+    },
+    {
+      "text": "auch meine Außensteckdose habe, weil die",
+      "start": 71.88,
+      "duration": 3.48
+    },
+    {
+      "text": "beiden Außensteckdosen, die es gibt,",
+      "start": 73.84,
+      "duration": 3.2
+    },
+    {
+      "text": "sind natürlich durch diverse",
+      "start": 75.36,
+      "duration": 3.2
+    },
+    {
+      "text": "Batteriespeicher und auch natürlich",
+      "start": 77.04,
+      "duration": 3.28
+    },
+    {
+      "text": "durch diesen Switch dann entsprechend",
+      "start": 78.56,
+      "duration": 3.08
+    },
+    {
+      "text": "belegt. Und ich würde sagen, wir legen",
+      "start": 80.32,
+      "duration": 2.759
+    },
+    {
+      "text": "los. Hier vor mir auf dem Tisch seht ihr",
+      "start": 81.64,
+      "duration": 2.68
+    },
+    {
+      "text": "jetzt die Komponenten, die ich mal",
+      "start": 83.079,
+      "duration": 2.921
+    },
+    {
+      "text": "gekauft habe, um hoffentlich dann auch",
+      "start": 84.32,
+      "duration": 3.52
+    },
+    {
+      "text": "diesen Verteiler vernünftig bauen zu",
+      "start": 86.0,
+      "duration": 3.24
+    },
+    {
+      "text": "können und hoffe, dass das alles so",
+      "start": 87.84,
+      "duration": 2.36
+    },
+    {
+      "text": "funktioniert, wie ich mir das",
+      "start": 89.24,
+      "duration": 2.239
+    },
+    {
+      "text": "vorgestellt habe. Schauen wir uns",
+      "start": 90.2,
+      "duration": 2.44
+    },
+    {
+      "text": "erstmal zunächst an, was haben wir hier",
+      "start": 91.479,
+      "duration": 2.841
+    },
+    {
+      "text": "für Komponenten? Ähm grundsätzlich ist",
+      "start": 92.64,
+      "duration": 2.799
+    },
+    {
+      "text": "so eigentlich, dass der der",
+      "start": 94.32,
+      "duration": 2.839
+    },
+    {
+      "text": "Hauptaugenmerk ist, dass ich diesen",
+      "start": 95.439,
+      "duration": 4.04
+    },
+    {
+      "text": "Switch hier, den Unify Ultra Switch",
+      "start": 97.159,
+      "duration": 3.681
+    },
+    {
+      "text": "letztendlich in diesen Verteiler",
+      "start": 99.479,
+      "duration": 3.041
+    },
+    {
+      "text": "reingebaut kriege. Äh und da",
+      "start": 100.84,
+      "duration": 2.919
+    },
+    {
+      "text": "letztendlich alles rauskriege, weil",
+      "start": 102.52,
+      "duration": 2.599
+    },
+    {
+      "text": "aktuell ist es so, dass ich wie gesagt",
+      "start": 103.759,
+      "duration": 3.481
+    },
+    {
+      "text": "auf meinem Balkon aktuell nur ein Poe",
+      "start": 105.119,
+      "duration": 3.64
+    },
+    {
+      "text": "Injector habe und das irgendwie nicht",
+      "start": 107.24,
+      "duration": 3.0
+    },
+    {
+      "text": "ganz so geil ist. So, was haben wir noch",
+      "start": 108.759,
+      "duration": 3.4
+    },
+    {
+      "text": "für Komponenten? Neben dem Switch haben",
+      "start": 110.24,
+      "duration": 3.32
+    },
+    {
+      "text": "wir hier auch noch ein Netzteil. Das ist",
+      "start": 112.159,
+      "duration": 3.92
+    },
+    {
+      "text": "übrigens das 210 Watt Netzteil. Das",
+      "start": 113.56,
+      "duration": 4.159
+    },
+    {
+      "text": "heißt, damit könnt ihr wirklich äh",
+      "start": 116.079,
+      "duration": 3.241
+    },
+    {
+      "text": "Vollgas geben, wenn ihr das an Switch",
+      "start": 117.719,
+      "duration": 3.0
+    },
+    {
+      "text": "anschließt. Äh da ist auch ganz wichtig",
+      "start": 119.32,
+      "duration": 3.079
+    },
+    {
+      "text": "zu wissen, dass dieser äh quasi dieses",
+      "start": 120.719,
+      "duration": 3.68
+    },
+    {
+      "text": "Netzteil auch ein extra Stecker dafür",
+      "start": 122.399,
+      "duration": 3.08
+    },
+    {
+      "text": "hat. Also ist jetzt nicht ein",
+      "start": 124.399,
+      "duration": 2.841
+    },
+    {
+      "text": "klassisches Poe Kabel, was hinten oder",
+      "start": 125.479,
+      "duration": 3.041
+    },
+    {
+      "text": "ein klassisches Netzwerkkabel, was da",
+      "start": 127.24,
+      "duration": 2.6
+    },
+    {
+      "text": "reinkommt. Äh den könnt ihr einfach auf",
+      "start": 128.52,
+      "duration": 2.84
+    },
+    {
+      "text": "der Rückseite dann anschließen. Das",
+      "start": 129.84,
+      "duration": 3.16
+    },
+    {
+      "text": "coole ist, ihr könnt dann im Switch auch",
+      "start": 131.36,
+      "duration": 3.56
+    },
+    {
+      "text": "sagen, okay, ich habe jetzt hier ein 210",
+      "start": 133.0,
+      "duration": 3.56
+    },
+    {
+      "text": "Watt Netzteil angeschlossen, damit",
+      "start": 134.92,
+      "duration": 3.599
+    },
+    {
+      "text": "entsprechend das POE Budget dann auch",
+      "start": 136.56,
+      "duration": 2.88
+    },
+    {
+      "text": "passt. Wir haben ja hier auf der",
+      "start": 138.519,
+      "duration": 3.44
+    },
+    {
+      "text": "Vorderseite sieben x POE Plus, die ich",
+      "start": 139.44,
+      "duration": 4.36
+    },
+    {
+      "text": "rausgeben kann, bzw. auf der Rückseite",
+      "start": 141.959,
+      "duration": 4.681
+    },
+    {
+      "text": "könnte ich den auch als POE Plus nutzen.",
+      "start": 143.8,
+      "duration": 4.439
+    },
+    {
+      "text": "Genau, das ist das. Dann kommen wir so",
+      "start": 146.64,
+      "duration": 2.64
+    },
+    {
+      "text": "ein bisschen zum Material. Wir haben",
+      "start": 148.239,
+      "duration": 2.121
+    },
+    {
+      "text": "erstmal hier hinten diesen großen",
+      "start": 149.28,
+      "duration": 2.72
+    },
+    {
+      "text": "Schrank. Das ist quasi so ein ganz",
+      "start": 150.36,
+      "duration": 5.28
+    },
+    {
+      "text": "klassischer Verteilerschrank aus ja aus",
+      "start": 152.0,
+      "duration": 5.16
+    },
+    {
+      "text": "aus Plastik. Den schauen wir uns gleich",
+      "start": 155.64,
+      "duration": 2.44
+    },
+    {
+      "text": "noch mal ein bisschen näher im Detail",
+      "start": 157.16,
+      "duration": 3.28
+    },
+    {
+      "text": "an. Dann haben wir hier noch so Ösen",
+      "start": 158.08,
+      "duration": 4.84
+    },
+    {
+      "text": "oder so so kleine Nupsis, die ich quasi",
+      "start": 160.44,
+      "duration": 4.04
+    },
+    {
+      "text": "an ranschrauben kann, oben letztendlich",
+      "start": 162.92,
+      "duration": 3.12
+    },
+    {
+      "text": "die Leitung, die da reingehen, so ein",
+      "start": 164.48,
+      "duration": 2.96
+    },
+    {
+      "text": "bisschen vor Wind und Wetter zu",
+      "start": 166.04,
+      "duration": 2.6
+    },
+    {
+      "text": "schützen, damit das Ganze auch",
+      "start": 167.44,
+      "duration": 2.68
+    },
+    {
+      "text": "entsprechend passt. Dann haben wir hier",
+      "start": 168.64,
+      "duration": 2.84
+    },
+    {
+      "text": "noch ein bisschen Netzwerkkabel, noch",
+      "start": 170.12,
+      "duration": 2.839
+    },
+    {
+      "text": "eine Steckdose, die ich da reinbauen",
+      "start": 171.48,
+      "duration": 3.08
+    },
+    {
+      "text": "will. Hier noch so ein paar Winkel. Also",
+      "start": 172.959,
+      "duration": 3.081
+    },
+    {
+      "text": "sind alles so ganz kleine Sachen, die",
+      "start": 174.56,
+      "duration": 3.16
+    },
+    {
+      "text": "man sich irgendwie auch holen kann. Alle",
+      "start": 176.04,
+      "duration": 3.32
+    },
+    {
+      "text": "Links zu allen Produkten, die ich euch",
+      "start": 177.72,
+      "duration": 2.76
+    },
+    {
+      "text": "auch zeige, die findet ihr auch in der",
+      "start": 179.36,
+      "duration": 2.28
+    },
+    {
+      "text": "Videobeschreibung, falls ihr das Ganze",
+      "start": 180.48,
+      "duration": 2.479
+    },
+    {
+      "text": "halt nachbauen wollt. Und ich würde",
+      "start": 181.64,
+      "duration": 2.319
+    },
+    {
+      "text": "sagen, wir schauen uns jetzt mal den",
+      "start": 182.959,
+      "duration": 2.441
+    },
+    {
+      "text": "Verteiler ein bisschen näher im Detail",
+      "start": 183.959,
+      "duration": 2.881
+    },
+    {
+      "text": "an und gucken mal, welche Möglichkeiten",
+      "start": 185.4,
+      "duration": 2.479
+    },
+    {
+      "text": "ich habe. Schauen wir uns jetzt mal den",
+      "start": 186.84,
+      "duration": 2.399
+    },
+    {
+      "text": "Verteilerkasten so bisschen näher im",
+      "start": 187.879,
+      "duration": 3.041
+    },
+    {
+      "text": "Detail an. Hier seht ihr, das Ding ist",
+      "start": 189.239,
+      "duration": 3.64
+    },
+    {
+      "text": "aus, ich sag mal, so ein Plastik. Ist",
+      "start": 190.92,
+      "duration": 3.319
+    },
+    {
+      "text": "auf jeden Fall sehr kompakt und",
+      "start": 192.879,
+      "duration": 2.64
+    },
+    {
+      "text": "handlich. Wenn ich jetzt einmal kurz mit",
+      "start": 194.239,
+      "duration": 3.321
+    },
+    {
+      "text": "dem Zollstock nachmesse, haben wir hier",
+      "start": 195.519,
+      "duration": 5.881
+    },
+    {
+      "text": "eine Breite von knappen 26. Tiefe haben",
+      "start": 197.56,
+      "duration": 6.12
+    },
+    {
+      "text": "wir hier knappe 15 und Höhe ist jetzt in",
+      "start": 201.4,
+      "duration": 4.64
+    },
+    {
+      "text": "dem Fall 35. Ähm, das Gute ist bei",
+      "start": 203.68,
+      "duration": 3.96
+    },
+    {
+      "text": "diesem Amazon Artikel ist es so, dass",
+      "start": 206.04,
+      "duration": 3.559
+    },
+    {
+      "text": "ihr selber auswählen könnt, welche",
+      "start": 207.64,
+      "duration": 3.08
+    },
+    {
+      "text": "welche Größe ihr haben wollt. Ich habe",
+      "start": 209.599,
+      "duration": 1.961
+    },
+    {
+      "text": "es jetzt bei mir extra ein bisschen",
+      "start": 210.72,
+      "duration": 2.599
+    },
+    {
+      "text": "kleiner gewählt, weil ich an meinem äh",
+      "start": 211.56,
+      "duration": 2.92
+    },
+    {
+      "text": "Ort, wo ich es installiere, nicht ganz",
+      "start": 213.319,
+      "duration": 3.0
+    },
+    {
+      "text": "so viel Platz habe. Deswegen könnt ihr",
+      "start": 214.48,
+      "duration": 3.839
+    },
+    {
+      "text": "da auch gut gucken, was es da für",
+      "start": 216.319,
+      "duration": 3.56
+    },
+    {
+      "text": "Optionen gibt. Und was ich bei diesem",
+      "start": 218.319,
+      "duration": 2.961
+    },
+    {
+      "text": "Artikel sehr, sehr gut finde, da ist",
+      "start": 219.879,
+      "duration": 2.761
+    },
+    {
+      "text": "auch eine technische Zeichnung dabei.",
+      "start": 221.28,
+      "duration": 2.56
+    },
+    {
+      "text": "Das heißt, ihr habt alle Maße,",
+      "start": 222.64,
+      "duration": 3.0
+    },
+    {
+      "text": "Innenmaße, Außenmaße, sass auch ganz",
+      "start": 223.84,
+      "duration": 3.44
+    },
+    {
+      "text": "genau wisst, okay, was brauchen wir da?",
+      "start": 225.64,
+      "duration": 2.84
+    },
+    {
+      "text": "Wenn wir uns das Ganze mal von der",
+      "start": 227.28,
+      "duration": 3.159
+    },
+    {
+      "text": "Rückseite anschauen, ähm, sehen wir hier",
+      "start": 228.48,
+      "duration": 3.599
+    },
+    {
+      "text": "habe ich hier die Möglichkeit mit diesen",
+      "start": 230.439,
+      "duration": 3.921
+    },
+    {
+      "text": "mitgelieferten Plättchen sozusagen, die",
+      "start": 232.079,
+      "duration": 4.321
+    },
+    {
+      "text": "hier entsprechend festzuschrauben. Äh",
+      "start": 234.36,
+      "duration": 3.76
+    },
+    {
+      "text": "und dann kann ich den so ganz easy an",
+      "start": 236.4,
+      "duration": 3.88
+    },
+    {
+      "text": "jeder Wand oder an jeder Möglichkeit",
+      "start": 238.12,
+      "duration": 3.92
+    },
+    {
+      "text": "entsprechend installieren. Das ist",
+      "start": 240.28,
+      "duration": 3.64
+    },
+    {
+      "text": "überhaupt kein Problem. Und wir schauen",
+      "start": 242.04,
+      "duration": 3.32
+    },
+    {
+      "text": "uns das Ganze jetzt mal von innen an.",
+      "start": 243.92,
+      "duration": 2.319
+    },
+    {
+      "text": "Gibt's so einen passenden",
+      "start": 245.36,
+      "duration": 2.32
+    },
+    {
+      "text": "Schaltschränschüssel. Das ist ja dieser",
+      "start": 246.239,
+      "duration": 2.761
+    },
+    {
+      "text": "Standardschlüssel, den ihr vielleicht",
+      "start": 247.68,
+      "duration": 2.72
+    },
+    {
+      "text": "alle kennt. Und dann machen wir das",
+      "start": 249.0,
+      "duration": 3.4
+    },
+    {
+      "text": "Ganze mal auf und dann haben wir so wie",
+      "start": 250.4,
+      "duration": 3.08
+    },
+    {
+      "text": "man es halt vielleicht auch wie es auch",
+      "start": 252.4,
+      "duration": 2.08
+    },
+    {
+      "text": "vielleicht der ein oder andere kennt,",
+      "start": 253.48,
+      "duration": 2.44
+    },
+    {
+      "text": "dass wir hier so ein Blech drin haben.",
+      "start": 254.48,
+      "duration": 2.599
+    },
+    {
+      "text": "Und auf diesem Blech kann ich",
+      "start": 255.92,
+      "duration": 2.879
+    },
+    {
+      "text": "letztendlich alles äh installieren,",
+      "start": 257.079,
+      "duration": 3.321
+    },
+    {
+      "text": "alles festschrauben. Dann habe ich hier",
+      "start": 258.799,
+      "duration": 3.12
+    },
+    {
+      "text": "vier Löcher, wo ich dann letztendlich",
+      "start": 260.4,
+      "duration": 2.48
+    },
+    {
+      "text": "das am Ende einfach nur noch",
+      "start": 261.919,
+      "duration": 2.481
+    },
+    {
+      "text": "reinschraube und festmache. Das heißt,",
+      "start": 262.88,
+      "duration": 3.0
+    },
+    {
+      "text": "ich brauche nicht im Schrank irgendwie",
+      "start": 264.4,
+      "duration": 3.079
+    },
+    {
+      "text": "immer rumfummeln und habe da kommen da",
+      "start": 265.88,
+      "duration": 3.0
+    },
+    {
+      "text": "nicht dran, sondern kann mir das sauber",
+      "start": 267.479,
+      "duration": 2.961
+    },
+    {
+      "text": "hier aufs Brett drauf zeichnen oder auf",
+      "start": 268.88,
+      "duration": 3.4
+    },
+    {
+      "text": "diese, ich sag mal, auf diesen Aluprofil",
+      "start": 270.44,
+      "duration": 3.52
+    },
+    {
+      "text": "und das dann letztendlich festschrauben",
+      "start": 272.28,
+      "duration": 3.24
+    },
+    {
+      "text": "und das dann alles danach wunderbar",
+      "start": 273.96,
+      "duration": 2.92
+    },
+    {
+      "text": "reinschrauben. Wir sehen hier in der",
+      "start": 275.52,
+      "duration": 2.6
+    },
+    {
+      "text": "Innentür haben wir noch so eine kleine",
+      "start": 276.88,
+      "duration": 3.159
+    },
+    {
+      "text": "Gummidichtung, damit das Ganze natürlich",
+      "start": 278.12,
+      "duration": 4.2
+    },
+    {
+      "text": "auch wetterfest ist. Wirkt auf mich auf",
+      "start": 280.039,
+      "duration": 3.921
+    },
+    {
+      "text": "jeden Fall sehr gut. Man muss aber dazu",
+      "start": 282.32,
+      "duration": 3.8
+    },
+    {
+      "text": "sagen, die Qualität ist in Ordnung, aber",
+      "start": 283.96,
+      "duration": 3.48
+    },
+    {
+      "text": "natürlich nicht überrat. Man hat sehr",
+      "start": 286.12,
+      "duration": 2.68
+    },
+    {
+      "text": "oft hier irgendwelche irgendwelche",
+      "start": 287.44,
+      "duration": 3.0
+    },
+    {
+      "text": "Sachen, die hier noch drin sind, also",
+      "start": 288.8,
+      "duration": 3.52
+    },
+    {
+      "text": "irgendwelche Nasen oder irgendwas ist",
+      "start": 290.44,
+      "duration": 3.64
+    },
+    {
+      "text": "nicht richtig entgratet. Das ist jetzt",
+      "start": 292.32,
+      "duration": 4.319
+    },
+    {
+      "text": "nicht keine hohe Qualität, aber am Ende",
+      "start": 294.08,
+      "duration": 3.92
+    },
+    {
+      "text": "des Tages muss man sagen, wofür braucht",
+      "start": 296.639,
+      "duration": 2.921
+    },
+    {
+      "text": "man das? Wenn der draußen hängen soll",
+      "start": 298.0,
+      "duration": 3.0
+    },
+    {
+      "text": "und man den einmal installiert und",
+      "start": 299.56,
+      "duration": 3.28
+    },
+    {
+      "text": "einmal das macht, dann reicht das meiner",
+      "start": 301.0,
+      "duration": 3.12
+    },
+    {
+      "text": "Meinung noch auch vollkommen aus. Hier",
+      "start": 302.84,
+      "duration": 3.28
+    },
+    {
+      "text": "seht ihr jetzt mal die Grundplatte, die",
+      "start": 304.12,
+      "duration": 3.56
+    },
+    {
+      "text": "wir jetzt quasi bestücken werden, wo",
+      "start": 306.12,
+      "duration": 2.84
+    },
+    {
+      "text": "dann letztendlich alles drauf kommt. Ihr",
+      "start": 307.68,
+      "duration": 2.64
+    },
+    {
+      "text": "könnt das natürlich auch ganz anders",
+      "start": 308.96,
+      "duration": 2.28
+    },
+    {
+      "text": "machen. Das coole ist bei diesen",
+      "start": 310.32,
+      "duration": 2.319
+    },
+    {
+      "text": "Verteilerschränken der, ich sag mal,",
+      "start": 311.24,
+      "duration": 3.239
+    },
+    {
+      "text": "Kreativität ist keine Grenzen gesetzt.",
+      "start": 312.639,
+      "duration": 3.081
+    },
+    {
+      "text": "Es gibt natürlich auch die Möglichkeit",
+      "start": 314.479,
+      "duration": 3.201
+    },
+    {
+      "text": "z.B. hier Hutschienen zu kaufen, die man",
+      "start": 315.72,
+      "duration": 3.16
+    },
+    {
+      "text": "wo man dann jetzt an die Sachen drauf",
+      "start": 317.68,
+      "duration": 2.56
+    },
+    {
+      "text": "machen kann. Das hängt aber immer von",
+      "start": 318.88,
+      "duration": 3.08
+    },
+    {
+      "text": "eurem Anwendungsfall ab. Ich wie gesagt",
+      "start": 320.24,
+      "duration": 3.36
+    },
+    {
+      "text": "will einfach meinen Switch da reinbauen",
+      "start": 321.96,
+      "duration": 2.76
+    },
+    {
+      "text": "und das ein bisschen vernünftig",
+      "start": 323.6,
+      "duration": 2.599
+    },
+    {
+      "text": "verkabeln. Damit ihr ungefähr wisst, wie",
+      "start": 324.72,
+      "duration": 2.8
+    },
+    {
+      "text": "groß diese Platte jetzt ist, halte ich",
+      "start": 326.199,
+      "duration": 2.481
+    },
+    {
+      "text": "ein Zollstock dran. Wir haben hier",
+      "start": 327.52,
+      "duration": 3.679
+    },
+    {
+      "text": "knappe 30 cm in der Länge und in der",
+      "start": 328.68,
+      "duration": 5.239
+    },
+    {
+      "text": "Breite haben wir knappe 20 cm. Ähm und",
+      "start": 331.199,
+      "duration": 4.361
+    },
+    {
+      "text": "dann könnt ihr natürlich gucken, wie das",
+      "start": 333.919,
+      "duration": 3.441
+    },
+    {
+      "text": "Ganze passt. Auch noch ein wichtiger",
+      "start": 335.56,
+      "duration": 3.759
+    },
+    {
+      "text": "Hinweis, ähm immer auch bevor er den",
+      "start": 337.36,
+      "duration": 3.679
+    },
+    {
+      "text": "Verteilerschrank installiert, guckt in",
+      "start": 339.319,
+      "duration": 3.32
+    },
+    {
+      "text": "welche Richtung geht die Tür auf, wo",
+      "start": 341.039,
+      "duration": 3.241
+    },
+    {
+      "text": "passt es am besten. Bei mir war es",
+      "start": 342.639,
+      "duration": 3.081
+    },
+    {
+      "text": "nämlich so, dadurch, dass ich quasi die",
+      "start": 344.28,
+      "duration": 2.919
+    },
+    {
+      "text": "Tür nach rechts aufmachen musste, muss",
+      "start": 345.72,
+      "duration": 2.52
+    },
+    {
+      "text": "ich den Verteilerschrank einmal",
+      "start": 347.199,
+      "duration": 2.601
+    },
+    {
+      "text": "umdrehen. Äh, das müsst ihr natürlich",
+      "start": 348.24,
+      "duration": 3.239
+    },
+    {
+      "text": "auch immer vorher bedenken, bevor er so",
+      "start": 349.8,
+      "duration": 3.16
+    },
+    {
+      "text": "ein Schrank aufhängt. So, jetzt haben",
+      "start": 351.479,
+      "duration": 2.801
+    },
+    {
+      "text": "wir hier die Grundplatte und ich würde",
+      "start": 352.96,
+      "duration": 2.6
+    },
+    {
+      "text": "sagen, wir legen da so ein paar Sachen",
+      "start": 354.28,
+      "duration": 2.6
+    },
+    {
+      "text": "drauf, die ich jetzt quasi platziert",
+      "start": 355.56,
+      "duration": 2.68
+    },
+    {
+      "text": "haben will. Zum einen natürlich den",
+      "start": 356.88,
+      "duration": 2.759
+    },
+    {
+      "text": "Switch. Das coole bei diesem Switch ist,",
+      "start": 358.24,
+      "duration": 2.2
+    },
+    {
+      "text": "wir brauchen eigentlich gar nicht viel",
+      "start": 359.639,
+      "duration": 2.201
+    },
+    {
+      "text": "machen, weil der ist magnetisch. Das",
+      "start": 360.44,
+      "duration": 2.92
+    },
+    {
+      "text": "heißt, ich kann den hier wunderbar drauf",
+      "start": 361.84,
+      "duration": 3.16
+    },
+    {
+      "text": "machen und er hält. Das ist überhaupt",
+      "start": 363.36,
+      "duration": 3.16
+    },
+    {
+      "text": "kein Problem. Äh, das wäre die erste",
+      "start": 365.0,
+      "duration": 3.56
+    },
+    {
+      "text": "Variante. Und die zweite Geschichte, die",
+      "start": 366.52,
+      "duration": 3.119
+    },
+    {
+      "text": "wir da natürlich drauf platzieren",
+      "start": 368.56,
+      "duration": 3.079
+    },
+    {
+      "text": "müssen, ist hier dieses Netzteil. Ich",
+      "start": 369.639,
+      "duration": 3.28
+    },
+    {
+      "text": "würde es auch nicht so drauf machen,",
+      "start": 371.639,
+      "duration": 2.481
+    },
+    {
+      "text": "weil dann liegt's ja quasi direkt auf.",
+      "start": 372.919,
+      "duration": 2.4
+    },
+    {
+      "text": "Ich würde es lieber so machen, weil in",
+      "start": 374.12,
+      "duration": 2.199
+    },
+    {
+      "text": "die Tiefe haben wir ein bisschen mehr",
+      "start": 375.319,
+      "duration": 2.561
+    },
+    {
+      "text": "Platz und da haben wir quasi hier unsere",
+      "start": 376.319,
+      "duration": 3.32
+    },
+    {
+      "text": "zwei Winkel, die man nehmen könnte und",
+      "start": 377.88,
+      "duration": 3.039
+    },
+    {
+      "text": "die mache ich quasi dann hier einfach so",
+      "start": 379.639,
+      "duration": 2.921
+    },
+    {
+      "text": "ein bisschen äh würde ich sie quasi so",
+      "start": 380.919,
+      "duration": 3.481
+    },
+    {
+      "text": "festmachen, dass das so ein bisschen da",
+      "start": 382.56,
+      "duration": 3.039
+    },
+    {
+      "text": "dran ist und dann eventuell noch mit",
+      "start": 384.4,
+      "duration": 2.639
+    },
+    {
+      "text": "Kabelbinder ein bisschen fixieren, dann",
+      "start": 385.599,
+      "duration": 2.72
+    },
+    {
+      "text": "reicht das Ganze auch und dann kann ich",
+      "start": 387.039,
+      "duration": 2.481
+    },
+    {
+      "text": "quasi das Kabel hier hinten schön",
+      "start": 388.319,
+      "duration": 2.681
+    },
+    {
+      "text": "rumführen. Äh genau hier oben kommen",
+      "start": 389.52,
+      "duration": 3.0
+    },
+    {
+      "text": "dann noch zwei Steckdosen drauf, sodass",
+      "start": 391.0,
+      "duration": 3.28
+    },
+    {
+      "text": "ich natürlich dann auch den",
+      "start": 392.52,
+      "duration": 3.6
+    },
+    {
+      "text": "das Netzteil mit Strom versorgen kann",
+      "start": 394.28,
+      "duration": 3.88
+    },
+    {
+      "text": "und no so eine kleine Verteilerdose, um",
+      "start": 396.12,
+      "duration": 3.0
+    },
+    {
+      "text": "das Ganze natürlich ein bisschen zu",
+      "start": 398.16,
+      "duration": 2.8
+    },
+    {
+      "text": "verteilen und dann ist das quasi schon",
+      "start": 399.12,
+      "duration": 3.44
+    },
+    {
+      "text": "so fertig. Ihr könnt natürlich das Ganze",
+      "start": 400.96,
+      "duration": 3.56
+    },
+    {
+      "text": "auch voruch einmal aufzeichnen, um das",
+      "start": 402.56,
+      "duration": 4.0
+    },
+    {
+      "text": "Ganze dann irgendwie auch zu platzieren.",
+      "start": 404.52,
+      "duration": 3.48
+    },
+    {
+      "text": "Man muss ein bisschen rumpzeln, aber am",
+      "start": 406.56,
+      "duration": 2.72
+    },
+    {
+      "text": "Ende des Tages muss ich sagen, geht das",
+      "start": 408.0,
+      "duration": 2.28
+    },
+    {
+      "text": "eigentlich recht zügig und recht",
+      "start": 409.28,
+      "duration": 4.0
+    },
+    {
+      "text": "schnell.",
+      "start": 410.28,
+      "duration": 3.0
+    },
+    {
+      "text": "So, liebe Leute, die Steckdosen sind",
+      "start": 435.44,
+      "duration": 3.599
+    },
+    {
+      "text": "hier drauf jetzt entsprechend montiert.",
+      "start": 436.8,
+      "duration": 4.0
+    },
+    {
+      "text": "Ich habe es so gemacht, dass ich die",
+      "start": 439.039,
+      "duration": 3.201
+    },
+    {
+      "text": "Klappen nach rechts und nach oben und",
+      "start": 440.8,
+      "duration": 2.839
+    },
+    {
+      "text": "nach unten gemacht habe. Das zeige ich",
+      "start": 442.24,
+      "duration": 2.88
+    },
+    {
+      "text": "euch später, warum ich das so gemacht",
+      "start": 443.639,
+      "duration": 3.321
+    },
+    {
+      "text": "habe. Ähm, was ich noch empfehlen kann,",
+      "start": 445.12,
+      "duration": 4.0
+    },
+    {
+      "text": "wenn ihr hier z.B. Schrauben braucht, um",
+      "start": 446.96,
+      "duration": 4.04
+    },
+    {
+      "text": "da reinzuschrauben direkt ins Blech,",
+      "start": 449.12,
+      "duration": 4.359
+    },
+    {
+      "text": "kann ich euch hier diese entsprechenden",
+      "start": 451.0,
+      "duration": 4.919
+    },
+    {
+      "text": "Stahlschrauben empfehlen. Die sind quasi",
+      "start": 453.479,
+      "duration": 3.72
+    },
+    {
+      "text": "äh da braucht man quasi auch nicht",
+      "start": 455.919,
+      "duration": 2.68
+    },
+    {
+      "text": "vorbohren, sondern die bohrt man direkt",
+      "start": 457.199,
+      "duration": 4.0
+    },
+    {
+      "text": "rein. Sind Edelstahlschrauben für",
+      "start": 458.599,
+      "duration": 5.081
+    },
+    {
+      "text": "Stahlbleche und wenn man auch z.B.",
+      "start": 461.199,
+      "duration": 3.84
+    },
+    {
+      "text": "draußen PV oder sowas macht, kann ich",
+      "start": 463.68,
+      "duration": 2.4
+    },
+    {
+      "text": "die auf jeden Fall empfehlen. Ist hier",
+      "start": 465.039,
+      "duration": 1.961
+    },
+    {
+      "text": "so ein komplettes Set mit",
+      "start": 466.08,
+      "duration": 2.679
+    },
+    {
+      "text": "unterschiedlichen Längen. Äh und auch",
+      "start": 467.0,
+      "duration": 3.4
+    },
+    {
+      "text": "teilweise sind auch so Mutter",
+      "start": 468.759,
+      "duration": 2.961
+    },
+    {
+      "text": "Unterlichtscheiben mit dabei. Könnt euch",
+      "start": 470.4,
+      "duration": 2.359
+    },
+    {
+      "text": "auf jeden Fall mal anschauen. Den Link",
+      "start": 471.72,
+      "duration": 2.28
+    },
+    {
+      "text": "natürlich unten in der",
+      "start": 472.759,
+      "duration": 3.0
+    },
+    {
+      "text": "Videobeschreibung. Als nächstes kommt",
+      "start": 474.0,
+      "duration": 3.12
+    },
+    {
+      "text": "hier das Netzteil. Das würde ich hier",
+      "start": 475.759,
+      "duration": 2.601
+    },
+    {
+      "text": "einfach so drauf kleben. Ich kann euch",
+      "start": 477.12,
+      "duration": 3.4
+    },
+    {
+      "text": "da auch hier dieses Outdoor Teser Band",
+      "start": 478.36,
+      "duration": 2.799
+    },
+    {
+      "text": "hier empfehlen. Das ist ein",
+      "start": 480.52,
+      "duration": 2.119
+    },
+    {
+      "text": "doppelseitiges Klebeband. Das habe ich",
+      "start": 481.159,
+      "duration": 3.0
+    },
+    {
+      "text": "schon super oft verwendet. Ist outdoor",
+      "start": 482.639,
+      "duration": 3.641
+    },
+    {
+      "text": "fähig, sehr strapazierfähig und das Gute",
+      "start": 484.159,
+      "duration": 4.281
+    },
+    {
+      "text": "darin ist, ist quasi rückstand frei ab",
+      "start": 486.28,
+      "duration": 4.12
+    },
+    {
+      "text": "äh abziehbar. Das können wir hier",
+      "start": 488.44,
+      "duration": 3.319
+    },
+    {
+      "text": "einfach jetzt entsprechend auf die",
+      "start": 490.4,
+      "duration": 3.359
+    },
+    {
+      "text": "beiden äh Halterungen einmal drauf",
+      "start": 491.759,
+      "duration": 3.521
+    },
+    {
+      "text": "kleben und dann haben wir das hier",
+      "start": 493.759,
+      "duration": 3.44
+    },
+    {
+      "text": "einfach ganz easy dran. Dann müssen wir",
+      "start": 495.28,
+      "duration": 3.199
+    },
+    {
+      "text": "gleich mal gucken, wie wir das mit der",
+      "start": 497.199,
+      "duration": 3.12
+    },
+    {
+      "text": "Kabelführung machen. Das passt aber",
+      "start": 498.479,
+      "duration": 3.801
+    },
+    {
+      "text": "wirklich exakt. Äh, wenn ich das jetzt",
+      "start": 500.319,
+      "duration": 3.921
+    },
+    {
+      "text": "einfach mal auf beiden Seiten drauf",
+      "start": 502.28,
+      "duration": 3.8
+    },
+    {
+      "text": "klebe, so, dann kann man das ganz",
+      "start": 504.24,
+      "duration": 3.919
+    },
+    {
+      "text": "einfach abziehen. Also wirklich ganz",
+      "start": 506.08,
+      "duration": 3.64
+    },
+    {
+      "text": "easy und einfach zu installieren. So",
+      "start": 508.159,
+      "duration": 2.841
+    },
+    {
+      "text": "sieht jetzt das Entergebnis aus. Ich",
+      "start": 509.72,
+      "duration": 2.4
+    },
+    {
+      "text": "finde, das ist hier auf jeden Fall sehr",
+      "start": 511.0,
+      "duration": 2.56
+    },
+    {
+      "text": "gut gelungen. Hier einfach quasi das",
+      "start": 512.12,
+      "duration": 3.839
+    },
+    {
+      "text": "Kabel zu hinter gedrückt, dass es quasi",
+      "start": 513.56,
+      "duration": 4.24
+    },
+    {
+      "text": "da nichts passieren kann, dass es alles",
+      "start": 515.959,
+      "duration": 3.601
+    },
+    {
+      "text": "schön sauber verdratet ist. Wie gesagt,",
+      "start": 517.8,
+      "duration": 2.96
+    },
+    {
+      "text": "das hier das Kabel hier hinten, das ist",
+      "start": 519.56,
+      "duration": 2.32
+    },
+    {
+      "text": "nicht so schlimm, weil das ja quasi,",
+      "start": 520.76,
+      "duration": 2.399
+    },
+    {
+      "text": "weil der Schrank hier noch ein Stückchen",
+      "start": 521.88,
+      "duration": 2.959
+    },
+    {
+      "text": "weitergeht. Das coole ist auch da auf",
+      "start": 523.159,
+      "duration": 2.641
+    },
+    {
+      "text": "der Rückseite habe ich es jetzt so",
+      "start": 524.839,
+      "duration": 2.961
+    },
+    {
+      "text": "gemacht, dass man quasi hier das oben",
+      "start": 525.8,
+      "duration": 3.96
+    },
+    {
+      "text": "einfach drüber einstecken kann. Sass das",
+      "start": 527.8,
+      "duration": 3.8
+    },
+    {
+      "text": "Kaltgerätekabel hier wunderbar",
+      "start": 529.76,
+      "duration": 3.56
+    },
+    {
+      "text": "reingesteckt werden kann und dann kann",
+      "start": 531.6,
+      "duration": 3.32
+    },
+    {
+      "text": "ich es quasi hier anschließen. Äh das",
+      "start": 533.32,
+      "duration": 3.6
+    },
+    {
+      "text": "ganze Kabelgedrösel hier von hier kann",
+      "start": 534.92,
+      "duration": 3.64
+    },
+    {
+      "text": "ich dann quasi in den Schrank verstauen,",
+      "start": 536.92,
+      "duration": 2.8
+    },
+    {
+      "text": "sodass das eigentlich jetzt auch schon",
+      "start": 538.56,
+      "duration": 2.519
+    },
+    {
+      "text": "soweit abgeschlossen ist. Hier seht ihr",
+      "start": 539.72,
+      "duration": 2.88
+    },
+    {
+      "text": "jetzt mal das Ergebnis. Ich habe es",
+      "start": 541.079,
+      "duration": 2.841
+    },
+    {
+      "text": "jetzt mal gerade testweise hier in den",
+      "start": 542.6,
+      "duration": 2.84
+    },
+    {
+      "text": "Schrank reingepackt und wenn wir jetzt",
+      "start": 543.92,
+      "duration": 4.599
+    },
+    {
+      "text": "mal gucken Topshotmäßig, das sieht super",
+      "start": 545.44,
+      "duration": 4.639
+    },
+    {
+      "text": "aus. Wir haben hier quasi genug auch",
+      "start": 548.519,
+      "duration": 3.32
+    },
+    {
+      "text": "Luft für das Netztezil, dass es wirklich",
+      "start": 550.079,
+      "duration": 3.2
+    },
+    {
+      "text": "auch gut zirkulieren kann. Wir haben",
+      "start": 551.839,
+      "duration": 3.201
+    },
+    {
+      "text": "hier quasi den Netzwerk Switch, den ich",
+      "start": 553.279,
+      "duration": 3.361
+    },
+    {
+      "text": "auch jederzeit rausnehmen kann und dann",
+      "start": 555.04,
+      "duration": 2.919
+    },
+    {
+      "text": "einfach wieder dran machen kann. Also,",
+      "start": 556.64,
+      "duration": 2.68
+    },
+    {
+      "text": "das passt auf jeden Fall gut. Als",
+      "start": 557.959,
+      "duration": 2.56
+    },
+    {
+      "text": "nächstes müssen wir jetzt hier noch",
+      "start": 559.32,
+      "duration": 2.84
+    },
+    {
+      "text": "diese kleinen Dinger dran machen. Die",
+      "start": 560.519,
+      "duration": 3.641
+    },
+    {
+      "text": "kommen ja quasi von unten hier so dran.",
+      "start": 562.16,
+      "duration": 3.04
+    },
+    {
+      "text": "Das heißt, da muss ich jetzt ein paar",
+      "start": 564.16,
+      "duration": 2.88
+    },
+    {
+      "text": "Löcher bohren und dann geht das quasi",
+      "start": 565.2,
+      "duration": 3.0
+    },
+    {
+      "text": "daad durch. Hier kommen wir dann noch",
+      "start": 567.04,
+      "duration": 3.359
+    },
+    {
+      "text": "zwei, drei äh Dinger für Netzwerkkabel",
+      "start": 568.2,
+      "duration": 3.72
+    },
+    {
+      "text": "rein, äh damit man natürlich auch die",
+      "start": 570.399,
+      "duration": 3.041
+    },
+    {
+      "text": "Netzwerkkabel von innen nach außen",
+      "start": 571.92,
+      "duration": 2.599
+    },
+    {
+      "text": "führen kann und das Ganze irgendwie",
+      "start": 573.44,
+      "duration": 2.839
+    },
+    {
+      "text": "halbwegs abgedichtet ist. Der Strom ist",
+      "start": 574.519,
+      "duration": 3.841
+    },
+    {
+      "text": "ja das eine und das Netzwerkkabel das",
+      "start": 576.279,
+      "duration": 3.56
+    },
+    {
+      "text": "andere. Deswegen habe ich mir jetzt",
+      "start": 578.36,
+      "duration": 2.76
+    },
+    {
+      "text": "überlegt, ich mache das so, dass ich",
+      "start": 579.839,
+      "duration": 3.641
+    },
+    {
+      "text": "quasi hier so ein etwas größeres so ein",
+      "start": 581.12,
+      "duration": 4.12
+    },
+    {
+      "text": "größeren Nupsi nehme, den dann quasi",
+      "start": 583.48,
+      "duration": 3.88
+    },
+    {
+      "text": "hier dran mache, weil der Vorteil ist,",
+      "start": 585.24,
+      "duration": 3.76
+    },
+    {
+      "text": "ich brauche dann hier nicht irgendwie",
+      "start": 587.36,
+      "duration": 3.84
+    },
+    {
+      "text": "extra Kabel umbauen oder Verlegekabel",
+      "start": 589.0,
+      "duration": 3.32
+    },
+    {
+      "text": "nutzen, sondern ich kann einfach ganz",
+      "start": 591.2,
+      "duration": 2.72
+    },
+    {
+      "text": "normales Patchkabel nehmen oder ganz",
+      "start": 592.32,
+      "duration": 3.44
+    },
+    {
+      "text": "normales Netzwerkkabel, was fertig",
+      "start": 593.92,
+      "duration": 3.32
+    },
+    {
+      "text": "konfektioniert ist. Ich kann hier mit",
+      "start": 595.76,
+      "duration": 2.88
+    },
+    {
+      "text": "der Buchse quasi durch die durch diesen",
+      "start": 597.24,
+      "duration": 2.839
+    },
+    {
+      "text": "Stecker durchgehen. Habe das dann hier",
+      "start": 598.64,
+      "duration": 2.759
+    },
+    {
+      "text": "sauber durch. Muss dann natürlich nur",
+      "start": 600.079,
+      "duration": 2.401
+    },
+    {
+      "text": "noch gucken, dass ich hier unten das so",
+      "start": 601.399,
+      "duration": 2.721
+    },
+    {
+      "text": "ein bisschen abdichte, dass es natürlich",
+      "start": 602.48,
+      "duration": 3.88
+    },
+    {
+      "text": "da nicht dass da nichts reingehen kann,",
+      "start": 604.12,
+      "duration": 3.279
+    },
+    {
+      "text": "aber das auf jeden Fall glaube ich die",
+      "start": 606.36,
+      "duration": 2.8
+    },
+    {
+      "text": "beste Variante. Und wie ich schon sagte,",
+      "start": 607.399,
+      "duration": 3.0
+    },
+    {
+      "text": "Bohrer habe ich ja nicht so wirklich,",
+      "start": 609.16,
+      "duration": 2.119
+    },
+    {
+      "text": "deswegen werde ich mir jetzt mal",
+      "start": 610.399,
+      "duration": 2.481
+    },
+    {
+      "text": "versuchen, das ganze hier mit diesen",
+      "start": 611.279,
+      "duration": 2.961
+    },
+    {
+      "text": "Rundbohrern zu machen. Der ein oder",
+      "start": 612.88,
+      "duration": 2.519
+    },
+    {
+      "text": "andere kennst ja sicher. Wie gesagt,",
+      "start": 614.24,
+      "duration": 2.159
+    },
+    {
+      "text": "dadurch, dass das Plastik hier nicht",
+      "start": 615.399,
+      "duration": 2.161
+    },
+    {
+      "text": "dick ist, hoffe ich, dass ich damit",
+      "start": 616.399,
+      "duration": 2.641
+    },
+    {
+      "text": "reinkomme. Schauen wir mal, was wie das",
+      "start": 617.56,
+      "duration": 4.68
+    },
+    {
+      "text": "wird, ne?",
+      "start": 619.04,
+      "duration": 3.2
+    },
+    {
+      "text": "Hier seht ihr jetzt das Endergebnis von",
+      "start": 626.56,
+      "duration": 3.44
+    },
+    {
+      "text": "meiner Bohrerei. Das Gute ist, das mit",
+      "start": 628.04,
+      "duration": 3.32
+    },
+    {
+      "text": "hat mit dem Bohrer wirklich gut",
+      "start": 630.0,
+      "duration": 2.56
+    },
+    {
+      "text": "funktioniert. Kann ich auf jeden Fall",
+      "start": 631.36,
+      "duration": 2.44
+    },
+    {
+      "text": "nur empfehlen. Das ist wie gesagt so ein",
+      "start": 632.56,
+      "duration": 2.959
+    },
+    {
+      "text": "ganz dünnes Plastik. Also es ging rucki",
+      "start": 633.8,
+      "duration": 3.2
+    },
+    {
+      "text": "zuucki. Jetzt fragt ihr euch sicher,",
+      "start": 635.519,
+      "duration": 2.641
+    },
+    {
+      "text": "okay Jan, wieso sind denn da jetzt auf",
+      "start": 637.0,
+      "duration": 3.04
+    },
+    {
+      "text": "einmal sechs so Anschlusspanel? Du",
+      "start": 638.16,
+      "duration": 2.919
+    },
+    {
+      "text": "brauchst ja vielleicht gar nicht so",
+      "start": 640.04,
+      "duration": 2.88
+    },
+    {
+      "text": "viele. Äh brauche ich auch nicht, aber",
+      "start": 641.079,
+      "duration": 3.32
+    },
+    {
+      "text": "ich finde immer haben ist besser als",
+      "start": 642.92,
+      "duration": 3.159
+    },
+    {
+      "text": "brauchen. Und am Ende des Tages macht's",
+      "start": 644.399,
+      "duration": 2.801
+    },
+    {
+      "text": "keinen großen Unterschied, ob ich jetzt",
+      "start": 646.079,
+      "duration": 3.041
+    },
+    {
+      "text": "hier drei Löcher bohr oder sechs Löcher.",
+      "start": 647.2,
+      "duration": 3.879
+    },
+    {
+      "text": "Ähm, ich brauche maximal wahrscheinlich",
+      "start": 649.12,
+      "duration": 4.36
+    },
+    {
+      "text": "zwei, wenn vielleicht überhaupt drei",
+      "start": 651.079,
+      "duration": 3.88
+    },
+    {
+      "text": "Netzwerkkabel hier in diesen Schrank",
+      "start": 653.48,
+      "duration": 2.799
+    },
+    {
+      "text": "rein, aber man weiß ja nie, was in der",
+      "start": 654.959,
+      "duration": 2.761
+    },
+    {
+      "text": "Zukunft noch kommt. Wenn ich sage, okay,",
+      "start": 656.279,
+      "duration": 2.401
+    },
+    {
+      "text": "ich will vielleicht noch eine zweite",
+      "start": 657.72,
+      "duration": 2.2
+    },
+    {
+      "text": "oder eine dritte Kamera vielleicht auf",
+      "start": 658.68,
+      "duration": 3.08
+    },
+    {
+      "text": "dem Balkon installieren, dann brauche",
+      "start": 659.92,
+      "duration": 3.08
+    },
+    {
+      "text": "ich es natürlich wieder. Und wir haben",
+      "start": 661.76,
+      "duration": 2.96
+    },
+    {
+      "text": "ja hier auch ein sieben Port Switch",
+      "start": 663.0,
+      "duration": 3.44
+    },
+    {
+      "text": "verbaut, also kann man auch mindestens",
+      "start": 664.72,
+      "duration": 3.08
+    },
+    {
+      "text": "sechs Ports oder sechs Kabel mal",
+      "start": 666.44,
+      "duration": 2.88
+    },
+    {
+      "text": "rausführen. Äh, da muss man mal gucken.",
+      "start": 667.8,
+      "duration": 2.8
+    },
+    {
+      "text": "Und zur Not kann ich immer noch ein Loch",
+      "start": 669.32,
+      "duration": 2.56
+    },
+    {
+      "text": "bohren, aber so bin ich erstmal",
+      "start": 670.6,
+      "duration": 2.799
+    },
+    {
+      "text": "ausgestattet. Das solltet ihr natürlich",
+      "start": 671.88,
+      "duration": 2.759
+    },
+    {
+      "text": "immer bedenken. Das einzige, was ich",
+      "start": 673.399,
+      "duration": 2.201
+    },
+    {
+      "text": "jetzt natürlich noch überlegen muss,",
+      "start": 674.639,
+      "duration": 2.44
+    },
+    {
+      "text": "ist, wie kriege ich natürlich hier unten",
+      "start": 675.6,
+      "duration": 2.84
+    },
+    {
+      "text": "diese Löcher jetzt so ein bisschen",
+      "start": 677.079,
+      "duration": 3.0
+    },
+    {
+      "text": "dicht, damit die natürlich damit da",
+      "start": 678.44,
+      "duration": 2.88
+    },
+    {
+      "text": "jetzt nicht irgendwelche Feuchtigkeit",
+      "start": 680.079,
+      "duration": 2.801
+    },
+    {
+      "text": "reingehen kann, aber das kriege ich",
+      "start": 681.32,
+      "duration": 2.519
+    },
+    {
+      "text": "schon hin. Da überlege ich mir",
+      "start": 682.88,
+      "duration": 2.16
+    },
+    {
+      "text": "irgendwas, was man da natürlich dann",
+      "start": 683.839,
+      "duration": 2.321
+    },
+    {
+      "text": "reinbauen kann. Vielleicht habt ihr auch",
+      "start": 685.04,
+      "duration": 3.16
+    },
+    {
+      "text": "eine Idee, wie man sowas lösen kann oder",
+      "start": 686.16,
+      "duration": 3.2
+    },
+    {
+      "text": "vielleicht auch besser lösen kann. Dann",
+      "start": 688.2,
+      "duration": 2.319
+    },
+    {
+      "text": "schreibt das gerne unten in die",
+      "start": 689.36,
+      "duration": 2.56
+    },
+    {
+      "text": "Kommentare. So, jetzt ist soweit alles",
+      "start": 690.519,
+      "duration": 2.88
+    },
+    {
+      "text": "drin. Jetzt muss ich da oben nur noch",
+      "start": 691.92,
+      "duration": 3.24
+    },
+    {
+      "text": "die Schrauben jeweils hier in der Ecke",
+      "start": 693.399,
+      "duration": 3.481
+    },
+    {
+      "text": "da, da und da unten jeweils einmal",
+      "start": 695.16,
+      "duration": 3.679
+    },
+    {
+      "text": "festchrauben und dann ist das Ganze",
+      "start": 696.88,
+      "duration": 3.079
+    },
+    {
+      "text": "eigentlich auch schon fertig. Hier unten",
+      "start": 698.839,
+      "duration": 2.8
+    },
+    {
+      "text": "machen wir jetzt noch das Kabel schön.",
+      "start": 699.959,
+      "duration": 2.841
+    },
+    {
+      "text": "Die Kabel werden natürlich auch noch mal",
+      "start": 701.639,
+      "duration": 3.0
+    },
+    {
+      "text": "alles schön gemacht und dann können wir",
+      "start": 702.8,
+      "duration": 3.159
+    },
+    {
+      "text": "das eigentlich auch schon installieren.",
+      "start": 704.639,
+      "duration": 2.32
+    },
+    {
+      "text": "Müssen dann nur noch diese Dinger auf",
+      "start": 705.959,
+      "duration": 2.601
+    },
+    {
+      "text": "der Rückseite dranchrauben und dann",
+      "start": 706.959,
+      "duration": 2.801
+    },
+    {
+      "text": "haben wir das eigentlich schon gelöst.",
+      "start": 708.56,
+      "duration": 2.24
+    },
+    {
+      "text": "Jetzt will ich euch noch einmal",
+      "start": 709.76,
+      "duration": 2.759
+    },
+    {
+      "text": "erklären, warum ich die Steckdosen hier",
+      "start": 710.8,
+      "duration": 4.279
+    },
+    {
+      "text": "oben quasi versetzt gemacht habe, bzw.",
+      "start": 712.519,
+      "duration": 3.961
+    },
+    {
+      "text": "die Klappen quasi in unterschiedliche",
+      "start": 715.079,
+      "duration": 3.041
+    },
+    {
+      "text": "Richtungen aufmache. Äh grundsätzlich",
+      "start": 716.48,
+      "duration": 4.12
+    },
+    {
+      "text": "ist es so, dass hier das die Zuleitung",
+      "start": 718.12,
+      "duration": 4.159
+    },
+    {
+      "text": "für das Netztezteil hab, was hier hängt.",
+      "start": 720.6,
+      "duration": 2.32
+    },
+    {
+      "text": "Das heißt, ich habe hier ein",
+      "start": 722.279,
+      "duration": 2.641
+    },
+    {
+      "text": "Kalgerätestecker, den ich quasi hinten",
+      "start": 722.92,
+      "duration": 4.159
+    },
+    {
+      "text": "ins Netzteil einmal reinstecke. Dann",
+      "start": 724.92,
+      "duration": 3.2
+    },
+    {
+      "text": "drehen wir das Ganze hier einmal",
+      "start": 727.079,
+      "duration": 2.801
+    },
+    {
+      "text": "entsprechend um. So. Und dann ist es",
+      "start": 728.12,
+      "duration": 3.279
+    },
+    {
+      "text": "natürlich cool, wenn ich den Stecker",
+      "start": 729.88,
+      "duration": 3.12
+    },
+    {
+      "text": "nicht so rum reinstecken kann, sondern",
+      "start": 731.399,
+      "duration": 3.041
+    },
+    {
+      "text": "so rum, weil ich natürlich das Kabel",
+      "start": 733.0,
+      "duration": 2.88
+    },
+    {
+      "text": "dann super einfach hier rumführen kann.",
+      "start": 734.44,
+      "duration": 2.48
+    },
+    {
+      "text": "Dann stecken wir das Kabel jetzt hier",
+      "start": 735.88,
+      "duration": 3.519
+    },
+    {
+      "text": "hinten in diese Steckdose rein. So,",
+      "start": 736.92,
+      "duration": 4.68
+    },
+    {
+      "text": "machen das einmal so fest. Zack. Und das",
+      "start": 739.399,
+      "duration": 3.56
+    },
+    {
+      "text": "coole ist, ich kann dann quasi das Kabel",
+      "start": 741.6,
+      "duration": 2.479
+    },
+    {
+      "text": "hier an der Seite verschwinden lassen.",
+      "start": 742.959,
+      "duration": 2.201
+    },
+    {
+      "text": "Da noch mal als Tipp, ich habe hier",
+      "start": 744.079,
+      "duration": 3.161
+    },
+    {
+      "text": "diese kleinen Klett äh Dinger äh mit dem",
+      "start": 745.16,
+      "duration": 3.44
+    },
+    {
+      "text": "man letztendlich so Kabel zusammenbinden",
+      "start": 747.24,
+      "duration": 2.68
+    },
+    {
+      "text": "kann. Kann ich super empfehlen. Ist",
+      "start": 748.6,
+      "duration": 2.64
+    },
+    {
+      "text": "super geil, weil du wirklich ganz",
+      "start": 749.92,
+      "duration": 2.84
+    },
+    {
+      "text": "schnell hier das Kabel irgendwie schön",
+      "start": 751.24,
+      "duration": 2.8
+    },
+    {
+      "text": "machen kannst und auch jederzeit",
+      "start": 752.76,
+      "duration": 2.6
+    },
+    {
+      "text": "aufmachen kannst, wenn du dran musst. So",
+      "start": 754.04,
+      "duration": 2.359
+    },
+    {
+      "text": "und dann kann man das Ganze hier an der",
+      "start": 755.36,
+      "duration": 2.839
+    },
+    {
+      "text": "Seite schön verstecken. Und die zweite",
+      "start": 756.399,
+      "duration": 3.24
+    },
+    {
+      "text": "Steckdose ist letztendlich, wenn ich mal",
+      "start": 758.199,
+      "duration": 3.08
+    },
+    {
+      "text": "im Außenbereich doch mal irgendwie Strom",
+      "start": 759.639,
+      "duration": 2.961
+    },
+    {
+      "text": "brauche, kann ich ganz einfach hier dran",
+      "start": 761.279,
+      "duration": 3.641
+    },
+    {
+      "text": "gehen, äh Schrank aufmachen, die",
+      "start": 762.6,
+      "duration": 4.12
+    },
+    {
+      "text": "anstecken und dann wieder zumachen. Also",
+      "start": 764.92,
+      "duration": 3.0
+    },
+    {
+      "text": "das passt dann auf jeden Fall wieder,",
+      "start": 766.72,
+      "duration": 2.76
+    },
+    {
+      "text": "ne? So, dass man temporär, wenn man mal",
+      "start": 767.92,
+      "duration": 3.08
+    },
+    {
+      "text": "eine Steckdose braucht auf dem Balkon,",
+      "start": 769.48,
+      "duration": 3.24
+    },
+    {
+      "text": "da nicht irgendwie alles rausrupfen",
+      "start": 771.0,
+      "duration": 2.839
+    },
+    {
+      "text": "muss, sondern das alles hier in dem",
+      "start": 772.72,
+      "duration": 2.359
+    },
+    {
+      "text": "Schrank drin ist. Das war die Idee",
+      "start": 773.839,
+      "duration": 2.721
+    },
+    {
+      "text": "dahinter. Der letzte Schritt, bevor wir",
+      "start": 775.079,
+      "duration": 3.401
+    },
+    {
+      "text": "jetzt komplett fertig sind und den quasi",
+      "start": 776.56,
+      "duration": 3.48
+    },
+    {
+      "text": "an Ort und Stelle installieren können,",
+      "start": 778.48,
+      "duration": 2.52
+    },
+    {
+      "text": "ist, dass ich quasi hier auf der",
+      "start": 780.04,
+      "duration": 2.799
+    },
+    {
+      "text": "Rückseite diese kleinen Halterungen noch",
+      "start": 781.0,
+      "duration": 3.279
+    },
+    {
+      "text": "dran machen muss, damit man natürlich",
+      "start": 782.839,
+      "duration": 2.881
+    },
+    {
+      "text": "hier auch der Außenseite dann auch",
+      "start": 784.279,
+      "duration": 3.68
+    },
+    {
+      "text": "diesen Verteilerschrank sauber irgendwo",
+      "start": 785.72,
+      "duration": 3.4
+    },
+    {
+      "text": "befestigen kann. In meinem Fall ist es",
+      "start": 787.959,
+      "duration": 2.88
+    },
+    {
+      "text": "wirklich so ein ganz kleines ja,",
+      "start": 789.12,
+      "duration": 3.32
+    },
+    {
+      "text": "Stromverteilerhäuschen, sage ich mal mal",
+      "start": 790.839,
+      "duration": 3.321
+    },
+    {
+      "text": "so, wo mein Akku drin steht. Also, da",
+      "start": 792.44,
+      "duration": 3.199
+    },
+    {
+      "text": "brauchen wir auch gar nicht so viel. Äh,",
+      "start": 794.16,
+      "duration": 2.679
+    },
+    {
+      "text": "aber ist natürlich gut, dass man hier",
+      "start": 795.639,
+      "duration": 2.521
+    },
+    {
+      "text": "jetzt vier Möglichkeiten hat, das",
+      "start": 796.839,
+      "duration": 2.8
+    },
+    {
+      "text": "dranzuschließen. Das schraube ich dran",
+      "start": 798.16,
+      "duration": 2.72
+    },
+    {
+      "text": "und dann sehen wir uns gleich draußen",
+      "start": 799.639,
+      "duration": 2.721
+    },
+    {
+      "text": "wieder. Hier seht ihr jetzt den Ort, wo",
+      "start": 800.88,
+      "duration": 2.68
+    },
+    {
+      "text": "letztendlich der Verteilerschrank",
+      "start": 802.36,
+      "duration": 2.36
+    },
+    {
+      "text": "installiert werden soll. Und ihr seht",
+      "start": 803.56,
+      "duration": 2.92
+    },
+    {
+      "text": "schon hier unten, das ist quasi die",
+      "start": 804.72,
+      "duration": 3.4
+    },
+    {
+      "text": "vorige Installation. Ich habe jetzt hier",
+      "start": 806.48,
+      "duration": 3.599
+    },
+    {
+      "text": "so ein so ein kleines Ding gehabt, wo",
+      "start": 808.12,
+      "duration": 3.48
+    },
+    {
+      "text": "alles drin war. Das war auch auf jeden",
+      "start": 810.079,
+      "duration": 3.281
+    },
+    {
+      "text": "Fall okay, aber für mehr ist halt",
+      "start": 811.6,
+      "duration": 4.239
+    },
+    {
+      "text": "irgendwie nicht viel Platz und deswegen",
+      "start": 813.36,
+      "duration": 4.2
+    },
+    {
+      "text": "rupfen wir das Ganze hier raus und der",
+      "start": 815.839,
+      "duration": 3.0
+    },
+    {
+      "text": "Schrank wird wahrscheinlich hier so",
+      "start": 817.56,
+      "duration": 2.6
+    },
+    {
+      "text": "irgendwie installiert werden. Und ich",
+      "start": 818.839,
+      "duration": 2.721
+    },
+    {
+      "text": "würde sagen, wir legen los und",
+      "start": 820.16,
+      "duration": 4.799
+    },
+    {
+      "text": "installieren das Ganze mal.",
+      "start": 821.56,
+      "duration": 3.399
+    },
+    {
+      "text": "Jetzt verbinden wir mal den Access Point",
+      "start": 829.959,
+      "duration": 4.8
+    },
+    {
+      "text": "mit dem, ich sag mal, Verteiler ganz",
+      "start": 832.079,
+      "duration": 4.44
+    },
+    {
+      "text": "kurz hier. Der Access Point hängt hier",
+      "start": 834.759,
+      "duration": 3.041
+    },
+    {
+      "text": "draußen. Also kennt ihr ja",
+      "start": 836.519,
+      "duration": 1.961
+    },
+    {
+      "text": "wahrscheinlich aus dem einen oder",
+      "start": 837.8,
+      "duration": 2.039
+    },
+    {
+      "text": "anderen Video. So und dann kann man hier",
+      "start": 838.48,
+      "duration": 4.12
+    },
+    {
+      "text": "quasi das Netzwerkkabel nehmen. Wichtig",
+      "start": 839.839,
+      "duration": 4.161
+    },
+    {
+      "text": "ist natürlich dabei, dass ihr dran",
+      "start": 842.6,
+      "duration": 3.479
+    },
+    {
+      "text": "denkt, hier vorher die Kappe drüber zu",
+      "start": 844.0,
+      "duration": 3.92
+    },
+    {
+      "text": "machen. Dann einfach das Ganze von unten",
+      "start": 846.079,
+      "duration": 4.401
+    },
+    {
+      "text": "quasi easy durchstecken, so dass das",
+      "start": 847.92,
+      "duration": 4.599
+    },
+    {
+      "text": "auch passt. Genau so. Dann kommt das K",
+      "start": 850.48,
+      "duration": 3.719
+    },
+    {
+      "text": "Ding quasi raus. So und dann haben wir",
+      "start": 852.519,
+      "duration": 3.921
+    },
+    {
+      "text": "hier ja den Switch und beim Switch kann",
+      "start": 854.199,
+      "duration": 4.161
+    },
+    {
+      "text": "ich quasi äh das ja abmachen, weil der",
+      "start": 856.44,
+      "duration": 3.16
+    },
+    {
+      "text": "magnetisch ist. Das heißt, ich kann mir",
+      "start": 858.36,
+      "duration": 2.479
+    },
+    {
+      "text": "den hier so hinstellen. Ich nehme jetzt",
+      "start": 859.6,
+      "duration": 4.679
+    },
+    {
+      "text": "z.B. mal Port 1 steck da einfach den",
+      "start": 860.839,
+      "duration": 5.481
+    },
+    {
+      "text": "entsprechend den Accesspoint rein. Der",
+      "start": 864.279,
+      "duration": 4.36
+    },
+    {
+      "text": "macht jetzt da letztendlich die die",
+      "start": 866.32,
+      "duration": 4.28
+    },
+    {
+      "text": "Brücke, die WLANbrücke. Genau. Und dann",
+      "start": 868.639,
+      "duration": 3.161
+    },
+    {
+      "text": "wird der quasi kannst du das hier wieder",
+      "start": 870.6,
+      "duration": 2.64
+    },
+    {
+      "text": "dran machen. Also das ist echt cool,",
+      "start": 871.8,
+      "duration": 3.2
+    },
+    {
+      "text": "wenn man das wirklich abnehmen kann und",
+      "start": 873.24,
+      "duration": 3.399
+    },
+    {
+      "text": "dann einfach nur noch am Ende hier unten",
+      "start": 875.0,
+      "duration": 3.279
+    },
+    {
+      "text": "einmal ups so da die Kappe",
+      "start": 876.639,
+      "duration": 4.481
+    },
+    {
+      "text": "reinschrauben. So und dann ist das quasi",
+      "start": 878.279,
+      "duration": 5.161
+    },
+    {
+      "text": "erledigt und ja, dann hat man hier einen",
+      "start": 881.12,
+      "duration": 3.6
+    },
+    {
+      "text": "wunderschönen Verteiler. Kann dann",
+      "start": 883.44,
+      "duration": 2.44
+    },
+    {
+      "text": "letztendlich hier auch die Steckdose",
+      "start": 884.72,
+      "duration": 3.16
+    },
+    {
+      "text": "nutzen. Kann den zumachen, wenn man es",
+      "start": 885.88,
+      "duration": 3.519
+    },
+    {
+      "text": "wenn man nicht mehr braucht. Also das",
+      "start": 887.88,
+      "duration": 3.56
+    },
+    {
+      "text": "ist alles schon sehr cool. durchdacht",
+      "start": 889.399,
+      "duration": 3.88
+    },
+    {
+      "text": "und äh echt eine coole Lösung.",
+      "start": 891.44,
+      "duration": 3.12
+    },
+    {
+      "text": "Grundsätzlich muss ich sagen, war die",
+      "start": 893.279,
+      "duration": 2.521
+    },
+    {
+      "text": "Installation von dieser kleinen",
+      "start": 894.56,
+      "duration": 3.079
+    },
+    {
+      "text": "Verteilerbox und diese ganze Anordnung",
+      "start": 895.8,
+      "duration": 3.08
+    },
+    {
+      "text": "echt cool. Hat mir auch echt Spaß",
+      "start": 897.639,
+      "duration": 2.56
+    },
+    {
+      "text": "gemacht, das mal zusammenzubauen und",
+      "start": 898.88,
+      "duration": 2.759
+    },
+    {
+      "text": "euch natürlich dann auch am Ende zeigen",
+      "start": 900.199,
+      "duration": 2.921
+    },
+    {
+      "text": "zu können. Man muss natürlich da ein",
+      "start": 901.639,
+      "duration": 3.161
+    },
+    {
+      "text": "bisschen Handwerkes Geschick haben und",
+      "start": 903.12,
+      "duration": 3.36
+    },
+    {
+      "text": "gucken, wie baut man es so ein bisschen.",
+      "start": 904.8,
+      "duration": 2.959
+    },
+    {
+      "text": "Das coole ist aber, man hat die volle",
+      "start": 906.48,
+      "duration": 3.2
+    },
+    {
+      "text": "Flexibilität. Ihr könnt ja für diese für",
+      "start": 907.759,
+      "duration": 3.561
+    },
+    {
+      "text": "diesen Verteiler unterschiedliche Größen",
+      "start": 909.68,
+      "duration": 3.519
+    },
+    {
+      "text": "wählen. Ihr könnt eine transparente",
+      "start": 911.32,
+      "duration": 3.439
+    },
+    {
+      "text": "transparente Tür machen. Ihr habt",
+      "start": 913.199,
+      "duration": 3.56
+    },
+    {
+      "text": "unterschiedliche Zubehörsachen, wie z.B.",
+      "start": 914.759,
+      "duration": 3.2
+    },
+    {
+      "text": "bin eine Hutschiene, die ich da noch",
+      "start": 916.759,
+      "duration": 2.561
+    },
+    {
+      "text": "hier noch reinschrauben könnt. Also, da",
+      "start": 917.959,
+      "duration": 3.0
+    },
+    {
+      "text": "ist eigentlich der Kreativität und der",
+      "start": 919.32,
+      "duration": 3.36
+    },
+    {
+      "text": "Vielfalt keine Grenzen gesetzt und ihr",
+      "start": 920.959,
+      "duration": 3.041
+    },
+    {
+      "text": "könnt wirklich für eure Anwendung, für",
+      "start": 922.68,
+      "duration": 2.719
+    },
+    {
+      "text": "eure Hardware, die ihr im Außenbereich",
+      "start": 924.0,
+      "duration": 2.56
+    },
+    {
+      "text": "installieren müsst, wirklich das",
+      "start": 925.399,
+      "duration": 2.961
+    },
+    {
+      "text": "reinschrauben, was ihr gerade braucht.",
+      "start": 926.56,
+      "duration": 2.88
+    },
+    {
+      "text": "Jetzt wird sich vielleicht der ein oder",
+      "start": 928.36,
+      "duration": 2.64
+    },
+    {
+      "text": "andere fragen, Jan, warum hast du dir",
+      "start": 929.44,
+      "duration": 2.92
+    },
+    {
+      "text": "denn so viel Arbeit gemacht, das alles",
+      "start": 931.0,
+      "duration": 3.199
+    },
+    {
+      "text": "jetzt mit so einer Box zu customizen? Es",
+      "start": 932.36,
+      "duration": 3.839
+    },
+    {
+      "text": "gibt doch von Unify auch zwei, ich sag",
+      "start": 934.199,
+      "duration": 3.801
+    },
+    {
+      "text": "mal, Utility Boxen. Einmal die Flex",
+      "start": 936.199,
+      "duration": 3.801
+    },
+    {
+      "text": "Utility und einmal die Junction Box. Die",
+      "start": 938.0,
+      "duration": 2.92
+    },
+    {
+      "text": "habe ich beide mal gerade hier",
+      "start": 940.0,
+      "duration": 2.639
+    },
+    {
+      "text": "eingeblendet. Äh, die kann man natürlich",
+      "start": 940.92,
+      "duration": 3.2
+    },
+    {
+      "text": "auch nutzen. Auf der anderen Seite,",
+      "start": 942.639,
+      "duration": 2.841
+    },
+    {
+      "text": "warum habe ich sie jetzt nicht genutzt?",
+      "start": 944.12,
+      "duration": 3.0
+    },
+    {
+      "text": "Zum einen, bei der einen Box ist es ja",
+      "start": 945.48,
+      "duration": 3.52
+    },
+    {
+      "text": "so, dass die quasi nur für den Flex",
+      "start": 947.12,
+      "duration": 3.639
+    },
+    {
+      "text": "Switch sehr gut geeignet ist und man hat",
+      "start": 949.0,
+      "duration": 2.92
+    },
+    {
+      "text": "da drin dann letztendlich auch schon",
+      "start": 950.759,
+      "duration": 2.841
+    },
+    {
+      "text": "die, ich sag mal",
+      "start": 951.92,
+      "duration": 3.839
+    },
+    {
+      "text": "vor die Plastikvorrichtung für die",
+      "start": 953.6,
+      "duration": 3.719
+    },
+    {
+      "text": "einzelnen für den Switch. An sich ist",
+      "start": 955.759,
+      "duration": 2.721
+    },
+    {
+      "text": "natürlich eine Variante, wenn ich ein",
+      "start": 957.319,
+      "duration": 3.041
+    },
+    {
+      "text": "Flex Switch habe. Beim Ultra ist das ein",
+      "start": 958.48,
+      "duration": 3.2
+    },
+    {
+      "text": "bisschen schwieriger und bei der",
+      "start": 960.36,
+      "duration": 2.8
+    },
+    {
+      "text": "Junction Box ist es so, die ist",
+      "start": 961.68,
+      "duration": 3.48
+    },
+    {
+      "text": "natürlich deutlich, ich sag mal, von der",
+      "start": 963.16,
+      "duration": 3.88
+    },
+    {
+      "text": "von der Qualität oder auch von der vom",
+      "start": 965.16,
+      "duration": 3.72
+    },
+    {
+      "text": "Material her robuster, ne? Das ist jetzt",
+      "start": 967.04,
+      "duration": 3.32
+    },
+    {
+      "text": "hier nicht so ein Plastik wie hier. Ich",
+      "start": 968.88,
+      "duration": 2.639
+    },
+    {
+      "text": "brauchte aber jetzt hier nicht so eine",
+      "start": 970.36,
+      "duration": 3.24
+    },
+    {
+      "text": "riesengroße Box irgendwie, sondern mir",
+      "start": 971.519,
+      "duration": 3.44
+    },
+    {
+      "text": "reichte so eine kleine kompakte.",
+      "start": 973.6,
+      "duration": 2.84
+    },
+    {
+      "text": "Deswegen muss ich sagen, war das auf",
+      "start": 974.959,
+      "duration": 2.961
+    },
+    {
+      "text": "jeden Fall die beste Lösung. Jetzt würde",
+      "start": 976.44,
+      "duration": 3.24
+    },
+    {
+      "text": "ich von dir gerne mal wissen, hast du so",
+      "start": 977.92,
+      "duration": 3.32
+    },
+    {
+      "text": "eine Verteilerbox bei dir vielleicht im",
+      "start": 979.68,
+      "duration": 3.279
+    },
+    {
+      "text": "Außenbereich auch schon im Einsatz oder",
+      "start": 981.24,
+      "duration": 3.32
+    },
+    {
+      "text": "was würdest du da reinbauen? Schreibt",
+      "start": 982.959,
+      "duration": 2.641
+    },
+    {
+      "text": "doch gerne mal ein Link in die",
+      "start": 984.56,
+      "duration": 2.32
+    },
+    {
+      "text": "Kommentare. Des weiteren könnt ihr",
+      "start": 985.6,
+      "duration": 2.88
+    },
+    {
+      "text": "natürlich auch gerne weitere Fragen",
+      "start": 986.88,
+      "duration": 2.84
+    },
+    {
+      "text": "stellen, wenn ihr noch irgendwas zu",
+      "start": 988.48,
+      "duration": 3.12
+    },
+    {
+      "text": "dieser ganzen Geschichte wissen wollt.",
+      "start": 989.72,
+      "duration": 3.679
+    },
+    {
+      "text": "Auch da ist es so, den Link zu allen",
+      "start": 991.6,
+      "duration": 3.12
+    },
+    {
+      "text": "Produkten, die ich jetzt euch hier",
+      "start": 993.399,
+      "duration": 3.0
+    },
+    {
+      "text": "gezeigt und verwendet habe, findet ihr",
+      "start": 994.72,
+      "duration": 2.32
+    },
+    {
+      "text": "unten auch noch mal in der",
+      "start": 996.399,
+      "duration": 1.721
+    },
+    {
+      "text": "Videobeschreibung. Und da habe ich das",
+      "start": 997.04,
+      "duration": 2.799
+    },
+    {
+      "text": "entsprechend eingefügt. Und was ich halt",
+      "start": 998.12,
+      "duration": 3.36
+    },
+    {
+      "text": "wie gesagt cool finde, auf der",
+      "start": 999.839,
+      "duration": 3.721
+    },
+    {
+      "text": "Verteilerseite, Produktseite könnt ihr",
+      "start": 1001.48,
+      "duration": 3.719
+    },
+    {
+      "text": "wirklich ganz genau auswählen, welche",
+      "start": 1003.56,
+      "duration": 3.079
+    },
+    {
+      "text": "Größe von Verteilerschrank ihr",
+      "start": 1005.199,
+      "duration": 2.76
+    },
+    {
+      "text": "letztendlich braucht. Und ich muss",
+      "start": 1006.639,
+      "duration": 2.841
+    },
+    {
+      "text": "sagen, auf jeden Fall ein sehr solider",
+      "start": 1007.959,
+      "duration": 3.36
+    },
+    {
+      "text": "Schrank. Viele von euch wussten, dass",
+      "start": 1009.48,
+      "duration": 3.68
+    },
+    {
+      "text": "ich dieses Video mache, weil sie bei",
+      "start": 1011.319,
+      "duration": 3.44
+    },
+    {
+      "text": "meinem Instagramkanal vorbeigeschaut",
+      "start": 1013.16,
+      "duration": 2.76
+    },
+    {
+      "text": "haben. Da nehme ich euch immer so ein",
+      "start": 1014.759,
+      "duration": 2.841
+    },
+    {
+      "text": "bisschen früher mit hinter die Kulissen,",
+      "start": 1015.92,
+      "duration": 2.64
+    },
+    {
+      "text": "zeige euch so ein bisschen so eine",
+      "start": 1017.6,
+      "duration": 3.08
+    },
+    {
+      "text": "Preview, was demnächst hier auf YouTube",
+      "start": 1018.56,
+      "duration": 3.68
+    },
+    {
+      "text": "online kommt. Falls ihr da nichts",
+      "start": 1020.68,
+      "duration": 3.2
+    },
+    {
+      "text": "verpassen wollt, dann abonniert gerne",
+      "start": 1022.24,
+      "duration": 3.4
+    },
+    {
+      "text": "den Kanal. Den Link dazu gibt's unten in",
+      "start": 1023.88,
+      "duration": 3.079
+    },
+    {
+      "text": "der Videobeschreibung. Wenn dir das",
+      "start": 1025.64,
+      "duration": 2.48
+    },
+    {
+      "text": "Video zu diesem Verteilerschrank",
+      "start": 1026.959,
+      "duration": 2.36
+    },
+    {
+      "text": "gefallen hat, würde ich mich mega",
+      "start": 1028.12,
+      "duration": 2.679
+    },
+    {
+      "text": "freuen, wenn du einen Daumen hoch gibst,",
+      "start": 1029.319,
+      "duration": 3.041
+    },
+    {
+      "text": "den Kanal abonnierst und natürlich die",
+      "start": 1030.799,
+      "duration": 2.961
+    },
+    {
+      "text": "Glocke läutest, damit du zukünftig",
+      "start": 1032.36,
+      "duration": 3.04
+    },
+    {
+      "text": "beneidigt wirst, sobald ich ein neues",
+      "start": 1033.76,
+      "duration": 2.88
+    },
+    {
+      "text": "Video hochlade. Ich bedanke mich bei dir",
+      "start": 1035.4,
+      "duration": 2.72
+    },
+    {
+      "text": "fürs Zuschauen und sage ciao bis zum",
+      "start": 1036.64,
+      "duration": 3.84
+    },
+    {
+      "text": "nächsten Mal.",
+      "start": 1038.12,
+      "duration": 9.48
+    },
+    {
+      "text": "[Musik]",
+      "start": 1040.48,
+      "duration": 10.02
+    },
+    {
+      "text": "Oh.",
+      "start": 1047.6,
+      "duration": 5.999
+    },
+    {
+      "text": "[Musik]",
+      "start": 1050.5,
+      "duration": 3.099
+    }
+  ]
+}
