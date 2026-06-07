@@ -1,0 +1,356 @@
+frame:0    pts:255255  pts_time:8.5085
+lavfi.scene_score=1.000000
+frame:1    pts:261261  pts_time:8.7087
+lavfi.scene_score=1.000000
+frame:2    pts:355355  pts_time:11.8452
+lavfi.scene_score=0.661691
+frame:3    pts:396396  pts_time:13.2132
+lavfi.scene_score=0.625303
+frame:4    pts:468468  pts_time:15.6156
+lavfi.scene_score=0.622587
+frame:5    pts:493493  pts_time:16.4498
+lavfi.scene_score=1.000000
+frame:6    pts:496496  pts_time:16.5499
+lavfi.scene_score=0.861687
+frame:7    pts:503503  pts_time:16.7834
+lavfi.scene_score=1.000000
+frame:8    pts:506506  pts_time:16.8835
+lavfi.scene_score=0.745362
+frame:9    pts:515515  pts_time:17.1838
+lavfi.scene_score=0.841783
+frame:10   pts:518518  pts_time:17.2839
+lavfi.scene_score=0.367125
+frame:11   pts:522522  pts_time:17.4174
+lavfi.scene_score=0.722618
+frame:12   pts:525525  pts_time:17.5175
+lavfi.scene_score=0.613088
+frame:13   pts:526526  pts_time:17.5509
+lavfi.scene_score=0.335467
+frame:14   pts:539539  pts_time:17.9846
+lavfi.scene_score=0.906971
+frame:15   pts:664664  pts_time:22.1555
+lavfi.scene_score=1.000000
+frame:16   pts:670670  pts_time:22.3557
+lavfi.scene_score=1.000000
+frame:17   pts:743743  pts_time:24.7914
+lavfi.scene_score=0.330628
+frame:18   pts:1140139 pts_time:38.0046
+lavfi.scene_score=0.558409
+frame:19   pts:1412411 pts_time:47.0804
+lavfi.scene_score=1.000000
+frame:20   pts:1418417 pts_time:47.2806
+lavfi.scene_score=1.000000
+frame:21   pts:1788787 pts_time:59.6262
+lavfi.scene_score=0.371470
+frame:22   pts:1937936 pts_time:64.5979
+lavfi.scene_score=0.455271
+frame:23   pts:2466464 pts_time:82.2155
+lavfi.scene_score=1.000000
+frame:24   pts:2478476 pts_time:82.6159
+lavfi.scene_score=0.453570
+frame:25   pts:2505503 pts_time:83.5168
+lavfi.scene_score=1.000000
+frame:26   pts:2740738 pts_time:91.3579
+lavfi.scene_score=0.935438
+frame:27   pts:2939937 pts_time:97.9979
+lavfi.scene_score=0.859131
+frame:28   pts:3004001 pts_time:100.133
+lavfi.scene_score=0.962608
+frame:29   pts:3183180 pts_time:106.106
+lavfi.scene_score=0.646129
+frame:30   pts:3213210 pts_time:107.107
+lavfi.scene_score=0.391634
+frame:31   pts:3245242 pts_time:108.175
+lavfi.scene_score=0.491351
+frame:32   pts:3271268 pts_time:109.042
+lavfi.scene_score=0.759169
+frame:33   pts:3584581 pts_time:119.486
+lavfi.scene_score=0.464268
+frame:34   pts:3709706 pts_time:123.657
+lavfi.scene_score=0.468790
+frame:35   pts:3804801 pts_time:126.827
+lavfi.scene_score=0.960305
+frame:36   pts:3865862 pts_time:128.862
+lavfi.scene_score=0.485978
+frame:37   pts:3914911 pts_time:130.497
+lavfi.scene_score=0.379183
+frame:38   pts:4014010 pts_time:133.8
+lavfi.scene_score=0.625530
+frame:39   pts:4060056 pts_time:135.335
+lavfi.scene_score=0.513395
+frame:40   pts:4162158 pts_time:138.739
+lavfi.scene_score=0.940505
+frame:41   pts:4222218 pts_time:140.741
+lavfi.scene_score=0.946595
+frame:42   pts:4388384 pts_time:146.279
+lavfi.scene_score=0.947260
+frame:43   pts:4539535 pts_time:151.318
+lavfi.scene_score=0.824778
+frame:44   pts:4607603 pts_time:153.587
+lavfi.scene_score=0.790284
+frame:45   pts:4636632 pts_time:154.554
+lavfi.scene_score=0.769917
+frame:46   pts:4774770 pts_time:159.159
+lavfi.scene_score=0.739721
+frame:47   pts:4867863 pts_time:162.262
+lavfi.scene_score=0.741086
+frame:48   pts:4915911 pts_time:163.864
+lavfi.scene_score=0.479013
+frame:49   pts:5044039 pts_time:168.135
+lavfi.scene_score=0.874785
+frame:50   pts:5146141 pts_time:171.538
+lavfi.scene_score=0.704135
+frame:51   pts:5185180 pts_time:172.839
+lavfi.scene_score=0.516432
+frame:52   pts:5820815 pts_time:194.027
+lavfi.scene_score=0.314067
+frame:53   pts:5871866 pts_time:195.729
+lavfi.scene_score=0.466514
+frame:54   pts:5946941 pts_time:198.231
+lavfi.scene_score=0.461583
+frame:55   pts:6046040 pts_time:201.535
+lavfi.scene_score=0.410053
+frame:56   pts:6075069 pts_time:202.502
+lavfi.scene_score=0.300179
+frame:57   pts:6117111 pts_time:203.904
+lavfi.scene_score=0.337685
+frame:58   pts:6142136 pts_time:204.738
+lavfi.scene_score=0.477971
+frame:59   pts:6181175 pts_time:206.039
+lavfi.scene_score=0.323891
+frame:60   pts:6224218 pts_time:207.474
+lavfi.scene_score=0.417906
+frame:61   pts:6305299 pts_time:210.177
+lavfi.scene_score=0.305837
+frame:62   pts:6329323 pts_time:210.977
+lavfi.scene_score=0.489104
+frame:63   pts:6401395 pts_time:213.38
+lavfi.scene_score=0.328301
+frame:64   pts:6435429 pts_time:214.514
+lavfi.scene_score=0.461809
+frame:65   pts:6528522 pts_time:217.617
+lavfi.scene_score=0.439006
+frame:66   pts:6586580 pts_time:219.553
+lavfi.scene_score=0.345414
+frame:67   pts:6809803 pts_time:226.993
+lavfi.scene_score=0.452962
+frame:68   pts:7091084 pts_time:236.369
+lavfi.scene_score=0.469722
+frame:69   pts:7278271 pts_time:242.609
+lavfi.scene_score=0.663843
+frame:70   pts:7542535 pts_time:251.418
+lavfi.scene_score=0.541629
+frame:71   pts:7677670 pts_time:255.922
+lavfi.scene_score=1.000000
+frame:72   pts:7683676 pts_time:256.123
+lavfi.scene_score=0.462433
+frame:73   pts:7771764 pts_time:259.059
+lavfi.scene_score=0.392854
+frame:74   pts:7809802 pts_time:260.327
+lavfi.scene_score=0.865626
+frame:75   pts:7850843 pts_time:261.695
+lavfi.scene_score=0.769185
+frame:76   pts:7961954 pts_time:265.398
+lavfi.scene_score=0.693417
+frame:77   pts:8021013 pts_time:267.367
+lavfi.scene_score=0.604746
+frame:78   pts:8065057 pts_time:268.835
+lavfi.scene_score=1.000000
+frame:79   pts:8193185 pts_time:273.106
+lavfi.scene_score=0.864087
+frame:80   pts:8268260 pts_time:275.609
+lavfi.scene_score=1.000000
+frame:81   pts:8352344 pts_time:278.411
+lavfi.scene_score=1.000000
+frame:82   pts:9139130 pts_time:304.638
+lavfi.scene_score=0.384897
+frame:83   pts:9306297 pts_time:310.21
+lavfi.scene_score=0.597037
+frame:84   pts:9328319 pts_time:310.944
+lavfi.scene_score=0.562478
+frame:85   pts:9354345 pts_time:311.812
+lavfi.scene_score=0.438652
+frame:86   pts:9377368 pts_time:312.579
+lavfi.scene_score=0.484524
+frame:87   pts:9438429 pts_time:314.614
+lavfi.scene_score=0.512635
+frame:88   pts:9540531 pts_time:318.018
+lavfi.scene_score=0.504476
+frame:89   pts:10078068 pts_time:335.936
+lavfi.scene_score=0.477398
+frame:90   pts:10321311 pts_time:344.044
+lavfi.scene_score=1.000000
+frame:91   pts:10327317 pts_time:344.244
+lavfi.scene_score=1.000000
+frame:92   pts:10628618 pts_time:354.287
+lavfi.scene_score=0.491755
+frame:93   pts:10754744 pts_time:358.491
+lavfi.scene_score=0.460210
+frame:94   pts:11030019 pts_time:367.667
+lavfi.scene_score=0.504234
+frame:95   pts:11137126 pts_time:371.238
+lavfi.scene_score=0.549256
+frame:96   pts:11167156 pts_time:372.239
+lavfi.scene_score=0.637406
+frame:97   pts:11245234 pts_time:374.841
+lavfi.scene_score=0.586157
+frame:98   pts:11273262 pts_time:375.775
+lavfi.scene_score=0.563507
+frame:99   pts:11305294 pts_time:376.843
+lavfi.scene_score=0.500135
+frame:100  pts:11338327 pts_time:377.944
+lavfi.scene_score=0.445470
+frame:101  pts:11369358 pts_time:378.979
+lavfi.scene_score=0.460887
+frame:102  pts:11446435 pts_time:381.548
+lavfi.scene_score=0.617415
+frame:103  pts:11495484 pts_time:383.183
+lavfi.scene_score=0.613348
+frame:104  pts:11850839 pts_time:395.028
+lavfi.scene_score=0.529963
+frame:105  pts:11909898 pts_time:396.997
+lavfi.scene_score=0.501981
+frame:106  pts:12036024 pts_time:401.201
+lavfi.scene_score=0.487109
+frame:107  pts:12242230 pts_time:408.074
+lavfi.scene_score=1.000000
+frame:108  pts:12248236 pts_time:408.275
+lavfi.scene_score=1.000000
+frame:109  pts:12620608 pts_time:420.687
+lavfi.scene_score=1.000000
+frame:110  pts:12686674 pts_time:422.889
+lavfi.scene_score=1.000000
+frame:111  pts:13269256 pts_time:442.309
+lavfi.scene_score=0.448137
+frame:112  pts:13338325 pts_time:444.611
+lavfi.scene_score=0.429401
+frame:113  pts:13445432 pts_time:448.181
+lavfi.scene_score=0.426122
+frame:114  pts:13671658 pts_time:455.722
+lavfi.scene_score=0.489393
+frame:115  pts:13715702 pts_time:457.19
+lavfi.scene_score=0.503573
+frame:116  pts:14324310 pts_time:477.477
+lavfi.scene_score=0.526414
+frame:117  pts:14367353 pts_time:478.912
+lavfi.scene_score=0.531798
+frame:118  pts:14431417 pts_time:481.047
+lavfi.scene_score=0.532755
+frame:119  pts:14519505 pts_time:483.984
+lavfi.scene_score=0.483494
+frame:120  pts:14601587 pts_time:486.72
+lavfi.scene_score=0.495158
+frame:121  pts:14662648 pts_time:488.755
+lavfi.scene_score=1.000000
+frame:122  pts:14668654 pts_time:488.955
+lavfi.scene_score=1.000000
+frame:123  pts:14762748 pts_time:492.092
+lavfi.scene_score=0.465124
+frame:124  pts:14856842 pts_time:495.228
+lavfi.scene_score=0.483864
+frame:125  pts:15320305 pts_time:510.677
+lavfi.scene_score=0.395445
+frame:126  pts:15380365 pts_time:512.679
+lavfi.scene_score=0.403217
+frame:127  pts:15455440 pts_time:515.181
+lavfi.scene_score=0.570028
+frame:128  pts:16731715 pts_time:557.724
+lavfi.scene_score=1.000000
+frame:129  pts:16759743 pts_time:558.658
+lavfi.scene_score=0.481577
+frame:130  pts:16788772 pts_time:559.626
+lavfi.scene_score=1.000000
+frame:131  pts:18458440 pts_time:615.281
+lavfi.scene_score=0.460870
+frame:132  pts:18573555 pts_time:619.119
+lavfi.scene_score=0.390011
+frame:133  pts:18640622 pts_time:621.354
+lavfi.scene_score=1.000000
+frame:134  pts:18646628 pts_time:621.554
+lavfi.scene_score=1.000000
+frame:135  pts:19572553 pts_time:652.418
+lavfi.scene_score=1.000000
+frame:136  pts:19578559 pts_time:652.619
+lavfi.scene_score=1.000000
+frame:137  pts:20329309 pts_time:677.644
+lavfi.scene_score=0.445342
+frame:138  pts:20906886 pts_time:696.896
+lavfi.scene_score=1.000000
+frame:139  pts:20912892 pts_time:697.096
+lavfi.scene_score=1.000000
+frame:140  pts:21376355 pts_time:712.545
+lavfi.scene_score=0.521116
+frame:141  pts:21428407 pts_time:714.28
+lavfi.scene_score=0.523064
+frame:142  pts:21573552 pts_time:719.118
+lavfi.scene_score=0.498607
+frame:143  pts:21696675 pts_time:723.223
+lavfi.scene_score=1.000000
+frame:144  pts:21720699 pts_time:724.023
+lavfi.scene_score=0.388776
+frame:145  pts:21759738 pts_time:725.325
+lavfi.scene_score=0.937976
+frame:146  pts:21873852 pts_time:729.128
+lavfi.scene_score=1.000000
+frame:147  pts:21997976 pts_time:733.266
+lavfi.scene_score=1.000000
+frame:148  pts:22294272 pts_time:743.142
+lavfi.scene_score=1.000000
+frame:149  pts:22344322 pts_time:744.811
+lavfi.scene_score=1.000000
+frame:150  pts:22867845 pts_time:762.262
+lavfi.scene_score=0.661525
+frame:151  pts:22930908 pts_time:764.364
+lavfi.scene_score=0.446355
+frame:152  pts:22966944 pts_time:765.565
+lavfi.scene_score=0.515861
+frame:153  pts:23017995 pts_time:767.267
+lavfi.scene_score=0.499255
+frame:154  pts:23759736 pts_time:791.991
+lavfi.scene_score=0.374981
+frame:155  pts:23859836 pts_time:795.328
+lavfi.scene_score=1.000000
+frame:156  pts:23865842 pts_time:795.528
+lavfi.scene_score=1.000000
+frame:157  pts:24522498 pts_time:817.417
+lavfi.scene_score=0.499137
+frame:158  pts:24573549 pts_time:819.118
+lavfi.scene_score=0.418248
+frame:159  pts:24635611 pts_time:821.187
+lavfi.scene_score=0.429953
+frame:160  pts:25070045 pts_time:835.668
+lavfi.scene_score=0.595503
+frame:161  pts:25134109 pts_time:837.804
+lavfi.scene_score=0.646476
+frame:162  pts:25163138 pts_time:838.771
+lavfi.scene_score=0.553344
+frame:163  pts:25186161 pts_time:839.539
+lavfi.scene_score=0.471723
+frame:164  pts:25350325 pts_time:845.011
+lavfi.scene_score=0.621047
+frame:165  pts:25433408 pts_time:847.78
+lavfi.scene_score=0.537616
+frame:166  pts:26840814 pts_time:894.694
+lavfi.scene_score=0.659219
+frame:167  pts:26917891 pts_time:897.263
+lavfi.scene_score=0.542276
+frame:168  pts:26990964 pts_time:899.699
+lavfi.scene_score=0.463503
+frame:169  pts:27081054 pts_time:902.702
+lavfi.scene_score=0.758316
+frame:170  pts:28716688 pts_time:957.223
+lavfi.scene_score=1.000000
+frame:171  pts:28722694 pts_time:957.423
+lavfi.scene_score=1.000000
+frame:172  pts:29223194 pts_time:974.106
+lavfi.scene_score=0.585200
+frame:173  pts:29252223 pts_time:975.074
+lavfi.scene_score=0.300803
+frame:174  pts:29335306 pts_time:977.844
+lavfi.scene_score=0.387951
+frame:175  pts:29398369 pts_time:979.946
+lavfi.scene_score=0.500284
+frame:176  pts:31260229 pts_time:1042.01
+lavfi.scene_score=0.602941
+frame:177  pts:31324293 pts_time:1044.14
+lavfi.scene_score=0.616365

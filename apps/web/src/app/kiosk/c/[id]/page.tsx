@@ -2,7 +2,7 @@ import { api } from "@/lib/api";
 import { fmtNum, fmtShort, fmtDuration, fmtRelative } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Sparkline } from "@/components/Sparkline";
+import { ViewTimeline, type TLMarker, type TLItem } from "@/components/ViewTimeline";
 import { PublishHeatmap } from "@/components/PublishHeatmap";
 import { HBars, SentimentBar } from "@/components/KioskCharts";
 
@@ -20,22 +20,64 @@ export default async function KioskChannelPage({ params }: { params: Promise<{ i
   const { id } = await params;
   // Let api.channel throw if the API is down (→ 500, which nginx serves stale-good
   // for instead of caching an empty page); only 404 when the channel truly isn't found.
-  const [data, commentsAnalysis] = await Promise.all([
+  const [data, commentsAnalysis, llmSummary] = await Promise.all([
     api.channel(id),
     safe(api.channelCommentsAnalysis(id)),
+    safe(api.channelLlmSummary(id)),
   ]);
 
   if (!("channel" in data) || !data.channel) notFound();
   const { channel, videos, subscriberSeries, publishing } = data;
 
   const latestSubs = subscriberSeries[0]?.subscribers ?? null;
-  // subscriberSeries is newest-first; reverse for a left-to-right trend.
-  const subTrend = [...subscriberSeries]
+  // subscriberSeries is newest-first; reverse for a left-to-right trend and keep
+  // timestamps so video-release markers can be placed by time.
+  const subPoints = [...subscriberSeries]
     .reverse()
-    .map((s) => Number(s.subscribers ?? 0))
-    .filter((n) => n > 0);
+    .map((s) => ({ t: Date.parse(s.observed_at), v: Number(s.subscribers ?? 0) }))
+    .filter((p) => p.v > 0 && Number.isFinite(p.t));
+  const tMin = subPoints[0]?.t ?? 0;
+  const tMax = subPoints[subPoints.length - 1]?.t ?? 0;
+
+  // Video releases that fall inside the tracked window, grouped by day so a burst
+  // of uploads reads as one stacked marker.
+  const relGroups = new Map<string, { t: number; items: TLItem[] }>();
+  for (const v of videos) {
+    if (!v.published_at) continue;
+    const t = Date.parse(v.published_at);
+    if (!Number.isFinite(t) || t < tMin || t > tMax) continue;
+    const day = v.published_at.slice(0, 10);
+    let g = relGroups.get(day);
+    if (!g) {
+      g = { t, items: [] };
+      relGroups.set(day, g);
+    }
+    g.items.push({
+      thumbUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+      title: v.title ?? v.id,
+      meta:
+        `${fmtShort(v.views)} Aufrufe · ${fmtDuration(v.duration_s)}` +
+        (v.variant_count > 1 ? ` · ${v.variant_count} Titel-Tests` : ""),
+      href: `/kiosk/v/${v.id}`,
+    });
+  }
+  const subMarkers: TLMarker[] = [...relGroups.values()]
+    .sort((a, b) => a.t - b.t)
+    .map((g) => {
+      const previews = g.items.map((it) => it.thumbUrl).filter((u): u is string => !!u);
+      return {
+        t: g.t,
+        dateLabel: new Date(g.t).toLocaleDateString("de-DE", { day: "2-digit", month: "short", year: "numeric" }),
+        thumbUrl: previews[0] ?? null,
+        thumbUrls: previews,
+        count: g.items.length,
+        kindLabel: `${g.items.length} Video${g.items.length > 1 ? "s" : ""} veröffentlicht`,
+        items: g.items,
+      };
+    });
 
   const c = commentsAnalysis?.status === "ok" ? commentsAnalysis.data : null;
+  const llm = llmSummary?.status === "ok" ? llmSummary : null;
   const recent = videos.slice(0, 8);
   const totalViews = videos.reduce((a, v) => a + Number(v.views ?? 0), 0);
   const abTests = videos.filter((v) => v.variant_count > 1).length;
@@ -105,11 +147,14 @@ export default async function KioskChannelPage({ params }: { params: Promise<{ i
         )}
       </div>
 
-      {subTrend.length > 3 && (
+      {subPoints.length > 3 && (
         <section className="k-card">
           <div className="k-card-h"><span>Abonnenten-Verlauf</span></div>
-          <Sparkline values={subTrend} height={70} />
-          <p className="k-card-note">{subTrend.length} Messpunkte · aktuell {fmtShort(latestSubs)}</p>
+          <ViewTimeline points={subPoints} markers={subMarkers} height={200} valueLabel="Abonnenten" markerLabel="Video-Releases" />
+          <p className="k-card-note">
+            {subPoints.length} Messpunkte · aktuell {fmtShort(latestSubs)}
+            {subMarkers.length > 0 ? " · Marker = Video-Releases (tippen für Details)" : ""}
+          </p>
         </section>
       )}
 
@@ -137,6 +182,44 @@ export default async function KioskChannelPage({ params }: { params: Promise<{ i
         <section className="k-card">
           <div className="k-card-h"><span>Erfolgreichste Videos</span></div>
           <HBars data={topByViews} href={(vid) => `/kiosk/v/${vid}`} />
+        </section>
+      )}
+
+      {llm && (llm.products.length > 0 || llm.questions.length > 0) && (
+        <section className="k-card">
+          <div className="k-card-h">
+            <span>KI-Analyse: Produkte &amp; Fragen</span>
+            <span className="k-card-note" style={{ margin: 0 }}>{llm.analyzedVideos} Videos analysiert</span>
+          </div>
+          <div className="k-grid-2">
+            {llm.products.length > 0 && (
+              <div>
+                <div className="k-sub-h">Meistgenannte Produkte &amp; Marken</div>
+                <div className="k-titlelist">
+                  {llm.products.slice(0, 20).map((p, i) => (
+                    <div className="k-titlerow" key={i}>
+                      <span className="k-titlerow-t">{p.name}</span>
+                      <span className="k-titlerow-m">
+                        {[p.brand, p.category].filter(Boolean).join(" · ")} · {p.videos}×&nbsp;Video
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {llm.questions.length > 0 && (
+              <div>
+                <div className="k-sub-h">Wiederkehrende Fragen der Community</div>
+                <div className="k-titlelist">
+                  {llm.questions.slice(0, 14).map((q, i) => (
+                    <div className="k-titlerow" key={i}>
+                      <Link className="k-titlerow-t" href={`/kiosk/v/${q.video_id}`}>{q.question}</Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </section>
       )}
 

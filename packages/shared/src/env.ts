@@ -12,6 +12,12 @@ function int(name: string, fallback: number): number {
   return n;
 }
 
+function bool(name: string, fallback: boolean): boolean {
+  const v = process.env[name];
+  if (v === undefined || v === "") return fallback;
+  return v === "1" || v.toLowerCase() === "true";
+}
+
 export const env = {
   DATABASE_URL: () => req("DATABASE_URL", "postgres://datenkrake:datenkrake@localhost:5433/datenkrake"),
   REDIS_URL: () => req("REDIS_URL", "redis://localhost:6380"),
@@ -33,6 +39,9 @@ export const env = {
   VARIANT_MAX_AGE_DAYS: () => int("VARIANT_MAX_AGE_DAYS", 15),
   MAX_VIDEOS_PER_CHANNEL: () => int("MAX_VIDEOS_PER_CHANNEL", 2000),
   COMMENTS_PER_VIDEO: () => int("COMMENTS_PER_VIDEO", 500),
+  // Heavy network/keyword/thumbnail map recomputation. Disable to relieve memory
+  // pressure on the swap-less box; the kiosk keeps serving the last computed maps.
+  MAPS_ENABLED: () => bool("MAPS_ENABLED", true),
 };
 
 export function nowIso(): string {

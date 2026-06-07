@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { resolve } from "node:path";
-import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, comments, commentsMeta, eq, desc, sql, and } from "@datenkrake/db";
+import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, eq, desc, sql, and } from "@datenkrake/db";
 import { env, createLogger } from "@datenkrake/shared";
 import { createMetrics } from "./metrics.js";
 import { getCorpusLists } from "./corpus-lists.js";
@@ -53,12 +53,33 @@ await app.register(fastifyStatic, {
 
 app.get("/health", async () => ({ ok: true, ts: new Date().toISOString() }));
 
-app.get("/stats", async () => computeOverallStats(db));
+// In-process TTL cache for the expensive read-only aggregations. The kiosk hits
+// these on every render and they recompute live (comment-stats ~30s), which melts
+// the single-threaded API under concurrent requests. The underlying data only
+// changes as the worker ingests, so a long cache is fine; the in-flight promise is
+// shared, so concurrent callers never stampede the same computation.
+const STATS_CACHE_TTL_MS = 60 * 60 * 1000; // 60 minutes
+const statsCache = new Map<string, { at: number; value: Promise<unknown> }>();
+function cachedStats<T>(key: string, compute: () => Promise<T>): Promise<T> {
+  const now = Date.now();
+  const hit = statsCache.get(key);
+  if (hit && now - hit.at < STATS_CACHE_TTL_MS) return hit.value as Promise<T>;
+  const entry = { at: now, value: undefined as unknown as Promise<unknown> };
+  entry.value = compute().catch((err) => {
+    // Never cache a failure — evict so the next request recomputes.
+    if (statsCache.get(key) === entry) statsCache.delete(key);
+    throw err;
+  });
+  statsCache.set(key, entry);
+  return entry.value as Promise<T>;
+}
 
-app.get("/comment-stats", async () => computeCommentStats(db));
+app.get("/stats", async () => cachedStats("stats", () => computeOverallStats(db)));
+
+app.get("/comment-stats", async () => cachedStats("comment-stats", () => computeCommentStats(db)));
 
 app.get<{ Querystring: { channel?: string } }>("/thumbnail-stats", async (req) =>
-  computeThumbnailStats(db, req.query.channel),
+  cachedStats(`thumbnail-stats:${req.query.channel ?? ""}`, () => computeThumbnailStats(db, req.query.channel)),
 );
 
 app.get("/metrics", async (_req, reply) => {
@@ -231,6 +252,97 @@ app.get<{ Params: { id: string } }>("/channels/:id/comments-analysis", async (re
   if (!row) return { status: "not_ready" as const };
   return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
 });
+
+// Per-video LLM (Claude) analysis (populated on demand by the worker backfill).
+app.get<{ Params: { id: string } }>("/videos/:id/llm-analysis", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(analysisLlmVideo).where(eq(analysisLlmVideo.videoId, id)).limit(1))[0];
+  if (!row) return { status: "not_ready" as const };
+  return { status: "ok" as const, generatedAt: row.generatedAt, model: row.model, data: row.data };
+});
+
+// Channel-level LLM rollup: most-mentioned products + recurring viewer questions
+// aggregated over the channel's LLM-analysed videos.
+app.get<{ Params: { id: string } }>("/channels/:id/llm-summary", async (req) => {
+  const id = req.params.id;
+  const countRow = (await db.execute<{ n: number }>(sql`
+    SELECT count(*)::int AS n
+    FROM ${analysisLlmVideo} a JOIN ${videos} v ON v.id = a.video_id
+    WHERE v.channel_id = ${id}
+  `))[0];
+  const analyzedVideos = Number(countRow?.n ?? 0);
+  if (analyzedVideos === 0) return { status: "not_ready" as const };
+
+  const products = await db.execute<{ name: string; brand: string; category: string; mentions: number; videos: number }>(sql`
+    WITH prods AS (
+      SELECT a.video_id,
+             NULLIF(trim(p->>'name'), '') AS name,
+             p->>'brand' AS brand, p->>'category' AS category
+      FROM ${analysisLlmVideo} a
+      JOIN ${videos} v ON v.id = a.video_id
+      CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'products', '[]'::jsonb)) p
+      WHERE v.channel_id = ${id}
+    )
+    SELECT max(name) AS name, max(brand) AS brand, max(category) AS category,
+           count(*)::int AS mentions, count(DISTINCT video_id)::int AS videos
+    FROM prods WHERE name IS NOT NULL
+    GROUP BY lower(name)
+    ORDER BY videos DESC, mentions DESC
+    LIMIT 40
+  `);
+
+  const questions = await db.execute<{ video_id: string; video_title: string | null; question: string }>(sql`
+    SELECT a.video_id, ct.title AS video_title, q AS question
+    FROM ${analysisLlmVideo} a
+    JOIN ${videos} v ON v.id = a.video_id
+    LEFT JOIN LATERAL (
+      SELECT title FROM ${videoTitles} WHERE video_id = a.video_id AND is_canonical = true
+      ORDER BY last_seen_at DESC LIMIT 1
+    ) ct ON true
+    CROSS JOIN LATERAL jsonb_array_elements_text(COALESCE(a.data->'comments'->'commonQuestions', '[]'::jsonb)) q
+    WHERE v.channel_id = ${id} AND length(trim(q)) > 0
+    LIMIT 60
+  `);
+
+  return { status: "ok" as const, analyzedVideos, products, questions };
+});
+
+// Scene-wide LLM trends: most-mentioned products/brands across every analysed video.
+app.get("/llm-trends", async () =>
+  cachedStats("llm-trends", async () => {
+    const countRow = (await db.execute<{ n: number }>(sql`SELECT count(*)::int AS n FROM ${analysisLlmVideo}`))[0];
+    const analyzedVideos = Number(countRow?.n ?? 0);
+    if (analyzedVideos === 0) return { status: "not_ready" as const };
+
+    const products = await db.execute<{ name: string; brand: string; category: string; mentions: number; videos: number }>(sql`
+      WITH prods AS (
+        SELECT a.video_id,
+               NULLIF(trim(p->>'name'), '') AS name,
+               p->>'brand' AS brand, p->>'category' AS category
+        FROM ${analysisLlmVideo} a
+        CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'products', '[]'::jsonb)) p
+      )
+      SELECT max(name) AS name, max(brand) AS brand, max(category) AS category,
+             count(*)::int AS mentions, count(DISTINCT video_id)::int AS videos
+      FROM prods WHERE name IS NOT NULL
+      GROUP BY lower(name)
+      ORDER BY videos DESC, mentions DESC
+      LIMIT 50
+    `);
+
+    const categories = await db.execute<{ category: string; mentions: number }>(sql`
+      SELECT NULLIF(trim(lower(p->>'category')), '') AS category, count(*)::int AS mentions
+      FROM ${analysisLlmVideo} a
+      CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'products', '[]'::jsonb)) p
+      GROUP BY 1
+      HAVING NULLIF(trim(lower(p->>'category')), '') IS NOT NULL
+      ORDER BY mentions DESC
+      LIMIT 16
+    `);
+
+    return { status: "ok" as const, analyzedVideos, products, categories };
+  }),
+);
 
 app.get<{ Params: { id: string } }>("/videos/:id/comments", async (req) => {
   const id = req.params.id;
@@ -650,6 +762,66 @@ app.get<{ Querystring: { limit?: string } }>("/recent-changes", async (req) => {
     LIMIT ${limit}
   `);
   return { changes: rows };
+});
+
+// Activity feed for the public kiosk's notification drawer. Unlike /recent-changes
+// (which lists every recorded title/thumbnail, including each video's original), this
+// surfaces only genuine events: newly published videos, plus titles/thumbnails that
+// changed AFTER upload. The first title/thumbnail observed for a video is its baseline
+// (window rn = 1) and is excluded; anything later (rn > 1) is a real change/test.
+app.get<{ Querystring: { limit?: string } }>("/recent-activity", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "60", 10) || 60, 200);
+  const rows = await db.execute<{
+    kind: "video" | "title" | "thumbnail";
+    video_id: string;
+    channel_id: string;
+    channel_title: string | null;
+    detail: string;
+    first_seen_at: string;
+  }>(sql`
+    (
+      SELECT 'video'::text AS kind, v.id AS video_id, v.channel_id, c.title AS channel_title,
+             COALESCE(
+               (SELECT vt.title FROM ${videoTitles} vt
+                WHERE vt.video_id = v.id
+                ORDER BY vt.is_canonical DESC, vt.first_seen_at ASC, vt.id ASC
+                LIMIT 1),
+               v.id
+             ) AS detail,
+             COALESCE(v.published_at, v.uploaded_at, v.first_seen_at) AS first_seen_at
+      FROM ${videos} v
+      JOIN ${channels} c ON c.id = v.channel_id
+    )
+    UNION ALL
+    (
+      SELECT 'title'::text AS kind, x.video_id, x.channel_id, x.channel_title, x.detail, x.first_seen_at
+      FROM (
+        SELECT vt.video_id, v.channel_id, c.title AS channel_title, vt.title AS detail,
+               vt.first_seen_at,
+               ROW_NUMBER() OVER (PARTITION BY vt.video_id ORDER BY vt.first_seen_at ASC, vt.id ASC) AS rn
+        FROM ${videoTitles} vt
+        JOIN ${videos} v ON v.id = vt.video_id
+        JOIN ${channels} c ON c.id = v.channel_id
+      ) x
+      WHERE x.rn > 1
+    )
+    UNION ALL
+    (
+      SELECT 'thumbnail'::text AS kind, x.video_id, x.channel_id, x.channel_title, x.detail, x.first_seen_at
+      FROM (
+        SELECT t.video_id, v.channel_id, c.title AS channel_title, t.storage_path AS detail,
+               t.first_seen_at,
+               ROW_NUMBER() OVER (PARTITION BY t.video_id ORDER BY t.first_seen_at ASC, t.id ASC) AS rn
+        FROM ${thumbnails} t
+        JOIN ${videos} v ON v.id = t.video_id
+        JOIN ${channels} c ON c.id = v.channel_id
+      ) x
+      WHERE x.rn > 1
+    )
+    ORDER BY first_seen_at DESC
+    LIMIT ${limit}
+  `);
+  return { activity: rows };
 });
 
 const port = env.API_PORT();

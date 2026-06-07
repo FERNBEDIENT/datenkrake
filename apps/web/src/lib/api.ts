@@ -1,9 +1,27 @@
-const API = process.env.API_INTERNAL_URL ?? "http://localhost:3011";
+const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function get<T>(path: string): Promise<T> {
-  const res = await fetch(`${API}${path}`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`api ${path} -> ${res.status}`);
-  return res.json() as Promise<T>;
+  // The API closes idle keep-alive sockets; undici can reuse a pooled connection
+  // just after that, surfacing as `UND_ERR_SOCKET: other side closed` and an
+  // intermittent 500 on navigation. The dropped socket is discarded on failure,
+  // so a quick retry gets a fresh one. Only retry transient socket drops — real
+  // HTTP errors (4xx/5xx) surface immediately.
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(`${API}${path}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`api ${path} -> ${res.status}`);
+      return res.json() as Promise<T>;
+    } catch (err) {
+      lastErr = err;
+      const code = (err as { cause?: { code?: string } })?.cause?.code;
+      if (code !== "UND_ERR_SOCKET" && code !== "ECONNRESET") throw err;
+      if (attempt < 2) await sleep(40);
+    }
+  }
+  throw lastErr;
 }
 
 export type ChannelRow = {
@@ -91,6 +109,18 @@ export type Video = {
 
 export type Change = {
   kind: "title" | "thumbnail";
+  video_id: string;
+  channel_id: string;
+  channel_title: string | null;
+  detail: string;
+  first_seen_at: string;
+};
+
+// Activity feed for the kiosk notification drawer: new videos plus title/thumbnail
+// changes that happened AFTER upload (the original baseline is excluded server-side).
+export type ActivityKind = "video" | "title" | "thumbnail";
+export type Activity = {
+  kind: ActivityKind;
   video_id: string;
   channel_id: string;
   channel_title: string | null;
@@ -331,6 +361,68 @@ export type VideoCommentsAnalysisResp =
   | { status: "not_ready" }
   | { status: "ok"; generatedAt: string; data: VideoCommentsAnalysisData };
 
+// ---- LLM (Claude) analysis (mirrors packages/analysis/src/llm.ts) ----
+export type LlmProduct = {
+  name: string;
+  brand: string;
+  category: string;
+  context: string;
+  source: "video" | "comments" | "both";
+};
+
+export type LlmVideoAnalysisData = {
+  summary: string;
+  topics: string[];
+  keyTakeaways: string[];
+  notableClaims: string[];
+  targetAudience: string;
+  videoTone: string;
+  products: LlmProduct[];
+  description: {
+    links: string[];
+    sponsors: string[];
+    affiliateOrDiscountCodes: string[];
+    callsToAction: string[];
+  };
+  comments: {
+    overallSentiment: "very positive" | "positive" | "mixed" | "negative" | "very negative";
+    themes: string[];
+    commonQuestions: string[];
+    praise: string[];
+    criticism: string[];
+    standoutComments: string[];
+    videoRequests: string[];
+  };
+  crossSource: {
+    unansweredQuestions: string[];
+    contradictions: string[];
+  };
+};
+
+export type LlmVideoAnalysisResp =
+  | { status: "not_ready" }
+  | { status: "ok"; generatedAt: string; model: string | null; data: LlmVideoAnalysisData };
+
+export type LlmProductAgg = { name: string; brand: string; category: string; mentions: number; videos: number };
+
+export type LlmChannelSummaryResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      analyzedVideos: number;
+      products: LlmProductAgg[];
+      questions: Array<{ video_id: string; video_title: string | null; question: string }>;
+    };
+
+export type LlmTrendsResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      analyzedVideos: number;
+      products: LlmProductAgg[];
+      categories: Array<{ category: string; mentions: number }>;
+    };
+
 export type ChannelCommentsAnalysisData = {
   videoCount: number;
   videosWithComments: number;
@@ -506,6 +598,9 @@ export const api = {
   channelCommentsAnalysis: (id: string) => get<ChannelCommentsAnalysisResp>(`/channels/${id}/comments-analysis`),
   videoAnalysis: (id: string) => get<VideoAnalysisResp>(`/videos/${id}/analysis`),
   channelAnalysis: (id: string) => get<ChannelAnalysisResp>(`/channels/${id}/analysis`),
+  videoLlmAnalysis: (id: string) => get<LlmVideoAnalysisResp>(`/videos/${id}/llm-analysis`),
+  channelLlmSummary: (id: string) => get<LlmChannelSummaryResp>(`/channels/${id}/llm-summary`),
+  llmTrends: () => get<LlmTrendsResp>("/llm-trends"),
   changes: (limit = 50) => get<{ changes: Change[] }>(`/recent-changes?limit=${limit}`),
   longestWords: (limit = 50) => get<{ words: LongWord[] }>(`/longest-words?limit=${limit}`),
   longestCommentWords: (limit = 200) =>

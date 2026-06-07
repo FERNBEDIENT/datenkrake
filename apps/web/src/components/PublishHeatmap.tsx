@@ -57,7 +57,8 @@ export function PublishHeatmap({
               const x = left + h * cellW;
               nodes.push(
                 <rect key={`g-${d}-${h}`} x={x} y={y} width={cellW - 1} height={cellH - 1}
-                  fill={`rgba(207, 184, 140, ${(intensity * 0.95 + (v > 0 ? 0.05 : 0)).toFixed(3)})`}
+                  fill="var(--accent)"
+                  fillOpacity={(intensity * 0.95 + (v > 0 ? 0.05 : 0)).toFixed(3)}
                   stroke="var(--line)" />,
               );
             }

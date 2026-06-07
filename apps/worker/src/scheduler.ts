@@ -252,7 +252,11 @@ export async function tick(): Promise<void> {
               ELSE             make_interval(secs => ${coldInterval / 1000})
             END
           )
-    ORDER BY v.last_polled_at NULLS FIRST
+    -- Poll by tier priority first (a fresh hot video must not wait behind a large
+    -- cold backlog), then oldest-first within a tier.
+    ORDER BY
+      CASE v.tier WHEN 'hot' THEN 0 WHEN 'warm' THEN 1 WHEN 'cool' THEN 2 ELSE 3 END,
+      v.last_polled_at NULLS FIRST
     LIMIT ${STATS_PRIORITY_BATCH}
   `);
 
@@ -419,21 +423,27 @@ export async function tick(): Promise<void> {
   // Network + content maps are heavy (loads all transcripts, builds the 20k-node
   // commenter map, etc.) and the host runs near its memory ceiling. The data changes
   // slowly, so recompute only every ~3h to keep memory spikes rare and non-overlapping.
-  const netBucket = Math.floor(now / (3 * 60 * 60 * 1000));
-  await analyzeNetworkQueue.add(
-    "network",
-    {},
-    { jobId: `network-${netBucket}`, removeOnComplete: 10, removeOnFail: 5 },
-  );
-
-  // Per-channel graphs: one job per channel (processed one-at-a-time, concurrency 1),
-  // deduped per 30-min bucket. Bounds peak memory vs. the all-at-once loop.
-  for (const c of allChannels) {
-    await channelGraphsQueue.add(
-      "chgraphs",
-      { channelId: c.id },
-      { jobId: `chgraphs-${c.id}-${netBucket}`, removeOnComplete: 50, removeOnFail: 20 },
+  // Gated behind MAPS_ENABLED so they can be turned off entirely to relieve memory
+  // pressure (the kiosk keeps serving the last computed maps from cache).
+  if (env.MAPS_ENABLED()) {
+    const netBucket = Math.floor(now / (3 * 60 * 60 * 1000));
+    await analyzeNetworkQueue.add(
+      "network",
+      {},
+      { jobId: `network-${netBucket}`, removeOnComplete: 10, removeOnFail: 5 },
     );
+
+    // Per-channel graphs: one job per channel (processed one-at-a-time, concurrency 1),
+    // deduped per 30-min bucket. Bounds peak memory vs. the all-at-once loop.
+    for (const c of allChannels) {
+      await channelGraphsQueue.add(
+        "chgraphs",
+        { channelId: c.id },
+        { jobId: `chgraphs-${c.id}-${netBucket}`, removeOnComplete: 50, removeOnFail: 20 },
+      );
+    }
+  } else {
+    log.info("tick: maps disabled (MAPS_ENABLED=0), skipping network + channel-graph recompute");
   }
 
   log.info(`tick: variants=${queuedVariants} comments=${queuedComments} commentsAnalysis=${toAnalyzeComments.length}`);

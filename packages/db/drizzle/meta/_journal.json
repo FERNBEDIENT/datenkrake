@@ -64,6 +64,20 @@
       "when": 1780356957960,
       "tag": "0008_green_dragon_lord",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1780709906407,
+      "tag": "0009_fix_description_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1780831402300,
+      "tag": "0010_right_unicorn",
+      "breakpoints": true
     }
   ]
 }

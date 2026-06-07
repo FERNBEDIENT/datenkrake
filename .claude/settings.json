@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc --noEmit *)",
+      "Bash(pnpm -r typecheck *)",
+      "Bash(pnpm --filter @datenkrake/analysis typecheck *)",
+      "Bash(pnpm --filter @datenkrake/worker typecheck *)",
+      "Bash(pnpm --filter @datenkrake/web typecheck *)",
+      "Bash(pnpm --filter @datenkrake/api typecheck *)",
+      "Bash(docker compose -f infra/compose.prod.yml --env-file .env logs *)",
+      "Bash(docker compose -f infra/compose.prod.yml --env-file .env ps *)"
+    ]
+  }
+}

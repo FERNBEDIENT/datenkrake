@@ -12,6 +12,7 @@ import {
   customType,
   primaryKey,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 const bytea = customType<{ data: Buffer; default: false }>({
   dataType() {
@@ -116,7 +117,11 @@ export const videoDescriptions = pgTable(
     lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => ({
-    uniq: uniqueIndex("video_descriptions_uniq").on(t.videoId, t.description),
+    // Dedup distinct descriptions per video. Index the md5 of the description, not
+    // the raw text: a btree key maxes out at ~2704 bytes and YouTube descriptions
+    // routinely exceed that, which previously made the upsert (and thus the whole
+    // poll-stats job) throw. See migration 0009.
+    uniq: uniqueIndex("video_descriptions_uniq").on(t.videoId, sql`md5(${t.description})`),
   }),
 );
 
@@ -223,6 +228,18 @@ export const comments = pgTable(
     byParent: index("comments_parent_idx").on(t.parentId),
   }),
 );
+
+// Per-video LLM (Claude) analysis: summary, products/brands, comment insights,
+// monetization. Populated on demand by the worker's backfill-llm runner (not the
+// auto scheduler), mirroring the analysis_video / analysis_comments_video shape.
+export const analysisLlmVideo = pgTable("analysis_llm_video", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  model: text("model"),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
 
 export const analysisCommentsVideo = pgTable("analysis_comments_video", {
   videoId: text("video_id")

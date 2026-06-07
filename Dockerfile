@@ -13,9 +13,10 @@ WORKDIR /app
 FROM base AS deps
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY tsconfig.base.json ./
-COPY packages/db/package.json     packages/db/package.json
-COPY packages/yt/package.json     packages/yt/package.json
-COPY packages/shared/package.json packages/shared/package.json
+COPY packages/db/package.json       packages/db/package.json
+COPY packages/yt/package.json       packages/yt/package.json
+COPY packages/shared/package.json   packages/shared/package.json
+COPY packages/analysis/package.json packages/analysis/package.json
 COPY apps/api/package.json        apps/api/package.json
 COPY apps/worker/package.json     apps/worker/package.json
 COPY apps/web/package.json        apps/web/package.json

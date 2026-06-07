@@ -1,4 +1,4 @@
-import { createDb, videos, videoStats, videoDescriptions, transcripts, eq, sql } from "@datenkrake/db";
+import { createDb, videos, videoStats, transcripts, eq, sql } from "@datenkrake/db";
 import { player } from "@datenkrake/yt";
 import { createLogger } from "@datenkrake/shared";
 
@@ -26,13 +26,18 @@ export async function pollStats(db: ReturnType<typeof createDb>, videoId: string
 
   const description = d.shortDescription ?? null;
   if (description) {
-    await db
-      .insert(videoDescriptions)
-      .values({ videoId, description })
-      .onConflictDoUpdate({
-        target: [videoDescriptions.videoId, videoDescriptions.description],
-        set: { lastSeenAt: new Date() },
-      });
+    // Description tracking is best-effort: never let it abort the stats sample or
+    // the last_polled_at update below (a failure here used to freeze polling and
+    // starve the queue). Conflict target matches the md5 expression index (0009).
+    try {
+      await db.execute(sql`
+        INSERT INTO video_descriptions (video_id, description)
+        VALUES (${videoId}, ${description})
+        ON CONFLICT (video_id, md5(description)) DO UPDATE SET last_seen_at = now()
+      `);
+    } catch (e) {
+      log.warn(`description upsert ${videoId} failed: ${String(e)}`);
+    }
   }
 
   // Both publishDate and uploadDate are full ISO-8601 timestamps (with time + tz),

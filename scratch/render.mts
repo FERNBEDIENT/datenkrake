@@ -209,8 +209,11 @@ if (process.env.ALLLABELS === "1") {
   // Poster mode: draw EVERY word's label (no collision-dropping). Font size is absolute
   // (not canvas-scaled) so on a big PX canvas every label is small enough to read on zoom.
   const fontScale = Number(process.env.FONT ?? 1);
+  // label size strongly tracks connectivity: big hubs get big labels, minor words small
   for (let i = 0; i < N; i++) {
-    const fs2 = (isBrand[i] ? 20 : 11 + 10 * Math.sqrt(size[i]! / maxSize)) * fontScale;
+    const t = Math.sqrt(size[i]! / maxSize);
+    let fs2 = (9 + 42 * t) * fontScale;
+    if (isBrand[i]) fs2 = Math.max(fs2, 16 * fontScale); // keep brand labels at least readable
     ctx.font = `${fs2}px Lbl`;
     ctx.fillStyle = isBrand[i] ? "#ffffff" : "#e4ddcb";
     ctx.fillText(terms[i]!, X(xs[i]!) + rPx(i) + 3, Y(ys[i]!));

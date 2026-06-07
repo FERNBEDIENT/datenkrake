@@ -1,35 +1,55 @@
-# node
+# --- Node / JS / TS ---
 node_modules/
 .pnpm-store/
 dist/
 build/
 .next/
+out/
 .turbo/
 *.tsbuildinfo
+next-env.d.ts
 
-# env
+# --- Env ---
 .env
 .env.*
 !.env.example
 
-# logs
+# --- Logs ---
 *.log
 npm-debug.log*
 pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# data / runtime
+# --- Test / coverage ---
+coverage/
+.nyc_output/
+
+# --- Data / runtime ---
 /data/
 /thumbs/
 *.sqlite
 *.sqlite-journal
 
-# editor / os
+# --- Python (legacy/ + analysis/ + anywhere) ---
+**/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Editor / OS ---
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# legacy python (keep tree, drop noise)
-legacy/.venv/
-legacy/**/__pycache__/
-legacy/**/*.pyc
+# --- Local data backups (not for git) ---
+backups/
+
+# --- Claude Code (keep shared settings.json, ignore local + secrets) ---
+.claude/settings.local.json
+.claude/*.local.json
