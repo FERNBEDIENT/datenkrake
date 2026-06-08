@@ -10,6 +10,7 @@ import { ThumbnailMap } from "@/app/netzwerk/thumbnails/ThumbnailMap";
 import { ThumbnailStats } from "@/app/netzwerk/thumbnails/ThumbnailStats";
 import { EmbeddedGraph } from "@/app/netzwerk/EmbeddedGraph";
 import { VideoIdeas } from "../../VideoIdeas";
+import { SponsorsPanel, SponsorsEmpty } from "../../SponsorsPanel";
 import { resolveChannelTab } from "../../channelTabs";
 
 export const dynamic = "force-dynamic";
@@ -91,12 +92,11 @@ export default async function KioskChannelPage({
           safe(api.graph(`transcript_terms:${id}`)),
         ])
       : Promise.resolve([null, null, null] as const);
+  const sponsorsP = tab === "werbung" ? safe(api.sponsors(id)) : Promise.resolve(null);
 
-  const [data, [commentsAnalysis, llmSummary], [thumbGraph, brandGraph, termGraph]] = await Promise.all([
-    dataP,
-    overviewP,
-    mapsP,
-  ]);
+  const [data, [commentsAnalysis, llmSummary], [thumbGraph, brandGraph, termGraph], sponsorsResp] =
+    await Promise.all([dataP, overviewP, mapsP, sponsorsP]);
+  const sponsors = sponsorsResp?.status === "ok" ? sponsorsResp : null;
 
   if (!("channel" in data) || !data.channel) notFound();
   const { channel, videos, subscriberSeries, publishing } = data;
@@ -431,6 +431,9 @@ export default async function KioskChannelPage({
           />
         </>
       )}
+
+      {tab === "werbung" &&
+        (sponsors ? <SponsorsPanel sponsors={sponsors} scope="channel" /> : <SponsorsEmpty scope="channel" />)}
 
       {tab === "ideen" && (
         <VideoIdeas channelId={id} analyzedVideos={videos.filter((v) => v.has_ai).length} />

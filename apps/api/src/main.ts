@@ -13,6 +13,7 @@ import { computeEngagementTiming } from "./engagement-timing.js";
 import { computeUploadRhythm } from "./upload-rhythm.js";
 import { computeThumbnailStats } from "./thumbnail-stats.js";
 import { computeSponsors } from "./sponsors.js";
+import { computePolitics } from "./politics.js";
 import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
 import { search, type Scope } from "./search.js";
@@ -86,7 +87,17 @@ app.get("/engagement-timing", async () => cachedStats("engagement-timing", () =>
 
 app.get("/upload-rhythm", async () => cachedStats("upload-rhythm", () => computeUploadRhythm(db)));
 
-app.get("/sponsors", async () => cachedStats("sponsors", () => computeSponsors(db)));
+app.get<{ Querystring: { channel?: string } }>("/sponsors", async (req) =>
+  cachedStats(`sponsors:${req.query.channel ?? ""}`, () =>
+    computeSponsors(db, req.query.channel),
+  ),
+);
+
+app.get<{ Querystring: { channel?: string } }>("/politics", async (req) =>
+  cachedStats(`politics:${req.query.channel ?? ""}`, () =>
+    computePolitics(db, req.query.channel),
+  ),
+);
 
 app.get<{ Querystring: { channel?: string } }>("/thumbnail-stats", async (req) =>
   cachedStats(`thumbnail-stats:${req.query.channel ?? ""}`, () => computeThumbnailStats(db, req.query.channel)),

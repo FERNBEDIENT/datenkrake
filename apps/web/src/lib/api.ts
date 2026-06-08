@@ -639,6 +639,7 @@ export type SponsorDiscountCode = {
   detail: string | null;
   videoId: string;
   channelTitle: string | null;
+  publishedAt: string | null;
 };
 export type SponsorPlacementBucket = { placement: string; count: number; avgSeconds: number };
 export type SponsorChannelRate = {
@@ -650,6 +651,17 @@ export type SponsorChannelRate = {
   avgCommercialIntent: number;
 };
 export type SponsorSelfPromoBucket = { type: string; count: number };
+export type IntentExampleVideo = {
+  videoId: string;
+  title: string | null;
+  channelTitle: string | null;
+  views: number;
+};
+export type IntentBucket = {
+  intent: number;
+  videos: number;
+  examples: IntentExampleVideo[];
+};
 
 export type SponsorsResp =
   | { status: "not_ready" }
@@ -671,7 +683,49 @@ export type SponsorsResp =
       placements: SponsorPlacementBucket[];
       perChannel: SponsorChannelRate[];
       selfPromo: SponsorSelfPromoBucket[];
-      commercialIntentHistogram: { intent: number; videos: number }[];
+      commercialIntentHistogram: IntentBucket[];
+    };
+
+// ---- politics (mirrors apps/api/src/politics.ts) ----
+export type PoliticsExampleVideo = {
+  videoId: string;
+  title: string | null;
+  channelTitle: string | null;
+  views: number;
+};
+export type PoliticsLeanBucket = {
+  lean: string;
+  videos: number;
+  examples: PoliticsExampleVideo[];
+};
+export type PoliticsTopicAgg = {
+  topic: string;
+  videos: number;
+  channels: number;
+  examples: PoliticsExampleVideo[];
+};
+export type PoliticsChannelRate = {
+  channelId: string;
+  title: string | null;
+  analyzed: number;
+  political: number;
+  politicalPct: number;
+  topLean: string | null;
+};
+export type PoliticsResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      generatedAt: string;
+      analyzedVideos: number;
+      totals: {
+        videosWithPolitics: number;
+        politicalPct: number;
+        distinctTopics: number;
+      };
+      leanDistribution: PoliticsLeanBucket[];
+      topTopics: PoliticsTopicAgg[];
+      perChannel: PoliticsChannelRate[];
     };
 
 // ---- channel idea generator (mirrors packages/analysis/src/ideas.ts) ----
@@ -728,7 +782,10 @@ export const api = {
   engagementTiming: () => get<EngagementTiming>("/engagement-timing"),
   uploadRhythm: () => get<UploadRhythm>("/upload-rhythm"),
   guessVariants: (limit = 24) => get<GuessResp>(`/guess-variants?limit=${limit}`),
-  sponsors: () => get<SponsorsResp>("/sponsors"),
+  sponsors: (channel?: string) =>
+    get<SponsorsResp>(`/sponsors${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
+  politics: (channel?: string) =>
+    get<PoliticsResp>(`/politics${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
   search: (q: string, scope: SearchScope = "all", limit = 200) =>
     get<SearchResult>(`/search?q=${encodeURIComponent(q)}&scope=${scope}&limit=${limit}`),
   channels: () => get<{ channels: ChannelRow[] }>("/channels"),

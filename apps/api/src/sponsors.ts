@@ -35,6 +35,7 @@ export type DiscountCode = {
   detail: string | null;
   videoId: string;
   channelTitle: string | null;
+  publishedAt: string | null;
 };
 
 export type PlacementBucket = { placement: string; count: number; avgSeconds: number };
@@ -49,6 +50,19 @@ export type ChannelSponsorRate = {
 };
 
 export type SelfPromoBucket = { type: string; count: number };
+
+export type IntentExampleVideo = {
+  videoId: string;
+  title: string | null;
+  channelTitle: string | null;
+  views: number;
+};
+
+export type IntentBucket = {
+  intent: number;
+  videos: number;
+  examples: IntentExampleVideo[];
+};
 
 export type Sponsors =
   | { status: "not_ready" }
@@ -70,12 +84,17 @@ export type Sponsors =
       placements: PlacementBucket[];
       perChannel: ChannelSponsorRate[];
       selfPromo: SelfPromoBucket[];
-      commercialIntentHistogram: { intent: number; videos: number }[];
+      commercialIntentHistogram: IntentBucket[];
     };
 
 export async function computeSponsors(
   db: ReturnType<typeof createDb>,
+  channelId?: string,
 ): Promise<Sponsors> {
+  // Optional per-channel scope. Every query below aliases `videos` as `v`, so the
+  // same filter fragment can be appended to each WHERE; empty for the global view.
+  const onChan = channelId ? sql`AND v.channel_id = ${channelId}` : sql``;
+
   const head = (await db.execute<{
     analyzed: number;
     with_sponsor: number;
@@ -84,10 +103,12 @@ export async function computeSponsors(
     SELECT
       count(*)::int AS analyzed,
       count(*) FILTER (
-        WHERE COALESCE((data->'videoStats'->>'hasSponsor')::boolean, false)
+        WHERE COALESCE((a.data->'videoStats'->>'hasSponsor')::boolean, false)
       )::int AS with_sponsor,
-      COALESCE(avg((data->'videoStats'->>'commercialIntent')::numeric), 0)::float AS avg_ci
-    FROM analysis_llm_video
+      COALESCE(avg((a.data->'videoStats'->>'commercialIntent')::numeric), 0)::float AS avg_ci
+    FROM analysis_llm_video a
+    JOIN videos v ON v.id = a.video_id
+    WHERE TRUE ${onChan}
   `))[0];
 
   const analyzedVideos = Number(head?.analyzed ?? 0);
@@ -109,6 +130,7 @@ export async function computeSponsors(
       FROM analysis_llm_video a
       JOIN videos v ON v.id = a.video_id
       CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
+      WHERE TRUE ${onChan}
     )
     SELECT max(sponsor) AS sponsor,
       count(DISTINCT video_id)::int AS videos,
@@ -128,12 +150,15 @@ export async function computeSponsors(
       COALESCE(sum(COALESCE((s->>'approxSeconds')::numeric, 0)), 0)::int AS secs,
       count(DISTINCT lower(NULLIF(trim(s->>'sponsor'), '')))::int AS sponsors
     FROM analysis_llm_video a
+    JOIN videos v ON v.id = a.video_id
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
     WHERE NULLIF(trim(s->>'sponsor'), '') IS NOT NULL
-      AND COALESCE((s->>'isOwnProduct')::boolean, false) = false
+      AND COALESCE((s->>'isOwnProduct')::boolean, false) = false ${onChan}
   `))[0];
 
-  // Promo / discount codes — one representative row per distinct brand+code.
+  // Promo / discount codes — one representative row per distinct brand+code, kept
+  // as its MOST RECENT sighting (published_at) so the wall can split fresh codes
+  // from stale ones. Newest first overall.
   const codeRows = await db.execute<{
     brand: string | null;
     code: string;
@@ -141,25 +166,31 @@ export async function computeSponsors(
     detail: string | null;
     video_id: string;
     channel_title: string | null;
+    published_at: string | null;
   }>(sql`
-    SELECT DISTINCT ON (lower(coalesce(brand, '')), lower(code))
-      brand, code, type, detail, video_id, channel_title
-    FROM (
-      SELECT
-        NULLIF(trim(d->>'brand'), '') AS brand,
-        NULLIF(trim(d->>'code'), '') AS code,
-        COALESCE(NULLIF(trim(d->>'type'), ''), 'unknown') AS type,
-        NULLIF(trim(d->>'detail'), '') AS detail,
-        a.video_id,
-        c.title AS channel_title
-      FROM analysis_llm_video a
-      JOIN videos v ON v.id = a.video_id
-      JOIN channels c ON c.id = v.channel_id
-      CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'discounts', '[]'::jsonb)) d
-    ) q
-    WHERE code IS NOT NULL
-    ORDER BY lower(coalesce(brand, '')), lower(code)
-    LIMIT 80
+    SELECT * FROM (
+      SELECT DISTINCT ON (lower(coalesce(brand, '')), lower(code))
+        brand, code, type, detail, video_id, channel_title, published_at
+      FROM (
+        SELECT
+          NULLIF(trim(d->>'brand'), '') AS brand,
+          NULLIF(trim(d->>'code'), '') AS code,
+          COALESCE(NULLIF(trim(d->>'type'), ''), 'unknown') AS type,
+          NULLIF(trim(d->>'detail'), '') AS detail,
+          a.video_id,
+          c.title AS channel_title,
+          COALESCE(v.published_at, v.uploaded_at) AS published_at
+        FROM analysis_llm_video a
+        JOIN videos v ON v.id = a.video_id
+        JOIN channels c ON c.id = v.channel_id
+        CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'discounts', '[]'::jsonb)) d
+        WHERE TRUE ${onChan}
+      ) q
+      WHERE code IS NOT NULL
+      ORDER BY lower(coalesce(brand, '')), lower(code), published_at DESC NULLS LAST
+    ) dedup
+    ORDER BY published_at DESC NULLS LAST
+    LIMIT 160
   `);
 
   // Where the ad reads sit in the video (external sponsors only).
@@ -169,8 +200,9 @@ export async function computeSponsors(
       count(*)::int AS count,
       COALESCE(avg(NULLIF((s->>'approxSeconds')::numeric, 0)), 0)::int AS avg_seconds
     FROM analysis_llm_video a
+    JOIN videos v ON v.id = a.video_id
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
-    WHERE COALESCE((s->>'isOwnProduct')::boolean, false) = false
+    WHERE COALESCE((s->>'isOwnProduct')::boolean, false) = false ${onChan}
     GROUP BY 1
     ORDER BY count DESC
   `);
@@ -192,6 +224,7 @@ export async function computeSponsors(
     FROM analysis_llm_video a
     JOIN videos v ON v.id = a.video_id
     JOIN channels c ON c.id = v.channel_id
+    WHERE TRUE ${onChan}
     GROUP BY v.channel_id, c.title
     HAVING count(*) >= 3
     ORDER BY
@@ -204,24 +237,83 @@ export async function computeSponsors(
   const selfPromoRows = await db.execute<{ type: string; count: number }>(sql`
     SELECT COALESCE(NULLIF(trim(sp->>'type'), ''), 'other') AS type, count(*)::int AS count
     FROM analysis_llm_video a
+    JOIN videos v ON v.id = a.video_id
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'selfPromo', '[]'::jsonb)) sp
+    WHERE TRUE ${onChan}
     GROUP BY 1
     ORDER BY count DESC
   `);
 
   const ciRows = await db.execute<{ intent: number; videos: number }>(sql`
-    SELECT (data->'videoStats'->>'commercialIntent')::int AS intent, count(*)::int AS videos
-    FROM analysis_llm_video
-    WHERE data->'videoStats'->>'commercialIntent' IS NOT NULL
+    SELECT (a.data->'videoStats'->>'commercialIntent')::int AS intent, count(*)::int AS videos
+    FROM analysis_llm_video a
+    JOIN videos v ON v.id = a.video_id
+    WHERE a.data->'videoStats'->>'commercialIntent' IS NOT NULL ${onChan}
     GROUP BY 1
     ORDER BY 1
   `);
 
+  // Up to 6 example videos per intent level (most-viewed first) so tapping a bar
+  // in the histogram can reveal what "Verkaufsdruck 3" actually looks like.
+  const ciExampleRows = await db.execute<{
+    intent: number;
+    video_id: string;
+    title: string | null;
+    channel_title: string | null;
+    views: number;
+  }>(sql`
+    WITH latest_views AS (
+      SELECT DISTINCT ON (video_id) video_id, views
+      FROM video_stats
+      ORDER BY video_id, observed_at DESC
+    ),
+    ranked AS (
+      SELECT
+        a.video_id,
+        (a.data->'videoStats'->>'commercialIntent')::int AS intent,
+        COALESCE(lv.views, 0) AS views,
+        row_number() OVER (
+          PARTITION BY (a.data->'videoStats'->>'commercialIntent')::int
+          ORDER BY COALESCE(lv.views, 0) DESC, a.video_id
+        ) AS rn
+      FROM analysis_llm_video a
+      LEFT JOIN latest_views lv ON lv.video_id = a.video_id
+      JOIN videos v ON v.id = a.video_id
+      WHERE a.data->'videoStats'->>'commercialIntent' IS NOT NULL ${onChan}
+    )
+    SELECT r.intent, r.video_id, r.views::bigint AS views,
+      vt.title AS title,
+      c.title AS channel_title
+    FROM ranked r
+    JOIN videos v ON v.id = r.video_id
+    JOIN channels c ON c.id = v.channel_id
+    LEFT JOIN LATERAL (
+      SELECT title FROM video_titles WHERE video_id = r.video_id AND is_canonical = true
+      ORDER BY last_seen_at DESC LIMIT 1
+    ) vt ON true
+    WHERE r.rn <= 6
+    ORDER BY r.intent, r.views DESC
+  `);
+
+  const examplesByIntent = new Map<number, IntentExampleVideo[]>();
+  for (const r of ciExampleRows) {
+    const intent = Number(r.intent);
+    const list = examplesByIntent.get(intent) ?? [];
+    list.push({
+      videoId: r.video_id,
+      title: r.title,
+      channelTitle: r.channel_title,
+      views: Number(r.views),
+    });
+    examplesByIntent.set(intent, list);
+  }
+
   const codeCount = (await db.execute<{ n: number }>(sql`
     SELECT count(*)::int AS n
     FROM analysis_llm_video a
+    JOIN videos v ON v.id = a.video_id
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'discounts', '[]'::jsonb)) d
-    WHERE NULLIF(trim(d->>'code'), '') IS NOT NULL
+    WHERE NULLIF(trim(d->>'code'), '') IS NOT NULL ${onChan}
   `))[0];
 
   const withSponsor = Number(head?.with_sponsor ?? 0);
@@ -253,6 +345,7 @@ export async function computeSponsors(
       detail: r.detail,
       videoId: r.video_id,
       channelTitle: r.channel_title,
+      publishedAt: r.published_at ? new Date(r.published_at).toISOString() : null,
     })),
     placements: placementRows.map((r) => ({
       placement: r.placement,
@@ -275,6 +368,7 @@ export async function computeSponsors(
     commercialIntentHistogram: ciRows.map((r) => ({
       intent: Number(r.intent),
       videos: Number(r.videos),
+      examples: examplesByIntent.get(Number(r.intent)) ?? [],
     })),
   };
 }
