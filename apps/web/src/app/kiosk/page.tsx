@@ -15,8 +15,10 @@ import {
   CompareBars,
   ActivityGrid,
 } from "@/components/KioskStats";
+import type { EngagementTimingCell } from "@/lib/api";
 import Link from "next/link";
 import { resolveTab } from "./overviewTabs";
+import { VariantGuess } from "./VariantGuess";
 
 export const dynamic = "force-dynamic";
 
@@ -53,16 +55,24 @@ export default async function KioskHome({
   // degrade gracefully.
   const needNetwork = tab === "ueberblick";
   const needStats = tab === "ueberblick" || tab === "videos" || tab === "kanaele" || tab === "woerter";
-  const needComments = tab !== "videos";
+  const needComments = tab !== "videos" && tab !== "werbung" && tab !== "spiel";
   const needLlm = tab === "ueberblick" || tab === "videos";
-  const [chanResp, net, comments, stats, llmTrends] = await Promise.all([
+  const needEngagement = tab === "aktivitaet";
+  const needSponsors = tab === "werbung";
+  const needGuess = tab === "spiel";
+  const [chanResp, net, comments, stats, llmTrends, engagement, sponsorsResp, guessResp] = await Promise.all([
     api.channels(),
     needNetwork ? safe(api.network()) : Promise.resolve(null),
     needComments ? safe(api.commentStats()) : Promise.resolve(null),
     needStats ? safe(api.stats()) : Promise.resolve(null),
     needLlm ? safe(api.llmTrends()) : Promise.resolve(null),
+    needEngagement ? safe(api.engagementTiming()) : Promise.resolve(null),
+    needSponsors ? safe(api.sponsors()) : Promise.resolve(null),
+    needGuess ? safe(api.guessVariants()) : Promise.resolve(null),
   ]);
   const llm = llmTrends?.status === "ok" ? llmTrends : null;
+  const sponsors = sponsorsResp?.status === "ok" ? sponsorsResp : null;
+  const guessRounds = guessResp?.rounds ?? [];
 
   const channels = chanResp?.channels ?? [];
   if (channels.length === 0) throw new Error("kiosk: no channel data");
@@ -747,6 +757,343 @@ export default async function KioskHome({
           )}
         </>
       )}
+
+      {tab === "aktivitaet" && (() => {
+        const DOW = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+        const peakLabel = (p: { dow: number; hour: number } | null) =>
+          p ? `${DOW[p.dow]} ${String(p.hour).padStart(2, "0")}:00` : "—";
+        // dowBase shifts a cell's dow into the 0-based DOW label index.
+        const peakOf = (
+          cells: { dow: number; hour: number; count: number }[],
+          dowBase: number,
+        ) => {
+          let best: { dow: number; hour: number; v: number } | null = null;
+          for (const c of cells) {
+            if (c.count > 0 && (!best || c.count > best.v)) best = { dow: c.dow - dowBase, hour: c.hour, v: c.count };
+          }
+          return best;
+        };
+
+        const viewsReady = !!engagement && engagement.sampledIntervals > 0;
+        const viewCells = engagement
+          ? engagement.grid.map((c: EngagementTimingCell) => ({ dow: c.dow, hour: c.hour, count: c.views }))
+          : [];
+        const likeCells = engagement
+          ? engagement.grid.map((c: EngagementTimingCell) => ({ dow: c.dow, hour: c.hour, count: c.likes }))
+          : [];
+        const likesReady = !!engagement && engagement.totalLikes > 0;
+        const commentCells = comments?.timing.dowHourGrid ?? [];
+        const commentsReady = commentCells.some((c) => c.count > 0);
+        const commentTotal = commentCells.reduce((a, c) => a + c.count, 0);
+
+        if (!viewsReady && !commentsReady) {
+          return (
+            <section className="k-card">
+              <div className="k-card-h"><span>Wann ist was los?</span></div>
+              <p className="k-empty">
+                Aktivitätsdaten noch nicht verfügbar — es braucht genug eng getaktete Messpunkte, um den
+                Tagesrhythmus abzuleiten.
+              </p>
+            </section>
+          );
+        }
+
+        return (
+          <>
+            <div className="k-hero">
+              <h1>Wann ist was los?</h1>
+              <p>
+                Der Tagesrhythmus der Szene (Wochentag × Stunde, Europe/Berlin). Aufrufe und Likes stammen
+                aus dem Zuwachs zwischen zwei Messungen — nur kurze Intervalle (≤ {engagement?.maxGapMinutes ?? 90} Min.)
+                zählen, daher prägen vor allem die heiß verfolgten Videos das Bild. Kommentare nach ihrem
+                (von YouTube gerundeten) Veröffentlichungszeitpunkt.
+              </p>
+            </div>
+
+            <section className="k-card">
+              <div className="k-card-h"><span>Aktivität im Zeitraum</span></div>
+              <StatGrid>
+                <BigStat
+                  value={fmtShort(engagement?.totalViews ?? 0)}
+                  label="Aufrufe dazugewonnen"
+                  context={viewsReady ? `Stärkste Phase: ${peakLabel(peakOf(viewCells, 1))}.` : "Noch zu wenige Messpunkte."}
+                  tone="accent"
+                />
+                <BigStat
+                  value={likesReady ? fmtShort(engagement!.totalLikes) : "—"}
+                  label="Likes dazugewonnen"
+                  context={likesReady ? `Stärkste Phase: ${peakLabel(peakOf(likeCells, 1))}.` : "Wird ab jetzt erfasst."}
+                  tone="good"
+                />
+                <BigStat
+                  value={fmtShort(commentTotal)}
+                  label="Kommentare mit Zeitstempel"
+                  context={commentsReady ? `Stärkste Phase: ${peakLabel(peakOf(commentCells, 0))}.` : "Noch keine Zeitpunkte bekannt."}
+                />
+              </StatGrid>
+              {!likesReady && (
+                <p className="k-card-note" style={{ margin: "14px 0 0" }}>
+                  Like-Zeiten werden seit Kurzem mitgeschrieben; die Heatmap füllt sich, sobald genug
+                  Messpunkte mit Like-Zahlen vorliegen. Ein historischer Verlauf existiert nicht.
+                </p>
+              )}
+            </section>
+
+            {viewsReady && (
+              <section className="k-card">
+                <div className="k-card-h">
+                  <span>Wann wird geschaut?</span>
+                  <span className="k-card-note" style={{ margin: 0 }}>{fmtShort(engagement!.totalViews)} Aufrufe</span>
+                </div>
+                <ActivityGrid
+                  cells={viewCells}
+                  dowBase={1}
+                  caption={`Aufruf-Zuwachs nach Wochentag × Stunde. Dunkler = mehr. Stärkste Phase: ${peakLabel(peakOf(viewCells, 1))}.`}
+                />
+              </section>
+            )}
+
+            {likesReady && (
+              <section className="k-card">
+                <div className="k-card-h">
+                  <span>Wann wird geliked?</span>
+                  <span className="k-card-note" style={{ margin: 0 }}>{fmtShort(engagement!.totalLikes)} Likes</span>
+                </div>
+                <ActivityGrid
+                  cells={likeCells}
+                  dowBase={1}
+                  caption={`Like-Zuwachs nach Wochentag × Stunde. Dunkler = mehr. Stärkste Phase: ${peakLabel(peakOf(likeCells, 1))}.`}
+                />
+              </section>
+            )}
+
+            {commentsReady && (
+              <section className="k-card">
+                <div className="k-card-h">
+                  <span>Wann wird kommentiert?</span>
+                  <span className="k-card-note" style={{ margin: 0 }}>{fmtShort(commentTotal)} Kommentare</span>
+                </div>
+                <ActivityGrid
+                  cells={commentCells}
+                  caption={`Kommentare nach Wochentag × Stunde, soweit der Zeitpunkt bekannt ist. Stärkste Phase: ${peakLabel(peakOf(commentCells, 0))}.`}
+                />
+              </section>
+            )}
+          </>
+        );
+      })()}
+
+      {tab === "werbung" && (() => {
+        const PLACEMENT_LABEL: Record<string, string> = {
+          "pre-roll": "Am Anfang",
+          "mid-roll": "In der Mitte",
+          integrated: "Eingebaut",
+          "post-roll": "Am Ende",
+          unknown: "Unklar",
+        };
+        const SELFPROMO_LABEL: Record<string, string> = {
+          membership: "Mitgliedschaft",
+          merch: "Merch",
+          "event-tickets": "Event-Tickets",
+          newsletter: "Newsletter",
+          patreon: "Patreon",
+          "own-shop": "Eigener Shop",
+          social: "Social Media",
+          "other-video": "Andere Videos",
+          other: "Sonstiges",
+        };
+        const DISCOUNT_LABEL: Record<string, string> = {
+          percentage: "Prozent",
+          "fixed-amount": "Festbetrag",
+          "free-shipping": "Gratis-Versand",
+          bundle: "Bundle",
+          giveaway: "Gewinnspiel",
+          "sale-event": "Sale",
+          unknown: "",
+        };
+
+        if (!sponsors) {
+          return (
+            <section className="k-card">
+              <div className="k-card-h"><span>Wer zahlt?</span></div>
+              <p className="k-empty">
+                Noch keine KI-Analysen ausgewertet — die Werbe-Auswertung füllt sich, sobald genug
+                Videos durch die Inhaltsanalyse gelaufen sind.
+              </p>
+            </section>
+          );
+        }
+
+        const adMinutes = sponsors.totals.totalAdSeconds / 60;
+        const topSponsorBars = sponsors.topSponsors
+          .slice(0, 12)
+          .map((s) => ({ label: s.sponsor, value: s.videos }));
+        const placementBars = sponsors.placements.map((p) => ({
+          label: PLACEMENT_LABEL[p.placement] ?? p.placement,
+          value: p.count,
+        }));
+        const selfPromoBars = sponsors.selfPromo
+          .slice(0, 9)
+          .map((s) => ({ label: SELFPROMO_LABEL[s.type] ?? s.type, value: s.count }));
+        const ciBars = Array.from({ length: 6 }, (_, i) => ({
+          label: String(i),
+          value: sponsors.commercialIntentHistogram.find((c) => c.intent === i)?.videos ?? 0,
+        }));
+        const maxPct = Math.max(1, ...sponsors.perChannel.map((c) => c.sponsoredPct));
+
+        return (
+          <>
+            <div className="k-hero">
+              <h1>Wer zahlt?</h1>
+              <p>
+                Die Geldspur der Szene — Sponsoren, Werbeblöcke und Rabattcodes, aus {fmtNum(sponsors.analyzedVideos)}{" "}
+                KI-analysierten Videos extrahiert. Wo sitzt die Werbung, wer wirbt am meisten, und welche Codes
+                laufen gerade? Eigene Shop-Plugs der Creator zählen separat als Eigenwerbung.
+              </p>
+            </div>
+
+            <div className="k-tiles">
+              <div className="k-tile">
+                <div className="v">{Math.round(sponsors.totals.sponsoredPct)}%</div>
+                <div className="l">Videos mit Sponsor</div>
+              </div>
+              <div className="k-tile">
+                <div className="v">{fmtNum(sponsors.totals.distinctSponsors)}</div>
+                <div className="l">verschiedene Sponsoren</div>
+              </div>
+              <div className="k-tile">
+                <div className="v">{fmtNum(sponsors.totals.adReads)}</div>
+                <div className="l">Werbeblöcke</div>
+              </div>
+              <div className="k-tile">
+                <div className="v">{fmtShort(Math.round(adMinutes))}</div>
+                <div className="l">Minuten Werbung</div>
+              </div>
+              <div className="k-tile">
+                <div className="v">{fmtNum(sponsors.totals.discountCodes)}</div>
+                <div className="l">Rabattcodes</div>
+              </div>
+            </div>
+
+            <section className="k-card">
+              <div className="k-card-h"><span>Werbung in Zahlen</span></div>
+              <StatGrid>
+                <BigStat
+                  value={`${Math.round(sponsors.totals.sponsoredPct)}%`}
+                  label="der Videos sind gesponsert"
+                  context={`${fmtNum(sponsors.totals.videosWithSponsor)} von ${fmtNum(sponsors.analyzedVideos)} analysierten Videos enthalten mindestens eine bezahlte Platzierung.`}
+                  tone="accent"
+                />
+                <BigStat
+                  value={`${sponsors.totals.avgCommercialIntent.toFixed(1)} / 5`}
+                  label="Verkaufsdruck (Ø)"
+                  context="0 = redaktionell, 5 = Dauerwerbesendung. Der Schnitt über alle analysierten Videos."
+                />
+                <BigStat
+                  value={fmtShort(Math.round(adMinutes))}
+                  label="Minuten Werbung am Stück"
+                  context={`Summe aller ${fmtNum(sponsors.totals.adReads)} erkannten Werbeblöcke — externe Sponsoren, ohne Eigenwerbung.`}
+                />
+                <BigStat
+                  value={fmtNum(sponsors.totals.discountCodes)}
+                  label="Rabatt- & Gutscheincodes"
+                  context="In Videos oder Beschreibungen verteilte Codes — die Wand unten zeigt sie."
+                  tone="good"
+                />
+              </StatGrid>
+            </section>
+
+            {topSponsorBars.length > 0 && (
+              <section className="k-card">
+                <div className="k-card-h"><span>Größte Sponsoren</span></div>
+                <p className="k-card-note">
+                  Wer kauft sich am häufigsten in die Smart-Home-Szene ein — gezählt nach Videos mit einem
+                  Werbeblock dieser Marke.
+                </p>
+                <HBars data={topSponsorBars} />
+              </section>
+            )}
+
+            {sponsors.codes.length > 0 && (
+              <section className="k-card">
+                <div className="k-card-h">
+                  <span>Die Rabattcode-Wand</span>
+                  <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(sponsors.totals.discountCodes)} Codes erfasst</span>
+                </div>
+                <p className="k-card-note">
+                  Promo- und Gutscheincodes aus Videos und Beschreibungen. Ob sie noch gelten, steht auf einem
+                  anderen Blatt.
+                </p>
+                <div className="k-codes">
+                  {sponsors.codes.slice(0, 36).map((c, i) => (
+                    <Link key={i} href={`/kiosk/v/${c.videoId}`} className="k-code">
+                      <span className="k-code-code">{c.code}</span>
+                      <span className="k-code-meta">
+                        {c.brand ?? c.channelTitle ?? "—"}
+                        {DISCOUNT_LABEL[c.type] ? ` · ${DISCOUNT_LABEL[c.type]}` : ""}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <div className="k-grid-2">
+              {placementBars.length > 0 && (
+                <section className="k-card">
+                  <div className="k-card-h"><span>Wo sitzt die Werbung?</span></div>
+                  <p className="k-card-note">
+                    Position der Werbeblöcke im Video. Mid-Roll mitten im Video gilt als am wenigsten überspringbar.
+                  </p>
+                  <CompareBars data={placementBars} fmt={fmtNum} />
+                </section>
+              )}
+              {selfPromoBars.length > 0 && (
+                <section className="k-card">
+                  <div className="k-card-h"><span>Eigenwerbung der Creator</span></div>
+                  <p className="k-card-note">
+                    Kein bezahlter Sponsor, sondern der Creator selbst: Mitgliedschaft, Merch, Patreon &amp; Co.
+                  </p>
+                  <CompareBars data={selfPromoBars} fmt={fmtNum} />
+                </section>
+              )}
+            </div>
+
+            {sponsors.perChannel.length > 0 && (
+              <section className="k-card">
+                <div className="k-card-h"><span>Wer nimmt am meisten Werbung?</span></div>
+                <p className="k-card-note">
+                  Anteil gesponserter Videos je Kanal (mind. 3 analysierte Videos). Antippen öffnet den Kanal.
+                </p>
+                <div className="k-bars">
+                  {sponsors.perChannel.map((c) => (
+                    <Link key={c.channelId} href={`/kiosk/c/${c.channelId}`} className="k-bar-row">
+                      <span className="k-bar-label">{c.title ?? c.channelId}</span>
+                      <span className="k-bar-track">
+                        <span className="k-bar-fill" style={{ width: `${(c.sponsoredPct / maxPct) * 100}%` }} />
+                      </span>
+                      <span className="k-bar-val">
+                        {Math.round(c.sponsoredPct)}% · {c.sponsored}/{c.analyzed}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section className="k-card">
+              <div className="k-card-h"><span>Wie werblich sind die Videos?</span></div>
+              <p className="k-card-note">
+                Verteilung des Verkaufsdrucks (0 = rein redaktionell, 5 = Dauerwerbesendung) über alle
+                analysierten Videos.
+              </p>
+              <BarsV data={ciBars} height={180} fmt={fmtNum} />
+            </section>
+          </>
+        );
+      })()}
+
+      {tab === "spiel" && <VariantGuess rounds={guessRounds} />}
     </div>
   );
 }

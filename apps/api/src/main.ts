@@ -9,7 +9,11 @@ import { getLongestCommentWords } from "./comment-words.js";
 import { getAlliterations } from "./alliterations.js";
 import { computeOverallStats } from "./stats.js";
 import { computeCommentStats } from "./comment-stats.js";
+import { computeEngagementTiming } from "./engagement-timing.js";
+import { computeUploadRhythm } from "./upload-rhythm.js";
 import { computeThumbnailStats } from "./thumbnail-stats.js";
+import { computeSponsors } from "./sponsors.js";
+import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
 import { search, type Scope } from "./search.js";
 import {
@@ -78,6 +82,12 @@ app.get("/stats", async () => cachedStats("stats", () => computeOverallStats(db)
 
 app.get("/comment-stats", async () => cachedStats("comment-stats", () => computeCommentStats(db)));
 
+app.get("/engagement-timing", async () => cachedStats("engagement-timing", () => computeEngagementTiming(db)));
+
+app.get("/upload-rhythm", async () => cachedStats("upload-rhythm", () => computeUploadRhythm(db)));
+
+app.get("/sponsors", async () => cachedStats("sponsors", () => computeSponsors(db)));
+
 app.get<{ Querystring: { channel?: string } }>("/thumbnail-stats", async (req) =>
   cachedStats(`thumbnail-stats:${req.query.channel ?? ""}`, () => computeThumbnailStats(db, req.query.channel)),
 );
@@ -130,12 +140,18 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
     views: number | null;
     variant_count: number;
     thumb_count: number;
+    has_ai: boolean;
+    is_sponsored: boolean;
+    sponsor_name: string | null;
   }>(sql`
     SELECT
       v.id, ct.title, v.published_at, v.duration_s, v.is_short, v.tier,
       vs.views,
       (SELECT count(DISTINCT title_id) FROM ${videoVariants} vv WHERE vv.video_id = v.id) AS variant_count,
-      (SELECT count(*) FROM ${thumbnails} t WHERE t.video_id = v.id) AS thumb_count
+      (SELECT count(*) FROM ${thumbnails} t WHERE t.video_id = v.id) AS thumb_count,
+      (la.present IS NOT NULL) AS has_ai,
+      (COALESCE(la.sponsor_count, 0) > 0) AS is_sponsored,
+      la.sponsor_name
     FROM ${videos} v
     LEFT JOIN LATERAL (
       SELECT title FROM ${videoTitles}
@@ -147,6 +163,19 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
       WHERE video_id = v.id
       ORDER BY observed_at DESC LIMIT 1
     ) vs ON true
+    LEFT JOIN LATERAL (
+      SELECT
+        1 AS present,
+        CASE WHEN jsonb_typeof(al.data->'description'->'sponsors') = 'array'
+             THEN jsonb_array_length(al.data->'description'->'sponsors')
+             ELSE 0 END AS sponsor_count,
+        CASE WHEN jsonb_typeof(al.data->'description'->'sponsors') = 'array'
+             THEN al.data->'description'->'sponsors'->>0
+             ELSE NULL END AS sponsor_name
+      FROM ${analysisLlmVideo} al
+      WHERE al.video_id = v.id
+      LIMIT 1
+    ) la ON true
     WHERE v.channel_id = ${id}
     ORDER BY v.published_at DESC NULLS LAST
     LIMIT 5000
@@ -306,6 +335,14 @@ app.get<{ Params: { id: string } }>("/channels/:id/llm-summary", async (req) => 
 
   return { status: "ok" as const, analyzedVideos, products, questions };
 });
+
+// On-demand channel "Ideen-Generator": aggregates the channel's recent LLM
+// analyses and asks OpenRouter for fresh video ideas + matching sponsors. POST
+// (it's an on-demand generation, not a cached read) and never cached — each click
+// produces a fresh draw. Returns not_ready when the channel has no analysed videos.
+app.post<{ Params: { id: string } }>("/channels/:id/video-ideas", async (req) =>
+  generateVideoIdeas(db, req.params.id),
+);
 
 // Scene-wide LLM trends: most-mentioned products/brands across every analysed video.
 app.get("/llm-trends", async () =>
@@ -822,6 +859,110 @@ app.get<{ Querystring: { limit?: string } }>("/recent-activity", async (req) => 
     LIMIT ${limit}
   `);
   return { activity: rows };
+});
+
+// Title/thumbnail guessing game ("Rate-Spiel"): each round is a video that ran a
+// real A/B test. The player guesses which variant YouTube served most; observation_n
+// is the answer (how often the anonymous poller saw each variant, our proxy for how
+// hard YouTube pushed it). To make every round a fair, distinct visual choice we:
+//   - keep it a *thumbnail* game: each option is a different thumbnail of the same
+//     video, so title-only variants (same image) are collapsed to one representative
+//     (the most-seen variant for that thumbnail);
+//   - require a clear winner: the top option's share of observations must beat the
+//     runner-up's by at least MIN_GAP_PCT percentage points, so it's never a toss-up.
+// We oversample candidate videos in SQL, apply both rules in JS (dropping rounds that
+// no longer qualify), then randomise round and option order. Never cached — a fresh
+// draw on every visit.
+app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "24", 10) || 24, 60);
+  const MIN_GAP_PCT = 5; // winner must lead the runner-up by ≥5 percentage points
+  const MAX_OPTIONS = 4; // distinct thumbnails shown per round
+  const rows = await db.execute<{
+    video_id: string;
+    variant_id: number;
+    thumbnail_id: number;
+    observation_n: number;
+    custom_slot: number | null;
+    title: string;
+    storage_path: string;
+    channel_title: string | null;
+    video_title: string | null;
+  }>(sql`
+    WITH eligible AS (
+      SELECT vv.video_id
+      FROM ${videoVariants} vv
+      GROUP BY vv.video_id
+      -- at least two *different thumbnails* so the choice is visual, not just textual
+      HAVING count(DISTINCT vv.thumbnail_id) >= 2 AND count(*) <= 12
+    ),
+    picked AS (
+      SELECT video_id FROM eligible ORDER BY random() LIMIT ${limit * 4}
+    )
+    SELECT
+      vv.video_id, vv.id AS variant_id, vv.thumbnail_id, vv.observation_n, vv.custom_slot,
+      vt.title AS title, th.storage_path,
+      c.title AS channel_title, ct.title AS video_title
+    FROM ${videoVariants} vv
+    JOIN picked p ON p.video_id = vv.video_id
+    JOIN ${videoTitles} vt ON vt.id = vv.title_id
+    JOIN ${thumbnails} th ON th.id = vv.thumbnail_id
+    JOIN ${videos} v ON v.id = vv.video_id
+    JOIN ${channels} c ON c.id = v.channel_id
+    LEFT JOIN LATERAL (
+      SELECT title FROM ${videoTitles}
+      WHERE video_id = vv.video_id AND is_canonical = true
+      ORDER BY last_seen_at DESC LIMIT 1
+    ) ct ON true
+    ORDER BY vv.video_id
+  `);
+
+  type GuessVariant = { id: number; title: string; thumb: string; observationN: number; customSlot: number | null };
+  type GuessRound = { videoId: string; videoTitle: string | null; channelTitle: string | null; variants: GuessVariant[] };
+
+  // Group raw rows per video, collapsing to one representative variant per thumbnail
+  // (the most-observed), so each option is a visually distinct image.
+  type Acc = { videoTitle: string | null; channelTitle: string | null; byThumb: Map<number, GuessVariant> };
+  const byVideo = new Map<string, Acc>();
+  for (const r of rows) {
+    let acc = byVideo.get(r.video_id);
+    if (!acc) {
+      acc = { videoTitle: r.video_title, channelTitle: r.channel_title, byThumb: new Map() };
+      byVideo.set(r.video_id, acc);
+    }
+    const obs = Number(r.observation_n);
+    const existing = acc.byThumb.get(Number(r.thumbnail_id));
+    if (!existing || obs > existing.observationN) {
+      acc.byThumb.set(Number(r.thumbnail_id), {
+        id: Number(r.variant_id),
+        title: r.title,
+        thumb: r.storage_path,
+        observationN: obs,
+        customSlot: r.custom_slot == null ? null : Number(r.custom_slot),
+      });
+    }
+  }
+
+  const shuffle = <T>(xs: T[]): T[] => {
+    for (let i = xs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [xs[i], xs[j]] = [xs[j]!, xs[i]!];
+    }
+    return xs;
+  };
+
+  const rounds: GuessRound[] = [];
+  for (const [videoId, acc] of byVideo) {
+    // Take the most-seen distinct thumbnails, then require the winner to lead the
+    // runner-up by ≥MIN_GAP_PCT points of total observation share.
+    const opts = [...acc.byThumb.values()].sort((a, b) => b.observationN - a.observationN).slice(0, MAX_OPTIONS);
+    if (opts.length < 2) continue;
+    const total = opts.reduce((s, v) => s + v.observationN, 0) || 1;
+    const gapPct = ((opts[0]!.observationN - opts[1]!.observationN) / total) * 100;
+    if (gapPct < MIN_GAP_PCT) continue;
+    rounds.push({ videoId, videoTitle: acc.videoTitle, channelTitle: acc.channelTitle, variants: shuffle(opts) });
+  }
+
+  return { rounds: shuffle(rounds).slice(0, limit) };
 });
 
 const port = env.API_PORT();

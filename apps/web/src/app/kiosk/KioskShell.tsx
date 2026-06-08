@@ -1,12 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { ChannelRow } from "@/lib/api";
 import { fmtShort } from "@/lib/fmt";
 import { OverviewTabBar } from "./OverviewTabBar";
+import { ChannelTabBar } from "./ChannelTabBar";
 import { NotificationDrawer, AccountDialog } from "./KioskPanels";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
@@ -32,6 +33,8 @@ const ICONS: Record<string, string> = {
     "M15.5,12C18,12 20,14 20,16.5C20,17.38 19.75,18.21 19.31,18.9L22.39,22L21,23.39L17.88,20.32C17.19,20.75 16.37,21 15.5,21C13,21 11,19 11,16.5C11,14 13,12 15.5,12M15.5,14A2.5,2.5 0 0,0 13,16.5A2.5,2.5 0 0,0 15.5,19A2.5,2.5 0 0,0 18,16.5A2.5,2.5 0 0,0 15.5,14M10,4A4,4 0 0,1 14,8C14,8.91 13.69,9.75 13.18,10.43C12.32,10.75 11.55,11.26 10.93,11.91L10,12A4,4 0 0,1 6,8A4,4 0 0,1 10,4M10.05,14L10,14L9.34,14C8.4,14.05 7.5,14.21 6.71,14.46C4.97,15 3.78,15.93 3.78,17C3.78,18.16 5.05,19.07 7,19.62C7.71,18.94 8.5,18.35 9.04,17.78L10.05,14Z",
   magnify:
     "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z",
+  calendarClock:
+    "M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M19,5H5V6H19V5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5Z",
   youtube:
     "M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.07C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.5,18.78 17.18,18.84C15.88,18.91 14.69,18.94 13.59,18.94L12,19C7.81,19 5.2,18.84 4.17,18.56C3.27,18.31 2.69,17.73 2.44,16.83C2.31,16.36 2.22,15.73 2.16,14.93C2.09,14.13 2.06,13.44 2.06,12.84L2,12C2,9.81 2.16,8.2 2.44,7.17C2.69,6.27 3.27,5.69 4.17,5.44C4.64,5.31 5.5,5.22 6.82,5.16C8.12,5.09 9.31,5.06 10.41,5.06L12,5C16.19,5 18.8,5.16 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z",
 };
@@ -114,7 +117,15 @@ const TIME_FORMATS: { label: string; fn: (d: Date) => string }[] = [
 function Clock() {
   const [date, setDate] = useState<string>("");
   const [time, setTime] = useState<string>("");
-  const [alt, setAlt] = useState<{ label: string; value: string } | null>(null);
+  // Which exotic format is shown on hover, plus its freshly-recomputed value.
+  const [altLabel, setAltLabel] = useState<string | null>(null);
+  const [altValue, setAltValue] = useState<string>("");
+  // Ref so the refresh loop always reads the current selection without re-subscribing.
+  const altLabelRef = useRef<string | null>(null);
+  const altTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Wall clock: the date and HH:MM:SS only carry second granularity, so a 1 Hz
+  // tick is all they need.
   useEffect(() => {
     const tick = () => {
       const d = new Date();
@@ -126,17 +137,49 @@ function Clock() {
           year: "numeric",
         }),
       );
-      setTime(d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }));
+      setTime(
+        d.toLocaleTimeString("de-DE", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        }),
+      );
     };
     tick();
     const t = setInterval(tick, 1_000);
     return () => clearInterval(t);
   }, []);
 
-  // Pick a fresh random format each time the cursor enters.
+  // Clear any running refresh loop on unmount.
+  useEffect(() => () => {
+    if (altTimerRef.current != null) clearInterval(altTimerRef.current);
+  }, []);
+
+  // Pick a fresh random format each time the cursor enters. The exotic formats
+  // carry sub-second precision (TID microseconds, ULID milliseconds, …), so refresh
+  // them every 200 ms — those digits then move several times a second instead of
+  // jumping once a second like the wall clock.
   const reveal = () => {
     const f = TIME_FORMATS[Math.floor(Math.random() * TIME_FORMATS.length)];
-    setAlt({ label: f.label, value: f.fn(new Date()) });
+    altLabelRef.current = f.label;
+    setAltLabel(f.label);
+    const update = () => {
+      const sel = altLabelRef.current;
+      if (!sel) return;
+      const fmt = TIME_FORMATS.find((x) => x.label === sel);
+      if (fmt) setAltValue(fmt.fn(new Date()));
+    };
+    update();
+    if (altTimerRef.current != null) clearInterval(altTimerRef.current);
+    altTimerRef.current = setInterval(update, 200);
+  };
+  const hide = () => {
+    altLabelRef.current = null;
+    setAltLabel(null);
+    if (altTimerRef.current != null) {
+      clearInterval(altTimerRef.current);
+      altTimerRef.current = null;
+    }
   };
 
   return (
@@ -144,13 +187,13 @@ function Clock() {
       className="k-clock"
       title="Zufälliges Zeitformat"
       onMouseEnter={reveal}
-      onMouseLeave={() => setAlt(null)}
+      onMouseLeave={hide}
     >
       <span className="k-clock-date">{date}</span>
       <span className="k-clock-sep">|</span>
-      {alt ? (
+      {altLabel ? (
         <span className="k-clock-time">
-          <span className="k-clock-fmt">{alt.label}</span> {alt.value}
+          <span className="k-clock-fmt">{altLabel}</span> {altValue}
         </span>
       ) : (
         <span className="k-clock-time">{time} Uhr</span>
@@ -174,6 +217,12 @@ export function KioskShell({
   const [panel, setPanel] = useState<"none" | "notes" | "account">("none");
   const closePanel = () => setPanel("none");
 
+  // The badge next to Einstellungen counts clicks, starting from the number of channels.
+  const [settingsCount, setSettingsCount] = useState(channels.length);
+  useEffect(() => {
+    setSettingsCount(channels.length);
+  }, [channels.length]);
+
   // Sidebar collapse, mirroring HA's docked/expanded toggle. Persisted so a wall
   // display keeps its state across reloads.
   const [collapsed, setCollapsed] = useState(false);
@@ -191,6 +240,7 @@ export function KioskShell({
   const isHome = path === "/kiosk";
   const isMe = path === "/kiosk/me";
   const isWords = path === "/kiosk/woerter";
+  const isUploads = path === "/kiosk/uploads";
   const activeChannel = path.startsWith("/kiosk/c/")
     ? decodeURIComponent(path.slice("/kiosk/c/".length))
     : null;
@@ -201,6 +251,7 @@ export function KioskShell({
   if (isHome) title = "Übersicht";
   else if (isMe) title = "Finde dich selbst";
   else if (isWords) title = "Finde ein Wort";
+  else if (isUploads) title = "Upload-Rhythmus";
   else if (activeChan) title = activeChan.title ?? activeChan.handle ?? activeChan.id;
   else if (path.startsWith("/kiosk/v/")) title = "Video";
 
@@ -218,6 +269,10 @@ export function KioskShell({
           <Link href="/kiosk" className={`k-nav-item ${isHome ? "active" : ""}`}>
             <span className="k-ico"><Icon name="dashboard" /></span>
             <span className="k-item-text">Übersicht</span>
+          </Link>
+          <Link href="/kiosk/uploads" className={`k-nav-item ${isUploads ? "active" : ""}`}>
+            <span className="k-ico"><Icon name="calendarClock" /></span>
+            <span className="k-item-text">Upload-Rhythmus</span>
           </Link>
           <Link href="/kiosk/me" className={`k-nav-item ${isMe ? "active" : ""}`}>
             <span className="k-ico"><Icon name="accountSearch" /></span>
@@ -249,14 +304,19 @@ export function KioskShell({
 
         <div className="k-side-footer">
           <div className="k-side-divider" />
-          <div className="k-foot-item" title="Einstellungen">
+          <button
+            type="button"
+            className="k-foot-item"
+            title="Einstellungen"
+            onClick={() => setSettingsCount((n) => n + 1)}
+          >
             <span className="k-ico">
               <Icon name="cog" />
-              <span className="k-foot-badge-mini">{channels.length}</span>
+              <span className="k-foot-badge-mini">{settingsCount}</span>
             </span>
             <span className="k-item-text">Einstellungen</span>
-            <span className="k-foot-badge">{channels.length}</span>
-          </div>
+            <span className="k-foot-badge">{settingsCount}</span>
+          </button>
           <button
             type="button"
             className={`k-foot-item ${panel === "notes" ? "active" : ""}`}
@@ -283,6 +343,10 @@ export function KioskShell({
           {isHome ? (
             <Suspense fallback={<span className="k-toolbar-title">Übersicht</span>}>
               <OverviewTabBar />
+            </Suspense>
+          ) : activeChannel ? (
+            <Suspense fallback={<span className="k-toolbar-title">{title}</span>}>
+              <ChannelTabBar />
             </Suspense>
           ) : (
             <span className="k-toolbar-title">{title}</span>

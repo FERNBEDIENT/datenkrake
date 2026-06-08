@@ -21,7 +21,7 @@ export type TLMarker = {
   items: TLItem[]; // full detail rows revealed on hover/tap
 };
 
-export type TLPoint = { t: number; v: number };
+export type TLPoint = { t: number; v: number; likes?: number | null; comments?: number | null };
 
 /**
  * Views-over-time chart (Home Assistant value-axis styling) with A/B-test
@@ -195,6 +195,8 @@ export function ViewTimeline({
             style={{ left: `${(px(cursor!) / W) * 100}%`, top: `${(py(cp.v) / H) * 100}%` }}
           >
             <div className="k-tl-tip-v">{fmtNum(cp.v)} {valueLabel}</div>
+            {cp.likes != null && <div className="k-tl-tip-s">{fmtNum(cp.likes)} Likes</div>}
+            {cp.comments != null && <div className="k-tl-tip-s">{fmtNum(cp.comments)} Kommentare</div>}
             <div className="k-tl-tip-d">{fmtFull(cp.t)}</div>
           </div>
         )}

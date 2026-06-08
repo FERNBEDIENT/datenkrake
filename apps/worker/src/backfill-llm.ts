@@ -1,19 +1,25 @@
 /**
- * On-demand LLM (Claude) analysis backfill for the kiosk.
+ * On-demand LLM analysis backfill for the kiosk.
  *
- * Analyses the most recent N videos of one channel (or all channels) using the
- * data already in the DB (transcript + description + comments) and writes the
- * result into analysis_llm_video. Manual / cost-controlled — NOT wired into the
- * scheduler. Requires ANTHROPIC_API_KEY (read from the env / .env by the SDK).
+ * Analyses the most recent N NON-LIVESTREAM videos UNDER 1H of each channel (or
+ * one channel) using data already in the DB (transcript + description +
+ * comments) and writes the result into analysis_llm_video. Manual /
+ * cost-controlled — NOT wired into the scheduler.
  *
- * Run on the server:
+ * Routes to Anthropic (claude-*) or OpenRouter (slug with a "/", e.g.
+ * deepseek/deepseek-chat-v3.1) based on LLM_MODEL.
+ *
+ * Run on the server (DeepSeek, all channels, 10 in parallel, skip existing):
  *   docker compose -f infra/compose.prod.yml --env-file .env \
- *     run --rm worker node dist/backfill-llm.js [channelId|all] [count]
- * or locally (DB must be reachable):
- *   pnpm --filter @datenkrake/worker exec tsx src/backfill-llm.ts [channelId|all] [count]
+ *     run --rm \
+ *     -v /opt/datenkrake/packages/analysis/src/llm.ts:/app/packages/analysis/src/llm.ts \
+ *     -v /opt/datenkrake/apps/worker/src/backfill-llm.ts:/app/apps/worker/src/backfill-llm.ts \
+ *     -v /opt/datenkrake/apps/worker/src/jobs/analyze-llm-video.ts:/app/apps/worker/src/jobs/analyze-llm-video.ts \
+ *     -e LLM_MODEL=deepseek/deepseek-chat-v3.1 -e LLM_CONCURRENCY=10 \
+ *     worker pnpm --filter @datenkrake/worker exec tsx src/backfill-llm.ts all 10
  *
- * Defaults: channel UCM1jNA8DM90LE4ywxBe8RmA, last 5 videos.
- * Env: LLM_MODEL (default claude-haiku-4-5), LLM_FORCE=1 to re-analyse existing.
+ * Defaults: channel UCM1jNA8DM90LE4ywxBe8RmA, last 5 videos, concurrency 4.
+ * Env: LLM_MODEL, LLM_CONCURRENCY, LLM_FORCE=1 to re-analyse existing.
  */
 import { createDb, channels, videos, sql } from "@datenkrake/db";
 import { env, createLogger } from "@datenkrake/shared";
@@ -24,20 +30,43 @@ const log = createLogger("backfill-llm");
 const TARGET = process.argv[2] ?? "UCM1jNA8DM90LE4ywxBe8RmA";
 const COUNT = Number(process.argv[3] ?? 5);
 const MODEL = process.env.LLM_MODEL ?? "claude-haiku-4-5";
+const CONCURRENCY = Math.max(1, Number(process.env.LLM_CONCURRENCY ?? 4));
 const FORCE = process.env.LLM_FORCE === "1";
+const MAX_DURATION_S = 3600; // only videos under 1 hour
 
+/** Most recent N non-livestream videos under 1h for a channel. */
 async function recentVideoIds(db: ReturnType<typeof createDb>, channelId: string, n: number): Promise<string[]> {
   const rows = await db.execute<{ id: string }>(sql`
     SELECT id FROM ${videos}
     WHERE channel_id = ${channelId}
+      AND was_livestream = false
+      AND duration_s IS NOT NULL
+      AND duration_s < ${MAX_DURATION_S}
     ORDER BY published_at DESC NULLS LAST, first_seen_at DESC
     LIMIT ${n}
   `);
   return rows.map((r) => r.id);
 }
 
+/** Run `worker` over `items` with at most `limit` in flight at once. */
+async function pool<T>(items: T[], limit: number, worker: (item: T) => Promise<void>): Promise<void> {
+  let i = 0;
+  const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (i < items.length) {
+      const idx = i++;
+      await worker(items[idx]!);
+    }
+  });
+  await Promise.all(runners);
+}
+
 async function main(): Promise<void> {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  const openrouter = MODEL.includes("/");
+  if (openrouter && !process.env.OPENROUTER_API_KEY) {
+    log.error("OPENROUTER_API_KEY not set; aborting.");
+    process.exit(1);
+  }
+  if (!openrouter && !process.env.ANTHROPIC_API_KEY) {
     log.error("ANTHROPIC_API_KEY not set; aborting.");
     process.exit(1);
   }
@@ -51,29 +80,38 @@ async function main(): Promise<void> {
     channelIds = [TARGET];
   }
 
-  log.info(`backfill model=${MODEL} force=${FORCE} channels=${channelIds.length} countPerChannel=${COUNT}`);
+  // Resolve the target video set first (per-channel last N), then process the
+  // flattened list with a global concurrency pool.
+  const targets: string[] = [];
+  for (const channelId of channelIds) {
+    const ids = await recentVideoIds(db, channelId, COUNT);
+    targets.push(...ids);
+  }
+
+  log.info(`backfill model=${MODEL} force=${FORCE} concurrency=${CONCURRENCY} channels=${channelIds.length} targets=${targets.length}`);
 
   let ok = 0;
   let skipped = 0;
   let failed = 0;
+  let done = 0;
   let totalCost = 0;
 
-  for (const channelId of channelIds) {
-    const ids = await recentVideoIds(db, channelId, COUNT);
-    log.info(`channel ${channelId}: ${ids.length} recent video(s)`);
-    for (const id of ids) {
-      const res = await analyzeLlmVideo(db, id, { model: MODEL, force: FORCE });
-      if (res.ok) {
-        ok++;
-        totalCost += res.cost;
-      } else if (res.reason === "exists" || res.reason === "no-input") {
-        skipped++;
-      } else {
-        failed++;
-        log.warn(`  ${id}: ${res.reason}`);
-      }
+  await pool(targets, CONCURRENCY, async (id) => {
+    const res = await analyzeLlmVideo(db, id, { model: MODEL, force: FORCE });
+    done++;
+    if (res.ok) {
+      ok++;
+      totalCost += res.cost;
+    } else if (res.reason === "exists" || res.reason === "no-input") {
+      skipped++;
+    } else {
+      failed++;
+      log.warn(`  ${id}: ${res.reason}`);
     }
-  }
+    if (done % 10 === 0 || done === targets.length) {
+      log.info(`progress ${done}/${targets.length} ok=${ok} skipped=${skipped} failed=${failed} cost=$${totalCost.toFixed(4)}`);
+    }
+  });
 
   log.info(`done: ok=${ok} skipped=${skipped} failed=${failed} totalCost=$${totalCost.toFixed(4)}`);
   process.exit(0);

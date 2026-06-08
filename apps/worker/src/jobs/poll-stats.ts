@@ -1,5 +1,5 @@
 import { createDb, videos, videoStats, transcripts, eq, sql } from "@datenkrake/db";
-import { player } from "@datenkrake/yt";
+import { player, next, extractLikes } from "@datenkrake/yt";
 import { createLogger } from "@datenkrake/shared";
 
 const log = createLogger("poll-stats");
@@ -16,11 +16,23 @@ export async function pollStats(db: ReturnType<typeof createDb>, videoId: string
   if (!d) return;
 
   const views = parseInt(d.viewCount ?? "0", 10);
+
+  // Likes aren't in the /player payload — they live in /next. Best-effort: a failed
+  // or unparsable fetch must never block the views sample, so it falls back to null.
+  // (Comments stay null here; comment *timing* is reconstructed from the comments
+  // table's parsed timestamps, which is a better source than a periodic count.)
+  let likes: number | null = null;
+  try {
+    likes = extractLikes(await next(videoId));
+  } catch (e) {
+    log.warn(`next ${videoId} failed: ${String(e)}`);
+  }
+
   await db.insert(videoStats).values({
     videoId,
     observedAt: new Date(),
     views: isFinite(views) ? views : null,
-    likes: null,
+    likes,
     comments: null,
   });
 

@@ -44,6 +44,9 @@ export type VideoRow = {
   views: number | null;
   variant_count: number;
   thumb_count: number;
+  has_ai: boolean;
+  is_sponsored: boolean;
+  sponsor_name: string | null;
 };
 
 export type Channel = {
@@ -571,8 +574,161 @@ export type SearchResult = {
   truncated: { comments: boolean; transcripts: boolean };
 };
 
+export type EngagementTimingCell = {
+  dow: number; // 1=Mon .. 7=Sun
+  hour: number; // 0..23
+  views: number;
+  likes: number;
+  intervals: number;
+};
+
+export type EngagementTiming = {
+  generatedAt: string;
+  windowDays: number;
+  maxGapMinutes: number;
+  sampledIntervals: number;
+  totalViews: number;
+  totalLikes: number;
+  grid: EngagementTimingCell[];
+};
+
+// ---- upload rhythm (mirrors apps/api/src/upload-rhythm.ts) ----
+export type UploadRhythmChannel = {
+  id: string;
+  title: string | null;
+  n: number;
+  firstUpload: string | null;
+  lastUpload: string | null;
+  spanDays: number;
+  uploadsPerWeek: number;
+  uploadsPerMonth: number;
+  medianGapDays: number | null;
+  meanGapDays: number | null;
+  gapCv: number | null;
+  regularityScore: number;
+  typicalHour: number;
+  hourSpreadHours: number;
+  scheduleScore: number;
+  onHourPct: number;
+  onQuarterPct: number;
+  weekdayPct: number;
+  weekendPct: number;
+  topDow: number;
+  topDowPct: number;
+  heatmap: number[]; // length 168, index = (dow-1)*24 + hour
+};
+
+export type UploadRhythm = {
+  generatedAt: string;
+  minUploads: number;
+  channels: UploadRhythmChannel[];
+};
+
+// ---- sponsors / monetization (mirrors apps/api/src/sponsors.ts) ----
+export type SponsorAgg = {
+  sponsor: string;
+  videos: number;
+  channels: number;
+  adReads: number;
+  totalSeconds: number;
+};
+export type SponsorDiscountCode = {
+  brand: string | null;
+  code: string;
+  type: string;
+  detail: string | null;
+  videoId: string;
+  channelTitle: string | null;
+};
+export type SponsorPlacementBucket = { placement: string; count: number; avgSeconds: number };
+export type SponsorChannelRate = {
+  channelId: string;
+  title: string | null;
+  analyzed: number;
+  sponsored: number;
+  sponsoredPct: number;
+  avgCommercialIntent: number;
+};
+export type SponsorSelfPromoBucket = { type: string; count: number };
+
+export type SponsorsResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      generatedAt: string;
+      analyzedVideos: number;
+      totals: {
+        videosWithSponsor: number;
+        sponsoredPct: number;
+        adReads: number;
+        totalAdSeconds: number;
+        distinctSponsors: number;
+        discountCodes: number;
+        avgCommercialIntent: number;
+      };
+      topSponsors: SponsorAgg[];
+      codes: SponsorDiscountCode[];
+      placements: SponsorPlacementBucket[];
+      perChannel: SponsorChannelRate[];
+      selfPromo: SponsorSelfPromoBucket[];
+      commercialIntentHistogram: { intent: number; videos: number }[];
+    };
+
+// ---- channel idea generator (mirrors packages/analysis/src/ideas.ts) ----
+export type VideoIdea = {
+  title: string;
+  hook: string;
+  format: string;
+  basedOn: string;
+  products: string[];
+  suggestedSponsors: string[];
+};
+export type SponsorSuggestion = {
+  sponsor: string;
+  category: string;
+  rationale: string;
+  fit: "strong" | "medium" | "exploratory";
+  returning: boolean;
+};
+export type VideoIdeasResult = {
+  channelProfile: string;
+  videoIdeas: VideoIdea[];
+  sponsorSuggestions: SponsorSuggestion[];
+};
+export type VideoIdeasResp =
+  | { status: "not_ready" }
+  | { status: "error"; reason: string }
+  | {
+      status: "ok";
+      generatedAt: string;
+      model: string;
+      analyzedVideos: number;
+      basedOn: { recentVideos: number; products: number; pastSponsors: number; viewerRequests: number; openQuestions: number };
+      result: VideoIdeasResult;
+    };
+
+// ---- title/thumbnail guessing game (mirrors /guess-variants in api/main.ts) ----
+export type GuessVariant = {
+  id: number;
+  title: string;
+  thumb: string; // storage_path; convert to a /thumbs/ URL on the client
+  observationN: number;
+  customSlot: number | null;
+};
+export type GuessRound = {
+  videoId: string;
+  videoTitle: string | null;
+  channelTitle: string | null;
+  variants: GuessVariant[];
+};
+export type GuessResp = { rounds: GuessRound[] };
+
 export const api = {
   stats: () => get<OverallStats>("/stats"),
+  engagementTiming: () => get<EngagementTiming>("/engagement-timing"),
+  uploadRhythm: () => get<UploadRhythm>("/upload-rhythm"),
+  guessVariants: (limit = 24) => get<GuessResp>(`/guess-variants?limit=${limit}`),
+  sponsors: () => get<SponsorsResp>("/sponsors"),
   search: (q: string, scope: SearchScope = "all", limit = 200) =>
     get<SearchResult>(`/search?q=${encodeURIComponent(q)}&scope=${scope}&limit=${limit}`),
   channels: () => get<{ channels: ChannelRow[] }>("/channels"),

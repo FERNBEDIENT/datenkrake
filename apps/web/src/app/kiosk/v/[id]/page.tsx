@@ -7,6 +7,14 @@ import { ViewTimeline, type TLMarker, type TLItem } from "@/components/ViewTimel
 
 export const dynamic = "force-dynamic";
 
+const SENT_DE: Record<string, string> = {
+  "very positive": "sehr positiv",
+  positive: "positiv",
+  mixed: "gemischt",
+  negative: "negativ",
+  "very negative": "sehr negativ",
+};
+
 async function safe<T>(p: Promise<T>): Promise<T | null> {
   try {
     return await p;
@@ -22,12 +30,25 @@ function thumbHref(storagePath: string): string {
   return `/thumbs/${norm.split("/").slice(-2).join("/")}`;
 }
 
+// LLM contradictions come as a single string like "Video: <claim>. Kommentar:
+// <pushback>". Split it into the two sides so it can render as a diff; fall back
+// to a plain quote when the shape doesn't match.
+function splitContradiction(s: string): { video: string; community: string } | null {
+  const m = s.match(/^\s*(?:Video|Aussage)\s*:?\s*(.+?)\s+(?:Kommentar(?:e)?|Feedback[^:]*|Community)\s*:\s*(.+)$/is);
+  if (!m) return null;
+  return { video: m[1]!.trim().replace(/[.;,\s]+$/, ""), community: m[2]!.trim() };
+}
+
+// Products: video-confirmed and cross-confirmed first, then comment-only mentions.
+const PROD_RANK: Record<string, number> = { both: 0, video: 1, comments: 2 };
+
 export default async function KioskVideoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [data, commentsAnalysis, llmAnalysis] = await Promise.all([
+  const [data, commentsAnalysis, llmAnalysis, videoAnalysis] = await Promise.all([
     api.video(id),
     safe(api.videoCommentsAnalysis(id)),
     safe(api.videoLlmAnalysis(id)),
+    safe(api.videoAnalysis(id)),
   ]);
   if (!("video" in data) || !data.video) notFound();
   const { video, titles, thumbnails, variants, stats } = data;
@@ -40,13 +61,28 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
   // Series are newest-first; reverse for chronological charts.
   const chrono = [...stats].reverse();
   const viewSeries = chrono.map((s) => Number(s.views ?? 0)).filter((n) => n > 0);
-  const firstViews = viewSeries[0] ?? 0;
-  const lastViews = viewSeries[viewSeries.length - 1] ?? 0;
-  const gained = lastViews - firstViews;
+
+  // Likes/comments ride along the same observations — summarise their growth over
+  // the tracked window beside the views figure.
+  const growth = (pick: (s: (typeof chrono)[number]) => number | null) => {
+    const series = chrono.map((s) => Number(pick(s) ?? 0)).filter((n) => n > 0);
+    if (series.length === 0) return null;
+    const first = series[0]!;
+    const last = series[series.length - 1]!;
+    return { first, last, gained: last - first };
+  };
+  const viewsGrowth = growth((s) => s.views);
+  const likesGrowth = growth((s) => s.likes);
+  const commentsGrowth = growth((s) => s.comments);
 
   // Timeline points keep their timestamps so markers can be placed by time.
   const tlPoints = chrono
-    .map((s) => ({ t: Date.parse(s.observedAt), v: Number(s.views ?? 0) }))
+    .map((s) => ({
+      t: Date.parse(s.observedAt),
+      v: Number(s.views ?? 0),
+      likes: s.likes != null ? Number(s.likes) : null,
+      comments: s.comments != null ? Number(s.comments) : null,
+    }))
     .filter((p) => p.v > 0 && Number.isFinite(p.t));
 
   const ca = commentsAnalysis?.status === "ok" ? commentsAnalysis.data : null;
@@ -58,6 +94,49 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
   const monetization = llm
     ? [...llm.description.sponsors, ...llm.description.affiliateOrDiscountCodes]
     : [];
+  const va = videoAnalysis?.status === "ok" ? videoAnalysis.data : null;
+
+  // Sponsorship: prefer the LLM-extracted sponsor names (the "by who"); fall back
+  // to transcript sponsor mentions for a plain yes when no name could be parsed.
+  const sponsorNames = llm?.description.sponsors ?? [];
+  const sponsorMentions = va?.sponsorMentionCount ?? 0;
+  // Without any analysis we can't say either way — distinguish "not analysed" from
+  // an analysed "no sponsor" so the tile doesn't claim a false negative.
+  const hasSponsorData = llm != null || va != null;
+  const isSponsored = sponsorNames.length > 0 || sponsorMentions > 0;
+  const sponsorBy =
+    sponsorNames.length > 0
+      ? sponsorNames[0] + (sponsorNames.length > 1 ? ` +${sponsorNames.length - 1}` : "")
+      : null;
+
+  // Like-Quote: likes per view, the engagement signal that's comparable across videos.
+  const viewsNum = Number(latest?.views ?? 0);
+  const likeRate =
+    viewsNum > 0 && latest?.likes != null ? (Number(latest.likes) / viewsNum) * 100 : null;
+  const productCount = llm?.products.length ?? 0;
+
+  // Comment intent signals (per 100 comments), strongest first.
+  const intentLabels: Record<string, string> = {
+    contentRequest: "Content-Wünsche",
+    productInquiry: "Produkt-/Modellfragen",
+    purchaseIntent: "Kaufabsicht",
+    howToQuestion: "How-to-Fragen",
+    comparison: "Vergleiche",
+    praise: "Lob",
+    gratitude: "Dank",
+    disappointment: "Kritik / Enttäuschung",
+    correction: "Korrekturen",
+    affiliation: "Eigene Erfahrung",
+  };
+  const intentRates = (ca?.intentRates ?? {}) as Record<string, number>;
+  const intentRows = ca
+    ? Object.entries(intentLabels)
+        .map(([k, label]) => ({ label, value: Math.round(intentRates[k] ?? 0) }))
+        .filter((r) => r.value > 0)
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 8)
+    : [];
+  const maxIntent = Math.max(1, ...intentRows.map((r) => r.value));
   const variantTotal = variants.reduce((a, v) => a + v.observationN, 0) || 1;
 
   // A/B discovery markers: group titles, thumbnails and variants by the day they
@@ -137,6 +216,36 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
           };
         });
 
+  // Products ranked so cross-confirmed / video-confirmed lead, comment-only trail.
+  const products = llm
+    ? [...llm.products].sort((a, b) => (PROD_RANK[a.source] ?? 3) - (PROD_RANK[b.source] ?? 3))
+    : [];
+  const shownProducts = products.slice(0, 18);
+
+  const facts = llm
+    ? [
+        llm.videoTone && { l: "Tonfall", v: llm.videoTone },
+        llm.targetAudience && { l: "Zielgruppe", v: llm.targetAudience },
+        { l: "Kommentar-Stimmung", v: SENT_DE[llm.comments.overallSentiment] ?? llm.comments.overallSentiment },
+      ].filter(Boolean as unknown as (x: unknown) => x is { l: string; v: string })
+    : [];
+
+  // Section visibility — only draw a chapter divider when content follows.
+  const hasOverview = !!llm && (llm.keyTakeaways.length > 0 || llm.notableClaims.length > 0 || products.length > 0);
+  const hasCommunity =
+    !!ca ||
+    (!!llm &&
+      (llm.comments.praise.length > 0 ||
+        llm.comments.criticism.length > 0 ||
+        llm.comments.standoutComments.length > 0 ||
+        llm.comments.commonQuestions.length > 0 ||
+        llm.comments.videoRequests.length > 0 ||
+        llm.comments.themes.length > 0 ||
+        llm.crossSource.unansweredQuestions.length > 0 ||
+        llm.crossSource.contradictions.length > 0 ||
+        monetization.length > 0 ||
+        llm.description.callsToAction.length > 0));
+
   return (
     <div className="k-page">
       <div className="k-hero">
@@ -152,109 +261,57 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
       <div className="k-vid-head">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="k-vid-hero-img" src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" />
-        <div className="k-tiles" style={{ flex: 1 }}>
-          <div className="k-tile"><div className="v">{fmtShort(latest?.views ?? null)}</div><div className="l">Aufrufe</div></div>
-          {latest?.likes != null && <div className="k-tile"><div className="v">{fmtShort(latest.likes)}</div><div className="l">Likes</div></div>}
-          {latest?.comments != null && <div className="k-tile"><div className="v">{fmtShort(latest.comments)}</div><div className="l">Kommentare</div></div>}
-          <div className="k-tile"><div className="v">{fmtDuration(video.durationS)}</div><div className="l">{video.isShort ? "Short" : "Dauer"}</div></div>
-          <div className="k-tile"><div className="v">{variants.length}</div><div className="l">A/B-Varianten</div></div>
-          <div className="k-tile"><div className="v">{thumbnails.length}</div><div className="l">Thumbnails</div></div>
-          <div className="k-tile"><div className="v">{titles.length}</div><div className="l">Titel-Versionen</div></div>
-          <div className="k-tile"><div className="v">{video.tier}</div><div className="l">Tier · {fmtRelative(video.lastPolledAt)}</div></div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="k-tiles k-vid-tiles">
+            <div className="k-tile"><div className="v">{fmtShort(latest?.views ?? null)}</div><div className="l">Aufrufe</div></div>
+            {latest?.likes != null && <div className="k-tile"><div className="v">{fmtShort(latest.likes)}</div><div className="l">Likes</div></div>}
+            {latest?.comments != null && <div className="k-tile"><div className="v">{fmtShort(latest.comments)}</div><div className="l">Kommentare</div></div>}
+            {likeRate != null && <div className="k-tile"><div className="v">{likeRate.toFixed(1)}%</div><div className="l">Like-Quote</div></div>}
+            <div className="k-tile"><div className="v">{fmtDuration(video.durationS)}</div><div className="l">{video.isShort ? "Short" : "Dauer"}</div></div>
+            <div className="k-tile">
+              <div
+                className={`v${isSponsored && sponsorBy ? " k-tile-text" : ""}`}
+                style={isSponsored ? { color: "var(--warn)" } : undefined}
+                title={sponsorNames.length > 1 ? sponsorNames.join(", ") : undefined}
+              >
+                {!hasSponsorData ? "—" : isSponsored ? (sponsorBy ?? "Ja") : "Nein"}
+              </div>
+              <div className="l">
+                {!hasSponsorData ? "Sponsoring (keine Daten)" : isSponsored && sponsorBy ? "Gesponsert von" : "Gesponsert"}
+              </div>
+            </div>
+            {productCount > 0 && <div className="k-tile"><div className="v">{productCount}</div><div className="l">Produkte</div></div>}
+            <div className="k-tile"><div className="v">{variants.length}</div><div className="l">A/B-Varianten</div></div>
+            <div className="k-tile"><div className="v">{thumbnails.length}</div><div className="l">Thumbnails</div></div>
+            <div className="k-tile"><div className="v">{titles.length}</div><div className="l">Titel-Versionen</div></div>
+            <div className="k-tile"><div className="v">{video.tier}</div><div className="l">Tier · {fmtRelative(video.lastPolledAt)}</div></div>
+          </div>
         </div>
       </div>
 
-      {llm && (
+      {/* Lead: the KI summary as a single prominent block with at-a-glance facts. */}
+      {llm?.summary && (
         <section className="k-card">
           <div className="k-card-h">
-            <span>KI-Analyse</span>
+            <span>KI-Überblick</span>
             <span className="k-card-note" style={{ margin: 0 }}>{llmModelLabel}</span>
           </div>
-          {llm.summary && <p className="k-card-note" style={{ fontSize: 16, marginTop: 0 }}>{llm.summary}</p>}
-
+          <p className="k-lead">{llm.summary}</p>
+          {facts.length > 0 && (
+            <div className="k-facts">
+              {facts.map((f, i) => (
+                <div className="k-fact" key={i}>
+                  <span className="k-fact-l">{f.l}</span>
+                  <span className="k-fact-v">{f.v}</span>
+                </div>
+              ))}
+            </div>
+          )}
           {llm.topics.length > 0 && (
-            <div className="k-chips" style={{ marginBottom: 8 }}>
-              {llm.topics.slice(0, 12).map((t, i) => <span key={i} className="k-chip">{t}</span>)}
+            <div className="k-chips" style={{ marginTop: 18 }}>
+              {llm.topics.slice(0, 14).map((t, i) => <span key={i} className="k-chip">{t}</span>)}
             </div>
           )}
-
-          {llm.keyTakeaways.length > 0 && (
-            <>
-              <div className="k-sub-h">Kernaussagen</div>
-              <div className="k-titlelist">
-                {llm.keyTakeaways.slice(0, 8).map((t, i) => (
-                  <div className="k-titlerow" key={i}><span className="k-titlerow-t">{t}</span></div>
-                ))}
-              </div>
-            </>
-          )}
-
-          {llm.products.length > 0 && (
-            <>
-              <div className="k-sub-h">Erwähnte Produkte &amp; Marken</div>
-              <div className="k-titlelist">
-                {llm.products.slice(0, 20).map((p, i) => (
-                  <div className="k-titlerow" key={i}>
-                    <span className="k-titlerow-t">{p.name}{p.context ? ` — ${p.context}` : ""}</span>
-                    <span className="k-titlerow-m">
-                      {[p.brand, p.category].filter(Boolean).join(" · ")}
-                      {p.source === "comments" ? " · aus Kommentaren" : p.source === "both" ? " · Video + Kommentare" : ""}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
-          {(llm.comments.commonQuestions.length > 0 || llm.comments.standoutComments.length > 0) && (
-            <div className="k-grid-2">
-              {llm.comments.commonQuestions.length > 0 && (
-                <div>
-                  <div className="k-sub-h">Häufige Fragen aus den Kommentaren</div>
-                  <div className="k-titlelist">
-                    {llm.comments.commonQuestions.slice(0, 8).map((q, i) => (
-                      <div className="k-titlerow" key={i}><span className="k-titlerow-t">{q}</span></div>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {llm.comments.standoutComments.length > 0 && (
-                <div>
-                  <div className="k-sub-h">Bemerkenswerte Kommentare</div>
-                  <div className="k-comments">
-                    {llm.comments.standoutComments.slice(0, 5).map((s, i) => (
-                      <div className="k-comment" key={i}><div className="k-comment-text">{s}</div></div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {llm.crossSource.contradictions.length > 0 && (
-            <>
-              <div className="k-sub-h">Widerspruch / Korrektur aus der Community</div>
-              <div className="k-titlelist">
-                {llm.crossSource.contradictions.slice(0, 6).map((t, i) => (
-                  <div className="k-titlerow" key={i}><span className="k-titlerow-t">{t}</span></div>
-                ))}
-              </div>
-            </>
-          )}
-
-          {(monetization.length > 0 || llm.description.callsToAction.length > 0) && (
-            <>
-              <div className="k-sub-h">Monetarisierung &amp; Aufrufe</div>
-              <div className="k-chips">
-                {monetization.slice(0, 12).map((m, i) => <span key={`m${i}`} className="k-chip">{m}</span>)}
-                {llm.description.callsToAction.slice(0, 8).map((m, i) => <span key={`c${i}`} className="k-chip">{m}</span>)}
-              </div>
-            </>
-          )}
-
-          <p className="k-card-note" style={{ marginBottom: 0 }}>
-            Automatisch erzeugt aus Transkript, Beschreibung und Kommentaren ({llmModelLabel}).
-          </p>
         </section>
       )}
 
@@ -262,9 +319,26 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         <section className="k-card">
           <div className="k-card-h"><span>Aufrufe über Zeit</span></div>
           <ViewTimeline points={tlPoints} markers={tlMarkers} height={200} />
-          <p className="k-card-note">
-            {viewSeries.length} Messpunkte · {fmtNum(firstViews)} → {fmtNum(lastViews)} Aufrufe
-            {gained > 0 ? ` · +${fmtNum(gained)} im Messzeitraum` : ""}
+          <div className="k-facts" style={{ marginTop: 14 }}>
+            {([
+              { l: "Aufrufe", g: viewsGrowth },
+              { l: "Likes", g: likesGrowth },
+              { l: "Kommentare", g: commentsGrowth },
+            ] as const).map(
+              ({ l, g }) =>
+                g && (
+                  <div className="k-fact" key={l}>
+                    <span className="k-fact-l">{l}</span>
+                    <span className="k-fact-v">
+                      {fmtNum(g.first)} → {fmtNum(g.last)}
+                      {g.gained > 0 ? <span style={{ color: "var(--good)" }}> +{fmtShort(g.gained)}</span> : ""}
+                    </span>
+                  </div>
+                ),
+            )}
+          </div>
+          <p className="k-card-note" style={{ margin: "10px 0 0" }}>
+            {viewSeries.length} Messpunkte im Messzeitraum
             {tlMarkers.length > 0 ? " · Marker = neue Titel/Thumbnails (tippen für Varianten)" : ""}
           </p>
         </section>
@@ -277,7 +351,10 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
 
       {variants.length > 0 && (
         <section className="k-card">
-          <div className="k-card-h"><span>A/B-Tests: Titel &amp; Thumbnails</span></div>
+          <div className="k-card-h">
+            <span>A/B-Tests: Titel &amp; Thumbnails</span>
+            <span className="k-card-note" style={{ margin: 0 }}>{variants.length} Varianten</span>
+          </div>
           <p className="k-card-note">
             YouTube spielt verschiedene Titel-/Thumbnail-Bündel aus. Der Balken zeigt, wie oft jede Variante
             beobachtet wurde — also wie stark YouTube sie bevorzugt.
@@ -292,13 +369,8 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
                 const share = (vv.observationN / variantTotal) * 100;
                 return (
                   <div className="k-variant" key={vv.id}>
-                    {th ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={thumbHref(th.storagePath)} alt="" />
-                    ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" />
-                    )}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={th ? thumbHref(th.storagePath) : `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" />
                     <div className="k-variant-title">{t?.title ?? "(unbekannt)"}</div>
                     <div className="k-bar-track"><span className="k-bar-fill" style={{ width: `${share}%` }} /></div>
                     <div className="k-variant-meta">
@@ -311,25 +383,73 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </section>
       )}
 
-      {titles.length > 1 && (
+      {/* ───────── Worum es geht ───────── */}
+      {hasOverview && <div className="k-section-h">Worum es geht</div>}
+
+      {llm && (llm.keyTakeaways.length > 0 || llm.notableClaims.length > 0) && (
+        <div className="k-grid-2">
+          {llm.keyTakeaways.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Kernaussagen</span></div>
+              <div className="k-ranklist">
+                {llm.keyTakeaways.slice(0, 8).map((t, i) => (
+                  <div className="k-rankrow" key={i}>
+                    <span className="k-ranknum">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="k-ranktext">{t}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          {llm.notableClaims.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Bemerkenswerte Aussagen</span></div>
+              <div className="k-quotes">
+                {llm.notableClaims.slice(0, 6).map((t, i) => (
+                  <div className="k-quote" key={i}>{t}</div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+
+      {products.length > 0 && (
         <section className="k-card">
-          <div className="k-card-h"><span>Titel-Verlauf</span></div>
-          <div className="k-titlelist">
-            {titles.map((t) => (
-              <div className="k-titlerow" key={t.id}>
-                <span className="k-titlerow-t">{t.isCanonical ? "★ " : ""}{t.title}</span>
-                <span className="k-titlerow-m">{fmtRelative(t.firstSeenAt)} · {t.observationN}×</span>
+          <div className="k-card-h">
+            <span>Produkte &amp; Marken</span>
+            <span className="k-card-note" style={{ margin: 0 }}>{products.length} erkannt</span>
+          </div>
+          <div className="k-prodgrid">
+            {shownProducts.map((p, i) => (
+              <div className="k-prod" key={i}>
+                <div className="k-prod-name">{p.name}</div>
+                <div className="k-prod-tags">
+                  {p.brand && <span className="k-prod-tag">{p.brand}</span>}
+                  {p.category && <span className="k-prod-tag">{p.category}</span>}
+                  {p.source === "comments" && <span className="k-prod-tag src">aus Kommentaren</span>}
+                  {p.source === "both" && <span className="k-prod-tag src">Video + Kommentare</span>}
+                </div>
+                {p.context && <div className="k-prod-ctx">{p.context}</div>}
               </div>
             ))}
           </div>
+          {products.length > shownProducts.length && (
+            <p className="k-card-note" style={{ margin: "14px 0 0" }}>
+              + {products.length - shownProducts.length} weitere genannt
+            </p>
+          )}
         </section>
       )}
+
+      {/* ───────── Resonanz in der Community ───────── */}
+      {hasCommunity && <div className="k-section-h">Resonanz in der Community</div>}
 
       {ca && (
         <div className="k-grid-2">
           <section className="k-card">
             <div className="k-card-h"><span>Kommentar-Stimmung</span></div>
-            <div className="k-tiles" style={{ marginBottom: 14 }}>
+            <div className="k-tiles" style={{ marginBottom: 16 }}>
               <div className="k-tile"><div className="v">{fmtShort(ca.commentCount)}</div><div className="l">Kommentare</div></div>
               <div className="k-tile"><div className="v">{fmtShort(ca.uniqueAuthors)}</div><div className="l">Personen</div></div>
               <div className="k-tile"><div className="v">{ca.questionRate.toFixed(0)}%</div><div className="l">Fragen</div></div>
@@ -340,11 +460,11 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
               neutralPct={(ca.neutralCount / Math.max(1, ca.commentCount)) * 100}
               negativePct={(ca.negativeCount / Math.max(1, ca.commentCount)) * 100}
             />
-            <div className="k-chips" style={{ marginTop: 16 }}>
-              {ca.topEntities.slice(0, 16).map((e, i) => (
-                <span key={i} className="k-chip">{e.word}</span>
-              ))}
-            </div>
+            {ca.topEntities.length > 0 && (
+              <div className="k-chips" style={{ marginTop: 16 }}>
+                {ca.topEntities.slice(0, 16).map((e, i) => <span key={i} className="k-chip">{e.word}</span>)}
+              </div>
+            )}
           </section>
 
           <section className="k-card">
@@ -362,6 +482,204 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
             </div>
           </section>
         </div>
+      )}
+
+      {llm && (llm.comments.praise.length > 0 || llm.comments.criticism.length > 0) && (
+        <div className="k-grid-2">
+          {llm.comments.praise.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Lob</span></div>
+              <div className="k-pclist">
+                {llm.comments.praise.slice(0, 7).map((t, i) => <div className="k-pc good" key={i}>{t}</div>)}
+              </div>
+            </section>
+          )}
+          {llm.comments.criticism.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Kritik</span></div>
+              <div className="k-pclist">
+                {llm.comments.criticism.slice(0, 7).map((t, i) => <div className="k-pc bad" key={i}>{t}</div>)}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+
+      {llm && llm.comments.standoutComments.length > 0 && (
+        <section className="k-card">
+          <div className="k-card-h"><span>Bemerkenswerte Kommentare</span></div>
+          <div className="k-quotes">
+            {llm.comments.standoutComments.slice(0, 5).map((s, i) => (
+              <div className="k-quote accent" key={i}>{s.replace(/^['"]|['"]$/g, "")}</div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {llm && (llm.comments.commonQuestions.length > 0 || llm.crossSource.unansweredQuestions.length > 0) && (
+        <div className="k-grid-2">
+          {llm.comments.commonQuestions.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Häufige Fragen</span></div>
+              <div className="k-titlelist">
+                {llm.comments.commonQuestions.slice(0, 7).map((q, i) => (
+                  <div className="k-titlerow" key={i}><span className="k-titlerow-t">{q}</span></div>
+                ))}
+              </div>
+            </section>
+          )}
+          {llm.crossSource.unansweredQuestions.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Offene Fragen</span></div>
+              <div className="k-titlelist">
+                {llm.crossSource.unansweredQuestions.slice(0, 7).map((t, i) => (
+                  <div className="k-titlerow" key={i}><span className="k-titlerow-t">{t}</span></div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+
+      {llm && (llm.comments.videoRequests.length > 0 || llm.comments.themes.length > 0) && (
+        <div className="k-grid-2">
+          {llm.comments.videoRequests.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Video-Wünsche</span></div>
+              <div className="k-titlelist">
+                {llm.comments.videoRequests.slice(0, 8).map((t, i) => (
+                  <div className="k-titlerow" key={i}><span className="k-titlerow-t">{t}</span></div>
+                ))}
+              </div>
+            </section>
+          )}
+          {llm.comments.themes.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Diskussionsthemen</span></div>
+              <div className="k-chips">
+                {llm.comments.themes.slice(0, 16).map((t, i) => <span key={i} className="k-chip">{t}</span>)}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+
+      {llm && llm.crossSource.contradictions.length > 0 && (
+        <section className="k-card">
+          <div className="k-card-h"><span>Video gegen Community</span></div>
+          <p className="k-card-note">Wo Kommentare den Aussagen im Video widersprechen oder sie einordnen.</p>
+          <div className="k-diff">
+            {llm.crossSource.contradictions.slice(0, 6).map((c, i) => {
+              const split = splitContradiction(c);
+              return split ? (
+                <div className="k-diff-row" key={i}>
+                  <div className="k-diff-side video">
+                    <span className="k-diff-tag">Im Video</span>
+                    {split.video}
+                  </div>
+                  <div className="k-diff-side comm">
+                    <span className="k-diff-tag">Aus den Kommentaren</span>
+                    {split.community}
+                  </div>
+                </div>
+              ) : (
+                <div className="k-quote accent" key={i}>{c}</div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {intentRows.length > 0 && (
+        <section className="k-card">
+          <div className="k-card-h">
+            <span>Was das Publikum will</span>
+            <span className="k-card-note" style={{ margin: 0 }}>pro 100 Kommentare</span>
+          </div>
+          <div className="k-titlelist">
+            {intentRows.map((r, i) => (
+              <div className="k-titlerow" key={i}>
+                <span className="k-titlerow-t" style={{ flex: 1 }}>{r.label}</span>
+                <span className="k-bar-track" style={{ flex: "0 0 160px", maxWidth: 160 }}>
+                  <span className="k-bar-fill" style={{ width: `${(r.value / maxIntent) * 100}%` }} />
+                </span>
+                <span className="k-titlerow-m">{r.value}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {llm && (monetization.length > 0 || llm.description.callsToAction.length > 0) && (
+        <section className="k-card">
+          <div className="k-card-h"><span>Monetarisierung &amp; Aufrufe</span></div>
+          <div className="k-chips">
+            {monetization.slice(0, 12).map((m, i) => <span key={`m${i}`} className="k-chip">{m}</span>)}
+            {llm.description.callsToAction.slice(0, 8).map((m, i) => <span key={`c${i}`} className="k-chip">{m}</span>)}
+          </div>
+        </section>
+      )}
+
+      {/* ───────── Sprache & Vortrag ───────── */}
+      {va && (
+        <>
+          <div className="k-section-h">Sprache &amp; Vortrag</div>
+          <section className="k-card">
+            <div className="k-card-h"><span>Transkript-Analyse</span></div>
+            <div className="k-tiles" style={{ marginBottom: va.catchphrases.length > 0 || va.topFillers.length > 0 ? 16 : 0 }}>
+              {va.wordsPerMinute != null && (
+                <div className="k-tile"><div className="v">{Math.round(va.wordsPerMinute)}</div><div className="l">Wörter/Min</div></div>
+              )}
+              {va.fleschGerman != null && (
+                <div className="k-tile"><div className="v">{Math.round(va.fleschGerman)}</div><div className="l">Lesbarkeit (Flesch)</div></div>
+              )}
+              <div className="k-tile"><div className="v">{Math.round(va.fillerRate)}</div><div className="l">Füllwörter/1000</div></div>
+              <div className="k-tile"><div className="v">{Math.round(va.mtld)}</div><div className="l">Wortvielfalt (MTLD)</div></div>
+              <div className="k-tile"><div className="v">{va.sentiment.normalizedScore.toFixed(2)}</div><div className="l">Stimmung (−1…1)</div></div>
+              <div className="k-tile"><div className="v">{Math.round(va.lexicalDensity * 100)}%</div><div className="l">Inhaltswörter</div></div>
+              {va.sponsorMentionCount > 0 && (
+                <div className="k-tile"><div className="v">{va.sponsorMentionCount}</div><div className="l">Sponsor-Hinweise</div></div>
+              )}
+              {va.pricesSpoken > 0 && (
+                <div className="k-tile"><div className="v">{va.pricesSpoken}</div><div className="l">Preise genannt</div></div>
+              )}
+            </div>
+            {va.catchphrases.length > 0 && (
+              <>
+                <div className="k-sub-h">Wiederkehrende Phrasen</div>
+                <div className="k-chips">
+                  {va.catchphrases.slice(0, 14).map((c, i) => <span key={i} className="k-chip">{c.phrase}</span>)}
+                </div>
+              </>
+            )}
+            {va.topFillers.length > 0 && (
+              <>
+                <div className="k-sub-h">Häufigste Füllwörter</div>
+                <div className="k-chips">
+                  {va.topFillers.slice(0, 12).map((f, i) => <span key={i} className="k-chip">{f.phrase} · {f.n}</span>)}
+                </div>
+              </>
+            )}
+          </section>
+        </>
+      )}
+
+      {/* ───────── Verlauf ───────── */}
+      {titles.length > 1 && (
+        <>
+          <div className="k-section-h">Verlauf</div>
+          <section className="k-card">
+            <div className="k-card-h"><span>Titel-Verlauf</span></div>
+            <div className="k-titlelist">
+              {titles.map((t) => (
+                <div className="k-titlerow" key={t.id}>
+                  <span className="k-titlerow-t">{t.isCanonical ? "★ " : ""}{t.title}</span>
+                  <span className="k-titlerow-m">{fmtRelative(t.firstSeenAt)} · {t.observationN}×</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
       )}
     </div>
   );
