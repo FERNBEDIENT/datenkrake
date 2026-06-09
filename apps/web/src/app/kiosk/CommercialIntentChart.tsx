@@ -6,9 +6,9 @@
 // Verkaufsdruck level below the chart. Pure client state — nothing is re-fetched.
 
 import { useState } from "react";
-import Link from "next/link";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import type { IntentBucket } from "@/lib/api";
+import { ExampleVideoGrid } from "./ExampleVideoGrid";
 
 const INTENT_LABEL: Record<number, string> = {
   0: "rein redaktionell",
@@ -52,24 +52,7 @@ export function CommercialIntentChart({ buckets }: { buckets: IntentBucket[] }) 
             Verkaufsdruck {active.intent} — {INTENT_LABEL[active.intent]} · {fmtNum(active.videos)} Videos.
             {active.examples.length > 0 ? " Beispiele, meistgesehen zuerst:" : ""}
           </p>
-          {active.examples.length === 0 ? (
-            <p className="k-empty">keine Beispielvideos</p>
-          ) : (
-            <div className="k-vid-grid">
-              {active.examples.map((v) => (
-                <Link key={v.videoId} className="k-vid" href={`/kiosk/v/${v.videoId}`}>
-                  <div className="k-vid-thumb">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`} alt="" loading="lazy" />
-                  </div>
-                  <div className="k-vid-title">{v.title ?? v.videoId}</div>
-                  <div className="k-vid-meta">
-                    {v.channelTitle ?? "—"} · {fmtShort(v.views)} Aufrufe
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
+          <ExampleVideoGrid videos={active.examples} />
         </div>
       ) : (
         <p className="k-card-note" style={{ margin: "10px 0 0" }}>

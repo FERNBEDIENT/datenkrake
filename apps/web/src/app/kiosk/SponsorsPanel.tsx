@@ -7,8 +7,8 @@
 import Link from "next/link";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import { BigStat, StatGrid, CompareBars } from "@/components/KioskStats";
-import { HBars } from "@/components/KioskCharts";
 import { CommercialIntentChart } from "./CommercialIntentChart";
+import { SponsorBars } from "./SponsorBars";
 import type { SponsorsResp, SponsorDiscountCode } from "@/lib/api";
 
 type OkSponsors = Extract<SponsorsResp, { status: "ok" }>;
@@ -62,9 +62,6 @@ export function SponsorsPanel({
 }) {
   const isChannel = scope === "channel";
   const adMinutes = sponsors.totals.totalAdSeconds / 60;
-  const topSponsorBars = sponsors.topSponsors
-    .slice(0, 12)
-    .map((s) => ({ label: s.sponsor, value: s.videos }));
   const placementBars = sponsors.placements.map((p) => ({
     label: PLACEMENT_LABEL[p.placement] ?? p.placement,
     value: p.count,
@@ -163,15 +160,15 @@ export function SponsorsPanel({
         </StatGrid>
       </section>
 
-      {topSponsorBars.length > 0 && (
+      {sponsors.topSponsors.length > 0 && (
         <section className="k-card">
           <div className="k-card-h"><span>Größte Sponsoren</span></div>
           <p className="k-card-note">
             {isChannel
-              ? "Welche Marken am häufigsten in diesem Kanal werben — gezählt nach Videos mit einem Werbeblock dieser Marke."
-              : "Wer kauft sich am häufigsten in die Smart-Home-Szene ein — gezählt nach Videos mit einem Werbeblock dieser Marke."}
+              ? "Welche Marken am häufigsten in diesem Kanal werben — gezählt nach Videos mit einem Werbeblock dieser Marke. Antippen zeigt Beispielvideos."
+              : "Wer kauft sich am häufigsten in die Smart-Home-Szene ein — gezählt nach Videos mit einem Werbeblock dieser Marke. Antippen zeigt Beispielvideos."}
           </p>
-          <HBars data={topSponsorBars} />
+          <SponsorBars sponsors={sponsors.topSponsors.slice(0, 12)} />
         </section>
       )}
 

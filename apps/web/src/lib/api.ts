@@ -625,12 +625,19 @@ export type UploadRhythm = {
 };
 
 // ---- sponsors / monetization (mirrors apps/api/src/sponsors.ts) ----
+export type ExampleVideo = {
+  videoId: string;
+  title: string | null;
+  channelTitle: string | null;
+  views: number;
+};
 export type SponsorAgg = {
   sponsor: string;
   videos: number;
   channels: number;
   adReads: number;
   totalSeconds: number;
+  examples: ExampleVideo[];
 };
 export type SponsorDiscountCode = {
   brand: string | null;
@@ -651,16 +658,10 @@ export type SponsorChannelRate = {
   avgCommercialIntent: number;
 };
 export type SponsorSelfPromoBucket = { type: string; count: number };
-export type IntentExampleVideo = {
-  videoId: string;
-  title: string | null;
-  channelTitle: string | null;
-  views: number;
-};
 export type IntentBucket = {
   intent: number;
   videos: number;
-  examples: IntentExampleVideo[];
+  examples: ExampleVideo[];
 };
 
 export type SponsorsResp =

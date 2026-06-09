@@ -81,6 +81,26 @@ export function ViewTimeline({
   const area = `${line} L${px(points.length - 1).toFixed(1)},${H - pad} L${px(0).toFixed(1)},${H - pad} Z`;
   const rows = [max, (max + min) / 2, min];
 
+  // Secondary series (likes / comments) — each scaled to its own min/max so it
+  // stays visible alongside views despite a much smaller magnitude. x stays on
+  // the shared time axis so all three curves line up.
+  const series = (key: "likes" | "comments"): string | null => {
+    const pts = points
+      .map((p) => ({ t: p.t, v: p[key] }))
+      .filter((p): p is { t: number; v: number } => p.v != null);
+    if (pts.length < 2) return null;
+    const vmax = Math.max(...pts.map((p) => p.v));
+    const vmin = Math.min(...pts.map((p) => p.v));
+    const vspan = vmax - vmin || 1;
+    const sx = (t: number) => pad + clamp((t - t0) / tSpan) * (W - 2 * pad);
+    const sy = (v: number) => pad + (1 - (v - vmin) / vspan) * (H - 2 * pad);
+    return pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.t).toFixed(1)},${sy(p.v).toFixed(1)}`).join(" ");
+  };
+  const likesLine = series("likes");
+  const commentsLine = series("comments");
+  const likesColor = "#6db88a"; // green
+  const commentsColor = "#d08a4f"; // amber
+
   // x position (0..1) of a marker along the time axis.
   const mx = (t: number) => clamp((t - t0) / tSpan);
 
@@ -138,6 +158,12 @@ export function ViewTimeline({
           {/* Flat translucent fill — Home Assistant uses `color + "3F"` (≈0.24), never a gradient. */}
           <path d={area} fill="var(--accent)" fillOpacity={0.24} />
           <path d={line} fill="none" stroke="var(--accent)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          {likesLine && (
+            <path d={likesLine} fill="none" stroke={likesColor} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          )}
+          {commentsLine && (
+            <path d={commentsLine} fill="none" stroke={commentsColor} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+          )}
           {cp && (
             <g>
               <line x1={px(cursor!)} y1={pad} x2={px(cursor!)} y2={H - pad} stroke="var(--accent)"
@@ -223,6 +249,16 @@ export function ViewTimeline({
         <span className="k-tl-leg-item">
           <span className="k-tl-leg-line" /> {valueLabel}
         </span>
+        {likesLine && (
+          <span className="k-tl-leg-item">
+            <span className="k-tl-leg-line" style={{ background: likesColor }} /> Likes
+          </span>
+        )}
+        {commentsLine && (
+          <span className="k-tl-leg-item">
+            <span className="k-tl-leg-line" style={{ background: commentsColor }} /> Kommentare
+          </span>
+        )}
         {markers.length > 0 && (
           <span className="k-tl-leg-item">
             <span className="k-tl-leg-flag" /> {markerLabel}

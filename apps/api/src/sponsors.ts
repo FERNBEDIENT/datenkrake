@@ -20,12 +20,20 @@ import { sql, type createDb } from "@datenkrake/db";
 // counts — own-shop plugs live in selfPromo instead.
 // -----------------------------------------------------------------------------
 
+export type ExampleVideo = {
+  videoId: string;
+  title: string | null;
+  channelTitle: string | null;
+  views: number;
+};
+
 export type SponsorAgg = {
   sponsor: string;
   videos: number;
   channels: number;
   adReads: number;
   totalSeconds: number;
+  examples: ExampleVideo[];
 };
 
 export type DiscountCode = {
@@ -51,17 +59,10 @@ export type ChannelSponsorRate = {
 
 export type SelfPromoBucket = { type: string; count: number };
 
-export type IntentExampleVideo = {
-  videoId: string;
-  title: string | null;
-  channelTitle: string | null;
-  views: number;
-};
-
 export type IntentBucket = {
   intent: number;
   videos: number;
-  examples: IntentExampleVideo[];
+  examples: ExampleVideo[];
 };
 
 export type Sponsors =
@@ -143,6 +144,63 @@ export async function computeSponsors(
     ORDER BY videos DESC, ad_reads DESC
     LIMIT 30
   `);
+
+  // Up to 6 example videos per sponsor (most-viewed first), keyed by lower(sponsor)
+  // to match the leaderboard above — so tapping a sponsor bar can show its videos.
+  const sponsorExampleRows = await db.execute<{
+    skey: string;
+    video_id: string;
+    title: string | null;
+    channel_title: string | null;
+    views: number;
+  }>(sql`
+    WITH latest_views AS (
+      SELECT DISTINCT ON (video_id) video_id, views
+      FROM video_stats
+      ORDER BY video_id, observed_at DESC
+    ),
+    vids AS (
+      SELECT DISTINCT lower(NULLIF(trim(s->>'sponsor'), '')) AS skey, a.video_id
+      FROM analysis_llm_video a
+      JOIN videos v ON v.id = a.video_id
+      CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
+      WHERE NULLIF(trim(s->>'sponsor'), '') IS NOT NULL
+        AND COALESCE((s->>'isOwnProduct')::boolean, false) = false ${onChan}
+    ),
+    ranked AS (
+      SELECT vd.skey, vd.video_id, COALESCE(lv.views, 0) AS views,
+        row_number() OVER (
+          PARTITION BY vd.skey
+          ORDER BY COALESCE(lv.views, 0) DESC, vd.video_id
+        ) AS rn
+      FROM vids vd
+      LEFT JOIN latest_views lv ON lv.video_id = vd.video_id
+    )
+    SELECT r.skey, r.video_id, r.views::bigint AS views,
+      vt.title AS title,
+      c.title AS channel_title
+    FROM ranked r
+    JOIN videos v ON v.id = r.video_id
+    JOIN channels c ON c.id = v.channel_id
+    LEFT JOIN LATERAL (
+      SELECT title FROM video_titles WHERE video_id = r.video_id AND is_canonical = true
+      ORDER BY last_seen_at DESC LIMIT 1
+    ) vt ON true
+    WHERE r.rn <= 6
+    ORDER BY r.skey, r.views DESC
+  `);
+
+  const examplesBySponsor = new Map<string, ExampleVideo[]>();
+  for (const r of sponsorExampleRows) {
+    const list = examplesBySponsor.get(r.skey) ?? [];
+    list.push({
+      videoId: r.video_id,
+      title: r.title,
+      channelTitle: r.channel_title,
+      views: Number(r.views),
+    });
+    examplesBySponsor.set(r.skey, list);
+  }
 
   const adTot = (await db.execute<{ reads: number; secs: number; sponsors: number }>(sql`
     SELECT
@@ -295,7 +353,7 @@ export async function computeSponsors(
     ORDER BY r.intent, r.views DESC
   `);
 
-  const examplesByIntent = new Map<number, IntentExampleVideo[]>();
+  const examplesByIntent = new Map<number, ExampleVideo[]>();
   for (const r of ciExampleRows) {
     const intent = Number(r.intent);
     const list = examplesByIntent.get(intent) ?? [];
@@ -337,6 +395,7 @@ export async function computeSponsors(
       channels: Number(r.channels),
       adReads: Number(r.ad_reads),
       totalSeconds: Number(r.total_seconds),
+      examples: examplesBySponsor.get(r.sponsor?.toLowerCase() ?? "") ?? [],
     })),
     codes: codeRows.map((r) => ({
       brand: r.brand,

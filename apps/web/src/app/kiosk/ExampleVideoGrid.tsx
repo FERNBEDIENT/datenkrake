@@ -1,12 +1,13 @@
-// Presentational grid of example-video cards, shared by the Politik islands. No
-// hooks, so it imports cleanly into the "use client" charts. Mirrors the card
-// markup the sponsors CommercialIntentChart uses (k-vid-grid / k-vid).
+// Presentational grid of example-video cards, shared by the Politik islands and
+// the sponsors charts (CommercialIntentChart, SponsorBars). No hooks, so it
+// imports cleanly into the "use client" charts. Card markup mirrors k-vid-grid /
+// k-vid; thumbnails come straight from YouTube like the channel video cards.
 
 import Link from "next/link";
 import { fmtShort } from "@/lib/fmt";
-import type { PoliticsExampleVideo } from "@/lib/api";
+import type { ExampleVideo } from "@/lib/api";
 
-export function ExampleVideoGrid({ videos }: { videos: PoliticsExampleVideo[] }) {
+export function ExampleVideoGrid({ videos }: { videos: ExampleVideo[] }) {
   if (videos.length === 0) return <p className="k-empty">keine Beispielvideos</p>;
   return (
     <div className="k-vid-grid">
