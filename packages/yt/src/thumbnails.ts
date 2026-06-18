@@ -56,6 +56,27 @@ export async function downloadThumbnail(url: string, baseDir: string, videoId: s
   };
 }
 
+/** Mirror a channel avatar or banner to disk. Files land under
+ * `<baseDir>/channels/<channelId>/<kind>-<urlhash>.jpg`, inside the same tree
+ * fastify-static already serves as /thumbs/ — so the browser URL falls out for
+ * free. The URL hash in the name means a changed image (new googleusercontent
+ * path) gets a new file and old versions stay on disk. */
+export async function downloadChannelImage(
+  url: string,
+  baseDir: string,
+  channelId: string,
+  kind: "avatar" | "banner",
+): Promise<{ storagePath: string; bytes: number }> {
+  const res = await fetch(url, { headers: { "User-Agent": UA } });
+  if (!res.ok) throw new Error(`channel ${kind} ${url} -> ${res.status}`);
+  const bytes = Buffer.from(await res.arrayBuffer());
+  const dir = join(baseDir, "channels", channelId);
+  await mkdir(dir, { recursive: true });
+  const storagePath = join(dir, `${kind}-${quickHash(url)}.jpg`);
+  await writeFile(storagePath, bytes);
+  return { storagePath, bytes: bytes.byteLength };
+}
+
 export async function headEtag(url: string): Promise<string | null> {
   const res = await fetch(url, { method: "HEAD", headers: { "User-Agent": UA } });
   if (!res.ok) return null;

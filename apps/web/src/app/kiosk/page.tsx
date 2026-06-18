@@ -1,15 +1,12 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtRelative } from "@/lib/fmt";
 import { PublishHeatmap } from "@/components/PublishHeatmap";
 import { NetworkGraph } from "@/app/netzwerk/NetworkGraph";
 import { BarsV, LorenzCurve, SentimentBar, HBars } from "@/components/KioskCharts";
 import {
   BigStat,
   StatGrid,
-  CorrelationBars,
   Scatter,
-  BenfordChart,
-  ZipfChart,
   ParetoBars,
   CrossChannelBars,
   CompareBars,
@@ -18,9 +15,12 @@ import {
 import type { EngagementTimingCell } from "@/lib/api";
 import Link from "next/link";
 import { resolveTab } from "./overviewTabs";
+import { HalfLifePanel, HalfLifeEmpty } from "./HalfLifePanel";
+import { KeywordTrends } from "./KeywordTrends";
 import { SponsorsPanel, SponsorsEmpty } from "./SponsorsPanel";
-import { PoliticsPanel, PoliticsEmpty } from "./PoliticsPanel";
-import { VariantGuess } from "./VariantGuess";
+import { SponsorInsights } from "./SponsorInsights";
+import { RhythmLeaderboard } from "./RhythmLeaderboard";
+import { VideoChanges } from "./VideoChanges";
 
 export const dynamic = "force-dynamic";
 
@@ -31,19 +31,6 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
     return null;
   }
 }
-
-// Spearman pairs come back keyed by raw metric column names; map to readable labels.
-const METRIC_LABELS: Record<string, string> = {
-  views: "Aufrufe",
-  likes: "Likes",
-  comments: "Kommentare",
-  duration_s: "Videolänge",
-  wpm: "Sprechtempo",
-  mtld: "Wortvielfalt",
-  sentiment: "Stimmung",
-  filler_rate: "Füllwörter",
-};
-const metricLabel = (k: string) => METRIC_LABELS[k] ?? k;
 
 export default async function KioskHome({
   searchParams,
@@ -57,27 +44,56 @@ export default async function KioskHome({
   // degrade gracefully.
   const needNetwork = tab === "ueberblick";
   const needStats = tab === "ueberblick" || tab === "videos" || tab === "kanaele" || tab === "woerter";
-  const needComments = tab !== "videos" && tab !== "werbung" && tab !== "politik" && tab !== "spiel";
+  const needComments =
+    tab === "ueberblick" ||
+    tab === "kanaele" ||
+    tab === "community" ||
+    tab === "woerter" ||
+    tab === "aktivitaet";
   const needLlm = tab === "ueberblick" || tab === "videos";
   const needEngagement = tab === "aktivitaet";
+  const needHalfLife = tab === "halbwertszeit";
+  const needRecent = tab === "videos";
   const needSponsors = tab === "werbung";
-  const needPolitics = tab === "politik";
-  const needGuess = tab === "spiel";
-  const [chanResp, net, comments, stats, llmTrends, engagement, sponsorsResp, politicsResp, guessResp] = await Promise.all([
+  const needRhythm = tab === "aktivitaet";
+  const needChanges = tab === "videos";
+  const [
+    chanResp,
+    net,
+    comments,
+    stats,
+    llmTrends,
+    engagement,
+    halfLifeResp,
+    recentResp,
+    sponsorsResp,
+    sponsorInsightsResp,
+    rhythmResp,
+    changesResp,
+  ] = await Promise.all([
     api.channels(),
     needNetwork ? safe(api.network()) : Promise.resolve(null),
     needComments ? safe(api.commentStats()) : Promise.resolve(null),
     needStats ? safe(api.stats()) : Promise.resolve(null),
     needLlm ? safe(api.llmTrends()) : Promise.resolve(null),
     needEngagement ? safe(api.engagementTiming()) : Promise.resolve(null),
+    needHalfLife ? safe(api.halfLife()) : Promise.resolve(null),
+    needRecent ? safe(api.recentActivity(120)) : Promise.resolve(null),
     needSponsors ? safe(api.sponsors()) : Promise.resolve(null),
-    needPolitics ? safe(api.politics()) : Promise.resolve(null),
-    needGuess ? safe(api.guessVariants()) : Promise.resolve(null),
+    needSponsors ? safe(api.sponsorInsights()) : Promise.resolve(null),
+    needRhythm ? safe(api.uploadRhythm()) : Promise.resolve(null),
+    needChanges ? safe(api.videoChanges()) : Promise.resolve(null),
   ]);
+  // Newest published videos for the bottom of the Videos tab. The activity feed
+  // mixes in post-upload title/thumbnail edits, so keep only genuine uploads.
+  const newestVideos = (recentResp?.activity ?? []).filter((a) => a.kind === "video").slice(0, 12);
   const llm = llmTrends?.status === "ok" ? llmTrends : null;
+  const halfLife = halfLifeResp?.status === "ok" ? halfLifeResp : null;
   const sponsors = sponsorsResp?.status === "ok" ? sponsorsResp : null;
-  const politics = politicsResp?.status === "ok" ? politicsResp : null;
-  const guessRounds = guessResp?.rounds ?? [];
+  const sponsorInsights =
+    sponsorInsightsResp?.status === "ok" ? sponsorInsightsResp : null;
+  const rhythm = rhythmResp ?? null;
+  const changes = changesResp ?? null;
 
   const channels = chanResp?.channels ?? [];
   if (channels.length === 0) throw new Error("kiosk: no channel data");
@@ -113,23 +129,6 @@ export default async function KioskHome({
   const avgViews = totalViews && totalVideos ? Math.round(totalViews / totalVideos) : null;
   const top1 = stats?.views.pareto.find((p) => p.topPct === 1);
   const likesPer1k = stats ? Math.round(stats.views.medianLikesPerView * 1000) : null;
-
-  // Correlation pairs. Drop the trivial views↔likes self-correlation (shown as a
-  // scatter elsewhere), then deliberately keep BOTH the strongest positive and the
-  // strongest negative relations — otherwise the top-by-strength list is all
-  // positive and the "rot = gegenläufig" legend never shows a red bar. Pairs
-  // arrive sorted by |rho| descending, so each filtered slice is already by
-  // magnitude.
-  const corrPairs = stats?.spearman.pairs.filter((p) => !(p.a === "views" && p.b === "likes")) ?? [];
-  const toCorr = (p: { a: string; b: string; rho: number; n: number }) => ({
-    label: `${metricLabel(p.a)} ↔ ${metricLabel(p.b)}`,
-    rho: p.rho,
-    n: p.n,
-  });
-  const corr = [
-    ...corrPairs.filter((p) => p.rho >= 0).slice(0, 5).map(toCorr),
-    ...corrPairs.filter((p) => p.rho < 0).slice(0, 3).map(toCorr),
-  ];
 
   return (
     <div className="k-page">
@@ -195,20 +194,6 @@ export default async function KioskHome({
                   tone="accent"
                 />
               )}
-              {stats && (
-                <BigStat
-                  value={stats.views.gini.toFixed(2)}
-                  label="Gini der Aufrufe"
-                  context="1,0 = ein Video bekommt alles, 0 = alle gleich. Reichweite ist extrem ungleich verteilt."
-                />
-              )}
-              {stats && stats.views.hill.alpha > 0 && (
-                <BigStat
-                  value={`α ${stats.views.hill.alpha.toFixed(2)}`}
-                  label="Potenzgesetz-Exponent"
-                  context="Aufrufe folgen einem Power-Law — dieselbe Mathematik wie Erdbeben und Vermögen."
-                />
-              )}
               {likesPer1k != null && (
                 <BigStat
                   value={fmtNum(likesPer1k)}
@@ -261,18 +246,6 @@ export default async function KioskHome({
                   </div>
                 </>
               )}
-            </section>
-          )}
-
-          {corr.length > 0 && (
-            <section className="k-card">
-              <div className="k-card-h"><span>Was hängt zusammen?</span></div>
-              <p className="k-card-note">
-                Rangkorrelation (Spearman ρ) zwischen Video-Kennzahlen. Grün = wächst gemeinsam, rot = gegenläufig —
-                je länger der Balken, desto stärker. Spannend sind die roten: je mehr Füllwörter, desto kleiner der
-                Wortschatz; und je länger ein Video, desto öfter wiederholen sich die Wörter.
-              </p>
-              <CorrelationBars data={corr} />
             </section>
           )}
 
@@ -579,37 +552,6 @@ export default async function KioskHome({
             )}
           </section>
 
-          {stats && stats.zipf.topN.length > 2 && (
-            <section className="k-card">
-              <div className="k-card-h"><span>Zipfsches Gesetz</span></div>
-              <p className="k-card-note">
-                Das häufigste Wort kommt etwa doppelt so oft vor wie das zweithäufigste, dreimal so oft wie das dritte …
-                Auf log·log-Achsen wird daraus eine fast gerade Linie — die Signatur natürlicher Sprache.
-              </p>
-              <ZipfChart topN={stats.zipf.topN} exponent={stats.zipf.exponent} r2={stats.zipf.r2} />
-            </section>
-          )}
-
-          {stats && (
-            <section className="k-card">
-              <div className="k-card-h"><span>Wortschatz der Szene</span></div>
-              <StatGrid>
-                {stats.heaps.beta > 0 && (
-                  <BigStat
-                    value={stats.heaps.beta.toFixed(2)}
-                    label="Heaps-Exponent β"
-                    context="Mit jedem neuen Video wächst der Wortschatz — aber immer langsamer (β < 1)."
-                  />
-                )}
-                <BigStat
-                  value={stats.zipf.exponent.toFixed(2)}
-                  label="Zipf-Exponent"
-                  context={`R² ${stats.zipf.r2.toFixed(2)} — wie sauber die Sprache dem Gesetz folgt.`}
-                />
-              </StatGrid>
-            </section>
-          )}
-
           <div className="k-grid-2">
             {comments && comments.topBigrams && comments.topBigrams.length > 0 && (
               <section className="k-card">
@@ -640,8 +582,23 @@ export default async function KioskHome({
               </section>
             )}
           </div>
+
+          {/* "Trends" merged in: term-share-over-time, the old standalone tab. */}
+          <KeywordTrends />
         </>
       )}
+
+      {tab === "werbung" &&
+        (sponsors ? (
+          <>
+            <SponsorsPanel sponsors={sponsors} scope="global" />
+            {sponsorInsights && sponsorInsights.sponsors.length > 0 && (
+              <SponsorInsights sponsors={sponsorInsights.sponsors} />
+            )}
+          </>
+        ) : (
+          <SponsorsEmpty scope="global" />
+        ))}
 
       {tab === "videos" && (
         <>
@@ -721,43 +678,39 @@ export default async function KioskHome({
             </section>
           )}
 
-          {stats && stats.scatter.viewsVsLikes.length >= 3 && (
-            <section className="k-card">
-              <div className="k-card-h"><span>Skalierung der Resonanz</span></div>
-              <p className="k-card-note">
-                Jeder Punkt ein Video: Aufrufe gegen Likes. Auf log·log-Achsen liegt fast alles auf einer Geraden —
-                Likes wachsen verlässlich mit Aufrufen. Die Steigung verrät, wie stark.
-              </p>
-              <Scatter
-                points={stats.scatter.viewsVsLikes.map((p) => ({ x: p.views, y: p.likes }))}
-                fit={stats.scatter.viewsLikesFit}
-                xLabel="Aufrufe"
-                yLabel="Likes"
-                log
-              />
-            </section>
-          )}
-
-          {stats && stats.views.benford.digits.length > 0 && (
-            <section className="k-card">
-              <div className="k-card-h"><span>Benfords Gesetz</span></div>
-              <p className="k-card-note">
-                Wie oft beginnt eine Aufrufzahl mit 1, 2, 3 …? Bei natürlich gewachsenen Zahlen ist die 1 mit Abstand
-                am häufigsten — und die echten Werte folgen der Erwartungskurve verblüffend genau.
-              </p>
-              <BenfordChart digits={stats.views.benford.digits} chiSquare={stats.views.benford.chiSquare} />
-            </section>
-          )}
-
           {stats && stats.publishing.n > 0 && (
             <section className="k-card">
-              <div className="k-card-h"><span>Wann wird hochgeladen?</span></div>
+              <div className="k-card-h"><span>Wann wird veröffentlicht?</span></div>
+              <p className="k-card-note">Nach Veröffentlichungszeit — wann das Video für alle sichtbar wurde.</p>
               <PublishHeatmap
                 cells={stats.publishing.heatmap}
                 n={stats.publishing.n}
                 peakDow={stats.publishing.peakDow}
                 peakHour={stats.publishing.peakHour}
               />
+            </section>
+          )}
+
+          {changes && <VideoChanges data={changes} />}
+
+          {newestVideos.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Neueste Videos</span></div>
+              <p className="k-card-note">Die zuletzt veröffentlichten Videos über alle Kanäle hinweg.</p>
+              <div className="k-vid-grid">
+                {newestVideos.map((v) => (
+                  <Link key={v.video_id} className="k-vid" href={`/kiosk/v/${v.video_id}`}>
+                    <div className="k-vid-thumb">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`https://i.ytimg.com/vi/${v.video_id}/hqdefault.jpg`} alt="" loading="lazy" />
+                    </div>
+                    <div className="k-vid-title">{v.detail}</div>
+                    <div className="k-vid-meta">
+                      {v.channel_title ?? "—"} · {fmtRelative(v.first_seen_at)}
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </section>
           )}
         </>
@@ -884,17 +837,15 @@ export default async function KioskHome({
                 />
               </section>
             )}
+
+            {/* Upload-Rhythmus leaderboard folded in from the old sidebar page. */}
+            {rhythm && <RhythmLeaderboard rhythm={rhythm} />}
           </>
         );
       })()}
 
-      {tab === "werbung" &&
-        (sponsors ? <SponsorsPanel sponsors={sponsors} /> : <SponsorsEmpty />)}
-
-      {tab === "politik" &&
-        (politics ? <PoliticsPanel politics={politics} /> : <PoliticsEmpty />)}
-
-      {tab === "spiel" && <VariantGuess rounds={guessRounds} />}
+      {tab === "halbwertszeit" &&
+        (halfLife ? <HalfLifePanel data={halfLife} /> : <HalfLifeEmpty />)}
     </div>
   );
 }

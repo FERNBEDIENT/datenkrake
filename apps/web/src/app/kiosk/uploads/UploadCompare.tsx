@@ -1,11 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { UploadRhythmChannel } from "@/lib/api";
+import type { UploadRhythm, UploadRhythmChannel, UploadRhythmPeriodKey } from "@/lib/api";
 import { CompareBars, ActivityGrid } from "@/components/KioskStats";
 import { chanColor, fmtClock, DOW_SHORT } from "./rhythm";
 
 const ACCENT2 = "var(--accent-color)";
+
+// Year selector for the comparison card. Every metric below is recomputed by the API
+// on just this window, so switching is an instant client-side swap of the bundle.
+const PERIOD_OPTIONS: { key: UploadRhythmPeriodKey; label: string }[] = [
+  { key: "3m", label: "Letzte 3 Monate" },
+  { key: "1y", label: "Letztes Jahr" },
+  { key: "3y", label: "Letzte 3 Jahre" },
+  { key: "all", label: "Gesamt" },
+];
 
 // 24-hour polar "rose" of upload times — reads like a clock face. Each hour is a
 // wedge whose radius is how many uploads fell in that hour; the orange needle marks
@@ -116,12 +125,16 @@ function GroupedDow({ selected }: { selected: UploadRhythmChannel[] }) {
   );
 }
 
-export function UploadCompare({ channels }: { channels: UploadRhythmChannel[] }) {
-  // Default to the three best-tracked channels (the list arrives sorted by n desc).
+export function UploadCompare({ periods }: { periods: UploadRhythm["periods"] }) {
+  const [period, setPeriod] = useState<UploadRhythmPeriodKey>("all");
+  // Default to the three best-tracked channels over all time (sorted by n desc).
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
-    () => new Set(channels.slice(0, 3).map((c) => c.id)),
+    () => new Set(periods.all.slice(0, 3).map((c) => c.id)),
   );
   const [open, setOpen] = useState(false);
+
+  // Channels that actually have uploads in the chosen window, in that window's order.
+  const channels = periods[period];
 
   const selected = useMemo(
     () => channels.filter((c) => selectedIds.has(c.id)),
@@ -156,9 +169,23 @@ export function UploadCompare({ channels }: { channels: UploadRhythmChannel[] })
       <section className="k-card">
         <div className="k-card-h">
           <span>Kanäle vergleichen</span>
+          <div className="k-seg" role="group" aria-label="Zeitraum">
+            {PERIOD_OPTIONS.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                className={`k-seg-btn${period === p.key ? " on" : ""}`}
+                aria-pressed={period === p.key}
+                onClick={() => setPeriod(p.key)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
         </div>
         <p className="k-card-note">
           Wähle Kanäle aus, um Takt, Uhrzeit und Wochentag direkt nebeneinander zu sehen.
+          Alle Werte und Grafiken unten beziehen sich auf den gewählten Zeitraum.
         </p>
 
         <div className="k-chan-select">

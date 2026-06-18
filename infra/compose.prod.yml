@@ -165,8 +165,11 @@ services:
       OAUTH2_PROXY_CODE_CHALLENGE_METHOD: S256
       OAUTH2_PROXY_EMAIL_DOMAINS: "*"
       OAUTH2_PROXY_COOKIE_SECURE: "true"
+      # Cookie stays on the parent domain so it's shared with the kiosk subdomain
+      # (RFC 6265 sends it to *.datenkrake.gastspiel.rath.li). Whitelist includes the
+      # kiosk so oauth2-proxy permits the post-login redirect back to it.
       OAUTH2_PROXY_COOKIE_DOMAINS: datenkrake.gastspiel.rath.li
-      OAUTH2_PROXY_WHITELIST_DOMAINS: datenkrake.gastspiel.rath.li
+      OAUTH2_PROXY_WHITELIST_DOMAINS: datenkrake.gastspiel.rath.li,kiosk.datenkrake.gastspiel.rath.li
       OAUTH2_PROXY_UPSTREAMS: static://202
       # Server-side sessions in Redis: the Keycloak tokens are too big for a 4kb
       # cookie, so keep only a small ticket in the cookie and the rest in Redis.

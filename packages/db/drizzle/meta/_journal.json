@@ -78,6 +78,20 @@
       "when": 1780831402300,
       "tag": "0010_right_unicorn",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1781111042637,
+      "tag": "0011_normal_shinko_yamashiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1781120118000,
+      "tag": "0012_yielding_nehzno",
+      "breakpoints": true
     }
   ]
 }

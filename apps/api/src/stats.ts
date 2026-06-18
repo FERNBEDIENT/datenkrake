@@ -471,6 +471,28 @@ export async function computeOverallStats(db: ReturnType<typeof createDb>) {
     GROUP BY 1, 2
   `);
 
+  // Upload-time heatmap, but only for videos whose actual upload slot DIFFERS
+  // from their publish slot (premieres / scheduled releases). For the vast
+  // majority upload == publish, so plotting the full upload distribution looks
+  // identical to the publish one — this isolates just the deviations.
+  const uploadHeatmapRows = await db.execute<{ dow: number; hour: number; n: number }>(sql`
+    WITH d AS (
+      SELECT
+        (uploaded_at  AT TIME ZONE 'Europe/Berlin') AS ul,
+        (published_at AT TIME ZONE 'Europe/Berlin') AS pl
+      FROM videos
+      WHERE uploaded_at IS NOT NULL AND published_at IS NOT NULL
+    )
+    SELECT
+      EXTRACT(ISODOW FROM ul)::int AS dow,
+      EXTRACT(HOUR   FROM ul)::int AS hour,
+      count(*)::int AS n
+    FROM d
+    WHERE EXTRACT(ISODOW FROM ul) <> EXTRACT(ISODOW FROM pl)
+       OR EXTRACT(HOUR   FROM ul) <> EXTRACT(HOUR   FROM pl)
+    GROUP BY 1, 2
+  `);
+
   // -------------------------------- computed --------------------------------
 
   const lorenz = lorenzCurve(allViews, 31);
@@ -542,29 +564,37 @@ export async function computeOverallStats(db: ReturnType<typeof createDb>) {
   const sentimentPositivePct = sentimentValues.length > 0 ? sentimentPositive / sentimentValues.length : 0;
   const sentimentNegativePct = sentimentValues.length > 0 ? sentimentNegative / sentimentValues.length : 0;
 
-  // --- publishing heatmap ---------------------------------------------------
-  const heatmap: Array<{ dow: number; hour: number; count: number }> = [];
-  const heatGrid: number[][] = Array.from({ length: 7 }, () => new Array(24).fill(0));
-  for (const r of heatmapRows) {
-    const dow = Number(r.dow); // 1=Mon..7=Sun
-    const hour = Number(r.hour);
-    const n = Number(r.n);
-    if (dow >= 1 && dow <= 7 && hour >= 0 && hour <= 23) {
-      heatGrid[dow - 1]![hour] = n;
+  // --- publishing / upload heatmaps -----------------------------------------
+  // Reduce raw (dow, hour, n) rows into a flat 7×24 heatmap plus peak + total.
+  function buildHeatmap(rows: { dow: number; hour: number; n: number }[]) {
+    const heatmap: Array<{ dow: number; hour: number; count: number }> = [];
+    const grid: number[][] = Array.from({ length: 7 }, () => new Array(24).fill(0));
+    for (const r of rows) {
+      const dow = Number(r.dow); // 1=Mon..7=Sun
+      const hour = Number(r.hour);
+      const n = Number(r.n);
+      if (dow >= 1 && dow <= 7 && hour >= 0 && hour <= 23) {
+        grid[dow - 1]![hour] = n;
+      }
     }
-  }
-  let peakDow = 1;
-  let peakHour = 0;
-  let peakN = -1;
-  let totalDated = 0;
-  for (let d = 0; d < 7; d++) {
-    for (let h = 0; h < 24; h++) {
-      const n = heatGrid[d]![h]!;
-      totalDated += n;
-      heatmap.push({ dow: d + 1, hour: h, count: n });
-      if (n > peakN) { peakN = n; peakDow = d + 1; peakHour = h; }
+    let peakDow = 1;
+    let peakHour = 0;
+    let peakN = -1;
+    let total = 0;
+    for (let d = 0; d < 7; d++) {
+      for (let h = 0; h < 24; h++) {
+        const n = grid[d]![h]!;
+        total += n;
+        heatmap.push({ dow: d + 1, hour: h, count: n });
+        if (n > peakN) { peakN = n; peakDow = d + 1; peakHour = h; }
+      }
     }
+    return { heatmap, peakDow, peakHour, total };
   }
+  const pub = buildHeatmap(heatmapRows);
+  const upl = buildHeatmap(uploadHeatmapRows);
+  const { heatmap, peakDow, peakHour } = pub;
+  const totalDated = pub.total;
 
   // --- scatter samples (capped for SVG rendering) ---------------------------
   const viewsVsDurationAll = metricsRows
@@ -674,6 +704,12 @@ export async function computeOverallStats(db: ReturnType<typeof createDb>) {
       peakDow,
       peakHour,
       heatmap,
+    },
+    uploadDeviation: {
+      n: upl.total,
+      peakDow: upl.peakDow,
+      peakHour: upl.peakHour,
+      heatmap: upl.heatmap,
     },
     publishingDetail: await computePublishing(db),
     publishingPerChannel: await computePublishingPerChannel(db),

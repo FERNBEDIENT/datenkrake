@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SentimentBar } from "@/components/KioskCharts";
 import { ViewTimeline, type TLMarker, type TLItem } from "@/components/ViewTimeline";
+import type { CtaStats, PronounStats } from "@/lib/api";
+import { resolveVideoTab } from "../../videoTabs";
 
 export const dynamic = "force-dynamic";
 
@@ -42,8 +44,127 @@ function splitContradiction(s: string): { video: string; community: string } | n
 // Products: video-confirmed and cross-confirmed first, then comment-only mentions.
 const PROD_RANK: Record<string, number> = { both: 0, video: 1, comments: 2 };
 
-export default async function KioskVideoPage({ params }: { params: Promise<{ id: string }> }) {
+// Channel-wide register label → plain German.
+const REGISTER_DE: Record<string, string> = {
+  "very-informal-du": "sehr locker · durchgängig „du“",
+  "informal-du": "locker · „du“",
+  mixed: "gemischt · „du“ und „Sie“",
+  "formal-sie": "förmlich · „Sie“",
+};
+
+// Anrede-Profil: who the speaker talks as (ich/wir) and how they address the
+// audience (du/ihr vs. förmliches Sie), as share-of-total bars. Used both for the
+// single video (va.pronouns) and the channel aggregate (pronounProfile).
+function AnredeProfil({
+  pronouns,
+  scope,
+  registerLabel,
+}: {
+  pronouns: PronounStats;
+  scope: string;
+  registerLabel?: string;
+}) {
+  const rows = [
+    { label: "ich (Sprecher:in)", value: pronouns.ich },
+    { label: "du (direkte Ansprache)", value: pronouns.du },
+    { label: "wir (Team / inklusiv)", value: pronouns.wir },
+    { label: "ihr · euch (Publikum)", value: pronouns.ihrPlural },
+    { label: "Sie (förmlich)", value: pronouns.siePolite },
+  ].filter((r) => r.value > 0);
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  const total = pronouns.total || 1;
+  const note =
+    registerLabel ??
+    (pronouns.duToSieRatio == null
+      ? "Durchgängig „du“ — keine förmliche Anrede erkannt."
+      : pronouns.duToSieRatio >= 3
+        ? "Überwiegend „du“."
+        : pronouns.duToSieRatio <= 0.34
+          ? "Überwiegend „Sie“."
+          : "Gemischte Anrede („du“ und „Sie“).");
+  return (
+    <section className="k-card">
+      <div className="k-card-h">
+        <span>Anrede-Profil</span>
+        <span className="k-card-note" style={{ margin: 0 }}>{scope}</span>
+      </div>
+      {rows.length === 0 ? (
+        <p className="k-empty">Keine Anrede-Pronomen erkannt.</p>
+      ) : (
+        <>
+          <div className="k-titlelist">
+            {rows.map((r, i) => (
+              <div className="k-titlerow" key={i}>
+                <span className="k-titlerow-t" style={{ flex: 1 }}>{r.label}</span>
+                <span className="k-bar-track" style={{ flex: "0 0 160px", maxWidth: 160 }}>
+                  <span className="k-bar-fill" style={{ width: `${(r.value / max) * 100}%` }} />
+                </span>
+                <span className="k-titlerow-m">{Math.round((r.value / total) * 100)}%</span>
+              </div>
+            ))}
+          </div>
+          <p className="k-card-note" style={{ margin: "12px 0 0" }}>{note}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
+// Display order for CTAs, with the audience-facing ones (Abo/Like/Glocke/Teilen/Link)
+// leading, as the user reads them.
+const CTA_LABELS: Array<{ key: keyof CtaStats; label: string }> = [
+  { key: "subscribe", label: "Abo" },
+  { key: "like", label: "Like" },
+  { key: "bell", label: "Glocke" },
+  { key: "share", label: "Teilen" },
+  { key: "link", label: "Link" },
+  { key: "comment", label: "Kommentar" },
+];
+
+// CTAs / Handlungsaufrufe: how often the video asks viewers to subscribe, like,
+// hit the bell, share, etc. Used for the single video (va.ctas) and channel-wide.
+function CtaProfil({ ctas, scope, perVideo }: { ctas: CtaStats; scope: string; perVideo?: number }) {
+  const rows = CTA_LABELS.map(({ key, label }) => ({ label, value: ctas[key] })).filter((r) => r.value > 0);
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  return (
+    <section className="k-card">
+      <div className="k-card-h">
+        <span>Handlungsaufrufe (CTAs)</span>
+        <span className="k-card-note" style={{ margin: 0 }}>{scope}</span>
+      </div>
+      {rows.length === 0 ? (
+        <p className="k-empty">Keine Abo-/Like-/Glocken-Aufrufe erkannt.</p>
+      ) : (
+        <div className="k-titlelist">
+          {rows.map((r, i) => (
+            <div className="k-titlerow" key={i}>
+              <span className="k-titlerow-t" style={{ flex: 1 }}>{r.label}</span>
+              <span className="k-bar-track" style={{ flex: "0 0 160px", maxWidth: 160 }}>
+                <span className="k-bar-fill" style={{ width: `${(r.value / max) * 100}%` }} />
+              </span>
+              <span className="k-titlerow-m">{r.value}×</span>
+            </div>
+          ))}
+        </div>
+      )}
+      <p className="k-card-note" style={{ margin: "12px 0 0" }}>
+        {perVideo != null
+          ? `Ø ${perVideo.toFixed(1)} Aufrufe pro Video · ${ctas.total} insgesamt erkannt`
+          : `${ctas.total} Aufrufe im Transkript erkannt`}
+      </p>
+    </section>
+  );
+}
+
+export default async function KioskVideoPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ tab?: string }>;
+}) {
   const { id } = await params;
+  const tab = resolveVideoTab((await searchParams).tab);
   const [data, commentsAnalysis, llmAnalysis, videoAnalysis] = await Promise.all([
     api.video(id),
     safe(api.videoCommentsAnalysis(id)),
@@ -52,6 +173,11 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
   ]);
   if (!("video" in data) || !data.video) notFound();
   const { video, titles, thumbnails, variants, stats } = data;
+
+  // The channel-wide language profile ("gesamt") gives context to this video's
+  // own numbers; only needed on the Sprache tab, and degrades gracefully.
+  const channelAnalysisResp = tab === "sprache" ? await safe(api.channelAnalysis(video.channelId)) : null;
+  const chProfile = channelAnalysisResp?.status === "ok" ? channelAnalysisResp.data : null;
 
   const canonical = titles.find((t) => t.isCanonical) ?? titles[0];
   const latest = stats[0];
@@ -290,7 +416,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
       </div>
 
       {/* Lead: the KI summary as a single prominent block with at-a-glance facts. */}
-      {llm?.summary && (
+      {tab === "ueberblick" && llm?.summary && (
         <section className="k-card">
           <div className="k-card-h">
             <span>KI-Überblick</span>
@@ -315,7 +441,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </section>
       )}
 
-      {viewSeries.length > 2 ? (
+      {tab === "ueberblick" && (viewSeries.length > 2 ? (
         <section className="k-card">
           <div className="k-card-h"><span>Aufrufe über Zeit</span></div>
           <ViewTimeline points={tlPoints} markers={tlMarkers} height={200} />
@@ -347,9 +473,9 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
           <div className="k-card-h"><span>Aufrufe über Zeit</span></div>
           <p className="k-empty">Noch zu wenige Messpunkte — dieses Video wird gerade erst verfolgt.</p>
         </section>
-      )}
+      ))}
 
-      {variants.length > 0 && (
+      {tab === "verlauf" && variants.length > 0 && (
         <section className="k-card">
           <div className="k-card-h">
             <span>A/B-Tests: Titel &amp; Thumbnails</span>
@@ -384,9 +510,9 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
       )}
 
       {/* ───────── Worum es geht ───────── */}
-      {hasOverview && <div className="k-section-h">Worum es geht</div>}
+      {tab === "inhalt" && hasOverview && <div className="k-section-h">Worum es geht</div>}
 
-      {llm && (llm.keyTakeaways.length > 0 || llm.notableClaims.length > 0) && (
+      {tab === "inhalt" && llm && (llm.keyTakeaways.length > 0 || llm.notableClaims.length > 0) && (
         <div className="k-grid-2">
           {llm.keyTakeaways.length > 0 && (
             <section className="k-card">
@@ -414,7 +540,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      {products.length > 0 && (
+      {tab === "inhalt" && products.length > 0 && (
         <section className="k-card">
           <div className="k-card-h">
             <span>Produkte &amp; Marken</span>
@@ -443,9 +569,9 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
       )}
 
       {/* ───────── Resonanz in der Community ───────── */}
-      {hasCommunity && <div className="k-section-h">Resonanz in der Community</div>}
+      {tab === "community" && hasCommunity && <div className="k-section-h">Resonanz in der Community</div>}
 
-      {ca && (
+      {tab === "community" && ca && (
         <div className="k-grid-2">
           <section className="k-card">
             <div className="k-card-h"><span>Kommentar-Stimmung</span></div>
@@ -484,7 +610,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      {llm && (llm.comments.praise.length > 0 || llm.comments.criticism.length > 0) && (
+      {tab === "community" && llm && (llm.comments.praise.length > 0 || llm.comments.criticism.length > 0) && (
         <div className="k-grid-2">
           {llm.comments.praise.length > 0 && (
             <section className="k-card">
@@ -505,7 +631,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      {llm && llm.comments.standoutComments.length > 0 && (
+      {tab === "community" && llm && llm.comments.standoutComments.length > 0 && (
         <section className="k-card">
           <div className="k-card-h"><span>Bemerkenswerte Kommentare</span></div>
           <div className="k-quotes">
@@ -516,7 +642,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </section>
       )}
 
-      {llm && (llm.comments.commonQuestions.length > 0 || llm.crossSource.unansweredQuestions.length > 0) && (
+      {tab === "community" && llm && (llm.comments.commonQuestions.length > 0 || llm.crossSource.unansweredQuestions.length > 0) && (
         <div className="k-grid-2">
           {llm.comments.commonQuestions.length > 0 && (
             <section className="k-card">
@@ -541,7 +667,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      {llm && (llm.comments.videoRequests.length > 0 || llm.comments.themes.length > 0) && (
+      {tab === "community" && llm && (llm.comments.videoRequests.length > 0 || llm.comments.themes.length > 0) && (
         <div className="k-grid-2">
           {llm.comments.videoRequests.length > 0 && (
             <section className="k-card">
@@ -564,7 +690,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      {llm && llm.crossSource.contradictions.length > 0 && (
+      {tab === "community" && llm && llm.crossSource.contradictions.length > 0 && (
         <section className="k-card">
           <div className="k-card-h"><span>Video gegen Community</span></div>
           <p className="k-card-note">Wo Kommentare den Aussagen im Video widersprechen oder sie einordnen.</p>
@@ -590,7 +716,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </section>
       )}
 
-      {intentRows.length > 0 && (
+      {tab === "community" && intentRows.length > 0 && (
         <section className="k-card">
           <div className="k-card-h">
             <span>Was das Publikum will</span>
@@ -610,7 +736,7 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
         </section>
       )}
 
-      {llm && (monetization.length > 0 || llm.description.callsToAction.length > 0) && (
+      {tab === "community" && llm && (monetization.length > 0 || llm.description.callsToAction.length > 0) && (
         <section className="k-card">
           <div className="k-card-h"><span>Monetarisierung &amp; Aufrufe</span></div>
           <div className="k-chips">
@@ -621,9 +747,10 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
       )}
 
       {/* ───────── Sprache & Vortrag ───────── */}
-      {va && (
+      {tab === "sprache" && (
         <>
           <div className="k-section-h">Sprache &amp; Vortrag</div>
+          {va ? (
           <section className="k-card">
             <div className="k-card-h"><span>Transkript-Analyse</span></div>
             <div className="k-tiles" style={{ marginBottom: va.catchphrases.length > 0 || va.topFillers.length > 0 ? 16 : 0 }}>
@@ -661,13 +788,39 @@ export default async function KioskVideoPage({ params }: { params: Promise<{ id:
               </>
             )}
           </section>
+          ) : (
+            <p className="k-empty">Für dieses Video liegt noch keine Transkript-Analyse vor.</p>
+          )}
+
+          {va && (
+            <div className="k-grid-2">
+              <AnredeProfil pronouns={va.pronouns} scope="dieses Video" />
+              <CtaProfil ctas={va.ctas} scope="dieses Video" />
+            </div>
+          )}
+
+          {chProfile && (
+            <>
+              <div className="k-section-h">Kanal-Sprachprofil (gesamt)</div>
+              <p className="k-card-note" style={{ margin: "0 4px 4px" }}>
+                Über alle erfassten Videos dieses Kanals zusammengefasst — als Vergleich zu diesem Video.
+              </p>
+              <div className="k-grid-2">
+                <AnredeProfil
+                  pronouns={chProfile.pronounProfile}
+                  scope="Kanal gesamt"
+                  registerLabel={REGISTER_DE[chProfile.registerLabel] ?? chProfile.registerLabel}
+                />
+                <CtaProfil ctas={chProfile.ctaProfile} scope="Kanal gesamt" perVideo={chProfile.ctaPerVideo} />
+              </div>
+            </>
+          )}
         </>
       )}
 
       {/* ───────── Verlauf ───────── */}
-      {titles.length > 1 && (
+      {tab === "verlauf" && titles.length > 1 && (
         <>
-          <div className="k-section-h">Verlauf</div>
           <section className="k-card">
             <div className="k-card-h"><span>Titel-Verlauf</span></div>
             <div className="k-titlelist">

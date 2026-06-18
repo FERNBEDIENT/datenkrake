@@ -18,7 +18,9 @@
     "db:generate": "pnpm --filter @datenkrake/db generate",
     "db:studio": "pnpm --filter @datenkrake/db studio",
     "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "local-dev": "bash scripts/local-dev.sh",
+    "redeploy": "bash scripts/redeploy.sh"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.0.0",

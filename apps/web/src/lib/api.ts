@@ -2,14 +2,17 @@ const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// Transient connection failures worth retrying (real HTTP 4xx/5xx surface
+// immediately): a dropped keep-alive socket (UND_ERR_SOCKET/ECONNRESET), or the
+// API briefly unreachable (ECONNREFUSED) — which happens constantly in local dev
+// because `tsx watch` restarts the API on every save (~1-2s with no listener),
+// and in prod during a container recreate. Backoff totals ~3.4s to ride those out.
+const RETRY_CODES = new Set(["UND_ERR_SOCKET", "ECONNRESET", "ECONNREFUSED"]);
+const RETRY_BACKOFF_MS = [100, 250, 500, 1000, 1500];
+
 async function get<T>(path: string): Promise<T> {
-  // The API closes idle keep-alive sockets; undici can reuse a pooled connection
-  // just after that, surfacing as `UND_ERR_SOCKET: other side closed` and an
-  // intermittent 500 on navigation. The dropped socket is discarded on failure,
-  // so a quick retry gets a fresh one. Only retry transient socket drops — real
-  // HTTP errors (4xx/5xx) surface immediately.
   let lastErr: unknown;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt <= RETRY_BACKOFF_MS.length; attempt++) {
     try {
       const res = await fetch(`${API}${path}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`api ${path} -> ${res.status}`);
@@ -17,8 +20,8 @@ async function get<T>(path: string): Promise<T> {
     } catch (err) {
       lastErr = err;
       const code = (err as { cause?: { code?: string } })?.cause?.code;
-      if (code !== "UND_ERR_SOCKET" && code !== "ECONNRESET") throw err;
-      if (attempt < 2) await sleep(40);
+      if (!code || !RETRY_CODES.has(code)) throw err; // real HTTP error → surface now
+      if (attempt < RETRY_BACKOFF_MS.length) await sleep(RETRY_BACKOFF_MS[attempt]!);
     }
   }
   throw lastErr;
@@ -28,6 +31,7 @@ export type ChannelRow = {
   id: string;
   handle: string | null;
   title: string | null;
+  avatar_path: string | null;
   subscribers: number | null;
   total_views: number | null;
   video_count: number | null;
@@ -42,6 +46,7 @@ export type VideoRow = {
   is_short: boolean | null;
   tier: string;
   views: number | null;
+  views_recent: number | null;
   variant_count: number;
   thumb_count: number;
   has_ai: boolean;
@@ -54,6 +59,8 @@ export type Channel = {
   handle: string | null;
   title: string | null;
   description: string | null;
+  avatarPath: string | null;
+  bannerPath: string | null;
 };
 
 export type Title = {
@@ -518,6 +525,7 @@ export type OverallStats = {
   channels: { entropy: number; entropyMax: number; entropyNormalized: number; distribution: StatsChannelDist[] };
   sentiment: { n: number; mean: number; median: number; positivePct: number; negativePct: number; histogram: StatsHistBin[] };
   publishing: { n: number; peakDow: number; peakHour: number; heatmap: StatsHeatCell[] };
+  uploadDeviation: { n: number; peakDow: number; peakHour: number; heatmap: StatsHeatCell[] };
   publishingDetail: PublishingDetail;
   publishingPerChannel: PublishingPerChannel;
   scatter: {
@@ -592,6 +600,62 @@ export type EngagementTiming = {
   grid: EngagementTimingCell[];
 };
 
+// ---- view half-life (mirrors apps/api/src/half-life.ts) ----
+export type HalfLifeVideo = {
+  videoId: string;
+  title: string | null;
+  channelId: string;
+  channelTitle: string | null;
+  halfLifeH: number;
+  day1Share: number;
+  refViews: number;
+  refAgeDays: number;
+};
+
+export type HalfLifeChannel = {
+  channelId: string;
+  title: string | null;
+  n: number;
+  medianHalfLifeH: number;
+  medianDay1Share: number;
+  medianWeek1Share: number;
+  curve: (number | null)[];
+};
+
+export type HalfLifeCurve = {
+  videoId: string;
+  title: string | null;
+  channelTitle: string | null;
+  halfLifeH: number;
+  refViews: number;
+  kind: "fast" | "slow" | null;
+  curve: number[];
+};
+
+export type HalfLifeResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      generatedAt: string;
+      params: {
+        refDays: number;
+        minTrackDays: number;
+        maxFirstSnapshotHours: number;
+        minRefViews: number;
+        minChannelVideos: number;
+      };
+      checkpointsH: number[];
+      curveCheckpointsH: number[];
+      n: number;
+      overall: { medianHalfLifeH: number; medianDay1Share: number; medianWeek1Share: number };
+      channels: HalfLifeChannel[];
+      curves: HalfLifeCurve[];
+      fastest: HalfLifeVideo[];
+      slowest: HalfLifeVideo[];
+    };
+
+export type HalfLifeOk = Extract<HalfLifeResp, { status: "ok" }>;
+
 // ---- upload rhythm (mirrors apps/api/src/upload-rhythm.ts) ----
 export type UploadRhythmChannel = {
   id: string;
@@ -618,10 +682,12 @@ export type UploadRhythmChannel = {
   heatmap: number[]; // length 168, index = (dow-1)*24 + hour
 };
 
+export type UploadRhythmPeriodKey = "3m" | "1y" | "3y" | "all";
+
 export type UploadRhythm = {
   generatedAt: string;
   minUploads: number;
-  channels: UploadRhythmChannel[];
+  periods: Record<UploadRhythmPeriodKey, UploadRhythmChannel[]>;
 };
 
 // ---- sponsors / monetization (mirrors apps/api/src/sponsors.ts) ----
@@ -631,12 +697,34 @@ export type ExampleVideo = {
   channelTitle: string | null;
   views: number;
 };
+export type SponsorProduct = { product: string; videos: number };
+export type SponsorComment = {
+  text: string;
+  likes: number;
+  videoId: string;
+  videoTitle: string | null;
+  channelTitle: string | null;
+};
+export type SponsorLlm = {
+  score: number | null;
+  reception: string | null;
+  summary: string | null;
+  verdict: string | null;
+  netRecommendation: number | null;
+  trustLevel: number | null;
+  skepticismLevel: number | null;
+  priceSentiment: string | null;
+};
 export type SponsorAgg = {
   sponsor: string;
   videos: number;
   channels: number;
   adReads: number;
   totalSeconds: number;
+  products: SponsorProduct[];
+  llm: SponsorLlm | null;
+  positiveComments: SponsorComment[];
+  negativeComments: SponsorComment[];
   examples: ExampleVideo[];
 };
 export type SponsorDiscountCode = {
@@ -657,7 +745,7 @@ export type SponsorChannelRate = {
   sponsoredPct: number;
   avgCommercialIntent: number;
 };
-export type SponsorSelfPromoBucket = { type: string; count: number };
+export type SponsorSelfPromoBucket = { type: string; count: number; examples: ExampleVideo[] };
 export type IntentBucket = {
   intent: number;
   videos: number;
@@ -686,6 +774,51 @@ export type SponsorsResp =
       selfPromo: SponsorSelfPromoBucket[];
       commercialIntentHistogram: IntentBucket[];
     };
+
+// ---- sponsor deep-dive (mirrors apps/api/src/sponsor-insights.ts +
+// packages/analysis/src/llm-sponsor.ts) ----
+export type SponsorInsightData = {
+  overallScore: number;
+  summary: string;
+  community: {
+    overallReception: "very positive" | "positive" | "mixed" | "negative" | "very negative";
+    sentimentSplit: { positive: number; neutral: number; negative: number };
+    trustLevel: number;
+    skepticismLevel: number;
+    netRecommendation: number;
+    priceSentiment: "too-expensive" | "fair" | "cheap" | "mixed" | "not-discussed";
+    praise: string[];
+    complaints: string[];
+    qualityIssues: string[];
+    commonQuestions: string[];
+    competitorsMentioned: string[];
+    standoutComments: string[];
+    controversy: boolean;
+    controversyNote: string;
+  };
+  creator: {
+    stance: "favorable" | "critical" | "neutral" | "mixed";
+    disclosureQuality: "clear" | "vague" | "none";
+    promotedProducts: string[];
+    claimsMade: string[];
+    typicalPlacement: "pre-roll" | "mid-roll" | "integrated" | "post-roll" | "mixed" | "unknown";
+    recurringSponsor: boolean;
+    adReadStyle: string;
+  };
+  audienceVsCreator: string;
+  verdict: string;
+};
+export type SponsorInsight = {
+  brand: string;
+  videosAnalyzed: number;
+  commentsAnalyzed: number;
+  generatedAt: string;
+  model: string | null;
+  data: SponsorInsightData;
+};
+export type SponsorInsightsResp =
+  | { status: "not_ready" }
+  | { status: "ok"; generatedAt: string; sponsors: SponsorInsight[] };
 
 // ---- politics (mirrors apps/api/src/politics.ts) ----
 export type PoliticsExampleVideo = {
@@ -762,6 +895,20 @@ export type VideoIdeasResp =
       result: VideoIdeasResult;
     };
 
+// ---- thumbnail-colour barcode (mirrors apps/api/src/barcode.ts) ----
+export type BarcodeStripe = {
+  id: string;
+  published_at: string;
+  title: string | null;
+  hex: string | null; // null = thumbnail not analyzed yet
+};
+export type ChannelBarcode = {
+  generatedAt: string;
+  total: number;
+  colored: number;
+  stripes: BarcodeStripe[];
+};
+
 // ---- title/thumbnail guessing game (mirrors /guess-variants in api/main.ts) ----
 export type GuessVariant = {
   id: number;
@@ -774,17 +921,149 @@ export type GuessRound = {
   videoId: string;
   videoTitle: string | null;
   channelTitle: string | null;
+  channelAvatar: string | null; // channels.avatar_path; convert to a /thumbs/ URL on the client
   variants: GuessVariant[];
 };
 export type GuessResp = { rounds: GuessRound[] };
+
+// ---- "Höher oder Tiefer" higher-lower chain (mirrors apps/api/src/view-duel.ts) ----
+export type DuelVideo = {
+  videoId: string;
+  channelId: string;
+  channelTitle: string | null;
+  title: string | null;
+  thumb: string | null; // storage_path; convert to a /thumbs/ URL on the client
+  views: number;
+  publishedAt: string;
+};
+export type ViewDuelResp = { videos: DuelVideo[] };
+
+// ---- barcode quiz game ----
+export type BarcodeQuizChannel = {
+  id: string;
+  title: string | null;
+  avatarPath: string | null;
+  colored: number; // count of thumbnails with analyzed colors
+  colors: string[]; // hex color codes per video
+  videos: number; // total video count
+  firstYear: number | null; // year of first video
+  lastYear: number | null; // year of last video
+};
+
+// ---- title quiz game (Welcher Titel gehört dazu?) ----
+export type TitleQuizOption = {
+  title: string;
+  real: boolean; // true = this is the real title
+};
+export type TitleQuizRound = {
+  videoId: string;
+  thumb: string; // storage_path; convert to a /thumbs/ URL on the client
+  publishedAt: string | null;
+  channelTitle: string | null;
+  options: TitleQuizOption[];
+};
+export type TitleQuizResp = { rounds: TitleQuizRound[] };
+
+// ---- sponsor guessing game (mirrors apps/api/src/sponsor-quiz.ts) ----
+export type SponsorQuizOption = {
+  name: string;
+  isCorrect: boolean;
+};
+export type SponsorQuizRound = {
+  videoId: string;
+  videoTitle: string | null;
+  thumbnail: string | null; // storage_path; convert to a /thumbs/ URL on the client
+  channelTitle: string | null;
+  sponsors: SponsorQuizOption[];
+};
+export type SponsorQuizResp = { rounds: SponsorQuizRound[] };
+
+// ---- A/B-test autopsies (mirrors apps/api/src/ab-tests.ts) ----
+export type AbVariant = {
+  thumbnailId: number;
+  title: string;
+  thumb: string; // storage_path; convert to a /thumbs/ URL on the client
+  customSlot: number | null;
+  observationN: number;
+  sharePct: number;
+  firstSeenAt: string;
+  lastSeenAt: string;
+  isWinner: boolean;
+};
+export type AbSparkPoint = { t: string; views: number };
+export type AbTest = {
+  videoId: string;
+  channelId: string;
+  channelTitle: string | null;
+  videoTitle: string | null;
+  publishedAt: string | null;
+  status: "running" | "decided" | "faded";
+  testStart: string;
+  testEnd: string;
+  durationHours: number;
+  totalObservations: number;
+  variants: AbVariant[];
+  velocity: { beforeVph: number; afterVph: number; changePct: number } | null;
+  spark: AbSparkPoint[] | null;
+  sparkEndIdx: number | null;
+};
+export type AbTestsResp = {
+  generatedAt: string;
+  summary: {
+    totalTests: number;
+    running: number;
+    decided: number;
+    faded: number;
+    medianDurationHours: number | null;
+  };
+  tests: AbTest[];
+};
+
+// ---- title/thumbnail change forensics (mirrors apps/api/src/video-changes.ts) ----
+export type VideoChangeKind = "title" | "thumbnail" | "both";
+export type VideoChange = {
+  videoId: string;
+  channelId: string;
+  channelTitle: string | null;
+  videoTitle: string | null;
+  publishedAt: string | null;
+  kind: VideoChangeKind;
+  changedAt: string;
+  discoveredAt: string;
+  videoAgeDaysAtChange: number | null;
+  oldTitle: string | null;
+  newTitle: string | null;
+  oldThumb: string | null; // storage_path; convert to a /thumbs/ URL on the client
+  newThumb: string | null;
+  velocity: { beforeVph: number; afterVph: number; changePct: number } | null;
+  spark: AbSparkPoint[] | null;
+  sparkEndIdx: number | null;
+};
+export type VideoChangesResp = {
+  generatedAt: string;
+  summary: {
+    totalChanges: number;
+    titleChanges: number;
+    thumbnailChanges: number;
+    bothChanges: number;
+    medianAgeDays: number | null;
+  };
+  changes: VideoChange[];
+};
 
 export const api = {
   stats: () => get<OverallStats>("/stats"),
   engagementTiming: () => get<EngagementTiming>("/engagement-timing"),
   uploadRhythm: () => get<UploadRhythm>("/upload-rhythm"),
+  halfLife: () => get<HalfLifeResp>("/half-life"),
   guessVariants: (limit = 24) => get<GuessResp>(`/guess-variants?limit=${limit}`),
+  viewDuel: (limit = 120) => get<ViewDuelResp>(`/view-duel?limit=${limit}`),
+  abTests: () => get<AbTestsResp>("/ab-tests"),
+  videoChanges: () => get<VideoChangesResp>("/video-changes"),
   sponsors: (channel?: string) =>
     get<SponsorsResp>(`/sponsors${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
+  sponsorInsights: () => get<SponsorInsightsResp>("/sponsor-insights"),
+  sponsorQuiz: (limit = 20) => get<SponsorQuizResp>(`/sponsor-quiz?limit=${limit}`),
   politics: (channel?: string) =>
     get<PoliticsResp>(`/politics${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
   search: (q: string, scope: SearchScope = "all", limit = 200) =>
@@ -816,6 +1095,7 @@ export const api = {
   channelLlmSummary: (id: string) => get<LlmChannelSummaryResp>(`/channels/${id}/llm-summary`),
   llmTrends: () => get<LlmTrendsResp>("/llm-trends"),
   changes: (limit = 50) => get<{ changes: Change[] }>(`/recent-changes?limit=${limit}`),
+  recentActivity: (limit = 60) => get<{ activity: Activity[] }>(`/recent-activity?limit=${limit}`),
   longestWords: (limit = 50) => get<{ words: LongWord[] }>(`/longest-words?limit=${limit}`),
   longestCommentWords: (limit = 200) =>
     get<{ words: LongCommentWord[]; computedAt: string }>(`/longest-comment-words?limit=${limit}`),
@@ -831,6 +1111,7 @@ export const api = {
   graph: (scope: string) => get<GraphResp>(`/graph/${scope}`),
   thumbnailStats: (channel?: string) =>
     get<ThumbStats>(`/thumbnail-stats${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
+  channelBarcode: (id: string) => get<ChannelBarcode>(`/channels/${id}/barcode`),
 };
 
 export type ThumbStats = {
@@ -943,6 +1224,43 @@ export type KeywordGraph = {
 };
 
 export type KeywordResp = { status: "not_ready" } | KeywordGraph;
+
+// ---- keyword-trends shapes (mirrors apps/api/src/keyword-trends.ts return) ----
+
+export type TrendSource = "any" | "transcript" | "title" | "description" | "comments";
+
+export type KeywordTrendRow = {
+  month: string;
+  channelId: string;
+  source: TrendSource;
+  videos: number;
+  mentions: number;
+};
+
+export type KeywordTrendSeries = {
+  keyword: string;
+  totals: Record<TrendSource, { videos: number; mentions: number }>;
+  debut: { month: string; videoId: string; title: string | null; channelId: string } | null;
+  rows: KeywordTrendRow[];
+  topVideos: Array<{ videoId: string; title: string | null; channelId: string; month: string; mentions: number }>;
+};
+
+export type KeywordTrendsBaselineRow = {
+  month: string;
+  channelId: string;
+  videos: number;
+  videosTranscript: number;
+  videosDescription: number;
+  videosComments: number;
+};
+
+export type KeywordTrendsResult = {
+  status: "ok";
+  months: string[];
+  channels: Array<{ id: string; title: string | null }>;
+  baselineRows: KeywordTrendsBaselineRow[];
+  series: KeywordTrendSeries[];
+};
 
 // ---- comment-stats shapes (mirrors apps/api/src/comment-stats.ts return) ----
 

@@ -23,6 +23,9 @@ const log = createLogger("analyze-llm-video");
 
 const MODEL = process.env.LLM_MODEL ?? "claude-haiku-4-5";
 const MAX_TOKENS = Number(process.env.LLM_MAX_TOKENS ?? 12000);
+// Pin OpenRouter's upstream to a single provider (default Google Vertex) so inference
+// runs only there, no fallback. Set OPENROUTER_ONLY_PROVIDER="" to let OpenRouter pick.
+const ONLY_PROVIDER = process.env.OPENROUTER_ONLY_PROVIDER ?? "google-vertex";
 
 // $ per 1M tokens (input, output). OpenRouter slugs contain a "/".
 const PRICING: Record<string, { in: number; out: number }> = {
@@ -76,6 +79,7 @@ async function callOpenRouter(model: string, system: string, user: string): Prom
         { role: "user", content: user },
       ],
       usage: { include: true },
+      ...(ONLY_PROVIDER ? { provider: { only: [ONLY_PROVIDER], allow_fallbacks: false } } : {}),
       response_format: useSchema
         ? { type: "json_schema", json_schema: { name: "video_analysis", strict: true, schema: LLM_VIDEO_SCHEMA } }
         : { type: "json_object" },

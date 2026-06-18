@@ -1,8 +1,46 @@
 import { createDb, channels, videos, channelStats, videoTitles, eq, sql, inArray } from "@datenkrake/db";
-import { fetchChannelMeta, listChannelVideos, listChannelStreams, type DiscoveredVideo } from "@datenkrake/yt";
+import {
+  fetchChannelMeta,
+  listChannelVideos,
+  listChannelStreams,
+  downloadChannelImage,
+  type DiscoveredVideo,
+} from "@datenkrake/yt";
 import { createLogger, env } from "@datenkrake/shared";
 
 const log = createLogger("discover-channel");
+
+/** Mirror the channel's avatar/banner when its source URL changed (googleusercontent
+ * URLs are content-addressed, so same URL = same image — no bytes fetched then).
+ * Best-effort: an image failure must never break discovery. */
+async function syncChannelImages(
+  db: ReturnType<typeof createDb>,
+  channelId: string,
+  meta: { avatarUrl: string | null; bannerUrl: string | null },
+): Promise<void> {
+  const existing = (
+    await db
+      .select({ avatarUrl: channels.avatarUrl, bannerUrl: channels.bannerUrl })
+      .from(channels)
+      .where(eq(channels.id, channelId))
+  )[0];
+
+  for (const kind of ["avatar", "banner"] as const) {
+    const url = kind === "avatar" ? meta.avatarUrl : meta.bannerUrl;
+    const known = kind === "avatar" ? existing?.avatarUrl : existing?.bannerUrl;
+    if (!url || url === known) continue;
+    try {
+      const dl = await downloadChannelImage(url, env.THUMB_DIR(), channelId, kind);
+      await db
+        .update(channels)
+        .set(kind === "avatar" ? { avatarUrl: url, avatarPath: dl.storagePath } : { bannerUrl: url, bannerPath: dl.storagePath })
+        .where(eq(channels.id, channelId));
+      log.info(`channel ${channelId} new ${kind} (${Math.round(dl.bytes / 1024)} KB)`);
+    } catch (err) {
+      log.warn(`channel ${channelId} ${kind} download failed: ${(err as Error).message}`);
+    }
+  }
+}
 
 /** Decide a video's polling tier from YouTube's relative-time string.
  * Handles both German ("vor 3 Stunden", "vor 2 Tagen") and English
@@ -57,6 +95,9 @@ export async function discoverChannel(db: ReturnType<typeof createDb>, channelId
         description: meta.description,
       },
     });
+
+  // After the upsert so the UPDATE inside always has a row to hit.
+  await syncChannelImages(db, channelId, meta);
 
   if (meta.subscribers !== null || meta.totalViews !== null || meta.videoCount !== null) {
     await db.insert(channelStats).values({

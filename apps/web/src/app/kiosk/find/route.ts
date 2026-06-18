@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const API = process.env.API_INTERNAL_URL ?? "http://localhost:3011";
+const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
 
 export const dynamic = "force-dynamic";
 

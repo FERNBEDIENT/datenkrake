@@ -26,6 +26,13 @@ export const channels = pgTable("channels", {
   title: text("title"),
   description: text("description"),
   country: text("country"),
+  // Channel avatar + banner, mirrored to disk by discover-channel. The source URL
+  // is stored alongside the local path so a changed image (googleusercontent URLs
+  // are content-addressed) triggers a re-download without fetching bytes to compare.
+  avatarUrl: text("avatar_url"),
+  avatarPath: text("avatar_path"),
+  bannerUrl: text("banner_url"),
+  bannerPath: text("banner_path"),
   createdAt: timestamp("created_at", { withTimezone: true }),
   insertedAt: timestamp("inserted_at", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -238,6 +245,21 @@ export const analysisLlmVideo = pgTable("analysis_llm_video", {
     .references(() => videos.id, { onDelete: "cascade" }),
   model: text("model"),
   generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
+
+// Per-brand "sponsor deep-dive" LLM pass (separate from analysis_llm_video). Seeded
+// from the brands the biggest channels are sponsored by, then fed EVERY comment across
+// all channels that names the brand plus the brand's ad-read videos, to synthesise a
+// community-reception + creator-framing profile. Manual / cost-controlled runner
+// (backfill-llm-sponsors), not scheduled. Keyed by the lowercased canonical brand.
+export const analysisLlmSponsor = pgTable("analysis_llm_sponsor", {
+  brandKey: text("brand_key").primaryKey(),
+  brand: text("brand").notNull(),
+  model: text("model"),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  videosAnalyzed: integer("videos_analyzed").notNull().default(0),
+  commentsAnalyzed: integer("comments_analyzed").notNull().default(0),
   data: jsonb("data").notNull(),
 });
 

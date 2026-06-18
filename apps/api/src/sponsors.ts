@@ -27,12 +27,43 @@ export type ExampleVideo = {
   views: number;
 };
 
+export type SponsorProduct = { product: string; videos: number };
+
+export type SponsorComment = {
+  text: string;
+  likes: number;
+  videoId: string;
+  videoTitle: string | null;
+  channelTitle: string | null;
+};
+
+// Compact LLM deep-dive summary shown in the leaderboard tap-out (the "short" card
+// from Unter der Lupe). Pulled from analysis_llm_sponsor; null if the brand has no
+// deep-dive (no community data).
+export type SponsorLlm = {
+  score: number | null;
+  reception: string | null;
+  summary: string | null;
+  verdict: string | null;
+  netRecommendation: number | null;
+  trustLevel: number | null;
+  skepticismLevel: number | null;
+  priceSentiment: string | null;
+};
+
 export type SponsorAgg = {
   sponsor: string;
   videos: number;
   channels: number;
   adReads: number;
   totalSeconds: number;
+  products: SponsorProduct[];
+  /** Compact LLM deep-dive summary for the tap-out; null if not analysed. */
+  llm: SponsorLlm | null;
+  /** Most-liked positive comments that actually name this sponsor's brand. */
+  positiveComments: SponsorComment[];
+  /** Most-liked negative comments that actually name this sponsor's brand. */
+  negativeComments: SponsorComment[];
   examples: ExampleVideo[];
 };
 
@@ -57,7 +88,7 @@ export type ChannelSponsorRate = {
   avgCommercialIntent: number;
 };
 
-export type SelfPromoBucket = { type: string; count: number };
+export type SelfPromoBucket = { type: string; count: number; examples: ExampleVideo[] };
 
 export type IntentBucket = {
   intent: number;
@@ -142,7 +173,6 @@ export async function computeSponsors(
     WHERE sponsor IS NOT NULL AND own = false
     GROUP BY lower(sponsor)
     ORDER BY videos DESC, ad_reads DESC
-    LIMIT 30
   `);
 
   // Up to 6 example videos per sponsor (most-viewed first), keyed by lower(sponsor)
@@ -200,6 +230,86 @@ export async function computeSponsors(
       views: Number(r.views),
     });
     examplesBySponsor.set(r.skey, list);
+  }
+
+  // What each sponsor actually plugs: distinct promoted products per sponsor, with
+  // a video count, so tapping a sponsor can reveal the content of its ad reads.
+  // Keyed by lower(sponsor) to line up with the leaderboard; external reads only.
+  const sponsorProductRows = await db.execute<{
+    skey: string;
+    product: string;
+    videos: number;
+  }>(sql`
+    SELECT lower(NULLIF(trim(s->>'sponsor'), '')) AS skey,
+      max(trim(s->>'product')) AS product,
+      count(DISTINCT a.video_id)::int AS videos
+    FROM analysis_llm_video a
+    JOIN videos v ON v.id = a.video_id
+    CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
+    WHERE NULLIF(trim(s->>'sponsor'), '') IS NOT NULL
+      AND NULLIF(trim(s->>'product'), '') IS NOT NULL
+      AND COALESCE((s->>'isOwnProduct')::boolean, false) = false ${onChan}
+    GROUP BY lower(NULLIF(trim(s->>'sponsor'), '')), lower(trim(s->>'product'))
+    ORDER BY videos DESC, product
+  `);
+
+  const productsBySponsor = new Map<string, SponsorProduct[]>();
+  for (const r of sponsorProductRows) {
+    const list = productsBySponsor.get(r.skey) ?? [];
+    list.push({ product: r.product, videos: Number(r.videos) });
+    productsBySponsor.set(r.skey, list);
+  }
+
+  // Per-brand LLM deep-dive (analysis_llm_sponsor, populated by backfill-llm-sponsors):
+  // the model-picked positive/negative comments (resolved to real clickable rows by the
+  // worker) plus the FINAL verdict — overallScore (-10..10) and reception. Only brands
+  // with real community data (comments_analyzed > 0); others have no reliable verdict.
+  // Keyed by brand_key = lower(sponsor) so it lines up with the leaderboard.
+  const pickedRows = await db.execute<{
+    brand_key: string;
+    pos: SponsorComment[] | null;
+    neg: SponsorComment[] | null;
+    score: number | null;
+    reception: string | null;
+    summary: string | null;
+    verdict: string | null;
+    net_rec: number | null;
+    trust: number | null;
+    skepticism: number | null;
+    price: string | null;
+  }>(sql`
+    SELECT brand_key,
+      data->'pickedPositiveComments' AS pos,
+      data->'pickedNegativeComments' AS neg,
+      (data->>'overallScore')::numeric AS score,
+      data->'community'->>'overallReception' AS reception,
+      data->>'summary' AS summary,
+      data->>'verdict' AS verdict,
+      (data->'community'->>'netRecommendation')::numeric AS net_rec,
+      (data->'community'->>'trustLevel')::numeric AS trust,
+      (data->'community'->>'skepticismLevel')::numeric AS skepticism,
+      data->'community'->>'priceSentiment' AS price
+    FROM analysis_llm_sponsor
+    WHERE comments_analyzed > 0
+  `);
+
+  const num = (v: number | null) => (v == null ? null : Number(v));
+  const posBySponsor = new Map<string, SponsorComment[]>();
+  const negBySponsor = new Map<string, SponsorComment[]>();
+  const llmBySponsor = new Map<string, SponsorLlm>();
+  for (const r of pickedRows) {
+    if (Array.isArray(r.pos) && r.pos.length > 0) posBySponsor.set(r.brand_key, r.pos);
+    if (Array.isArray(r.neg) && r.neg.length > 0) negBySponsor.set(r.brand_key, r.neg);
+    llmBySponsor.set(r.brand_key, {
+      score: num(r.score),
+      reception: r.reception ?? null,
+      summary: r.summary ?? null,
+      verdict: r.verdict ?? null,
+      netRecommendation: num(r.net_rec),
+      trustLevel: num(r.trust),
+      skepticismLevel: num(r.skepticism),
+      priceSentiment: r.price ?? null,
+    });
   }
 
   const adTot = (await db.execute<{ reads: number; secs: number; sponsors: number }>(sql`
@@ -302,6 +412,62 @@ export async function computeSponsors(
     ORDER BY count DESC
   `);
 
+  // Up to 6 example videos per self-promo type (most-viewed first) so tapping a
+  // bar in the Eigenwerbung chart reveals what e.g. a "Merch"-Plug looks like.
+  const selfPromoExampleRows = await db.execute<{
+    type: string;
+    video_id: string;
+    title: string | null;
+    channel_title: string | null;
+    views: number;
+  }>(sql`
+    WITH latest_views AS (
+      SELECT DISTINCT ON (video_id) video_id, views
+      FROM video_stats
+      ORDER BY video_id, observed_at DESC
+    ),
+    vids AS (
+      SELECT DISTINCT COALESCE(NULLIF(trim(sp->>'type'), ''), 'other') AS type, a.video_id
+      FROM analysis_llm_video a
+      JOIN videos v ON v.id = a.video_id
+      CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'selfPromo', '[]'::jsonb)) sp
+      WHERE TRUE ${onChan}
+    ),
+    ranked AS (
+      SELECT vd.type, vd.video_id, COALESCE(lv.views, 0) AS views,
+        row_number() OVER (
+          PARTITION BY vd.type
+          ORDER BY COALESCE(lv.views, 0) DESC, vd.video_id
+        ) AS rn
+      FROM vids vd
+      LEFT JOIN latest_views lv ON lv.video_id = vd.video_id
+    )
+    SELECT r.type, r.video_id, r.views::bigint AS views,
+      vt.title AS title,
+      c.title AS channel_title
+    FROM ranked r
+    JOIN videos v ON v.id = r.video_id
+    JOIN channels c ON c.id = v.channel_id
+    LEFT JOIN LATERAL (
+      SELECT title FROM video_titles WHERE video_id = r.video_id AND is_canonical = true
+      ORDER BY last_seen_at DESC LIMIT 1
+    ) vt ON true
+    WHERE r.rn <= 6
+    ORDER BY r.type, r.views DESC
+  `);
+
+  const examplesBySelfPromo = new Map<string, ExampleVideo[]>();
+  for (const r of selfPromoExampleRows) {
+    const list = examplesBySelfPromo.get(r.type) ?? [];
+    list.push({
+      videoId: r.video_id,
+      title: r.title,
+      channelTitle: r.channel_title,
+      views: Number(r.views),
+    });
+    examplesBySelfPromo.set(r.type, list);
+  }
+
   const ciRows = await db.execute<{ intent: number; videos: number }>(sql`
     SELECT (a.data->'videoStats'->>'commercialIntent')::int AS intent, count(*)::int AS videos
     FROM analysis_llm_video a
@@ -395,6 +561,10 @@ export async function computeSponsors(
       channels: Number(r.channels),
       adReads: Number(r.ad_reads),
       totalSeconds: Number(r.total_seconds),
+      products: (productsBySponsor.get(r.sponsor?.toLowerCase() ?? "") ?? []).slice(0, 12),
+      llm: llmBySponsor.get(r.sponsor?.toLowerCase() ?? "") ?? null,
+      positiveComments: posBySponsor.get(r.sponsor?.toLowerCase() ?? "") ?? [],
+      negativeComments: negBySponsor.get(r.sponsor?.toLowerCase() ?? "") ?? [],
       examples: examplesBySponsor.get(r.sponsor?.toLowerCase() ?? "") ?? [],
     })),
     codes: codeRows.map((r) => ({
@@ -423,7 +593,11 @@ export async function computeSponsors(
         avgCommercialIntent: Number(r.avg_ci),
       };
     }),
-    selfPromo: selfPromoRows.map((r) => ({ type: r.type, count: Number(r.count) })),
+    selfPromo: selfPromoRows.map((r) => ({
+      type: r.type,
+      count: Number(r.count),
+      examples: examplesBySelfPromo.get(r.type) ?? [],
+    })),
     commercialIntentHistogram: ciRows.map((r) => ({
       intent: Number(r.intent),
       videos: Number(r.videos),

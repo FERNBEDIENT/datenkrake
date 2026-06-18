@@ -1,16 +1,19 @@
 import { api, type GraphResp, type VideoRow } from "@/lib/api";
 import { fmtNum, fmtShort, fmtDuration, fmtRelative } from "@/lib/fmt";
+import { thumbHref } from "@/lib/thumbs";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ViewTimeline, type TLMarker, type TLItem } from "@/components/ViewTimeline";
 import { PublishHeatmap } from "@/components/PublishHeatmap";
-import { HBars, SentimentBar } from "@/components/KioskCharts";
+import { HBars, SentimentBar, LorenzCurve } from "@/components/KioskCharts";
 import { Section } from "@/components/Section";
 import { ThumbnailMap } from "@/app/netzwerk/thumbnails/ThumbnailMap";
 import { ThumbnailStats } from "@/app/netzwerk/thumbnails/ThumbnailStats";
 import { EmbeddedGraph } from "@/app/netzwerk/EmbeddedGraph";
 import { VideoIdeas } from "../../VideoIdeas";
 import { SponsorsPanel, SponsorsEmpty } from "../../SponsorsPanel";
+import { ChannelRhythm } from "../../ChannelRhythm";
+import { ChannelBarcode } from "../../ChannelBarcode";
 import { resolveChannelTab } from "../../channelTabs";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +31,22 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
   } catch {
     return null;
   }
+}
+
+// Gini coefficient (0 = every video draws equal views, →1 = a few hits dominate).
+// Standard formula over ascending-sorted values: G = (2·Σ i·xᵢ)/(n·Σ xᵢ) − (n+1)/n.
+function giniCoefficient(values: number[]): number | null {
+  const xs = values.filter((v) => v > 0).sort((a, b) => a - b);
+  const n = xs.length;
+  if (n < 2) return null;
+  let sum = 0;
+  let weighted = 0;
+  for (let i = 0; i < n; i++) {
+    sum += xs[i];
+    weighted += (i + 1) * xs[i];
+  }
+  if (sum === 0) return null;
+  return (2 * weighted) / (n * sum) - (n + 1) / n;
 }
 
 // A single video card, reused by the "Übersicht" preview row and the "Alle Videos" grid.
@@ -93,13 +112,20 @@ export default async function KioskChannelPage({
         ])
       : Promise.resolve([null, null, null] as const);
   const sponsorsP = tab === "werbung" ? safe(api.sponsors(id)) : Promise.resolve(null);
+  // The cross-channel rhythm endpoint carries this channel's regularity/schedule
+  // scores; degrade gracefully (the page still computes the weekly series itself).
+  const rhythmP =
+    tab === "rhythmus"
+      ? Promise.all([safe(api.uploadRhythm()), safe(api.channelBarcode(id))])
+      : Promise.resolve([null, null] as const);
 
-  const [data, [commentsAnalysis, llmSummary], [thumbGraph, brandGraph, termGraph], sponsorsResp] =
-    await Promise.all([dataP, overviewP, mapsP, sponsorsP]);
+  const [data, [commentsAnalysis, llmSummary], [thumbGraph, brandGraph, termGraph], sponsorsResp, [rhythmResp, barcode]] =
+    await Promise.all([dataP, overviewP, mapsP, sponsorsP, rhythmP]);
   const sponsors = sponsorsResp?.status === "ok" ? sponsorsResp : null;
 
   if (!("channel" in data) || !data.channel) notFound();
-  const { channel, videos, subscriberSeries, publishing } = data;
+  const { channel, videos, subscriberSeries, publishing, publishingDetail } = data;
+  const channelRhythm = rhythmResp?.periods.all.find((c) => c.id === id) ?? null;
 
   const latestSubs = subscriberSeries[0]?.subscribers ?? null;
   const totalViews = videos.reduce((a, v) => a + Number(v.views ?? 0), 0);
@@ -154,10 +180,65 @@ export default async function KioskChannelPage({
   const c = commentsAnalysis?.status === "ok" ? commentsAnalysis.data : null;
   const llm = llmSummary?.status === "ok" ? llmSummary : null;
   const recent = videos.slice(0, 8);
+  const TOP_N = 10;
+  const viewsDesc = [...videos].map((v) => Number(v.views ?? 0)).sort((a, b) => b - a);
   const topByViews = [...videos]
     .sort((a, b) => Number(b.views ?? 0) - Number(a.views ?? 0))
-    .slice(0, 10)
+    .slice(0, TOP_N)
     .map((v) => ({ id: v.id, label: v.title ?? v.id, value: Number(v.views ?? 0) }));
+  // View concentration: how unevenly views spread across the catalogue, and how
+  // much of the total the strongest TOP_N videos pull.
+  const gini = giniCoefficient(viewsDesc);
+  const topShare =
+    totalViews > 0 ? viewsDesc.slice(0, TOP_N).reduce((a, v) => a + v, 0) / totalViews : null;
+  // Newly counted views by video age: of the views the tracker recorded in (roughly)
+  // the last 30 days, how many came from fresh uploads vs. the back-catalogue. Uses
+  // per-video view deltas (views_recent), not cumulative lifetime totals.
+  const DAY = 86_400_000;
+  const nowMs = Date.now();
+  const ageBuckets = [
+    { label: "≤ 1 Monat (neu)", maxDays: 30 },
+    { label: "1–3 Monate", maxDays: 90 },
+    { label: "3–12 Monate", maxDays: 365 },
+    { label: "älter als 1 Jahr", maxDays: Infinity },
+  ];
+  const ageStats = ageBuckets.map((b) => ({ label: b.label, videos: 0, views: 0 }));
+  let datedViews = 0;
+  for (const v of videos) {
+    if (!v.published_at || v.views_recent == null) continue;
+    const t = Date.parse(v.published_at);
+    if (!Number.isFinite(t)) continue;
+    const ageDays = (nowMs - t) / DAY;
+    const idx = ageBuckets.findIndex((b) => ageDays <= b.maxDays);
+    const bucket = ageStats[idx < 0 ? ageStats.length - 1 : idx];
+    bucket.videos += 1;
+    bucket.views += Number(v.views_recent ?? 0);
+    datedViews += Number(v.views_recent ?? 0);
+  }
+  const ageBars = ageStats
+    .filter((b) => b.videos > 0 && b.views > 0)
+    .map((b) => ({
+      label:
+        `${b.label} · ${b.videos} Video${b.videos === 1 ? "" : "s"}` +
+        (datedViews > 0 ? ` · ${Math.round((b.views / datedViews) * 100)}%` : ""),
+      value: b.views,
+    }));
+
+  // Lorenz curve: cumulative share of videos (p) vs. cumulative share of views (q),
+  // ascending — the diagonal is perfect equality, the sag below it is the Gini area.
+  const viewsAsc = viewsDesc.filter((v) => v > 0).slice().reverse();
+  const lorenzPoints =
+    viewsAsc.length > 1 && totalViews > 0
+      ? (() => {
+          const pts = [{ p: 0, q: 0 }];
+          let cum = 0;
+          for (let i = 0; i < viewsAsc.length; i++) {
+            cum += viewsAsc[i];
+            pts.push({ p: (i + 1) / viewsAsc.length, q: cum / totalViews });
+          }
+          return pts;
+        })()
+      : [];
   // Newest-first, for the "Alle Videos" grid.
   const allVideos = [...videos].sort(
     (a, b) => (b.published_at ? Date.parse(b.published_at) : 0) - (a.published_at ? Date.parse(a.published_at) : 0),
@@ -180,9 +261,19 @@ export default async function KioskChannelPage({
 
   return (
     <div className="k-page">
-      <div className="k-hero">
-        <h1>{channel.title ?? "(unbekannt)"}</h1>
-        <p>{channel.handle ?? channel.id} · {fmtShort(latestSubs)} Abonnenten · {videos.length} erfasste Videos</p>
+      {channel.bannerPath && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="k-chan-banner" src={thumbHref(channel.bannerPath)} alt="" />
+      )}
+      <div className="k-hero k-chan-head">
+        {channel.avatarPath && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="k-chan-head-avatar" src={thumbHref(channel.avatarPath)} alt="" />
+        )}
+        <div>
+          <h1>{channel.title ?? "(unbekannt)"}</h1>
+          <p>{channel.handle ?? channel.id} · {fmtShort(latestSubs)} Abonnenten · {videos.length} erfasste Videos</p>
+        </div>
       </div>
 
       {tab === "ueberblick" && (
@@ -253,8 +344,40 @@ export default async function KioskChannelPage({
 
           {topByViews.length > 0 && (
             <section className="k-card">
-              <div className="k-card-h"><span>Erfolgreichste Videos</span></div>
+              <div className="k-card-h">
+                <span>Erfolgreichste Videos</span>
+                {gini != null && (
+                  <span className="k-card-note" style={{ margin: 0 }}>
+                    {gini < 0.3 ? "gleichmäßig" : gini < 0.5 ? "moderat" : gini < 0.7 ? "konzentriert" : "stark konzentriert"}
+                  </span>
+                )}
+              </div>
               <HBars data={topByViews} href={(vid) => `/kiosk/v/${vid}`} />
+              {lorenzPoints.length > 1 && gini != null && (
+                <>
+                  <div className="k-sub-h" style={{ marginTop: 16 }}>Ungleichheit der Aufrufe</div>
+                  <LorenzCurve
+                    points={lorenzPoints}
+                    gini={gini}
+                    caption={
+                      topShare != null
+                        ? `Die Top ${Math.min(TOP_N, videos.length)} Videos machen ${(topShare * 100).toFixed(0)}% aller erfassten Aufrufe aus. Je tiefer die Kurve unter der Diagonale, desto stärker dominieren wenige Hits.`
+                        : "Je tiefer die Kurve unter der Diagonale, desto stärker dominieren wenige Hits."
+                    }
+                  />
+                </>
+              )}
+            </section>
+          )}
+
+          {ageBars.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h"><span>Neue Aufrufe nach Video-Alter</span></div>
+              <HBars data={ageBars} />
+              <p className="k-card-note">
+                Nur die in den letzten ~30 Tagen neu gezählten Aufrufe (Zuwachs, nicht Gesamtsumme) — aufgeteilt nach
+                Alter des Videos. Zeigt, wie viel Reichweite aus frischen Uploads gegenüber dem Back-Katalog kommt.
+              </p>
             </section>
           )}
 
@@ -391,6 +514,13 @@ export default async function KioskChannelPage({
             </div>
           )}
         </section>
+      )}
+
+      {tab === "rhythmus" && (
+        <>
+          <ChannelRhythm videos={videos} detail={publishingDetail} rhythm={channelRhythm} />
+          <ChannelBarcode barcode={barcode} />
+        </>
       )}
 
       {tab === "maps" && (

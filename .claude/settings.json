@@ -8,7 +8,11 @@
       "Bash(pnpm --filter @datenkrake/web typecheck *)",
       "Bash(pnpm --filter @datenkrake/api typecheck *)",
       "Bash(docker compose -f infra/compose.prod.yml --env-file .env logs *)",
-      "Bash(docker compose -f infra/compose.prod.yml --env-file .env ps *)"
+      "Bash(docker compose -f infra/compose.prod.yml --env-file .env ps *)",
+      "Bash(bash scripts/redeploy.sh)",
+      "Bash(bash scripts/redeploy.sh:*)",
+      "Bash(bash scripts/local-dev.sh)",
+      "Bash(bash scripts/local-dev.sh:*)"
     ]
   }
 }

@@ -8,6 +8,8 @@ export type ChannelMeta = {
   subscribers: number | null;
   videoCount: number | null;
   totalViews: number | null;
+  avatarUrl: string | null;
+  bannerUrl: string | null;
 };
 
 export type DiscoveredVideo = {
@@ -59,6 +61,24 @@ function durationToSeconds(text: string | null | undefined): number | null {
 const SUBS_RE = /\b(Abonnent|subscriber|Abonnement)/i;
 const VIDEOS_RE = /\bVideos?\b/i;
 const VIEWS_RE = /\b(views?|Aufrufe|Aufrufen|Aufrufaufrufe)\b/i;
+
+// Largest variant from an InnerTube image source list ({url,width,height}[]).
+function largestSource(sources: unknown): string | null {
+  if (!Array.isArray(sources) || sources.length === 0) return null;
+  let best: { url?: string; width?: number } | null = null;
+  for (const s of sources as Array<{ url?: string; width?: number }>) {
+    if (typeof s?.url !== "string") continue;
+    if (!best || (s.width ?? 0) > (best.width ?? 0)) best = s;
+  }
+  return best?.url ?? null;
+}
+
+// Avatars come as small renders (=s160…) of an arbitrarily scalable
+// googleusercontent image; bump the size token so we mirror a usable copy.
+function upscaleAvatar(url: string | null): string | null {
+  if (!url) return null;
+  return url.replace(/=s\d+(?=-)/, "=s512");
+}
 
 export async function fetchChannelMeta(channelId: string): Promise<ChannelMeta> {
   const resp: any = await browseChannelHome(channelId);
@@ -113,6 +133,18 @@ export async function fetchChannelMeta(channelId: string): Promise<ChannelMeta> 
     }
   }
 
+  // Avatar + banner. The modern pageHeaderViewModel nests the avatar inside a
+  // decorated view model; older c4TabbedHeaderRenderer and channelMetadataRenderer
+  // layouts are kept as fallbacks since InnerTube serves either depending on flags.
+  const avatarUrl = upscaleAvatar(
+    largestSource(phvm?.image?.decoratedAvatarViewModel?.avatar?.avatarViewModel?.image?.sources) ??
+      largestSource(resp?.header?.c4TabbedHeaderRenderer?.avatar?.thumbnails) ??
+      largestSource(md?.avatar?.thumbnails),
+  );
+  const bannerUrl =
+    largestSource(phvm?.banner?.imageBannerViewModel?.image?.sources) ??
+    largestSource(resp?.header?.c4TabbedHeaderRenderer?.banner?.thumbnails);
+
   return {
     id: channelId,
     handle,
@@ -121,6 +153,8 @@ export async function fetchChannelMeta(channelId: string): Promise<ChannelMeta> 
     subscribers,
     videoCount,
     totalViews,
+    avatarUrl,
+    bannerUrl,
   };
 }
 

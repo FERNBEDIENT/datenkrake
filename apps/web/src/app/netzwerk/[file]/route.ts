@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const API = process.env.API_INTERNAL_URL ?? "http://localhost:3011";
+const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
 
 // Browser-facing download endpoints. nginx only exposes the Next.js app (and
 // /thumbs), so the API's export routes aren't publicly reachable — we proxy them

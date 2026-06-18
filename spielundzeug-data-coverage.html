@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiel und Zeug — Daten-Inventar (erfasst vs. Kiosk)</title>
+<style>
+  body{
+    max-width:1000px; margin:0 auto; padding:32px 20px 80px;
+    background:#fff; color:#1a1a1a;
+    font:14px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  }
+  h1{font-size:20px; margin:0 0 6px}
+  h2{font-size:15px; margin:38px 0 10px; padding-bottom:6px; border-bottom:1px solid #ddd}
+  h2 small{font-weight:normal; color:#888; font-family:monospace; font-size:12px; margin-left:8px}
+  p{margin:6px 0}
+  .sub{color:#555}
+  .meta{color:#999; font-size:12px}
+  code{font-family:monospace; font-size:12.5px; background:#f4f4f4; border:1px solid #e2e2e2; border-radius:3px; padding:1px 4px}
+
+  .legend{margin:18px 0; color:#555; font-size:13px}
+  .legend span{margin-right:18px; white-space:nowrap}
+  .s{display:inline-block; font-size:11px; padding:1px 7px; border-radius:3px; border:1px solid}
+  .s.k{color:#1c6b3c; background:#e9f6ee; border-color:#bfe3cd}
+  .s.u{color:#8a5d00; background:#fcf3df; border-color:#ecd9a6}
+  .s.i{color:#555; background:#f1f1f1; border-color:#ddd}
+
+  table{width:100%; border-collapse:collapse; margin-top:6px}
+  th,td{text-align:left; padding:7px 10px; border-bottom:1px solid #eee; vertical-align:top}
+  th{color:#666; font-size:11px; text-transform:uppercase; letter-spacing:.4px; border-bottom:1px solid #ccc}
+  td{font-size:13px}
+  td.col{font-family:monospace; font-size:12px; color:#555; white-space:nowrap}
+  .desc{color:#777; font-size:12.5px}
+  tr.u td{background:#fdf9ef}
+
+  .summary{margin:18px 0; color:#444}
+  .summary b{font-size:18px}
+  .note{background:#fbfbfb; border:1px solid #e6e6e6; border-left:3px solid #e0b84c; padding:10px 14px; margin:10px 0; color:#555; font-size:13px}
+  .note b{color:#1a1a1a}
+  ul{margin:6px 0; padding-left:20px}
+  li{margin:3px 0}
+  footer{margin-top:44px; color:#999; font-size:12px; border-top:1px solid #eee; padding-top:14px}
+</style>
+</head>
+<body>
+
+<h1>Spiel und Zeug — Daten-Inventar</h1>
+<p class="sub">Was der Tracker pro Kanal &amp; Video <em>erfasst</em> — und was davon im <b>Kiosk</b> angezeigt wird. Ungenutzte Datenpunkte (erfasst, aber im Kiosk nicht sichtbar) sind hervorgehoben.</p>
+<p class="meta">Abgeleitet aus <code>packages/db/src/schema.ts</code>, den Worker-Jobs und den Kiosk-Seiten unter <code>apps/web/src/app/kiosk</code>. Stand 2026-06-09. Gilt strukturell für alle Kanäle; Spiel und Zeug als Beispiel.</p>
+
+<p class="legend">
+  <span><span class="s k">Kiosk</span> im Kiosk sichtbar</span>
+  <span><span class="s u">ungenutzt</span> erfasst, aber im Kiosk nicht gezeigt</span>
+  <span><span class="s i">intern</span> nur Dedup / Scheduling / Telemetrie</span>
+</p>
+
+<p class="summary"><b>~35</b> Felder im Kiosk sichtbar · <b>~70+</b> erfasst aber ungenutzt · <b>~12</b> nur intern · <b>19</b> Tabellen. Der Tracker speichert deutlich mehr, als der Kiosk zeigt — vor allem die komplette Transkript-Linguistik, Kommentar-Detailmetriken und die Beschreibungs-Historie.</p>
+
+<h2>Erfassungs-Pipeline <small>apps/worker · BullMQ + Postgres</small></h2>
+<p class="sub">Anonyme InnerTube-Abfragen, getiert nach Aktualität (<code>hot</code> ~5 Min → <code>cold</code>). Jeder Job schreibt in eine Tabelle; die <code>analyze-*</code>-Jobs leiten die Auswertungen ab.</p>
+<table>
+  <thead><tr><th>Job</th><th>Kadenz</th><th>Erfasst</th></tr></thead>
+  <tbody>
+    <tr><td>discover-channel</td><td class="col">DISCOVER_INTERVAL</td><td class="desc">Neue Uploads + Streams → <code>videos</code></td></tr>
+    <tr><td>poll-stats</td><td class="col">hot ~5 Min … cold</td><td class="desc">Aufrufe/Likes/Kommentare, Titel, Beschreibung, Thumbnail, Zeitstempel</td></tr>
+    <tr><td>poll-variants</td><td class="col">hot/warm getiert</td><td class="desc">A/B-Titel-/Thumbnail-Bündel → <code>video_variants</code></td></tr>
+    <tr><td>poll-transcript</td><td class="col">Backlog-Drain (Prio)</td><td class="desc">Transkript-Segmente + Sprache → <code>transcripts</code></td></tr>
+    <tr><td>poll-comments</td><td class="col">hot 1 h / sonst 24 h</td><td class="desc">Kommentare inkl. Autor, Likes, Replies, Herz, Rang</td></tr>
+    <tr><td>analyze-video / -channel</td><td class="col">~10 Min</td><td class="desc">Transkript-Linguistik → <code>analysis_video</code> / <code>analysis_channel</code></td></tr>
+    <tr><td>analyze-comments-*</td><td class="col">~10 Min</td><td class="desc">Stimmung, Intents, Entitäten, Superfans</td></tr>
+    <tr><td>analyze-thumb-image</td><td class="col">Backfill</td><td class="desc">Farbe/Helligkeit/Gesichter/OCR → <code>thumbnail_features</code></td></tr>
+    <tr><td>backfill-llm</td><td class="col">manuell</td><td class="desc">Claude-Analyse pro Video → <code>analysis_llm_video</code></td></tr>
+    <tr><td>analyze-network</td><td class="col">~3 h · MAPS_ENABLED</td><td class="desc">Marken-/Themen-/Thumbnail-Graphen</td></tr>
+  </tbody>
+</table>
+
+<h2>Kanal-Stammdaten <small>channels · channel_stats</small></h2>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Spalte</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr><td>Kanal-Titel</td><td class="col">channels.title</td><td><span class="s k">Kiosk</span></td><td class="desc">Hero-Kopf</td></tr>
+    <tr><td>Handle</td><td class="col">channels.handle</td><td><span class="s k">Kiosk</span></td><td class="desc">Unter dem Titel</td></tr>
+    <tr class="u"><td>Kanal-Beschreibung</td><td class="col">channels.description</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Land</td><td class="col">channels.country</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Kanal-Erstellungsdatum</td><td class="col">channels.created_at</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr><td>Abonnenten (Zeitreihe)</td><td class="col">channel_stats.subscribers</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile + Verlauf-Chart</td></tr>
+    <tr class="u"><td>Gesamtaufrufe des Kanals</td><td class="col">channel_stats.total_views</td><td><span class="s u">ungenutzt</span></td><td class="desc">Kiosk summiert nur erfasste Videos</td></tr>
+    <tr class="u"><td>Offizielle Videoanzahl</td><td class="col">channel_stats.video_count</td><td><span class="s u">ungenutzt</span></td><td class="desc">Kiosk zeigt nur „erfasste Videos“</td></tr>
+  </tbody>
+</table>
+
+<h2>Video-Stammdaten &amp; Kennzahlen <small>videos · video_stats</small></h2>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Spalte</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr><td>Veröffentlichungs-Zeit</td><td class="col">videos.published_at</td><td><span class="s k">Kiosk</span></td><td class="desc">Kopf, Release-Marker, Heatmap</td></tr>
+    <tr class="u"><td>Exakte Upload-Zeit</td><td class="col">videos.uploaded_at</td><td><span class="s u">ungenutzt</span></td><td class="desc">Voller ISO-Stempel; Kiosk nutzt nur published_at</td></tr>
+    <tr><td>Dauer</td><td class="col">videos.duration_s</td><td><span class="s k">Kiosk</span></td><td class="desc">Karten + Tile</td></tr>
+    <tr><td>Short-Flag</td><td class="col">videos.is_short</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile-Label</td></tr>
+    <tr class="u"><td>War Livestream</td><td class="col">videos.was_livestream</td><td><span class="s u">ungenutzt</span></td><td class="desc">Kein Stream-Filter/-Badge</td></tr>
+    <tr class="u"><td>Such-/Entdeckungs-Query</td><td class="col">videos.search_query</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr><td>Polling-Tier</td><td class="col">videos.tier</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile</td></tr>
+    <tr><td>Zuletzt gepollt</td><td class="col">videos.last_polled_at</td><td><span class="s k">Kiosk</span></td><td class="desc">Tier-Tile „vor X“</td></tr>
+    <tr class="u"><td>Erstmals gesehen</td><td class="col">videos.first_seen_at</td><td><span class="s i">intern</span></td><td class="desc">Scheduling</td></tr>
+    <tr><td>Aufrufe (Zeitreihe)</td><td class="col">video_stats.views</td><td><span class="s k">Kiosk</span></td><td class="desc">Tiles, Verlauf, Top-Videos</td></tr>
+    <tr><td>Likes (Zeitreihe)</td><td class="col">video_stats.likes</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile + Like-Quote</td></tr>
+    <tr><td>Kommentarzahl (Zeitreihe)</td><td class="col">video_stats.comments</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile + Wachstum</td></tr>
+  </tbody>
+</table>
+
+<h2>Titel, Thumbnails &amp; A/B-Varianten <small>video_titles · thumbnails · video_variants</small></h2>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Spalte</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr><td>Titel-Historie</td><td class="col">video_titles.title</td><td><span class="s k">Kiosk</span></td><td class="desc">Titel-Verlauf + Varianten</td></tr>
+    <tr><td>Kanonischer Titel</td><td class="col">video_titles.is_canonical</td><td><span class="s k">Kiosk</span></td><td class="desc">★ als Überschrift</td></tr>
+    <tr><td>Titel-Beobachtungen</td><td class="col">video_titles.observation_n</td><td><span class="s k">Kiosk</span></td><td class="desc">„×N“</td></tr>
+    <tr><td>Thumbnail-Bild</td><td class="col">thumbnails.storage_path</td><td><span class="s k">Kiosk</span></td><td class="desc">Varianten-Bilder, Map</td></tr>
+    <tr><td>Perceptual Hash</td><td class="col">thumbnails.phash</td><td><span class="s i">intern</span></td><td class="desc">Dedup + Ähnlichkeits-Map</td></tr>
+    <tr class="u"><td>Auflösung</td><td class="col">thumbnails.width/height</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Dateigröße</td><td class="col">thumbnails.bytes</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr><td>A/B-Variante</td><td class="col">video_variants</td><td><span class="s k">Kiosk</span></td><td class="desc">A/B-Tests mit Ausspielungs-Balken</td></tr>
+    <tr><td>Ausspielungs-Anteil</td><td class="col">video_variants.observation_n</td><td><span class="s k">Kiosk</span></td><td class="desc">% pro Variante</td></tr>
+    <tr><td>Custom-Slot</td><td class="col">video_variants.custom_slot</td><td><span class="s k">Kiosk</span></td><td class="desc">„Slot N“</td></tr>
+  </tbody>
+</table>
+
+<h2>Beschreibungs-Historie <small>video_descriptions</small></h2>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Spalte</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr class="u"><td>Volltext der Beschreibung</td><td class="col">video_descriptions.description</td><td><span class="s u">ungenutzt</span></td><td class="desc">Komplett erfasst inkl. jeder Änderung — roh nicht sichtbar</td></tr>
+    <tr class="u"><td>Änderungs-Zeitstempel</td><td class="col">first_seen_at / last_seen_at</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+  </tbody>
+</table>
+<p class="note"><b>Hinweis:</b> Der Kiosk zeigt aus der Beschreibung nur KI-extrahierte Teile (Sponsoren, Links, Codes, CTAs). Rohtext und Versionsgeschichte werden gespeichert, aber nicht angezeigt.</p>
+
+<h2>Transkript &amp; Sprach-Analyse <small>transcripts · analysis_video · analysis_channel</small></h2>
+<p class="sub">Der größte ungenutzte Block: Das komplette Transkript wird gespeichert und mit ~50 Sprachmetriken ausgewertet — der Kiosk zeigt davon eine Handvoll, der Rest lebt nur im internen Dashboard.</p>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Quelle</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr class="u"><td>Transkript-Volltext</td><td class="col">transcripts.segments</td><td><span class="s u">ungenutzt</span></td><td class="desc">Kein Reader im Kiosk; nur Analyse-Quelle</td></tr>
+    <tr class="u"><td>Sprache / generiert / übersetzt</td><td class="col">transcripts.lang …</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr><td>Wörter pro Minute</td><td class="col">analysis_video.wordsPerMinute</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile</td></tr>
+    <tr><td>Lesbarkeit (Flesch DE)</td><td class="col">fleschGerman</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile</td></tr>
+    <tr><td>Füllwort-Rate + Top-Füllwörter</td><td class="col">fillerRate · topFillers</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile + Chips</td></tr>
+    <tr><td>Wortvielfalt (MTLD)</td><td class="col">mtld</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile</td></tr>
+    <tr><td>Stimmung (normalisiert)</td><td class="col">sentiment.normalizedScore</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile</td></tr>
+    <tr><td>Inhaltswort-Dichte</td><td class="col">lexicalDensity</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile</td></tr>
+    <tr><td>Sponsor-Hinweise</td><td class="col">sponsorMentionCount</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile + Sponsor-Erkennung</td></tr>
+    <tr><td>Genannte Preise</td><td class="col">pricesSpoken</td><td><span class="s k">Kiosk</span></td><td class="desc">Tile</td></tr>
+    <tr><td>Catchphrases</td><td class="col">catchphrases</td><td><span class="s k">Kiosk</span></td><td class="desc">Chips</td></tr>
+    <tr class="u"><td>n-Gramme (Uni/Bi/Tri/Quad)</td><td class="col">topUnigrams … topQuadgrams</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Anrede-Profil (du/Sie, ich/wir)</td><td class="col">pronouns</td><td><span class="s u">ungenutzt</span></td><td class="desc">Register-Analyse, nicht gezeigt</td></tr>
+    <tr class="u"><td>CTAs (Abo/Like/Glocke/Teilen/Link)</td><td class="col">ctas</td><td><span class="s u">ungenutzt</span></td><td class="desc">Gezählt, nicht gezeigt</td></tr>
+    <tr class="u"><td>Tempo-/Pausen-Statistik</td><td class="col">paceStats · pauseStats</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Stimmung pro Minute</td><td class="col">sentimentPerMinute</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Eröffnung / Abschluss</td><td class="col">opener · closer</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Fragen-Dichte / Fragezeichen</td><td class="col">questionDensity · questionMarks</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Lehnwörter / Englisch-Anteil</td><td class="col">loanwords… · capitalized…</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Hapax / Entropie / TTR</td><td class="col">hapax… · shannonEntropy · typeTokenRatio</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Längste Komposita</td><td class="col">longestWords · longCompoundCount</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Zahlen / Prozente gesprochen</td><td class="col">numbersSpoken · percentSpoken</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Kanal-Sprachprofil (gesamt)</td><td class="col">analysis_channel.*</td><td><span class="s u">ungenutzt</span></td><td class="desc">Stil-Fingerprint, Register, Vokabular-Wachstum, CTA-Profil — gesamte Tabelle im Kiosk nicht abgerufen</td></tr>
+  </tbody>
+</table>
+
+<h2>Kommentare &amp; Kommentar-Analyse <small>comments · analysis_comments_video · _channel</small></h2>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Quelle</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr><td>Kommentartext</td><td class="col">comments.text</td><td><span class="s k">Kiosk</span></td><td class="desc">Top-/beliebteste Kommentare</td></tr>
+    <tr><td>Autorname</td><td class="col">comments.author_name</td><td><span class="s k">Kiosk</span></td><td class="desc">Kommentar-Kopf, Superfans</td></tr>
+    <tr><td>Like-Zahl</td><td class="col">comments.like_count</td><td><span class="s k">Kiosk</span></td><td class="desc">„♥ N“</td></tr>
+    <tr class="u"><td>Autor verifiziert</td><td class="col">author_is_verified</td><td><span class="s u">ungenutzt</span></td><td class="desc">Kein Badge</td></tr>
+    <tr class="u"><td>Vom Creator / geherzt</td><td class="col">author_is_creator · is_hearted</td><td><span class="s u">ungenutzt</span></td><td class="desc">Pro Kommentar nicht markiert</td></tr>
+    <tr class="u"><td>Antwortzahl / Reply-Ebene</td><td class="col">reply_count · reply_level · parent_id</td><td><span class="s u">ungenutzt</span></td><td class="desc">Keine Reply-Ansicht</td></tr>
+    <tr class="u"><td>YouTube-Rang-Snapshot</td><td class="col">rank_snapshot</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Zeitangabe („vor 2 Tagen“)</td><td class="col">published_time_text</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr><td>Autor-Kanal-ID</td><td class="col">author_channel_id</td><td><span class="s i">intern</span></td><td class="desc">Superfan-/Netzwerk-Verknüpfung</td></tr>
+    <tr><td>Stimmung (pos/neutr/neg)</td><td class="col">positive/negative/neutral</td><td><span class="s k">Kiosk</span></td><td class="desc">Stimmungs-Balken</td></tr>
+    <tr><td>Intent-Raten (pro 100)</td><td class="col">intentRates</td><td><span class="s k">Kiosk</span></td><td class="desc">„Was das Publikum will“</td></tr>
+    <tr><td>Top-Entitäten</td><td class="col">topEntities</td><td><span class="s k">Kiosk</span></td><td class="desc">„Worüber gesprochen wird“</td></tr>
+    <tr><td>Superfans</td><td class="col">topSuperfans</td><td><span class="s k">Kiosk</span></td><td class="desc">Superfan-Liste + Tile</td></tr>
+    <tr><td>Top-Likes-Kommentare</td><td class="col">topLikedComments</td><td><span class="s k">Kiosk</span></td><td class="desc">„Beliebteste Kommentare“</td></tr>
+    <tr class="u"><td>Top-Emojis</td><td class="col">topEmojis</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Top-Erwähnungen (@handles)</td><td class="col">topMentions</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Marken-Phrasen aus Kommentaren</td><td class="col">topBrandPhrases</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Top nach Replies / Fragen</td><td class="col">topByReplies · topQuestions</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Videos nach Lob/Kritik/Kauf/Fragen</td><td class="col">videosByPraise · …Critique · …Purchase</td><td><span class="s u">ungenutzt</span></td><td class="desc">Kanal-Rankings, nicht gezeigt</td></tr>
+    <tr class="u"><td>Geherzt-Zahl / Creator-Antworten (aggr.)</td><td class="col">heartedCount · creatorReplies</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr class="u"><td>Pareto / Median Likes / URL-Zahl</td><td class="col">paretoTopDecile · medianLikes · urlCount</td><td><span class="s u">ungenutzt</span></td><td class="desc">Nicht gezeigt</td></tr>
+    <tr><td>Kommentare deaktiviert</td><td class="col">comments_meta.comments_disabled</td><td><span class="s i">intern</span></td><td class="desc">Scheduling-Flag</td></tr>
+  </tbody>
+</table>
+
+<h2>KI-Analyse (Claude) <small>analysis_llm_video — manueller Backfill</small></h2>
+<p class="sub">Pro Video, manuell angestoßen. Im Kiosk am stärksten genutzt — fast alle Felder erscheinen.</p>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Feld</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr><td>Zusammenfassung / Tonfall / Zielgruppe</td><td class="col">summary · videoTone · targetAudience</td><td><span class="s k">Kiosk</span></td><td class="desc">KI-Überblick + Fakten</td></tr>
+    <tr><td>Themen</td><td class="col">topics</td><td><span class="s k">Kiosk</span></td><td class="desc">Chips</td></tr>
+    <tr><td>Kernaussagen / bemerkenswerte Aussagen</td><td class="col">keyTakeaways · notableClaims</td><td><span class="s k">Kiosk</span></td><td class="desc">Eigene Sektionen</td></tr>
+    <tr><td>Produkte &amp; Marken</td><td class="col">products[]</td><td><span class="s k">Kiosk</span></td><td class="desc">Produkt-Grid + Kanal-Aggregat</td></tr>
+    <tr><td>Sponsoren / Codes / Links / CTAs</td><td class="col">description.*</td><td><span class="s k">Kiosk</span></td><td class="desc">Monetarisierung, Sponsor-Tile</td></tr>
+    <tr><td>Kommentar-Insights</td><td class="col">comments.praise/criticism/…</td><td><span class="s k">Kiosk</span></td><td class="desc">Lob/Kritik/Fragen/Wünsche</td></tr>
+    <tr><td>Video vs. Community</td><td class="col">crossSource.contradictions</td><td><span class="s k">Kiosk</span></td><td class="desc">Diff-Sektion</td></tr>
+    <tr><td>Offene Fragen</td><td class="col">crossSource.unansweredQuestions</td><td><span class="s k">Kiosk</span></td><td class="desc">„Offene Fragen“</td></tr>
+  </tbody>
+</table>
+
+<h2>Thumbnail-Bildmerkmale &amp; Maps <small>thumbnail_features · analysis_network</small></h2>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Quelle</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr><td>Gesichts-Rate</td><td class="col">faceRate</td><td><span class="s k">Kiosk</span></td><td class="desc">Maps → Thumbnail-Statistik</td></tr>
+    <tr><td>Helligkeit / Farbigkeit / Ø-Farbe</td><td class="col">brightness · colorfulness · avgHex</td><td><span class="s k">Kiosk</span></td><td class="desc">Maps → Thumbnail-Statistik</td></tr>
+    <tr><td>OCR-Textmenge</td><td class="col">avgTextWords</td><td><span class="s k">Kiosk</span></td><td class="desc">Maps → Thumbnail-Statistik</td></tr>
+    <tr class="u"><td>Kontrast / Busyness / exakter OCR-Text</td><td class="col">thumbnail_features.data</td><td><span class="s u">ungenutzt</span></td><td class="desc">Pixel-Detailwerte, im Kiosk nur aggregiert</td></tr>
+    <tr><td>Marken-/Themen-/Thumbnail-Graph</td><td class="col">analysis_network</td><td><span class="s k">Kiosk</span></td><td class="desc">Maps-Tab (sofern MAPS_ENABLED)</td></tr>
+    <tr class="u"><td>Maps derzeit gedrosselt</td><td class="col">MAPS_ENABLED=0</td><td><span class="s u">ungenutzt</span></td><td class="desc">Recompute wegen Speicher aus — zeigt zuletzt berechnete Karten</td></tr>
+  </tbody>
+</table>
+
+<h2>Telemetrie <small>api_calls</small></h2>
+<table>
+  <thead><tr><th>Datenpunkt</th><th>Spalte</th><th>Status</th><th>Im Kiosk</th></tr></thead>
+  <tbody>
+    <tr><td>API-Aufruf-Protokoll</td><td class="col">api_calls.endpoint · units · ok</td><td><span class="s i">intern</span></td><td class="desc">Quoten-/Health-Monitoring</td></tr>
+  </tbody>
+</table>
+
+<h2>Die größten ungenutzten Blöcke</h2>
+<ul>
+  <li><b>Komplette Transkript-Linguistik.</b> ~30 Sprachmetriken pro Video (Anrede du/Sie, CTAs, Tempo/Pausen, n-Gramme, Lehnwörter, Hapax, Fragendichte …) plus das gesamte Kanal-Sprachprofil (<code>analysis_channel</code>) — berechnet, im Kiosk nicht sichtbar.</li>
+  <li><b>Beschreibungs-Volltext &amp; -Historie.</b> Jede Version jeder Videobeschreibung wird gespeichert; der Kiosk zeigt nur KI-extrahierte Schnipsel.</li>
+  <li><b>Kommentar-Detailmetriken.</b> Rang-Snapshot, Zeitangabe, Verifiziert-Status, Reply-Threads, Emojis, Mentions, Marken-Phrasen und Video-Rankings nach Lob/Kritik/Kauf bleiben unsichtbar.</li>
+  <li><b>Kanal-Eckdaten.</b> Land, Erstellungsdatum, Beschreibung, offizielle Gesamtaufrufe und Videoanzahl; ebenso exakte Upload-Zeit und Livestream-Flag pro Video.</li>
+</ul>
+
+<footer>
+  Statisches Inventar aus dem Quellcode-Stand. „Im Kiosk“ = gerendert auf <code>/kiosk/c/[id]</code> oder <code>/kiosk/v/[id]</code>.
+  Felder können im internen Dashboard zusätzlich sichtbar sein. Per-Kanal-Zahlen sind live und hier nicht eingefroren.
+</footer>
+
+</body>
+</html>

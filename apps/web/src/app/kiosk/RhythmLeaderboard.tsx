@@ -1,10 +1,11 @@
-import { api, type UploadRhythmChannel } from "@/lib/api";
-import { fmtNum } from "@/lib/fmt";
-import { UploadCompare } from "./UploadCompare";
-import { RegularityTable } from "./RegularityTable";
-import { chanColor, fmtClock, DOW_FULL } from "./rhythm";
+import type { UploadRhythm, UploadRhythmChannel } from "@/lib/api";
+import { UploadCompare } from "./uploads/UploadCompare";
+import { RegularityTable } from "./uploads/RegularityTable";
+import { chanColor, fmtClock, DOW_FULL } from "./uploads/rhythm";
 
-export const dynamic = "force-dynamic";
+// Cross-channel upload-rhythm leaderboard, extracted from the old /kiosk/uploads
+// route so it can fold into the Overview "Aktivität" tab. Presentation only — the
+// caller fetches api.uploadRhythm() and passes the response.
 
 // Pick the channel that maximises `key` among eligible channels (ties broken by
 // upload count, so a thinly-sampled channel never edges out a well-tracked one).
@@ -49,60 +50,26 @@ function Winner({
   );
 }
 
-export default async function KioskUploadsPage() {
-  const rhythm = await api.uploadRhythm();
-  const all = rhythm.channels;
+export function RhythmLeaderboard({ rhythm }: { rhythm: UploadRhythm }) {
+  // Leaderboard and ranking table stay all-time; the comparison card below carries
+  // its own period selector over the full per-period bundle.
+  const all = rhythm.periods.all;
   const eligible = all.filter((c) => c.n >= rhythm.minUploads);
+  if (eligible.length === 0) return null;
 
   const mostRegular = leader(eligible, (c) => c.regularityScore);
   const mostScheduled = leader(eligible, (c) => c.scheduleScore);
   const mostPunctual = leader(eligible, (c) => c.onQuarterPct);
   const mostFrequent = leader(eligible, (c) => c.uploadsPerWeek);
 
-  // Scene-wide headline numbers.
-  const totalUploads = all.reduce((a, c) => a + c.n, 0);
-  const avgPerWeek =
-    eligible.length > 0
-      ? eligible.reduce((a, c) => a + c.uploadsPerWeek, 0) / eligible.length
-      : 0;
-  const weekendShare =
-    totalUploads > 0
-      ? (all.reduce((a, c) => a + (c.weekendPct / 100) * c.n, 0) / totalUploads) * 100
-      : 0;
-
   return (
-    <div className="k-page">
-      <div className="k-hero">
-        <h1>Wann lädt wer hoch?</h1>
-        <p>
-          Der Upload-Rhythmus der Szene: wie oft, zu welcher Uhrzeit, mit welchem Abstand — und wie
-          verlässlich. Je gleichmäßiger die Abstände, desto höher die Regelmäßigkeit; je enger die
-          Uhrzeit gebündelt ist, desto eher wirkt der Kanal getaktet statt zufällig. Alle Zeiten in
-          Europe/Berlin. Unten kannst du beliebige Kanäle auswählen und direkt vergleichen.
-        </p>
-      </div>
-
-      <div className="k-tiles">
-        <div className="k-tile">
-          <div className="v">{fmtNum(all.length)}</div>
-          <div className="l">Kanäle mit Upload-Daten</div>
-        </div>
-        <div className="k-tile">
-          <div className="v">{fmtNum(totalUploads)}</div>
-          <div className="l">datierte Uploads</div>
-        </div>
-        <div className="k-tile">
-          <div className="v">{avgPerWeek.toFixed(1)}</div>
-          <div className="l">Uploads/Woche (Ø Kanal)</div>
-        </div>
-        <div className="k-tile">
-          <div className="v">{Math.round(weekendShare)}%</div>
-          <div className="l">am Wochenende</div>
-        </div>
-      </div>
-
+    <>
       <section className="k-card">
-        <div className="k-card-h"><span>Die Sieger</span></div>
+        <div className="k-card-h"><span>Upload-Rhythmus: die Sieger</span></div>
+        <p className="k-card-note">
+          Wer lädt am verlässlichsten hoch? Regelmäßigkeit misst, wie gleichmäßig die Abstände sind,
+          feste Sendezeit, wie eng die Uhrzeit gebündelt ist. Alle Zeiten Europe/Berlin.
+        </p>
         <div className="k-winners">
           <Winner
             category="Konstantester Takt"
@@ -134,26 +101,17 @@ export default async function KioskUploadsPage() {
             category="Fleißigster Kanal"
             channel={mostFrequent}
             metric={mostFrequent ? `${mostFrequent.uploadsPerWeek.toFixed(1)}/Wo` : ""}
-            context={
-              mostFrequent
-                ? `meist ${DOW_FULL[mostFrequent.topDow - 1]}s`
-                : "höchste Frequenz"
-            }
+            context={mostFrequent ? `meist ${DOW_FULL[mostFrequent.topDow - 1]}s` : "höchste Frequenz"}
           />
         </div>
       </section>
 
       <section className="k-card">
         <div className="k-card-h"><span>Rangliste nach Regelmäßigkeit</span></div>
-        <p className="k-card-note">
-          Regelmäßigkeit misst, wie gleichmäßig die Abstände zwischen den Uploads sind (100 = wie ein
-          Uhrwerk). Feste Zeit misst, wie eng die Uhrzeit gebündelt ist (100 = immer dieselbe Minute,
-          0 = über den Tag verstreut).
-        </p>
         <RegularityTable channels={eligible} />
       </section>
 
-      <UploadCompare channels={all} />
-    </div>
+      <UploadCompare periods={rhythm.periods} />
+    </>
   );
 }

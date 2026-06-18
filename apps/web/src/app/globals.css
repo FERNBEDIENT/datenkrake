@@ -636,6 +636,7 @@ a.jump:hover .jump-mark { color: var(--accent); }
 }
 .k-ico svg { width: 24px; height: 24px; fill: currentColor; }
 .k-chan-dot { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.k-chan-avatar { width: 22px; height: 22px; border-radius: 50%; display: block; object-fit: cover; background: var(--secondary-background-color); }
 .k-item-text {
   flex: 1;
   min-width: 0;
@@ -920,6 +921,105 @@ button.k-foot-item {
   color: var(--secondary-text-color);
 }
 
+/* ---- fake Home-Assistant settings page, rendered inside the kiosk content so
+   the sidebar + top app bar stay normal. Layout/typography copied 1:1 from HA's
+   ha-config-dashboard + ha-config-navigation-list: 600px centred column, ha-card
+   outlined, 48px rows, 40px circular brand-colour icon tiles, 16px headline /
+   14px single-line ellipsised supporting text, chevron in the trailing slot. */
+.k-set-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.k-set-card {
+  background: var(--card-background-color);
+  border: 1px solid var(--divider-color);
+  border-radius: var(--ha-card-border-radius);
+  overflow: hidden;
+}
+.k-set-card-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--primary-text-color);
+}
+.k-set-card-h svg { width: 20px; height: 20px; fill: var(--secondary-text-color); }
+
+.k-set-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.k-set-row:hover { background: rgba(255, 255, 255, 0.04); }
+.k-set-ico {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.k-set-ico svg { width: 24px; height: 24px; fill: #fff; display: block; }
+.k-set-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.k-set-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--primary-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-set-sub {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--secondary-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-set-chev { flex: 0 0 auto; display: flex; }
+.k-set-chev svg { width: 24px; height: 24px; fill: var(--secondary-text-color); display: block; }
+
+.k-set-tip {
+  display: block;
+  margin: 8px 0 0;
+  padding: 0 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--primary-text-color);
+  text-align: center;
+}
+.k-set-tip-ico { display: inline-block; vertical-align: middle; }
+.k-set-tip-ico svg { width: 24px; height: 24px; fill: var(--secondary-text-color); vertical-align: middle; }
+.k-set-tip-prefix { font-weight: 500; margin-left: 4px; }
+.k-set-tip-text { margin-left: 2px; color: var(--secondary-text-color); }
+.k-set-tip a { color: var(--primary-color); }
+.k-set-tip a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .k-set-card { border-width: 1px 0; border-radius: 0; }
+  .k-set-page { padding: 16px 0 56px; max-width: none; }
+  .k-set-tip { padding: 0 16px; }
+}
+
 /* ---- main column: top app bar + scrollable content of ha-cards ---- */
 .k-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .k-toolbar {
@@ -942,6 +1042,45 @@ button.k-foot-item {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Hamburger in the top app bar — HA's ha-menu-button, shown only in narrow mode
+   to open the modal sidebar drawer. Hidden on docked-rail (desktop) layouts. */
+.k-toolbar-menu {
+  display: none;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  margin-left: -8px;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  color: var(--sidebar-icon-color);
+}
+.k-toolbar-menu:hover { background: rgba(255, 255, 255, 0.06); }
+.k-toolbar-menu svg { width: 24px; height: 24px; fill: currentColor; }
+
+/* Scrim behind the modal sidebar drawer (narrow only). */
+.k-side-scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  transition: opacity 220ms ease, visibility 220ms ease;
 }
 .k-clock {
   display: flex;
@@ -1005,6 +1144,27 @@ button.k-foot-item {
   color: var(--primary-text-color);
 }
 .k-hero p { margin: 0; color: var(--secondary-text-color); font-size: 16px; line-height: 1.6; max-width: 960px; }
+
+/* channel page header: mirrored banner strip + avatar beside the title */
+.k-chan-banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6.2 / 1;
+  object-fit: cover;
+  border: 1px solid var(--divider-color);
+  border-radius: 12px;
+  background: var(--secondary-background-color);
+}
+.k-chan-head { flex-direction: row; align-items: center; gap: 16px; }
+.k-chan-head-avatar {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--divider-color);
+  background: var(--secondary-background-color);
+}
 
 /* metric strip = HA glance card (one ha-card with centred figures) */
 .k-tiles {
@@ -1103,6 +1263,137 @@ button.k-foot-item {
   border-radius: 16px;
   padding: 4px 12px;
   line-height: 1.4;
+}
+.k-chip-count {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: rgba(var(--rgb-primary-color), 0.18);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+.k-sp-search {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--divider-color, rgba(255, 255, 255, 0.14));
+  background: var(--card-background-color, rgba(255, 255, 255, 0.04));
+  color: inherit;
+  font: inherit;
+}
+.k-sp-search:focus { outline: none; border-color: var(--primary-color); }
+
+/* inline expansion beneath a tapped sponsor bar in "Größte Sponsoren" */
+.k-sponsor-detail {
+  width: 100%;
+  margin: 2px 0 10px;
+  padding: 12px 14px 14px;
+  border-radius: 8px;
+  background: var(--card-background-color, rgba(255, 255, 255, 0.03));
+}
+.k-sponsor-cmts { display: flex; flex-direction: column; gap: 8px; }
+.k-sponsor-cmt {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 3px solid var(--secondary-text-color);
+  background: var(--card-background-color, rgba(255, 255, 255, 0.04));
+  text-decoration: none;
+  color: inherit;
+}
+.k-sponsor-cmt.is-pos { border-left-color: var(--good); }
+.k-sponsor-cmt.is-neg { border-left-color: var(--bad); }
+.k-sponsor-cmt-text { display: block; line-height: 1.45; }
+.k-sponsor-cmt-meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--secondary-text-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* sponsor deep-dive cards (Werbung tab) */
+.k-sortbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 14px; }
+.k-sortbar-label { font-size: 13px; color: var(--secondary-text-color); }
+.k-sortbtn {
+  appearance: none;
+  border: 1px solid var(--divider-color, rgba(255, 255, 255, 0.12));
+  background: none;
+  color: var(--secondary-text-color);
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.k-sortbtn:hover { color: var(--primary-text-color); }
+.k-sortbtn.active {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  background: rgba(var(--rgb-primary-color), 0.1);
+}
+.k-sp-insights { display: flex; flex-direction: column; gap: 10px; }
+.k-sp-insight {
+  border: 1px solid var(--divider-color, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  background: var(--card-background-color, rgba(255, 255, 255, 0.03));
+  padding: 0 14px;
+}
+.k-sp-insight > summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.k-sp-insight > summary::-webkit-details-marker { display: none; }
+.k-sp-insight[open] > summary { border-bottom: 1px solid var(--divider-color, rgba(255, 255, 255, 0.08)); }
+.k-sp-score {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+.k-sp-score small { font-size: 12px; font-weight: 500; opacity: 0.7; }
+.k-sp-brand { font-size: 18px; font-weight: 600; }
+.k-sp-reception { font-size: 14px; font-weight: 500; }
+.k-sp-summary-meta { margin-left: auto; font-size: 13px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+.k-sp-text { line-height: 1.5; margin: 12px 0; }
+.k-sp-tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.k-sp-tile {
+  flex: 1 1 120px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(var(--rgb-primary-color), 0.08);
+  text-align: center;
+}
+.k-sp-tile .v { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.k-sp-tile .l { font-size: 12px; color: var(--secondary-text-color); margin-top: 2px; }
+.k-sp-block { margin: 14px 0; }
+.k-sp-block-h { font-size: 13px; font-weight: 500; color: var(--secondary-text-color); margin-bottom: 8px; }
+.k-sp-quotes { display: flex; flex-direction: column; gap: 8px; }
+.k-sp-quote {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--secondary-text-color);
+  background: rgba(255, 255, 255, 0.03);
+  line-height: 1.45;
+  font-style: italic;
+}
+.k-sp-controversy { color: var(--bad); margin: 12px 0; }
+.k-sp-verdict {
+  margin: 14px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(var(--rgb-primary-color), 0.1);
+  font-weight: 500;
 }
 .k-sub-h {
   margin: 20px 0 12px;
@@ -1752,8 +2043,48 @@ button.k-foot-item {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.k-variant .k-bar-track { height: 8px; }
+.k-variant .k-bar-track { flex: none; height: 8px; }
 .k-variant-meta { font-size: 12px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; margin-top: 8px; }
+
+/* title/thumbnail change forensics (/kiosk/aenderungen) */
+.k-vchange-titles { display: flex; flex-direction: column; gap: 6px; }
+.k-vchange-row { display: flex; gap: 12px; align-items: baseline; }
+.k-vchange-l {
+  flex: 0 0 64px;
+  font-size: 12px;
+  color: var(--secondary-text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.k-vchange-old { color: var(--secondary-text-color); text-decoration: line-through; }
+.k-abtest-spark { margin-top: 14px; position: relative; }
+.k-abtest-spark.has-tag { padding-top: 40px; }
+.k-abtest-spark svg { display: block; width: 100%; height: 64px; }
+.k-abtest-spark-tag {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  max-width: 56%;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--secondary-text-color);
+  background: var(--secondary-background-color);
+  border: 1px solid var(--divider-color);
+  border-radius: 4px;
+  padding: 3px 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.k-abtest-spark-l {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--secondary-text-color);
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
 
 .k-titlelist { display: flex; flex-direction: column; }
 .k-titlerow { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--divider-color); padding: 10px 0; }
@@ -1842,6 +2173,17 @@ button.k-foot-item {
 
 /* ---- Rate-Spiel: title/thumbnail guessing game ---- */
 .k-quiz-score { font-size: 14px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+/* per-round countdown badge; goes red and the whole card pulses in the last 3s */
+.k-quiz-timer { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+@keyframes k-quiz-pulse {
+  0%, 100% { border-color: var(--error-color); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  50% { border-color: var(--error-color); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.45); }
+}
+.k-quiz-urgent { animation: k-quiz-pulse 1s ease-in-out infinite; border-color: var(--error-color); }
+.k-quiz-urgent .k-quiz-timer { color: var(--error-color); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .k-quiz-urgent { animation: none; }
+}
 .k-quiz-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1850,6 +2192,8 @@ button.k-foot-item {
 }
 /* two-up reads cleaner side by side than stretched full width */
 .k-quiz-grid[data-n="2"] { grid-template-columns: repeat(2, 1fr); }
+/* 4+ variants wrap into a 2×2 grid instead of one wide row */
+.k-quiz-grid[data-n="4"] { grid-template-columns: repeat(2, 1fr); }
 .k-quiz-opt {
   display: flex;
   flex-direction: column;
@@ -1866,7 +2210,7 @@ button.k-foot-item {
 .k-quiz-opt:not(.revealed):hover { border-color: var(--primary-color); transform: translateY(-2px); }
 .k-quiz-opt:not(.revealed):active { transform: translateY(0); }
 .k-quiz-opt.revealed { cursor: default; }
-.k-quiz-opt img {
+.k-quiz-opt img:not(.k-quiz-opt-avatar) {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -1889,9 +2233,93 @@ button.k-foot-item {
   color: var(--disabled-text-color);
   font-variant-numeric: tabular-nums;
 }
+/* barcode quiz: channel pre-selection before the game starts */
+.k-quiz-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.k-quiz-sel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--secondary-background-color);
+  border: 1px solid var(--divider-color);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: border-color 0.12s, opacity 0.12s;
+}
+.k-quiz-sel:hover { border-color: var(--primary-color); }
+.k-quiz-sel.on { opacity: 1; border-color: var(--primary-color); }
+.k-quiz-sel-name { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; }
+.k-quiz-sel-meta { display: block; font-size: 11px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+.k-quiz-sel-check {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--divider-color);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.k-quiz-sel-check svg { width: 14px; height: 14px; color: #fff; }
+.k-quiz-sel.on .k-quiz-sel-check { background: var(--primary-color); border-color: var(--primary-color); }
+.k-quiz-ghost {
+  background: none;
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font: inherit;
+  color: var(--secondary-text-color);
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+.k-quiz-ghost:hover { border-color: var(--primary-color); color: var(--primary-text-color); }
+
+/* barcode quiz: channel-name options with mirrored avatar */
+.k-quiz-opt-chan { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.k-quiz-opt-chan .k-quiz-opt-title { font-size: 18px; font-weight: 600; }
+.k-quiz-opt-avatar {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--secondary-background-color);
+}
 .k-quiz-result { margin: 10px 2px 0; }
 .k-quiz-result .k-bar-track { height: 8px; }
 .k-quiz-opt-meta { margin-top: 8px; font-size: 12px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+/* "Höher oder Tiefer": age is the shared hint, views are the headline number */
+.k-duel-age { margin-top: 10px; font-size: 13px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+.k-duel-views { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; min-height: 44px; }
+.k-duel-views-num {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-text-color);
+}
+.k-duel-views-lbl { font-size: 13px; color: var(--secondary-text-color); }
+/* guess buttons: Weniger left (red), Mehr right (blue) */
+.k-quiz-btn.k-duel-less { background: var(--error-color); }
+.k-quiz-btn.k-duel-more { background: #2563eb; }
+/* whole card is a "this one has more views" button while a pick is open */
+.k-quiz-opt.pickable { outline: none; }
+.k-quiz-opt.pickable:focus-visible { border-color: var(--primary-color); box-shadow: inset 0 0 0 1px var(--primary-color); }
+.k-duel-pick-hint { margin-top: 12px; text-align: center; font-size: 13px; color: var(--secondary-text-color); }
+.k-duel-pick-hint b { color: var(--primary-text-color); font-weight: 600; }
+.k-duel-views.hidden .k-duel-views-num { color: var(--disabled-text-color); }
+.k-quiz-opt.winner .k-duel-views-num { color: var(--success-color); }
+.k-quiz-opt.wrong .k-duel-views-num { color: var(--error-color); }
 /* reveal: green winner, red wrong pick, dim the also-rans */
 .k-quiz-opt.revealed { opacity: 0.62; }
 .k-quiz-opt.winner { opacity: 1; border-color: var(--success-color); box-shadow: inset 0 0 0 1px var(--success-color); }
@@ -1899,6 +2327,36 @@ button.k-foot-item {
 .k-quiz-opt.wrong { opacity: 1; border-color: var(--error-color); box-shadow: inset 0 0 0 1px var(--error-color); }
 .k-quiz-opt.wrong .k-bar-fill { background: var(--error-color); }
 .k-quiz-opt.picked .k-quiz-opt-meta { color: var(--primary-text-color); }
+
+/* Sponsor quiz: logos in place of images/text */
+.k-quiz-sponsor-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.k-quiz-sponsor-opt {
+  min-height: 96px;
+}
+.k-quiz-sponsor-opt .k-quiz-opt-title {
+  display: block;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+}
+/* sponsor quiz: always a fixed 2x2 grid of name cards */
+.k-quiz-card .k-quiz-sponsor-grid,
+.k-quiz-card .k-quiz-sponsor-grid[data-n="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: stretch;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .k-quiz-foot {
   display: flex;
   flex-wrap: wrap;
@@ -1912,7 +2370,16 @@ button.k-foot-item {
 .k-quiz-verdict { font-size: 15px; }
 .k-quiz-verdict.good { color: var(--success-color); }
 .k-quiz-verdict.bad { color: var(--error-color); }
-.k-quiz-chan { color: var(--secondary-text-color); }
+.k-quiz-chan { color: var(--secondary-text-color); display: flex; align-items: center; gap: 8px; margin: 12px 2px 0; font-size: 15px; }
+.k-quiz-chan-avatar {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--divider-color);
+  background: var(--secondary-background-color);
+}
 .k-quiz-actions { display: flex; align-items: center; gap: 18px; }
 .k-quiz-btn {
   background: var(--primary-color);
@@ -1926,6 +2393,50 @@ button.k-foot-item {
   transition: filter 0.12s;
 }
 .k-quiz-btn:hover { filter: brightness(1.12); }
+
+/* Variante-Quiz: keep the whole game inside the kiosk viewport so the touch
+   player never has to scroll — even when a video tested many thumbnails. The
+   thumbnails stay landscape (16:9); we just keep them compact and pack more per
+   row so the grid stays a row or two tall instead of stretching down the page. */
+.k-quiz-intro { margin-bottom: 10px; }
+.k-quiz-card .k-quiz-grid,
+.k-quiz-card .k-quiz-grid[data-n="2"],
+.k-quiz-card .k-quiz-grid[data-n="4"] {
+  /* cap column width and centre, so 2 variants aren't huge and 8 aren't tiny —
+     thumbnails stay a consistent size and wrap to a second row when needed */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 340px));
+  justify-content: center;
+  gap: 16px;
+}
+/* Reserve the reveal area up front: the "Slot X" hint and the result bar+meta
+   occupy the same height, so picking a variant doesn't resize any card. */
+.k-quiz-card .k-quiz-opt-hint { margin-top: 10px; min-height: 42px; }
+.k-quiz-card .k-quiz-result { min-height: 42px; }
+.k-quiz-card .k-quiz-opt-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Variante-Quiz: end-of-play-through final screen */
+.k-quiz-final { min-height: 60vh; }
+.k-quiz-final-body {
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+.k-quiz-final-score {
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 300;
+  color: var(--primary-text-color);
+  font-variant-numeric: tabular-nums;
+}
+.k-quiz-final-of { color: var(--secondary-text-color); font-size: 38px; }
+.k-quiz-final-pct { font-size: 18px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+.k-quiz-final-msg { font-size: 17px; line-height: 1.5; color: var(--primary-text-color); margin: 6px 0 2px; max-width: 480px; }
+.k-quiz-final-btn { padding: 12px 28px; font-size: 16px; margin-top: 10px; }
+.k-quiz-final-note { text-align: center; max-width: 460px; margin: 10px 0 0; }
 
 /* ---- channel idea generator (Ideen tab) ---- */
 .k-idea-launch { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
@@ -2001,17 +2512,306 @@ button.k-foot-item {
 .k-idea-sponsor-meta { font-size: 12px; color: var(--secondary-text-color); margin-top: 2px; }
 .k-idea-sponsor-why { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--primary-text-color); }
 
-/* portrait / narrow fallback: sidebar becomes a scrollable top strip */
-@media (max-width: 900px) {
-  .kiosk { flex-direction: column; }
-  .k-side { flex: 0 0 auto; max-height: 42vh; border-right: none; border-bottom: 1px solid var(--divider-color); }
-  .k-page { gap: 16px; }
+/* ---- keyword trends (Trends tab) ---- */
+.k-trend-preset,
+.k-seg-btn,
+.k-trend-clear,
+.k-trend-term-x {
+  font: inherit;
+  cursor: pointer;
+}
+.k-trend-dot {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* term tiles — HA tile-card look: rounded card, circular color badge, name +
+   secondary line, trailing remove button. */
+.k-trend-terms { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.k-trend-term {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 210px;
+  min-height: 56px;
+  padding: 8px 8px 8px 10px;
+  background: var(--card-background-color);
+  border: 1px solid var(--divider-color);
+  border-radius: 12px;
+}
+/* circular tile icon (HA's tinted-circle badge with a colored center) */
+.k-trend-badge {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.k-trend-badge-dot { width: 14px; height: 14px; border-radius: 50%; }
+.k-trend-term-body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.k-trend-term-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primary-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-trend-term-sub { font-size: 12px; color: var(--secondary-text-color); margin-top: 1px; }
+.k-trend-term-x {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--secondary-text-color);
+  font-size: 20px;
+  line-height: 1;
+  transition: background 120ms ease, color 120ms ease;
+}
+.k-trend-term-x:hover { background: rgba(255, 255, 255, 0.06); color: var(--primary-text-color); }
+.k-trend-term-x:active { background: rgba(255, 255, 255, 0.12); color: var(--primary-text-color); }
+.k-trend-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px dashed var(--divider-color);
+  border-radius: 12px;
+}
+.k-trend-add-plus { font-size: 20px; color: var(--secondary-text-color); line-height: 1; }
+.k-trend-add input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  color: var(--primary-text-color);
+  font: inherit;
+  font-size: 16px;
+}
+.k-trend-add input:focus { outline: none; }
+.k-trend-add input::placeholder { color: var(--secondary-text-color); }
+.k-trend-add button {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.k-trend-clear {
+  background: none;
+  border: 1px solid var(--divider-color);
+  border-radius: 16px;
+  padding: 4px 14px;
+  color: var(--secondary-text-color);
+  font-size: 13px;
+}
+.k-trend-clear:active { color: var(--primary-text-color); }
+.k-trend-preset {
+  background: none;
+  color: var(--secondary-text-color);
+  border: 1px solid var(--divider-color);
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 14px;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.k-trend-preset:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  background: rgba(var(--rgb-primary-color), 0.08);
+}
+.k-trend-preset:active { color: var(--primary-text-color); }
+
+/* filter rows under the chart heading */
+.k-trend-filterrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.k-trend-filterlabel {
+  flex: 0 0 88px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--secondary-text-color);
+}
+
+/* HA segmented toggle group — the Energy/History period selector: joined
+   segments in one pill, the active one filled solid with the brand color. */
+.k-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--divider-color);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card-background-color);
+}
+.k-seg-btn {
+  background: none;
+  border: none;
+  border-left: 1px solid var(--divider-color);
+  color: var(--secondary-text-color);
+  padding: 6px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease;
+}
+.k-seg-btn:first-child { border-left: none; }
+.k-seg-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--primary-text-color); }
+.k-seg-btn.on,
+.k-seg-btn.on:hover {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* HA ha-select-style dropdown for long filter lists (e.g. channel) */
+.k-trend-select { position: relative; display: inline-flex; }
+.k-trend-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--card-background-color);
+  color: var(--primary-text-color);
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  padding: 6px 34px 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  max-width: 280px;
+  color-scheme: dark;
+}
+.k-trend-select select:focus { outline: none; border-color: var(--primary-color); }
+.k-trend-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: var(--secondary-text-color);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* chart + average-interest column */
+.k-trend-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 6px;
+}
+.k-trend-avg { border-left: 1px solid var(--divider-color); padding-left: 20px; }
+.k-trend-avg-h {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--secondary-text-color);
+  margin-bottom: 12px;
+}
+.k-trend-avg-bars { display: flex; gap: 14px; align-items: stretch; justify-content: flex-start; }
+.k-trend-avg-col { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.k-trend-avg-val { font-size: 12px; color: var(--primary-text-color); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-trend-avg-track { display: flex; align-items: flex-end; width: 22px; height: 180px; }
+.k-trend-avg-bar { width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; }
+.k-trend-avg-name {
+  max-width: 64px;
+  font-size: 11px;
+  color: var(--secondary-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* crosshair tooltip (extends .k-tl-tip) */
+.k-trend-tip { min-width: 150px; }
+.k-trend-tip-month {
+  font-size: 11px;
+  color: var(--secondary-text-color);
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--divider-color);
+}
+.k-trend-tip-row { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
+.k-trend-tip-row .k-trend-dot { width: 8px; height: 8px; }
+.k-trend-tip-kw { font-size: 12px; color: var(--primary-text-color); }
+.k-trend-tip-val { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--primary-text-color); font-variant-numeric: tabular-nums; }
+.k-trend-tip-n { font-weight: 400; color: var(--secondary-text-color); }
+
+.k-trend-facts { display: flex; flex-direction: column; gap: 12px; }
+.k-trend-fact {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--divider-color);
+  padding-bottom: 12px;
+}
+.k-trend-fact:last-child { border-bottom: none; padding-bottom: 0; }
+.k-trend-fact .k-trend-dot { align-self: center; }
+.k-trend-kw { flex: 0 0 auto; font-size: 16px; font-weight: 600; color: var(--primary-text-color); }
+.k-trend-meta { font-size: 14px; line-height: 1.6; color: var(--secondary-text-color); }
+.k-trend-vid { color: var(--primary-color); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- narrow / mobile: HA's modal sidebar drawer (home-assistant-main @ 870px) ----
+   The docked rail turns into a drawer that slides in from the start edge over a
+   scrim, the top app bar gains a hamburger, and the content takes the full width. */
+@media (max-width: 870px) {
+  /* sidebar drawer: fixed, off-canvas, slides in when .drawer-open */
+  .k-side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 55;
+    flex: 0 0 auto;
+    width: 256px;
+    max-width: 85vw;
+    border-right: 1px solid var(--divider-color);
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.4);
+    transform: translateX(-100%);
+    transition: transform 220ms ease;
+  }
+  .kiosk.drawer-open .k-side { transform: translateX(0); }
+
+  /* scrim is present (so it can transition) and revealed with the drawer */
+  .k-side-scrim { display: block; }
+  .kiosk.drawer-open .k-side-scrim { opacity: 1; visibility: visible; }
+
+  /* content column spans full width; toolbar shows the hamburger */
+  .k-main { width: 100%; }
+  .k-toolbar-menu { display: flex; }
+  /* the clock crowds the narrow app bar — HA shows none, so drop it */
+  .k-clock { display: none; }
+
+  /* content reflow */
+  .k-page { padding: 12px 12px 56px; gap: 14px; }
   .k-hero h1 { font-size: 24px; }
-  .k-grid-2 { grid-template-columns: 1fr; gap: 16px; }
+  .k-hero p { font-size: 15px; }
+  .k-grid-2 { grid-template-columns: 1fr; gap: 14px; }
   .k-split { grid-template-columns: 1fr; }
   .k-diff-row { grid-template-columns: 1fr; }
   .k-diff-side.video { border-right: none; border-bottom: 1px solid var(--divider-color); }
   .k-comments-2col { grid-template-columns: 1fr; }
+  .k-bar-label { flex-basis: 120px; }
   .k-vid-hero-img { flex-basis: 100%; width: 100%; }
   /* stacked under the full-width thumbnail: drop the forced 2-row strip */
   .k-vid-tiles {
@@ -2023,6 +2823,27 @@ button.k-foot-item {
   .k-corr-label { flex-basis: 150px; }
   .k-pareto-head { flex-basis: 110px; }
   .k-pareto-val { flex-basis: 130px; }
-  .k-quiz-grid, .k-quiz-grid[data-n="2"] { grid-template-columns: 1fr; }
+  .k-quiz-grid, .k-quiz-grid[data-n="2"], .k-quiz-grid[data-n="4"] { grid-template-columns: 1fr; }
   .k-quiz-foot { flex-direction: column; align-items: flex-start; }
+  /* trends: average column moves under the chart, bars shrink */
+  .k-trend-layout { grid-template-columns: 1fr; }
+  .k-trend-avg { border-left: none; padding-left: 0; border-top: 1px solid var(--divider-color); padding-top: 14px; }
+  .k-trend-avg-track { height: 110px; }
+  .k-trend-term, .k-trend-add { min-width: 0; flex: 1 1 100%; }
+}
+
+/* ---- phones: tighten spacing and shrink the headline figures ---- */
+@media (max-width: 560px) {
+  .k-page { padding: 10px 10px 48px; gap: 12px; }
+  .k-card { padding: 14px 12px; }
+  .k-card-h { font-size: 20px; margin-bottom: 12px; }
+  .k-hero { padding: 4px 2px 0; }
+  .k-hero h1 { font-size: 21px; }
+  .k-tiles { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 12px; padding: 16px 12px; }
+  .k-tile .v { font-size: 23px; }
+  .k-bar-label { flex-basis: 96px; }
+  .k-bar-row { gap: 10px; min-height: 36px; }
+  .k-bar-val { flex-basis: 56px; }
+  .k-corr-label { flex-basis: 110px; }
+  .k-tab { padding: 0 12px; }
 }

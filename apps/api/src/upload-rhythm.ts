@@ -54,10 +54,33 @@ export type UploadRhythmChannel = {
   heatmap: number[]; // length 168, index = (dow-1)*24 + hour
 };
 
+// Time windows the kiosk lets you compare the rhythm over. Each is recomputed from
+// scratch on its own slice of uploads so every metric (cadence, schedule, heatmap)
+// reflects only that window. Bundled together so the client can switch instantly
+// without a round trip. `days: null` = all time.
+export const UPLOAD_RHYTHM_PERIODS = [
+  { key: "3m", days: 91 },
+  { key: "1y", days: 365 },
+  { key: "3y", days: 1096 },
+  { key: "all", days: null },
+] as const;
+
+export type UploadRhythmPeriodKey = (typeof UPLOAD_RHYTHM_PERIODS)[number]["key"];
+
 export type UploadRhythm = {
   generatedAt: string;
   minUploads: number;
-  channels: UploadRhythmChannel[]; // ordered by upload count, descending
+  // Per period, channels ordered by upload count (within that window), descending.
+  periods: Record<UploadRhythmPeriodKey, UploadRhythmChannel[]>;
+};
+
+type Acc = {
+  title: string | null;
+  ts: number[];
+  dow: number[];
+  hour: number[];
+  minute: number[];
+  sod: number[];
 };
 
 export async function computeUploadRhythm(
@@ -86,14 +109,6 @@ export async function computeUploadRhythm(
     ORDER BY v.channel_id, v.published_at
   `);
 
-  type Acc = {
-    title: string | null;
-    ts: number[];
-    dow: number[];
-    hour: number[];
-    minute: number[];
-    sod: number[];
-  };
   const byChan = new Map<string, Acc>();
   for (const r of rows) {
     let a = byChan.get(r.channel_id);
@@ -108,15 +123,41 @@ export async function computeUploadRhythm(
     a.sod.push(Number(r.sod));
   }
 
-  const channels: UploadRhythmChannel[] = [];
-  for (const [id, a] of byChan) {
-    const n = a.ts.length;
+  const nowTs = Date.now() / 1000;
+  const periods = {} as Record<UploadRhythmPeriodKey, UploadRhythmChannel[]>;
+  for (const { key, days } of UPLOAD_RHYTHM_PERIODS) {
+    const cutoff = days == null ? -Infinity : nowTs - days * 86400;
+    const channels: UploadRhythmChannel[] = [];
+    for (const [id, a] of byChan) {
+      // Rows are time-ordered, so the kept tail starts at the first ts >= cutoff.
+      const start = cutoff === -Infinity ? 0 : lowerBound(a.ts, cutoff);
+      if (start >= a.ts.length) continue; // no uploads in this window
+      const c = computeChannel(id, a, start);
+      if (c) channels.push(c);
+    }
+    channels.sort((x, y) => y.n - x.n);
+    periods[key] = channels;
+  }
+
+  return { generatedAt: new Date().toISOString(), minUploads: MIN_UPLOADS, periods };
+}
+
+// Compute one channel's rhythm metrics over the slice a[start..] (already time-ordered).
+function computeChannel(id: string, a: Acc, start: number): UploadRhythmChannel | null {
+  const ts = a.ts.slice(start);
+  const dowArr = a.dow.slice(start);
+  const hourArr = a.hour.slice(start);
+  const minuteArr = a.minute.slice(start);
+  const sodArr = a.sod.slice(start);
+  const n = ts.length;
+  if (n === 0) return null;
+  {
 
     // --- cadence: gaps between consecutive uploads (rows arrive time-ordered) ---
     // Median stays on the full set (already robust); mean/CV use the trimmed gaps so
     // the steadiness score reflects the normal rhythm, not the occasional hiatus.
     const gaps: number[] = [];
-    for (let i = 1; i < n; i++) gaps.push((a.ts[i]! - a.ts[i - 1]!) / 86400);
+    for (let i = 1; i < n; i++) gaps.push((ts[i]! - ts[i - 1]!) / 86400);
     const gapsTrimmed = dropLargest(gaps, TRIM_FRAC);
     const medianGapDays = gaps.length ? median(gaps) : null;
     const meanGapDays = gapsTrimmed.length ? mean(gapsTrimmed) : null;
@@ -129,7 +170,7 @@ export async function computeUploadRhythm(
     // --- time-of-day: circular statistics on the 24h clock ---
     // Drop the uploads whose time-of-day sits farthest from the provisional mean
     // (the rare off-schedule post) before measuring how tightly the slot is held.
-    const angles = a.sod.map((s) => (2 * Math.PI * s) / 86400);
+    const angles = sodArr.map((s) => (2 * Math.PI * s) / 86400);
     const provMean = Math.atan2(
       mean(angles.map(Math.sin)),
       mean(angles.map(Math.cos)),
@@ -165,13 +206,13 @@ export async function computeUploadRhythm(
     const dowCounts = new Array<number>(8).fill(0);
     const heatmap = new Array<number>(168).fill(0);
     for (let i = 0; i < n; i++) {
-      if (a.minute[i] === 0) onHour++;
-      if (a.minute[i]! % 15 === 0) onQuarter++;
-      const d = a.dow[i]!;
+      if (minuteArr[i] === 0) onHour++;
+      if (minuteArr[i]! % 15 === 0) onQuarter++;
+      const d = dowArr[i]!;
       if (d <= 5) weekday++;
       else weekend++;
       dowCounts[d]!++;
-      heatmap[(d - 1) * 24 + a.hour[i]!]!++;
+      heatmap[(d - 1) * 24 + hourArr[i]!]!++;
     }
     let topDow = 1;
     let topDowN = -1;
@@ -182,13 +223,13 @@ export async function computeUploadRhythm(
       }
     }
 
-    const firstTs = a.ts[0]!;
-    const lastTs = a.ts[n - 1]!;
+    const firstTs = ts[0]!;
+    const lastTs = ts[n - 1]!;
     const spanDays = (lastTs - firstTs) / 86400;
     const uploadsPerWeek = spanDays > 0 ? (n - 1) / (spanDays / 7) : 0;
     const uploadsPerMonth = spanDays > 0 ? (n - 1) / (spanDays / 30.437) : 0;
 
-    channels.push({
+    return {
       id,
       title: a.title,
       n,
@@ -211,11 +252,20 @@ export async function computeUploadRhythm(
       topDow,
       topDowPct: (topDowN / n) * 100,
       heatmap,
-    });
+    };
   }
+}
 
-  channels.sort((x, y) => y.n - x.n);
-  return { generatedAt: new Date().toISOString(), minUploads: MIN_UPLOADS, channels };
+// First index i where xs[i] >= target, for an ascending array (binary search).
+function lowerBound(xs: number[], target: number): number {
+  let lo = 0;
+  let hi = xs.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (xs[mid]! < target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
 }
 
 function mean(xs: number[]): number {

@@ -9,6 +9,7 @@ import { fmtNum, fmtShort } from "@/lib/fmt";
 import { BigStat, StatGrid, CompareBars } from "@/components/KioskStats";
 import { CommercialIntentChart } from "./CommercialIntentChart";
 import { SponsorBars } from "./SponsorBars";
+import { SelfPromoBars } from "./SelfPromoBars";
 import type { SponsorsResp, SponsorDiscountCode } from "@/lib/api";
 
 type OkSponsors = Extract<SponsorsResp, { status: "ok" }>;
@@ -53,22 +54,28 @@ function CodeChip({ code: c }: { code: SponsorDiscountCode }) {
   );
 }
 
+// Which content blocks to render. Omitted = all (the per-channel Werbung tab shows
+// everything in one scroll); the cross-channel /kiosk/werbung route passes a subset
+// per sub-tab.
+export type SponsorSection = "intro" | "leaderboard" | "codes" | "placement" | "perChannel" | "intent";
+
 export function SponsorsPanel({
   sponsors,
   scope = "global",
+  sections,
 }: {
   sponsors: OkSponsors;
   scope?: "global" | "channel";
+  sections?: SponsorSection[];
 }) {
   const isChannel = scope === "channel";
+  const show = (s: SponsorSection) => !sections || sections.includes(s);
   const adMinutes = sponsors.totals.totalAdSeconds / 60;
   const placementBars = sponsors.placements.map((p) => ({
     label: PLACEMENT_LABEL[p.placement] ?? p.placement,
     value: p.count,
   }));
-  const selfPromoBars = sponsors.selfPromo
-    .slice(0, 9)
-    .map((s) => ({ label: SELFPROMO_LABEL[s.type] ?? s.type, value: s.count }));
+  const selfPromoItems = sponsors.selfPromo.slice(0, 9);
   const ciBuckets = Array.from({ length: 6 }, (_, i) => {
     const h = sponsors.commercialIntentHistogram.find((c) => c.intent === i);
     return { intent: i, videos: h?.videos ?? 0, examples: h?.examples ?? [] };
@@ -91,7 +98,7 @@ export function SponsorsPanel({
 
   return (
     <>
-      {!isChannel && (
+      {show("intro") && !isChannel && (
         <div className="k-hero">
           <h1>Wer zahlt?</h1>
           <p>
@@ -102,13 +109,15 @@ export function SponsorsPanel({
         </div>
       )}
 
-      {isChannel && (
+      {show("intro") && isChannel && (
         <p className="k-card-note" style={{ margin: "0 4px 4px" }}>
           Die Geldspur dieses Kanals — Sponsoren, Werbeblöcke und Rabattcodes, aus {fmtNum(sponsors.analyzedVideos)}{" "}
           KI-analysierten Videos extrahiert. Eigene Shop-Plugs zählen separat als Eigenwerbung.
         </p>
       )}
 
+      {show("intro") && (
+      <>
       <div className="k-tiles">
         <div className="k-tile">
           <div className="v">{Math.round(sponsors.totals.sponsoredPct)}%</div>
@@ -159,8 +168,10 @@ export function SponsorsPanel({
           />
         </StatGrid>
       </section>
+      </>
+      )}
 
-      {sponsors.topSponsors.length > 0 && (
+      {show("leaderboard") && sponsors.topSponsors.length > 0 && (
         <section className="k-card">
           <div className="k-card-h"><span>Größte Sponsoren</span></div>
           <p className="k-card-note">
@@ -168,11 +179,11 @@ export function SponsorsPanel({
               ? "Welche Marken am häufigsten in diesem Kanal werben — gezählt nach Videos mit einem Werbeblock dieser Marke. Antippen zeigt Beispielvideos."
               : "Wer kauft sich am häufigsten in die Smart-Home-Szene ein — gezählt nach Videos mit einem Werbeblock dieser Marke. Antippen zeigt Beispielvideos."}
           </p>
-          <SponsorBars sponsors={sponsors.topSponsors.slice(0, 12)} />
+          <SponsorBars sponsors={sponsors.topSponsors} />
         </section>
       )}
 
-      {sponsors.codes.length > 0 && (
+      {show("codes") && sponsors.codes.length > 0 && (
         <section className="k-card">
           <div className="k-card-h">
             <span>Die Rabattcode-Wand</span>
@@ -205,6 +216,7 @@ export function SponsorsPanel({
         </section>
       )}
 
+      {show("placement") && (
       <div className="k-grid-2">
         {placementBars.length > 0 && (
           <section className="k-card">
@@ -215,18 +227,20 @@ export function SponsorsPanel({
             <CompareBars data={placementBars} fmt={fmtNum} />
           </section>
         )}
-        {selfPromoBars.length > 0 && (
+        {selfPromoItems.length > 0 && (
           <section className="k-card">
             <div className="k-card-h"><span>Eigenwerbung</span></div>
             <p className="k-card-note">
               Kein bezahlter Sponsor, sondern der Creator selbst: Mitgliedschaft, Merch, Patreon &amp; Co.
+              Antippen zeigt Beispielvideos.
             </p>
-            <CompareBars data={selfPromoBars} fmt={fmtNum} />
+            <SelfPromoBars items={selfPromoItems} labels={SELFPROMO_LABEL} />
           </section>
         )}
       </div>
+      )}
 
-      {!isChannel && sponsors.perChannel.length > 0 && (
+      {show("perChannel") && !isChannel && sponsors.perChannel.length > 0 && (
         <section className="k-card">
           <div className="k-card-h"><span>Wer nimmt am meisten Werbung?</span></div>
           <p className="k-card-note">
@@ -248,6 +262,7 @@ export function SponsorsPanel({
         </section>
       )}
 
+      {show("intent") && (
       <section className="k-card">
         <div className="k-card-h"><span>Wie werblich sind die Videos?</span></div>
         <p className="k-card-note">
@@ -256,6 +271,7 @@ export function SponsorsPanel({
         </p>
         <CommercialIntentChart buckets={ciBuckets} />
       </section>
+      )}
     </>
   );
 }

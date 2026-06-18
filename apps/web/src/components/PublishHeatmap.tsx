@@ -14,11 +14,13 @@ export function PublishHeatmap({
   n,
   peakDow,
   peakHour,
+  accent = "var(--accent)",
 }: {
   cells: HeatCell[];
   n: number;
   peakDow: number;
   peakHour: number;
+  accent?: string;
 }) {
   const heatMax = Math.max(1, ...cells.map((c) => c.count));
   const heatGrid: number[][] = Array.from({ length: 7 }, () => new Array(24).fill(0));
@@ -57,7 +59,7 @@ export function PublishHeatmap({
               const x = left + h * cellW;
               nodes.push(
                 <rect key={`g-${d}-${h}`} x={x} y={y} width={cellW - 1} height={cellH - 1}
-                  fill="var(--accent)"
+                  fill={accent}
                   fillOpacity={(intensity * 0.95 + (v > 0 ? 0.05 : 0)).toFixed(3)}
                   stroke="var(--line)" />,
               );
@@ -68,7 +70,7 @@ export function PublishHeatmap({
           for (let h = 0; h < 24; h++) {
             const x = left + h * cellW;
             const bh = (hourTotals[h]! / hourMaxTotal) * barH;
-            nodes.push(<rect key={`hb-${h}`} x={x} y={barTop + (barH - bh)} width={cellW - 1} height={bh} fill="var(--accent)" />);
+            nodes.push(<rect key={`hb-${h}`} x={x} y={barTop + (barH - bh)} width={cellW - 1} height={bh} fill={accent} />);
           }
           nodes.push(<text key="hb-l" x={left - 6} y={barTop + barH / 2 + 3} fontSize="9" fill="var(--fg-dim)" textAnchor="end">Σ Std.</text>);
           const rightX = left + 24 * cellW + 6;
@@ -76,7 +78,7 @@ export function PublishHeatmap({
           for (let d = 0; d < 7; d++) {
             const y = top + d * cellH;
             const bw = (dowTotals[d]! / dowMaxTotal) * barW;
-            nodes.push(<rect key={`db-${d}`} x={rightX} y={y} width={bw} height={cellH - 1} fill="var(--accent)" />);
+            nodes.push(<rect key={`db-${d}`} x={rightX} y={y} width={bw} height={cellH - 1} fill={accent} />);
           }
           nodes.push(<text key="db-l" x={rightX} y={top - 6} fontSize="9" fill="var(--fg-dim)">Σ Tag</text>);
           return nodes;

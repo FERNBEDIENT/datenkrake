@@ -10,12 +10,20 @@ import { getAlliterations } from "./alliterations.js";
 import { computeOverallStats } from "./stats.js";
 import { computeCommentStats } from "./comment-stats.js";
 import { computeEngagementTiming } from "./engagement-timing.js";
+import { computeHalfLife } from "./half-life.js";
 import { computeUploadRhythm } from "./upload-rhythm.js";
+import { computeAbTests } from "./ab-tests.js";
+import { computeVideoChanges } from "./video-changes.js";
 import { computeThumbnailStats } from "./thumbnail-stats.js";
+import { computeChannelBarcode } from "./barcode.js";
+import { computeViewDuel } from "./view-duel.js";
 import { computeSponsors } from "./sponsors.js";
+import { computeSponsorInsights } from "./sponsor-insights.js";
+import { computeSponsorQuiz } from "./sponsor-quiz.js";
 import { computePolitics } from "./politics.js";
 import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
+import { computeKeywordTrends, parseKeywords } from "./keyword-trends.js";
 import { search, type Scope } from "./search.js";
 import {
   getNetwork,
@@ -81,16 +89,45 @@ function cachedStats<T>(key: string, compute: () => Promise<T>): Promise<T> {
 
 app.get("/stats", async () => cachedStats("stats", () => computeOverallStats(db)));
 
-app.get("/comment-stats", async () => cachedStats("comment-stats", () => computeCommentStats(db)));
+// comment-stats is the heaviest aggregation and can OOM the RAM-starved box on a
+// cold recompute. COMMENT_STATS_ENABLED=0 pauses it: reply 503 without computing, so
+// the web (which safe()-wraps this fetch) simply renders without comment data.
+app.get("/comment-stats", async (_req, reply) => {
+  if (process.env.COMMENT_STATS_ENABLED === "0") {
+    reply.code(503);
+    return { error: "comment-stats paused" };
+  }
+  return cachedStats("comment-stats", () => computeCommentStats(db));
+});
 
 app.get("/engagement-timing", async () => cachedStats("engagement-timing", () => computeEngagementTiming(db)));
 
 app.get("/upload-rhythm", async () => cachedStats("upload-rhythm", () => computeUploadRhythm(db)));
 
+app.get("/half-life", async () => cachedStats("half-life", () => computeHalfLife(db)));
+
+app.get("/ab-tests", async () => cachedStats("ab-tests", () => computeAbTests(db)));
+
+app.get("/video-changes", async () => cachedStats("video-changes", () => computeVideoChanges(db)));
+
 app.get<{ Querystring: { channel?: string } }>("/sponsors", async (req) =>
   cachedStats(`sponsors:${req.query.channel ?? ""}`, () =>
     computeSponsors(db, req.query.channel),
   ),
+);
+
+app.get("/sponsor-insights", async () => cachedStats("sponsor-insights", () => computeSponsorInsights(db)));
+
+app.get<{ Querystring: { limit?: string } }>("/sponsor-quiz", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 60);
+  return computeSponsorQuiz(db, limit);
+});
+
+// Keyword trends ("Google Trends" over transcripts). Each distinct keyword is
+// cached individually inside computeKeywordTrends, so repeat comparisons of
+// known keywords are free; only genuinely new words pay the transcript scan.
+app.get<{ Querystring: { q?: string } }>("/keyword-trends", async (req) =>
+  computeKeywordTrends(db, parseKeywords(req.query.q ?? ""), cachedStats),
 );
 
 app.get<{ Querystring: { channel?: string } }>("/politics", async (req) =>
@@ -114,13 +151,14 @@ app.get("/channels", async () => {
     id: string;
     handle: string | null;
     title: string | null;
+    avatar_path: string | null;
     subscribers: number | null;
     total_views: number | null;
     video_count: number | null;
     tracked_videos: number;
   }>(sql`
     SELECT
-      c.id, c.handle, c.title,
+      c.id, c.handle, c.title, c.avatar_path,
       cs.subscribers, cs.total_views, cs.video_count,
       (SELECT count(*) FROM ${videos} v WHERE v.channel_id = c.id) AS tracked_videos
     FROM ${channels} c
@@ -149,6 +187,7 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
     is_short: boolean | null;
     tier: string;
     views: number | null;
+    views_recent: number | null;
     variant_count: number;
     thumb_count: number;
     has_ai: boolean;
@@ -158,6 +197,13 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
     SELECT
       v.id, ct.title, v.published_at, v.duration_s, v.is_short, v.tier,
       vs.views,
+      -- views newly counted in (roughly) the last 30 days: latest snapshot minus the
+      -- snapshot from ~30 days ago, falling back to the earliest snapshot for videos
+      -- tracked for less than that. NULL when there is no second snapshot to diff.
+      CASE
+        WHEN COALESCE(vb.views, vf.views) IS NULL THEN NULL
+        ELSE GREATEST(0, vs.views - COALESCE(vb.views, vf.views))
+      END AS views_recent,
       (SELECT count(DISTINCT title_id) FROM ${videoVariants} vv WHERE vv.video_id = v.id) AS variant_count,
       (SELECT count(*) FROM ${thumbnails} t WHERE t.video_id = v.id) AS thumb_count,
       (la.present IS NOT NULL) AS has_ai,
@@ -174,6 +220,16 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
       WHERE video_id = v.id
       ORDER BY observed_at DESC LIMIT 1
     ) vs ON true
+    LEFT JOIN LATERAL (
+      SELECT views FROM ${videoStats}
+      WHERE video_id = v.id AND observed_at <= now() - interval '30 days'
+      ORDER BY observed_at DESC LIMIT 1
+    ) vb ON true
+    LEFT JOIN LATERAL (
+      SELECT views FROM ${videoStats}
+      WHERE video_id = v.id
+      ORDER BY observed_at ASC LIMIT 1
+    ) vf ON true
     LEFT JOIN LATERAL (
       SELECT
         1 AS present,
@@ -192,10 +248,17 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
     LIMIT 5000
   `);
 
+  // Subscriber trend from the very first recorded observation through today.
+  // discover-channel writes a row every ~5 min (288/day), so a raw LIMIT would only
+  // cover the last day or two. Subscriber counts are coarse/rounded, so we downsample
+  // to the last observation of each day (Europe/Berlin) — full history, bounded rows.
   const subSeries = await db.execute<{ observed_at: string; subscribers: number | null }>(sql`
-    SELECT observed_at, subscribers FROM ${channelStats}
-    WHERE channel_id = ${id}
-    ORDER BY observed_at DESC LIMIT 500
+    SELECT DISTINCT ON (date_trunc('day', observed_at AT TIME ZONE 'Europe/Berlin'))
+      observed_at, subscribers
+    FROM ${channelStats}
+    WHERE channel_id = ${id} AND subscribers IS NOT NULL
+    ORDER BY date_trunc('day', observed_at AT TIME ZONE 'Europe/Berlin') DESC, observed_at DESC
+    LIMIT 500
   `);
 
   // publishing time: weekday × hour heatmap (Europe/Berlin), scoped to this channel.
@@ -237,6 +300,12 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
   };
 });
 
+// Thumbnail-colour barcode for the channel's rhythm page: one stripe per dated
+// video. Cheap enough to compute live, but cached anyway since the kiosk loops.
+app.get<{ Params: { id: string } }>("/channels/:id/barcode", async (req) =>
+  cachedStats(`barcode:${req.params.id}`, () => computeChannelBarcode(db, req.params.id)),
+);
+
 app.get<{ Params: { id: string } }>("/videos/:id", async (req) => {
   const id = req.params.id;
   const video = (await db.select().from(videos).where(eq(videos.id, id)))[0];
@@ -245,7 +314,34 @@ app.get<{ Params: { id: string } }>("/videos/:id", async (req) => {
   const titles = await db.select().from(videoTitles).where(eq(videoTitles.videoId, id)).orderBy(desc(videoTitles.lastSeenAt));
   const thumbs = await db.select().from(thumbnails).where(eq(thumbnails.videoId, id)).orderBy(desc(thumbnails.lastSeenAt));
   const variants = await db.select().from(videoVariants).where(eq(videoVariants.videoId, id)).orderBy(desc(videoVariants.lastSeenAt));
-  const stats = await db.select().from(videoStats).where(eq(videoStats.videoId, id)).orderBy(desc(videoStats.observedAt)).limit(500);
+
+  // Views-over-time series, from the very first observation (discovery) through now.
+  // Hot polling writes a row every ~5 min (288/day), so a raw LIMIT would only cover
+  // the last day or two — the chart must start where data collection began. Decimate
+  // uniformly across the full history to a bounded ~500 rows, always keeping the first
+  // and last point so both the discovery baseline and the current count stay exact.
+  const stats = await db.execute<{
+    videoId: string;
+    observedAt: string;
+    views: number | null;
+    likes: number | null;
+    comments: number | null;
+  }>(sql`
+    WITH ordered AS (
+      SELECT video_id, observed_at, views, likes, comments,
+             row_number() OVER (ORDER BY observed_at ASC) AS rn,
+             count(*) OVER () AS total
+      FROM ${videoStats}
+      WHERE video_id = ${id}
+    )
+    SELECT video_id AS "videoId", observed_at AS "observedAt", views, likes, comments
+    FROM ordered
+    WHERE total <= 500
+       OR rn = 1
+       OR rn = total
+       OR (rn - 1) % GREATEST(1, (total + 499) / 500) = 0
+    ORDER BY observed_at DESC
+  `);
 
   return { video, titles, thumbnails: thumbs, variants, stats };
 });
@@ -887,7 +983,6 @@ app.get<{ Querystring: { limit?: string } }>("/recent-activity", async (req) => 
 app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
   const limit = Math.min(parseInt(req.query.limit ?? "24", 10) || 24, 60);
   const MIN_GAP_PCT = 5; // winner must lead the runner-up by ≥5 percentage points
-  const MAX_OPTIONS = 4; // distinct thumbnails shown per round
   const rows = await db.execute<{
     video_id: string;
     variant_id: number;
@@ -897,6 +992,7 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
     title: string;
     storage_path: string;
     channel_title: string | null;
+    channel_avatar: string | null;
     video_title: string | null;
   }>(sql`
     WITH eligible AS (
@@ -912,7 +1008,7 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
     SELECT
       vv.video_id, vv.id AS variant_id, vv.thumbnail_id, vv.observation_n, vv.custom_slot,
       vt.title AS title, th.storage_path,
-      c.title AS channel_title, ct.title AS video_title
+      c.title AS channel_title, c.avatar_path AS channel_avatar, ct.title AS video_title
     FROM ${videoVariants} vv
     JOIN picked p ON p.video_id = vv.video_id
     JOIN ${videoTitles} vt ON vt.id = vv.title_id
@@ -928,16 +1024,16 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
   `);
 
   type GuessVariant = { id: number; title: string; thumb: string; observationN: number; customSlot: number | null };
-  type GuessRound = { videoId: string; videoTitle: string | null; channelTitle: string | null; variants: GuessVariant[] };
+  type GuessRound = { videoId: string; videoTitle: string | null; channelTitle: string | null; channelAvatar: string | null; variants: GuessVariant[] };
 
   // Group raw rows per video, collapsing to one representative variant per thumbnail
   // (the most-observed), so each option is a visually distinct image.
-  type Acc = { videoTitle: string | null; channelTitle: string | null; byThumb: Map<number, GuessVariant> };
+  type Acc = { videoTitle: string | null; channelTitle: string | null; channelAvatar: string | null; byThumb: Map<number, GuessVariant> };
   const byVideo = new Map<string, Acc>();
   for (const r of rows) {
     let acc = byVideo.get(r.video_id);
     if (!acc) {
-      acc = { videoTitle: r.video_title, channelTitle: r.channel_title, byThumb: new Map() };
+      acc = { videoTitle: r.video_title, channelTitle: r.channel_title, channelAvatar: r.channel_avatar, byThumb: new Map() };
       byVideo.set(r.video_id, acc);
     }
     const obs = Number(r.observation_n);
@@ -963,19 +1059,40 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
 
   const rounds: GuessRound[] = [];
   for (const [videoId, acc] of byVideo) {
-    // Take the most-seen distinct thumbnails, then require the winner to lead the
-    // runner-up by ≥MIN_GAP_PCT points of total observation share.
-    const opts = [...acc.byThumb.values()].sort((a, b) => b.observationN - a.observationN).slice(0, MAX_OPTIONS);
+    // Show every distinct thumbnail the video tested, ordered most-seen first, then
+    // require the winner to lead the runner-up by ≥MIN_GAP_PCT points of total share.
+    const opts = [...acc.byThumb.values()].sort((a, b) => b.observationN - a.observationN);
     if (opts.length < 2) continue;
     const total = opts.reduce((s, v) => s + v.observationN, 0) || 1;
     const gapPct = ((opts[0]!.observationN - opts[1]!.observationN) / total) * 100;
     if (gapPct < MIN_GAP_PCT) continue;
-    rounds.push({ videoId, videoTitle: acc.videoTitle, channelTitle: acc.channelTitle, variants: shuffle(opts) });
+    rounds.push({ videoId, videoTitle: acc.videoTitle, channelTitle: acc.channelTitle, channelAvatar: acc.channelAvatar, variants: shuffle(opts) });
   }
 
   return { rounds: shuffle(rounds).slice(0, limit) };
 });
 
+// "Höher oder Tiefer" higher-lower chain: a random pool of videos the client
+// chains through (guess whether the next has more or fewer views). Like
+// /guess-variants this is never cached — every visit deals a fresh hand (the
+// random sample IS the game).
+app.get<{ Querystring: { limit?: string } }>("/view-duel", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "60", 10) || 60, 120);
+  return computeViewDuel(db, limit);
+});
+
 const port = env.API_PORT();
 await app.listen({ host: "0.0.0.0", port });
 log.info(`api on :${port}`);
+
+// Graceful shutdown: close the listener before exiting so a restart (tsx watch
+// on file save, or `docker stop`) releases the port instead of leaving a wedged
+// process that collides with EADDRINUSE on the next bind.
+for (const sig of ["SIGTERM", "SIGINT"] as const) {
+  process.once(sig, () => {
+    app.close().then(
+      () => process.exit(0),
+      () => process.exit(1),
+    );
+  });
+}

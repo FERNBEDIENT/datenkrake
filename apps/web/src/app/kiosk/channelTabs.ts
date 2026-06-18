@@ -4,7 +4,13 @@
 
 export type ChannelTab = { key: string; label: string; icon: string };
 
-export const CHANNEL_TABS: ChannelTab[] = [
+// Maps (thumbnail/brand/term graphs) are gated off in prod (MAPS_ENABLED=0) to
+// avoid OOM-heavy recompute, so the tab would otherwise show a permanent "wird
+// noch analysiert". Hide it unless the build explicitly opts in. Inlined at build
+// time, so the server page and the client tab bar agree.
+const MAPS_ENABLED = process.env.NEXT_PUBLIC_MAPS_ENABLED === "1";
+
+const ALL_CHANNEL_TABS: ChannelTab[] = [
   {
     key: "ueberblick",
     label: "Überblick",
@@ -16,6 +22,12 @@ export const CHANNEL_TABS: ChannelTab[] = [
     label: "Alle Videos",
     // mdiPlayBoxMultiple
     icon: "M16,4H22V10H20V6H16V4M2,4H8V6H4V10H2V4M20,14H22V20H16V18H20V14M4,14V18H8V20H2V14H4M10,7L15,12L10,17V7Z",
+  },
+  {
+    key: "rhythmus",
+    label: "Upload-Rhythmus",
+    // mdiCalendarClock
+    icon: "M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z",
   },
   {
     key: "maps",
@@ -36,6 +48,10 @@ export const CHANNEL_TABS: ChannelTab[] = [
     icon: "M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21M12,4A5,5 0 0,1 17,9C17,11.05 15.77,12.81 14,13.58V16H10V13.58C8.23,12.81 7,11.05 7,9A5,5 0 0,1 12,4Z",
   },
 ];
+
+export const CHANNEL_TABS: ChannelTab[] = MAPS_ENABLED
+  ? ALL_CHANNEL_TABS
+  : ALL_CHANNEL_TABS.filter((t) => t.key !== "maps");
 
 export const DEFAULT_CHANNEL_TAB = CHANNEL_TABS[0]!.key;
 

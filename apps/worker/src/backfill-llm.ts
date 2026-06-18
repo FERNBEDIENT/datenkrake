@@ -33,15 +33,20 @@ const MODEL = process.env.LLM_MODEL ?? "claude-haiku-4-5";
 const CONCURRENCY = Math.max(1, Number(process.env.LLM_CONCURRENCY ?? 4));
 const FORCE = process.env.LLM_FORCE === "1";
 const MAX_DURATION_S = 3600; // only videos under 1 hour
+// Optional scope limits (0 = unlimited).
+const MAX_AGE_YEARS = Number(process.env.LLM_MAX_AGE_YEARS ?? 0); // only videos newer than N years
+const MAX_CHANNELS = Number(process.env.LLM_MAX_CHANNELS ?? 0); // only the N biggest channels (TARGET=all)
 
-/** Most recent N non-livestream videos under 1h for a channel. */
+/** Most recent N non-livestream videos under 1h (and < MAX_AGE_YEARS old) for a channel. */
 async function recentVideoIds(db: ReturnType<typeof createDb>, channelId: string, n: number): Promise<string[]> {
+  const ageClause = MAX_AGE_YEARS > 0 ? sql`AND published_at >= now() - make_interval(years => ${MAX_AGE_YEARS})` : sql``;
   const rows = await db.execute<{ id: string }>(sql`
     SELECT id FROM ${videos}
     WHERE channel_id = ${channelId}
       AND was_livestream = false
       AND duration_s IS NOT NULL
       AND duration_s < ${MAX_DURATION_S}
+      ${ageClause}
     ORDER BY published_at DESC NULLS LAST, first_seen_at DESC
     LIMIT ${n}
   `);
@@ -74,8 +79,17 @@ async function main(): Promise<void> {
 
   let channelIds: string[];
   if (TARGET === "all") {
-    const rows = await db.select({ id: channels.id }).from(channels);
+    // Biggest channels first (latest subscriber snapshot) so the most important
+    // data lands first and a resumed/interrupted run has the big channels done.
+    const rows = await db.execute<{ id: string }>(sql`
+      SELECT c.id FROM ${channels} c
+      LEFT JOIN LATERAL (
+        SELECT subscribers FROM channel_stats WHERE channel_id = c.id ORDER BY observed_at DESC LIMIT 1
+      ) cs ON true
+      ORDER BY cs.subscribers DESC NULLS LAST, c.id
+    `);
     channelIds = rows.map((r) => r.id);
+    if (MAX_CHANNELS > 0) channelIds = channelIds.slice(0, MAX_CHANNELS);
   } else {
     channelIds = [TARGET];
   }
