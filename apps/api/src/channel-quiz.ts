@@ -1,0 +1,113 @@
+import { sql, type createDb } from "@datenkrake/db";
+
+// "Wessen Kanal?" — each round shows a single video thumbnail and four channels.
+// The player taps the channel that actually published the video. The correct
+// answer is the video's own channel; the three decoys are other tracked channels
+// picked at random. Mirrors the sponsor quiz shape so the kiosk can reuse the
+// same round engine on the client.
+
+// Every round shows exactly this many options (one correct + decoys).
+const OPTIONS_PER_ROUND = 4;
+
+export type ChannelQuizOption = {
+  id: string;
+  title: string;
+  isCorrect: boolean;
+};
+
+export type ChannelQuizRound = {
+  videoId: string;
+  videoTitle: string | null;
+  thumbnail: string | null;
+  channels: ChannelQuizOption[];
+};
+
+export type ChannelQuizResponse = {
+  rounds: ChannelQuizRound[];
+};
+
+function shuffle<T>(xs: T[]): T[] {
+  for (let i = xs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [xs[i], xs[j]] = [xs[j]!, xs[i]!];
+  }
+  return xs;
+}
+
+export async function computeChannelQuiz(
+  db: ReturnType<typeof createDb>,
+  limit: number = 20,
+): Promise<ChannelQuizResponse> {
+  // The decoy pool: every tracked channel that has a name. Need at least
+  // OPTIONS_PER_ROUND channels for a round to have enough distinct options.
+  const channelRows = await db.execute<{ id: string; title: string }>(sql`
+    SELECT DISTINCT c.id, c.title
+    FROM channels c
+    JOIN videos v ON v.channel_id = c.id
+    WHERE NULLIF(trim(c.title), '') IS NOT NULL
+  `);
+
+  if (channelRows.length < OPTIONS_PER_ROUND) {
+    return { rounds: [] };
+  }
+
+  // Random regular uploads (no Shorts — their thumbnails are vertical and would
+  // sit oddly in the 16:9 card) that have at least one stored thumbnail. We pull
+  // the most-observed thumbnail per video, i.e. the one that actually ran most.
+  const rows = await db.execute<{
+    video_id: string;
+    video_title: string | null;
+    thumbnail_path: string | null;
+    channel_id: string;
+    channel_title: string;
+  }>(sql`
+    SELECT
+      v.id AS video_id,
+      (SELECT title FROM video_titles WHERE video_id = v.id AND is_canonical = true
+       ORDER BY last_seen_at DESC LIMIT 1) AS video_title,
+      (SELECT storage_path FROM thumbnails WHERE video_id = v.id
+       ORDER BY observation_n DESC, last_seen_at DESC LIMIT 1) AS thumbnail_path,
+      v.channel_id,
+      c.title AS channel_title
+    FROM videos v
+    JOIN channels c ON c.id = v.channel_id
+    WHERE NULLIF(trim(c.title), '') IS NOT NULL
+      AND COALESCE(v.is_short, false) = false
+      AND EXISTS (SELECT 1 FROM thumbnails t WHERE t.video_id = v.id)
+    ORDER BY random()
+    LIMIT ${limit * 4}
+  `);
+
+  if (rows.length === 0) {
+    return { rounds: [] };
+  }
+
+  const rounds: ChannelQuizRound[] = [];
+  for (const r of rows) {
+    if (!r.thumbnail_path) continue;
+
+    const correct: ChannelQuizOption = {
+      id: r.channel_id,
+      title: r.channel_title,
+      isCorrect: true,
+    };
+
+    // Three decoys: other channels from the pool, never the correct one.
+    const decoys = shuffle(channelRows.filter((c) => c.id !== r.channel_id))
+      .slice(0, OPTIONS_PER_ROUND - 1)
+      .map((c) => ({ id: c.id, title: c.title, isCorrect: false }));
+
+    if (decoys.length < OPTIONS_PER_ROUND - 1) continue;
+
+    rounds.push({
+      videoId: r.video_id,
+      videoTitle: r.video_title,
+      thumbnail: r.thumbnail_path,
+      channels: shuffle([correct, ...decoys]),
+    });
+
+    if (rounds.length >= limit) break;
+  }
+
+  return { rounds };
+}

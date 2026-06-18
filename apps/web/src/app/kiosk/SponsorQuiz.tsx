@@ -3,13 +3,20 @@
 // Sponsor guessing game: Each round shows a video thumbnail and four sponsor brands.
 // The player taps the sponsor that was mentioned in that video.
 // The answer is the first sponsor that appears in the video's ad segments.
-// State lives entirely client-side; rounds are dealt fresh on every tab visit,
-// and "Nochmal" reshuffles without repeats until the pool is exhausted.
+// State lives entirely client-side. The kiosk edge-caches this page, so we can't
+// rely on the server's per-visit draw being different — instead we remember which
+// videos this device has played (localStorage, see quizRecency) and deal not-yet-
+// seen rounds first, so reloads and "Nochmal" work through the whole pool before
+// any video repeats.
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import type { SponsorQuizRound } from "@/lib/api";
 import { useCountdown } from "./useCountdown";
+import { useQuizTimer } from "./quizTimer";
+import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
+
+const GAME = "sponsoren";
 
 function thumbHref(storagePath: string | null): string {
   if (!storagePath) return "";
@@ -19,33 +26,36 @@ function thumbHref(storagePath: string | null): string {
   return `/thumbs/${norm.split("/").slice(-2).join("/")}`;
 }
 
-function shuffled<T>(xs: T[]): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
-}
-
 const ROUND_LEN = 8; // rounds per play-through
 const ROUND_SECONDS = 10; // per-round time limit
 
 export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
   const roundLen = Math.min(ROUND_LEN, rounds.length || ROUND_LEN);
+  const keys = useMemo(() => rounds.map((r) => r.videoId), [rounds]);
   const [order, setOrder] = useState<number[]>(() => rounds.map((_, i) => i));
   const [start, setStart] = useState(0); // window offset into `order`
+  const seenRef = useRef<string[]>([]);
   const [pos, setPos] = useState(0); // position within the window
   const [picked, setPicked] = useState<string | null>(null); // sponsor name chosen this round
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(0);
   const [done, setDone] = useState(false); // showing the end-of-play-through final screen
   const [timedOut, setTimedOut] = useState(false);
+  // The clock only starts once the player has tapped a sponsor: a freshly loaded
+  // (and edge-cached) kiosk shouldn't tick down on an empty room. Stays true for the
+  // rest of the session, so every round after the first is timed.
+  const [started, setStarted] = useState(false);
 
-  // Shuffle only on client side after mount to avoid hydration mismatch
+  // After mount (client-only, so SSR markup matches), deal a fresh-first order that
+  // floats videos played on earlier visits to the back — the kiosk edge-caches this
+  // page, so without it every reload would replay the same sponsors.
   useEffect(() => {
-    setOrder(shuffled(rounds.map((_, i) => i)));
-  }, [rounds]);
+    const { order: o, seen } = dealFresh(GAME, keys, loadSeen(GAME));
+    seenRef.current = seen;
+    setOrder(o);
+    setStart(0);
+    setPos(0);
+  }, [keys]);
 
   const windowRounds = order.slice(start, start + roundLen);
   const round = rounds[windowRounds[pos]!];
@@ -56,11 +66,13 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
     return round.sponsors.find((s) => s.isCorrect);
   }, [round]);
 
+  const { enabled: timerEnabled } = useQuizTimer();
   const revealed = picked != null || timedOut;
-  const timerActive = !!round && !revealed && !done;
+  const timerActive = timerEnabled && started && !!round && !revealed && !done;
   const remaining = useCountdown(ROUND_SECONDS, `${start}-${pos}`, timerActive, () => {
     setTimedOut(true);
     setAnswered((n) => n + 1);
+    markPlayed();
   });
   const urgent = timerActive && remaining <= 3;
 
@@ -77,11 +89,18 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
 
   const isLast = pos >= windowRounds.length - 1;
 
+  // Mark the current round's video as played so later deals deprioritise it.
+  function markPlayed() {
+    if (round) seenRef.current = recordSeen(GAME, seenRef.current, [round.videoId]);
+  }
+
   function choose(sponsorName: string) {
     if (revealed) return;
+    setStarted(true); // first pick arms the clock for every round after this one
     setPicked(sponsorName);
     setAnswered((n) => n + 1);
     if (sponsorName === winner?.name) setScore((s) => s + 1);
+    markPlayed();
   }
 
   function next() {
@@ -95,7 +114,9 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
     if (nextStart + roundLen <= order.length) {
       setStart(nextStart);
     } else {
-      setOrder(shuffled(rounds.map((_, i) => i)));
+      const { order: o, seen } = dealFresh(GAME, keys, seenRef.current);
+      seenRef.current = seen;
+      setOrder(o);
       setStart(0);
     }
     setPos(0);
@@ -174,7 +195,7 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
           />
         ) : null}
 
-        <div className="k-quiz-grid k-quiz-sponsor-grid" data-n={4}>
+        <div className="k-quiz-grid k-quiz-sponsor-grid" data-n={round.sponsors.length}>
           {round.sponsors.map((sponsor) => {
             const isPick = sponsor.name === picked;
             const isWinner = sponsor.isCorrect;

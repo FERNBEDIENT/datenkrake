@@ -978,6 +978,30 @@ export type SponsorQuizRound = {
 };
 export type SponsorQuizResp = { rounds: SponsorQuizRound[] };
 
+// ---- sponsor quiz whitelist config (dashboard settings, mirrors /sponsor-config) ----
+export type SponsorConfigItem = { name: string; enabled: boolean; videoCount: number };
+export type SponsorConfigResp = { sponsors: SponsorConfigItem[] };
+
+// ---- channel guessing game (Wessen Kanal?, mirrors apps/api/src/channel-quiz.ts) ----
+export type ChannelQuizOption = {
+  id: string;
+  title: string;
+  isCorrect: boolean;
+};
+export type ChannelQuizRound = {
+  videoId: string;
+  videoTitle: string | null;
+  thumbnail: string | null; // storage_path; convert to a /thumbs/ URL on the client
+  channels: ChannelQuizOption[];
+};
+export type ChannelQuizResp = { rounds: ChannelQuizRound[] };
+
+// ---- Verbindungen / Connections (mirrors apps/api/src/connections.ts) ----
+export type ConnRank = 1 | 2 | 3; // 1 leicht, 2 mittel, 3 schwer
+export type ConnGroup = { label: string; words: string[] };
+export type ConnPuzzle = { id: string; rank: ConnRank; groups: ConnGroup[]; tiles: string[] };
+export type ConnectionsResp = { puzzles: ConnPuzzle[] };
+
 // ---- A/B-test autopsies (mirrors apps/api/src/ab-tests.ts) ----
 export type AbVariant = {
   thumbnailId: number;
@@ -1058,12 +1082,16 @@ export const api = {
   halfLife: () => get<HalfLifeResp>("/half-life"),
   guessVariants: (limit = 24) => get<GuessResp>(`/guess-variants?limit=${limit}`),
   viewDuel: (limit = 120) => get<ViewDuelResp>(`/view-duel?limit=${limit}`),
+  // `limit` is per difficulty rank; the response bundles all three ranks (client filters).
+  connections: (limit = 10) => get<ConnectionsResp>(`/connections?limit=${limit}`),
   abTests: () => get<AbTestsResp>("/ab-tests"),
   videoChanges: () => get<VideoChangesResp>("/video-changes"),
   sponsors: (channel?: string) =>
     get<SponsorsResp>(`/sponsors${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
   sponsorInsights: () => get<SponsorInsightsResp>("/sponsor-insights"),
   sponsorQuiz: (limit = 20) => get<SponsorQuizResp>(`/sponsor-quiz?limit=${limit}`),
+  sponsorConfig: () => get<SponsorConfigResp>("/sponsor-config"),
+  channelQuiz: (limit = 20) => get<ChannelQuizResp>(`/channel-quiz?limit=${limit}`),
   politics: (channel?: string) =>
     get<PoliticsResp>(`/politics${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
   search: (q: string, scope: SearchScope = "all", limit = 200) =>

@@ -5,14 +5,16 @@
 // A correct guess slides the right video to the left and extends the streak; one
 // miss ends the run. The server deals a fresh random pool on every tab visit; the
 // deck keeps its server order on first render (so hydration agrees) and is only
-// reshuffled by "Nochmal" (a user event, client-only). Near-ties (<15% apart) are
-// skipped while chaining so no guess is a coin flip.
+// reshuffled by "Nochmal" (a user event, client-only). While chaining we skip
+// near-ties (<15% apart) so no guess is a coin flip, and skip same-channel
+// challengers so two videos from one creator never sit side by side.
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { DuelVideo } from "@/lib/api";
 import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
+import { useQuizTimer } from "./quizTimer";
 
 const TURN_SECONDS = 10;
 
@@ -101,17 +103,20 @@ function shuffled<T>(xs: T[]): T[] {
   return a;
 }
 
-// First deck index at/after `from` whose views differ from `ref` by ≥MIN_RATIO.
-function nextIdx(deck: DuelVideo[], from: number, ref: number): number {
+// First deck index at/after `from` that makes a fair challenger against `ref`:
+// a different channel (comparing two of the same creator's videos is no fun and
+// often a giveaway) and views that differ by ≥MIN_RATIO (so it's never a coin flip).
+function nextIdx(deck: DuelVideo[], from: number, ref: DuelVideo): number {
   for (let i = from; i < deck.length; i++) {
-    const v = deck[i]!.views;
-    if (Math.max(v, ref) / Math.min(v, ref) >= MIN_RATIO) return i;
+    const cand = deck[i]!;
+    if (cand.channelId === ref.channelId) continue;
+    if (Math.max(cand.views, ref.views) / Math.min(cand.views, ref.views) >= MIN_RATIO) return i;
   }
   return -1;
 }
 
 function initPair(deck: DuelVideo[]): { left: number; right: number } {
-  return { left: 0, right: deck.length > 1 ? nextIdx(deck, 1, deck[0]!.views) : -1 };
+  return { left: 0, right: deck.length > 1 ? nextIdx(deck, 1, deck[0]!) : -1 };
 }
 
 function Card({
@@ -239,8 +244,10 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   const right = pair.right >= 0 ? deck[pair.right] : undefined;
 
   // Each guess is on a 10s clock; running out counts as a miss and ends the run.
-  // The timer pauses on reveal, and doesn't run at all until the first guess.
-  const timerActive = started && !!left && !!right && !revealed && !lost;
+  // The timer pauses on reveal, doesn't run until the first guess, and the toolbar
+  // switch can turn it off entirely.
+  const { enabled: timerEnabled } = useQuizTimer();
+  const timerActive = timerEnabled && started && !!left && !!right && !revealed && !lost;
   const remaining = useCountdown(TURN_SECONDS, `${pair.left}-${pair.right}`, timerActive, () => {
     setRevealed(true);
     setCorrect(false);
@@ -281,7 +288,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   // The guessed video becomes the new reference; the next challenger comes from
   // deeper in the deck.
   function advance() {
-    const newRight = nextIdx(deck, pair.right + 1, deck[pair.right]!.views);
+    const newRight = nextIdx(deck, pair.right + 1, deck[pair.right]!);
     if (newRight < 0) {
       setExhausted(true);
       return;

@@ -311,6 +311,17 @@ export const commentsMeta = pgTable("comments_meta", {
   commentsDisabled: boolean("comments_disabled").notNull().default(false),
 });
 
+// Which whitelisted sponsors are active in the kiosk sponsor quiz. The master
+// list of available brands lives in code (apps/api/src/sponsors-config.ts); this
+// table only records the on/off choices made from the dashboard settings page.
+// A sponsor with no row counts as enabled, so the quiz keeps working untouched
+// until someone first saves a selection.
+export const sponsorQuizConfig = pgTable("sponsor_quiz_config", {
+  sponsorKey: text("sponsor_key").primaryKey(),
+  enabled: boolean("enabled").notNull().default(true),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const apiCalls = pgTable(
   "api_calls",
   {

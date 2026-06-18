@@ -11,6 +11,7 @@ import { OverviewTabBar } from "./OverviewTabBar";
 import { ChannelTabBar } from "./ChannelTabBar";
 import { VideoTabBar } from "./VideoTabBar";
 import { QuizTabBar } from "./QuizTabBar";
+import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
@@ -201,6 +202,7 @@ export function KioskShell({
   else if (path.startsWith("/kiosk/v/")) title = "Video";
 
   return (
+    <QuizTimerProvider>
     <div
       className={`kiosk ${fontClass ?? ""} ${showCollapsed ? "collapsed" : ""} ${
         narrow && drawerOpen ? "drawer-open" : ""
@@ -322,6 +324,7 @@ export function KioskShell({
           ) : (
             <span className="k-toolbar-title">{title}</span>
           )}
+          {isQuiz && <QuizTimerSwitch />}
           <Clock />
         </header>
         <div className="k-content">{inSettings ? <SettingsBody /> : children}</div>
@@ -339,5 +342,6 @@ export function KioskShell({
       <NotificationDrawer open={panel === "notes"} onClose={closePanel} />
       <AccountDialog open={panel === "account"} onClose={closePanel} channelCount={channels.length} />
     </div>
+    </QuizTimerProvider>
   );
 }

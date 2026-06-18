@@ -4,13 +4,19 @@
 // bundles a video actually ran as an A/B test; the player taps the one they think
 // YouTube served most. The answer is observationN — how often our anonymous poller
 // caught each variant in rotation, the same number the per-video page charts as
-// "Ausspielung". State lives entirely client-side; the rounds are drawn fresh by
-// the server on every tab visit, and "Nochmal" reshuffles the batch we already have.
+// "Ausspielung". State lives entirely client-side. The kiosk edge-caches this page,
+// so rather than trust the server's per-visit draw to differ, we remember which
+// videos this device has played (localStorage, see quizRecency) and deal not-yet-
+// seen rounds first, so reloads and "Nochmal" cycle the whole pool before repeating.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { GuessRound, GuessVariant } from "@/lib/api";
 import { useCountdown } from "./useCountdown";
+import { useQuizTimer } from "./quizTimer";
+import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
+
+const GAME = "varianten";
 
 // storage_path → browser URL under /thumbs/ (nginx serves that prefix). Mirrors the
 // thumbHref helper on the video page: paths are stored Windows- or POSIX-style.
@@ -21,31 +27,42 @@ function thumbHref(storagePath: string): string {
   return `/thumbs/${norm.split("/").slice(-2).join("/")}`;
 }
 
-function shuffled<T>(xs: T[]): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
-}
-
 const ROUND_LEN = 8; // rounds per play-through
 const ROUND_SECONDS = 20; // per-round time limit
 
 export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
-  // Each play-through is an 8-round window over a shuffled order of the pool. "Nochmal"
-  // slides to the next window of fresh videos (no repeats) and only reshuffles once the
-  // pool is exhausted, so back-to-back games don't show the same videos.
+  // Each play-through is an 8-round window over an order of the pool. "Nochmal"
+  // slides to the next window of fresh videos (no repeats) and only re-deals once the
+  // window no longer fits. The deal floats videos not played in earlier visits to the
+  // front (see quizRecency), so back-to-back games and edge-cached reloads work
+  // through the whole pool before any video recurs.
   const roundLen = Math.min(ROUND_LEN, rounds.length || ROUND_LEN);
-  const [order, setOrder] = useState<number[]>(() => shuffled(rounds.map((_, i) => i)));
+  const keys = useMemo(() => rounds.map((r) => r.videoId), [rounds]);
+  // Identity order on first render; the real fresh-first deal happens after mount so
+  // the client-only shuffle can't trip hydration.
+  const [order, setOrder] = useState<number[]>(() => rounds.map((_, i) => i));
   const [start, setStart] = useState(0); // window offset into `order`
+  const seenRef = useRef<string[]>([]);
   const [pos, setPos] = useState(0); // position within the window
   const [picked, setPicked] = useState<number | null>(null); // variant id chosen this round
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(0);
   const [done, setDone] = useState(false); // showing the end-of-play-through final screen
   const [timedOut, setTimedOut] = useState(false); // this round ran out of time
+  // The clock only starts once the player has tapped a variant: a freshly loaded
+  // (and edge-cached) kiosk shouldn't tick down on an empty room. Stays true for the
+  // rest of the session, so every round after the first is timed.
+  const [started, setStarted] = useState(false);
+
+  // After mount, deal a fresh-first order that avoids videos played on earlier
+  // visits (persisted in localStorage), then start at the first window.
+  useEffect(() => {
+    const { order: o, seen } = dealFresh(GAME, keys, loadSeen(GAME));
+    seenRef.current = seen;
+    setOrder(o);
+    setStart(0);
+    setPos(0);
+  }, [keys]);
 
   const windowRounds = order.slice(start, start + roundLen);
   const round = rounds[windowRounds[pos]!];
@@ -57,12 +74,15 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
   );
   const total = round ? round.variants.reduce((a, v) => a + v.observationN, 0) || 1 : 1;
 
+  const { enabled: timerEnabled } = useQuizTimer();
   const revealed = picked != null || timedOut;
-  // Each round runs on a 20s clock; running out reveals the answer as a miss.
-  const timerActive = !!round && !revealed && !done;
+  // Each round runs on a 20s clock; running out reveals the answer as a miss. The
+  // toolbar switch can turn the clock off entirely.
+  const timerActive = timerEnabled && started && !!round && !revealed && !done;
   const remaining = useCountdown(ROUND_SECONDS, `${start}-${pos}`, timerActive, () => {
     setTimedOut(true);
     setAnswered((n) => n + 1);
+    markPlayed();
   });
   const urgent = timerActive && remaining <= 3;
 
@@ -80,11 +100,18 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
 
   const isLast = pos >= windowRounds.length - 1;
 
+  // Mark the current round's video as played so later deals deprioritise it.
+  function markPlayed() {
+    if (round) seenRef.current = recordSeen(GAME, seenRef.current, [round.videoId]);
+  }
+
   function choose(v: GuessVariant) {
     if (revealed) return;
+    setStarted(true); // first pick arms the clock for every round after this one
     setPicked(v.id);
     setAnswered((n) => n + 1);
     if (v.observationN === maxObs) setScore((s) => s + 1);
+    markPlayed();
   }
 
   function next() {
@@ -94,12 +121,15 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
   }
 
   function restart() {
-    // Slide to the next fresh window; only reshuffle once a full window no longer fits.
+    // Slide to the next fresh window; once a full window no longer fits, re-deal —
+    // the deal floats videos this device hasn't played yet to the front.
     const nextStart = start + roundLen;
     if (nextStart + roundLen <= order.length) {
       setStart(nextStart);
     } else {
-      setOrder(shuffled(rounds.map((_, i) => i)));
+      const { order: o, seen } = dealFresh(GAME, keys, seenRef.current);
+      seenRef.current = seen;
+      setOrder(o);
       setStart(0);
     }
     setPos(0);

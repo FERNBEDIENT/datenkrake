@@ -1,0 +1,284 @@
+"use client";
+
+// "Verbindungen" — a NYT-Connections-style puzzle. Each round shows 16 words; the
+// player taps four they think form a group and submits. A correct set locks in as a
+// labelled row; a wrong one costs one of four tries, with an "Eins daneben" hint when
+// three of the four were right. Solve all four groups before the tries run out.
+//
+// Categories come from a curated pool (apps/api/src/connections-groups.ts) split into
+// three difficulty ranks; the API bundles puzzles for all ranks and this component
+// filters by the chosen level. State is entirely client-side. The kiosk edge-caches
+// this page, so rather than trust the server's per-visit draw to differ we remember
+// which puzzles this device has played per difficulty (localStorage, see quizRecency)
+// and deal not-yet-seen puzzles first, so reloads and "Nochmal" work through the whole
+// batch before any puzzle repeats.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ConnGroup, ConnPuzzle, ConnRank } from "@/lib/api";
+import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
+
+const MAX_MISTAKES = 4;
+// Separate recency history per difficulty, so switching levels keeps its own cycle.
+const gameKey = (rank: ConnRank) => `verbindungen-${rank}`;
+
+const DIFFS: { rank: ConnRank; label: string }[] = [
+  { rank: 1, label: "Leicht" },
+  { rank: 2, label: "Mittel" },
+  { rank: 3, label: "Schwer" },
+];
+const DEFAULT_RANK: ConnRank = 2;
+
+function shuffle<T>(xs: T[]): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j]!, a[i]!];
+  }
+  return a;
+}
+
+const norm = (s: string) => s.trim().toLowerCase();
+
+type Board = {
+  solved: ConnGroup[]; // groups already cracked, in solve order
+  tiles: string[]; // remaining (unsolved) words, in display order
+  selected: string[]; // currently tapped words (≤4)
+  mistakes: number;
+  msg: string | null; // transient feedback under the grid
+  status: "playing" | "won" | "lost";
+};
+
+const EMPTY_BOARD: Board = { solved: [], tiles: [], selected: [], mistakes: 0, msg: null, status: "playing" };
+
+// Fresh board for a puzzle. `reshuffle` is false only for the SSR/first-render board,
+// so the server and client markup agree before the post-mount deal kicks in.
+function freshBoard(puzzle: ConnPuzzle, reshuffle: boolean): Board {
+  return { ...EMPTY_BOARD, tiles: reshuffle ? shuffle(puzzle.tiles) : puzzle.tiles };
+}
+
+export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
+  const [difficulty, setDifficulty] = useState<ConnRank>(DEFAULT_RANK);
+  const pool = useMemo(() => puzzles.filter((p) => p.rank === difficulty), [puzzles, difficulty]);
+  const keys = useMemo(() => pool.map((p) => p.id), [pool]);
+  // Identity order on first render; the fresh-first deal happens after mount so the
+  // client-only shuffle can't trip hydration.
+  const [order, setOrder] = useState<number[]>(() => pool.map((_, i) => i));
+  const [pos, setPos] = useState(0);
+  const seenRef = useRef<string[]>([]);
+  const puzzle = pool[order[pos]!];
+  const [board, setBoard] = useState<Board>(() => (puzzle ? freshBoard(puzzle, false) : EMPTY_BOARD));
+
+  // Deal a fresh-first order for a difficulty, reset to its first puzzle. Used both on
+  // mount and when the player switches levels.
+  const dealDifficulty = useCallback(
+    (rank: ConnRank) => {
+      const next = puzzles.filter((p) => p.rank === rank);
+      const k = next.map((p) => p.id);
+      setDifficulty(rank);
+      setPos(0);
+      if (next.length === 0) {
+        setOrder([]);
+        setBoard(EMPTY_BOARD);
+        return;
+      }
+      const g = gameKey(rank);
+      const { order: o, seen } = dealFresh(g, k, loadSeen(g));
+      seenRef.current = recordSeen(g, seen, [k[o[0]!]!]);
+      setOrder(o);
+      setBoard(freshBoard(next[o[0]!]!, true));
+    },
+    [puzzles],
+  );
+
+  // Deal the default difficulty once after mount (client-only, so SSR markup matches).
+  useEffect(() => {
+    if (puzzles.length) dealDifficulty(DEFAULT_RANK);
+  }, [puzzles, dealDifficulty]);
+
+  function toggle(word: string) {
+    setBoard((b) => {
+      if (b.status !== "playing") return b;
+      if (b.selected.includes(word)) return { ...b, selected: b.selected.filter((w) => w !== word) };
+      if (b.selected.length >= 4) return b; // full — deselect something first
+      return { ...b, selected: [...b.selected, word], msg: null };
+    });
+  }
+
+  function clearSel() {
+    setBoard((b) => (b.status === "playing" ? { ...b, selected: [], msg: null } : b));
+  }
+
+  function mix() {
+    setBoard((b) => (b.status === "playing" ? { ...b, tiles: shuffle(b.tiles), msg: null } : b));
+  }
+
+  function submit() {
+    setBoard((b) => {
+      if (b.status !== "playing" || b.selected.length !== 4 || !puzzle) return b;
+      const sel = new Set(b.selected.map(norm));
+      const unsolved = puzzle.groups.filter((g) => !b.solved.some((s) => s.label === g.label));
+
+      const hit = unsolved.find((g) => g.words.every((w) => sel.has(norm(w))));
+      if (hit) {
+        const solved = [...b.solved, hit];
+        const tiles = b.tiles.filter((w) => !sel.has(norm(w)));
+        const won = solved.length === puzzle.groups.length;
+        return {
+          ...b,
+          solved,
+          tiles,
+          selected: [],
+          msg: won ? null : `Treffer: ${hit.label}`,
+          status: won ? "won" : "playing",
+        };
+      }
+
+      // Miss: count it, and hint when three of the four shared a single group.
+      const oneAway = unsolved.some((g) => g.words.filter((w) => sel.has(norm(w))).length === 3);
+      const mistakes = b.mistakes + 1;
+      if (mistakes >= MAX_MISTAKES) {
+        return { ...b, mistakes, selected: [], status: "lost", msg: null };
+      }
+      return {
+        ...b,
+        mistakes,
+        msg: oneAway ? "Eins daneben." : "Diese vier gehören nicht zusammen.",
+      };
+    });
+  }
+
+  function next() {
+    if (order.length === 0) return;
+    const np = (pos + 1) % order.length;
+    seenRef.current = recordSeen(gameKey(difficulty), seenRef.current, [keys[order[np]!]!]);
+    setPos(np);
+    setBoard(freshBoard(pool[order[np]!]!, true));
+  }
+
+  const triesLeft = MAX_MISTAKES - board.mistakes;
+  const done = board.status !== "playing";
+
+  // The solution for the end screen: solved rows first, then the rest in their true
+  // grouping (so a loss still reveals the answer).
+  const solutionRows: ConnGroup[] =
+    puzzle && done
+      ? [...board.solved, ...puzzle.groups.filter((g) => !board.solved.some((s) => s.label === g.label))]
+      : board.solved;
+
+  const difficultyBar = (
+    <div className="k-conn-diff">
+      {DIFFS.map((d) => (
+        <button
+          key={d.rank}
+          type="button"
+          className={`k-conn-diff-btn${d.rank === difficulty ? " active" : ""}`}
+          onClick={() => dealDifficulty(d.rank)}
+        >
+          {d.label}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (!puzzle) {
+    return (
+      <section className="k-card k-quiz-card">
+        <div className="k-card-h"><span>Verbindungen</span></div>
+        {difficultyBar}
+        <p className="k-empty">Noch keine Rätsel auf dieser Stufe verfügbar.</p>
+      </section>
+    );
+  }
+
+  return (
+    <section className="k-card k-quiz-card">
+      <div className="k-card-h">
+        <span>Verbindungen</span>
+        <span className="k-quiz-score">
+          Versuche:{" "}
+          {Array.from({ length: MAX_MISTAKES }).map((_, i) => (
+            <span key={i} className={`k-conn-life${i < triesLeft ? "" : " spent"}`}>●</span>
+          ))}
+        </span>
+      </div>
+
+      {difficultyBar}
+
+      <p className="k-card-note">
+        Sortiere die 16 Begriffe in vier Gruppen mit je vier passenden Wörtern. Tippe vier an und
+        prüfe — vier Fehlversuche, dann ist Schluss.
+      </p>
+
+      {/* Solved groups collapse to labelled rows above the remaining tiles. */}
+      {solutionRows.map((g) => (
+        <div
+          key={g.label}
+          className={`k-conn-solved${board.solved.some((s) => s.label === g.label) ? " hit" : " miss"}`}
+        >
+          <div className="k-conn-solved-label">{g.label}</div>
+          <div className="k-conn-solved-words">{g.words.join("  ·  ")}</div>
+        </div>
+      ))}
+
+      {!done && (
+        <>
+          <div className="k-conn-grid">
+            {board.tiles.map((w) => {
+              const on = board.selected.includes(w);
+              return (
+                <button
+                  key={w}
+                  type="button"
+                  className={`k-conn-tile${on ? " on" : ""}`}
+                  onClick={() => toggle(w)}
+                >
+                  {w}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="k-quiz-foot">
+            <div className={`k-quiz-verdict ${board.msg && board.msg.startsWith("Treffer") ? "good" : "bad"}`}>
+              {board.msg ?? " "}
+            </div>
+            <div className="k-quiz-actions">
+              <button type="button" className="k-conn-ghost" onClick={mix}>Mischen</button>
+              <button
+                type="button"
+                className="k-conn-ghost"
+                onClick={clearSel}
+                disabled={board.selected.length === 0}
+              >
+                Auswahl löschen
+              </button>
+              <button
+                type="button"
+                className="k-quiz-btn"
+                onClick={submit}
+                disabled={board.selected.length !== 4}
+              >
+                Prüfen
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {done && (
+        <div className="k-quiz-foot">
+          <div className={`k-quiz-verdict ${board.status === "won" ? "good" : "bad"}`}>
+            {board.status === "won"
+              ? board.mistakes === 0
+                ? "Gelöst — ohne einen Fehler!"
+                : `Gelöst — mit ${board.mistakes} ${board.mistakes === 1 ? "Fehler" : "Fehlern"}.`
+              : "Vorbei — so hätten die vier Gruppen ausgesehen."}
+          </div>
+          <div className="k-quiz-actions">
+            <button type="button" className="k-quiz-btn" onClick={next}>Nochmal spielen</button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

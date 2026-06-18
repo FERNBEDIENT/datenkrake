@@ -1,5 +1,8 @@
 import { sql, type createDb } from "@datenkrake/db";
-import { validateSponsor } from "./sponsors-config.js";
+import { validateSponsor, SPONSORS, type SponsorInfo } from "./sponsors-config.js";
+
+// Every round shows exactly this many options (one correct + decoys).
+const OPTIONS_PER_ROUND = 4;
 
 export type SponsorQuizRound = {
   videoId: string;
@@ -20,6 +23,14 @@ export async function computeSponsorQuiz(
   db: ReturnType<typeof createDb>,
   limit: number = 20,
 ): Promise<SponsorQuizResponse> {
+  // Which sponsors the dashboard has switched off (absent = on). Applies to both
+  // the correct answer and the decoys, so a disabled brand never appears.
+  const cfg = await db.execute<{ sponsor_key: string }>(sql`
+    SELECT sponsor_key FROM sponsor_quiz_config WHERE enabled = false
+  `);
+  const disabled = new Set(cfg.map((r) => r.sponsor_key));
+  const isEnabled = (s: SponsorInfo) => !disabled.has(s.key);
+
   // Find videos with sponsors mentioned in their ad segments.
   // For each video, extract all sponsors and use them to create quiz options.
   const rows = await db.execute<{
@@ -79,41 +90,61 @@ export async function computeSponsorQuiz(
     });
   }
 
-  // Validate all sponsors against whitelist
-  const validSponsors = Array.from(new Set(
-    Array.from(byVideo.values())
-      .flatMap(d => d.sponsors.map(s => s.name))
-      .map(name => validateSponsor(name))
-      .filter((s) => s !== null)
-  ));
+  // Validate all sponsors against whitelist, deduped by canonical key. (A plain
+  // Set wouldn't collapse aliases that resolve to distinct objects with the same
+  // display name, e.g. "hellofresh"/"hello fresh" — which would let one brand show
+  // up twice in a round.)
+  const validSponsors = Array.from(
+    new Map(
+      Array.from(byVideo.values())
+        .flatMap(d => d.sponsors.map(s => s.name))
+        .map(name => validateSponsor(name))
+        .filter((s) => s !== null)
+        .filter(isEnabled)
+        .map((s) => [s.key, s] as const)
+    ).values()
+  );
 
-  // If we don't have enough valid sponsors, return empty
-  if (validSponsors.length < 2) {
+  // Need at least one valid sponsor to have a correct answer; decoys are
+  // backfilled from the whitelist below, so we don't require a deep pool here.
+  if (validSponsors.length === 0) {
     return { rounds: [] };
   }
 
   const rounds: SponsorQuizRound[] = [];
   for (const [videoId, data] of byVideo) {
-    // Sort sponsors by position (appearance order in video)
+    // Sort sponsors by position (appearance order in video). The correct answer
+    // must be an *enabled* sponsor; if this video's sponsors are all switched off,
+    // skip it as a round.
     const sorted = [...data.sponsors]
       .map(s => ({ ...s, validated: validateSponsor(s.name) }))
-      .filter(s => s.validated !== null)
+      .filter(s => s.validated !== null && isEnabled(s.validated))
       .sort((a, b) => a.position - b.position);
 
     if (sorted.length === 0) continue;
 
     const correctSponsor = sorted[0]!.validated!;
 
-    // Pick up to 3 decoys from other valid sponsors
-    let decoys = validSponsors
-      .filter(s => s.key !== correctSponsor.key)
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3);
-
-    // Pad to 3 decoys by repeating available sponsors
-    while (decoys.length < 3) {
-      decoys.push(...validSponsors.filter(s => s.key !== correctSponsor.key).sort(() => Math.random() - 0.5).slice(0, 1));
-    }
+    // Build exactly OPTIONS_PER_ROUND distinct options: the correct sponsor plus
+    // decoys. Prefer decoys that actually appear elsewhere in the data, then
+    // backfill from the full whitelist with random brands so a round always has
+    // four options — decoys need not come from the same channel. Dedupe by both
+    // canonical key and display name (aliases like "hellofresh"/"hello fresh"
+    // share a name) so no brand shows up twice.
+    const usedKeys = new Set([correctSponsor.key]);
+    const usedNames = new Set([correctSponsor.name.toLowerCase()]);
+    const decoys: SponsorInfo[] = [];
+    const take = (pool: SponsorInfo[]) => {
+      for (const s of pool) {
+        if (decoys.length >= OPTIONS_PER_ROUND - 1) break;
+        if (usedKeys.has(s.key) || usedNames.has(s.name.toLowerCase())) continue;
+        decoys.push(s);
+        usedKeys.add(s.key);
+        usedNames.add(s.name.toLowerCase());
+      }
+    };
+    take([...validSponsors].sort(() => Math.random() - 0.5));
+    take(SPONSORS.filter(isEnabled).sort(() => Math.random() - 0.5));
 
     const options = [correctSponsor, ...decoys]
       .sort(() => Math.random() - 0.5);

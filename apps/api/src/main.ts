@@ -1,7 +1,8 @@
 import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { resolve } from "node:path";
-import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, eq, desc, sql, and } from "@datenkrake/db";
+import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, eq, desc, sql, and } from "@datenkrake/db";
+import { SPONSORS, validateSponsor } from "./sponsors-config.js";
 import { env, createLogger } from "@datenkrake/shared";
 import { createMetrics } from "./metrics.js";
 import { getCorpusLists } from "./corpus-lists.js";
@@ -17,9 +18,11 @@ import { computeVideoChanges } from "./video-changes.js";
 import { computeThumbnailStats } from "./thumbnail-stats.js";
 import { computeChannelBarcode } from "./barcode.js";
 import { computeViewDuel } from "./view-duel.js";
+import { computeConnections } from "./connections.js";
 import { computeSponsors } from "./sponsors.js";
 import { computeSponsorInsights } from "./sponsor-insights.js";
 import { computeSponsorQuiz } from "./sponsor-quiz.js";
+import { computeChannelQuiz } from "./channel-quiz.js";
 import { computePolitics } from "./politics.js";
 import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
@@ -121,6 +124,84 @@ app.get("/sponsor-insights", async () => cachedStats("sponsor-insights", () => c
 app.get<{ Querystring: { limit?: string } }>("/sponsor-quiz", async (req) => {
   const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 60);
   return computeSponsorQuiz(db, limit);
+});
+
+// ---- sponsor quiz whitelist config (dashboard settings page) ----
+// The master brand list lives in code (sponsors-config); this exposes it as one
+// row per display name with its on/off state and how many analysed videos
+// actually mention it, so the operator can pick which brands appear in the game.
+type SponsorConfigItem = { name: string; enabled: boolean; videoCount: number };
+
+// Distinct display names from SPONSORS → the canonical keys that share that name
+// (e.g. HelloFresh's two aliases), so a single toggle controls all of them.
+function sponsorNameGroups(): Map<string, string[]> {
+  const groups = new Map<string, string[]>();
+  for (const s of SPONSORS) {
+    const keys = groups.get(s.name) ?? [];
+    keys.push(s.key);
+    groups.set(s.name, keys);
+  }
+  return groups;
+}
+
+app.get("/sponsor-config", async () => {
+  const disabledRows = await db.execute<{ sponsor_key: string }>(sql`
+    SELECT sponsor_key FROM ${sponsorQuizConfig} WHERE enabled = false
+  `);
+  const disabled = new Set(disabledRows.map((r) => r.sponsor_key));
+
+  // How many analysed videos mention each whitelisted brand (matched the same way
+  // the quiz does: the free-text sponsor field run through validateSponsor).
+  const usage = await db.execute<{ sponsor: string; n: number }>(sql`
+    SELECT LOWER(trim(s->>'sponsor')) AS sponsor, count(DISTINCT a.video_id)::int AS n
+    FROM ${analysisLlmVideo} a
+    CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
+    WHERE NULLIF(trim(s->>'sponsor'), '') IS NOT NULL
+      AND COALESCE((s->>'isOwnProduct')::boolean, false) = false
+    GROUP BY 1
+  `);
+  const countByKey = new Map<string, number>();
+  for (const r of usage) {
+    const v = validateSponsor(r.sponsor);
+    if (!v) continue;
+    countByKey.set(v.key, (countByKey.get(v.key) ?? 0) + Number(r.n));
+  }
+
+  const items: SponsorConfigItem[] = [...sponsorNameGroups()].map(([name, keys]) => ({
+    name,
+    // A brand is on unless every one of its keys is explicitly disabled.
+    enabled: !keys.every((k) => disabled.has(k)),
+    videoCount: keys.reduce((sum, k) => sum + (countByKey.get(k) ?? 0), 0),
+  }));
+  items.sort((a, b) => a.name.localeCompare(b.name, "de"));
+  return { sponsors: items };
+});
+
+// Persist the selection. Body: { enabled: string[] } — the display names that
+// should be active. We write an explicit row for every whitelisted key so the
+// state is unambiguous regardless of which brands existed when it was first saved.
+app.post<{ Body: { enabled?: unknown } }>("/sponsor-config", async (req, reply) => {
+  const raw = req.body?.enabled;
+  if (!Array.isArray(raw) || raw.some((x) => typeof x !== "string")) {
+    return reply.code(400).send({ error: "expected { enabled: string[] }" });
+  }
+  const enabledNames = new Set(raw as string[]);
+
+  const rows = SPONSORS.map(
+    (s) => sql`(${s.key}, ${enabledNames.has(s.name)}, now())`,
+  );
+  await db.execute(sql`
+    INSERT INTO ${sponsorQuizConfig} (sponsor_key, enabled, updated_at)
+    VALUES ${sql.join(rows, sql`, `)}
+    ON CONFLICT (sponsor_key) DO UPDATE
+      SET enabled = EXCLUDED.enabled, updated_at = now()
+  `);
+  return { ok: true, enabled: SPONSORS.filter((s) => enabledNames.has(s.name)).length };
+});
+
+app.get<{ Querystring: { limit?: string } }>("/channel-quiz", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 60);
+  return computeChannelQuiz(db, limit);
 });
 
 // Keyword trends ("Google Trends" over transcripts). Each distinct keyword is
@@ -1079,6 +1160,14 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
 app.get<{ Querystring: { limit?: string } }>("/view-duel", async (req) => {
   const limit = Math.min(parseInt(req.query.limit ?? "60", 10) || 60, 120);
   return computeViewDuel(db, limit);
+});
+
+// "Verbindungen" (Connections): puzzles assembled from the curated group pool
+// (connections-groups.ts) — 4 word-groups of 4 to re-sort. No DB/LLM at runtime;
+// never cached (the random draw of groups is the game).
+app.get<{ Querystring: { limit?: string } }>("/connections", async (req) => {
+  const perRank = Math.min(parseInt(req.query.limit ?? "10", 10) || 10, 30);
+  return computeConnections(perRank);
 });
 
 const port = env.API_PORT();
