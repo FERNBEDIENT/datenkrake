@@ -26,10 +26,16 @@ const MIN_REF_VIEWS = 200;
 const MIN_CHANNEL_VIDEOS = 4;
 const MIN_VIDEOS_PER_CHECKPOINT = 3;
 const EXTREME_MIN_REF_VIEWS = 1000;
-const EXTREME_N = 6;
+const EXTREME_N = 5;
 
-// Age checkpoints (hours since publish) at which every curve is sampled.
-const CHECKPOINTS_H = [1, 2, 4, 6, 9, 12, 18, 24, 36, 48, 72, 96, 120, 168, 240, 336, 504, 672];
+// Age checkpoints (hours since publish) at which every curve is sampled. The
+// snapshot series is bucketed hourly for the first 48 h and daily afterwards, so
+// sample at that native resolution: every hour up to 48 h, then every day out to
+// REF_DAYS. Denser checkpoints = smoother curves without inventing data.
+const CHECKPOINTS_H = [
+  ...Array.from({ length: 48 }, (_, i) => i + 1), // 1 h … 48 h, hourly
+  ...Array.from({ length: REF_DAYS - 2 }, (_, i) => (i + 3) * 24), // day 3 … day 28, daily
+];
 
 // Window of the "all videos in one graph" chart: every qualifying video is
 // tracked for at least MIN_TRACK_DAYS, so the first two weeks is the longest
@@ -87,6 +93,7 @@ export type HalfLife =
       };
       checkpointsH: number[];
       curveCheckpointsH: number[];
+      overallCurve: (number | null)[];
       n: number;
       overall: { medianHalfLifeH: number; medianDay1Share: number; medianWeek1Share: number };
       channels: HalfLifeChannel[];
@@ -269,6 +276,16 @@ export async function computeHalfLife(db: ReturnType<typeof createDb>): Promise<
   }
   channels.sort((a, b) => a.medianHalfLifeH - b.medianHalfLifeH);
 
+  // Average launch curve across all qualifying videos: mean share of reference
+  // views at each checkpoint (only counting videos already old enough to have
+  // data there). Drawn as the reference line in both charts.
+  const overallCurve = CHECKPOINTS_H.map((h) => {
+    const shares = videos.filter((v) => h <= v.refAgeH).map((v) => interp(v.points, h) / v.refViews);
+    return shares.length >= MIN_VIDEOS_PER_CHECKPOINT
+      ? shares.reduce((a, b) => a + b, 0) / shares.length
+      : null;
+  });
+
   const strip = ({ videoId, title, channelId, channelTitle, halfLifeH, day1Share, refViews, refAgeDays }: (typeof videos)[number]): HalfLifeVideo =>
     ({ videoId, title, channelId, channelTitle, halfLifeH, day1Share, refViews, refAgeDays });
   const extremes = videos.filter((v) => v.refViews >= EXTREME_MIN_REF_VIEWS);
@@ -308,6 +325,7 @@ export async function computeHalfLife(db: ReturnType<typeof createDb>): Promise<
     },
     checkpointsH: CHECKPOINTS_H,
     curveCheckpointsH,
+    overallCurve,
     n: videos.length,
     overall: {
       medianHalfLifeH: median(videos.map((v) => v.halfLifeH)),

@@ -199,9 +199,10 @@ app.post<{ Body: { enabled?: unknown } }>("/sponsor-config", async (req, reply) 
   return { ok: true, enabled: SPONSORS.filter((s) => enabledNames.has(s.name)).length };
 });
 
-app.get<{ Querystring: { limit?: string } }>("/channel-quiz", async (req) => {
+app.get<{ Querystring: { limit?: string; difficult?: string } }>("/channel-quiz", async (req) => {
   const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 60);
-  return computeChannelQuiz(db, limit);
+  const difficult = req.query.difficult === "1" || req.query.difficult === "true";
+  return computeChannelQuiz(db, limit, difficult);
 });
 
 // Keyword trends ("Google Trends" over transcripts). Each distinct keyword is

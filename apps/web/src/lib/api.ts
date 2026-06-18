@@ -646,6 +646,7 @@ export type HalfLifeResp =
       };
       checkpointsH: number[];
       curveCheckpointsH: number[];
+      overallCurve: (number | null)[];
       n: number;
       overall: { medianHalfLifeH: number; medianDay1Share: number; medianWeek1Share: number };
       channels: HalfLifeChannel[];
@@ -1091,7 +1092,8 @@ export const api = {
   sponsorInsights: () => get<SponsorInsightsResp>("/sponsor-insights"),
   sponsorQuiz: (limit = 20) => get<SponsorQuizResp>(`/sponsor-quiz?limit=${limit}`),
   sponsorConfig: () => get<SponsorConfigResp>("/sponsor-config"),
-  channelQuiz: (limit = 20) => get<ChannelQuizResp>(`/channel-quiz?limit=${limit}`),
+  channelQuiz: (limit = 20, difficult = false) =>
+    get<ChannelQuizResp>(`/channel-quiz?limit=${limit}${difficult ? "&difficult=1" : ""}`),
   politics: (channel?: string) =>
     get<PoliticsResp>(`/politics${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
   search: (q: string, scope: SearchScope = "all", limit = 200) =>

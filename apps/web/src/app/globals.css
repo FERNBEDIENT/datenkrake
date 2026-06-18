@@ -1251,6 +1251,11 @@ button.k-foot-item {
 .k-card-cta { color: var(--primary-color); font-size: 14px; font-weight: 500; }
 .k-card-note { color: var(--secondary-text-color); font-size: 14px; margin: 0 0 16px; line-height: 1.6; max-width: 900px; }
 
+/* half-life charts: readout under a chart that fills with the hovered line */
+.k-hl-hoverbar { min-height: 22px; margin-top: 8px; font-size: 13px; line-height: 1.5; }
+.k-hl-hover { color: var(--primary-text-color); text-decoration: none; }
+.k-hl-hover:hover { text-decoration: underline; }
+
 .k-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 
 /* horizontal bars */
@@ -2429,6 +2434,21 @@ button.k-foot-item {
   transition: filter 0.12s;
 }
 .k-quiz-btn:hover { filter: brightness(1.12); }
+
+/* Difficulty segmented control (Normal / Schwer). Plain bordered toggle. */
+.k-quiz-mode { display: inline-flex; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.k-quiz-mode-btn {
+  background: transparent;
+  color: var(--secondary-text-color);
+  border: none;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.k-quiz-mode-btn + .k-quiz-mode-btn { border-left: 1px solid var(--line); }
+.k-quiz-mode-btn.active { background: var(--primary-color); color: #fff; }
+.k-quiz-mode-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* Variante-Quiz: keep the whole game inside the kiosk viewport so the touch
    player never has to scroll — even when a video tested many thumbnails. The

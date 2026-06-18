@@ -37,6 +37,7 @@ function shuffle<T>(xs: T[]): T[] {
 export async function computeChannelQuiz(
   db: ReturnType<typeof createDb>,
   limit: number = 20,
+  difficult: boolean = false,
 ): Promise<ChannelQuizResponse> {
   // The decoy pool: every tracked channel that has a name. Need at least
   // OPTIONS_PER_ROUND channels for a round to have enough distinct options.
@@ -50,6 +51,20 @@ export async function computeChannelQuiz(
   if (channelRows.length < OPTIONS_PER_ROUND) {
     return { rounds: [] };
   }
+
+  // Difficult mode drops the easy tell: thumbnails with exactly one prominent
+  // face. We keep only videos whose analysed thumbnail shows no face or several
+  // faces, forcing the player to read framing/colour/typography instead of just
+  // recognising a creator's mug. Requires the thumbnail to have been face-analysed.
+  const difficultFilter = difficult
+    ? sql`
+      AND EXISTS (
+        SELECT 1 FROM thumbnail_features tf
+        WHERE tf.video_id = v.id
+          AND (tf.data->>'faces') IS NOT NULL
+          AND ((tf.data->>'faces')::int = 0 OR (tf.data->>'faces')::int >= 2)
+      )`
+    : sql``;
 
   // Random regular uploads (no Shorts — their thumbnails are vertical and would
   // sit oddly in the 16:9 card) that have at least one stored thumbnail. We pull
@@ -74,6 +89,7 @@ export async function computeChannelQuiz(
     WHERE NULLIF(trim(c.title), '') IS NOT NULL
       AND COALESCE(v.is_short, false) = false
       AND EXISTS (SELECT 1 FROM thumbnails t WHERE t.video_id = v.id)
+      ${difficultFilter}
     ORDER BY random()
     LIMIT ${limit * 4}
   `);

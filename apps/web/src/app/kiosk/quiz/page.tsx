@@ -25,20 +25,28 @@ export default async function KioskQuizPage({
 
   // Fetch only what the active game needs; all degrade gracefully to their
   // empty states when the API has nothing yet.
-  const [guessResp, duelResp, sponsorResp, channelResp, connResp] = await Promise.all([
-    tab === "varianten" ? safe(api.guessVariants()) : Promise.resolve(null),
-    tab === "aufrufe" ? safe(api.viewDuel()) : Promise.resolve(null),
-    tab === "sponsoren" ? safe(api.sponsorQuiz()) : Promise.resolve(null),
-    tab === "kanal" ? safe(api.channelQuiz()) : Promise.resolve(null),
-    tab === "verbindungen" ? safe(api.connections()) : Promise.resolve(null),
-  ]);
+  const [guessResp, duelResp, sponsorResp, channelResp, channelHardResp, connResp] =
+    await Promise.all([
+      tab === "varianten" ? safe(api.guessVariants()) : Promise.resolve(null),
+      tab === "aufrufe" ? safe(api.viewDuel()) : Promise.resolve(null),
+      tab === "sponsoren" ? safe(api.sponsorQuiz()) : Promise.resolve(null),
+      tab === "kanal" ? safe(api.channelQuiz()) : Promise.resolve(null),
+      // Difficult pool: thumbnails with no face or several faces (no single-face tell).
+      tab === "kanal" ? safe(api.channelQuiz(20, true)) : Promise.resolve(null),
+      tab === "verbindungen" ? safe(api.connections()) : Promise.resolve(null),
+    ]);
 
   return (
     <div className="k-page">
       {tab === "varianten" && <VariantGuess rounds={guessResp?.rounds ?? []} />}
       {tab === "aufrufe" && <ViewDuel videos={duelResp?.videos ?? []} />}
       {tab === "sponsoren" && <SponsorQuiz rounds={sponsorResp?.rounds ?? []} />}
-      {tab === "kanal" && <ChannelQuiz rounds={channelResp?.rounds ?? []} />}
+      {tab === "kanal" && (
+        <ChannelQuiz
+          rounds={channelResp?.rounds ?? []}
+          hardRounds={channelHardResp?.rounds ?? []}
+        />
+      )}
       {tab === "verbindungen" && <Connections puzzles={connResp?.puzzles ?? []} />}
     </div>
   );

@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import { channelColor } from "@/components/PublishingPerChannel";
@@ -7,6 +10,8 @@ import type { HalfLifeCurve, HalfLifeOk, HalfLifeVideo } from "@/lib/api";
 // green = evergreen / carried for weeks. Everything else stays a faint backdrop.
 const STROHFEUER = "#d98a5b";
 const DAUERBRENNER = "#6fae8e";
+// Reference line: the average curve across all tracked videos.
+const AVERAGE = "#e3e7ea";
 
 // "Halbwertszeit" panel: per-channel view-decay fingerprints derived from the
 // 5-minute view-counter snapshots. Pure server-rendered SVG like the rest of
@@ -21,6 +26,55 @@ function fmtHl(h: number): string {
 
 const pct = (f: number) => `${Math.round(f * 100)}%`;
 
+// A single decay line that highlights itself on hover/tap. A fat transparent
+// twin underneath makes the thin visible line easy to grab. When some other line
+// is hovered (`dimmed`) this one fades back so the active one stands out.
+function HoverLine({
+  points,
+  color,
+  width,
+  baseOpacity,
+  dash,
+  active,
+  dimmed,
+  title,
+  onHover,
+}: {
+  points: string;
+  color: string;
+  width: number;
+  baseOpacity: number;
+  dash?: string;
+  active: boolean;
+  dimmed: boolean;
+  title: string;
+  onHover: (on: boolean) => void;
+}) {
+  if (!points) return null;
+  return (
+    <g
+      style={{ cursor: "pointer" }}
+      onMouseEnter={() => onHover(true)}
+      onMouseLeave={() => onHover(false)}
+      onPointerDown={() => onHover(true)}
+    >
+      <polyline points={points} fill="none" stroke="transparent" strokeWidth={11} strokeLinejoin="round" />
+      <polyline
+        points={points}
+        fill="none"
+        stroke={color}
+        strokeWidth={active ? width + 1.4 : width}
+        strokeOpacity={active ? 1 : dimmed ? 0.12 : baseOpacity}
+        strokeDasharray={dash}
+        strokeLinejoin="round"
+      />
+      <title>{title}</title>
+    </g>
+  );
+}
+
+const AVG_ID = "__avg__";
+
 /** One graph for every tracked video: its share of the 28-day views (y) over age
  *  (x, log scale) through the first two weeks. Every video is a faint line; the
  *  Strohfeuer (fastest half-life) and Dauerbrenner (slowest) bundles are lifted
@@ -29,9 +83,11 @@ const pct = (f: number) => `${Math.round(f * 100)}%`;
 function AllVideosChart({
   curves,
   checkpointsH,
+  average,
 }: {
   curves: HalfLifeCurve[];
   checkpointsH: number[];
+  average: (number | null)[];
 }) {
   const W = 760;
   const H = 360;
@@ -42,15 +98,11 @@ function AllVideosChart({
   const plotW = W - left - right;
   const plotH = H - top - bottom;
   const lastH = checkpointsH[checkpointsH.length - 1] ?? 336;
-  const xMaxLog = Math.log10(Math.max(2, lastH));
-  const xOf = (h: number) => left + (Math.log10(Math.max(1, h)) / xMaxLog) * plotW;
+  const xOf = (h: number) => left + (Math.min(Math.max(0, h), lastH) / lastH) * plotW;
   const yOf = (f: number) => top + (1 - Math.min(1, f)) * plotH;
 
   const xTicks: Array<{ h: number; label: string }> = [
-    { h: 1, label: "1 Std." },
-    { h: 3, label: "3" },
-    { h: 6, label: "6" },
-    { h: 12, label: "12" },
+    { h: 0, label: "0" },
     { h: 24, label: "1 Tag" },
     { h: 48, label: "2" },
     { h: 96, label: "4" },
@@ -66,79 +118,165 @@ function AllVideosChart({
       .map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.v).toFixed(1)}`)
       .join(" ");
 
-  const background = curves.filter((c) => c.kind == null);
   const slow = curves.filter((c) => c.kind === "slow");
   const fast = curves.filter((c) => c.kind === "fast");
 
+  const avgPts = average
+    .map((v, k) => ({ h: checkpointsH[k], v }))
+    .filter((p): p is { h: number; v: number } => p.h != null && p.v != null)
+    .map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.v).toFixed(1)}`)
+    .join(" ");
+
+  const [hover, setHover] = useState<string | null>(null);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  const hovered = hover && hover !== AVG_ID ? curves.find((c) => c.videoId === hover) ?? null : null;
+  const line = (c: HalfLifeCurve, color: string) => (
+    <HoverLine
+      key={c.videoId}
+      points={pointsOf(c)}
+      color={color}
+      width={1.8}
+      baseOpacity={0.9}
+      active={hover === c.videoId}
+      dimmed={hover != null && hover !== c.videoId}
+      title={`${c.title ?? c.videoId} · ${c.channelTitle ?? "—"} · Halbwertszeit ${fmtHl(c.halfLifeH)}`}
+      onHover={(on) => setHover(on ? c.videoId : null)}
+    />
+  );
+
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}>
-      {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-        <g key={f}>
-          <line
-            x1={left}
-            y1={yOf(f)}
-            x2={W - right}
-            y2={yOf(f)}
-            stroke={f === 0.5 ? "var(--accent)" : "var(--line)"}
-            strokeWidth={f === 0.5 ? 1 : 0.5}
-            strokeDasharray={f === 0.5 ? "5 4" : undefined}
-            strokeOpacity={f === 0.5 ? 0.8 : 1}
-          />
-          <text x={left - 6} y={yOf(f) + 3} fontSize="9" fill="var(--fg-dim)" textAnchor="end">
-            {Math.round(f * 100)}%
-          </text>
-        </g>
-      ))}
-      <text x={W - right} y={yOf(0.5) - 5} fontSize="9" fill="var(--accent)" textAnchor="end">
-        50 % — Halbwertszeit
-      </text>
-      {xTicks.map((t) => (
-        <g key={t.h}>
-          <line x1={xOf(t.h)} y1={top} x2={xOf(t.h)} y2={H - bottom} stroke="var(--line)" strokeWidth={0.5} />
-          <text x={xOf(t.h)} y={H - bottom + 14} fontSize="9" fill="var(--fg-dim)" textAnchor="middle">
-            {t.label}
-          </text>
-        </g>
-      ))}
-      {/* faint backdrop: every other tracked video */}
-      {background.map((c) => {
-        const pts = pointsOf(c);
-        return pts ? (
-          <polyline key={c.videoId} points={pts} fill="none" stroke="var(--fg-dim)" strokeWidth={0.7} strokeOpacity={0.1} strokeLinejoin="round" />
-        ) : null;
-      })}
-      {/* Dauerbrenner — drawn under the Strohfeuer so the steep lines stay readable */}
-      {slow.map((c) => {
-        const pts = pointsOf(c);
-        return pts ? (
-          <polyline key={c.videoId} points={pts} fill="none" stroke={DAUERBRENNER} strokeWidth={1.8} strokeOpacity={0.9} strokeLinejoin="round">
-            <title>{`${c.title ?? c.videoId} · ${c.channelTitle ?? "—"} · Halbwertszeit ${fmtHl(c.halfLifeH)}`}</title>
-          </polyline>
-        ) : null;
-      })}
-      {fast.map((c) => {
-        const pts = pointsOf(c);
-        return pts ? (
-          <polyline key={c.videoId} points={pts} fill="none" stroke={STROHFEUER} strokeWidth={1.8} strokeOpacity={0.9} strokeLinejoin="round">
-            <title>{`${c.title ?? c.videoId} · ${c.channelTitle ?? "—"} · Halbwertszeit ${fmtHl(c.halfLifeH)}`}</title>
-          </polyline>
-        ) : null;
-      })}
-    </svg>
+    <>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}
+        onPointerMove={(e) => setPos({ x: e.clientX, y: e.clientY })}
+        onPointerLeave={() => setPos(null)}
+      >
+        {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+          <g key={f}>
+            <line
+              x1={left}
+              y1={yOf(f)}
+              x2={W - right}
+              y2={yOf(f)}
+              stroke={f === 0.5 ? "var(--accent)" : "var(--line)"}
+              strokeWidth={f === 0.5 ? 1 : 0.5}
+              strokeDasharray={f === 0.5 ? "5 4" : undefined}
+              strokeOpacity={f === 0.5 ? 0.8 : 1}
+            />
+            <text x={left - 6} y={yOf(f) + 3} fontSize="9" fill="var(--fg-dim)" textAnchor="end">
+              {Math.round(f * 100)}%
+            </text>
+          </g>
+        ))}
+        <text x={W - right} y={yOf(0.5) - 5} fontSize="9" fill="var(--accent)" textAnchor="end">
+          50 % — Halbwertszeit
+        </text>
+        {xTicks.map((t) => (
+          <g key={t.h}>
+            <line x1={xOf(t.h)} y1={top} x2={xOf(t.h)} y2={H - bottom} stroke="var(--line)" strokeWidth={0.5} />
+            <text x={xOf(t.h)} y={H - bottom + 14} fontSize="9" fill="var(--fg-dim)" textAnchor="middle">
+              {t.label}
+            </text>
+          </g>
+        ))}
+        {/* Dauerbrenner — drawn under the Strohfeuer so the steep lines stay readable */}
+        {slow.map((c) => line(c, DAUERBRENNER))}
+        {fast.map((c) => line(c, STROHFEUER))}
+        {/* average across all videos — drawn on top as the reference line */}
+        <HoverLine
+          points={avgPts}
+          color={AVERAGE}
+          width={2.6}
+          baseOpacity={0.95}
+          dash="6 4"
+          active={hover === AVG_ID}
+          dimmed={hover != null && hover !== AVG_ID}
+          title="Durchschnitt aller Videos"
+          onHover={(on) => setHover(on ? AVG_ID : null)}
+        />
+      </svg>
+      <HoverInfo>
+        {hovered ? (
+          <Link href={`/kiosk/v/${hovered.videoId}`} className="k-hl-hover">
+            <span style={{ color: hovered.kind === "fast" ? STROHFEUER : DAUERBRENNER }}>●</span>{" "}
+            {hovered.title ?? hovered.videoId}
+            <span style={{ color: "var(--fg-dim)" }}>
+              {" "}· {hovered.channelTitle ?? "—"} · Halbwertszeit {fmtHl(hovered.halfLifeH)} ·{" "}
+              {fmtShort(hovered.refViews)} Aufrufe
+            </span>
+          </Link>
+        ) : hover === AVG_ID ? (
+          <span>
+            <span style={{ color: AVERAGE }}>●</span> Durchschnitt aller Videos
+          </span>
+        ) : null}
+      </HoverInfo>
+      {hovered && pos ? <FloatingThumb videoId={hovered.videoId} x={pos.x} y={pos.y} /> : null}
+    </>
   );
 }
 
-function AllVideosLegend({ background }: { background: number }) {
+// Fixed-height readout under a chart so hovering a line shows its details without
+// shifting the layout. Shows a hint while nothing is hovered.
+function HoverInfo({ children }: { children: ReactNode }) {
+  return (
+    <div className="k-hl-hoverbar">
+      {children ?? <span style={{ color: "var(--fg-dim)" }}>Linie überfahren oder antippen für Details</span>}
+    </div>
+  );
+}
+
+// Video thumbnail that floats next to the cursor while a line is hovered. Built
+// straight from the video id (YouTube's mqdefault is a clean 16:9 frame); flips
+// to the other side of the cursor near the viewport edges so it stays on screen.
+function FloatingThumb({ videoId, x, y }: { videoId: string; x: number; y: number }) {
+  const w = 240;
+  const h = 135;
+  const pad = 18;
+  const vw = typeof window === "undefined" ? 1920 : window.innerWidth;
+  const vh = typeof window === "undefined" ? 1080 : window.innerHeight;
+  const left = x + pad + w > vw ? x - pad - w : x + pad;
+  const top = y + pad + h > vh ? y - pad - h : y + pad;
+  return (
+    <div
+      style={{
+        position: "fixed",
+        left,
+        top,
+        width: w,
+        pointerEvents: "none",
+        zIndex: 60,
+        border: "1px solid var(--line)",
+        borderRadius: 4,
+        overflow: "hidden",
+        background: "var(--bg-alt)",
+        boxShadow: "0 6px 20px rgba(0,0,0,0.55)",
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`}
+        alt=""
+        width={w}
+        height={h}
+        style={{ display: "block", width: "100%", height: "auto" }}
+      />
+    </div>
+  );
+}
+
+function AllVideosLegend() {
   const items: Array<{ color: string; label: string }> = [
     { color: STROHFEUER, label: "Strohfeuer — am schnellsten verglüht" },
     { color: DAUERBRENNER, label: "Dauerbrenner — am längsten getragen" },
-    { color: "var(--fg-dim)", label: `übrige Videos (${fmtNum(background)})` },
+    { color: AVERAGE, label: "Durchschnitt aller Videos" },
   ];
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 12 }}>
       {items.map((s, i) => (
         <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13 }}>
-          <span style={{ width: 14, height: 3, background: s.color, display: "inline-block", borderRadius: 2, opacity: i === 2 ? 0.4 : 1 }} />
+          <span style={{ width: 14, height: 3, background: s.color, display: "inline-block", borderRadius: 2 }} />
           <span>{s.label}</span>
         </span>
       ))}
@@ -153,9 +291,11 @@ type Series = { label: string; color: string; halfLifeH: number };
 function DecayChart({
   channels,
   checkpointsH,
+  average,
 }: {
   channels: HalfLifeOk["channels"];
   checkpointsH: number[];
+  average: (number | null)[];
 }) {
   const W = 760;
   const H = 340;
@@ -182,64 +322,99 @@ function DecayChart({
     { h: 672, label: "28 Tage" },
   ];
 
+  const ptsOf = (curve: (number | null)[]) =>
+    checkpointsH
+      .map((h, k) => ({ h, v: curve[k] }))
+      .filter((p): p is { h: number; v: number } => p.v != null)
+      .map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.v).toFixed(1)}`)
+      .join(" ");
+
+  const [hover, setHover] = useState<string | null>(null);
+  const hovered = hover && hover !== AVG_ID ? channels.find((c) => c.channelId === hover) ?? null : null;
+  const hoveredColor = hovered ? channelColor(channels.indexOf(hovered), channels.length) : AVERAGE;
+
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}>
-      {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-        <g key={f}>
-          <line
-            x1={left}
-            y1={yOf(f)}
-            x2={W - right}
-            y2={yOf(f)}
-            stroke={f === 0.5 ? "var(--accent)" : "var(--line)"}
-            strokeWidth={f === 0.5 ? 1 : 0.5}
-            strokeDasharray={f === 0.5 ? "5 4" : undefined}
-            strokeOpacity={f === 0.5 ? 0.8 : 1}
-          />
-          <text x={left - 6} y={yOf(f) + 3} fontSize="9" fill="var(--fg-dim)" textAnchor="end">
-            {Math.round(f * 100)}%
-          </text>
-        </g>
-      ))}
-      <text x={W - right} y={yOf(0.5) - 5} fontSize="9" fill="var(--accent)" textAnchor="end">
-        50 % — Halbwertszeit
-      </text>
-      {xTicks.map((t) => (
-        <g key={t.h}>
-          <line x1={xOf(t.h)} y1={top} x2={xOf(t.h)} y2={H - bottom} stroke="var(--line)" strokeWidth={0.5} />
-          <text x={xOf(t.h)} y={H - bottom + 14} fontSize="9" fill="var(--fg-dim)" textAnchor="middle">
-            {t.label}
-          </text>
-        </g>
-      ))}
-      {channels.map((c, i) => {
-        const pts = checkpointsH
-          .map((h, k) => ({ h, v: c.curve[k] }))
-          .filter((p): p is { h: number; v: number } => p.v != null)
-          .map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.v).toFixed(1)}`)
-          .join(" ");
-        if (!pts) return null;
-        return (
-          <polyline
+    <>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}>
+        {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+          <g key={f}>
+            <line
+              x1={left}
+              y1={yOf(f)}
+              x2={W - right}
+              y2={yOf(f)}
+              stroke={f === 0.5 ? "var(--accent)" : "var(--line)"}
+              strokeWidth={f === 0.5 ? 1 : 0.5}
+              strokeDasharray={f === 0.5 ? "5 4" : undefined}
+              strokeOpacity={f === 0.5 ? 0.8 : 1}
+            />
+            <text x={left - 6} y={yOf(f) + 3} fontSize="9" fill="var(--fg-dim)" textAnchor="end">
+              {Math.round(f * 100)}%
+            </text>
+          </g>
+        ))}
+        <text x={W - right} y={yOf(0.5) - 5} fontSize="9" fill="var(--accent)" textAnchor="end">
+          50 % — Halbwertszeit
+        </text>
+        {xTicks.map((t) => (
+          <g key={t.h}>
+            <line x1={xOf(t.h)} y1={top} x2={xOf(t.h)} y2={H - bottom} stroke="var(--line)" strokeWidth={0.5} />
+            <text x={xOf(t.h)} y={H - bottom + 14} fontSize="9" fill="var(--fg-dim)" textAnchor="middle">
+              {t.label}
+            </text>
+          </g>
+        ))}
+        {channels.map((c, i) => (
+          <HoverLine
             key={c.channelId}
-            points={pts}
-            fill="none"
-            stroke={channelColor(i, channels.length)}
-            strokeWidth={1.5}
-            strokeOpacity={0.85}
-            strokeLinejoin="round"
-          >
-            <title>{`${c.title ?? c.channelId} · Halbwertszeit ${fmtHl(c.medianHalfLifeH)} · ${c.n} Videos`}</title>
-          </polyline>
-        );
-      })}
-    </svg>
+            points={ptsOf(c.curve)}
+            color={channelColor(i, channels.length)}
+            width={1.5}
+            baseOpacity={0.85}
+            active={hover === c.channelId}
+            dimmed={hover != null && hover !== c.channelId}
+            title={`${c.title ?? c.channelId} · Halbwertszeit ${fmtHl(c.medianHalfLifeH)} · ${c.n} Videos`}
+            onHover={(on) => setHover(on ? c.channelId : null)}
+          />
+        ))}
+        <HoverLine
+          points={ptsOf(average)}
+          color={AVERAGE}
+          width={2.6}
+          baseOpacity={0.95}
+          dash="6 4"
+          active={hover === AVG_ID}
+          dimmed={hover != null && hover !== AVG_ID}
+          title="Durchschnitt aller Videos"
+          onHover={(on) => setHover(on ? AVG_ID : null)}
+        />
+      </svg>
+      <HoverInfo>
+        {hovered ? (
+          <Link href={`/kiosk/c/${hovered.channelId}`} className="k-hl-hover">
+            <span style={{ color: hoveredColor }}>●</span> {hovered.title ?? hovered.channelId}
+            <span style={{ color: "var(--fg-dim)" }}>
+              {" "}· Halbwertszeit {fmtHl(hovered.medianHalfLifeH)} · {hovered.n} Videos
+            </span>
+          </Link>
+        ) : hover === AVG_ID ? (
+          <span>
+            <span style={{ color: AVERAGE }}>●</span> Durchschnitt aller Videos
+          </span>
+        ) : null}
+      </HoverInfo>
+    </>
   );
 }
 
-function ChartLegend({ series }: { series: Series[] }) {
+function ChartLegend({ series, average }: { series: Series[]; average: number }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 12 }}>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13 }}>
+        <span style={{ width: 14, height: 3, background: AVERAGE, display: "inline-block", borderRadius: 2 }} />
+        <span>Durchschnitt aller Videos</span>
+        <span style={{ color: "var(--fg-dim)" }}>{fmtHl(average)}</span>
+      </span>
       {series.map((s, i) => (
         <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13 }}>
           <span style={{ width: 14, height: 3, background: s.color, display: "inline-block", borderRadius: 2 }} />
@@ -316,16 +491,21 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
 
       {data.curves.length > 0 && (
         <section className="k-card">
-          <div className="k-card-h"><span>Alle Videos in den ersten zwei Wochen</span></div>
+          <div className="k-card-h"><span>Strohfeuer und Dauerbrenner in den ersten zwei Wochen</span></div>
           <p className="k-card-note">
             Jede Linie ist ein einzelnes Video: Anteil seiner {data.params.refDays}-Tage-Aufrufe (y) über das
-            Alter (x, logarithmisch), normalisiert — so liegen winzige und riesige Videos in derselben Kurve.
-            Wo eine Linie die gestrichelte 50%-Marke kreuzt, ist ihre Halbwertszeit erreicht. Orange = die
-            steilsten <strong>Strohfeuer</strong> (kreuzen schon nach Stunden), grün = die flachsten{" "}
-            <strong>Dauerbrenner</strong>, die nach zwei Wochen noch klettern.
+            Alter (x, linear), normalisiert — so liegen winzige und riesige Videos in derselben Kurve. Wo eine
+            Linie die gestrichelte 50%-Marke kreuzt, ist ihre Halbwertszeit erreicht. Gezeigt sind nur die
+            Extreme: orange die fünf steilsten <strong>Strohfeuer</strong> (kreuzen schon nach Stunden), grün
+            die fünf flachsten <strong>Dauerbrenner</strong>, die nach zwei Wochen noch klettern. Die weiße
+            gestrichelte Linie ist der Durchschnitt aller Videos.
           </p>
-          <AllVideosChart curves={data.curves} checkpointsH={data.curveCheckpointsH} />
-          <AllVideosLegend background={data.curves.filter((c) => c.kind == null).length} />
+          <AllVideosChart
+            curves={data.curves}
+            checkpointsH={data.curveCheckpointsH}
+            average={data.overallCurve.slice(0, data.curveCheckpointsH.length)}
+          />
+          <AllVideosLegend />
         </section>
       )}
 
@@ -336,10 +516,10 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
             Jede Linie ist die typische (Median-)Kurve eines Kanals: Anteil der {data.params.refDays}-Tage-Aufrufe
             über das Videoalter, Zeitachse logarithmisch. Wo eine Linie die gestrichelte 50%-Marke kreuzt, liegt
             die Halbwertszeit. Steile Kurven = Strohfeuer, flache = Dauerbrenner, die noch Wochen später gefunden
-            werden.
+            werden. Die weiße gestrichelte Linie ist der Durchschnitt aller Videos.
           </p>
-          <DecayChart channels={channels} checkpointsH={data.checkpointsH} />
-          <ChartLegend series={legend} />
+          <DecayChart channels={channels} checkpointsH={data.checkpointsH} average={data.overallCurve} />
+          <ChartLegend series={legend} average={data.overall.medianHalfLifeH} />
         </section>
       )}
 
