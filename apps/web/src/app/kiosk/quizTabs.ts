@@ -2,8 +2,13 @@
 // server page (which renders the active game) and the client tab bar in the top
 // app bar. Icons are MDI paths, the same set Home Assistant uses.
 
-export type QuizTab = { key: string; label: string; icon: string };
+export type QuizTab = { key: string; label: string; icon: string; blurb?: string };
 
+// "Mehr Spiele" tab key — a top-bar entry that opens a list of the games in
+// MORE_GAMES instead of rendering a game itself.
+export const MORE_TAB_KEY = "mehr";
+
+// Tabs rendered directly in the top app bar.
 export const QUIZ_TABS: QuizTab[] = [
   {
     key: "varianten",
@@ -18,10 +23,11 @@ export const QUIZ_TABS: QuizTab[] = [
     icon: "M9,3L5,7H8V14H10V7H13L9,3M16,17V10H14V17H11L15,21L19,17H16Z",
   },
   {
-    key: "sponsoren",
-    label: "Sponsor-Spiegel",
-    // mdiCash
-    icon: "M5,6H23V18H5V6M14,9A3,3 0 0,1 17,12A3,3 0 0,1 14,15A3,3 0 0,1 11,12A3,3 0 0,1 14,9M9,8A2,2 0 0,1 7,10V14A2,2 0 0,1 9,16H19A2,2 0 0,1 21,14V10A2,2 0 0,1 19,8H9M1,10H3V20H19V22H1V10Z",
+    key: "boerse",
+    label: "Video-Börse",
+    blurb: "Kaufen oder verkaufen? Wird das Video zum Dauerbrenner?",
+    // mdiTrendingUp
+    icon: "M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z",
   },
   {
     key: "kanal",
@@ -35,12 +41,59 @@ export const QUIZ_TABS: QuizTab[] = [
     // mdiViewGrid
     icon: "M3,11H11V3H3M3,21H11V13H3M13,21H21V13H13M13,3V11H21V3",
   },
+  {
+    key: MORE_TAB_KEY,
+    label: "Mehr Spiele",
+    // mdiDotsHorizontalCircleOutline
+    icon: "M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,22 2,17.53 2,12C2,6.47 6.47,2 12,2M12,4C7.58,4 4,7.58 4,12C4,16.42 7.58,20 12,20C16.42,20 20,16.42 20,12C20,7.58 16.42,4 12,4M7,10.5A1.5,1.5 0 0,1 8.5,12A1.5,1.5 0 0,1 7,13.5A1.5,1.5 0 0,1 5.5,12A1.5,1.5 0 0,1 7,10.5M12,10.5A1.5,1.5 0 0,1 13.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,12A1.5,1.5 0 0,1 12,10.5M17,10.5A1.5,1.5 0 0,1 18.5,12A1.5,1.5 0 0,1 17,13.5A1.5,1.5 0 0,1 15.5,12A1.5,1.5 0 0,1 17,10.5Z",
+  },
 ];
+
+// Games tucked behind the "Mehr Spiele" tab and listed on that view. They still
+// render via ?tab=<key>; they're just not given their own top-bar entry.
+export const MORE_GAMES: QuizTab[] = [
+  {
+    key: "sponsoren",
+    label: "Sponsor-Spiegel",
+    blurb: "Welche Marke war der Sponsor dieses Videos?",
+    // mdiCash
+    icon: "M5,6H23V18H5V6M14,9A3,3 0 0,1 17,12A3,3 0 0,1 14,15A3,3 0 0,1 11,12A3,3 0 0,1 14,9M9,8A2,2 0 0,1 7,10V14A2,2 0 0,1 9,16H19A2,2 0 0,1 21,14V10A2,2 0 0,1 19,8H9M1,10H3V20H19V22H1V10Z",
+  },
+  {
+    key: "preise",
+    label: "Preis-Alarm",
+    blurb: "Schätze den Preis des Smart-Home-Produkts.",
+    // mdiTagText
+    icon: "M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M21.41,11.58L12.41,2.58C12.04,2.21 11.53,2 11,2H4C2.89,2 2,2.89 2,4V11C2,11.53 2.21,12.04 2.59,12.42L11.59,21.42C11.96,21.79 12.47,22 13,22C13.53,22 14.04,21.79 14.41,21.41L21.41,14.41C21.79,14.04 22,13.53 22,13C22,12.47 21.79,11.96 21.41,11.58M13,20L4,11V4H11L20,13M7.88,8.62L9.29,7.21L11.5,9.41V6.5H13.5V9.41L15.71,7.21L17.12,8.62L14.91,10.83H17.5V12.83H14.91L17.12,15.04L15.71,16.45L13,13.74V11.5",
+  },
+  {
+    key: "kommentare",
+    label: "Top-Kommentar",
+    blurb: "Welcher Kommentar hat die meisten Likes gesammelt?",
+    // mdiCommentMultiple
+    icon: "M12,23A1,1 0 0,1 11,22V19H7A2,2 0 0,1 5,17V7A2,2 0 0,1 7,5H21A2,2 0 0,1 23,7V17A2,2 0 0,1 21,19H16.9L13.2,22.71C13,22.89 12.76,23 12.5,23H12M3,15H1V3A2,2 0 0,1 3,1H19V3H3V15Z",
+  },
+  {
+    key: "friedhof",
+    label: "Hype-Friedhof",
+    blurb: "Gibt's das schon — oder ist es längst eingestellt?",
+    // mdiGhost
+    icon: "M12,2A9,9 0 0,0 3,11V22L6,19L9,22L12,19L15,22L18,19L21,22V11A9,9 0 0,0 12,2M9,9.75A1.25,1.25 0 0,1 10.25,11A1.25,1.25 0 0,1 9,12.25A1.25,1.25 0 0,1 7.75,11A1.25,1.25 0 0,1 9,9.75M15,9.75A1.25,1.25 0 0,1 16.25,11A1.25,1.25 0 0,1 15,12.25A1.25,1.25 0 0,1 13.75,11A1.25,1.25 0 0,1 15,9.75Z",
+  },
+];
+
+const ALL_TABS: QuizTab[] = [...QUIZ_TABS, ...MORE_GAMES];
 
 export const DEFAULT_QUIZ_TAB = QUIZ_TABS[0]!.key;
 
 export function resolveQuizTab(key?: string | null): string {
-  return QUIZ_TABS.some((t) => t.key === key) ? key! : DEFAULT_QUIZ_TAB;
+  return ALL_TABS.some((t) => t.key === key) ? key! : DEFAULT_QUIZ_TAB;
+}
+
+// True when the active tab is one of the games behind "Mehr Spiele", so the top
+// bar can keep that entry highlighted while a moved game is open.
+export function isMoreGame(key: string): boolean {
+  return MORE_GAMES.some((t) => t.key === key);
 }
 
 // First tab keeps the clean /kiosk/quiz URL; the rest carry ?tab=.

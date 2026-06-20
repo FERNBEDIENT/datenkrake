@@ -97,19 +97,40 @@ function AllVideosChart({
   const bottom = 28;
   const plotW = W - left - right;
   const plotH = H - top - bottom;
+  const [scale, setScale] = useState<"lin" | "log">("lin");
+  const [topN, setTopN] = useState<number>(5);
+
   const lastH = checkpointsH[checkpointsH.length - 1] ?? 336;
-  const xOf = (h: number) => left + (Math.min(Math.max(0, h), lastH) / lastH) * plotW;
+  const xMaxLog = Math.log10(Math.max(2, lastH));
+  const xOf =
+    scale === "log"
+      ? (h: number) => left + (Math.log10(Math.max(1, h)) / xMaxLog) * plotW
+      : (h: number) => left + (Math.min(Math.max(0, h), lastH) / lastH) * plotW;
   const yOf = (f: number) => top + (1 - Math.min(1, f)) * plotH;
 
-  const xTicks: Array<{ h: number; label: string }> = [
-    { h: 0, label: "0" },
-    { h: 24, label: "1 Tag" },
-    { h: 48, label: "2" },
-    { h: 96, label: "4" },
-    { h: 168, label: "7" },
-    { h: 240, label: "10" },
-    { h: 336, label: "14 Tage" },
-  ];
+  const xTicks: Array<{ h: number; label: string }> =
+    scale === "log"
+      ? [
+          { h: 1, label: "1 Std." },
+          { h: 3, label: "3" },
+          { h: 6, label: "6" },
+          { h: 12, label: "12" },
+          { h: 24, label: "1 Tag" },
+          { h: 48, label: "2" },
+          { h: 96, label: "4" },
+          { h: 168, label: "7" },
+          { h: 240, label: "10" },
+          { h: 336, label: "14 Tage" },
+        ]
+      : [
+          { h: 0, label: "0" },
+          { h: 24, label: "1 Tag" },
+          { h: 48, label: "2" },
+          { h: 96, label: "4" },
+          { h: 168, label: "7" },
+          { h: 240, label: "10" },
+          { h: 336, label: "14 Tage" },
+        ];
 
   const pointsOf = (c: HalfLifeCurve) =>
     c.curve
@@ -118,8 +139,16 @@ function AllVideosChart({
       .map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.v).toFixed(1)}`)
       .join(" ");
 
-  const slow = curves.filter((c) => c.kind === "slow");
-  const fast = curves.filter((c) => c.kind === "fast");
+  // The N most extreme of each tagged bundle: fastest (smallest half-life) and
+  // slowest (largest), driven by the Top-1/3/5 buttons.
+  const fast = curves
+    .filter((c) => c.kind === "fast")
+    .sort((a, b) => a.halfLifeH - b.halfLifeH)
+    .slice(0, topN);
+  const slow = curves
+    .filter((c) => c.kind === "slow")
+    .sort((a, b) => b.halfLifeH - a.halfLifeH)
+    .slice(0, topN);
 
   const avgPts = average
     .map((v, k) => ({ h: checkpointsH[k], v }))
@@ -146,6 +175,23 @@ function AllVideosChart({
 
   return (
     <>
+      <div className="k-sortbar">
+        <span className="k-sortbar-label">Achse</span>
+        <button type="button" className={`k-sortbtn ${scale === "lin" ? "active" : ""}`} onClick={() => setScale("lin")}>
+          linear
+        </button>
+        <button type="button" className={`k-sortbtn ${scale === "log" ? "active" : ""}`} onClick={() => setScale("log")}>
+          logarithmisch
+        </button>
+        <span className="k-sortbar-label" style={{ marginLeft: 12 }}>
+          je Gruppe
+        </span>
+        {[1, 3, 5].map((n) => (
+          <button key={n} type="button" className={`k-sortbtn ${topN === n ? "active" : ""}`} onClick={() => setTopN(n)}>
+            Top {n}
+          </button>
+        ))}
+      </div>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}
@@ -494,11 +540,11 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
           <div className="k-card-h"><span>Strohfeuer und Dauerbrenner in den ersten zwei Wochen</span></div>
           <p className="k-card-note">
             Jede Linie ist ein einzelnes Video: Anteil seiner {data.params.refDays}-Tage-Aufrufe (y) über das
-            Alter (x, linear), normalisiert — so liegen winzige und riesige Videos in derselben Kurve. Wo eine
-            Linie die gestrichelte 50%-Marke kreuzt, ist ihre Halbwertszeit erreicht. Gezeigt sind nur die
-            Extreme: orange die fünf steilsten <strong>Strohfeuer</strong> (kreuzen schon nach Stunden), grün
-            die fünf flachsten <strong>Dauerbrenner</strong>, die nach zwei Wochen noch klettern. Die weiße
-            gestrichelte Linie ist der Durchschnitt aller Videos.
+            Alter (x), normalisiert — so liegen winzige und riesige Videos in derselben Kurve. Wo eine Linie die
+            gestrichelte 50%-Marke kreuzt, ist ihre Halbwertszeit erreicht. Gezeigt sind nur die Extreme: orange
+            die steilsten <strong>Strohfeuer</strong> (kreuzen schon nach Stunden), grün die flachsten{" "}
+            <strong>Dauerbrenner</strong>, die nach zwei Wochen noch klettern. Die weiße gestrichelte Linie ist
+            der Durchschnitt aller Videos. Achse und Anzahl je Gruppe lassen sich oben umschalten.
           </p>
           <AllVideosChart
             curves={data.curves}

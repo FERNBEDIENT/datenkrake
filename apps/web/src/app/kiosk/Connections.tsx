@@ -1,13 +1,16 @@
 "use client";
 
-// "Verbindungen" — a NYT-Connections-style puzzle. Each round shows 16 words; the
-// player taps four they think form a group and submits. A correct set locks in as a
-// labelled row; a wrong one costs one of four tries, with an "Eins daneben" hint when
-// three of the four were right. Solve all four groups before the tries run out.
+// "Verbindungen" — a NYT-Connections-style puzzle. The board is square and its size
+// depends on the difficulty: Leicht = 3 groups of 3 (3×3), Mittel = 4 groups of 4
+// (4×4), Schwer = 5 groups of 5 (5×5). The player taps N words they think form a group
+// and submits. A correct set locks in as a labelled row; a wrong one costs one of four
+// tries, with an "Eins daneben" hint when all-but-one were right. Solve every group
+// before the tries run out.
 //
 // Categories come from a curated pool (apps/api/src/connections-groups.ts) split into
 // three difficulty ranks; the API bundles puzzles for all ranks and this component
-// filters by the chosen level. State is entirely client-side. The kiosk edge-caches
+// filters by the chosen level. Each rank's groups carry their own word count (3/4/5),
+// so the per-puzzle group size is read off the puzzle rather than assumed. State is entirely client-side. The kiosk edge-caches
 // this page, so rather than trust the server's per-visit draw to differ we remember
 // which puzzles this device has played per difficulty (localStorage, see quizRecency)
 // and deal not-yet-seen puzzles first, so reloads and "Nochmal" work through the whole
@@ -67,6 +70,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   const seenRef = useRef<string[]>([]);
   const puzzle = pool[order[pos]!];
   const [board, setBoard] = useState<Board>(() => (puzzle ? freshBoard(puzzle, false) : EMPTY_BOARD));
+  // Square board: N groups of N words. Read the size off the puzzle so the selection
+  // size, the "one away" hint and the grid column count all follow the difficulty.
+  const groupSize = puzzle ? puzzle.groups.length : 4;
 
   // Deal a fresh-first order for a difficulty, reset to its first puzzle. Used both on
   // mount and when the player switches levels.
@@ -99,7 +105,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
     setBoard((b) => {
       if (b.status !== "playing") return b;
       if (b.selected.includes(word)) return { ...b, selected: b.selected.filter((w) => w !== word) };
-      if (b.selected.length >= 4) return b; // full — deselect something first
+      if (b.selected.length >= groupSize) return b; // full — deselect something first
       return { ...b, selected: [...b.selected, word], msg: null };
     });
   }
@@ -114,7 +120,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
 
   function submit() {
     setBoard((b) => {
-      if (b.status !== "playing" || b.selected.length !== 4 || !puzzle) return b;
+      if (b.status !== "playing" || b.selected.length !== groupSize || !puzzle) return b;
       const sel = new Set(b.selected.map(norm));
       const unsolved = puzzle.groups.filter((g) => !b.solved.some((s) => s.label === g.label));
 
@@ -122,19 +128,25 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
       if (hit) {
         const solved = [...b.solved, hit];
         const tiles = b.tiles.filter((w) => !sel.has(norm(w)));
-        const won = solved.length === puzzle.groups.length;
+        // Auto-solve the last group: once three are cracked, the remaining four
+        // tiles can only form the final group, so lock it in instead of making
+        // the player tap and submit a foregone conclusion.
+        const last = puzzle.groups.find((g) => !solved.some((s) => s.label === g.label));
+        if (last && solved.length === puzzle.groups.length - 1) {
+          return { ...b, solved: [...solved, last], tiles: [], selected: [], msg: null, status: "won" };
+        }
         return {
           ...b,
           solved,
           tiles,
           selected: [],
-          msg: won ? null : `Treffer: ${hit.label}`,
-          status: won ? "won" : "playing",
+          msg: `Treffer: ${hit.label}`,
+          status: "playing",
         };
       }
 
-      // Miss: count it, and hint when three of the four shared a single group.
-      const oneAway = unsolved.some((g) => g.words.filter((w) => sel.has(norm(w))).length === 3);
+      // Miss: count it, and hint when all-but-one shared a single group.
+      const oneAway = unsolved.some((g) => g.words.filter((w) => sel.has(norm(w))).length === groupSize - 1);
       const mistakes = b.mistakes + 1;
       if (mistakes >= MAX_MISTAKES) {
         return { ...b, mistakes, selected: [], status: "lost", msg: null };
@@ -205,8 +217,8 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
       {difficultyBar}
 
       <p className="k-card-note">
-        Sortiere die 16 Begriffe in vier Gruppen mit je vier passenden Wörtern. Tippe vier an und
-        prüfe — vier Fehlversuche, dann ist Schluss.
+        Sortiere die {groupSize * groupSize} Begriffe in {groupSize} Gruppen mit je {groupSize} passenden
+        Wörtern. Tippe {groupSize} an und prüfe — vier Fehlversuche, dann ist Schluss.
       </p>
 
       {/* Solved groups collapse to labelled rows above the remaining tiles. */}
@@ -222,7 +234,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
 
       {!done && (
         <>
-          <div className="k-conn-grid">
+          <div className="k-conn-grid" style={{ gridTemplateColumns: `repeat(${groupSize}, 1fr)` }}>
             {board.tiles.map((w) => {
               const on = board.selected.includes(w);
               return (
@@ -256,7 +268,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
                 type="button"
                 className="k-quiz-btn"
                 onClick={submit}
-                disabled={board.selected.length !== 4}
+                disabled={board.selected.length !== groupSize}
               >
                 Prüfen
               </button>

@@ -997,11 +997,81 @@ export type ChannelQuizRound = {
 };
 export type ChannelQuizResp = { rounds: ChannelQuizRound[] };
 
+// ---- comment guessing game (Top-Kommentar, mirrors apps/api/src/comment-quiz.ts) ----
+export type CommentQuizOption = {
+  id: string;
+  author: string | null;
+  text: string;
+  likes: number;
+  isHearted: boolean;
+  isCreator: boolean;
+  isCorrect: boolean;
+};
+export type CommentQuizRound = {
+  videoId: string;
+  videoTitle: string | null;
+  channelTitle: string | null;
+  thumbnail: string | null; // storage_path; convert to a /thumbs/ URL on the client
+  options: CommentQuizOption[];
+};
+export type CommentQuizResp = { rounds: CommentQuizRound[] };
+
+// ---- price guessing game (Preis-Alarm, mirrors apps/api/src/price-quiz.ts) ----
+export type PriceQuizRound = {
+  id: string;
+  videoId: string;
+  videoTitle: string | null;
+  channelTitle: string | null;
+  thumbnail: string | null; // storage_path; convert to a /thumbs/ URL on the client
+  name: string;
+  brand: string;
+  category: string;
+  priceEur: number;
+};
+export type PriceQuizResp = { rounds: PriceQuizRound[] };
+
+// ---- Hype-Friedhof / status quiz (mirrors apps/api/src/status-quiz.ts) ----
+export type StatusKey = "rumor" | "concept" | "announced" | "available" | "discontinued";
+export type StatusQuizRound = {
+  id: string;
+  videoId: string;
+  videoTitle: string | null;
+  channelTitle: string | null;
+  thumbnail: string | null; // storage_path; convert to a /thumbs/ URL on the client
+  publishedAt: string | null;
+  name: string;
+  brand: string;
+  category: string;
+  context: string;
+  status: StatusKey;
+};
+export type StatusQuizResp = { rounds: StatusQuizRound[] };
+
 // ---- Verbindungen / Connections (mirrors apps/api/src/connections.ts) ----
 export type ConnRank = 1 | 2 | 3; // 1 leicht, 2 mittel, 3 schwer
 export type ConnGroup = { label: string; words: string[] };
 export type ConnPuzzle = { id: string; rank: ConnRank; groups: ConnGroup[]; tiles: string[] };
 export type ConnectionsResp = { puzzles: ConnPuzzle[] };
+
+// ---- Video-Börse / stock game (mirrors apps/api/src/stock-game.ts) ----
+export type StockRound = {
+  id: string;
+  videoId: string;
+  videoTitle: string | null;
+  channelId: string;
+  channelTitle: string | null;
+  thumbnail: string | null; // storage_path; convert to a /thumbs/ URL on the client
+  publishedAt: string | null;
+  horizonDays: number;
+  t: number[]; // sampled curve: age in hours (starts at 0)
+  v: number[]; // sampled curve: cumulative views (starts at 0)
+  decisionIdx: number;
+  decisionAgeH: number;
+  decisionViews: number;
+  horizonViews: number;
+  expectedRemaining: number; // median remaining-growth multiple at this decision age
+};
+export type StockGameResp = { rounds: StockRound[] };
 
 // ---- A/B-test autopsies (mirrors apps/api/src/ab-tests.ts) ----
 export type AbVariant = {
@@ -1083,17 +1153,21 @@ export const api = {
   halfLife: () => get<HalfLifeResp>("/half-life"),
   guessVariants: (limit = 24) => get<GuessResp>(`/guess-variants?limit=${limit}`),
   viewDuel: (limit = 120) => get<ViewDuelResp>(`/view-duel?limit=${limit}`),
+  stockGame: () => get<StockGameResp>("/stock-game"),
   // `limit` is per difficulty rank; the response bundles all three ranks (client filters).
-  connections: (limit = 10) => get<ConnectionsResp>(`/connections?limit=${limit}`),
+  connections: (limit = 30) => get<ConnectionsResp>(`/connections?limit=${limit}`),
   abTests: () => get<AbTestsResp>("/ab-tests"),
   videoChanges: () => get<VideoChangesResp>("/video-changes"),
   sponsors: (channel?: string) =>
     get<SponsorsResp>(`/sponsors${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
   sponsorInsights: () => get<SponsorInsightsResp>("/sponsor-insights"),
   sponsorQuiz: (limit = 20) => get<SponsorQuizResp>(`/sponsor-quiz?limit=${limit}`),
+  priceQuiz: (limit = 24) => get<PriceQuizResp>(`/price-quiz?limit=${limit}`),
+  statusQuiz: (limit = 24) => get<StatusQuizResp>(`/status-quiz?limit=${limit}`),
   sponsorConfig: () => get<SponsorConfigResp>("/sponsor-config"),
   channelQuiz: (limit = 20, difficult = false) =>
     get<ChannelQuizResp>(`/channel-quiz?limit=${limit}${difficult ? "&difficult=1" : ""}`),
+  commentQuiz: (limit = 20) => get<CommentQuizResp>(`/comment-quiz?limit=${limit}`),
   politics: (channel?: string) =>
     get<PoliticsResp>(`/politics${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
   search: (q: string, scope: SearchScope = "all", limit = 200) =>

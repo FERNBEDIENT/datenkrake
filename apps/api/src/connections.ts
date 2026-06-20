@@ -4,19 +4,28 @@ import { CONNECTION_GROUPS, type CuratedGroup } from "./connections-groups.js";
 // hand-managed pool (connections-groups.ts), NOT from live data: pure co-occurrence
 // stats produced too many semantically-loose groups to feel fair.
 //
-// Each puzzle picks four groups OF THE SAME RANK (1 leicht / 2 mittel / 3 schwer) and
-// shuffles their 16 words. A word MAY appear in several groups in the pool, but the
-// assembler only combines groups whose words are pairwise disjoint, so within a puzzle
-// every tile is unique and has exactly one home. The response carries puzzles for all
-// ranks (tagged); the client filters by the chosen difficulty.
+// Every curated group carries FIVE words. The board is square and grows with the band;
+// the assembler samples that many words PER GROUP from the five:
+//   band 1 (leicht) → 3 groups, 3 of 5 words each → 3×3 = 9 tiles
+//   band 2 (mittel) → 4 groups, 4 of 5 words each → 4×4 = 16 tiles
+//   band 3 (schwer) → 5 groups, all 5 words each  → 5×5 = 25 tiles
+// Bands are CUMULATIVE (leicht = rank 1, mittel = ranks 1-2, schwer = all), so easy
+// categories also turn up at higher levels — a wider pool and an easy→hard gradient.
+//
+// A word MAY appear in several groups in the pool, but the assembler only combines groups
+// whose full five-word sets are pairwise disjoint, so within a puzzle every tile is unique
+// and has exactly one home. The response carries puzzles for all bands (tagged via
+// `rank`); the client filters by the chosen difficulty.
 
-export type Rank = 1 | 2 | 3;
+export type Rank = 1 | 2 | 3; // a group's intrinsic difficulty AND the selectable band
 export type ConnGroup = { label: string; words: string[] };
 export type ConnPuzzle = { id: string; rank: Rank; groups: ConnGroup[]; tiles: string[] };
 export type ConnectionsResp = { puzzles: ConnPuzzle[] };
 
-const GROUPS_PER_PUZZLE = 4;
-const RANKS: Rank[] = [1, 2, 3];
+const BANDS: Rank[] = [1, 2, 3];
+const GROUP_WORDS = 5; // every curated group carries exactly five words
+// Square board per band: N groups, N sampled words each. rank 1 → 3, rank 2 → 4, rank 3 → 5.
+const SIZE: Record<Rank, number> = { 1: 3, 2: 4, 3: 5 };
 
 const norm = (s: string) => s.trim().toLowerCase();
 
@@ -29,17 +38,17 @@ function shuffle<T>(xs: T[]): T[] {
   return a;
 }
 
-// Validate the pool once at load: each group needs exactly four words, all distinct
-// within the group. Cross-group duplicates are allowed (the assembler keeps them
-// apart). Offending groups are dropped with a warning rather than crashing the API.
+// Validate the pool once at load: each group needs exactly five words, all distinct
+// within the group. Cross-group duplicates are allowed (the assembler keeps them apart).
+// Offending groups are dropped with a warning rather than crashing the API.
 function validate(pool: CuratedGroup[]): CuratedGroup[] {
   const ok: CuratedGroup[] = [];
   for (const g of pool) {
-    if (g.words.length !== GROUPS_PER_PUZZLE) {
-      console.warn(`[connections] dropping "${g.label}": expected 4 words, got ${g.words.length}`);
+    if (g.words.length !== GROUP_WORDS) {
+      console.warn(`[connections] dropping "${g.label}": expected ${GROUP_WORDS} words, got ${g.words.length}`);
       continue;
     }
-    if (new Set(g.words.map(norm)).size !== GROUPS_PER_PUZZLE) {
+    if (new Set(g.words.map(norm)).size !== GROUP_WORDS) {
       console.warn(`[connections] dropping "${g.label}": repeated word within the group`);
       continue;
     }
@@ -50,43 +59,64 @@ function validate(pool: CuratedGroup[]): CuratedGroup[] {
 
 const POOL = validate(CONNECTION_GROUPS);
 
-// Greedily pick four groups from `groups` whose words don't overlap, so no word lands
-// in a puzzle twice. Returns null if a disjoint quartet can't be formed this attempt.
-function pickDisjoint(groups: CuratedGroup[]): CuratedGroup[] | null {
+// Pull `count` groups whose full word sets are pairwise disjoint from the FRONT of `bag`,
+// removing the chosen groups (mutates `bag`); leftovers stay for the next pull. Returns
+// null if `count` disjoint groups can't be found in what remains. Pulling from a shuffled
+// bag (rather than re-sampling the whole pool each time) is what spreads groups out:
+// within one pass over the bag no group is used twice, so consecutive puzzles don't
+// recycle the same categories — the main cause of the "repeats too often" feel.
+function takeDisjoint(bag: CuratedGroup[], count: number): CuratedGroup[] | null {
   const chosen: CuratedGroup[] = [];
   const used = new Set<string>();
-  for (const g of shuffle(groups)) {
-    if (g.words.some((w) => used.has(norm(w)))) continue;
+  for (let i = 0; i < bag.length && chosen.length < count; ) {
+    const g = bag[i]!;
+    if (g.words.some((w) => used.has(norm(w)))) {
+      i++; // word clashes with one already picked — keep it in the bag, try the next
+      continue;
+    }
     chosen.push(g);
     for (const w of g.words) used.add(norm(w));
-    if (chosen.length === GROUPS_PER_PUZZLE) return chosen;
+    bag.splice(i, 1); // consumed this pass
   }
-  return null;
+  return chosen.length === count ? chosen : null;
 }
 
-// Build up to `perRank` distinct puzzles for one rank band.
-function buildForRank(rank: Rank, perRank: number): ConnPuzzle[] {
-  const groups = POOL.filter((g) => g.rank === rank);
-  if (groups.length < GROUPS_PER_PUZZLE) return [];
+// Build up to `perBand` distinct puzzles for one cumulative difficulty band (eligible
+// groups = every group with rank <= band) by repeatedly partitioning a fresh shuffle of
+// those groups into disjoint N-group sets and sampling N words from each group's five.
+// Each pass uses every group at most once, so a whole pass of puzzles shares no
+// categories; a new pass reshuffles. This makes a long, varied cycle instead of recycling
+// a handful.
+function buildForBand(band: Rank, perBand: number): ConnPuzzle[] {
+  const size = SIZE[band]; // groups per puzzle AND words shown per group (square board)
+  const groups = POOL.filter((g) => g.rank <= band);
+  if (groups.length < size) return [];
 
   const puzzles: ConnPuzzle[] = [];
   const seen = new Set<string>(); // de-dupe by the set of group labels
-  const maxAttempts = perRank * 20;
-  for (let attempt = 0; attempt < maxAttempts && puzzles.length < perRank; attempt++) {
-    const pick = pickDisjoint(groups);
-    if (!pick) continue;
-    const id = `c${rank}:${pick.map((g) => g.label).sort().join("|")}`;
-    if (seen.has(id)) continue;
+  let bag: CuratedGroup[] = [];
+  const maxAttempts = perBand * 40;
+  for (let attempt = 0; attempt < maxAttempts && puzzles.length < perBand; attempt++) {
+    if (bag.length < size) bag = shuffle(groups); // start a fresh pass
+    const pick = takeDisjoint(bag, size);
+    if (!pick) {
+      bag = []; // leftovers can't form a puzzle — force a new pass next iteration
+      continue;
+    }
+    const id = `c${band}:${pick.map((g) => g.label).sort().join("|")}`;
+    if (seen.has(id)) continue; // already produced this exact set of groups
     seen.add(id);
-    const outGroups: ConnGroup[] = pick.map((g) => ({ label: g.label, words: [...g.words] }));
+    // Easier bands show only `size` of each group's five words (a random subset);
+    // schwer (size 5) shows all of them.
+    const outGroups: ConnGroup[] = pick.map((g) => ({ label: g.label, words: shuffle(g.words).slice(0, size) }));
     const tiles = shuffle(outGroups.flatMap((g) => g.words));
-    puzzles.push({ id, rank, groups: outGroups, tiles });
+    puzzles.push({ id, rank: band, groups: outGroups, tiles });
   }
   return puzzles;
 }
 
-// `perRank` puzzles per difficulty, all ranks returned together (client filters).
-export function computeConnections(perRank: number): ConnectionsResp {
-  const puzzles = RANKS.flatMap((r) => buildForRank(r, perRank));
+// `perBand` puzzles per difficulty band, all bands returned together (client filters).
+export function computeConnections(perBand: number): ConnectionsResp {
+  const puzzles = BANDS.flatMap((b) => buildForBand(b, perBand));
   return { puzzles };
 }

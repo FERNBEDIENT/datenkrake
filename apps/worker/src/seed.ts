@@ -45,6 +45,17 @@ const SEED_CHANNELS = [
   "UCQFKC_zmRnhR3DcGL4JtWuQ",
   // batch 6 (2026-06-05)
   "UCGzvjCcqc9U6KkmgNx9t6VA",
+  // batch 7 (2026-06-19)
+  "UC66phreQvczj6k74rwLCqLQ",
+  "UCUCb8xPz36YBQrwlixHrZfw",
+  "UCvU3GpIlqhoO64SKM53LEYw",
+  "UC78B-KYk8lu9wCpJrMfY6aA",
+  "UC5skEvfXKjNRnxtd5M5Yv9Q",
+  "UCJyUUL1IvGZCMTKK_nAIINA",
+  "UCbyW8m3hBRICIf4Oi4ZXN1g",
+  "UCKubwNhhZgd7tn9K8VdwxkQ",
+  "UCJJ0fiqPkZ3obx-JWU13YJQ",
+  "UC-5KmnMSdcO0w1ignxi4Ofw",
 ];
 
 const db = createDb(env.DATABASE_URL());

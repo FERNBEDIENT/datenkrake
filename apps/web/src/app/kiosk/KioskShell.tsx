@@ -13,6 +13,7 @@ import { VideoTabBar } from "./VideoTabBar";
 import { QuizTabBar } from "./QuizTabBar";
 import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
+import { SettingsToolbar, sectionDefaultTab } from "./KioskSettingsSections";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
 // recognisable swatch.
@@ -113,6 +114,24 @@ export function KioskShell({
   const [panel, setPanel] = useState<"none" | "notes" | "account" | "settings">("none");
   const closePanel = () => setPanel("none");
 
+  // Settings sub-page navigation as a stack so e.g. System → Speicher → back
+  // returns to System. Lifted here so the top app bar can show the back arrow +
+  // section tabs like HA's subpages. Empty stack = the settings dashboard.
+  const [settingsStack, setSettingsStack] = useState<string[]>([]);
+  const [sectionTab, setSectionTab] = useState<string>("");
+  const settingsSection = settingsStack.length ? settingsStack[settingsStack.length - 1] : null;
+  const pushSection = (key: string | null) =>
+    key === null ? setSettingsStack([]) : setSettingsStack((s) => [...s, key]);
+  const goBack = () => setSettingsStack((s) => s.slice(0, -1));
+  // Whenever the visible section changes (push or pop), reset its active tab.
+  useEffect(() => {
+    setSectionTab(settingsSection ? sectionDefaultTab(settingsSection) : "");
+  }, [settingsSection]);
+  // Leaving settings returns to the dashboard view.
+  useEffect(() => {
+    if (panel !== "settings") setSettingsStack([]);
+  }, [panel]);
+
   // The badge next to Einstellungen mirrors HA: the number of pending repairs +
   // updates waiting on the settings screen.
   const settingsCount = SETTINGS_PENDING;
@@ -151,13 +170,18 @@ export function KioskShell({
     setPanel("none");
   }, [path]);
 
-  // Escape leaves the full-page settings view, like backing out of an HA panel.
+  // Escape backs out one level: from a settings sub-page to the dashboard, then
+  // out of settings entirely — like stepping back through HA's panels.
   useEffect(() => {
     if (panel !== "settings") return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanel("none");
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (settingsSection) goBack();
+      else setPanel("none");
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [panel]);
+  }, [panel, settingsSection]);
 
   // The kiosk is a fixed full-screen overlay, but the admin chrome from the root
   // layout still lives in the document behind it. On a phone that chrome's wide
@@ -287,8 +311,8 @@ export function KioskShell({
             title="datenkrake"
             onClick={() => setPanel((p) => (p === "account" ? "none" : "account"))}
           >
-            <span className="k-avatar">D</span>
-            <span className="k-item-text">datenkrake</span>
+            <span className="k-avatar">Z</span>
+            <span className="k-item-text">Zuhause</span>
           </button>
         </div>
       </aside>
@@ -304,7 +328,16 @@ export function KioskShell({
             <Icon name="menu" />
           </button>
           {inSettings ? (
-            <span className="k-toolbar-title">Einstellungen</span>
+            settingsSection ? (
+              <SettingsToolbar
+                section={settingsSection}
+                onBack={goBack}
+                tab={sectionTab}
+                setTab={setSectionTab}
+              />
+            ) : (
+              <span className="k-toolbar-title">Einstellungen</span>
+            )
           ) : isHome ? (
             <Suspense fallback={<span className="k-toolbar-title">Übersicht</span>}>
               <OverviewTabBar />
@@ -325,9 +358,22 @@ export function KioskShell({
             <span className="k-toolbar-title">{title}</span>
           )}
           {isQuiz && <QuizTimerSwitch />}
-          <Clock />
+          {/* HA's subpage app bar has no clock — hide it inside settings sub-pages */}
+          {!settingsSection && <Clock />}
         </header>
-        <div className="k-content">{inSettings ? <SettingsBody /> : children}</div>
+        <div className="k-content">
+          {inSettings ? (
+            <SettingsBody
+              channels={channels}
+              section={settingsSection}
+              setSection={pushSection}
+              tab={sectionTab}
+              setTab={setSectionTab}
+            />
+          ) : (
+            children
+          )}
+        </div>
       </div>
 
       {/* Scrim behind the modal sidebar drawer (narrow only); tap to dismiss. */}

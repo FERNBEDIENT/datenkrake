@@ -932,6 +932,13 @@ button.k-foot-item {
   padding: 16px 16px 64px;
   display: flex;
   flex-direction: column;
+  /* HA's ha-config-section spaces slotted cards 24px apart */
+  gap: 24px;
+}
+/* HA groups the repairs + updates cards in .dashboard-alerts with a 16px gap */
+.k-set-alerts {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 .k-set-card {
@@ -1000,7 +1007,7 @@ button.k-foot-item {
 
 .k-set-tip {
   display: block;
-  margin: 8px 0 0;
+  margin: 0 0 8px;
   padding: 0 8px;
   font-size: 14px;
   line-height: 1.6;
@@ -1013,6 +1020,529 @@ button.k-foot-item {
 .k-set-tip-text { margin-left: 2px; color: var(--secondary-text-color); }
 .k-set-tip a { color: var(--primary-color); }
 .k-set-tip a:hover { text-decoration: underline; }
+
+/* ---- fake repair-issue + update more-info dialogs, opened from the settings
+   rows. Mirrors HA's ha-dialog chrome: X button + title + subtitle header, a
+   scrollable content area, and a footer with a plain (text) + filled action.
+   See dialog-repairs-issue.ts and more-info/controls/more-info-update.ts. */
+.k-ha-dialog { padding: 0; width: 560px; display: flex; flex-direction: column; }
+.k-ha-h {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 16px 12px 8px;
+}
+.k-ha-h .k-icon-btn { flex: 0 0 auto; margin-top: 2px; }
+.k-ha-htext { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-top: 4px; }
+.k-ha-title {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--primary-text-color);
+}
+.k-ha-sub {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--secondary-text-color);
+}
+.k-ha-sev.warning { color: var(--warning-color, #ffa600); }
+.k-ha-sev.error { color: var(--error-color, #db4437); }
+
+.k-ha-content {
+  padding: 0 24px 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+.k-ha-md { font-size: 14px; line-height: 1.6; color: var(--primary-text-color); }
+.k-ha-md p { margin: 0 0 12px; }
+.k-ha-md p:last-child { margin-bottom: 0; }
+.k-ha-md ul { margin: 0 0 12px; padding-left: 20px; }
+.k-ha-md li { margin: 2px 0; }
+.k-ha-md strong { font-weight: 600; }
+
+.k-ha-uptitle { margin: 0 0 12px; font-size: 16px; font-weight: 500; color: var(--primary-text-color); }
+.k-ha-row { display: flex; justify-content: space-between; gap: 16px; margin: 4px 0; font-size: 14px; }
+.k-ha-key { color: var(--secondary-text-color); }
+.k-ha-val { color: var(--primary-text-color); }
+.k-ha-link { color: var(--primary-color); font-size: 14px; }
+.k-ha-link:hover { text-decoration: underline; }
+.k-ha-hr { border: none; border-top: 1px solid var(--divider-color); margin: 16px 0; }
+
+.k-ha-progress { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-bottom: 12px; }
+.k-ha-progress-bar {
+  height: 100%;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--primary-color);
+  animation: k-ha-indeterminate 1.4s ease-in-out infinite;
+}
+@keyframes k-ha-indeterminate {
+  0% { margin-left: -40%; }
+  100% { margin-left: 100%; }
+}
+
+.k-ha-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 16px 16px;
+  border-top: 1px solid var(--divider-color);
+  margin-top: 8px;
+}
+.k-ha-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  color: var(--primary-color);
+}
+.k-ha-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.k-ha-btn.plain:hover { background: rgba(255, 255, 255, 0.06); }
+.k-ha-btn.filled { background: var(--primary-color); color: #fff; }
+.k-ha-btn.filled:hover { filter: brightness(1.08); }
+.k-ha-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* ---- full settings sub-pages (Über, System, Geräte & Dienste, …). Each opens
+   in place of the settings dashboard with a hass-subpage-style back header. */
+.k-sub-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 4px;
+}
+.k-sub-title { font-size: 20px; font-weight: 400; color: var(--primary-text-color); }
+.k-sub-section-h {
+  margin: 8px 4px 0;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--secondary-text-color);
+}
+
+/* About page */
+.k-about-head { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 12px; }
+.k-about-logo { color: var(--primary-color); }
+.k-about-logo svg { width: 56px; height: 56px; fill: currentColor; display: block; }
+.k-about-name { font-size: 22px; font-weight: 400; margin: 20px 0; color: var(--primary-text-color); }
+.k-about-versions { width: 100%; max-width: 360px; margin: 0; padding: 0 8px; list-style: none; }
+.k-about-versions li { display: flex; justify-content: space-between; padding: 4px 0; font-size: 14px; }
+.k-about-vlabel { color: var(--primary-text-color); }
+.k-about-v { color: var(--secondary-text-color); }
+.k-about-ohf { text-align: center; padding: 16px; color: var(--secondary-text-color); font-size: 14px; }
+.k-about-ohf-mark { margin-top: 8px; font-weight: 500; color: var(--primary-text-color); }
+
+/* System restart row */
+.k-sys-restart { display: flex; justify-content: center; padding: 12px; }
+
+/* ---- Geräte & Dienste / integrations dashboard (ha-config-integrations-
+   dashboard + ha-integration-card + ha-integration-header). Tab bar, sticky
+   search row, "Entdeckt"/"Konfiguriert" headers, and the two-part cards. */
+/* full-width dashboard wrapper (HA hass-tabs-subpage) */
+.k-sub-wide { width: 100%; display: flex; flex-direction: column; }
+.k-int-page { display: flex; flex-direction: column; min-width: 0; }
+.k-int-grid + .k-int-h1 { margin-top: 20px; }
+
+/* top app bar: back arrow + centred tabs + overflow menu */
+.k-int-bar {
+  display: flex;
+  align-items: stretch;
+  height: 64px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--divider-color);
+}
+.k-int-bar > .k-icon-btn { align-self: center; flex: 0 0 auto; }
+.k-int-tabs {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+}
+.k-int-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: none;
+  background: none;
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.k-int-tab svg { width: 20px; height: 20px; fill: currentColor; }
+.k-int-tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+
+.k-int-search {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--divider-color);
+}
+.k-int-search-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  background: var(--card-background-color);
+  border: 1px solid var(--divider-color);
+}
+.k-int-search-field svg { width: 20px; height: 20px; fill: var(--secondary-text-color); flex: 0 0 auto; }
+.k-int-search-field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  color: var(--primary-text-color);
+  font-size: 14px;
+}
+.k-int-search-field input::placeholder { color: var(--secondary-text-color); }
+
+.k-int-content { padding: 8px 16px 32px; }
+.k-int-h1 {
+  margin: 8px 0;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--primary-text-color);
+}
+.k-int-content > .k-int-h1:first-child { margin-top: 0; }
+
+.k-int-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 8px;
+}
+.k-int-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--card-background-color);
+  border: 1px solid var(--divider-color);
+  border-radius: var(--ha-card-border-radius);
+  overflow: hidden;
+}
+.k-int-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 8px 16px 16px;
+}
+.k-int-logo {
+  flex: 0 0 40px;
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.k-int-logo svg { width: 24px; height: 24px; fill: #fff; }
+.k-int-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--primary-text-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.k-int-next { flex: 0 0 auto; display: flex; }
+.k-int-next svg { width: 24px; height: 24px; fill: var(--secondary-text-color); }
+.k-int-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--divider-color);
+  padding: 0 12px 0 16px;
+  min-height: 48px;
+}
+.k-int-count { color: var(--primary-color); font-size: 14px; font-weight: 500; }
+.k-int-badges { display: flex; align-items: center; }
+.k-int-badge { padding: 4px; margin-left: 8px; display: flex; }
+.k-int-badge svg { width: 24px; height: 24px; display: block; }
+.k-int-badge.custom svg { fill: #ffa600; }
+.k-int-badge.cloud svg { fill: var(--secondary-text-color); }
+
+/* full-width data-table-style list row (automations, people, zones …) */
+.k-wrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--divider-color);
+}
+.k-wrow:last-child { border-bottom: none; }
+.k-wrow-ico {
+  flex: 0 0 40px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.k-wrow-ico svg { width: 24px; height: 24px; fill: #fff; }
+.k-wrow-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.k-wrow-title { font-size: 14px; color: var(--primary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-wrow-sub { font-size: 12px; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-wrow-meta { flex: 0 0 auto; }
+
+/* small status pill (state on/off, role) */
+.k-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--secondary-text-color);
+  background: rgba(255, 255, 255, 0.08);
+}
+.k-pill.on { color: #fff; background: var(--primary-color); }
+
+/* HA ha-data-table: header row + cell rows sharing one grid template */
+.k-dt { width: 100%; }
+.k-dt-head,
+.k-dt-row {
+  display: grid;
+  grid-template-columns: var(--dt-cols);
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+}
+.k-dt-head {
+  height: 48px;
+  border-bottom: 1px solid var(--divider-color);
+  position: sticky;
+  top: 0;
+  background: var(--card-background-color);
+  z-index: 1;
+}
+.k-dt-h {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary-text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.k-dt-row {
+  min-height: 52px;
+  border-bottom: 1px solid var(--divider-color);
+}
+.k-dt-row:hover { background: rgba(255, 255, 255, 0.04); }
+.k-dt-icon svg { width: 24px; height: 24px; fill: var(--secondary-text-color); display: block; }
+.k-dt-main {
+  font-size: 14px;
+  color: var(--primary-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-dt-text {
+  font-size: 14px;
+  color: var(--secondary-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-dt-toggle { display: flex; }
+.k-dt-actions svg { width: 24px; height: 24px; fill: var(--secondary-text-color); display: block; }
+
+/* CSS toggle mirroring ha-switch */
+.k-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 150ms ease;
+  flex: 0 0 auto;
+}
+.k-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 150ms ease;
+}
+.k-switch.on { background: var(--primary-color); }
+.k-switch.on::after { left: 18px; }
+
+/* ---- System sub-pages ---- */
+/* logs viewer */
+.k-logs { padding: 4px 0; font-family: var(--ha-font-family-code, monospace); }
+.k-log { display: flex; gap: 12px; padding: 7px 16px; font-size: 12.5px; border-bottom: 1px solid var(--divider-color); }
+.k-log:last-child { border-bottom: none; }
+.k-log-t { flex: 0 0 auto; color: var(--secondary-text-color); }
+.k-log-lvl { flex: 0 0 46px; font-weight: 600; }
+.k-log-lvl.info { color: #4fc3f7; }
+.k-log-lvl.warn { color: #ffa600; }
+.k-log-lvl.error { color: var(--error-color); }
+.k-log-msg { flex: 1; min-width: 0; color: var(--primary-text-color); }
+
+/* empty state card (backups) */
+.k-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 32px 24px; }
+.k-empty-ico { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.k-empty-ico svg { width: 28px; height: 28px; fill: #fff; }
+.k-empty-title { margin: 4px 0 0; font-size: 16px; color: var(--primary-text-color); }
+.k-empty-sub { margin: 0 0 8px; font-size: 13px; color: var(--secondary-text-color); max-width: 340px; line-height: 1.5; }
+
+/* storage usage bar */
+.k-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 12px 0; background: rgba(255, 255, 255, 0.06); }
+.k-bar-seg { height: 100%; }
+.k-bar-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+
+/* small inline button (update row action) */
+.k-ha-btn.k-sm { height: 32px; padding: 0 14px; font-size: 13px; }
+
+/* ---- HA boot / restart splash (index.html.template #ha-launch-screen) ---- */
+.k-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--primary-background-color, #111418);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.k-boot-logo { width: 112px; height: 112px; margin-bottom: 44px; }
+.k-boot-spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--primary-color, #03a9f4);
+  animation: k-boot-spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+@keyframes k-boot-spin { to { transform: rotate(360deg); } }
+.k-boot-text { color: var(--primary-text-color, #fff); font-size: 14px; }
+.k-boot-ohf {
+  position: absolute;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 18px;
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+}
+.k-boot-ohf-1 { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--secondary-text-color); }
+.k-boot-ohf-2 { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary-text-color); }
+
+/* areas grid of cards */
+.k-area-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.k-area-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--card-background-color);
+  border: 1px solid var(--divider-color);
+  border-radius: var(--ha-card-border-radius);
+}
+.k-area-ico {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.k-area-ico svg { width: 24px; height: 24px; fill: #fff; }
+.k-area-name { font-size: 16px; color: var(--primary-text-color); }
+.k-area-sub { font-size: 12px; color: var(--secondary-text-color); }
+
+/* floating "+" create button (HA's fab), bottom-right of full-width pages */
+.k-fab {
+  position: sticky;
+  bottom: 24px;
+  align-self: flex-end;
+  margin: 16px 24px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 24px;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+.k-fab svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* discovered ("Entdeckt") card */
+.k-int-disc { align-items: stretch; }
+.k-int-disc-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 20px 16px 12px;
+}
+.k-int-disc-name { font-size: 16px; color: var(--primary-text-color); }
+.k-int-disc-flow { font-size: 13px; color: var(--secondary-text-color); }
+.k-int-disc-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px 16px;
+}
+
+/* key/value card (Cloud, Voice) */
+.k-kv-card { padding: 16px; }
+.k-kv-h { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.k-kv { margin: 0; }
+.k-kv-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--divider-color); font-size: 14px; }
+.k-kv-row dt { color: var(--secondary-text-color); margin: 0; }
+.k-kv-row dd { color: var(--primary-text-color); margin: 0; text-align: right; }
+.k-kv-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+/* Developer tools: tab bar + states table */
+.k-dev-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.k-dev-tab {
+  padding: 8px 14px;
+  border: none;
+  background: none;
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.k-dev-tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+.k-dev-table-wrap { overflow-x: auto; padding: 0; }
+.k-dev-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.k-dev-table th, .k-dev-table td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--divider-color); }
+.k-dev-table th { color: var(--secondary-text-color); font-weight: 500; }
+.k-dev-eid { font-family: var(--ha-font-family-code, monospace); color: var(--primary-text-color); white-space: nowrap; }
+.k-dev-state { color: var(--primary-text-color); }
+.k-dev-attr { color: var(--secondary-text-color); font-family: var(--ha-font-family-code, monospace); }
+.k-dev-empty { padding: 24px 16px; color: var(--secondary-text-color); font-size: 14px; }
 
 @media (max-width: 600px) {
   .k-set-card { border-width: 1px 0; border-radius: 0; }
@@ -1065,6 +1595,26 @@ button.k-foot-item {
 }
 .k-toolbar-menu:hover { background: rgba(255, 255, 255, 0.06); }
 .k-toolbar-menu svg { width: 24px; height: 24px; fill: currentColor; }
+
+/* back arrow + overflow button in the top app bar for settings sub-pages
+   (HA hass-subpage navigationIcon / action items) */
+.k-toolbar-back {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  color: var(--primary-text-color);
+}
+.k-toolbar-back:hover { background: rgba(255, 255, 255, 0.06); }
+.k-toolbar-back svg { width: 24px; height: 24px; fill: currentColor; }
+.k-toolbar-back:first-of-type { margin-left: -8px; }
 
 /* Scrim behind the modal sidebar drawer (narrow only). */
 .k-side-scrim {
@@ -1149,6 +1699,11 @@ button.k-foot-item {
   gap: 8px;
   height: 100%;
   padding: 0 16px;
+  /* reset button chrome so <button> tabs match the <a> tabs */
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
   color: var(--secondary-text-color);
   font-size: 14px;
   font-weight: 500;
@@ -1156,6 +1711,11 @@ button.k-foot-item {
   border-bottom: 2px solid transparent;
   transition: color 120ms ease, border-color 120ms ease;
 }
+/* settings sub-page tabs sit centred in the top app bar, like HA, and use the
+   accent colour for the active tab (HA's tab indicator) */
+.k-tabs.center { justify-content: center; }
+.k-tabs.center .k-tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+.k-tabs.center .k-tab:hover { background: none; color: var(--primary-text-color); }
 .k-tab svg { width: 24px; height: 24px; fill: currentColor; flex: 0 0 24px; }
 .k-tab:hover { color: var(--primary-text-color); background: rgba(255, 255, 255, 0.04); }
 .k-tab.active { color: var(--primary-text-color); border-bottom-color: var(--primary-text-color); }
@@ -1180,6 +1740,27 @@ button.k-foot-item {
   color: var(--primary-text-color);
 }
 .k-hero p { margin: 0; color: var(--secondary-text-color); font-size: 16px; line-height: 1.6; max-width: 960px; }
+
+/* "Mehr Spiele" landing list: stacked rows linking to the games kept out of the
+   top app bar. Sized for touch on the kiosk TV. */
+.k-game-list { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+.k-game-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--divider-color);
+  border-radius: 12px;
+  background: var(--card-background-color);
+  color: var(--primary-text-color);
+  text-decoration: none;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.k-game-card:hover { border-color: var(--primary-text-color); background: rgba(255, 255, 255, 0.04); }
+.k-game-card svg { width: 32px; height: 32px; flex: 0 0 32px; fill: var(--primary-color); }
+.k-game-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.k-game-title { font-size: 18px; font-weight: 500; }
+.k-game-blurb { font-size: 14px; color: var(--secondary-text-color); line-height: 1.4; }
 
 /* channel page header: mirrored banner strip + avatar beside the title */
 .k-chan-banner {
@@ -2398,6 +2979,78 @@ button.k-foot-item {
   margin-right: auto;
 }
 
+/* Top-Kommentar quiz: four readable comment cards, fixed 2x2 like the sponsor grid */
+.k-comquiz-vtitle {
+  text-align: center;
+  margin: 0 auto 14px;
+  max-width: 560px;
+  font-size: 14px;
+  color: var(--secondary-text-color);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.k-quiz-card .k-comquiz-grid,
+.k-quiz-card .k-comquiz-grid[data-n="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.k-comquiz-opt { gap: 8px; padding: 14px; min-height: 150px; }
+.k-comquiz-author {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary-text-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.k-comquiz-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  padding: 0 5px;
+  line-height: 1.5;
+}
+.k-comquiz-text {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--primary-text-color);
+  white-space: pre-wrap;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+.k-comquiz-likes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: auto;
+  min-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.k-comquiz-likes-num { font-size: 18px; font-weight: 700; color: var(--primary-text-color); }
+.k-comquiz-likes-num.hidden { color: var(--disabled-text-color); font-weight: 600; }
+.k-comquiz-opt.winner .k-comquiz-likes-num { color: var(--success-color); }
+.k-comquiz-opt.wrong .k-comquiz-likes-num { color: var(--error-color); }
+.k-comquiz-hearted { font-size: 12px; color: var(--secondary-text-color); }
+.k-comquiz-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--success-color);
+}
+
 .k-quiz-foot {
   display: flex;
   flex-wrap: wrap;
@@ -2434,6 +3087,132 @@ button.k-foot-item {
   transition: filter 0.12s;
 }
 .k-quiz-btn:hover { filter: brightness(1.12); }
+
+/* ── Preis-Alarm (price-guess slider) ─────────────────────────────────────── */
+.k-price-product {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 4px 0 18px;
+}
+.k-price-thumb {
+  flex: 0 0 auto;
+  width: 200px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--divider-color);
+  background: var(--secondary-background-color);
+}
+.k-price-meta { min-width: 0; }
+.k-price-name { font-size: 22px; font-weight: 600; line-height: 1.25; }
+.k-price-brand { margin-top: 4px; font-size: 16px; color: var(--secondary-text-color); }
+.k-price-cat {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--secondary-text-color);
+}
+
+.k-price-guess { max-width: 560px; margin: 0 auto; }
+.k-price-value {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.k-price-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  margin: 18px 0 6px;
+  border-radius: 999px;
+  background: var(--secondary-background-color);
+  border: 1px solid var(--line);
+  outline: none;
+  cursor: pointer;
+}
+.k-price-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: 3px solid var(--card-background-color, #fff);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.k-price-slider::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: 3px solid var(--card-background-color, #fff);
+  cursor: pointer;
+}
+.k-price-scale-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--secondary-text-color);
+  font-variant-numeric: tabular-nums;
+}
+.k-price-lock { padding: 11px 26px; font-size: 16px; }
+
+/* reveal: log-scale bar with the guess + the truth marked, then the big number */
+.k-price-reveal { max-width: 560px; margin: 0 auto; }
+.k-price-bar { position: relative; height: 58px; margin: 26px 0 4px; }
+.k-price-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: var(--secondary-background-color);
+  border: 1px solid var(--line);
+}
+.k-price-marker {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+}
+.k-price-marker.guess { background: var(--secondary-text-color); }
+.k-price-marker.actual { background: var(--success-color); }
+.k-price-marker-lbl {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+}
+.k-price-marker.guess .k-price-marker-lbl { top: -18px; color: var(--secondary-text-color); }
+.k-price-marker.actual .k-price-marker-lbl { bottom: -18px; color: var(--success-color); }
+.k-price-actual { text-align: center; margin-top: 8px; }
+.k-price-actual-num {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--success-color);
+}
+.k-price-actual-lbl { font-size: 13px; color: var(--secondary-text-color); }
+
+@media (max-width: 560px) {
+  .k-price-product { flex-direction: column; align-items: flex-start; }
+  .k-price-thumb { width: 100%; }
+}
 
 /* Difficulty segmented control (Normal / Schwer). Plain bordered toggle. */
 .k-quiz-mode { display: inline-flex; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -2493,6 +3272,351 @@ button.k-foot-item {
 .k-quiz-final-msg { font-size: 17px; line-height: 1.5; color: var(--primary-text-color); margin: 6px 0 2px; max-width: 480px; }
 .k-quiz-final-btn { padding: 12px 28px; font-size: 16px; margin-top: 10px; }
 .k-quiz-final-note { text-align: center; max-width: 460px; margin: 10px 0 0; }
+
+/* ── Video-Börse (Aktien-Modus stock game) ────────────────────────────────── */
+/* Fill the kiosk content area without scrolling on a 16:9 wall screen: the card
+   is a fixed-height flex column (viewport minus the 56px toolbar and the page's
+   16px/64px padding) and the chart is the one elastic row that soaks up slack. */
+.k-card.k-stock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 152px);
+  max-height: calc(100vh - 152px);
+  overflow: hidden;
+  padding: 14px 16px;
+}
+.k-card.k-stock .k-card-h { margin: -2px 0 8px; flex: 0 0 auto; }
+.k-stock-up { color: var(--success-color); }
+.k-stock-down { color: var(--error-color); }
+
+/* header depot ticker */
+.k-stock-depot { color: var(--secondary-text-color); }
+.k-stock-depot b { color: var(--primary-text-color); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* video identity strip above the chart */
+.k-stock-id { display: flex; align-items: center; gap: 18px; margin: 0 0 10px; flex: 0 0 auto; }
+.k-stock-thumb {
+  flex: 0 0 auto;
+  width: 184px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--divider-color);
+  background: #000;
+}
+.k-stock-id-meta { flex: 1 1 auto; min-width: 0; }
+.k-stock-id-title {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.k-stock-id-chan { margin-top: 6px; font-size: 15px; color: var(--secondary-text-color); }
+.k-stock-id-age { color: var(--disabled-text-color); }
+.k-stock-quote { flex: 0 0 auto; text-align: right; }
+.k-stock-quote-num { display: block; font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.k-stock-quote-lbl { font-size: 12px; color: var(--secondary-text-color); }
+
+/* the chart: the elastic row. The SVG keeps its aspect ratio (uniform scaling so
+   the dots stay round) and shrinks to fit whatever height is left. */
+.k-stock-chart {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0;
+}
+.k-stock-chart svg { display: block; width: 100%; height: 100%; }
+.k-stock-axis { stroke: var(--divider-color); stroke-width: 1.5; }
+.k-stock-exp { stroke: var(--secondary-text-color); stroke-width: 1.5; stroke-dasharray: 7 7; opacity: 0.7; }
+.k-stock-exp-lbl { fill: var(--secondary-text-color); font-size: 20px; font-variant-numeric: tabular-nums; }
+.k-stock-line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.k-stock-line.hist { stroke: var(--primary-color); }
+/* future line: neutral (continuing the history colour) until the verdict resolves
+   at the halfway point, then it eases to green/red. */
+.k-stock-line.fut { transition: stroke 0.45s ease; }
+.k-stock-line.fut.pending { stroke: var(--primary-color); }
+.k-stock-line.fut.up { stroke: var(--success-color); }
+.k-stock-line.fut.down { stroke: var(--error-color); }
+.k-stock-area { stroke: none; opacity: 0.13; }
+.k-stock-area.hist { fill: var(--primary-color); }
+.k-stock-area.fut { transition: fill 0.45s ease; }
+.k-stock-area.fut.pending { fill: var(--primary-color); }
+.k-stock-area.fut.up { fill: var(--success-color); }
+.k-stock-area.fut.down { fill: var(--error-color); }
+.k-stock-dec { stroke: var(--secondary-text-color); stroke-width: 1; stroke-dasharray: 3 6; opacity: 0.5; }
+.k-stock-dot { stroke: var(--card-background-color, #111); stroke-width: 3; }
+.k-stock-dot.dec { fill: var(--primary-color); }
+.k-stock-dot.res { transition: fill 0.45s ease; }
+.k-stock-dot.res.pending { fill: var(--primary-color); }
+.k-stock-dot.res.up { fill: var(--success-color); }
+.k-stock-dot.res.down { fill: var(--error-color); }
+.k-stock-dot.pulse { transform-box: fill-box; transform-origin: center; animation: k-stock-pulse 1.7s ease-in-out infinite; }
+@keyframes k-stock-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.22); opacity: 0.5; }
+}
+.k-stock-res-lbl { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.k-stock-res-lbl.up { fill: var(--success-color); }
+.k-stock-res-lbl.down { fill: var(--error-color); }
+/* axes: solid frame, faint interior gridlines, numeric labels + captions */
+.k-stock-grid { stroke: var(--divider-color); stroke-width: 1; opacity: 0.5; }
+.k-stock-axis-lbl { fill: var(--secondary-text-color); font-size: 17px; font-variant-numeric: tabular-nums; }
+.k-stock-axis-cap { fill: var(--disabled-text-color); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .k-stock-dot.pulse { animation: none; }
+}
+
+/* Constant-height control deck: identical height in both phases, so flipping
+   deciding↔revealed never resizes the chart above it. One top divider gives a
+   stable separator from the chart; the foot drops its own border/margins. */
+.k-stock-deck {
+  flex: 0 0 auto;
+  height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid var(--divider-color);
+  margin-top: 6px;
+  padding-top: 12px;
+}
+.k-stock-deck .k-quiz-foot { margin-top: 0; padding-top: 0; border-top: none; }
+
+/* deciding: prompt + the long/short buttons */
+.k-stock-prompt {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--secondary-text-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.k-stock-prompt b { color: var(--primary-text-color); }
+.k-stock-actions { display: flex; gap: 16px; justify-content: center; max-width: 680px; margin: 0 auto; }
+.k-stock-actions .k-quiz-btn {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 14px 18px;
+}
+.k-stock-btn-main { font-size: 20px; font-weight: 700; }
+.k-stock-btn-sub { font-size: 12px; font-weight: 400; opacity: 0.88; }
+.k-quiz-btn.k-stock-buy { background: var(--success-color); }
+.k-quiz-btn.k-stock-sell { background: var(--error-color); }
+
+/* reveal: the per-trade P&L sits between the verdict and the actions */
+.k-stock-pnl { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.k-stock-pnl-pct { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.k-stock-pnl-eur { font-size: 14px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+
+/* final screen: depot equity curve over the play-through */
+.k-stock-equity { width: min(360px, 80%); height: auto; margin: 12px 0 4px; }
+.k-stock-equity-base { stroke: var(--divider-color); stroke-width: 1; stroke-dasharray: 4 5; }
+.k-stock-equity-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.k-stock-equity-line.up { stroke: var(--success-color); }
+.k-stock-equity-line.down { stroke: var(--error-color); }
+
+/* confetti burst on a winning trade — falls over the card, then clears itself */
+.k-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.k-confetti-pc {
+  position: absolute;
+  top: -24px;
+  border-radius: 1px;
+  opacity: 0;
+  animation-name: k-confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+@keyframes k-confetti-fall {
+  0% { transform: translate(0, -10px) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--drift), var(--fall)) rotate(var(--rot)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-confetti { display: none; }
+}
+
+@media (max-width: 560px) {
+  /* phones aren't the kiosk's 16:9 wall — let it flow and scroll naturally */
+  .k-card.k-stock { height: auto; max-height: none; }
+  .k-stock-deck { height: auto; }
+  .k-stock-id { flex-wrap: wrap; }
+  .k-stock-quote { text-align: left; }
+  .k-stock-actions { flex-direction: column; }
+}
+
+/* ── Hype-Friedhof (Produkt-Lebenszyklus-Quiz) ────────────────────────────── */
+.k-card.k-grave { position: relative; }
+
+/* product strip: reuse the price-product layout; add a tag row under the brand */
+.k-grave-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.k-grave-tags .k-price-cat { margin-top: 0; }
+.k-grave-age { font-size: 13px; color: var(--secondary-text-color); }
+
+/* the lifeline: five equal stage columns sharing one baseline. No inter-tile gap,
+   so each tile spans exactly 1/5 of the width and its centre lands at (i+0.5)/5 —
+   that's the same fraction the gliding token is positioned with, so dots, token and
+   gap stay pixel-aligned. */
+.k-grave-line {
+  position: relative;
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  margin: 28px auto 4px;
+  max-width: 940px;
+}
+/* baseline behind the tiles, drawn left→right on entrance */
+.k-grave-baseline {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--divider-color);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: k-grave-draw 0.5s ease forwards;
+  z-index: 0;
+}
+@keyframes k-grave-draw { to { transform: scaleX(1); } }
+
+/* the traversed gap between pick and truth — a red bridge showing "how far off" */
+.k-grave-gap {
+  position: absolute;
+  top: 30px;
+  height: 3px;
+  transform: translateY(-50%);
+  background: var(--error-color);
+  opacity: 0.7;
+  z-index: 1;
+}
+
+/* the token that glides from the pick to the truth on reveal */
+.k-grave-token {
+  position: absolute;
+  top: 30px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--success-color);
+  border: 3px solid var(--card-background-color, #111);
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.k-grave-token.hit { animation: k-grave-pop 0.55s ease; }
+@keyframes k-grave-pop {
+  0% { transform: translate(-50%, -50%) scale(0.4); }
+  60% { transform: translate(-50%, -50%) scale(1.35); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* one stage tile — a transparent button; the top padding reserves the dot/baseline
+   row above the label, and tiles rise in with a staggered delay on entrance */
+.k-grave-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 44px 6px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--secondary-text-color);
+  animation: k-grave-rise 0.42s ease both;
+}
+@keyframes k-grave-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.k-grave-stage:disabled { cursor: default; }
+
+/* the dot each tile drops on the baseline */
+.k-grave-dot {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--secondary-background-color);
+  border: 2px solid var(--secondary-text-color);
+  transform: translate(-50%, -50%);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.k-grave-label { font-size: 16px; font-weight: 600; color: var(--primary-text-color); text-align: center; line-height: 1.2; }
+.k-grave-sub { font-size: 11px; color: var(--disabled-text-color); text-align: center; line-height: 1.2; }
+
+/* hover affordance while deciding */
+.k-grave-stage:not(:disabled):hover .k-grave-dot {
+  border-color: var(--primary-color);
+  transform: translate(-50%, -50%) scale(1.25);
+}
+.k-grave-stage:not(:disabled):hover .k-grave-label { color: var(--primary-color); }
+
+/* reveal states */
+.k-grave-stage.dim { opacity: 0.45; }
+.k-grave-stage.truth .k-grave-dot { background: var(--success-color); border-color: var(--success-color); }
+.k-grave-stage.truth .k-grave-label { color: var(--success-color); }
+.k-grave-stage.wrong .k-grave-dot { background: var(--error-color); border-color: var(--error-color); }
+.k-grave-stage.wrong .k-grave-label { color: var(--error-color); }
+
+/* small caps badge over the picked / true dot */
+.k-grave-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.k-grave-badge.truth { color: var(--success-color); }
+.k-grave-badge.pick { color: var(--error-color); }
+
+/* evidence box: the LLM's justification for the true status, shown only on reveal */
+.k-grave-evidence {
+  max-width: 760px;
+  margin: 22px auto 0;
+  padding: 12px 16px;
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  background: var(--secondary-background-color);
+  animation: k-grave-rise 0.4s ease both;
+}
+.k-grave-evidence-lbl { font-size: 13px; color: var(--secondary-text-color); }
+.k-grave-evidence-lbl b { color: var(--primary-text-color); }
+.k-grave-evidence-text { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--primary-text-color); }
+.k-grave-evidence-empty { color: var(--secondary-text-color); font-style: italic; }
+.k-grave-pts { font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-grave-baseline { animation: none; transform: scaleX(1); }
+  .k-grave-stage { animation: none; }
+  .k-grave-token.hit { animation: none; }
+}
+@media (max-width: 560px) {
+  .k-grave-sub { display: none; }
+  .k-grave-label { font-size: 13px; }
+  .k-grave-stage { padding: 40px 3px 10px; }
+}
 
 /* ---- Verbindungen / Connections (verbindungen tab) ---- */
 /* Tries indicator: filled dots remaining, dimmed once spent. */

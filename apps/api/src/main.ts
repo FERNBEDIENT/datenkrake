@@ -18,11 +18,15 @@ import { computeVideoChanges } from "./video-changes.js";
 import { computeThumbnailStats } from "./thumbnail-stats.js";
 import { computeChannelBarcode } from "./barcode.js";
 import { computeViewDuel } from "./view-duel.js";
+import { computeStockUniverse, sampleStockRounds } from "./stock-game.js";
 import { computeConnections } from "./connections.js";
 import { computeSponsors } from "./sponsors.js";
 import { computeSponsorInsights } from "./sponsor-insights.js";
 import { computeSponsorQuiz } from "./sponsor-quiz.js";
+import { computePriceQuiz } from "./price-quiz.js";
+import { computeStatusQuiz } from "./status-quiz.js";
 import { computeChannelQuiz } from "./channel-quiz.js";
+import { computeCommentQuiz } from "./comment-quiz.js";
 import { computePolitics } from "./politics.js";
 import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
@@ -109,6 +113,17 @@ app.get("/upload-rhythm", async () => cachedStats("upload-rhythm", () => compute
 
 app.get("/half-life", async () => cachedStats("half-life", () => computeHalfLife(db)));
 
+// "Video-Börse": read a launch curve like a stock chart, go long/short on whether
+// it beats the market expectation. The heavy part — reconstructing 14-day curves
+// for the whole qualifying pool + the per-age expectation medians — is cached
+// hourly (like the half-life chart, to spare the OOM-prone box). But the deal
+// itself is sampled fresh per request from that cached universe (random subset of
+// videos, random decision age each), so the game stays random despite the cache.
+app.get("/stock-game", async () => {
+  const universe = await cachedStats("stock-game", () => computeStockUniverse(db));
+  return sampleStockRounds(universe);
+});
+
 app.get("/ab-tests", async () => cachedStats("ab-tests", () => computeAbTests(db)));
 
 app.get("/video-changes", async () => cachedStats("video-changes", () => computeVideoChanges(db)));
@@ -124,6 +139,21 @@ app.get("/sponsor-insights", async () => cachedStats("sponsor-insights", () => c
 app.get<{ Querystring: { limit?: string } }>("/sponsor-quiz", async (req) => {
   const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 60);
   return computeSponsorQuiz(db, limit);
+});
+
+// "Preis-Alarm": guess a smart-home product's price. Like the other quiz draws
+// this is never cached — the random sample of priced products IS the game.
+app.get<{ Querystring: { limit?: string } }>("/price-quiz", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "24", 10) || 24, 60);
+  return computePriceQuiz(db, limit);
+});
+
+// "Hype-Friedhof": place a product in its lifecycle stage (Gerücht … Eingestellt).
+// Like the other quiz draws this is never cached — the random, stage-balanced
+// sample of products IS the game.
+app.get<{ Querystring: { limit?: string } }>("/status-quiz", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "24", 10) || 24, 60);
+  return computeStatusQuiz(db, limit);
 });
 
 // ---- sponsor quiz whitelist config (dashboard settings page) ----
@@ -203,6 +233,11 @@ app.get<{ Querystring: { limit?: string; difficult?: string } }>("/channel-quiz"
   const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 60);
   const difficult = req.query.difficult === "1" || req.query.difficult === "true";
   return computeChannelQuiz(db, limit, difficult);
+});
+
+app.get<{ Querystring: { limit?: string } }>("/comment-quiz", async (req) => {
+  const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 60);
+  return computeCommentQuiz(db, limit);
 });
 
 // Keyword trends ("Google Trends" over transcripts). Each distinct keyword is
@@ -1164,10 +1199,10 @@ app.get<{ Querystring: { limit?: string } }>("/view-duel", async (req) => {
 });
 
 // "Verbindungen" (Connections): puzzles assembled from the curated group pool
-// (connections-groups.ts) — 4 word-groups of 4 to re-sort. No DB/LLM at runtime;
-// never cached (the random draw of groups is the game).
+// (connections-groups.ts) — a square board per difficulty (3×3 / 4×4 / 5×5) to
+// re-sort. No DB/LLM at runtime; never cached (the random draw of groups is the game).
 app.get<{ Querystring: { limit?: string } }>("/connections", async (req) => {
-  const perRank = Math.min(parseInt(req.query.limit ?? "10", 10) || 10, 30);
+  const perRank = Math.min(parseInt(req.query.limit ?? "30", 10) || 30, 80);
   return computeConnections(perRank);
 });
 
