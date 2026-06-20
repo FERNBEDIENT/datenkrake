@@ -201,6 +201,6 @@ export const CONNECTION_GROUPS: CuratedGroup[] = [
   { label: "IP-Telefonie-Standards (VoIP)", rank: 3, words: ["SIP", "RTP", "STUN", "TURN", "VoIP"] },
   { label: "Unterhaltungselektronik-Zertifikate", rank: 3, words: ["CE", "GS", "RoHS", "TÜV", "FCC"] }, // Extrem bekannt in DE!
   { label: "Glasfaser-Ausbaustufen (Infrastruktur)", rank: 3, words: ["FTTH", "FTTB", "FTTC", "FTTN", "FTTO"] }, // Home, Building, Curb, Node, Office
-  { label: "HA-Zeit-Trigger (Umgangssprachlich)", rank: 3, words: ["Sonnenaufgang", "Sonnenuntergang", "Täglich", "Wöchentlich", "Stündlich"] }
+  { label: "HA-Zeit-Trigger (Umgangssprachlich)", rank: 3, words: ["Sonnenaufgang", "Sonnenuntergang", "Täglich", "Wöchentlich", "Stündlich"] },
   { label: "Mikrocontroller-Schnittstellen (Pins)", rank: 3, words: ["VCC", "GND", "TX", "RX", "SDA"] },
 ];
