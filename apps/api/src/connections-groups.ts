@@ -58,6 +58,14 @@ export const CONNECTION_GROUPS: CuratedGroup[] = [
   { label: "Smartphone-Marken", rank: 1, words: ["iPhone", "Pixel", "Xiaomi", "Nothing", "OnePlus"] },
   { label: "Wohnen", rank: 1, words: ["Fenster", "Tür", "Wand", "Decke", "Treppe"] },
   { label: "Beleuchtung", rank: 1, words: ["Lampe", "Kerze", "Taschenlampe", "Laterne", "Glühbirne"] },
+  { label: "Audio-Bedienung", rank: 1, words: ["Play", "Pause", "Stop", "Lauter", "Leiser"] },
+  { label: "Umgangssprachliches Internet", rank: 1, words: ["WLAN", "WiFi", "Netz", "Online", "Web"] },
+  { label: "Sicherheit im Alltag", rank: 1, words: ["Passwort", "PIN", "Fingerabdruck", "Code", "Sperre"] },
+  { label: "Bildschirm-Eigenschaften", rank: 1, words: ["Auflösung", "Helligkeit", "Kontrast", "Frequenz", "Diagonale"] },
+  { label: "Lichtfarben", rank: 1, words: ["Warmweiß", "Kaltweiß", "Tageslicht", "Bunt", "Neutralweiß"] },
+  { label: "Klassische Passwörter", rank: 1, words: ["123456", "Passwort", "Admin:admin", "test123", "0000"] },
+  { label: "Namen von Sprachassistenten", rank: 1, words: ["Alexa", "Siri", "Jarvis", "Bixby", "Cortana"] },
+  { label: "Analoges Fernsehen", rank: 1, words: ["Testbild", "Teletext", "Sendeschluss", "Dauerwerbesendung", "Programmvorschau"] },
 
   // ════════════════ RANK 2 — mittel (Smart-Home-Wissen) ════════════════
   { label: "Saugroboter-Marken", rank: 2, words: ["Roborock", "Ecovacs", "Dreame", "Tineco", "Eufy"] },
@@ -98,6 +106,18 @@ export const CONNECTION_GROUPS: CuratedGroup[] = [
   { label: "HA-Add-ons", rank: 2, words: ["Mosquitto", "ESPHome", "File Editor", "Terminal", "Samba"] },
   { label: "Mikrocontroller", rank: 2, words: ["ESP32", "ESP8266", "Arduino", "Raspberry Pi", "Pico"] },
   { label: "Backup-Ziele", rank: 2, words: ["Google Drive", "Nextcloud", "OneDrive", "Dropbox", "S3"] },
+  // General medium-tech literacy — not smart-home specific, but a notch above leicht.
+  { label: "Schrauben-Antriebe (Bits)", rank: 2, words: ["Torx", "Innensechskant", "Schlitz", "Kreuzschlitz", "Pozidriv"] },
+  { label: "Batterie-Zellformate", rank: 2, words: ["18650", "AA", "AAA", "9-Volt-Block", "Autobatterie"] },
+  { label: "Bilddatei-Endungen", rank: 2, words: ["PNG", "JPEG", "WEBP", "GIF", "SVG"] },
+  { label: "Audio-Dateiformate", rank: 2, words: ["MP3", "FLAC", "WAV", "AAC", "OGG"] },
+  { label: "Klassische Windows-Versionen", rank: 2, words: ["XP", "Vista", "95", "98", "2000"] },
+  { label: "Elektronik-Zertifikate", rank: 2, words: ["CE", "GS", "RoHS", "TÜV", "FCC"] },
+  { label: "HA-Zeit-Trigger", rank: 2, words: ["Sonnenaufgang", "Sonnenuntergang", "Täglich", "Wöchentlich", "Stündlich"] },
+  { label: "Drahtlose Übertragungen", rank: 2, words: ["WLAN", "Bluetooth", "NFC", "Infrarot", "Funk"] },
+  { label: "E-Mobilität", rank: 2, words: ["Wallbox", "CCS2", "Ladestation", "Reichweitenangst", "Hybrid"] },
+  { label: "Komponenten im Netzwerkschrank", rank: 2, words: ["Patchpanel", "Switch", "Steckdosenleiste", "Fachboden", "Kabelführung"] },
+  { label: "Festnetztelefon", rank: 2, words: ["Wählscheibe", "Hörer", "Spiralkabel", "Telefonbuch", "TAE-Dose"] },
 
   // ════════════════ RANK 3 — schwer (Jargon, Modellcodes, Fallen) ════════════════
   { label: "Saugroboter-Modelle", rank: 3, words: ["L10s", "Qrevo", "Saros", "Z60", "X40"] },
@@ -148,9 +168,7 @@ export const CONNECTION_GROUPS: CuratedGroup[] = [
   { label: "RAID-Level", rank: 3, words: ["0", "1", "5", "6", "10"] },
   { label: "Farbtemperatur", rank: 3, words: ["2700", "3000", "4000", "5000", "6500"] },
   { label: "Funkfrequenzen", rank: 3, words: ["433", "868", "915", "2400", "5000"] },
-  { label: "Schrauben-Antriebe (Bits)", rank: 3, words: ["Torx", "Innensechskant", "Schlitz", "Kreuzschlitz", "Pozidriv"] },
-  { label: "Batterie-Zellformate", rank: 3, words: ["18650", "AA", "AAA", "9-Volt-Block", "Autobatterie"] },
-  { label: "Smarte Knopfzellen-Batterien", rank: 3, words: ["CR2032", "CR2025", "CR2450", "CR2016", "CR1632"] },
+  { label: "Knopfzellen (CR-Typen)", rank: 3, words: ["CR2032", "CR2025", "CR2450", "CR2016", "CR1632"] },
   { label: "Linux-Verzeichnisse", rank: 3, words: ["etc", "var", "opt", "home", "usr"] },
 
   // Sibling traps — these mirror the theme of groups that already exist (vacuum brands,
@@ -189,18 +207,27 @@ export const CONNECTION_GROUPS: CuratedGroup[] = [
   { label: "Aderfarben (Drehstrom)", rank: 3, words: ["Braun", "Schwarz", "Grau", "Blau", "Grün-Gelb"] },
   { label: "Installationskabel-Typen", rank: 3, words: ["NYM-J", "NYY-J", "H07RN-F", "NYIF-J", "J-Y(St)Y"] },
   { label: "Aktor-Formfaktoren", rank: 3, words: ["Hutschiene", "Unterputz", "Aufputz", "Zwischenstecker", "Reiheneinbau"] },
-  { label: "Bilddatei-Endungen", rank: 3, words: ["PNG", "JPEG", "WEBP", "GIF", "SVG"] },
-  { label: "Audio-Dateiformate", rank: 3, words: ["MP3", "FLAC", "WAV", "AAC", "OGG"] },
   { label: "USB-Steckertypen", rank: 3, words: ["A", "B", "C", "Mini", "Micro"] },
   { label: "Video-Codecs", rank: 3, words: ["H.264", "H.265", "AV1", "VP9", "ProRes"] },
-  { label: "Apple Produkt-Varianten", rank: 3, words: ["Pro", "Max", "Air", "Mini", "Plus"] }, // Kommen bei iPhone/Mac/iPad/AirPods vor!
-  { label: "Klassische Windows-Versionen", rank: 3, words: ["XP", "Vista", "95", "98", "2000"] },
-  { label: "Batterie-Zustände (Battery Management System)", rank: 3, words: ["SoC", "SoH", "SoF", "DoD", "BMS"] }, // State of Charge, State of Health...
+  { label: "Apple Produkt-Varianten", rank: 3, words: ["Pro", "Max", "Air", "Mini", "Plus"] }, // bei iPhone/Mac/iPad/AirPods
+  { label: "Batterie-Kennwerte (BMS)", rank: 3, words: ["SoC", "SoH", "SoF", "DoD", "BMS"] }, // State of Charge/Health/Function, Depth of Discharge
   { label: "Verkabelungs-Topologien", rank: 3, words: ["Stern", "Bus", "Ring", "Baum", "Vermascht"] },
-  { label: "SFP Transceiver-Formfaktoren", rank: 3, words: ["SFP", "SFP+", "QSFP", "QSFP+", "OSFP"] }, // Von 1G bis 800G
-  { label: "IP-Telefonie-Standards (VoIP)", rank: 3, words: ["SIP", "RTP", "STUN", "TURN", "VoIP"] },
-  { label: "Unterhaltungselektronik-Zertifikate", rank: 3, words: ["CE", "GS", "RoHS", "TÜV", "FCC"] }, // Extrem bekannt in DE!
-  { label: "Glasfaser-Ausbaustufen (Infrastruktur)", rank: 3, words: ["FTTH", "FTTB", "FTTC", "FTTN", "FTTO"] }, // Home, Building, Curb, Node, Office
-  { label: "HA-Zeit-Trigger (Umgangssprachlich)", rank: 3, words: ["Sonnenaufgang", "Sonnenuntergang", "Täglich", "Wöchentlich", "Stündlich"] },
-  { label: "Mikrocontroller-Schnittstellen (Pins)", rank: 3, words: ["VCC", "GND", "TX", "RX", "SDA"] },
+  { label: "SFP-Transceiver-Formfaktoren", rank: 3, words: ["SFP", "SFP+", "QSFP", "QSFP+", "OSFP"] }, // 1G bis 800G
+  { label: "IP-Telefonie (VoIP)", rank: 3, words: ["SIP", "RTP", "STUN", "TURN", "VoIP"] },
+  { label: "Glasfaser-Ausbaustufen", rank: 3, words: ["FTTH", "FTTB", "FTTC", "FTTN", "FTTO"] }, // Home, Building, Curb, Node, Office
+  { label: "Mikrocontroller-Pins", rank: 3, words: ["VCC", "GND", "TX", "RX", "SDA"] },
+
+  // Storage-media trap — all 15 are data storage, split only by physical principle
+  // (flash / magnetic / optical). Shared tokens (SSD, HDD, USB-Stick, microSD) match
+  // existing groups exactly, so those never co-serve; the three below share nothing with
+  // each other and can all land on one board.
+  { label: "Halbleiter-Speicher", rank: 3, words: ["NVMe", "SSD", "USB-Stick", "microSD", "Flash-Speicher"] },
+  { label: "Magnetspeicher", rank: 3, words: ["Magnete", "HDD", "Festplatte", "Magnetband", "Kassette"] },
+  { label: "Optische Datenträger", rank: 3, words: ["CD", "DVD", "Blu-ray", "Disc", "Laserkopf"] },
+
+  // Electrical / serial deep cuts.
+  { label: "Gängige Baudraten", rank: 3, words: ["9600", "115200", "19200", "38400", "57600"] },
+  { label: "Strom-Verteilerkästen", rank: 3, words: ["Hauptverteilung", "Unterverteilung", "Zählerschrank", "Kleinverteiler", "Aufputzverteiler"] },
+  // The "5 Sicherheitsregeln" — shortened to keywords so they fit a tile.
+  { label: "5 Sicherheitsregeln (Elektro)", rank: 3, words: ["Freischalten", "Sichern", "Spannungsfreiheit", "Erden", "Abdecken"] },
 ];
