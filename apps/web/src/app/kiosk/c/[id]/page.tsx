@@ -14,6 +14,7 @@ import { VideoIdeas } from "../../VideoIdeas";
 import { SponsorsPanel, SponsorsEmpty } from "../../SponsorsPanel";
 import { ChannelRhythm } from "../../ChannelRhythm";
 import { ChannelBarcode } from "../../ChannelBarcode";
+import { TranscriptPanel } from "../../TranscriptPanel";
 import { resolveChannelTab } from "../../channelTabs";
 
 export const dynamic = "force-dynamic";
@@ -559,6 +560,10 @@ export default async function KioskChannelPage({
             weightLabel="gemeinsame Videos"
             open
           />
+
+          <Section id="sprache" title="Sprechweise (aus Transkripten)" open>
+            <TranscriptPanel channelId={id} />
+          </Section>
         </>
       )}
 

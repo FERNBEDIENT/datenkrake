@@ -2497,6 +2497,50 @@ button.k-foot-item {
 .k-bigstat-l { font-size: 14px; color: var(--primary-text-color); }
 .k-bigstat-c { font-size: 13px; color: var(--secondary-text-color); line-height: 1.45; }
 
+/* "Das Rezept": claim + proof rows. The imperative reads big; the evidence and
+   sample size sit muted beneath it; thin (n < 30) steps are dimmed and flagged. */
+.k-recipe { display: flex; flex-direction: column; gap: 10px; }
+.k-recipe-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--divider-color);
+  border-left: 3px solid var(--primary-color);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.k-recipe-step.is-thin { border-left-color: var(--disabled-text-color); opacity: 0.72; }
+.k-recipe-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.k-recipe-instruction { font-size: 17px; line-height: 1.35; color: var(--primary-text-color); }
+.k-recipe-evidence { font-size: 13px; line-height: 1.5; color: #888; }
+.k-recipe-n { color: var(--disabled-text-color); white-space: nowrap; }
+.k-recipe-thin { font-size: 13px; line-height: 1.5; color: var(--disabled-text-color); font-style: italic; }
+.k-recipe-stat {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  min-width: 84px;
+}
+.k-recipe-stat-v { font-size: 26px; font-weight: 400; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--primary-text-color); }
+.k-recipe-stat-l { font-size: 11px; color: var(--secondary-text-color); margin-top: 2px; }
+
+/* closing checklist: one imperative per line with its key number */
+.k-recipe-checklist { display: flex; flex-direction: column; }
+.k-recipe-check { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--divider-color); }
+.k-recipe-check:last-child { border-bottom: none; }
+.k-recipe-check-mark { flex: 0 0 16px; color: var(--success-color); font-variant-numeric: tabular-nums; }
+.k-recipe-check-t { flex: 1; font-size: 14px; color: var(--primary-text-color); line-height: 1.4; }
+.k-recipe-check-n { flex: 0 0 auto; font-size: 13px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .k-recipe-step { flex-direction: column; align-items: stretch; gap: 8px; }
+  .k-recipe-stat { flex-direction: row; align-items: baseline; gap: 8px; }
+  .k-recipe-instruction { font-size: 16px; }
+}
+
 /* correlation diverging bars */
 .k-corr { display: flex; flex-direction: column; gap: 4px; }
 .k-corr-row { display: flex; align-items: center; gap: 16px; min-height: 40px; }

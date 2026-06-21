@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { VideoChange, VideoChangesResp } from "@/lib/api";
-import { fmtNum } from "@/lib/fmt";
+import { fmtNum, fmtDec } from "@/lib/fmt";
 
 // Renders the "nachträglich geändert" block (videos whose title/thumbnail was
 // swapped after publishing). Extracted from the old /kiosk/aenderungen route so it
@@ -40,8 +40,8 @@ function fmtVph(v: number): string {
 // visibly differ — 37.42K, not 37K.
 function fmtViews(v: number): string {
   if (v < 1000) return String(v);
-  if (v < 1_000_000) return (v / 1000).toFixed(2) + "K";
-  return (v / 1_000_000).toFixed(2) + "M";
+  if (v < 1_000_000) return fmtDec(v / 1000, 2) + " Tsd.";
+  return fmtDec(v / 1_000_000, 2) + " Mio.";
 }
 
 const KIND_LABEL: Record<VideoChange["kind"], string> = {

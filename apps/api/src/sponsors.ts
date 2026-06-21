@@ -96,6 +96,16 @@ export type IntentBucket = {
   examples: ExampleVideo[];
 };
 
+// Median lifetime views of sponsored vs. non-sponsored videos — the "does an ad
+// read cost reach?" answer. Audience-side numbers (views), so it speaks to whether
+// monetising hurts distribution, not whether YouTube punishes it.
+export type SponsorViewLift = {
+  sponsoredMedianViews: number;
+  nonSponsoredMedianViews: number;
+  sponsoredN: number;
+  nonSponsoredN: number;
+};
+
 export type Sponsors =
   | { status: "not_ready" }
   | {
@@ -111,6 +121,8 @@ export type Sponsors =
         discountCodes: number;
         avgCommercialIntent: number;
       };
+      /** Median views with vs. without a sponsor; null if either side is empty. */
+      viewLift: SponsorViewLift | null;
       topSponsors: SponsorAgg[];
       codes: DiscountCode[];
       placements: PlacementBucket[];
@@ -540,6 +552,36 @@ export async function computeSponsors(
     WHERE NULLIF(trim(d->>'code'), '') IS NOT NULL ${onChan}
   `))[0];
 
+  // Median views, split by whether the video carries a sponsor read. Uses each
+  // video's latest snapshot; only videos with a real view count contribute.
+  const viewLiftRows = await db.execute<{ sponsored: boolean; n: number; median_views: number | null }>(sql`
+    WITH latest_views AS (
+      SELECT DISTINCT ON (video_id) video_id, views
+      FROM video_stats
+      ORDER BY video_id, observed_at DESC
+    )
+    SELECT
+      COALESCE((a.data->'videoStats'->>'hasSponsor')::boolean, false) AS sponsored,
+      count(*)::int AS n,
+      percentile_cont(0.5) WITHIN GROUP (ORDER BY lv.views)::float AS median_views
+    FROM analysis_llm_video a
+    JOIN videos v ON v.id = a.video_id
+    JOIN latest_views lv ON lv.video_id = a.video_id
+    WHERE lv.views IS NOT NULL AND lv.views > 0 ${onChan}
+    GROUP BY 1
+  `);
+  const sponRow = viewLiftRows.find((r) => r.sponsored === true);
+  const nonRow = viewLiftRows.find((r) => r.sponsored === false);
+  const viewLift: SponsorViewLift | null =
+    sponRow && nonRow && Number(sponRow.n) > 0 && Number(nonRow.n) > 0
+      ? {
+          sponsoredMedianViews: Math.round(Number(sponRow.median_views ?? 0)),
+          nonSponsoredMedianViews: Math.round(Number(nonRow.median_views ?? 0)),
+          sponsoredN: Number(sponRow.n),
+          nonSponsoredN: Number(nonRow.n),
+        }
+      : null;
+
   const withSponsor = Number(head?.with_sponsor ?? 0);
 
   return {
@@ -555,6 +597,7 @@ export async function computeSponsors(
       discountCodes: Number(codeCount?.n ?? 0),
       avgCommercialIntent: Number(head?.avg_ci ?? 0),
     },
+    viewLift,
     topSponsors: topSponsorRows.map((r) => ({
       sponsor: r.sponsor,
       videos: Number(r.videos),

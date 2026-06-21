@@ -12,10 +12,12 @@ import { computeOverallStats } from "./stats.js";
 import { computeCommentStats } from "./comment-stats.js";
 import { computeEngagementTiming } from "./engagement-timing.js";
 import { computeHalfLife } from "./half-life.js";
+import { computeChannelGrowth } from "./channel-growth.js";
 import { computeUploadRhythm } from "./upload-rhythm.js";
 import { computeAbTests } from "./ab-tests.js";
 import { computeVideoChanges } from "./video-changes.js";
 import { computeThumbnailStats } from "./thumbnail-stats.js";
+import { computeTranscriptStats } from "./transcript-stats.js";
 import { computeChannelBarcode } from "./barcode.js";
 import { computeViewDuel } from "./view-duel.js";
 import { computeStockUniverse, sampleStockRounds } from "./stock-game.js";
@@ -112,6 +114,8 @@ app.get("/engagement-timing", async () => cachedStats("engagement-timing", () =>
 app.get("/upload-rhythm", async () => cachedStats("upload-rhythm", () => computeUploadRhythm(db)));
 
 app.get("/half-life", async () => cachedStats("half-life", () => computeHalfLife(db)));
+
+app.get("/channel-growth", async () => cachedStats("channel-growth", () => computeChannelGrowth(db)));
 
 // "Video-Börse": read a launch curve like a stock chart, go long/short on whether
 // it beats the market expectation. The heavy part — reconstructing 14-day curves
@@ -255,6 +259,10 @@ app.get<{ Querystring: { channel?: string } }>("/politics", async (req) =>
 
 app.get<{ Querystring: { channel?: string } }>("/thumbnail-stats", async (req) =>
   cachedStats(`thumbnail-stats:${req.query.channel ?? ""}`, () => computeThumbnailStats(db, req.query.channel)),
+);
+
+app.get<{ Querystring: { channel?: string } }>("/transcript-stats", async (req) =>
+  cachedStats(`transcript-stats:${req.query.channel ?? ""}`, () => computeTranscriptStats(db, req.query.channel)),
 );
 
 app.get("/metrics", async (_req, reply) => {

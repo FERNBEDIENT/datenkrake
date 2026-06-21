@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtRelative } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtRelative, fmtDec } from "@/lib/fmt";
 import { PublishHeatmap } from "@/components/PublishHeatmap";
 import { NetworkGraph } from "@/app/netzwerk/NetworkGraph";
 import { BarsV, LorenzCurve, SentimentBar, HBars } from "@/components/KioskCharts";
@@ -21,6 +21,8 @@ import { SponsorsPanel, SponsorsEmpty } from "./SponsorsPanel";
 import { SponsorInsights } from "./SponsorInsights";
 import { RhythmLeaderboard } from "./RhythmLeaderboard";
 import { VideoChanges } from "./VideoChanges";
+import { ChannelGrowth, ChannelGrowthEmpty } from "./ChannelGrowth";
+import { TranscriptPanel } from "./TranscriptPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +59,7 @@ export default async function KioskHome({
   const needSponsors = tab === "werbung";
   const needRhythm = tab === "aktivitaet";
   const needChanges = tab === "videos";
+  const needGrowth = tab === "kanaele";
   const [
     chanResp,
     net,
@@ -70,6 +73,7 @@ export default async function KioskHome({
     sponsorInsightsResp,
     rhythmResp,
     changesResp,
+    growthResp,
   ] = await Promise.all([
     api.channels(),
     needNetwork ? safe(api.network()) : Promise.resolve(null),
@@ -83,6 +87,7 @@ export default async function KioskHome({
     needSponsors ? safe(api.sponsorInsights()) : Promise.resolve(null),
     needRhythm ? safe(api.uploadRhythm()) : Promise.resolve(null),
     needChanges ? safe(api.videoChanges()) : Promise.resolve(null),
+    needGrowth ? safe(api.channelGrowth()) : Promise.resolve(null),
   ]);
   // Newest published videos for the bottom of the Videos tab. The activity feed
   // mixes in post-upload title/thumbnail edits, so keep only genuine uploads.
@@ -94,6 +99,7 @@ export default async function KioskHome({
     sponsorInsightsResp?.status === "ok" ? sponsorInsightsResp : null;
   const rhythm = rhythmResp ?? null;
   const changes = changesResp ?? null;
+  const growth = growthResp?.status === "ok" ? growthResp : null;
 
   const channels = chanResp?.channels ?? [];
   if (channels.length === 0) throw new Error("kiosk: no channel data");
@@ -285,6 +291,8 @@ export default async function KioskHome({
             </div>
           </section>
 
+          {needGrowth && (growth ? <ChannelGrowth data={growth} /> : <ChannelGrowthEmpty />)}
+
           {stats && (
             <section className="k-card">
               <div className="k-card-h"><span>Wie konzentriert ist die Szene?</span></div>
@@ -295,9 +303,9 @@ export default async function KioskHome({
                   context={`100% hieße: jeder Kanal lädt gleich viel. Bei ${channels.length} Kanälen liegt die Vielfalt hier.`}
                 />
                 <BigStat
-                  value={stats.channels.entropy.toFixed(2)}
+                  value={fmtDec(stats.channels.entropy, 2)}
                   label="Shannon-Entropie (Bit)"
-                  context={`von max. ${stats.channels.entropyMax.toFixed(2)} Bit — Maß für die Themen-/Kanalvielfalt.`}
+                  context={`von max. ${fmtDec(stats.channels.entropyMax, 2)} Bit — Maß für die Themen-/Kanalvielfalt.`}
                 />
                 {(() => {
                   const lead = stats.channels.distribution[0];
@@ -387,7 +395,7 @@ export default async function KioskHome({
                   tone="bad"
                 />
                 <BigStat
-                  value={comments.likes.gini.toFixed(2)}
+                  value={fmtDec(comments.likes.gini, 2)}
                   label="Gini der Kommentar-Likes"
                   context="Auch unter Kommentaren gilt: wenige ernten fast alle Likes."
                 />
@@ -484,7 +492,7 @@ export default async function KioskHome({
                 <section className="k-card">
                   <div className="k-card-h"><span>Wer bekommt die Likes?</span></div>
                   <p className="k-card-note">Durchschnittliche Likes pro Kommentar nach Autor-Typ.</p>
-                  <CompareBars data={tiers} fmt={(n) => n.toFixed(1)} />
+                  <CompareBars data={tiers} fmt={(n) => fmtDec(n, 1)} />
                 </section>
               ) : null;
             })()}
@@ -630,7 +638,7 @@ export default async function KioskHome({
                 />
                 {stats.publishingDetail && stats.publishingDetail.medianGapDays != null && (
                   <BigStat
-                    value={`${stats.publishingDetail.medianGapDays.toFixed(1)} T`}
+                    value={`${fmtDec(stats.publishingDetail.medianGapDays, 1)} T`}
                     label="zwischen zwei Uploads (Median)"
                     context="Typischer Abstand zwischen zwei Videos eines Kanals."
                   />
@@ -846,6 +854,8 @@ export default async function KioskHome({
 
       {tab === "halbwertszeit" &&
         (halfLife ? <HalfLifePanel data={halfLife} /> : <HalfLifeEmpty />)}
+
+      {tab === "sprache" && <TranscriptPanel />}
     </div>
   );
 }

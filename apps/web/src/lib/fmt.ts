@@ -5,14 +5,29 @@ export function fmtNum(n: number | string | null | undefined): string {
   return v.toLocaleString("de-DE");
 }
 
+// German-style compact notation, matching how German YouTube abbreviates:
+// 1,2 Tsd. · 12 Tsd. · 1,2 Mio. · 1,3 Mrd. (comma decimal, space before unit).
 export function fmtShort(n: number | string | null | undefined): string {
   if (n == null) return "-";
   const v = typeof n === "string" ? Number(n) : n;
   if (!isFinite(v)) return "-";
-  if (v < 1000) return String(v);
-  if (v < 1_000_000) return (v / 1000).toFixed(v < 10_000 ? 1 : 0) + "K";
-  if (v < 1_000_000_000) return (v / 1_000_000).toFixed(v < 10_000_000 ? 1 : 0) + "M";
-  return (v / 1_000_000_000).toFixed(1) + "B";
+  const sign = v < 0 ? "-" : "";
+  const abs = Math.abs(v);
+  if (abs < 1000) return sign + fmtDec(abs, 0);
+  if (abs < 1_000_000) return sign + fmtDec(abs / 1000, abs < 10_000 ? 1 : 0) + " Tsd.";
+  if (abs < 1_000_000_000) return sign + fmtDec(abs / 1_000_000, abs < 10_000_000 ? 1 : 0) + " Mio.";
+  return sign + fmtDec(abs / 1_000_000_000, abs < 10_000_000_000 ? 1 : 0) + " Mrd.";
+}
+
+// German decimal formatting (comma separator) with a fixed number of fraction digits.
+export function fmtDec(n: number | string | null | undefined, digits = 1): string {
+  if (n == null) return "-";
+  const v = typeof n === "string" ? Number(n) : n;
+  if (!isFinite(v)) return "-";
+  return v.toLocaleString("de-DE", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 }
 
 export function fmtDuration(s: number | null | undefined): string {

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { UploadRhythm, UploadRhythmChannel, UploadRhythmPeriodKey } from "@/lib/api";
 import { CompareBars, ActivityGrid } from "@/components/KioskStats";
 import { chanColor, fmtClock, DOW_SHORT } from "./rhythm";
+import { fmtDec } from "@/lib/fmt";
 
 const ACCENT2 = "var(--accent-color)";
 
@@ -156,8 +157,8 @@ export function UploadCompare({ periods }: { periods: UploadRhythm["periods"] })
     value: (c: UploadRhythmChannel) => number;
     fmt: (n: number) => string;
   }[] = [
-    { title: "Uploads pro Woche", note: "Frequenz über die getrackte Zeitspanne.", value: (c) => c.uploadsPerWeek, fmt: (n) => n.toFixed(1) },
-    { title: "Median-Abstand", note: "Typische Tage zwischen zwei Uploads.", value: (c) => c.medianGapDays ?? 0, fmt: (n) => `${n.toFixed(1)} T` },
+    { title: "Uploads pro Woche", note: "Frequenz über die getrackte Zeitspanne.", value: (c) => c.uploadsPerWeek, fmt: (n) => fmtDec(n, 1) },
+    { title: "Median-Abstand", note: "Typische Tage zwischen zwei Uploads.", value: (c) => c.medianGapDays ?? 0, fmt: (n) => `${fmtDec(n, 1)} T` },
     { title: "Regelmäßigkeit", note: "Wie gleichmäßig die Abstände sind (0–100).", value: (c) => c.regularityScore, fmt: (n) => `${Math.round(n)}` },
     { title: "Feste Sendezeit", note: "Wie eng die Uhrzeit gebündelt ist (0–100).", value: (c) => c.scheduleScore, fmt: (n) => `${Math.round(n)}` },
     { title: "Auf die Viertelstunde", note: "Anteil exakt auf :00/:15/:30/:45.", value: (c) => c.onQuarterPct, fmt: (n) => `${Math.round(n)}%` },
@@ -261,7 +262,7 @@ export function UploadCompare({ periods }: { periods: UploadRhythm["periods"] })
                     <span className="k-winner-dot" style={{ background: chanColor(c.id) }} />
                     {c.title ?? c.id}
                   </div>
-                  <div className="k-dial-sub">{fmtClock(c.typicalHour)} · ±{c.hourSpreadHours.toFixed(1)} h</div>
+                  <div className="k-dial-sub">{fmtClock(c.typicalHour)} · ±{fmtDec(c.hourSpreadHours, 1)} h</div>
                 </div>
               ))}
             </div>

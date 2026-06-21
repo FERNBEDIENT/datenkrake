@@ -657,6 +657,45 @@ export type HalfLifeResp =
 
 export type HalfLifeOk = Extract<HalfLifeResp, { status: "ok" }>;
 
+// ---- channel growth (mirrors apps/api/src/channel-growth.ts) ----
+export type GrowthChannel = {
+  id: string;
+  title: string | null;
+  spanDays: number;
+  points: number;
+  firstAt: string;
+  lastAt: string;
+  subsFirst: number | null;
+  subsLast: number | null;
+  subsDelta: number | null;
+  subsPctTotal: number | null;
+  subsPctPer30d: number | null;
+  subsPerDay: number | null;
+  viewsFirst: number | null;
+  viewsLast: number | null;
+  viewsDelta: number | null;
+  viewsPerDay: number | null;
+  viewsPctPer30d: number | null;
+};
+export type GrowthRaceLine = {
+  id: string;
+  title: string | null;
+  subs: (number | null)[];
+  views: (number | null)[];
+};
+export type ChannelGrowthResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      generatedAt: string;
+      minSpanDays: number;
+      n: number;
+      maxSpanDays: number;
+      channels: GrowthChannel[];
+      race: { dayOffsets: number[]; lines: GrowthRaceLine[] };
+    };
+export type ChannelGrowthOk = Extract<ChannelGrowthResp, { status: "ok" }>;
+
 // ---- upload rhythm (mirrors apps/api/src/upload-rhythm.ts) ----
 export type UploadRhythmChannel = {
   id: string;
@@ -768,6 +807,12 @@ export type SponsorsResp =
         discountCodes: number;
         avgCommercialIntent: number;
       };
+      viewLift: {
+        sponsoredMedianViews: number;
+        nonSponsoredMedianViews: number;
+        sponsoredN: number;
+        nonSponsoredN: number;
+      } | null;
       topSponsors: SponsorAgg[];
       codes: SponsorDiscountCode[];
       placements: SponsorPlacementBucket[];
@@ -1151,6 +1196,7 @@ export const api = {
   engagementTiming: () => get<EngagementTiming>("/engagement-timing"),
   uploadRhythm: () => get<UploadRhythm>("/upload-rhythm"),
   halfLife: () => get<HalfLifeResp>("/half-life"),
+  channelGrowth: () => get<ChannelGrowthResp>("/channel-growth"),
   guessVariants: (limit = 24) => get<GuessResp>(`/guess-variants?limit=${limit}`),
   viewDuel: (limit = 120) => get<ViewDuelResp>(`/view-duel?limit=${limit}`),
   stockGame: () => get<StockGameResp>("/stock-game"),
@@ -1215,7 +1261,27 @@ export const api = {
   graph: (scope: string) => get<GraphResp>(`/graph/${scope}`),
   thumbnailStats: (channel?: string) =>
     get<ThumbStats>(`/thumbnail-stats${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
+  transcriptStats: (channel?: string) =>
+    get<TranscriptStats>(`/transcript-stats${channel ? `?channel=${encodeURIComponent(channel)}` : ""}`),
+  keywordTrends: (q: string) => get<KeywordTrendsResult>(`/keyword-trends?q=${encodeURIComponent(q)}`),
   channelBarcode: (id: string) => get<ChannelBarcode>(`/channels/${id}/barcode`),
+};
+
+export type TranscriptStats = {
+  generatedAt: string;
+  counts: { analyzed: number; totalWords: number; withDuration: number };
+  overall: { medianWpm: number; medianFillerPer100: number; medianWordsPerVideo: number } | null;
+  correlations: Array<{ key: string; label: string; spearman: number; n: number }>;
+  speedLift: { fastMedianViews: number; slowMedianViews: number; fastN: number; slowN: number; thresholdWpm: number } | null;
+  channels: Array<{
+    channel: string | null;
+    n: number;
+    wpm: number;
+    wordsPerVideo: number;
+    talkDensity: number | null;
+    fillerPer100: number;
+    richness: number;
+  }>;
 };
 
 export type ThumbStats = {

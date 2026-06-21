@@ -2,6 +2,7 @@ import type { UploadRhythm, UploadRhythmChannel } from "@/lib/api";
 import { UploadCompare } from "./uploads/UploadCompare";
 import { RegularityTable } from "./uploads/RegularityTable";
 import { chanColor, fmtClock, DOW_FULL } from "./uploads/rhythm";
+import { fmtDec } from "@/lib/fmt";
 
 // Cross-channel upload-rhythm leaderboard, extracted from the old /kiosk/uploads
 // route so it can fold into the Overview "Aktivität" tab. Presentation only — the
@@ -77,7 +78,7 @@ export function RhythmLeaderboard({ rhythm }: { rhythm: UploadRhythm }) {
             metric={mostRegular ? `${mostRegular.regularityScore}/100` : ""}
             context={
               mostRegular?.medianGapDays != null
-                ? `alle ${mostRegular.medianGapDays.toFixed(1)} Tage ein Video`
+                ? `alle ${fmtDec(mostRegular.medianGapDays, 1)} Tage ein Video`
                 : "gleichmäßigste Abstände"
             }
           />
@@ -87,7 +88,7 @@ export function RhythmLeaderboard({ rhythm }: { rhythm: UploadRhythm }) {
             metric={mostScheduled ? `${mostScheduled.scheduleScore}/100` : ""}
             context={
               mostScheduled
-                ? `meist um ${fmtClock(mostScheduled.typicalHour)} ± ${mostScheduled.hourSpreadHours.toFixed(1)} h`
+                ? `meist um ${fmtClock(mostScheduled.typicalHour)} ± ${fmtDec(mostScheduled.hourSpreadHours, 1)} h`
                 : "engste Uhrzeit"
             }
           />
@@ -100,7 +101,7 @@ export function RhythmLeaderboard({ rhythm }: { rhythm: UploadRhythm }) {
           <Winner
             category="Fleißigster Kanal"
             channel={mostFrequent}
-            metric={mostFrequent ? `${mostFrequent.uploadsPerWeek.toFixed(1)}/Wo` : ""}
+            metric={mostFrequent ? `${fmtDec(mostFrequent.uploadsPerWeek, 1)}/Wo` : ""}
             context={mostFrequent ? `meist ${DOW_FULL[mostFrequent.topDow - 1]}s` : "höchste Frequenz"}
           />
         </div>

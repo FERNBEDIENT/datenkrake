@@ -1,5 +1,5 @@
 import type { VideoRow, PublishingDetail, UploadRhythmChannel } from "@/lib/api";
-import { fmtNum } from "@/lib/fmt";
+import { fmtNum, fmtDec } from "@/lib/fmt";
 import { DOW_FULL, fmtClock } from "./uploads/rhythm";
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -171,7 +171,7 @@ export function ChannelRhythm({
     <>
       <div className="k-tiles">
         <div className="k-tile">
-          <div className="v">{uploadsPerWeek.toFixed(1)}</div>
+          <div className="v">{fmtDec(uploadsPerWeek, 1)}</div>
           <div className="l">Uploads/Woche (Ø)</div>
         </div>
         <div className="k-tile">
@@ -179,7 +179,7 @@ export function ChannelRhythm({
           <div className="l">datierte Uploads</div>
         </div>
         <div className="k-tile">
-          <div className="v">{medianGapDays != null ? `${medianGapDays.toFixed(1)} T` : "–"}</div>
+          <div className="v">{medianGapDays != null ? `${fmtDec(medianGapDays, 1)} T` : "–"}</div>
           <div className="l">Median-Abstand</div>
         </div>
         <div className="k-tile">
@@ -216,7 +216,7 @@ export function ChannelRhythm({
         </p>
         <SvgBars bars={weeklyBars} />
         <p className="k-card-note" style={{ marginTop: 12, marginBottom: 0 }}>
-          {fmtNum(buckets.length)} Wochen erfasst · Ø {uploadsPerWeek.toFixed(1)} Uploads/Woche · stärkste Woche{" "}
+          {fmtNum(buckets.length)} Wochen erfasst · Ø {fmtDec(uploadsPerWeek, 1)} Uploads/Woche · stärkste Woche{" "}
           {new Date(peakWeek.start).toLocaleDateString("de-DE", { day: "2-digit", month: "short", year: "numeric" })}{" "}
           mit {peakWeek.count} Uploads
         </p>

@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDuration, fmtRelative, fmtTs } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDuration, fmtRelative, fmtTs, fmtDec } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SentimentBar } from "@/components/KioskCharts";
@@ -149,7 +149,7 @@ function CtaProfil({ ctas, scope, perVideo }: { ctas: CtaStats; scope: string; p
       )}
       <p className="k-card-note" style={{ margin: "12px 0 0" }}>
         {perVideo != null
-          ? `Ø ${perVideo.toFixed(1)} Aufrufe pro Video · ${ctas.total} insgesamt erkannt`
+          ? `Ø ${fmtDec(perVideo, 1)} Aufrufe pro Video · ${ctas.total} insgesamt erkannt`
           : `${ctas.total} Aufrufe im Transkript erkannt`}
       </p>
     </section>
@@ -392,7 +392,7 @@ export default async function KioskVideoPage({
             <div className="k-tile"><div className="v">{fmtShort(latest?.views ?? null)}</div><div className="l">Aufrufe</div></div>
             {latest?.likes != null && <div className="k-tile"><div className="v">{fmtShort(latest.likes)}</div><div className="l">Likes</div></div>}
             {latest?.comments != null && <div className="k-tile"><div className="v">{fmtShort(latest.comments)}</div><div className="l">Kommentare</div></div>}
-            {likeRate != null && <div className="k-tile"><div className="v">{likeRate.toFixed(1)}%</div><div className="l">Like-Quote</div></div>}
+            {likeRate != null && <div className="k-tile"><div className="v">{fmtDec(likeRate, 1)}%</div><div className="l">Like-Quote</div></div>}
             <div className="k-tile"><div className="v">{fmtDuration(video.durationS)}</div><div className="l">{video.isShort ? "Short" : "Dauer"}</div></div>
             <div className="k-tile">
               <div
@@ -762,7 +762,7 @@ export default async function KioskVideoPage({
               )}
               <div className="k-tile"><div className="v">{Math.round(va.fillerRate)}</div><div className="l">Füllwörter/1000</div></div>
               <div className="k-tile"><div className="v">{Math.round(va.mtld)}</div><div className="l">Wortvielfalt (MTLD)</div></div>
-              <div className="k-tile"><div className="v">{va.sentiment.normalizedScore.toFixed(2)}</div><div className="l">Stimmung (−1…1)</div></div>
+              <div className="k-tile"><div className="v">{fmtDec(va.sentiment.normalizedScore, 2)}</div><div className="l">Stimmung (−1…1)</div></div>
               <div className="k-tile"><div className="v">{Math.round(va.lexicalDensity * 100)}%</div><div className="l">Inhaltswörter</div></div>
               {va.sponsorMentionCount > 0 && (
                 <div className="k-tile"><div className="v">{va.sponsorMentionCount}</div><div className="l">Sponsor-Hinweise</div></div>

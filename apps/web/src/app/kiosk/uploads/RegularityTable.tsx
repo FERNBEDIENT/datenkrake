@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { UploadRhythmChannel } from "@/lib/api";
 import { chanColor, fmtClock } from "./rhythm";
+import { fmtDec } from "@/lib/fmt";
 
 type SortKey =
   | "title"
@@ -99,13 +100,13 @@ export function RegularityTable({ channels }: { channels: UploadRhythmChannel[] 
                 <span className="k-winner-dot" style={{ background: chanColor(c.id) }} />
                 {c.title ?? c.id}
               </th>
-              <td className="num">{c.uploadsPerWeek.toFixed(1)}</td>
+              <td className="num">{fmtDec(c.uploadsPerWeek, 1)}</td>
               <td className="num">
-                {c.medianGapDays != null ? `${c.medianGapDays.toFixed(1)} T` : "–"}
+                {c.medianGapDays != null ? `${fmtDec(c.medianGapDays, 1)} T` : "–"}
               </td>
               <td className="num">
                 {fmtClock(c.typicalHour)}
-                <span className="k-rt-sub"> ±{c.hourSpreadHours.toFixed(1)}h</span>
+                <span className="k-rt-sub"> ±{fmtDec(c.hourSpreadHours, 1)}h</span>
               </td>
               <td className="num">{Math.round(c.weekdayPct)}%</td>
               <td>

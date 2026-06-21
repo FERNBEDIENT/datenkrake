@@ -5,7 +5,7 @@
 // we're already looking at a single channel.
 
 import Link from "next/link";
-import { fmtNum, fmtShort } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDec } from "@/lib/fmt";
 import { BigStat, StatGrid, CompareBars } from "@/components/KioskStats";
 import { CommercialIntentChart } from "./CommercialIntentChart";
 import { SponsorBars } from "./SponsorBars";
@@ -151,7 +151,7 @@ export function SponsorsPanel({
             tone="accent"
           />
           <BigStat
-            value={`${sponsors.totals.avgCommercialIntent.toFixed(1)} / 5`}
+            value={`${fmtDec(sponsors.totals.avgCommercialIntent, 1)} / 5`}
             label="Verkaufsdruck (Ø)"
             context="0 = redaktionell, 5 = Dauerwerbesendung. Der Schnitt über alle analysierten Videos."
           />

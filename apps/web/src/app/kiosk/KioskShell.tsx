@@ -49,6 +49,9 @@ const ICONS: Record<string, string> = {
   // mdiBullhorn
   bullhorn:
     "M12,8H4A2,2 0 0,0 2,10V14A2,2 0 0,0 4,16H5V20A1,1 0 0,0 6,21H8A1,1 0 0,0 9,20V16H12L17,20V4L12,8M21.5,12C21.5,13.71 20.54,15.26 19,16V8C20.53,8.75 21.5,10.3 21.5,12Z",
+  // mdiFormatListChecks — the data-driven recipe / checklist
+  recipe:
+    "M3,5H9V11H3V5M5,7V9H7V7H5M11,7H21V9H11V7M11,15H21V17H11V15M5,20L1.5,16.5L2.91,15.09L5,17.17L9.59,12.58L11,14L5,20Z",
 };
 
 function Icon({ name }: { name: keyof typeof ICONS | string }) {
@@ -208,6 +211,7 @@ export function KioskShell({
   const isHome = path === "/kiosk";
   const isMe = path === "/kiosk/me";
   const isWords = path === "/kiosk/woerter";
+  const isRezept = path === "/kiosk/rezept";
   const isQuiz = path === "/kiosk/quiz";
   const activeChannel = path.startsWith("/kiosk/c/")
     ? decodeURIComponent(path.slice("/kiosk/c/".length))
@@ -221,6 +225,7 @@ export function KioskShell({
   else if (isHome) title = "Übersicht";
   else if (isMe) title = "Finde dich selbst";
   else if (isWords) title = "Finde ein Wort";
+  else if (isRezept) title = "Das Rezept";
   else if (isQuiz) title = "Quiz";
   else if (activeChan) title = activeChan.title ?? activeChan.handle ?? activeChan.id;
   else if (path.startsWith("/kiosk/v/")) title = "Video";
@@ -249,6 +254,10 @@ export function KioskShell({
           <Link href="/kiosk" className={`k-nav-item ${isHome && !inSettings ? "active" : ""}`}>
             <span className="k-ico"><Icon name="dashboard" /></span>
             <span className="k-item-text">Übersicht</span>
+          </Link>
+          <Link href="/kiosk/rezept" className={`k-nav-item ${isRezept ? "active" : ""}`}>
+            <span className="k-ico"><Icon name="recipe" /></span>
+            <span className="k-item-text">Rezept</span>
           </Link>
           <Link href="/kiosk/quiz" className={`k-nav-item ${isQuiz ? "active" : ""}`}>
             <span className="k-ico"><Icon name="gamepad" /></span>
