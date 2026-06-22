@@ -9,25 +9,39 @@ import { CONNECTION_GROUPS, type CuratedGroup } from "./connections-groups.js";
 //   band 1 (leicht) → 3 groups, 3 of 5 words each → 3×3 = 9 tiles
 //   band 2 (mittel) → 4 groups, 4 of 5 words each → 4×4 = 16 tiles
 //   band 3 (schwer) → 5 groups, all 5 words each  → 5×5 = 25 tiles
-// Bands are CUMULATIVE (leicht = rank 1, mittel = ranks 1-2, schwer = all), so easy
+// Bands 1-3 are CUMULATIVE (leicht = rank 1, mittel = ranks 1-2, schwer = all), so easy
 // categories also turn up at higher levels — a wider pool and an easy→hard gradient.
+//
+// Band 4 ("Nur Zahlen", extra-hard) is the exception: it is NOT cumulative and ignores a
+// group's rank entirely. It draws only from groups whose every word contains a digit
+// (ports, chmod octals, RAID levels, refresh rates, channels …), so the whole 5×5 board is
+// nothing but bare numbers and code — no label-shaped word to anchor on.
 //
 // A word MAY appear in several groups in the pool, but the assembler only combines groups
 // whose full five-word sets are pairwise disjoint, so within a puzzle every tile is unique
 // and has exactly one home. The response carries puzzles for all bands (tagged via
 // `rank`); the client filters by the chosen difficulty.
 
-export type Rank = 1 | 2 | 3; // a group's intrinsic difficulty AND the selectable band
+export type Rank = 1 | 2 | 3; // a group's intrinsic difficulty
+export type Band = 1 | 2 | 3 | 4; // the selectable difficulty band (4 = "Nur Zahlen")
 export type ConnGroup = { label: string; words: string[] };
-export type ConnPuzzle = { id: string; rank: Rank; groups: ConnGroup[]; tiles: string[] };
+export type ConnPuzzle = { id: string; rank: Band; groups: ConnGroup[]; tiles: string[] };
 export type ConnectionsResp = { puzzles: ConnPuzzle[] };
 
-const BANDS: Rank[] = [1, 2, 3];
+const BANDS: Band[] = [1, 2, 3, 4];
 const GROUP_WORDS = 5; // every curated group carries exactly five words
-// Square board per band: N groups, N sampled words each. rank 1 → 3, rank 2 → 4, rank 3 → 5.
-const SIZE: Record<Rank, number> = { 1: 3, 2: 4, 3: 5 };
+// Square board per band: N groups, N sampled words each. band 1 → 3, band 2 → 4, bands 3/4 → 5.
+const SIZE: Record<Band, number> = { 1: 3, 2: 4, 3: 5, 4: 5 };
 
 const norm = (s: string) => s.trim().toLowerCase();
+const hasDigit = (s: string) => /\d/.test(s);
+
+// Groups eligible for a band. Bands 1-3 are cumulative on intrinsic rank; band 4 ignores
+// rank and keeps only groups whose every word carries a digit (the all-numbers board).
+function eligible(band: Band): CuratedGroup[] {
+  if (band === 4) return POOL.filter((g) => g.words.every(hasDigit));
+  return POOL.filter((g) => g.rank <= band);
+}
 
 function shuffle<T>(xs: T[]): T[] {
   const a = [...xs];
@@ -87,9 +101,9 @@ function takeDisjoint(bag: CuratedGroup[], count: number): CuratedGroup[] | null
 // Each pass uses every group at most once, so a whole pass of puzzles shares no
 // categories; a new pass reshuffles. This makes a long, varied cycle instead of recycling
 // a handful.
-function buildForBand(band: Rank, perBand: number): ConnPuzzle[] {
+function buildForBand(band: Band, perBand: number): ConnPuzzle[] {
   const size = SIZE[band]; // groups per puzzle AND words shown per group (square board)
-  const groups = POOL.filter((g) => g.rank <= band);
+  const groups = eligible(band);
   if (groups.length < size) return [];
 
   const puzzles: ConnPuzzle[] = [];

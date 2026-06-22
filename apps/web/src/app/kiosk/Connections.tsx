@@ -28,6 +28,7 @@ const DIFFS: { rank: ConnRank; label: string }[] = [
   { rank: 1, label: "Leicht" },
   { rank: 2, label: "Mittel" },
   { rank: 3, label: "Schwer" },
+  { rank: 4, label: "Nur Zahlen" },
 ];
 const DEFAULT_RANK: ConnRank = 2;
 
@@ -169,6 +170,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
 
   const triesLeft = MAX_MISTAKES - board.mistakes;
   const done = board.status !== "playing";
+  // A game is "fresh" until the player commits to it — nothing solved, no mistakes.
+  // Only then may they swap the whole puzzle out for new words without penalty.
+  const fresh = board.solved.length === 0 && board.mistakes === 0;
 
   // The solution for the end screen: solved rows first, then the rest in their true
   // grouping (so a loss still reveals the answer).
@@ -256,6 +260,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
             </div>
             <div className="k-quiz-actions">
               <button type="button" className="k-conn-ghost" onClick={mix}>Mischen</button>
+              {fresh && order.length > 1 && (
+                <button type="button" className="k-conn-ghost" onClick={next}>Neue Wörter</button>
+              )}
               <button
                 type="button"
                 className="k-conn-ghost"

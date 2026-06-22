@@ -116,6 +116,44 @@ export function extractLikes(nextJson: unknown): number | null {
   return likes;
 }
 
+/** One bucket of the "most replayed" graph. `score` is YouTube's already-normalised
+ * replay intensity (0…1, where 1 is the single most-rewatched moment of the video). */
+export type HeatmapMarker = { startMs: number; durationMs: number; score: number };
+
+/**
+ * The "most replayed" heatmap from a /next payload. It rides along the anonymous WEB
+ * watch-next response under frameworkUpdates → an entity whose markersList.markerType
+ * is "MARKER_TYPE_HEATMAP". Only videos with enough watch data carry it, so this
+ * returns null (not an empty array) when no heatmap exists, letting callers skip the
+ * write rather than store a meaningless empty graph.
+ */
+export function extractHeatmap(nextJson: unknown): HeatmapMarker[] | null {
+  let out: HeatmapMarker[] | null = null;
+  const walk = (o: unknown): void => {
+    if (out || !o || typeof o !== "object") return;
+    const node = o as Record<string, unknown>;
+    const ml = node.markersList as
+      | { markerType?: string; markers?: Array<Record<string, unknown>> }
+      | undefined;
+    if (ml && ml.markerType === "MARKER_TYPE_HEATMAP" && Array.isArray(ml.markers)) {
+      const markers = ml.markers
+        .map((m) => ({
+          startMs: parseInt(String(m.startMillis ?? ""), 10),
+          durationMs: parseInt(String(m.durationMillis ?? ""), 10),
+          score: Number(m.intensityScoreNormalized ?? 0),
+        }))
+        .filter((m) => Number.isFinite(m.startMs) && Number.isFinite(m.durationMs));
+      if (markers.length > 0) {
+        out = markers;
+        return;
+      }
+    }
+    for (const k of Object.keys(node)) walk(node[k]);
+  };
+  walk(nextJson);
+  return out;
+}
+
 /** browse `params` selecting a channel's Streams tab (base64 of the protobuf tab id). */
 export const CHANNEL_STREAMS_PARAMS = "EgdzdHJlYW1z8gYECgJ6AA%3D%3D";
 

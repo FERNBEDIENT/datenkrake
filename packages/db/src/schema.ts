@@ -197,6 +197,19 @@ export const analysisVideo = pgTable("analysis_video", {
   data: jsonb("data").notNull(),
 });
 
+// YouTube's "most replayed" heatmap for a video — the normalised replay-intensity
+// graph shown on the scrubber. One row per video, refreshed slowly by poll-stats
+// (it changes little once a video matures). `markers` is HeatmapMarker[] from
+// packages/yt; `durationMs` is the end of the last marker, for scaling the chart.
+export const videoHeatmap = pgTable("video_heatmap", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  capturedAt: timestamp("captured_at", { withTimezone: true }).notNull().defaultNow(),
+  durationMs: integer("duration_ms"),
+  markers: jsonb("markers").notNull(),
+});
+
 export const analysisChannel = pgTable("analysis_channel", {
   channelId: text("channel_id")
     .primaryKey()

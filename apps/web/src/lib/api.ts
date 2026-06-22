@@ -158,6 +158,12 @@ export type ChannelAnalysisResp =
   | { status: "not_ready" }
   | { status: "ok"; generatedAt: string; data: ChannelAnalysisData };
 
+// "Most replayed" heatmap. `score` is YouTube's normalised replay intensity (0…1).
+export type HeatmapMarker = { startMs: number; durationMs: number; score: number };
+export type VideoHeatmapResp =
+  | { status: "not_ready" }
+  | { status: "ok"; capturedAt: string; durationMs: number | null; markers: HeatmapMarker[] };
+
 export type CtaStats = {
   subscribe: number;
   like: number;
@@ -1093,7 +1099,7 @@ export type StatusQuizRound = {
 export type StatusQuizResp = { rounds: StatusQuizRound[] };
 
 // ---- Verbindungen / Connections (mirrors apps/api/src/connections.ts) ----
-export type ConnRank = 1 | 2 | 3; // 1 leicht, 2 mittel, 3 schwer
+export type ConnRank = 1 | 2 | 3 | 4; // 1 leicht, 2 mittel, 3 schwer, 4 "Nur Zahlen" (extra-hard)
 export type ConnGroup = { label: string; words: string[] };
 export type ConnPuzzle = { id: string; rank: ConnRank; groups: ConnGroup[]; tiles: string[] };
 export type ConnectionsResp = { puzzles: ConnPuzzle[] };
@@ -1240,6 +1246,7 @@ export const api = {
   videoCommentsAnalysis: (id: string) => get<VideoCommentsAnalysisResp>(`/videos/${id}/comments-analysis`),
   channelCommentsAnalysis: (id: string) => get<ChannelCommentsAnalysisResp>(`/channels/${id}/comments-analysis`),
   videoAnalysis: (id: string) => get<VideoAnalysisResp>(`/videos/${id}/analysis`),
+  videoHeatmap: (id: string) => get<VideoHeatmapResp>(`/videos/${id}/heatmap`),
   channelAnalysis: (id: string) => get<ChannelAnalysisResp>(`/channels/${id}/analysis`),
   videoLlmAnalysis: (id: string) => get<LlmVideoAnalysisResp>(`/videos/${id}/llm-analysis`),
   channelLlmSummary: (id: string) => get<LlmChannelSummaryResp>(`/channels/${id}/llm-summary`),

@@ -168,7 +168,7 @@ export const CONNECTION_GROUPS: CuratedGroup[] = [
   { label: "RAID-Level", rank: 3, words: ["0", "1", "5", "6", "10"] },
   { label: "Farbtemperatur", rank: 3, words: ["2700", "3000", "4000", "5000", "6500"] },
   { label: "Funkfrequenzen", rank: 3, words: ["433", "868", "915", "2400", "5000"] },
-  { label: "Knopfzellen (CR-Typen)", rank: 3, words: ["CR2032", "CR2025", "CR2450", "CR2016", "CR1632"] },
+  { label: "Knopfzellen (CR-Typen)", rank: 3, words: ["2032", "2025", "2450", "2016", "1632"] },
   { label: "Linux-Verzeichnisse", rank: 3, words: ["etc", "var", "opt", "home", "usr"] },
 
   // Sibling traps — these mirror the theme of groups that already exist (vacuum brands,
@@ -230,4 +230,24 @@ export const CONNECTION_GROUPS: CuratedGroup[] = [
   { label: "Strom-Verteilerkästen", rank: 3, words: ["Hauptverteilung", "Unterverteilung", "Zählerschrank", "Kleinverteiler", "Aufputzverteiler"] },
   // The "5 Sicherheitsregeln" — shortened to keywords so they fit a tile.
   { label: "5 Sicherheitsregeln (Elektro)", rank: 3, words: ["Freischalten", "Sichern", "Spannungsfreiheit", "Erden", "Abdecken"] },
+
+  // More number/code soup — bare values with the unit stripped, so a refresh rate, a
+  // resolution, a voltage, a breaker rating and a channel all read as naked integers.
+  // The small ints (1, 5, 6, 10, 11 …) are SHARED across several of these on purpose —
+  // that is the whole trap; the assembler keeps any two word-sharing groups off one board.
+  { label: "Bildwiederholraten (Hz)", rank: 3, words: ["60", "90", "120", "144", "240"] },
+  { label: "Display-Auflösungen (Pixelhöhe)", rank: 3, words: ["720", "1080", "1440", "2160", "4320"] },
+  { label: "Netzspannungen (Volt)", rank: 3, words: ["5", "12", "110", "230", "400"] },
+  { label: "LS-Schalter-Nennströme (Ampere)", rank: 3, words: ["6", "10", "13", "16", "25"] },
+  { label: "IP-Schutzarten", rank: 3, words: ["44", "54", "65", "67", "68"] },
+  { label: "WLAN-Kanäle (2,4 GHz)", rank: 3, words: ["1", "6", "11", "13", "14"] },
+  { label: "Zigbee-Kanäle", rank: 3, words: ["11", "15", "20", "25", "26"] },
+  { label: "Bluetooth-Versionen", rank: 3, words: ["4.0", "4.2", "5.0", "5.2", "5.3"] },
+  { label: "microSD-Kapazitäten (GB)", rank: 3, words: ["32", "64", "128", "256", "512"] },
+  { label: "USB-Geschwindigkeiten (Gbit/s)", rank: 3, words: ["5", "10", "20", "40", "80"] },
+  { label: "DDR-RAM-Generationen", rank: 3, words: ["DDR2", "DDR3", "DDR4", "DDR5", "LPDDR5"] },
+  { label: "HDMI-Versionen", rank: 3, words: ["1.0", "1.3", "1.4", "2.0", "2.1"] },
+  // Sibling trap to "Standard-Ports" — different well-known ports, shares no token, so
+  // both port groups can land on one board and a bare number could belong to either.
+  { label: "Klassische TCP-Ports", rank: 3, words: ["21", "25", "53", "80", "110"] },
 ];

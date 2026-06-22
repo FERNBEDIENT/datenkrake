@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SentimentBar } from "@/components/KioskCharts";
 import { ViewTimeline, type TLMarker, type TLItem } from "@/components/ViewTimeline";
+import { Heatmap } from "@/components/Heatmap";
 import type { CtaStats, PronounStats } from "@/lib/api";
 import { resolveVideoTab } from "../../videoTabs";
 
@@ -165,11 +166,12 @@ export default async function KioskVideoPage({
 }) {
   const { id } = await params;
   const tab = resolveVideoTab((await searchParams).tab);
-  const [data, commentsAnalysis, llmAnalysis, videoAnalysis] = await Promise.all([
+  const [data, commentsAnalysis, llmAnalysis, videoAnalysis, heatmapResp] = await Promise.all([
     api.video(id),
     safe(api.videoCommentsAnalysis(id)),
     safe(api.videoLlmAnalysis(id)),
     safe(api.videoAnalysis(id)),
+    safe(api.videoHeatmap(id)),
   ]);
   if (!("video" in data) || !data.video) notFound();
   const { video, titles, thumbnails, variants, stats } = data;
@@ -221,6 +223,7 @@ export default async function KioskVideoPage({
     ? [...llm.description.sponsors, ...llm.description.affiliateOrDiscountCodes]
     : [];
   const va = videoAnalysis?.status === "ok" ? videoAnalysis.data : null;
+  const heatmap = heatmapResp?.status === "ok" ? heatmapResp : null;
 
   // Sponsorship: prefer the LLM-extracted sponsor names (the "by who"); fall back
   // to transcript sponsor mentions for a plain yes when no name could be parsed.
@@ -510,7 +513,23 @@ export default async function KioskVideoPage({
       )}
 
       {/* ───────── Worum es geht ───────── */}
-      {tab === "inhalt" && hasOverview && <div className="k-section-h">Worum es geht</div>}
+      {tab === "inhalt" && (hasOverview || (heatmap && heatmap.markers.length > 1)) && (
+        <div className="k-section-h">Worum es geht</div>
+      )}
+
+      {tab === "inhalt" && heatmap && heatmap.markers.length > 1 && (
+        <section className="k-card">
+          <div className="k-card-h">
+            <span>Meist wiederholte Stellen</span>
+            <span className="k-card-note" style={{ margin: 0 }}>YouTube „Most replayed“</span>
+          </div>
+          <p className="k-card-note">
+            Wohin die Zuschauer:innen zurückspulen: je höher die Kurve, desto öfter wurde diese Stelle erneut
+            angesehen. Eine direkte Spur dessen, was beim Publikum hängenbleibt.
+          </p>
+          <Heatmap markers={heatmap.markers} durationMs={heatmap.durationMs} videoId={video.id} />
+        </section>
+      )}
 
       {tab === "inhalt" && llm && (llm.keyTakeaways.length > 0 || llm.notableClaims.length > 0) && (
         <div className="k-grid-2">

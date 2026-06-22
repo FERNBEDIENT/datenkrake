@@ -1,5 +1,5 @@
 import { createDb, videos, videoStats, transcripts, eq, sql } from "@datenkrake/db";
-import { player, next, extractLikes } from "@datenkrake/yt";
+import { player, next, extractLikes, extractHeatmap } from "@datenkrake/yt";
 import { createLogger } from "@datenkrake/shared";
 
 const log = createLogger("poll-stats");
@@ -22,8 +22,10 @@ export async function pollStats(db: ReturnType<typeof createDb>, videoId: string
   // (Comments stay null here; comment *timing* is reconstructed from the comments
   // table's parsed timestamps, which is a better source than a periodic count.)
   let likes: number | null = null;
+  let nextJson: unknown = null;
   try {
-    likes = extractLikes(await next(videoId));
+    nextJson = await next(videoId);
+    likes = extractLikes(nextJson);
   } catch (e) {
     log.warn(`next ${videoId} failed: ${String(e)}`);
   }
@@ -49,6 +51,31 @@ export async function pollStats(db: ReturnType<typeof createDb>, videoId: string
       `);
     } catch (e) {
       log.warn(`description upsert ${videoId} failed: ${String(e)}`);
+    }
+  }
+
+  // "Most replayed" heatmap rides along the same /next payload (no extra request).
+  // It changes little once a video matures, so refresh at most once a day: the
+  // ON CONFLICT WHERE gate makes the write a no-op when the stored copy is fresh,
+  // keeping this off the hot path on the OOM-prone box. Best-effort like the rest.
+  if (nextJson) {
+    try {
+      const markers = extractHeatmap(nextJson);
+      if (markers && markers.length > 0) {
+        const last = markers[markers.length - 1]!;
+        const durationMs = last.startMs + last.durationMs;
+        await db.execute(sql`
+          INSERT INTO video_heatmap (video_id, markers, duration_ms, captured_at)
+          VALUES (${videoId}, ${JSON.stringify(markers)}::jsonb, ${durationMs}, now())
+          ON CONFLICT (video_id) DO UPDATE
+            SET markers = excluded.markers,
+                duration_ms = excluded.duration_ms,
+                captured_at = now()
+          WHERE video_heatmap.captured_at < now() - interval '24 hours'
+        `);
+      }
+    } catch (e) {
+      log.warn(`heatmap upsert ${videoId} failed: ${String(e)}`);
     }
   }
 

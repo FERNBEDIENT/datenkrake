@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { resolve } from "node:path";
-import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, eq, desc, sql, and } from "@datenkrake/db";
+import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, videoHeatmap, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, eq, desc, sql, and } from "@datenkrake/db";
 import { SPONSORS, validateSponsor } from "./sponsors-config.js";
 import { env, createLogger } from "@datenkrake/shared";
 import { createMetrics } from "./metrics.js";
@@ -484,6 +484,14 @@ app.get<{ Params: { id: string } }>("/videos/:id/transcript", async (req) => {
     fetchedAt: row.fetchedAt,
     segments: row.segments,
   };
+});
+
+// "Most replayed" heatmap (captured by poll-stats from the /next payload).
+app.get<{ Params: { id: string } }>("/videos/:id/heatmap", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(videoHeatmap).where(eq(videoHeatmap.videoId, id)).limit(1))[0];
+  if (!row) return { status: "not_ready" as const };
+  return { status: "ok" as const, capturedAt: row.capturedAt, durationMs: row.durationMs, markers: row.markers };
 });
 
 app.get<{ Params: { id: string } }>("/videos/:id/analysis", async (req) => {
