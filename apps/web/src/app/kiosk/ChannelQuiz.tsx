@@ -15,9 +15,8 @@ import Link from "next/link";
 import type { ChannelQuizRound } from "@/lib/api";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
-
-const GAME = "kanal";
+import { useGameComplete, useGameSeen } from "./gameComplete";
+import { orderUnseenFirst } from "./quizRecency";
 
 function thumbHref(storagePath: string | null): string {
   if (!storagePath) return "";
@@ -47,7 +46,8 @@ export function ChannelQuiz({
   const keys = useMemo(() => rounds.map((r) => r.videoId), [rounds]);
   const [order, setOrder] = useState<number[]>(() => rounds.map((_, i) => i));
   const [start, setStart] = useState(0); // window offset into `order`
-  const seenRef = useRef<string[]>([]);
+  // Working set of already-seen video ids for this game (DB-backed via the gate).
+  const seenRef = useRef<Set<string>>(new Set());
   const [pos, setPos] = useState(0); // position within the window
   const [picked, setPicked] = useState<string | null>(null); // channel id chosen this round
   const [score, setScore] = useState(0);
@@ -59,16 +59,18 @@ export function ChannelQuiz({
   // rest of the session, so every round after the first is timed.
   const [started, setStarted] = useState(false);
 
-  // After mount (client-only, so SSR markup matches), deal a fresh-first order that
-  // floats videos played on earlier visits to the back — the kiosk edge-caches this
-  // page, so without it every reload would replay the same thumbnails.
+  // Each video appears only once per game for a given badge; the DB-backed seen-set
+  // (via the gate) makes that span every kiosk device. New plays go via markSeen.
+  const { seen: seenInit, markSeen } = useGameSeen();
+
+  // After mount, deal videos this player hasn't seen in this game first. Difficulty
+  // toggles change `keys`, which re-deals.
   useEffect(() => {
-    const { order: o, seen } = dealFresh(GAME, keys, loadSeen(GAME));
-    seenRef.current = seen;
-    setOrder(o);
+    seenRef.current = new Set(seenInit);
+    setOrder(orderUnseenFirst(keys, seenRef.current));
     setStart(0);
     setPos(0);
-  }, [keys]);
+  }, [keys, seenInit]);
 
   const windowRounds = order.slice(start, start + roundLen);
   const round = rounds[windowRounds[pos]!];
@@ -88,6 +90,16 @@ export function ChannelQuiz({
     markPlayed();
   });
   const urgent = timerActive && remaining <= 3;
+
+  // Report the play-through's tally to the gate once the final screen appears.
+  const reportComplete = useGameComplete();
+  const reportedRef = useRef(false);
+  useEffect(() => {
+    if (done && !reportedRef.current) {
+      reportedRef.current = true;
+      reportComplete({ score, max: answered, label: `${score} / ${answered} richtig` });
+    }
+  }, [done, score, answered, reportComplete]);
 
   // Flip difficulty: changing `rounds` re-runs the deal effect (resets order/pos),
   // but the score and reveal state are ours to clear so the new mode starts clean.
@@ -144,7 +156,10 @@ export function ChannelQuiz({
 
   // Mark the current round's video as played so later deals deprioritise it.
   function markPlayed() {
-    if (round) seenRef.current = recordSeen(GAME, seenRef.current, [round.videoId]);
+    if (round) {
+      seenRef.current.add(round.videoId);
+      markSeen([round.videoId]);
+    }
   }
 
   function choose(channelId: string) {
@@ -167,9 +182,7 @@ export function ChannelQuiz({
     if (nextStart + roundLen <= order.length) {
       setStart(nextStart);
     } else {
-      const { order: o, seen } = dealFresh(GAME, keys, seenRef.current);
-      seenRef.current = seen;
-      setOrder(o);
+      setOrder(orderUnseenFirst(keys, seenRef.current));
       setStart(0);
     }
     setPos(0);

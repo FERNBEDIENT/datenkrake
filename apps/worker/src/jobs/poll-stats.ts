@@ -1,5 +1,5 @@
 import { createDb, videos, videoStats, transcripts, eq, sql } from "@datenkrake/db";
-import { player, next, extractLikes, extractHeatmap } from "@datenkrake/yt";
+import { player, next, extractLikes, extractHeatmap, extractMusic } from "@datenkrake/yt";
 import { createLogger } from "@datenkrake/shared";
 
 const log = createLogger("poll-stats");
@@ -76,6 +76,26 @@ export async function pollStats(db: ReturnType<typeof createDb>, videoId: string
       }
     } catch (e) {
       log.warn(`heatmap upsert ${videoId} failed: ${String(e)}`);
+    }
+  }
+
+  // "Music in this video": the credited songs ride along the same /next payload.
+  // Static once set, so the same 24h gate keeps the write off the hot path. Only
+  // stored when the video actually credits music (most don't). Best-effort.
+  if (nextJson) {
+    try {
+      const tracks = extractMusic(nextJson);
+      if (tracks.length > 0) {
+        await db.execute(sql`
+          INSERT INTO video_music (video_id, tracks, captured_at)
+          VALUES (${videoId}, ${JSON.stringify(tracks)}::jsonb, now())
+          ON CONFLICT (video_id) DO UPDATE
+            SET tracks = excluded.tracks, captured_at = now()
+          WHERE video_music.captured_at < now() - interval '24 hours'
+        `);
+      }
+    } catch (e) {
+      log.warn(`music upsert ${videoId} failed: ${String(e)}`);
     }
   }
 

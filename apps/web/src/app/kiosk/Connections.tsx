@@ -18,11 +18,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ConnGroup, ConnPuzzle, ConnRank } from "@/lib/api";
-import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
+import { useGameComplete, useGameSeen } from "./gameComplete";
+import { orderUnseenFirst } from "./quizRecency";
 
 const MAX_MISTAKES = 4;
-// Separate recency history per difficulty, so switching levels keeps its own cycle.
-const gameKey = (rank: ConnRank) => `verbindungen-${rank}`;
 
 const DIFFS: { rank: ConnRank; label: string }[] = [
   { rank: 1, label: "Leicht" },
@@ -68,15 +67,21 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   // client-only shuffle can't trip hydration.
   const [order, setOrder] = useState<number[]>(() => pool.map((_, i) => i));
   const [pos, setPos] = useState(0);
-  const seenRef = useRef<string[]>([]);
+  // Working set of already-seen puzzle ids for this game (DB-backed via the gate).
+  const seenRef = useRef<Set<string>>(new Set());
   const puzzle = pool[order[pos]!];
   const [board, setBoard] = useState<Board>(() => (puzzle ? freshBoard(puzzle, false) : EMPTY_BOARD));
   // Square board: N groups of N words. Read the size off the puzzle so the selection
   // size, the "one away" hint and the grid column count all follow the difficulty.
   const groupSize = puzzle ? puzzle.groups.length : 4;
 
+  // Each puzzle is shown only once per game for a given badge; the DB-backed seen-set
+  // (via the gate) makes that span every kiosk device. Puzzle ids are unique across
+  // difficulties, so one shared set is right. New plays go via markSeen.
+  const { seen: seenInit, markSeen } = useGameSeen();
+
   // Deal a fresh-first order for a difficulty, reset to its first puzzle. Used both on
-  // mount and when the player switches levels.
+  // mount and when the player switches levels; marks the dealt puzzle seen.
   const dealDifficulty = useCallback(
     (rank: ConnRank) => {
       const next = puzzles.filter((p) => p.rank === rank);
@@ -88,19 +93,22 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
         setBoard(EMPTY_BOARD);
         return;
       }
-      const g = gameKey(rank);
-      const { order: o, seen } = dealFresh(g, k, loadSeen(g));
-      seenRef.current = recordSeen(g, seen, [k[o[0]!]!]);
+      const o = orderUnseenFirst(k, seenRef.current);
+      const firstId = k[o[0]!]!;
+      seenRef.current.add(firstId);
+      markSeen([firstId]);
       setOrder(o);
       setBoard(freshBoard(next[o[0]!]!, true));
     },
-    [puzzles],
+    [puzzles, markSeen],
   );
 
-  // Deal the default difficulty once after mount (client-only, so SSR markup matches).
+  // Seed the seen-set from the DB, then deal the default difficulty once after mount
+  // (client-only, so SSR markup matches).
   useEffect(() => {
+    seenRef.current = new Set(seenInit);
     if (puzzles.length) dealDifficulty(DEFAULT_RANK);
-  }, [puzzles, dealDifficulty]);
+  }, [puzzles, dealDifficulty, seenInit]);
 
   function toggle(word: string) {
     setBoard((b) => {
@@ -163,7 +171,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   function next() {
     if (order.length === 0) return;
     const np = (pos + 1) % order.length;
-    seenRef.current = recordSeen(gameKey(difficulty), seenRef.current, [keys[order[np]!]!]);
+    const id = keys[order[np]!]!;
+    seenRef.current.add(id);
+    markSeen([id]);
     setPos(np);
     setBoard(freshBoard(pool[order[np]!]!, true));
   }
@@ -173,6 +183,23 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   // A game is "fresh" until the player commits to it — nothing solved, no mistakes.
   // Only then may they swap the whole puzzle out for new words without penalty.
   const fresh = board.solved.length === 0 && board.mistakes === 0;
+
+  // Report the puzzle's outcome to the gate once it's won or lost, so the score
+  // (groups cracked) is stored under the scanned badge.
+  const reportComplete = useGameComplete();
+  const reportedRef = useRef(false);
+  useEffect(() => {
+    if (done && puzzle && !reportedRef.current) {
+      reportedRef.current = true;
+      const total = puzzle.groups.length;
+      const solved = board.solved.length;
+      const label =
+        board.status === "won"
+          ? `Gelöst · ${board.mistakes} ${board.mistakes === 1 ? "Fehler" : "Fehler"}`
+          : `${solved} / ${total} Gruppen`;
+      reportComplete({ score: solved, max: total, label });
+    }
+  }, [done, puzzle, board.solved.length, board.status, board.mistakes, reportComplete]);
 
   // The solution for the end screen: solved rows first, then the rest in their true
   // grouping (so a loss still reveals the answer).

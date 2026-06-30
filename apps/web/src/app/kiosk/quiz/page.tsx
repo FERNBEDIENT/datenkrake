@@ -9,6 +9,7 @@ import { ChannelQuiz } from "../ChannelQuiz";
 import { CommentQuiz } from "../CommentQuiz";
 import { Connections } from "../Connections";
 import { MoreGames } from "../MoreGames";
+import { GameGate } from "../GameGate";
 import { resolveQuizTab } from "../quizTabs";
 
 export const dynamic = "force-dynamic";
@@ -47,20 +48,54 @@ export default async function KioskQuizPage({
 
   return (
     <div className="k-page">
-      {tab === "varianten" && <VariantGuess rounds={guessResp?.rounds ?? []} />}
-      {tab === "aufrufe" && <ViewDuel videos={duelResp?.videos ?? []} />}
-      {tab === "boerse" && <StockGame rounds={stockResp?.rounds ?? []} />}
-      {tab === "sponsoren" && <SponsorQuiz rounds={sponsorResp?.rounds ?? []} />}
-      {tab === "preise" && <PriceGuess rounds={priceResp?.rounds ?? []} />}
-      {tab === "friedhof" && <StatusQuiz rounds={statusResp?.rounds ?? []} />}
-      {tab === "kanal" && (
-        <ChannelQuiz
-          rounds={channelResp?.rounds ?? []}
-          hardRounds={channelHardResp?.rounds ?? []}
-        />
+      {tab === "varianten" && (
+        <GameGate game="varianten" label="Varianten-Duell">
+          <VariantGuess rounds={guessResp?.rounds ?? []} />
+        </GameGate>
       )}
-      {tab === "kommentare" && <CommentQuiz rounds={commentResp?.rounds ?? []} />}
-      {tab === "verbindungen" && <Connections puzzles={connResp?.puzzles ?? []} />}
+      {tab === "aufrufe" && (
+        <GameGate game="aufrufe" label="Höher oder Tiefer">
+          <ViewDuel videos={duelResp?.videos ?? []} />
+        </GameGate>
+      )}
+      {tab === "boerse" && (
+        <GameGate game="boerse" label="Video-Börse">
+          <StockGame rounds={stockResp?.rounds ?? []} />
+        </GameGate>
+      )}
+      {tab === "sponsoren" && (
+        <GameGate game="sponsoren" label="Sponsor-Spiegel">
+          <SponsorQuiz rounds={sponsorResp?.rounds ?? []} />
+        </GameGate>
+      )}
+      {tab === "preise" && (
+        <GameGate game="preise" label="Preis-Alarm">
+          <PriceGuess rounds={priceResp?.rounds ?? []} />
+        </GameGate>
+      )}
+      {tab === "friedhof" && (
+        <GameGate game="friedhof" label="Hype-Friedhof">
+          <StatusQuiz rounds={statusResp?.rounds ?? []} />
+        </GameGate>
+      )}
+      {tab === "kanal" && (
+        <GameGate game="kanal" label="Wessen Kanal?">
+          <ChannelQuiz
+            rounds={channelResp?.rounds ?? []}
+            hardRounds={channelHardResp?.rounds ?? []}
+          />
+        </GameGate>
+      )}
+      {tab === "kommentare" && (
+        <GameGate game="kommentare" label="Top-Kommentar">
+          <CommentQuiz rounds={commentResp?.rounds ?? []} />
+        </GameGate>
+      )}
+      {tab === "verbindungen" && (
+        <GameGate game="verbindungen" label="Verbindungen">
+          <Connections puzzles={connResp?.puzzles ?? []} />
+        </GameGate>
+      )}
       {tab === "mehr" && <MoreGames />}
     </div>
   );

@@ -269,6 +269,9 @@ export const SI = {
     "M21.33 17.39C22.73 18.66 21.8 21 19.92 21H11.06C8.25 21 6 18.75 6 15.94V15.89C3.7 15.42 2 13.41 2 11C2 8.25 4.22 6 7 6H9.5C9.8 6 10 5.77 10 5.5S9.8 5 9.5 5H7V3H9.5C10.88 3 12 4.13 12 5.5C12 6.89 10.88 8 9.5 8H7C5.34 8 4 9.33 4 11C4 12.37 4.92 13.5 6.14 13.87C6.7 11.67 8.67 10 11.06 10C11.86 10 12.66 10.22 13.36 10.55C11.95 11.34 11 12.8 11 14.5C11 15.75 11.5 16.87 12.33 17.67L13.03 16.97C12.38 16.36 12 15.47 12 14.5C12 11.91 14.34 11 15.5 11C17.58 11 19.45 12.89 18.94 15.23L21.33 17.39M18 19C18.56 19 19 18.56 19 18S18.56 17 18 17 17 17.44 17 18 17.44 19 18 19Z",
   zwave:
     "M16.3,10.58C13.14,10.58 10.6,13.13 10.6,16.28C10.6,19.43 13.15,22 16.3,22C19.45,22 22,19.43 22,16.28C22,13.13 19.45,10.58 16.3,10.58M18,19.08H13.19L15.81,15H13.31L14.4,13.23H19.18L16.63,17.28H19.18L18,19.08M16.3,3.93V2C8.41,2 2,8.42 2,16.31H3.92C3.94,9.46 9.5,3.93 16.3,3.93M16.3,7.74V5.82C10.5,5.82 5.81,10.53 5.81,16.31H7.73C7.75,11.58 11.59,7.74 16.3,7.74",
+  // mdiSnowflake — mobile-AC / "Porta Split" repair
+  snowflake:
+    "M20.79,13.95L18.46,14.57L16.46,13.44V10.56L18.46,9.43L20.79,10.05L21.31,8.12L19.54,7.65L20,5.88L18.07,5.36L17.45,7.69L15.45,8.82L13,7.38V5.12L14.71,3.41L13.29,2L12,3.29L10.71,2L9.29,3.41L11,5.12V7.38L8.5,8.82L6.5,7.69L5.88,5.36L3.95,5.88L4.41,7.65L2.64,8.12L3.16,10.05L5.5,9.43L7.5,10.56V13.45L5.5,14.58L3.16,13.96L2.64,15.89L4.41,16.36L3.95,18.12L5.88,18.64L6.5,16.31L8.5,15.18L11,16.62V18.88L9.29,20.59L10.71,22L12,20.71L13.29,22L14.71,20.59L13,18.88V16.62L15.45,15.18L17.45,16.31L18.07,18.64L20,18.12L19.54,16.35L21.31,15.88L20.79,13.95Z",
   // ---- additional icons used by the full settings sub-pages ----
   arrowLeft: "M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",
   power:
@@ -375,6 +378,13 @@ const REPAIRS: RepairItem[] = [
     sub: "Vor 20 Minuten von Node-RAT",
     description:
       "Im Abflussrohr des Event-Loops wurde eine tote Riesen-Ratte gefunden. Eingehende Events stauen sich.\n\nEmpfohlene Maßnahme: Den Worker neu starten und die Ratte würdevoll in der Biotonne bestatten.",
+  },
+  {
+    d: SI.snowflake, color: "#29B6F6", severity: "warning", reportedBy: "Klima-Sensor",
+    title: "Mobiles Klimagerät bei 34 °C als „Moses Porta Split“ erkannt",
+    sub: "Vor 3 Minuten von Klima-Sensor",
+    description:
+      "Bei **34 °C** Hallenhitze meldet sich die mobile Split-Klimaanlage nicht mehr als *Midea Porta Split*, sondern als **Moses Porta Split**.\n\nDas Gerät hat den heißen Luftstrom geteilt, sodass die Besucher trockenen Fußes hindurchziehen können. Eine Wolkensäule aus Kondenswasser weist den Weg.\n\nEmpfohlene Maßnahme: Schilfgürtel vom Auslass entfernen, Abluftschlauch ins gelobte Land verlegen und auf 11 Plagen Restgarantie hoffen.",
   },
   {
     d: SI.hammer, color: "#F39C12", severity: "warning", reportedBy: "Reparatur-Reparatur",

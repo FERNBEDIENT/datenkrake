@@ -1,0 +1,137 @@
+import { api } from "@/lib/api";
+import { fmtNum, fmtShort, fmtDec, fmtTs } from "@/lib/fmt";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { BarsV, HBars, SentimentBar } from "@/components/KioskCharts";
+
+export const dynamic = "force-dynamic";
+
+async function safe<T>(p: Promise<T>): Promise<T | null> {
+  try {
+    return await p;
+  } catch {
+    return null;
+  }
+}
+
+// "2024-03" -> "Mär 24"
+const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+function monthLabel(key: string): string {
+  const [y, m] = key.split("-");
+  const mi = Number(m) - 1;
+  return `${MONTHS[mi] ?? m} ${y?.slice(2) ?? ""}`;
+}
+
+export default async function FanDetailPage({ params }: { params: Promise<{ id: string; fanId: string }> }) {
+  const { id, fanId } = await params;
+  const [chan, detail] = await Promise.all([safe(api.channel(id)), safe(api.superfanDetail(id, fanId))]);
+
+  if (!detail || detail.status !== "ok") notFound();
+
+  const channelTitle = chan?.channel.title ?? id;
+  const a = detail.author;
+  const name = a.authorName ?? "(anonym)";
+  const neutralPct = Math.max(0, 100 - a.positivePct - a.negativePct);
+
+  const monthBars = detail.monthly.map((m) => ({ label: monthLabel(m.month), value: m.count }));
+  const videoBars = detail.byVideo.slice(0, 12).map((v) => ({
+    id: v.videoId,
+    label: v.title ?? v.videoId,
+    value: v.count,
+  }));
+
+  return (
+    <div className="k-page">
+      <div className="k-hero">
+        <Link href={`/kiosk/c/${id}/fans`} className="k-back">← Superfans · {channelTitle}</Link>
+        <h1>{name}</h1>
+        <p>
+          {fmtNum(a.comments)} Kommentare unter {a.videos} Videos · von {fmtTs(a.firstSeen)} bis {fmtTs(a.lastSeen)}
+          {a.authorChannelId.startsWith("UC") ? (
+            <>
+              {" · "}
+              <a href={`https://www.youtube.com/channel/${a.authorChannelId}`} target="_blank" rel="noreferrer">
+                ↗ Kanal
+              </a>
+            </>
+          ) : null}
+        </p>
+      </div>
+
+      <div className="k-tiles">
+        <div className="k-tile">
+          <div className="v">{fmtNum(a.comments)}</div>
+          <div className="l">Kommentare</div>
+        </div>
+        <div className="k-tile">
+          <div className="v">{fmtNum(a.videos)}</div>
+          <div className="l">Videos</div>
+        </div>
+        <div className="k-tile">
+          <div className="v">{fmtShort(a.totalLikes)}</div>
+          <div className="l">Likes gesamt</div>
+        </div>
+        <div className="k-tile">
+          <div className="v">{fmtDec(a.avgLikes, 1)}</div>
+          <div className="l">ø Likes/Komm.</div>
+        </div>
+        <div className="k-tile">
+          <div className="v">{fmtNum(a.hearted)}</div>
+          <div className="l">vom Creator ♥</div>
+        </div>
+      </div>
+
+      <div className="k-grid-2">
+        <section className="k-card">
+          <div className="k-card-h"><span>Stimmung der Kommentare</span></div>
+          <SentimentBar positivePct={a.positivePct} neutralPct={neutralPct} negativePct={a.negativePct} />
+        </section>
+
+        {videoBars.length > 0 && (
+          <section className="k-card">
+            <div className="k-card-h"><span>Worunter kommentiert wird</span></div>
+            <HBars data={videoBars} href={(vid) => `/kiosk/v/${vid}`} />
+          </section>
+        )}
+      </div>
+
+      {monthBars.length > 1 && (
+        <section className="k-card">
+          <div className="k-card-h"><span>Aktivität über Zeit</span></div>
+          <BarsV data={monthBars} fmt={fmtNum} />
+          <p className="k-card-note">
+            Kommentare pro Monat, geschätzt aus den relativen Zeitangaben von YouTube („vor 3 Monaten"). Nur Angaben bis
+            Monatsgenauigkeit fließen ein.
+          </p>
+        </section>
+      )}
+
+      <section className="k-card">
+        <div className="k-card-h">
+          <span>Kommentare</span>
+          <span className="k-card-note" style={{ margin: 0 }}>nach Likes sortiert</span>
+        </div>
+        <div className="k-comments k-comments-2col">
+          {detail.comments.map((cm) => (
+            <div className="k-comment" key={cm.id}>
+              <div className="k-comment-top">
+                <Link className="k-comment-author" href={`/kiosk/v/${cm.videoId}`}>
+                  {cm.videoTitle ?? cm.videoId}
+                </Link>
+                <span className="k-comment-likes">
+                  {fmtShort(cm.likes)} ♥{cm.isHearted ? " ·💗" : ""}
+                </span>
+              </div>
+              <div className="k-comment-text">{cm.text}</div>
+              <div className="k-comment-meta">
+                {cm.replyLevel > 0 ? "Antwort" : "Kommentar"}
+                {cm.replies > 0 ? ` · ${fmtNum(cm.replies)} Antworten` : ""}
+                {cm.postedAt ? ` · ${fmtTs(cm.postedAt)}` : ""}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

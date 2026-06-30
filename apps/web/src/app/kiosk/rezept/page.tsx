@@ -42,9 +42,14 @@ function signedPct(f: number): string {
 
 const DOW = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 
-// Representative "trend basket" of scene terms we probe for recent momentum. The
-// keyword-trends endpoint takes up to 6 terms; these cover the live topics best.
-const TREND_BASKET = ["Matter", "Thread", "KI", "Wärmepumpe", "Zigbee", "Home Assistant"];
+// "Trend baskets" of scene terms we probe for recent momentum. The keyword-trends
+// endpoint takes at most 6 terms per request, so we send two baskets (each keyword
+// is cached server-side, so this stays cheap) and merge them — a wider net catches
+// more of what's actually rising in the scene. Terms with too little data simply
+// drop out of the riser list, so it's safe to probe generously.
+const TREND_BASKET_A = ["Matter", "Thread", "KI", "Wärmepumpe", "Zigbee", "Home Assistant"];
+const TREND_BASKET_B = ["Balkonkraftwerk", "Shelly", "Saugroboter", "Wallbox", "Solar", "Sprachassistent"];
+const ALL_TREND_TERMS = [...TREND_BASKET_A, ...TREND_BASKET_B];
 
 // Duration bands (seconds) for the exact "optimal length" computation — which band
 // of video length actually carries the highest median views in our own data.
@@ -73,7 +78,7 @@ function computeRisers(t: KeywordTrendsResult): { risers: Riser[]; windowMonths:
   const baseIn = (set: Set<string>) => t.baselineRows.filter((r) => set.has(r.month)).reduce((a, r) => a + r.videos, 0);
   const baseRecent = baseIn(recent);
   const basePrior = baseIn(prior);
-  const labelFor = (kw: string) => TREND_BASKET.find((b) => b.toLowerCase() === kw) ?? kw;
+  const labelFor = (kw: string) => ALL_TREND_TERMS.find((b) => b.toLowerCase() === kw) ?? kw;
   const risers = t.series
     .map((s): Riser => {
       const hitIn = (set: Set<string>) =>
@@ -112,7 +117,8 @@ export default async function KioskRezeptPage() {
     abR,
     changesR,
     commentsR,
-    trendsR,
+    trendsAR,
+    trendsBR,
   ] = await Promise.all([
     safe(api.stats()),
     safe(api.thumbnailStats()),
@@ -126,7 +132,8 @@ export default async function KioskRezeptPage() {
     safe(api.abTests()),
     safe(api.videoChanges()),
     safe(api.commentStats()),
-    safe(api.keywordTrends(TREND_BASKET.join(","))),
+    safe(api.keywordTrends(TREND_BASKET_A.join(","))),
+    safe(api.keywordTrends(TREND_BASKET_B.join(","))),
   ]);
 
   const stats = statsR;
@@ -141,7 +148,14 @@ export default async function KioskRezeptPage() {
   const ab = abR;
   const changes = changesR;
   const comments = commentsR;
-  const trends = trendsR?.status === "ok" ? trendsR : null;
+  // Merge the two trend baskets into one result (same months/baseline cache) so the
+  // riser computation sees every probed term at once.
+  const trendsA = trendsAR?.status === "ok" ? trendsAR : null;
+  const trendsB = trendsBR?.status === "ok" ? trendsBR : null;
+  const trends =
+    trendsA && trendsB
+      ? { ...trendsA, series: [...trendsA.series, ...trendsB.series] }
+      : (trendsA ?? trendsB);
 
   // ---- Spearman pair lookup from /stats (keys: views, likes, comments,
   // duration_s, wpm, mtld, sentiment, filler_rate) ----
@@ -279,55 +293,192 @@ export default async function KioskRezeptPage() {
   const { risers, windowMonths } = trends ? computeRisers(trends) : { risers: [], windowMonths: 0 };
   const rising = risers.filter((r) => r.growth > 0.05);
 
-  // =================== data-derived video ideas & concept ===================
-  // Built by combining the proven levers with the live topics — no model, just
-  // templates filled from numbers we computed above.
-  const topProds = (llm?.products ?? []).slice(0, 5);
-  const topCats = (llm?.categories ?? []).slice(0, 3);
-  const faceTxt = faceGain != null && faceGain > 0 ? ` Gesicht ins Thumbnail (${signedPct(faceGain)}).` : "";
-  const lenTxt = optimalBand ? ` Ziel-Länge ${optimalBand.label} (Median ${fmtShort(optimalBand.median)} Aufrufe).` : "";
+  // =================== data-derived video ideas, by format ===================
+  // Built by combining the proven levers (optimal length, face lift, best window)
+  // with the live signals from the DB — rising topics, most-covered products and
+  // categories, and what the audience actually asks for in the comments. No model:
+  // every idea is a template filled from numbers computed above, and only appears
+  // when the data that motivates it exists. Grouped by the format the user films.
+  const topProds = (llm?.products ?? []).slice(0, 6);
+  const topCats = (llm?.categories ?? []).slice(0, 4);
+  const faceTxt = faceGain != null && faceGain > 0 ? ` Gesicht ins Thumbnail bringt im Median ${signedPct(faceGain)} mehr Aufrufe.` : "";
+  const lenTxt = optimalBand ? ` Trifft die stärkste Längenklasse (${optimalBand.label}, Median ${fmtShort(optimalBand.median)} Aufrufe).` : "";
 
-  type Idea = { title: string; stat: string; statSub: string; evidence: string };
-  const ideas: Idea[] = [];
   const topRiser = rising[0];
+  const riser2 = rising[1];
+  const riser3 = rising[2];
   const prod0 = topProds[0];
   const prod1 = topProds[1];
+  const prod2 = topProds[2];
   const cat0 = topCats[0];
+  const cat1 = topCats[1];
+
+  // Comment-intent counts → which formats the audience is literally asking for.
+  const intentBy = (key: string) => comments?.intents.find((i) => i.key === key)?.count ?? 0;
+  const howtoN = intentBy("howToQuestion");
+  const comparisonN = intentBy("comparison");
+  const purchaseN = intentBy("purchaseIntent");
+  const productInqN = intentBy("productInquiry");
+  const contentReqN = intentBy("contentRequest");
+  const riserTxt = (r: typeof topRiser) =>
+    r ? `${r.display} steigt gerade (${signedPct(r.growth)} Erwähnungen, jetzt in ${pct(r.shareRecent, 1)} der Videos, ${fmtNum(r.recentVideos)} Videos)` : "";
+
+  // Best "short" length: the strongest sub-3-min band, for grounding Shorts/kurz.
+  const shortBand = bandStats.filter((b) => b.hi <= 180 && b.n >= 15).sort((a, b) => b.median - a.median)[0] ?? null;
+  const shortsWork = shortN >= 30 && shortMed >= longMed;
+
+  type Idea = { title: string; stat: string; statSub: string; evidence: string; tone?: "good" | "accent" };
+  type IdeaGroup = { format: string; blurb: string; ideas: Idea[] };
+  const groups: IdeaGroup[] = [];
+
+  // ----- Tutorials (langform, Schritt für Schritt) -----
+  const tutorials: Idea[] = [];
   if (topRiser && optimalBand)
-    ideas.push({
+    tutorials.push({
       title: `„${topRiser.display} einrichten — Schritt für Schritt in ${optimalBand.short}“`,
       stat: optimalBand.label,
-      statSub: "Tutorial",
-      evidence: `Steigendes Thema: Erwähnungen ${signedPct(topRiser.growth)} im letzten Halbjahr (${fmtNum(topRiser.recentVideos)} Videos). Das Tutorial trifft die stärkste Längenklasse.${lenTxt}`,
+      statSub: "Ziel-Länge",
+      tone: "accent",
+      evidence: `${riserTxt(topRiser)}.${howtoN > 0 ? ` How-to-Fragen sind mit ${fmtNum(howtoN)} Nennungen ein Top-Anliegen in den Kommentaren.` : ""}${lenTxt}`,
     });
   if (prod0)
-    ideas.push({
-      title: `„${prod0.name} im Langzeit-Test — lohnt sich das wirklich?“`,
-      stat: faceGain != null && faceGain > 0 ? signedPct(faceGain) : "Review",
-      statSub: faceGain != null && faceGain > 0 ? "mit Gesicht" : "Test",
-      evidence: `${prod0.name} ist eines der meistbesprochenen Produkte der Szene (${fmtNum(prod0.videos)} Videos). Ehrliches Review-Format.${faceTxt}`,
+    tutorials.push({
+      title: `„${prod0.name} ins Smart Home einbinden — komplette Anleitung samt Stolperfallen“`,
+      stat: fmtNum(prod0.videos),
+      statSub: "Szene-Videos",
+      evidence: `${prod0.name} ist eines der meistbesprochenen Produkte der Szene (${fmtNum(prod0.videos)} Videos)${prod0.brand ? `, Marke ${prod0.brand}` : ""}. Eine saubere Einrichtungs-Anleitung bedient die wiederkehrenden How-to-Fragen${howtoN > 0 ? ` (${fmtNum(howtoN)} in den Kommentaren)` : ""}.`,
     });
-  if (prod0 && prod1)
-    ideas.push({
-      title: `„${prod0.name} vs. ${prod1.name}: Was lohnt 2026 wirklich?“`,
-      stat: "Vergleich",
-      statSub: "Format",
-      evidence: `Beide zählen zu den Top-Produkten (${fmtNum(prod0.videos)} bzw. ${fmtNum(prod1.videos)} Videos). Ein Direktvergleich bündelt zwei Suchinteressen in einem Video.`,
+  if (riser2 && cat0)
+    tutorials.push({
+      title: `„${cat0.category} mit ${riser2.display} automatisieren — die 10-Minuten-Einrichtung“`,
+      stat: signedPct(riser2.growth),
+      statSub: "Trend",
+      tone: "good",
+      evidence: `${riserTxt(riser2)}, kombiniert mit der meistbehandelten Kategorie ${cat0.category} (${fmtNum(cat0.mentions)} Nennungen). Konkrete Automatisierung statt Theorie.`,
+    });
+  if (tutorials.length)
+    groups.push({ format: "Tutorials", blurb: "Anleitungen lösen die häufigsten Community-Fragen — und treffen die reichweitenstärkste Längenklasse.", ideas: tutorials });
+
+  // ----- Shorts (<60 s, ein Gerät / ein Trick) -----
+  const shorts: Idea[] = [];
+  const shortStat = shortsWork ? fmtShort(shortMed) : shortBand ? fmtShort(shortBand.median) : "Short";
+  const shortSub = shortsWork ? "Median Shorts" : "Median kurz";
+  if (prod0)
+    shorts.push({
+      title: `„${prod0.name} in 30 Sekunden: der eine Handgriff, der alles ändert“`,
+      stat: shortStat,
+      statSub: shortSub,
+      tone: shortsWork ? "good" : undefined,
+      evidence: `Ein konkreter Tipp zum meistbesprochenen Produkt (${fmtNum(prod0.videos)} Videos), zugespitzt auf einen Aha-Moment.${shortsWork ? ` Kurzformate ziehen hier im Median mehr Aufrufe als Langform (${fmtShort(shortMed)} vs. ${fmtShort(longMed)}).` : ""}`,
     });
   if (cat0)
-    ideas.push({
-      title: `„7 ${cat0.category}-Fehler, die fast jeder macht“`,
-      stat: optimalBand ? optimalBand.label : "Liste",
-      statSub: "Listicle",
-      evidence: `${cat0.category} ist eine der meistbehandelten Kategorien (${fmtNum(cat0.mentions)} Nennungen). Fehler- und Listenformate sind klick- und teilbar.${lenTxt}`,
+    shorts.push({
+      title: `„Der ${cat0.category}-Fehler, den fast jeder macht — in 45 Sekunden“`,
+      stat: shortStat,
+      statSub: shortSub,
+      evidence: `${cat0.category} ist eine der meistbehandelten Kategorien (${fmtNum(cat0.mentions)} Nennungen). Ein einzelner, teilbarer Fehler-Clip — niedrige Produktion, hohe Reichweite pro Aufwand.`,
     });
   if (topRiser)
-    ideas.push({
+    shorts.push({
+      title: `„${topRiser.display} in 60 Sekunden erklärt — bevor der Kaffee durch ist“`,
+      stat: signedPct(topRiser.growth),
+      statSub: "Trend",
+      tone: "good",
+      evidence: `${riserTxt(topRiser)}. Ein knapper Erklär-Short surft auf der steigenden Suchwelle, ohne ein ganzes Langvideo zu binden.`,
+    });
+  if (shorts.length)
+    groups.push({ format: "Shorts", blurb: "Ein Gerät, ein Trick, unter einer Minute — maximale Reichweite pro Aufwand.", ideas: shorts });
+
+  // ----- Kurze Videos (1–5 min, schnelle Kaufentscheidung) -----
+  const kurz: Idea[] = [];
+  if (prod0 && prod1)
+    kurz.push({
+      title: `„${prod0.name} oder ${prod1.name}? Die Entscheidung in 3 Minuten“`,
+      stat: comparisonN > 0 ? fmtNum(comparisonN) : "Duell",
+      statSub: comparisonN > 0 ? "Vergleichs-Fragen" : "Format",
+      evidence: `Beide zählen zu den Top-Produkten (${fmtNum(prod0.videos)} bzw. ${fmtNum(prod1.videos)} Videos).${comparisonN > 0 ? ` Vergleiche sind mit ${fmtNum(comparisonN)} Nennungen ein häufiges Kommentar-Anliegen.` : ""} Ein knapper Direktvergleich bündelt zwei Suchinteressen in einem Video.`,
+    });
+  if (prod0)
+    kurz.push({
+      title: `„Lohnt sich ${prod0.name} 2026 wirklich? Der Kurz-Check“`,
+      stat: purchaseN > 0 ? fmtNum(purchaseN) : "Check",
+      statSub: purchaseN > 0 ? "Kaufabsicht" : "Format",
+      evidence: `Kaufabsicht${productInqN > 0 ? " und Produktfragen" : ""} gehören zu den stärksten Kommentar-Signalen${purchaseN > 0 ? ` (${fmtNum(purchaseN)}${productInqN > 0 ? ` bzw. ${fmtNum(productInqN)}` : ""} Nennungen)` : ""}. Eine kompakte Kaufberatung trifft genau diese Entscheidung.`,
+    });
+  if (riser2)
+    kurz.push({
+      title: `„${riser2.display} — lohnt sich der Hype? In 4 Minuten“`,
+      stat: signedPct(riser2.growth),
+      statSub: "Trend",
+      tone: "good",
+      evidence: `${riserTxt(riser2)}. Schnelle, ehrliche Einordnung eines steigenden Themas — bevor es jeder macht.`,
+    });
+  if (kurz.length)
+    groups.push({ format: "Kurze Videos", blurb: "Schnelle, kompakte Antworten auf konkrete Kaufentscheidungen.", ideas: kurz });
+
+  // ----- Lange Videos (Test / Deep-Dive, Vertrauen aufbauen) -----
+  const lang: Idea[] = [];
+  if (prod0)
+    lang.push({
+      title: `„${prod0.name} im Langzeit-Test — nach 6 Monaten ehrlich“`,
+      stat: faceGain != null && faceGain > 0 ? signedPct(faceGain) : fmtNum(prod0.videos),
+      statSub: faceGain != null && faceGain > 0 ? "mit Gesicht" : "Szene-Videos",
+      tone: faceGain != null && faceGain > 0 ? "good" : undefined,
+      evidence: `Ausführlicher Erfahrungsbericht zum meistbesprochenen Produkt (${fmtNum(prod0.videos)} Videos). Genau das Vertrauen, das ein kurzer Clip nicht aufbaut.${faceTxt}`,
+    });
+  if (prod0 && prod2)
+    lang.push({
+      title: `„${prod0.name} vs. ${prod2.name}: der große Vergleich 2026“`,
+      stat: comparisonN > 0 ? fmtNum(comparisonN) : "Vergleich",
+      statSub: comparisonN > 0 ? "Vergleichs-Fragen" : "Format",
+      evidence: `Direktduell zweier Top-Produkte (${fmtNum(prod0.videos)} bzw. ${fmtNum(prod2.videos)} Videos), ausführlich mit Messwerten.${comparisonN > 0 ? ` Vergleiche werden in den Kommentaren ${fmtNum(comparisonN)}× nachgefragt.` : ""}`,
+    });
+  if (cat0)
+    lang.push({
+      title: `„Mein komplettes ${cat0.category}-Setup 2026 — jedes Gerät, jeder Euro“`,
+      stat: optimalBand ? optimalBand.label : fmtNum(cat0.mentions),
+      statSub: optimalBand ? "Ziel-Länge" : "Nennungen",
+      tone: "accent",
+      evidence: `${cat0.category} ist eine der meistbehandelten Kategorien (${fmtNum(cat0.mentions)} Nennungen). Ein vollständiges, nachbaubares Setup-Video mit Kostenaufstellung.${lenTxt}`,
+    });
+  if (lang.length)
+    groups.push({ format: "Lange Videos", blurb: "Ausführliche Tests und Setups — sie bauen das Vertrauen auf, das kurze Clips nicht können.", ideas: lang });
+
+  // ----- Unterhaltung (Experiment / Challenge, wird geteilt) -----
+  const fun: Idea[] = [];
+  if (topRiser)
+    fun.push({
       title: `„30 Tage nur ${topRiser.display} — mein ehrliches Fazit“`,
       stat: signedPct(topRiser.growth),
       statSub: "Trend-Thema",
-      evidence: `${topRiser.display} steigt gerade (${signedPct(topRiser.growth)} Erwähnungen). Selbstversuch-Format mit klarer Geschichte über den Zeitraum.${faceTxt}`,
+      tone: "good",
+      evidence: `${riserTxt(topRiser)}. Selbstversuch-Format mit klarer Geschichte über den Zeitraum — gut zum Mitfiebern und Teilen.${faceTxt}`,
     });
+  if (prod0 && cat0)
+    fun.push({
+      title: `„Ich ersetze meine ${cat0.category} komplett durch ${prod0.name} — was passiert?“`,
+      stat: "Experiment",
+      statSub: "Format",
+      evidence: `Ein riskanter Umbau rund um das meistbesprochene Produkt (${fmtNum(prod0.videos)} Videos) und die Top-Kategorie ${cat0.category}. Konflikt und offener Ausgang halten die Zuschauer bis zum Schluss.`,
+    });
+  if (cat1)
+    fun.push({
+      title: `„Das billigste ${cat1.category}-Setup, das wirklich funktioniert — der Härtetest“`,
+      stat: fmtNum(cat1.mentions),
+      statSub: "Nennungen",
+      evidence: `${cat1.category} (${fmtNum(cat1.mentions)} Nennungen) als Budget-Challenge inszeniert: klare Vorgabe, sichtbares Risiko, überprüfbares Ergebnis.`,
+    });
+  if (contentReqN > 0 && riser3)
+    fun.push({
+      title: `„Ihr habt es euch gewünscht: ${riser3.display} bis zum Limit“`,
+      stat: fmtNum(contentReqN),
+      statSub: "Content-Wünsche",
+      evidence: `${riserTxt(riser3)}. Content-Wünsche sind mit ${fmtNum(contentReqN)} Nennungen ein klares Community-Signal — ein Wunschthema als Challenge zurückgespielt.`,
+    });
+  if (fun.length)
+    groups.push({ format: "Unterhaltung", blurb: "Geschichten und Selbstversuche — die Formate, die geteilt und zu Ende geschaut werden.", ideas: fun });
+
+  const ideaCount = groups.reduce((a, g) => a + g.ideas.length, 0);
 
   // Concept "spec sheet" — the blueprint, each cell a number computed above.
   const spec: Array<{ label: string; value: string; sub?: string }> = [];
@@ -527,7 +678,7 @@ export default async function KioskRezeptPage() {
             ))}
           </div>
           <p className="k-card-note" style={{ margin: "14px 0 0" }}>
-            Aus einem festen Korb von Szene-Begriffen ({TREND_BASKET.join(", ")}). Kleine Monats-Stichproben —
+            Aus einem festen Korb von Szene-Begriffen ({ALL_TREND_TERMS.join(", ")}). Kleine Monats-Stichproben —
             die Richtung lesen, nicht die Nachkommastelle.
           </p>
         </section>
@@ -874,28 +1025,46 @@ export default async function KioskRezeptPage() {
         </section>
       )}
 
-      {/* ===== Virale Video-Ideen ===== */}
-      {ideas.length > 0 && (
+      {/* ===== Video-Ideen nach Format ===== */}
+      {ideaCount > 0 && (
         <section className="k-card">
-          <div className="k-card-h"><span>Virale Video-Ideen</span></div>
-          <p className="k-card-note">
-            Konkrete Vorschläge — keine Statistik, sondern die bewährten Format-Hebel auf die gerade
-            gefragten Themen gelegt. Jede Idee nennt die Zahlen, die sie motivieren.
-          </p>
-          <div className="k-recipe">
-            {ideas.map((idea, i) => (
-              <div className="k-recipe-step" key={i}>
-                <div className="k-recipe-main">
-                  <div className="k-recipe-instruction">{idea.title}</div>
-                  <div className="k-recipe-evidence">{idea.evidence}</div>
-                </div>
-                <div className="k-recipe-stat">
-                  <span className="k-recipe-stat-v" style={{ color: "var(--primary-color)", fontSize: 20 }}>{idea.stat}</span>
-                  <span className="k-recipe-stat-l">{idea.statSub}</span>
-                </div>
-              </div>
-            ))}
+          <div className="k-card-h">
+            <span>Video-Ideen nach Format</span>
+            <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(ideaCount)} Vorschläge · {fmtNum(groups.length)} Formate</span>
           </div>
+          <p className="k-card-note">
+            Konkrete, machbare Vorschläge für jedes Format — Tutorials, Shorts, kurze und lange Videos,
+            Unterhaltung. Keine Statistik, sondern die bewährten Format-Hebel auf die gerade steigenden
+            Themen, die meistbesprochenen Produkte und das gelegt, was die Community in den Kommentaren
+            wirklich nachfragt. Jede Idee nennt die Zahlen, die sie motivieren.
+          </p>
+          {groups.map((g) => (
+            <div key={g.format}>
+              <div className="k-sub-h">
+                <span>{g.format}</span>
+                <span style={{ fontWeight: 400 }}>{g.blurb}</span>
+              </div>
+              <div className="k-recipe">
+                {g.ideas.map((idea, i) => (
+                  <div className="k-recipe-step" key={i}>
+                    <div className="k-recipe-main">
+                      <div className="k-recipe-instruction">{idea.title}</div>
+                      <div className="k-recipe-evidence">{idea.evidence}</div>
+                    </div>
+                    <div className="k-recipe-stat">
+                      <span
+                        className="k-recipe-stat-v"
+                        style={{ color: idea.tone === "good" ? "var(--good)" : "var(--primary-color)", fontSize: 20 }}
+                      >
+                        {idea.stat}
+                      </span>
+                      <span className="k-recipe-stat-l">{idea.statSub}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
           {bestCell && (
             <p className="k-card-note" style={{ margin: "14px 0 0" }}>
               Und immer im stärksten Fenster veröffentlichen: {DOW[bestCell.dow - 1]} gegen

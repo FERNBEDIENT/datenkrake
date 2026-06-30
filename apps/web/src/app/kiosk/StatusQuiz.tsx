@@ -19,9 +19,8 @@ import type { StatusKey, StatusQuizRound } from "@/lib/api";
 import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
-
-const GAME = "friedhof";
+import { useGameComplete, useGameSeen } from "./gameComplete";
+import { orderUnseenFirst } from "./quizRecency";
 const ROUND_LEN = 8; // rounds per play-through
 const ROUND_SECONDS = 16; // a five-way call with a product to read needs a beat
 
@@ -136,7 +135,8 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
   const keys = useMemo(() => rounds.map((r) => r.id), [rounds]);
   const [order, setOrder] = useState<number[]>(() => rounds.map((_, i) => i));
   const [start, setStart] = useState(0); // window offset into `order`
-  const seenRef = useRef<string[]>([]);
+  // Working set of already-seen product ids for this game (DB-backed via the gate).
+  const seenRef = useRef<Set<string>>(new Set());
   const [pos, setPos] = useState(0); // position within the window
   const [pick, setPick] = useState<StatusKey | null>(null);
   const [locked, setLocked] = useState(false); // round answered (revealed)
@@ -147,16 +147,18 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
   const [started, setStarted] = useState(false); // first pick arms the clock
   const [now, setNow] = useState<number | null>(null); // wall clock, read after mount
 
-  // After mount (client-only, so SSR markup matches), float products played on
-  // earlier visits to the back so a reload doesn't replay the same gadgets.
+  // Each product appears only once per game for a given badge; the DB-backed seen-set
+  // (via the gate) makes that span every kiosk device. New plays go via markSeen.
+  const { seen: seenInit, markSeen } = useGameSeen();
+
+  // After mount, deal products this player hasn't seen in this game first.
   useEffect(() => {
-    const { order: o, seen } = dealFresh(GAME, keys, loadSeen(GAME));
-    seenRef.current = seen;
-    setOrder(o);
+    seenRef.current = new Set(seenInit);
+    setOrder(orderUnseenFirst(keys, seenRef.current));
     setStart(0);
     setPos(0);
     setNow(Date.now());
-  }, [keys]);
+  }, [keys, seenInit]);
 
   const windowRounds = order.slice(start, start + roundLen);
   const round = rounds[windowRounds[pos]!];
@@ -171,6 +173,16 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
 
   // Token glide along the lifeline on reveal (pick → truth).
   const revProg = useProgress(`rev-${start}-${pos}-${locked}`, locked, 760);
+
+  // Report the points tally to the gate once the final screen appears.
+  const reportComplete = useGameComplete();
+  const reportedRef = useRef(false);
+  useEffect(() => {
+    if (done && !reportedRef.current) {
+      reportedRef.current = true;
+      reportComplete({ score: points, max: answered * 100, label: `${points} / ${answered * 100} Punkte` });
+    }
+  }, [done, points, answered, reportComplete]);
 
   if (!round) {
     return (
@@ -192,7 +204,10 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
   const truthStage = STAGES[truthIdx]!;
 
   function markPlayed() {
-    if (round) seenRef.current = recordSeen(GAME, seenRef.current, [round.id]);
+    if (round) {
+      seenRef.current.add(round.id);
+      markSeen([round.id]);
+    }
   }
 
   function lockIn(choice: StatusKey | null) {
@@ -218,9 +233,7 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
     if (nextStart + roundLen <= order.length) {
       setStart(nextStart);
     } else {
-      const { order: o, seen } = dealFresh(GAME, keys, seenRef.current);
-      seenRef.current = seen;
-      setOrder(o);
+      setOrder(orderUnseenFirst(keys, seenRef.current));
       setStart(0);
     }
     setPos(0);

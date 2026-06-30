@@ -41,6 +41,19 @@ function shuffle<T>(xs: T[]): T[] {
   return a;
 }
 
+// Order `keys` (one stable id per round) so rounds whose id isn't in `seen` come
+// first, the rest (already played by this player) shuffled behind them. Pure: no
+// persistence — the gated games get their `seen` set from the DB (cross-device) and
+// persist new plays via the gate's markSeen, so this just decides display order.
+// When everything has been seen the player still gets a full shuffle (a repeat)
+// rather than an empty board.
+export function orderUnseenFirst(keys: string[], seen: ReadonlySet<string>): number[] {
+  const idx = keys.map((_, i) => i);
+  const unseen = idx.filter((i) => !seen.has(keys[i]!));
+  const rest = idx.filter((i) => seen.has(keys[i]!));
+  return [...shuffle(unseen), ...shuffle(rest)];
+}
+
 export type Dealt = {
   // Round indices ordered fresh-first; feed straight into the existing window logic.
   order: number[];

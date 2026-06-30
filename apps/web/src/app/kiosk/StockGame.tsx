@@ -18,9 +18,8 @@ import type { StockRound } from "@/lib/api";
 import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
-
-const GAME = "boerse";
+import { useGameComplete, useGamePlayer, useGameSeen } from "./gameComplete";
+import { orderUnseenFirst } from "./quizRecency";
 const ROUND_LEN = 8; // trades per play-through
 const ROUND_SECONDS = 14; // reading a chart needs a touch longer than a tap
 const START_CAPITAL = 1000; // opening depot, in €
@@ -148,7 +147,8 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
   const keys = useMemo(() => rounds.map((r) => r.id), [rounds]);
   const [order, setOrder] = useState<number[]>(() => rounds.map((_, i) => i));
   const [start, setStart] = useState(0); // window offset into `order`
-  const seenRef = useRef<string[]>([]);
+  // Working set of already-seen round ids for this game (DB-backed via the gate).
+  const seenRef = useRef<Set<string>>(new Set());
   const [pos, setPos] = useState(0); // position within the window
   const [phase, setPhase] = useState<"deciding" | "revealed">("deciding");
   const [pick, setPick] = useState<Pick>(null);
@@ -161,17 +161,58 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
   const [celebrate, setCelebrate] = useState(false); // confetti on a winning trade
   const firedRef = useRef(false); // confetti fires once per round, at the colour reveal
   const [now, setNow] = useState<number | null>(null); // wall clock, read after mount
+  // The depot persists across play-throughs (and devices): it's loaded from the DB at
+  // run start and saved after every trade, instead of resetting to START_CAPITAL.
+  // Trading is held until the saved depot has loaded so the first trade can't compound
+  // off the placeholder opening capital. `openingRef` is this run's starting depot,
+  // used for the run's return %.
+  const [balanceLoaded, setBalanceLoaded] = useState(false);
+  const openingRef = useRef(START_CAPITAL);
 
-  // After mount (client-only, so SSR markup matches), float videos played on
-  // earlier visits to the back so a reload doesn't replay the same charts.
+  // Each chart appears only once per game for a given badge; the DB-backed seen-set
+  // (via the gate) makes that span every kiosk device. New plays go via markSeen.
+  const { seen: seenInit, markSeen } = useGameSeen();
+  const playerCode = useGamePlayer();
+
+  // Load the persistent depot for this player at run start (defaults to the starting
+  // capital for a first-time player), and only then allow trading.
   useEffect(() => {
-    const { order: o, seen } = dealFresh(GAME, keys, loadSeen(GAME));
-    seenRef.current = seen;
-    setOrder(o);
+    let cancelled = false;
+    void (async () => {
+      let bal = START_CAPITAL;
+      if (playerCode) {
+        try {
+          const res = await fetch(
+            `/kiosk/data/play/balance?game=boerse&code=${encodeURIComponent(playerCode)}`,
+            { cache: "no-store" },
+          );
+          if (res.ok) {
+            const d = (await res.json()) as { balance: number | null };
+            if (typeof d.balance === "number") bal = d.balance;
+          }
+        } catch {
+          /* offline — fall back to the starting capital */
+        }
+      }
+      if (cancelled) return;
+      openingRef.current = bal;
+      setBankroll(bal);
+      setEquity([bal]);
+      setBalanceLoaded(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [playerCode]);
+
+  // After mount, deal charts this player hasn't seen in this game first.
+  useEffect(() => {
+    seenRef.current = new Set(seenInit);
+    setOrder(orderUnseenFirst(keys, seenRef.current));
     setStart(0);
     setPos(0);
     setNow(Date.now());
-  }, [keys]);
+  }, [keys, seenInit]);
 
   const windowRounds = order.slice(start, start + roundLen);
   const round = rounds[windowRounds[pos]!];
@@ -225,6 +266,24 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     }
   }, [phase, pick, revProg, round]);
 
+  // Report the closing depot to the gate once the bilanz screen appears.
+  const reportComplete = useGameComplete();
+  const reportedRef = useRef(false);
+  useEffect(() => {
+    if (done && !reportedRef.current) {
+      reportedRef.current = true;
+      // Return for this run is measured against the depot it opened with (carried
+      // over), not the fixed starting capital.
+      const opening = openingRef.current || START_CAPITAL;
+      const retPct = Math.round(((bankroll - opening) / opening) * 100);
+      reportComplete({
+        score: Math.round(bankroll),
+        max: null,
+        label: `${eur.format(Math.round(bankroll))} · ${retPct >= 0 ? "+" : ""}${retPct}%`,
+      });
+    }
+  }, [done, bankroll, reportComplete]);
+
   if (!round || !geo) {
     return (
       <section className="k-card">
@@ -245,7 +304,10 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
   const beat = realMultiple >= round.expectedRemaining; // would KAUFEN have been right?
 
   function markPlayed() {
-    if (round) seenRef.current = recordSeen(GAME, seenRef.current, [round.id]);
+    if (round) {
+      seenRef.current.add(round.id);
+      markSeen([round.id]);
+    }
   }
 
   function settle(choice: Pick) {
@@ -260,6 +322,14 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     setAnswered((n) => n + 1);
     setPhase("revealed");
     markPlayed();
+    // Persist the depot so it carries to the next play-through and across devices.
+    if (playerCode) {
+      void fetch("/kiosk/data/play/balance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: playerCode, game: "boerse", balance: Math.round(next) }),
+      }).catch(() => {});
+    }
   }
 
   function nextRound() {
@@ -274,9 +344,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     if (nextStart + roundLen <= order.length) {
       setStart(nextStart);
     } else {
-      const { order: o, seen } = dealFresh(GAME, keys, seenRef.current);
-      seenRef.current = seen;
-      setOrder(o);
+      setOrder(orderUnseenFirst(keys, seenRef.current));
       setStart(0);
     }
     setPos(0);
@@ -291,7 +359,8 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
 
   // ---- final screen after the last trade of a play-through ----
   if (done) {
-    const ret = (bankroll - START_CAPITAL) / START_CAPITAL;
+    const opening = openingRef.current || START_CAPITAL;
+    const ret = (bankroll - opening) / opening;
     const retPct = Math.round(ret * 100);
     const verdict =
       ret >= 1 ? "Tycoon — du hast das Depot mehr als verdoppelt."
@@ -308,9 +377,9 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
             {eur.format(Math.round(bankroll))}
           </div>
           <div className={`k-quiz-final-pct ${ret >= 0 ? "k-stock-up" : "k-stock-down"}`}>
-            {retPct >= 0 ? "+" : ""}{retPct}% · aus {eur.format(START_CAPITAL)} in {answered} Trades
+            {retPct >= 0 ? "+" : ""}{retPct}% · aus {eur.format(Math.round(opening))} in {answered} Trades
           </div>
-          <EquityCurve equity={equity} />
+          <EquityCurve equity={equity} base={opening} />
           <p className="k-quiz-final-msg">{verdict}</p>
           <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
             Neue Handelsrunde →
@@ -518,11 +587,21 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
               {round.horizonDays} (gestrichelt). Schlägt es die Erwartung?
             </p>
             <div className="k-stock-actions">
-              <button type="button" className="k-quiz-btn k-stock-sell" onClick={() => settle("sell")}>
+              <button
+                type="button"
+                className="k-quiz-btn k-stock-sell"
+                onClick={() => settle("sell")}
+                disabled={!balanceLoaded}
+              >
                 <span className="k-stock-btn-main">▼ Verkaufen</span>
                 <span className="k-stock-btn-sub">Strohfeuer — die Luft ist raus</span>
               </button>
-              <button type="button" className="k-quiz-btn k-stock-buy" onClick={() => settle("buy")}>
+              <button
+                type="button"
+                className="k-quiz-btn k-stock-buy"
+                onClick={() => settle("buy")}
+                disabled={!balanceLoaded}
+              >
                 <span className="k-stock-btn-main">▲ Kaufen</span>
                 <span className="k-stock-btn-sub">Dauerbrenner — läuft weiter</span>
               </button>
@@ -628,18 +707,18 @@ function Confetti() {
 
 // Depot equity over the play-through — a small line that turns green above the
 // opening capital, red below. Pure presentation, drawn on the final screen.
-function EquityCurve({ equity }: { equity: number[] }) {
+function EquityCurve({ equity, base: baseline }: { equity: number[]; base: number }) {
   if (equity.length < 2) return null;
   const W = 360;
   const H = 90;
-  const lo = Math.min(...equity, START_CAPITAL);
-  const hi = Math.max(...equity, START_CAPITAL);
+  const lo = Math.min(...equity, baseline);
+  const hi = Math.max(...equity, baseline);
   const span = hi - lo || 1;
   const x = (i: number) => (i / (equity.length - 1)) * W;
   const y = (val: number) => H - ((val - lo) / span) * H;
   const d = equity.map((v, i) => `${i === 0 ? "M" : "L"} ${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
-  const base = y(START_CAPITAL);
-  const up = equity[equity.length - 1]! >= START_CAPITAL;
+  const base = y(baseline);
+  const up = equity[equity.length - 1]! >= baseline;
   return (
     <svg className="k-stock-equity" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
       <line className="k-stock-equity-base" x1={0} y1={base.toFixed(1)} x2={W} y2={base.toFixed(1)} />

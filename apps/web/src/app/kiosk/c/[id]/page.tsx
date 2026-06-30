@@ -15,6 +15,8 @@ import { SponsorsPanel, SponsorsEmpty } from "../../SponsorsPanel";
 import { ChannelRhythm } from "../../ChannelRhythm";
 import { ChannelBarcode } from "../../ChannelBarcode";
 import { TranscriptPanel } from "../../TranscriptPanel";
+import { ChannelPosts } from "@/components/ChannelPosts";
+import { ChannelContent } from "@/components/ChannelContent";
 import { resolveChannelTab } from "../../channelTabs";
 
 export const dynamic = "force-dynamic";
@@ -91,10 +93,12 @@ export default async function KioskChannelPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; shorts?: string }>;
 }) {
   const { id } = await params;
-  const tab = resolveChannelTab((await searchParams).tab);
+  const sp = await searchParams;
+  const tab = resolveChannelTab(sp.tab);
+  const includeShorts = sp.shorts === "1";
 
   // Let api.channel throw if the API is down (→ 500, which nginx serves stale-good
   // for instead of caching an empty page); only 404 when the channel truly isn't found.
@@ -113,6 +117,8 @@ export default async function KioskChannelPage({
         ])
       : Promise.resolve([null, null, null] as const);
   const sponsorsP = tab === "werbung" ? safe(api.sponsors(id)) : Promise.resolve(null);
+  const postsP = tab === "posts" ? safe(api.channelPosts(id)) : Promise.resolve(null);
+  const contentP = tab === "inhalt" ? safe(api.channelContent(id, includeShorts)) : Promise.resolve(null);
   // The cross-channel rhythm endpoint carries this channel's regularity/schedule
   // scores; degrade gracefully (the page still computes the weekly series itself).
   const rhythmP =
@@ -120,8 +126,8 @@ export default async function KioskChannelPage({
       ? Promise.all([safe(api.uploadRhythm()), safe(api.channelBarcode(id))])
       : Promise.resolve([null, null] as const);
 
-  const [data, [commentsAnalysis, llmSummary], [thumbGraph, brandGraph, termGraph], sponsorsResp, [rhythmResp, barcode]] =
-    await Promise.all([dataP, overviewP, mapsP, sponsorsP, rhythmP]);
+  const [data, [commentsAnalysis, llmSummary], [thumbGraph, brandGraph, termGraph], sponsorsResp, [rhythmResp, barcode], postsResp, contentResp] =
+    await Promise.all([dataP, overviewP, mapsP, sponsorsP, rhythmP, postsP, contentP]);
   const sponsors = sponsorsResp?.status === "ok" ? sponsorsResp : null;
 
   if (!("channel" in data) || !data.channel) notFound();
@@ -177,6 +183,31 @@ export default async function KioskChannelPage({
         items: g.items,
       };
     });
+
+  // Subscribers gained per like / per view gained over the tracked period: net
+  // subscriber change across the window against the likes and views the catalogue
+  // accumulated in the same time (sum of per-video deltas since tracking began). All
+  // three are "gained while tracking", so the ratios read as new subscribers per new
+  // like / view.
+  const subGain =
+    subPoints.length >= 2 ? subPoints[subPoints.length - 1].v - subPoints[0].v : null;
+  const likesGained = videos.reduce((a, v) => a + Math.max(0, Number(v.likes_gained ?? 0)), 0);
+  const viewsGained = videos.reduce((a, v) => a + Math.max(0, Number(v.views_gained ?? 0)), 0);
+  const subsPerLike = subGain != null && likesGained > 0 ? subGain / likesGained : null;
+  const subsPerView = subGain != null && viewsGained > 0 ? subGain / viewsGained : null;
+  // A bare ratio like 0.014 is unreadable on a tile; show enough precision when small.
+  const fmtRatio = (r: number | null): string | null =>
+    r == null
+      ? null
+      : Math.abs(r) >= 10
+        ? fmtNum(Math.round(r))
+        : Math.abs(r) >= 1
+          ? r.toFixed(2)
+          : Math.abs(r) >= 0.001
+            ? r.toFixed(3)
+            : r.toExponential(1);
+  const subsPerLikeLabel = fmtRatio(subsPerLike);
+  const subsPerViewLabel = fmtRatio(subsPerView);
 
   const c = commentsAnalysis?.status === "ok" ? commentsAnalysis.data : null;
   const llm = llmSummary?.status === "ok" ? llmSummary : null;
@@ -240,10 +271,13 @@ export default async function KioskChannelPage({
           return pts;
         })()
       : [];
-  // Newest-first, for the "Alle Videos" grid.
+  // Newest-first, for the "Alle Videos" grid. Shorts get their own tab (mirroring
+  // YouTube's own Videos/Shorts split), so keep them out of the regular grid.
   const allVideos = [...videos].sort(
     (a, b) => (b.published_at ? Date.parse(b.published_at) : 0) - (a.published_at ? Date.parse(a.published_at) : 0),
   );
+  const regularVideos = allVideos.filter((v) => !v.is_short);
+  const shortVideos = allVideos.filter((v) => v.is_short);
 
   const intentRows = c
     ? ([
@@ -296,6 +330,18 @@ export default async function KioskChannelPage({
               <div className="v">{fmtNum(abTests)}</div>
               <div className="l">Videos mit A/B-Tests</div>
             </div>
+            {subsPerLikeLabel != null && (
+              <div className="k-tile" title={`Netto ${subGain! >= 0 ? "+" : "−"}${fmtNum(Math.abs(subGain!))} Abonnenten gegen ${fmtNum(likesGained)} im Zeitraum neu gewonnene Likes (≈ ${fmtNum(Math.round(likesGained / Math.max(1, subGain!)))} Likes pro Abo)`}>
+                <div className="v">{subsPerLike! >= 0 ? "" : "−"}{subsPerLikeLabel.replace("-", "")}</div>
+                <div className="l">Abos pro Like (Zeitraum)</div>
+              </div>
+            )}
+            {subsPerViewLabel != null && (
+              <div className="k-tile" title={`Netto ${subGain! >= 0 ? "+" : "−"}${fmtNum(Math.abs(subGain!))} Abonnenten gegen ${fmtNum(viewsGained)} im Zeitraum neu gezählte Aufrufe (≈ ${fmtNum(Math.round(viewsGained / Math.max(1, subGain!)))} Aufrufe pro Abo)`}>
+                <div className="v">{subsPerView! >= 0 ? "" : "−"}{subsPerViewLabel.replace("-", "")}</div>
+                <div className="l">Abos pro Aufruf (Zeitraum)</div>
+              </div>
+            )}
             {c && (
               <>
                 <div className="k-tile">
@@ -310,10 +356,10 @@ export default async function KioskChannelPage({
                   <div className="v">{c.positivePct.toFixed(0)}%</div>
                   <div className="l">positiv</div>
                 </div>
-                <div className="k-tile">
-                  <div className="v">{fmtNum(c.topSuperfans.length)}</div>
-                  <div className="l">Superfans</div>
-                </div>
+                <Link className="k-tile k-tile-link" href={`/kiosk/c/${id}/fans`}>
+                  <div className="v">{fmtNum(c.superfanCount ?? c.topSuperfans.length)}</div>
+                  <div className="l">Superfans →</div>
+                </Link>
               </>
             )}
           </div>
@@ -325,6 +371,9 @@ export default async function KioskChannelPage({
               <p className="k-card-note">
                 {subPoints.length} Messpunkte · aktuell {fmtShort(latestSubs)}
                 {subMarkers.length > 0 ? " · Marker = Video-Releases (tippen für Details)" : ""}
+                {subsPerLikeLabel != null
+                  ? ` · +${fmtShort(Math.abs(subGain!))} Abonnenten gegen ${fmtShort(likesGained)} neue Likes ≈ ${subsPerLikeLabel.replace("-", "")} Abos pro Like`
+                  : ""}
               </p>
             </section>
           )}
@@ -461,14 +510,26 @@ export default async function KioskChannelPage({
                   </div>
                   {c.topSuperfans.length > 0 && (
                     <>
-                      <div className="k-sub-h">Superfans</div>
+                      <div className="k-sub-h k-sub-h-row">
+                        <span>Superfans</span>
+                        <Link href={`/kiosk/c/${id}/fans`} className="k-card-cta">
+                          Alle {fmtNum(c.superfanCount ?? c.topSuperfans.length)} →
+                        </Link>
+                      </div>
                       <div className="k-fans">
-                        {c.topSuperfans.slice(0, 8).map((f, i) => (
-                          <div className="k-fan" key={i}>
-                            <span className="k-fan-name">{f.author}</span>
-                            <span className="k-fan-meta">{f.videos} Videos · {f.comments} Komm.</span>
-                          </div>
-                        ))}
+                        {c.topSuperfans.slice(0, 8).map((f, i) =>
+                          f.channelId ? (
+                            <Link className="k-fan k-fan-link" key={i} href={`/kiosk/c/${id}/fans/${f.channelId}`}>
+                              <span className="k-fan-name">{f.author}</span>
+                              <span className="k-fan-meta">{f.videos} Videos · {f.comments} Komm.</span>
+                            </Link>
+                          ) : (
+                            <div className="k-fan" key={i}>
+                              <span className="k-fan-name">{f.author}</span>
+                              <span className="k-fan-meta">{f.videos} Videos · {f.comments} Komm.</span>
+                            </div>
+                          ),
+                        )}
                       </div>
                     </>
                   )}
@@ -503,18 +564,42 @@ export default async function KioskChannelPage({
         <section className="k-card">
           <div className="k-card-h">
             <span>Alle Videos</span>
-            <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(videos.length)} erfasst</span>
+            <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(regularVideos.length)} erfasst</span>
           </div>
-          {allVideos.length === 0 ? (
+          {regularVideos.length === 0 ? (
             <p className="k-empty">Noch keine Videos entdeckt.</p>
           ) : (
             <div className="k-vid-grid">
-              {allVideos.map((v) => (
+              {regularVideos.map((v) => (
                 <VideoCard key={v.id} v={v} />
               ))}
             </div>
           )}
         </section>
+      )}
+
+      {tab === "shorts" && (
+        <section className="k-card">
+          <div className="k-card-h">
+            <span>Shorts</span>
+            <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(shortVideos.length)} erfasst</span>
+          </div>
+          {shortVideos.length === 0 ? (
+            <p className="k-empty">Noch keine Shorts entdeckt — werden beim nächsten Kanal-Scan erfasst.</p>
+          ) : (
+            <div className="k-vid-grid">
+              {shortVideos.map((v) => (
+                <VideoCard key={v.id} v={v} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === "posts" && <ChannelPosts posts={postsResp?.posts ?? []} />}
+
+      {tab === "inhalt" && (
+        <ChannelContent content={contentResp ?? { status: "not_ready" }} channelId={id} includeShorts={includeShorts} />
       )}
 
       {tab === "rhythmus" && (

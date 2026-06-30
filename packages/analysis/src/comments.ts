@@ -19,6 +19,22 @@ export type CommentInput = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Superfan threshold
+//
+// A "superfan" isn't just someone who commented twice — it's someone who shows up
+// under a real share of the channel's catalogue. We require a fan to have commented
+// on at least SUPERFAN_MIN_VIDEO_SHARE of the videos we captured comments for, with
+// a floor of 2 so tiny catalogues don't collapse to "commented once". Tune the share
+// here; it's used both for the stored analysis and the live /superfans roster so the
+// two always agree.
+
+export const SUPERFAN_MIN_VIDEO_SHARE = 0.1;
+
+export function superfanVideoThreshold(capturedVideos: number): number {
+  return Math.max(2, Math.ceil(capturedVideos * SUPERFAN_MIN_VIDEO_SHARE));
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Intent / interest patterns
 
 export type IntentSignals = {
@@ -363,7 +379,13 @@ export type ChannelCommentAnalysis = {
 
   uniqueCommenters: number;
 
-  // Most active community members across the channel
+  // True number of superfans (authors who commented on ≥ superfanMinVideos of the
+  // channel's captured videos). `topSuperfans` is only a top-15 preview; this is the
+  // full count. superfanMinVideos is the per-channel threshold that was applied.
+  superfanCount: number;
+  superfanMinVideos: number;
+
+  // Most active community members across the channel (preview, capped at 15)
   topSuperfans: Array<{ author: string; channelId: string | null; videos: number; comments: number; totalLikes: number }>;
 
   // What the audience talks about (channel-wide)
@@ -413,7 +435,7 @@ export function analyzeChannelComments(videos: PerVideoCommentInput[]): ChannelC
     gratitude: 0, disappointment: 0, praise: 0, correction: 0, comparison: 0, affiliation: 0,
   };
 
-  type AuthorAgg = { name: string; channelId: string | null; videos: Set<string>; comments: number; totalLikes: number };
+  type AuthorAgg = { name: string; channelId: string | null; videos: Set<string>; comments: number; totalLikes: number; isCreator: boolean };
   const authorAgg = new Map<string, AuthorAgg>();
 
   const phraseDocFreq = new Map<string, number>();
@@ -470,10 +492,11 @@ export function analyzeChannelComments(videos: PerVideoCommentInput[]): ChannelC
 
       const author = c.authorName ?? "(anon)";
       const key = c.authorChannelId ?? author;
-      const cur = authorAgg.get(key) ?? { name: author, channelId: c.authorChannelId, videos: new Set<string>(), comments: 0, totalLikes: 0 };
+      const cur = authorAgg.get(key) ?? { name: author, channelId: c.authorChannelId, videos: new Set<string>(), comments: 0, totalLikes: 0, isCreator: false };
       cur.comments++;
       cur.totalLikes += c.likeCount ?? 0;
       cur.videos.add(v.videoId);
+      if (c.authorIsCreator) cur.isCreator = true;
       if (!cur.name && c.authorName) cur.name = c.authorName;
       authorAgg.set(key, cur);
 
@@ -552,9 +575,19 @@ export function analyzeChannelComments(videos: PerVideoCommentInput[]): ChannelC
   const topEmojis = [...emojiTotal.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([emoji, n]) => ({ emoji, n }));
   const topMentions = [...mentionTotal.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([handle, n]) => ({ handle, n }));
 
-  const topSuperfans = [...authorAgg.values()]
-    .filter((a) => a.videos.size >= 2)
-    .sort((a, b) => b.videos.size - a.videos.size || b.comments - a.comments)
+  // Full superfan population: authors who commented on at least SUPERFAN_MIN_VIDEO_SHARE
+  // of the channel's captured videos (floor of 2). We keep the exact count here so the
+  // kiosk can show the real number; the embedded list is still a top-15 preview — the
+  // full roster is served live by /channels/:id/superfans.
+  const superfanMinVideos = superfanVideoThreshold(videosWithComments);
+  const superfanAggs = [...authorAgg.values()]
+    .filter((a) => a.videos.size >= superfanMinVideos && !a.isCreator)
+    .sort((a, b) => b.videos.size - a.videos.size || b.comments - a.comments);
+  // Count only identifiable authors (those with a real channel id). Anonymous
+  // commenters collapse under a single name-key and can't be drilled into, so
+  // excluding them keeps this in step with the live /superfans roster.
+  const superfanCount = superfanAggs.filter((a) => a.channelId != null).length;
+  const topSuperfans = superfanAggs
     .slice(0, 15)
     .map((a) => ({ author: a.name, channelId: a.channelId, videos: a.videos.size, comments: a.comments, totalLikes: a.totalLikes }));
 
@@ -576,6 +609,8 @@ export function analyzeChannelComments(videos: PerVideoCommentInput[]): ChannelC
     fetchedReplies,
     creatorReplies,
     uniqueCommenters: authorAgg.size,
+    superfanCount,
+    superfanMinVideos,
     topSuperfans,
     topBrandPhrases,
     topEntities,

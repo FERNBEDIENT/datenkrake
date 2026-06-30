@@ -13,9 +13,8 @@ import Link from "next/link";
 import type { PriceQuizRound } from "@/lib/api";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
-
-const GAME = "preise";
+import { useGameComplete, useGameSeen } from "./gameComplete";
+import { orderUnseenFirst } from "./quizRecency";
 const ROUND_LEN = 8; // rounds per play-through
 const ROUND_SECONDS = 20; // per-round time limit (a slider needs more than a tap)
 
@@ -112,7 +111,8 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
   const keys = useMemo(() => rounds.map((r) => r.id), [rounds]);
   const [order, setOrder] = useState<number[]>(() => rounds.map((_, i) => i));
   const [start, setStart] = useState(0); // window offset into `order`
-  const seenRef = useRef<string[]>([]);
+  // Working set of already-seen product ids for this game (DB-backed via the gate).
+  const seenRef = useRef<Set<string>>(new Set());
   const [pos, setPos] = useState(0); // position within the window
   const [sv, setSv] = useState(MID); // slider value
   const [locked, setLocked] = useState(false); // round answered (revealed)
@@ -124,15 +124,17 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
   // loaded (edge-cached) kiosk shouldn't tick down on an empty room.
   const [started, setStarted] = useState(false);
 
-  // After mount (client-only, so SSR markup matches), float products played on
-  // earlier visits to the back so a reload doesn't replay the same gadgets.
+  // Each product appears only once per game for a given badge; the DB-backed seen-set
+  // (via the gate) makes that span every kiosk device. New plays go via markSeen.
+  const { seen: seenInit, markSeen } = useGameSeen();
+
+  // After mount, deal products this player hasn't seen in this game first.
   useEffect(() => {
-    const { order: o, seen } = dealFresh(GAME, keys, loadSeen(GAME));
-    seenRef.current = seen;
-    setOrder(o);
+    seenRef.current = new Set(seenInit);
+    setOrder(orderUnseenFirst(keys, seenRef.current));
     setStart(0);
     setPos(0);
-  }, [keys]);
+  }, [keys, seenInit]);
 
   const windowRounds = order.slice(start, start + roundLen);
   const round = rounds[windowRounds[pos]!];
@@ -144,6 +146,16 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
     lockIn(true);
   });
   const urgent = timerActive && remaining <= 4;
+
+  // Report the points tally to the gate once the final screen appears.
+  const reportComplete = useGameComplete();
+  const reportedRef = useRef(false);
+  useEffect(() => {
+    if (done && !reportedRef.current) {
+      reportedRef.current = true;
+      reportComplete({ score: points, max: answered * 100, label: `${points} / ${answered * 100} Punkte` });
+    }
+  }, [done, points, answered, reportComplete]);
 
   if (!round) {
     return (
@@ -163,7 +175,10 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
   const offPct = Math.round(((guess - round.priceEur) / round.priceEur) * 100);
 
   function markPlayed() {
-    if (round) seenRef.current = recordSeen(GAME, seenRef.current, [round.id]);
+    if (round) {
+      seenRef.current.add(round.id);
+      markSeen([round.id]);
+    }
   }
 
   function lockIn(fromTimeout = false) {
@@ -188,9 +203,7 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
     if (nextStart + roundLen <= order.length) {
       setStart(nextStart);
     } else {
-      const { order: o, seen } = dealFresh(GAME, keys, seenRef.current);
-      seenRef.current = seen;
-      setOrder(o);
+      setOrder(orderUnseenFirst(keys, seenRef.current));
       setStart(0);
     }
     setPos(0);

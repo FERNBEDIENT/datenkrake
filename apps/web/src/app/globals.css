@@ -2095,6 +2095,54 @@ button.k-foot-item {
 .k-fan:last-child { border-bottom: none; }
 .k-fan-name { color: var(--primary-text-color); }
 .k-fan-meta { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; font-size: 13px; }
+/* clickable superfan row → drill into the fan's comments/stats */
+.k-fan-link { text-decoration: none; align-items: baseline; padding-left: 8px; padding-right: 8px; margin: 0 -8px; border-radius: 6px; transition: background 0.12s; }
+.k-fan-link:hover { background: var(--divider-color); }
+.k-fan-link .k-fan-name { color: var(--primary-color); }
+
+/* aligned superfan table (full roster) */
+.k-ftable { display: flex; flex-direction: column; }
+.k-ftable-head,
+.k-ftrow {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(8rem, 1fr) 6.5rem 7rem 5.5rem 6.5rem;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 8px;
+  margin: 0 -8px;
+}
+.k-ftable-head {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--secondary-text-color);
+  border-bottom: 1px solid var(--divider-color);
+  padding-top: 0;
+}
+.k-ftrow { text-decoration: none; border-radius: 6px; border-bottom: 1px solid var(--divider-color); transition: background 0.12s; }
+.k-ftrow:last-child { border-bottom: none; }
+.k-ftrow:hover { background: var(--divider-color); }
+.k-ft-rank { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+.k-ft-name { color: var(--primary-color); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-ft-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--primary-text-color); font-size: 14px; }
+.k-ftable-head .k-ft-num,
+.k-ftable-head .k-ft-name,
+.k-ftable-head .k-ft-rank { color: var(--secondary-text-color); font-size: 12px; }
+.k-ft-sub { margin-left: 6px; color: var(--secondary-text-color); font-size: 12px; font-style: normal; }
+.k-ft-creator { color: var(--secondary-text-color); }
+/* Narrow viewports: drop the catalog-share sub-label and the creator column,
+   tighten the numeric columns so the table never overflows the card. */
+@media (max-width: 720px) {
+  .k-ftable-head,
+  .k-ftrow { grid-template-columns: 2rem minmax(6rem, 1fr) 4rem 5rem 4.5rem; gap: 10px; }
+  .k-ft-sub { display: none; }
+  .k-ft-creator,
+  .k-ftable-head .k-ft-num:last-child { display: none; }
+}
+/* clickable stat tile (e.g. Superfans count → roster) */
+.k-tile-link { text-decoration: none; border-radius: 8px; transition: background 0.12s; }
+.k-tile-link:hover { background: var(--divider-color); }
+.k-tile-link .l { color: var(--primary-color); }
 
 /* video gallery */
 .k-vid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
@@ -3317,6 +3365,141 @@ button.k-foot-item {
 .k-quiz-final-btn { padding: 12px 28px; font-size: 16px; margin-top: 10px; }
 .k-quiz-final-note { text-align: center; max-width: 460px; margin: 10px 0 0; }
 
+/* ── Badge gate: lock screen + result/leaderboard that wraps every game ──────── */
+.k-gate { min-height: 60vh; }
+.k-gate-who { color: var(--secondary-text-color); font-size: 15px; font-weight: 500; }
+
+/* Lock screen shown until a badge is scanned. */
+.k-gate-lock {
+  min-height: 48vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 16px;
+}
+.k-gate-glyph { width: 64px; height: 64px; fill: var(--secondary-text-color); opacity: 0.7; }
+.k-gate-title { font-size: 28px; font-weight: 300; color: var(--primary-text-color); }
+.k-gate-sub { font-size: 16px; line-height: 1.5; color: var(--secondary-text-color); max-width: 420px; margin: 0; }
+.k-gate-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--secondary-text-color);
+  font-variant-numeric: tabular-nums;
+}
+.k-gate-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  animation: k-gate-pulse 1.4s ease-in-out infinite;
+}
+@keyframes k-gate-pulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Result + leaderboard after a finished run. */
+.k-gate-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 8px 0 4px;
+}
+.k-gate-result { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
+.k-gate-result-score {
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 300;
+  color: var(--primary-text-color);
+  font-variant-numeric: tabular-nums;
+}
+.k-gate-saved { font-size: 15px; color: var(--secondary-text-color); }
+.k-gate-rank { font-size: 18px; color: var(--primary-color); font-weight: 600; font-variant-numeric: tabular-nums; }
+.k-gate-rank-pending { color: var(--secondary-text-color); font-weight: 400; }
+.k-gate-again { margin-top: 14px; }
+
+.k-gate-board { width: 100%; max-width: 460px; margin: 8px auto 0; text-align: left; }
+.k-gate-board-h {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--secondary-text-color);
+  margin-bottom: 6px;
+}
+.k-gate-board-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.k-gate-board-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--divider-color);
+  font-size: 15px;
+  color: var(--primary-text-color);
+}
+.k-gate-board-row:last-child { border-bottom: none; }
+.k-gate-board-row.me { background: color-mix(in srgb, var(--primary-color) 14%, transparent); border-radius: 6px; }
+.k-gate-board-pos { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; text-align: right; }
+.k-gate-board-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-gate-board-score { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+
+/* New-player name dialog (shown over the kiosk on a first-seen badge). */
+.k-scan-modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 24px;
+}
+.k-scan-modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-background-color);
+  border: 1px solid var(--divider-color);
+  border-radius: var(--ha-card-border-radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.k-scan-modal-h { font-size: 22px; font-weight: 400; color: var(--primary-text-color); }
+.k-scan-modal-sub { font-size: 14px; line-height: 1.5; color: var(--secondary-text-color); margin: 0; }
+.k-scan-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-size: 18px;
+  background: var(--primary-background-color);
+  color: var(--primary-text-color);
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+}
+.k-scan-input:focus { outline: none; border-color: var(--primary-color); }
+.k-scan-error { font-size: 13px; color: var(--error-color); }
+.k-scan-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.k-scan-cancel,
+.k-scan-save {
+  padding: 10px 20px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--divider-color);
+  cursor: pointer;
+}
+.k-scan-cancel { background: transparent; color: var(--secondary-text-color); }
+.k-scan-save { background: var(--primary-color); color: var(--text-primary-color, #fff); border-color: var(--primary-color); }
+.k-scan-save:disabled, .k-scan-cancel:disabled { opacity: 0.5; cursor: default; }
+
 /* ── Video-Börse (Aktien-Modus stock game) ────────────────────────────────── */
 /* Fill the kiosk content area without scrolling on a 16:9 wall screen: the card
    is a fixed-height flex column (viewport minus the 56px toolbar and the page's
@@ -3994,6 +4177,8 @@ button.k-foot-item {
   padding: 6px 16px;
   font-size: 13px;
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
   transition: background 120ms ease, color 120ms ease;
 }
 .k-seg-btn:first-child { border-left: none; }

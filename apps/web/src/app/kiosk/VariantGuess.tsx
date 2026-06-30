@@ -14,9 +14,8 @@ import Link from "next/link";
 import type { GuessRound, GuessVariant } from "@/lib/api";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { dealFresh, loadSeen, recordSeen } from "./quizRecency";
-
-const GAME = "varianten";
+import { useGameComplete, useGameSeen } from "./gameComplete";
+import { orderUnseenFirst } from "./quizRecency";
 
 // storage_path → browser URL under /thumbs/ (nginx serves that prefix). Mirrors the
 // thumbHref helper on the video page: paths are stored Windows- or POSIX-style.
@@ -42,7 +41,9 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
   // the client-only shuffle can't trip hydration.
   const [order, setOrder] = useState<number[]>(() => rounds.map((_, i) => i));
   const [start, setStart] = useState(0); // window offset into `order`
-  const seenRef = useRef<string[]>([]);
+  // The player's working set of already-seen video ids for this game (seeded from
+  // the DB via the gate, so it spans every kiosk device).
+  const seenRef = useRef<Set<string>>(new Set());
   const [pos, setPos] = useState(0); // position within the window
   const [picked, setPicked] = useState<number | null>(null); // variant id chosen this round
   const [score, setScore] = useState(0);
@@ -54,15 +55,18 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
   // rest of the session, so every round after the first is timed.
   const [started, setStarted] = useState(false);
 
-  // After mount, deal a fresh-first order that avoids videos played on earlier
-  // visits (persisted in localStorage), then start at the first window.
+  // Each video appears only once per game for a given badge; the same video can
+  // still appear in other games. The seen-set comes from the DB via the gate, so it
+  // follows the player across kiosk devices; new plays are persisted via markSeen.
+  const { seen: seenInit, markSeen } = useGameSeen();
+
+  // After mount, deal videos this player hasn't seen in this game first.
   useEffect(() => {
-    const { order: o, seen } = dealFresh(GAME, keys, loadSeen(GAME));
-    seenRef.current = seen;
-    setOrder(o);
+    seenRef.current = new Set(seenInit);
+    setOrder(orderUnseenFirst(keys, seenRef.current));
     setStart(0);
     setPos(0);
-  }, [keys]);
+  }, [keys, seenInit]);
 
   const windowRounds = order.slice(start, start + roundLen);
   const round = rounds[windowRounds[pos]!];
@@ -86,6 +90,17 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
   });
   const urgent = timerActive && remaining <= 3;
 
+  // Report the play-through's result to the surrounding gate exactly once, when the
+  // final screen appears, so the score is recorded under the scanned badge.
+  const reportComplete = useGameComplete();
+  const reportedRef = useRef(false);
+  useEffect(() => {
+    if (done && !reportedRef.current) {
+      reportedRef.current = true;
+      reportComplete({ score, max: answered, label: `${score} / ${answered} richtig` });
+    }
+  }, [done, score, answered, reportComplete]);
+
   if (!round) {
     return (
       <section className="k-card">
@@ -102,7 +117,10 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
 
   // Mark the current round's video as played so later deals deprioritise it.
   function markPlayed() {
-    if (round) seenRef.current = recordSeen(GAME, seenRef.current, [round.videoId]);
+    if (round) {
+      seenRef.current.add(round.videoId);
+      markSeen([round.videoId]);
+    }
   }
 
   function choose(v: GuessVariant) {
@@ -127,9 +145,7 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
     if (nextStart + roundLen <= order.length) {
       setStart(nextStart);
     } else {
-      const { order: o, seen } = dealFresh(GAME, keys, seenRef.current);
-      seenRef.current = seen;
-      setOrder(o);
+      setOrder(orderUnseenFirst(keys, seenRef.current));
       setStart(0);
     }
     setPos(0);

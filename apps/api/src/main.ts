@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { resolve } from "node:path";
-import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, videoHeatmap, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, eq, desc, sql, and } from "@datenkrake/db";
+import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, videoHeatmap, videoAdSegments, videoStoryboard, videoMusic, channelPosts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, eq, desc, asc, sql, and } from "@datenkrake/db";
 import { SPONSORS, validateSponsor } from "./sponsors-config.js";
 import { env, createLogger } from "@datenkrake/shared";
 import { createMetrics } from "./metrics.js";
@@ -10,7 +10,9 @@ import { getLongestCommentWords } from "./comment-words.js";
 import { getAlliterations } from "./alliterations.js";
 import { computeOverallStats } from "./stats.js";
 import { computeCommentStats } from "./comment-stats.js";
+import { computeCommunityEffect } from "./community-effect.js";
 import { computeEngagementTiming } from "./engagement-timing.js";
+import { computeUploadSuccess } from "./upload-success.js";
 import { computeHalfLife } from "./half-life.js";
 import { computeChannelGrowth } from "./channel-growth.js";
 import { computeUploadRhythm } from "./upload-rhythm.js";
@@ -19,6 +21,8 @@ import { computeVideoChanges } from "./video-changes.js";
 import { computeThumbnailStats } from "./thumbnail-stats.js";
 import { computeTranscriptStats } from "./transcript-stats.js";
 import { computeChannelBarcode } from "./barcode.js";
+import { computeChannelContent } from "./channel-content.js";
+import { computeChannelSuperfans, computeSuperfanDetail } from "./channel-superfans.js";
 import { computeViewDuel } from "./view-duel.js";
 import { computeStockUniverse, sampleStockRounds } from "./stock-game.js";
 import { computeConnections } from "./connections.js";
@@ -29,6 +33,7 @@ import { computePriceQuiz } from "./price-quiz.js";
 import { computeStatusQuiz } from "./status-quiz.js";
 import { computeChannelQuiz } from "./channel-quiz.js";
 import { computeCommentQuiz } from "./comment-quiz.js";
+import { resolvePlayer, setPlayerName, submitScore, getLeaderboard, getSeen, addSeen, getBalance, setBalance } from "./kiosk-play.js";
 import { computePolitics } from "./politics.js";
 import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
@@ -109,7 +114,15 @@ app.get("/comment-stats", async (_req, reply) => {
   return cachedStats("comment-stats", () => computeCommentStats(db));
 });
 
+// "Herzt der Creator, wird mehr geredet?" — a cheap split-out of one comment-stats
+// card so it survives even while the heavy comment-stats stays paused. Aggregation
+// only (no comment text in memory), so it is intentionally NOT gated behind
+// COMMENT_STATS_ENABLED.
+app.get("/community-effect", async () => cachedStats("community-effect", () => computeCommunityEffect(db)));
+
 app.get("/engagement-timing", async () => cachedStats("engagement-timing", () => computeEngagementTiming(db)));
+
+app.get("/upload-success", async () => cachedStats("upload-success", () => computeUploadSuccess(db)));
 
 app.get("/upload-rhythm", async () => cachedStats("upload-rhythm", () => computeUploadRhythm(db)));
 
@@ -244,6 +257,73 @@ app.get<{ Querystring: { limit?: string } }>("/comment-quiz", async (req) => {
   return computeCommentQuiz(db, limit);
 });
 
+// ---- kiosk game gating: badge players + recorded scores + leaderboard ----
+
+// Resolve a scanned datamatrix code to a known player name (null = new badge).
+app.post<{ Body: { code?: unknown } }>("/kiosk/players/resolve", async (req, reply) => {
+  const res = await resolvePlayer(db, req.body?.code);
+  if ("error" in res) return reply.code(400).send(res);
+  return res;
+});
+
+// Register / rename a player (the name typed once on a new badge's first scan).
+app.post<{ Body: { code?: unknown; name?: unknown } }>("/kiosk/players", async (req, reply) => {
+  const res = await setPlayerName(db, req.body?.code, req.body?.name);
+  if ("error" in res) return reply.code(400).send(res);
+  return res;
+});
+
+// Record one finished play-through; returns the player's standing for that game.
+app.post<{ Body: { code?: unknown; game?: unknown; score?: unknown; max?: unknown; label?: unknown } }>(
+  "/kiosk/scores",
+  async (req, reply) => {
+    const res = await submitScore(db, req.body ?? {});
+    if ("error" in res) return reply.code(400).send(res);
+    return res;
+  },
+);
+
+// Per-game leaderboard (best run per player); include a code to also get that
+// player's standing and recent history.
+app.get<{ Querystring: { game?: string; code?: string; limit?: string } }>(
+  "/kiosk/leaderboard",
+  async (req, reply) => {
+    const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 100);
+    const res = await getLeaderboard(db, req.query.game, req.query.code ?? null, limit);
+    if ("error" in res) return reply.code(400).send(res);
+    return res;
+  },
+);
+
+// The items a player has already seen in a game (so the kiosk deals only fresh
+// rounds) — read from the shared DB so the history follows the badge across devices.
+app.get<{ Querystring: { game?: string; code?: string } }>("/kiosk/seen", async (req, reply) => {
+  const res = await getSeen(db, req.query.code, req.query.game);
+  if ("error" in res) return reply.code(400).send(res);
+  return res;
+});
+
+// Mark items as seen by a player in a game (called as rounds are played).
+app.post<{ Body: { code?: unknown; game?: unknown; ids?: unknown } }>("/kiosk/seen", async (req, reply) => {
+  const res = await addSeen(db, req.body ?? {});
+  if ("error" in res) return reply.code(400).send(res);
+  return res;
+});
+
+// A player's persistent balance for a game (the Video-Börse depot), so money carries
+// across play-throughs and across devices.
+app.get<{ Querystring: { game?: string; code?: string } }>("/kiosk/balance", async (req, reply) => {
+  const res = await getBalance(db, req.query.code, req.query.game);
+  if ("error" in res) return reply.code(400).send(res);
+  return res;
+});
+
+app.post<{ Body: { code?: unknown; game?: unknown; balance?: unknown } }>("/kiosk/balance", async (req, reply) => {
+  const res = await setBalance(db, req.body ?? {});
+  if ("error" in res) return reply.code(400).send(res);
+  return res;
+});
+
 // Keyword trends ("Google Trends" over transcripts). Each distinct keyword is
 // cached individually inside computeKeywordTrends, so repeat comparisons of
 // known keywords are free; only genuinely new words pay the transcript scan.
@@ -313,6 +393,8 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
     tier: string;
     views: number | null;
     views_recent: number | null;
+    views_gained: number | null;
+    likes_gained: number | null;
     variant_count: number;
     thumb_count: number;
     has_ai: boolean;
@@ -329,6 +411,18 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
         WHEN COALESCE(vb.views, vf.views) IS NULL THEN NULL
         ELSE GREATEST(0, vs.views - COALESCE(vb.views, vf.views))
       END AS views_recent,
+      -- views gained across the whole tracked window: latest snapshot minus the very
+      -- first one. NULL when there is no snapshot to diff against.
+      CASE
+        WHEN vs.views IS NULL OR vf.views IS NULL THEN NULL
+        ELSE GREATEST(0, vs.views - vf.views)
+      END AS views_gained,
+      -- likes gained across the whole tracked window: latest snapshot minus the very
+      -- first one. NULL when likes are hidden in either snapshot.
+      CASE
+        WHEN vs.likes IS NULL OR vf.likes IS NULL THEN NULL
+        ELSE GREATEST(0, vs.likes - vf.likes)
+      END AS likes_gained,
       (SELECT count(DISTINCT title_id) FROM ${videoVariants} vv WHERE vv.video_id = v.id) AS variant_count,
       (SELECT count(*) FROM ${thumbnails} t WHERE t.video_id = v.id) AS thumb_count,
       (la.present IS NOT NULL) AS has_ai,
@@ -341,7 +435,7 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
       ORDER BY last_seen_at DESC LIMIT 1
     ) ct ON true
     LEFT JOIN LATERAL (
-      SELECT views FROM ${videoStats}
+      SELECT views, likes FROM ${videoStats}
       WHERE video_id = v.id
       ORDER BY observed_at DESC LIMIT 1
     ) vs ON true
@@ -351,7 +445,7 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
       ORDER BY observed_at DESC LIMIT 1
     ) vb ON true
     LEFT JOIN LATERAL (
-      SELECT views FROM ${videoStats}
+      SELECT views, likes FROM ${videoStats}
       WHERE video_id = v.id
       ORDER BY observed_at ASC LIMIT 1
     ) vf ON true
@@ -486,12 +580,44 @@ app.get<{ Params: { id: string } }>("/videos/:id/transcript", async (req) => {
   };
 });
 
-// "Most replayed" heatmap (captured by poll-stats from the /next payload).
+// "Most replayed" heatmap (captured by poll-stats from the /next payload), plus this
+// video's ad/sponsor segments (SponsorBlock + transcript) to overlay on the curve so
+// you can see where the ads sit relative to the replay peaks/dips.
 app.get<{ Params: { id: string } }>("/videos/:id/heatmap", async (req) => {
   const id = req.params.id;
   const row = (await db.select().from(videoHeatmap).where(eq(videoHeatmap.videoId, id)).limit(1))[0];
   if (!row) return { status: "not_ready" as const };
-  return { status: "ok" as const, capturedAt: row.capturedAt, durationMs: row.durationMs, markers: row.markers };
+  const adRow = (await db.select().from(videoAdSegments).where(eq(videoAdSegments.videoId, id)).limit(1))[0];
+  const adSegments = adRow && Array.isArray(adRow.segments) ? adRow.segments : [];
+  return { status: "ok" as const, capturedAt: row.capturedAt, durationMs: row.durationMs, markers: row.markers, adSegments };
+});
+
+// Scrubber storyboard: grid geometry + the mirrored sprite-sheet URLs (under /thumbs),
+// from which the client slices individual frames. sheet_count 0 is the "none" sentinel.
+app.get<{ Params: { id: string } }>("/videos/:id/storyboard", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(videoStoryboard).where(eq(videoStoryboard.videoId, id)).limit(1))[0];
+  if (!row || row.sheetCount === 0) return { status: "not_ready" as const };
+  const sheets = Array.from({ length: row.sheetCount }, (_, m) => `/thumbs/${row.relDir}/M${m}.${row.ext}`);
+  return {
+    status: "ok" as const,
+    level: row.level,
+    frameWidth: row.frameWidth,
+    frameHeight: row.frameHeight,
+    cols: row.cols,
+    rows: row.rows,
+    intervalMs: row.intervalMs,
+    totalFrames: row.totalFrames,
+    sheets,
+  };
+});
+
+// "Music in this video": the songs YouTube credits (captured by poll-stats).
+app.get<{ Params: { id: string } }>("/videos/:id/music", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(videoMusic).where(eq(videoMusic.videoId, id)).limit(1))[0];
+  if (!row) return { status: "not_ready" as const };
+  return { status: "ok" as const, capturedAt: row.capturedAt, tracks: row.tracks };
 });
 
 app.get<{ Params: { id: string } }>("/videos/:id/analysis", async (req) => {
@@ -501,11 +627,33 @@ app.get<{ Params: { id: string } }>("/videos/:id/analysis", async (req) => {
   return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
 });
 
+// A channel's community posts (captured by poll-posts), newest-first.
+app.get<{ Params: { id: string } }>("/channels/:id/posts", async (req) => {
+  const id = req.params.id;
+  const rows = await db
+    .select({ data: channelPosts.data })
+    .from(channelPosts)
+    .where(eq(channelPosts.channelId, id))
+    .orderBy(asc(channelPosts.sortIndex))
+    .limit(200);
+  return { posts: rows.map((r) => r.data) };
+});
+
 app.get<{ Params: { id: string } }>("/channels/:id/analysis", async (req) => {
   const id = req.params.id;
   const row = (await db.select().from(analysisChannel).where(eq(analysisChannel.channelId, id)).limit(1))[0];
   if (!row) return { status: "not_ready" as const };
   return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
+});
+
+// Channel "Inhalt" rollup: the most-replayed heatmaps aggregated over the channel
+// (typical replay shape, hook strength, peak-position spread, hook leaderboard) plus
+// the credited-music rollup. Cached hourly like the other read-only aggregations.
+app.get<{ Params: { id: string }; Querystring: { shorts?: string } }>("/channels/:id/content", async (req) => {
+  const includeShorts = req.query.shorts === "1";
+  return cachedStats(`channel-content:${req.params.id}:${includeShorts ? "s1" : "s0"}`, () =>
+    computeChannelContent(db, req.params.id, includeShorts),
+  );
 });
 
 app.get<{ Params: { id: string } }>("/videos/:id/comments-analysis", async (req) => {
@@ -520,6 +668,19 @@ app.get<{ Params: { id: string } }>("/channels/:id/comments-analysis", async (re
   const row = (await db.select().from(analysisCommentsChannel).where(eq(analysisCommentsChannel.channelId, id)).limit(1))[0];
   if (!row) return { status: "not_ready" as const };
   return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
+});
+
+// Full superfan roster for a channel (live from the comments table — the stored
+// analysis only embeds a top-15 preview). Cached like the other read aggregations.
+app.get<{ Params: { id: string } }>("/channels/:id/superfans", async (req) => {
+  return cachedStats(`channel-superfans:${req.params.id}`, () => computeChannelSuperfans(db, req.params.id));
+});
+
+// A single superfan's comments on a channel + derived stats and timeline.
+app.get<{ Params: { id: string; authorId: string } }>("/channels/:id/superfans/:authorId", async (req) => {
+  return cachedStats(`superfan-detail:${req.params.id}:${req.params.authorId}`, () =>
+    computeSuperfanDetail(db, req.params.id, req.params.authorId),
+  );
 });
 
 // Per-video LLM (Claude) analysis (populated on demand by the worker backfill).

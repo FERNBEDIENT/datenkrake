@@ -1,4 +1,10 @@
-import { browseChannel, browseChannelHome, browseContinuation, CHANNEL_STREAMS_PARAMS } from "./innertube.js";
+import {
+  browseChannel,
+  browseChannelHome,
+  browseContinuation,
+  CHANNEL_STREAMS_PARAMS,
+  CHANNEL_SHORTS_PARAMS,
+} from "./innertube.js";
 
 export type ChannelMeta = {
   id: string;
@@ -208,13 +214,44 @@ function extractLockupsFromPage(resp: any): { videos: DiscoveredVideo[]; continu
   return { videos, continuationToken };
 }
 
-/** Walk a single channel tab (Videos or Streams), following continuation tokens,
- * and return the de-duplicated lockups it contains. `tabParams` selects the tab. */
+// The Shorts tab uses shortsLockupViewModel instead of lockupViewModel: the video id
+// is in the reelWatchEndpoint, title/views in overlayMetadata, and there is no
+// duration or publish-time badge (Shorts shelves omit both).
+function extractShortsFromPage(resp: any): { videos: DiscoveredVideo[]; continuationToken: string | null } {
+  const lockups = findAll<any>(resp, (n) => (n?.shortsLockupViewModel ? n.shortsLockupViewModel : undefined));
+  const videos: DiscoveredVideo[] = [];
+
+  for (const s of lockups) {
+    const id =
+      findAll<string>(s, (n) => n?.reelWatchEndpoint?.videoId)[0] ??
+      (typeof s?.entityId === "string" && s.entityId.startsWith("shorts-shelf-item-")
+        ? s.entityId.slice("shorts-shelf-item-".length)
+        : null);
+    if (!id) continue;
+
+    const title = s?.overlayMetadata?.primaryText?.content ?? "";
+    const viewsText = s?.overlayMetadata?.secondaryText?.content ?? null;
+    const sources = findAll<any[]>(s?.thumbnailViewModel, (n) => (Array.isArray(n?.sources) ? n.sources : undefined))[0] ?? [];
+    const thumbnailUrl = sources[sources.length - 1]?.url ?? null;
+
+    videos.push({ id, title, publishedTimeText: null, durationS: null, thumbnailUrl, viewsText });
+  }
+
+  const tokens = findAll<string>(resp, (n) => n?.continuationCommand?.token);
+  return { videos, continuationToken: tokens[0] ?? null };
+}
+
+type PageExtractor = (resp: any) => { videos: DiscoveredVideo[]; continuationToken: string | null };
+
+/** Walk a single channel tab (Videos, Streams or Shorts), following continuation
+ * tokens, and return the de-duplicated entries it contains. `tabParams` selects the
+ * tab; `extract` parses its (per-tab) item shape. */
 async function listChannelTab(
   channelId: string,
   tabParams: string,
   maxVideos: number,
   maxPages: number,
+  extract: PageExtractor = extractLockupsFromPage,
 ): Promise<DiscoveredVideo[]> {
   const out: DiscoveredVideo[] = [];
   const seen = new Set<string>();
@@ -231,7 +268,7 @@ async function listChannelTab(
 
   let token: string | null = null;
   try {
-    token = ingest(extractLockupsFromPage(await browseChannel(channelId, tabParams)));
+    token = ingest(extract(await browseChannel(channelId, tabParams)));
   } catch {
     // 403 / network error on first page: return empty, let the scheduler retry next tick
     return out;
@@ -239,7 +276,7 @@ async function listChannelTab(
 
   for (let i = 0; i < maxPages && token && out.length < maxVideos; i++) {
     try {
-      const page = extractLockupsFromPage(await browseContinuation(token));
+      const page = extract(await browseContinuation(token));
       const before = out.length;
       token = ingest(page);
       if (out.length === before) break; // no new ids -> stop
@@ -263,4 +300,12 @@ export async function listChannelVideos(channelId: string, maxVideos = 2000, max
  * and a "vor X gestreamt" / "streamed X ago" time string, so they parse like videos. */
 export async function listChannelStreams(channelId: string, maxVideos = 2000, maxPages = 80): Promise<DiscoveredVideo[]> {
   return listChannelTab(channelId, CHANNEL_STREAMS_PARAMS, maxVideos, maxPages);
+}
+
+/** List a channel's Shorts (the Shorts tab). Shorts never appear in the Videos tab,
+ * so they must be discovered separately. The shelf carries no duration or publish
+ * time — callers mark these as Shorts explicitly, and poll-stats fills in views /
+ * publish date later (a Short is watchable as an ordinary /watch?v= video). */
+export async function listChannelShorts(channelId: string, maxVideos = 2000, maxPages = 80): Promise<DiscoveredVideo[]> {
+  return listChannelTab(channelId, CHANNEL_SHORTS_PARAMS, maxVideos, maxPages, extractShortsFromPage);
 }

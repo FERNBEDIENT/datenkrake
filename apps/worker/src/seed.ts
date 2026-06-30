@@ -56,6 +56,8 @@ const SEED_CHANNELS = [
   "UCKubwNhhZgd7tn9K8VdwxkQ",
   "UCJJ0fiqPkZ3obx-JWU13YJQ",
   "UC-5KmnMSdcO0w1ignxi4Ofw",
+  // batch 8 (2026-06-28)
+  "UCXHn09U_ix_Lk4URSoAiDig",
 ];
 
 const db = createDb(env.DATABASE_URL());

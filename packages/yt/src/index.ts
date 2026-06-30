@@ -5,3 +5,6 @@ export * from "./channels.js";
 export * from "./transcripts.js";
 export * from "./comments.js";
 export * from "./image-features.js";
+export * from "./storyboards.js";
+export * from "./sponsorblock.js";
+export * from "./posts.js";

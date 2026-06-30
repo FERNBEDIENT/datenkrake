@@ -12,6 +12,7 @@ import { ChannelTabBar } from "./ChannelTabBar";
 import { VideoTabBar } from "./VideoTabBar";
 import { QuizTabBar } from "./QuizTabBar";
 import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
+import { PlayGateProvider } from "./playGate";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
 import { SettingsToolbar, sectionDefaultTab } from "./KioskSettingsSections";
 
@@ -379,6 +380,10 @@ export function KioskShell({
               tab={sectionTab}
               setTab={setSectionTab}
             />
+          ) : isQuiz ? (
+            // The games are gated behind a badge scan; the provider listens for the
+            // scanner and arms each play-through (see GameGate around every game).
+            <PlayGateProvider>{children}</PlayGateProvider>
           ) : (
             children
           )}

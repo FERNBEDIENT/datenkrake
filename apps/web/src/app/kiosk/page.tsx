@@ -20,6 +20,7 @@ import { KeywordTrends } from "./KeywordTrends";
 import { SponsorsPanel, SponsorsEmpty } from "./SponsorsPanel";
 import { SponsorInsights } from "./SponsorInsights";
 import { RhythmLeaderboard } from "./RhythmLeaderboard";
+import { UploadSuccess } from "./UploadSuccess";
 import { VideoChanges } from "./VideoChanges";
 import { ChannelGrowth, ChannelGrowthEmpty } from "./ChannelGrowth";
 import { TranscriptPanel } from "./TranscriptPanel";
@@ -58,8 +59,12 @@ export default async function KioskHome({
   const needRecent = tab === "videos";
   const needSponsors = tab === "werbung";
   const needRhythm = tab === "aktivitaet";
+  const needUploadSuccess = tab === "aktivitaet";
   const needChanges = tab === "videos";
   const needGrowth = tab === "kanaele";
+  // creatorEffect is its own cheap endpoint so the card renders even when the heavy
+  // comment-stats is paused (COMMENT_STATS_ENABLED=0) and `comments` comes back null.
+  const needCommunityEffect = tab === "community";
   const [
     chanResp,
     net,
@@ -74,6 +79,8 @@ export default async function KioskHome({
     rhythmResp,
     changesResp,
     growthResp,
+    uploadSuccessResp,
+    communityEffectResp,
   ] = await Promise.all([
     api.channels(),
     needNetwork ? safe(api.network()) : Promise.resolve(null),
@@ -88,7 +95,10 @@ export default async function KioskHome({
     needRhythm ? safe(api.uploadRhythm()) : Promise.resolve(null),
     needChanges ? safe(api.videoChanges()) : Promise.resolve(null),
     needGrowth ? safe(api.channelGrowth()) : Promise.resolve(null),
+    needUploadSuccess ? safe(api.uploadSuccess()) : Promise.resolve(null),
+    needCommunityEffect ? safe(api.communityEffect()) : Promise.resolve(null),
   ]);
+  const communityEffect = communityEffectResp ?? null;
   // Newest published videos for the bottom of the Videos tab. The activity feed
   // mixes in post-upload title/thumbnail edits, so keep only genuine uploads.
   const newestVideos = (recentResp?.activity ?? []).filter((a) => a.kind === "video").slice(0, 12);
@@ -98,6 +108,7 @@ export default async function KioskHome({
   const sponsorInsights =
     sponsorInsightsResp?.status === "ok" ? sponsorInsightsResp : null;
   const rhythm = rhythmResp ?? null;
+  const uploadSuccess = uploadSuccessResp ?? null;
   const changes = changesResp ?? null;
   const growth = growthResp?.status === "ok" ? growthResp : null;
 
@@ -498,6 +509,65 @@ export default async function KioskHome({
             })()}
           </div>
 
+          {(() => {
+            const ce = communityEffect;
+            // Need both groups populated enough to compare without single-video noise.
+            const ready =
+              ce &&
+              ce.hearted.active.nVideos >= 5 &&
+              ce.hearted.passive.nVideos >= 5;
+            if (!ready) return null;
+            const lift = (a: number, p: number) => (p > 0 ? (a / p - 1) * 100 : null);
+            const heartLift = lift(ce.hearted.active.medianCommentsPer1k, ce.hearted.passive.medianCommentsPer1k);
+            const replyReady = ce.replied.active.nVideos >= 5 && ce.replied.passive.nVideos >= 5;
+            const fmtRate = (n: number) => fmtDec(n, 1);
+            return (
+              <section className="k-card">
+                <div className="k-card-h"><span>Herzt der Creator, wird mehr geredet?</span></div>
+                <p className="k-card-note">
+                  Pro Video: greift der Creator in die Kommentare (Herz vergeben, selbst antworten) — und
+                  bekommt das Video dann mehr Kommentare je 1.000 Aufrufe? Verglichen über{" "}
+                  {fmtNum(ce.nVideos)} Videos mit erfassten Kommentaren. Henne-Ei: viele Kommentare laden
+                  auch eher zum Herzen ein, also belegt das keine Ursache.
+                </p>
+                {heartLift != null && (
+                  <StatGrid>
+                    <BigStat
+                      value={`${heartLift >= 0 ? "+" : ""}${Math.round(heartLift)}%`}
+                      label="mehr Kommentare je 1.000 Aufrufe"
+                      context="wenn der Creator mindestens einen Kommentar geherzt hat (Median-Vergleich)."
+                      tone={heartLift >= 0 ? "good" : "bad"}
+                    />
+                    <BigStat
+                      value={fmtRate(ce.hearted.active.medianCommentsPer1k)}
+                      label="Kommentare / 1.000 Aufrufe (mit Herz)"
+                      context={`über ${fmtNum(ce.hearted.active.nVideos)} Videos, in denen geherzt wurde.`}
+                    />
+                    <BigStat
+                      value={fmtRate(ce.hearted.passive.medianCommentsPer1k)}
+                      label="Kommentare / 1.000 Aufrufe (ohne Herz)"
+                      context={`über ${fmtNum(ce.hearted.passive.nVideos)} Videos ohne geherzten Kommentar.`}
+                    />
+                  </StatGrid>
+                )}
+                <div className="k-sub-h">Kommentare je 1.000 Aufrufe (Median)</div>
+                <CompareBars
+                  fmt={fmtRate}
+                  data={[
+                    { label: "Creator herzt", value: ce.hearted.active.medianCommentsPer1k, color: "var(--good)" },
+                    { label: "kein Herz", value: ce.hearted.passive.medianCommentsPer1k },
+                    ...(replyReady
+                      ? [
+                          { label: "Creator antwortet", value: ce.replied.active.medianCommentsPer1k, color: "var(--accent-color)" },
+                          { label: "keine Antwort", value: ce.replied.passive.medianCommentsPer1k },
+                        ]
+                      : []),
+                  ]}
+                />
+              </section>
+            );
+          })()}
+
           {comments && comments.timing.dowHourGrid.length > 0 && (
             <section className="k-card">
               <div className="k-card-h"><span>Wann wird kommentiert?</span></div>
@@ -845,6 +915,9 @@ export default async function KioskHome({
                 />
               </section>
             )}
+
+            {/* Does the upload time predict how well a video does? */}
+            {uploadSuccess && <UploadSuccess data={uploadSuccess} />}
 
             {/* Upload-Rhythmus leaderboard folded in from the old sidebar page. */}
             {rhythm && <RhythmLeaderboard rhythm={rhythm} />}

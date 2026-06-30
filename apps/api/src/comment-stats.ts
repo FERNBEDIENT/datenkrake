@@ -20,7 +20,7 @@ const REL_RE = /(\d+)\s*(sekund|minut|stund|tag|woche|monat|jahr)/i;
  */
 export type TimeGranularity = "second" | "minute" | "hour" | "day" | "week" | "month" | "year";
 
-function parseGermanRelative(
+export function parseGermanRelative(
   text: string | null | undefined,
   anchor: Date,
 ): { postedAt: Date; granularity: TimeGranularity } | null {
@@ -42,7 +42,7 @@ function parseGermanRelative(
   return { postedAt: new Date(anchor.getTime() - ms), granularity };
 }
 
-function granularityRank(g: TimeGranularity): number {
+export function granularityRank(g: TimeGranularity): number {
   return { second: 0, minute: 1, hour: 2, day: 3, week: 4, month: 5, year: 6 }[g];
 }
 

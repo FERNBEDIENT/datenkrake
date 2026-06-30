@@ -24,6 +24,24 @@ const ALL_CHANNEL_TABS: ChannelTab[] = [
     icon: "M16,4H22V10H20V6H16V4M2,4H8V6H4V10H2V4M20,14H22V20H16V18H20V14M4,14V18H8V20H2V14H4M10,7L15,12L10,17V7Z",
   },
   {
+    key: "shorts",
+    label: "Shorts",
+    // mdiCellphonePlay — short-form vertical video
+    icon: "M19,1H9C7.89,1 7,1.89 7,3V7H9V4H19V20H9V17H7V21A2,2 0 0,0 9,23H19A2,2 0 0,0 21,21V3C21,1.89 20.1,1 19,1M7,9V11H4V13H7V15L10,12L7,9Z",
+  },
+  {
+    key: "posts",
+    label: "Posts",
+    // mdiPostOutline — community posts
+    icon: "M20,5V19H4V5H20M20,3H4A2,2 0 0,0 2,5V19A2,2 0 0,0 4,21H20A2,2 0 0,0 22,19V5A2,2 0 0,0 20,3M18,15H6V17H18V15M10,7H6V13H10V7M12,9H18V7H12V9M18,11H12V13H18V11Z",
+  },
+  {
+    key: "inhalt",
+    label: "Inhalt",
+    // mdiPulse — the "most replayed" replay-intensity pulse
+    icon: "M3,13H5.79L10.1,4.79L11.28,13.75L14.5,9.66L17.83,13H21V15H17L14.67,12.33L9.92,18.43L8.94,11.47L7,15H3V13Z",
+  },
+  {
     key: "rhythmus",
     label: "Upload-Rhythmus",
     // mdiCalendarClock

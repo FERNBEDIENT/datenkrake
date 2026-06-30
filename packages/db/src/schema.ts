@@ -210,6 +210,80 @@ export const videoHeatmap = pgTable("video_heatmap", {
   markers: jsonb("markers").notNull(),
 });
 
+// Where the ads / sponsor reads sit inside a video, for the channel-typical "ad
+// position" overlay on the replay curve. Two sources are merged per video:
+//   - "sponsorblock": exact [start,end] ranges from the public SponsorBlock API
+//     (category sponsor/selfpromo/intro/outro/interaction). Precise, partial coverage.
+//   - "transcript": point markers at the start of a sponsor-indicative phrase in our
+//     own timed transcript (SPONSOR_RE in @datenkrake/analysis). Broad coverage, fuzzy.
+// `durationMs` is the video length used to normalise positions to 0…1 when aggregating.
+// A row with an empty `segments` array is a sentinel ("checked, none found") so the
+// scheduler doesn't refetch every tick. `segments` is AdSegment[] (see poll-ad-segments).
+export const videoAdSegments = pgTable("video_ad_segments", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  capturedAt: timestamp("captured_at", { withTimezone: true }).notNull().defaultNow(),
+  durationMs: integer("duration_ms"),
+  segments: jsonb("segments").notNull(),
+});
+
+// Scrubber-preview "storyboard" for a video: the sprite sheets are mirrored to disk
+// under <THUMB_DIR>/<rel_dir>/M<i>.<ext> (served at /thumbs/...), and this row holds
+// the grid geometry needed to slice them back into individual frames in the UI.
+// A row with sheet_count = 0 is a sentinel meaning "checked, none available" so the
+// scheduler doesn't refetch the watch page every tick. Hot/popular videos only.
+export const videoStoryboard = pgTable("video_storyboard", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  capturedAt: timestamp("captured_at", { withTimezone: true }).notNull().defaultNow(),
+  level: integer("level").notNull(),
+  frameWidth: integer("frame_width").notNull(),
+  frameHeight: integer("frame_height").notNull(),
+  cols: integer("cols").notNull(),
+  rows: integer("rows").notNull(),
+  intervalMs: integer("interval_ms").notNull(),
+  totalFrames: integer("total_frames").notNull(),
+  sheetCount: integer("sheet_count").notNull(),
+  relDir: text("rel_dir").notNull(),
+  ext: text("ext").notNull(),
+});
+
+// "Music in this video" — the songs YouTube credits for a video (or Short). One row
+// per video, captured by poll-stats from the same /next payload it already fetches.
+// `tracks` is MusicTrack[] from packages/yt. Only written when ≥1 song is credited.
+export const videoMusic = pgTable("video_music", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
+  capturedAt: timestamp("captured_at", { withTimezone: true }).notNull().defaultNow(),
+  tracks: jsonb("tracks").notNull(),
+});
+
+// A channel's community/Posts tab. One row per post; `data` is the ParsedPost from
+// packages/yt (text + images + poll/quiz + attached video, whichever applies).
+// `sort_index` is the post's position in the newest-first feed at capture time, so
+// the UI can order without a reliable timestamp (posts only carry relative time).
+export const channelPosts = pgTable(
+  "channel_posts",
+  {
+    id: text("id").primaryKey(),
+    channelId: text("channel_id")
+      .notNull()
+      .references(() => channels.id, { onDelete: "cascade" }),
+    sortIndex: integer("sort_index").notNull().default(0),
+    publishedText: text("published_text"),
+    votesText: text("votes_text"),
+    data: jsonb("data").notNull(),
+    firstSeenAt: timestamp("first_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    capturedAt: timestamp("captured_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    byChannel: index("channel_posts_channel_idx").on(t.channelId, t.sortIndex),
+  }),
+);
+
 export const analysisChannel = pgTable("analysis_channel", {
   channelId: text("channel_id")
     .primaryKey()
@@ -346,5 +420,78 @@ export const apiCalls = pgTable(
   },
   (t) => ({
     byTime: index("api_calls_time_idx").on(t.observedAt),
+  }),
+);
+
+// A kiosk game player, identified by the opaque code printed on a datamatrix badge
+// (the scanner is a keyboard wedge: it types the code + Enter). The code is the
+// stable identity; `name` is what the player typed once on their first scan and is
+// shown on the leaderboard. No PII beyond a self-chosen display name.
+export const kioskPlayers = pgTable("kiosk_players", {
+  code: text("code").primaryKey(),
+  name: text("name").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// One recorded play-through. The games are gated: a scan unlocks exactly one run,
+// whose result lands here. `score` is the game's headline number, `max` its ceiling
+// (null for open-ended games like the higher/lower streak), and `label` a short
+// human string the leaderboard can show verbatim (e.g. "6 / 8 richtig").
+export const kioskScores = pgTable(
+  "kiosk_scores",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    playerCode: text("player_code")
+      .notNull()
+      .references(() => kioskPlayers.code, { onDelete: "cascade" }),
+    game: text("game").notNull(),
+    score: integer("score").notNull(),
+    max: integer("max"),
+    label: text("label").notNull().default(""),
+    playedAt: timestamp("played_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    byGame: index("kiosk_scores_game_idx").on(t.game, t.score),
+    byPlayer: index("kiosk_scores_player_idx").on(t.playerCode, t.playedAt),
+  }),
+);
+
+// Which items (videos / products / puzzles) a player has already been shown in a
+// given game, so they never see the same one twice IN THAT GAME. Keyed by the
+// canonical game tab key, so the same video can still surface in other games. Lives
+// in the DB (not localStorage) because the kiosk runs on several devices and a
+// player's history must follow their badge across all of them. `itemId` is the
+// game's stable id (videoId for most, product/puzzle id for the rest).
+export const kioskSeen = pgTable(
+  "kiosk_seen",
+  {
+    playerCode: text("player_code")
+      .notNull()
+      .references(() => kioskPlayers.code, { onDelete: "cascade" }),
+    game: text("game").notNull(),
+    itemId: text("item_id").notNull(),
+    seenAt: timestamp("seen_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.playerCode, t.game, t.itemId] }),
+  }),
+);
+
+// A player's persistent balance in a game that carries money across play-throughs —
+// the Video-Börse depot. Kept in the DB (keyed by badge + game) so the depot follows
+// the player across kiosk devices instead of resetting to the starting capital each
+// run. `balance` is whole euros.
+export const kioskBalances = pgTable(
+  "kiosk_balances",
+  {
+    playerCode: text("player_code")
+      .notNull()
+      .references(() => kioskPlayers.code, { onDelete: "cascade" }),
+    game: text("game").notNull(),
+    balance: integer("balance").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.playerCode, t.game] }),
   }),
 );

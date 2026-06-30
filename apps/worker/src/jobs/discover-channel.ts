@@ -3,6 +3,7 @@ import {
   fetchChannelMeta,
   listChannelVideos,
   listChannelStreams,
+  listChannelShorts,
   downloadChannelImage,
   type DiscoveredVideo,
 } from "@datenkrake/yt";
@@ -110,18 +111,31 @@ export async function discoverChannel(db: ReturnType<typeof createDb>, channelId
   }
 
   const cap = env.MAX_VIDEOS_PER_CHANNEL();
-  const [uploads, streams] = await Promise.all([
+  const [uploads, streams, shorts] = await Promise.all([
     listChannelVideos(channelId, cap),
     // Ended livestreams live in a separate tab and are often absent from Videos.
     listChannelStreams(channelId, cap),
+    // Shorts never appear in the Videos tab either — discovered separately.
+    listChannelShorts(channelId, cap),
   ]);
-  // Merge, tagging Streams-tab entries as livestreams. If a video shows up in both
-  // tabs, the livestream flag wins (the Videos tab carries no such marker).
-  const merged = new Map<string, { v: DiscoveredVideo; wasLivestream: boolean }>();
-  for (const v of uploads) merged.set(v.id, { v, wasLivestream: false });
-  for (const v of streams) merged.set(v.id, { v, wasLivestream: true });
+  // Merge across the three tabs. Streams-tab entries are livestreams; Shorts-tab
+  // entries are Shorts (which carry no duration badge, so the duration heuristic
+  // can't catch them — we flag them explicitly). When a video appears in more than
+  // one tab, keep the richest metadata (Videos/Streams carry duration + publish
+  // time; the Shorts shelf carries neither) while OR-ing the flags on.
+  const merged = new Map<string, { v: DiscoveredVideo; wasLivestream: boolean; isShort: boolean }>();
+  for (const v of uploads) {
+    merged.set(v.id, { v, wasLivestream: false, isShort: (v.durationS ?? 0) > 0 && (v.durationS ?? 0) <= 60 });
+  }
+  for (const v of streams) merged.set(v.id, { v, wasLivestream: true, isShort: false });
+  for (const v of shorts) {
+    const prev = merged.get(v.id);
+    merged.set(v.id, { v: prev?.v ?? v, wasLivestream: prev?.wasLivestream ?? false, isShort: true });
+  }
   const list = [...merged.values()];
-  log.info(`channel ${channelId} got ${uploads.length} videos + ${streams.length} streams = ${list.length} unique`);
+  log.info(
+    `channel ${channelId} got ${uploads.length} videos + ${streams.length} streams + ${shorts.length} shorts = ${list.length} unique`,
+  );
 
   // Anything we haven't recorded yet is a brand-new upload to fast-track.
   const listedIds = list.map(({ v }) => v.id);
@@ -131,18 +145,19 @@ export async function discoverChannel(db: ReturnType<typeof createDb>, channelId
   const knownIds = new Set(known.map((r) => r.id));
   const newVideoIds: string[] = [];
 
-  for (const { v, wasLivestream } of list) {
+  for (const { v, wasLivestream, isShort } of list) {
     if (!knownIds.has(v.id)) newVideoIds.push(v.id);
     const query = `${meta.title ?? ""} ${v.title}`.trim().slice(0, 120);
     const tier = tierFromPublishedTimeText(v.publishedTimeText) ?? "warm";
+    // A livestream archive is never a Short, regardless of its duration badge.
+    const shortFlag = !wasLivestream && isShort;
     await db
       .insert(videos)
       .values({
         id: v.id,
         channelId,
         durationS: v.durationS ?? null,
-        // A livestream archive is never a Short, regardless of its duration badge.
-        isShort: !wasLivestream && (v.durationS ?? 0) > 0 && (v.durationS ?? 0) <= 60,
+        isShort: shortFlag,
         wasLivestream,
         searchQuery: query,
         tier,
@@ -155,6 +170,9 @@ export async function discoverChannel(db: ReturnType<typeof createDb>, channelId
           // Only ever promote to livestream; a later Videos-tab sighting must not
           // clear a flag an earlier Streams-tab sighting set.
           wasLivestream: sql`${videos.wasLivestream} OR ${wasLivestream}`,
+          // Same one-way promotion for Shorts: a video first seen in the Videos tab
+          // and later in the Shorts tab gets flagged, never un-flagged.
+          isShort: sql`${videos.isShort} OR ${shortFlag}`,
           // refresh tier — keeps freshly-uploaded videos in HOT, demotes
           // aging hot videos to warm/cool/cold as their relative-time
           // string crosses thresholds on each rediscovery pass.

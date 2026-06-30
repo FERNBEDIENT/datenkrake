@@ -1,0 +1,160 @@
+import type { UploadSuccess as UploadSuccessData, UploadSuccessBucket } from "@/lib/api";
+import { BigStat, StatGrid } from "@/components/KioskStats";
+
+// "Erfolg vs. Upload-Zeit" card for the Aktivität tab. Presentation only — the
+// caller fetches api.uploadSuccess() and passes the response. Success is a
+// video's view percentile within its own channel and upload year (50 = the
+// channel's median that year), bucketed by upload weekday × daypart. See
+// apps/api/src/upload-success.ts for the methodology.
+
+const DOW = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const DOW_FULL = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+const BLOCKS = ["Nacht", "Vormittag", "Nachmittag", "Abend"];
+const BLOCK_HOURS = ["0–5", "6–11", "12–17", "18–23"];
+
+// A bucket is only trustworthy once a handful of videos land in it.
+const MIN_CELL = 4;
+const MIN_BUCKET = 8;
+
+// Pick the eligible bucket with the highest / lowest score (ties broken by n so a
+// thinly-filled bucket never edges out a well-sampled one).
+function extreme(buckets: UploadSuccessBucket[], dir: "max" | "min"): UploadSuccessBucket | null {
+  let best: UploadSuccessBucket | null = null;
+  for (const b of buckets) {
+    if (b.n < MIN_BUCKET) continue;
+    if (!best) { best = b; continue; }
+    const better = dir === "max" ? b.score > best.score : b.score < best.score;
+    const tie = b.score === best.score && b.n > best.n;
+    if (better || tie) best = b;
+  }
+  return best;
+}
+
+// Diverging cell colour: above the channel median tilts green, below tilts red,
+// intensity scales with the distance from 50.
+function cellStyle(score: number, n: number): React.CSSProperties {
+  if (n < MIN_CELL) return { background: "var(--bg-soft, rgba(255,255,255,0.02))" };
+  const dist = Math.min(1, Math.abs(score - 50) / 35);
+  const color = score >= 50 ? "var(--good)" : "var(--bad)";
+  return { background: color, opacity: dist * 0.85 + 0.12 };
+}
+
+export function UploadSuccess({ data }: { data: UploadSuccessData }) {
+  if (data.n < 30) {
+    return (
+      <section className="k-card">
+        <div className="k-card-h"><span>Erfolg vs. Upload-Zeit</span></div>
+        <p className="k-empty">
+          Noch zu wenige Videos mit Aufruf-Daten, um den Zusammenhang von Upload-Zeit und Erfolg
+          verlässlich zu zeigen.
+        </p>
+      </section>
+    );
+  }
+
+  const bestDow = extreme(data.byDow, "max");
+  const worstDow = extreme(data.byDow, "min");
+  const bestBlock = extreme(data.byBlock, "max");
+  const spread = bestDow && worstDow ? bestDow.score - worstDow.score : null;
+
+  // Index the grid for O(1) cell lookup: key = dow*4 + block.
+  const cell = new Map(data.grid.map((c) => [c.dow * 4 + c.block, c]));
+
+  return (
+    <section className="k-card">
+      <div className="k-card-h">
+        <span>Erfolg vs. Upload-Zeit</span>
+        <span className="k-card-note" style={{ margin: 0 }}>{data.n} Videos · {data.channels} Kanäle</span>
+      </div>
+      <p className="k-card-note">
+        Zählt nicht die rohen Aufrufe (die hängen an Kanalgröße und Alter), sondern das
+        Aufruf-Perzentil eines Videos im eigenen Kanal und Upload-Jahr: 50 = der typische Wert
+        des Kanals, darüber = besser als üblich. Eingefärbt nach Wochentag und Tageszeit des Uploads.
+      </p>
+
+      <StatGrid>
+        {bestDow && (
+          <BigStat
+            value={DOW_FULL[bestDow.key - 1]!}
+            label="bester Upload-Tag"
+            context={`Videos von ${DOW_FULL[bestDow.key - 1]} landen im Schnitt im ${Math.round(bestDow.score)}. Perzentil ihres Kanals.`}
+            tone="good"
+          />
+        )}
+        {bestBlock && (
+          <BigStat
+            value={`${BLOCKS[bestBlock.key]} (${BLOCK_HOURS[bestBlock.key]})`}
+            label="beste Tageszeit"
+            context={`Uploads ${BLOCKS[bestBlock.key]?.toLowerCase()}s erreichen das ${Math.round(bestBlock.score)}. Perzentil.`}
+            tone="accent"
+          />
+        )}
+        {spread != null && (
+          <BigStat
+            value={`${Math.round(spread)} Pkt.`}
+            label="Spanne zwischen den Tagen"
+            context={spread >= 10
+              ? "Der Upload-Tag macht messbar einen Unterschied."
+              : "Der Upload-Tag macht kaum einen Unterschied — Inhalt schlägt Timing."}
+          />
+        )}
+      </StatGrid>
+
+      <div className="k-success-grid" style={{ marginTop: 18 }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
+          <thead>
+            <tr>
+              <th style={{ width: 38 }} />
+              {BLOCKS.map((b, i) => (
+                <th key={b} style={{ padding: "4px 2px", fontSize: 11, fontWeight: 500, color: "var(--fg-dim)" }}>
+                  {b}<br /><span style={{ fontSize: 9 }}>{BLOCK_HOURS[i]}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {DOW.map((d, di) => {
+              const dow = di + 1;
+              return (
+                <tr key={d}>
+                  <td style={{ fontSize: 11, color: "var(--fg-dim)", textAlign: "right", paddingRight: 6 }}>{d}</td>
+                  {BLOCKS.map((_, b) => {
+                    const c = cell.get(dow * 4 + b);
+                    const n = c?.n ?? 0;
+                    const score = c?.score ?? 0;
+                    return (
+                      <td key={b} style={{ padding: 2 }}>
+                        <div
+                          style={{
+                            ...cellStyle(score, n),
+                            height: 30,
+                            borderRadius: 3,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: 12,
+                            fontVariantNumeric: "tabular-nums",
+                            color: "var(--fg)",
+                          }}
+                          title={n >= MIN_CELL ? `${DOW_FULL[di]} ${BLOCKS[b]}: Perzentil ${Math.round(score)} (${n} Videos)` : `${DOW_FULL[di]} ${BLOCKS[b]}: zu wenige Videos`}
+                        >
+                          {n >= MIN_CELL ? Math.round(score) : ""}
+                        </div>
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="k-card-note" style={{ margin: "12px 0 0" }}>
+        Zahl = mittleres Aufruf-Perzentil der zu dieser Zeit hochgeladenen Videos.
+        Grün über 50 (überdurchschnittlich), rot darunter. Leere Felder: zu wenige Videos.
+        Achtung Korrelation, nicht Ursache — Upload-Gewohnheiten und Themen hängen zusammen.
+      </p>
+    </section>
+  );
+}

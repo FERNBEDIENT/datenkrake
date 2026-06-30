@@ -154,8 +154,64 @@ export function extractHeatmap(nextJson: unknown): HeatmapMarker[] | null {
   return out;
 }
 
+/** One entry of the "Music in this video" shelf: the credited song, its artist(s)
+ * and album, plus a link to the official track and its cover art. */
+export type MusicTrack = {
+  title: string;
+  artist: string | null;
+  album: string | null;
+  videoId: string | null; // the official song video this card links to
+  coverUrl: string | null;
+};
+
+/**
+ * "Music in this video" from a /next payload. Each song is a `videoAttributeViewModel`
+ * carried in the anonymous watch-next response (also present in the watch HTML).
+ * Returns an empty array when the video credits no identified music. De-duplicates
+ * across the panel + any inline copies.
+ */
+export function extractMusic(nextJson: unknown): MusicTrack[] {
+  const out: MusicTrack[] = [];
+  const seen = new Set<string>();
+  const walk = (o: unknown): void => {
+    if (!o || typeof o !== "object") return;
+    const node = o as Record<string, unknown>;
+    const vm = node.videoAttributeViewModel as
+      | {
+          title?: string;
+          subtitle?: string;
+          secondarySubtitle?: { content?: string };
+          onTap?: { innertubeCommand?: { watchEndpoint?: { videoId?: string } } };
+          image?: { sources?: Array<{ url?: string }> };
+        }
+      | undefined;
+    if (vm && typeof vm.title === "string" && vm.title.length > 0) {
+      const videoId = vm.onTap?.innertubeCommand?.watchEndpoint?.videoId ?? null;
+      const artist = typeof vm.subtitle === "string" ? vm.subtitle : null;
+      const key = videoId ?? `${vm.title}|${artist ?? ""}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push({
+          title: vm.title,
+          artist,
+          album: vm.secondarySubtitle?.content ?? null,
+          videoId,
+          coverUrl: vm.image?.sources?.[0]?.url ?? null,
+        });
+      }
+    }
+    for (const k of Object.keys(node)) walk(node[k]);
+  };
+  walk(nextJson);
+  return out;
+}
+
 /** browse `params` selecting a channel's Streams tab (base64 of the protobuf tab id). */
 export const CHANNEL_STREAMS_PARAMS = "EgdzdHJlYW1z8gYECgJ6AA%3D%3D";
+
+/** browse `params` selecting a channel's Shorts tab. Shorts never appear in the
+ * Videos tab, so they must be discovered separately, like Streams. */
+export const CHANNEL_SHORTS_PARAMS = "EgZzaG9ydHPyBgUKA5oBAA%3D%3D";
 
 export async function browseChannel(channelId: string, tabParams = "EgZ2aWRlb3PyBgQKAjoA"): Promise<unknown> {
   return post("browse", {

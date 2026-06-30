@@ -47,6 +47,8 @@ export type VideoRow = {
   tier: string;
   views: number | null;
   views_recent: number | null;
+  views_gained: number | null;
+  likes_gained: number | null;
   variant_count: number;
   thumb_count: number;
   has_ai: boolean;
@@ -160,9 +162,112 @@ export type ChannelAnalysisResp =
 
 // "Most replayed" heatmap. `score` is YouTube's normalised replay intensity (0…1).
 export type HeatmapMarker = { startMs: number; durationMs: number; score: number };
+// An ad/sponsor segment for one video. `endMs` is null for a transcript point marker;
+// `source` is "sponsorblock" (exact range) or "transcript" (fuzzy phrase start).
+export type AdSegment = {
+  startMs: number;
+  endMs: number | null;
+  category: string;
+  source: "sponsorblock" | "transcript";
+};
 export type VideoHeatmapResp =
   | { status: "not_ready" }
-  | { status: "ok"; capturedAt: string; durationMs: number | null; markers: HeatmapMarker[] };
+  | { status: "ok"; capturedAt: string; durationMs: number | null; markers: HeatmapMarker[]; adSegments: AdSegment[] };
+
+// A channel community post — text, image(s), poll/quiz, and/or an attached video.
+export type PostPollChoice = { text: string; imageUrl: string | null };
+export type ChannelPost = {
+  id: string;
+  text: string | null;
+  publishedText: string | null;
+  votesText: string | null;
+  images: string[];
+  poll: { choices: PostPollChoice[]; totalVotesText: string | null } | null;
+  video: { id: string; title: string | null; thumbnailUrl: string | null } | null;
+};
+export type ChannelPostsResp = { posts: ChannelPost[] };
+
+// "Music in this video": the songs YouTube credits, each linking to the official track.
+export type MusicTrack = {
+  title: string;
+  artist: string | null;
+  album: string | null;
+  videoId: string | null;
+  coverUrl: string | null;
+};
+export type VideoMusicResp =
+  | { status: "not_ready" }
+  | { status: "ok"; capturedAt: string; tracks: MusicTrack[] };
+
+// Scrubber storyboard: sprite-sheet URLs (under /thumbs) + the grid geometry needed
+// to slice them into individual frames (`intervalMs` apart) in the UI.
+export type VideoStoryboardResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      level: number;
+      frameWidth: number;
+      frameHeight: number;
+      cols: number;
+      rows: number;
+      intervalMs: number;
+      totalFrames: number;
+      sheets: string[];
+    };
+
+// ---- channel content rollup (mirrors apps/api/src/channel-content.ts) ----
+export type ChannelContentVideo = {
+  videoId: string;
+  title: string | null;
+  views: number | null;
+  durationMs: number;
+  hookScore: number;
+  endScore: number;
+  peakPos: number;
+  peakMs: number;
+  shape: "hook" | "even" | "end" | "mixed";
+  spark: number[];
+};
+export type ChannelContentResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      generatedAt: string;
+      heatmap: {
+        videos: number;
+        avgHookScore: number | null;
+        avgEndScore: number | null;
+        avgCurve: number[];
+        peakDistribution: { label: string; value: number }[];
+        topByHook: ChannelContentVideo[];
+        hasShorts: boolean;
+        adSegments: {
+          videos: number;
+          sponsorblockVideos: number;
+          transcriptVideos: number;
+          density: number[];
+          peakPos: number;
+          peakShare: number;
+        } | null;
+        sponsorReplay: {
+          videos: number;
+          events: number;
+          startFrac: number;
+          endFrac: number;
+          curve: number[];
+          coverage: number[];
+          medianDurS: number | null;
+          beforeAvg: number;
+          insideAvg: number;
+        } | null;
+      } | null;
+      music: {
+        creditedVideos: number;
+        topArtists: { artist: string; videos: number }[];
+        topTracks: { title: string; artist: string | null; videos: number }[];
+      } | null;
+      storyboards: number;
+    };
 
 export type CtaStats = {
   subscribe: number;
@@ -449,6 +554,11 @@ export type ChannelCommentsAnalysisData = {
   fetchedReplies: number;
   creatorReplies: number;
   uniqueCommenters: number;
+  // True number of superfans (authors who commented on ≥2 of the channel's videos).
+  // May be undefined on analyses generated before this field existed; fall back to
+  // topSuperfans.length in that case. topSuperfans itself is only a top-15 preview.
+  superfanCount?: number;
+  superfanMinVideos?: number;
   topSuperfans: Array<{ author: string; channelId: string | null; videos: number; comments: number; totalLikes: number }>;
   topBrandPhrases: Array<{ phrase: string; videos: number; total: number }>;
   topEntities: Array<{ word: string; videos: number; total: number }>;
@@ -470,6 +580,70 @@ export type ChannelCommentsAnalysisData = {
 export type ChannelCommentsAnalysisResp =
   | { status: "not_ready" }
   | { status: "ok"; generatedAt: string; data: ChannelCommentsAnalysisData };
+
+export type Superfan = {
+  authorChannelId: string;
+  authorName: string | null;
+  comments: number;
+  videos: number;
+  totalLikes: number;
+  hearted: number;
+  avgLikes: number;
+  firstSeen: string;
+  lastSeen: string;
+};
+
+export type ChannelSuperfansResp = {
+  channelId: string;
+  superfanCount: number;
+  // Per-channel threshold actually applied: a superfan commented on ≥ minVideos of
+  // the channel's captured videos (minShare of capturedVideos, floor 2).
+  minVideos: number;
+  minShare: number;
+  capturedVideos: number;
+  totalComments: number;
+  totalLikes: number;
+  channelTotalComments: number;
+  commentShare: number;
+  gini: number;
+  lorenz: Array<{ p: number; q: number }>;
+  superfans: Superfan[];
+};
+
+export type SuperfanComment = {
+  id: string;
+  videoId: string;
+  videoTitle: string | null;
+  text: string;
+  likes: number;
+  replies: number;
+  isHearted: boolean;
+  replyLevel: number;
+  postedAt: string | null;
+};
+
+export type SuperfanDetailResp =
+  | { status: "not_found" }
+  | {
+      status: "ok";
+      channelId: string;
+      author: {
+        authorChannelId: string;
+        authorName: string | null;
+        comments: number;
+        videos: number;
+        totalLikes: number;
+        avgLikes: number;
+        hearted: number;
+        firstSeen: string;
+        lastSeen: string;
+        positivePct: number;
+        negativePct: number;
+      };
+      byVideo: Array<{ videoId: string; title: string | null; count: number; likes: number }>;
+      monthly: Array<{ month: string; count: number }>;
+      comments: SuperfanComment[];
+    };
 
 export type StatsLorenzPoint = { p: number; q: number };
 export type StatsParetoSlice = { topPct: number; shareOfTotal: number; count: number };
@@ -604,6 +778,20 @@ export type EngagementTiming = {
   totalViews: number;
   totalLikes: number;
   grid: EngagementTimingCell[];
+};
+
+// ---- upload success vs. time (mirrors apps/api/src/upload-success.ts) ----
+export type UploadSuccessBucket = { key: number; n: number; score: number }; // score = mean percentile 0–100
+export type UploadSuccessCell = { dow: number; block: number; n: number; score: number };
+export type UploadSuccess = {
+  generatedAt: string;
+  n: number;
+  channels: number;
+  minPerGroup: number;
+  baseline: number;
+  byDow: UploadSuccessBucket[]; // dow 1..7
+  byBlock: UploadSuccessBucket[]; // block 0..3 (Nacht/Vormittag/Nachmittag/Abend)
+  grid: UploadSuccessCell[]; // dow × daypart
 };
 
 // ---- view half-life (mirrors apps/api/src/half-life.ts) ----
@@ -1200,6 +1388,7 @@ export type VideoChangesResp = {
 export const api = {
   stats: () => get<OverallStats>("/stats"),
   engagementTiming: () => get<EngagementTiming>("/engagement-timing"),
+  uploadSuccess: () => get<UploadSuccess>("/upload-success"),
   uploadRhythm: () => get<UploadRhythm>("/upload-rhythm"),
   halfLife: () => get<HalfLifeResp>("/half-life"),
   channelGrowth: () => get<ChannelGrowthResp>("/channel-growth"),
@@ -1245,11 +1434,19 @@ export const api = {
   videoComments: (id: string) => get<CommentsResp>(`/videos/${id}/comments`),
   videoCommentsAnalysis: (id: string) => get<VideoCommentsAnalysisResp>(`/videos/${id}/comments-analysis`),
   channelCommentsAnalysis: (id: string) => get<ChannelCommentsAnalysisResp>(`/channels/${id}/comments-analysis`),
+  channelSuperfans: (id: string) => get<ChannelSuperfansResp>(`/channels/${id}/superfans`),
+  superfanDetail: (id: string, authorId: string) =>
+    get<SuperfanDetailResp>(`/channels/${id}/superfans/${encodeURIComponent(authorId)}`),
   videoAnalysis: (id: string) => get<VideoAnalysisResp>(`/videos/${id}/analysis`),
   videoHeatmap: (id: string) => get<VideoHeatmapResp>(`/videos/${id}/heatmap`),
+  videoStoryboard: (id: string) => get<VideoStoryboardResp>(`/videos/${id}/storyboard`),
+  videoMusic: (id: string) => get<VideoMusicResp>(`/videos/${id}/music`),
   channelAnalysis: (id: string) => get<ChannelAnalysisResp>(`/channels/${id}/analysis`),
   videoLlmAnalysis: (id: string) => get<LlmVideoAnalysisResp>(`/videos/${id}/llm-analysis`),
   channelLlmSummary: (id: string) => get<LlmChannelSummaryResp>(`/channels/${id}/llm-summary`),
+  channelPosts: (id: string) => get<ChannelPostsResp>(`/channels/${id}/posts`),
+  channelContent: (id: string, includeShorts = false) =>
+    get<ChannelContentResp>(`/channels/${id}/content${includeShorts ? "?shorts=1" : ""}`),
   llmTrends: () => get<LlmTrendsResp>("/llm-trends"),
   changes: (limit = 50) => get<{ changes: Change[] }>(`/recent-changes?limit=${limit}`),
   recentActivity: (limit = 60) => get<{ activity: Activity[] }>(`/recent-activity?limit=${limit}`),
@@ -1264,6 +1461,7 @@ export const api = {
   commentators: (limit = 200) =>
     get<{ commenters: Commenter[]; summary: CommenterSummary }>(`/commentators?limit=${limit}`),
   commentStats: () => get<CommentStats>("/comment-stats"),
+  communityEffect: () => get<CommunityEffect>("/community-effect"),
   network: () => get<NetworkResp>("/network"),
   graph: (scope: string) => get<GraphResp>(`/graph/${scope}`),
   thumbnailStats: (channel?: string) =>
@@ -1489,6 +1687,20 @@ export type CommentStatsAuthors = {
 };
 
 export type CommentStatsEngagementTier = { count: number; totalLikes: number; meanLikes: number };
+
+export type CommunityEffectGroup = {
+  nVideos: number;
+  medianComments: number;
+  medianCommentsPer1k: number;
+  meanCommentsPer1k: number;
+};
+
+export type CommunityEffect = {
+  generatedAt: string;
+  nVideos: number;
+  hearted: { active: CommunityEffectGroup; passive: CommunityEffectGroup };
+  replied: { active: CommunityEffectGroup; passive: CommunityEffectGroup };
+};
 
 export type CommentStats = {
   generatedAt: string;

@@ -6,6 +6,9 @@ import { discoverChannel } from "./jobs/discover-channel.js";
 import { pollStats } from "./jobs/poll-stats.js";
 import { pollVariants } from "./jobs/poll-variants.js";
 import { pollTranscript } from "./jobs/poll-transcript.js";
+import { pollStoryboard } from "./jobs/poll-storyboard.js";
+import { pollAdSegments } from "./jobs/poll-ad-segments.js";
+import { pollPosts } from "./jobs/poll-posts.js";
 import { pollComments } from "./jobs/poll-comments.js";
 import { analyzeOneVideo } from "./jobs/analyze-video.js";
 import { analyzeOneChannel } from "./jobs/analyze-channel.js";
@@ -28,6 +31,9 @@ export const channelQueue = new Queue("discover-channel", { connection });
 export const statsQueue = new Queue("poll-stats", { connection });
 export const variantsQueue = new Queue("poll-variants", { connection });
 export const transcriptQueue = new Queue("poll-transcript", { connection });
+export const storyboardQueue = new Queue("poll-storyboard", { connection });
+export const adSegmentsQueue = new Queue("poll-ad-segments", { connection });
+export const postsQueue = new Queue("poll-posts", { connection });
 export const commentsQueue = new Queue("poll-comments", { connection });
 export const analyzeCommentsVideoQueue = new Queue("analyze-comments-video", { connection });
 export const analyzeCommentsChannelQueue = new Queue("analyze-comments-channel", { connection });
@@ -82,6 +88,30 @@ new Worker(
 new Worker(
   "poll-comments",
   async (job) => pollComments(db, job.data.videoId as string),
+  { connection, concurrency: 2 },
+);
+
+// Storyboard capture: a 1.5MB watch-page scrape + a dozen small sprite downloads
+// per video. Network-bound and one-shot per video, so keep concurrency low on the
+// shared box.
+new Worker(
+  "poll-storyboard",
+  async (job) => pollStoryboard(db, job.data.videoId as string),
+  { connection, concurrency: 2 },
+);
+
+new Worker(
+  "poll-posts",
+  async (job) => pollPosts(db, job.data.channelId as string),
+  { connection, concurrency: 2 },
+);
+
+// Ad/sponsor positions: one SponsorBlock API call + a transcript scan per video.
+// Light and one-shot per video (positions are static once a video matures), so keep
+// concurrency low and let the staleness gate refresh slowly.
+new Worker(
+  "poll-ad-segments",
+  async (job) => pollAdSegments(db, job.data.videoId as string),
   { connection, concurrency: 2 },
 );
 
@@ -161,6 +191,15 @@ new QueueEvents("poll-transcript", { connection }).on("failed", ({ jobId, failed
 );
 new QueueEvents("poll-comments", { connection }).on("failed", ({ jobId, failedReason }) =>
   log.error(`poll-comments ${jobId} failed: ${failedReason}`),
+);
+new QueueEvents("poll-storyboard", { connection }).on("failed", ({ jobId, failedReason }) =>
+  log.error(`poll-storyboard ${jobId} failed: ${failedReason}`),
+);
+new QueueEvents("poll-ad-segments", { connection }).on("failed", ({ jobId, failedReason }) =>
+  log.error(`poll-ad-segments ${jobId} failed: ${failedReason}`),
+);
+new QueueEvents("poll-posts", { connection }).on("failed", ({ jobId, failedReason }) =>
+  log.error(`poll-posts ${jobId} failed: ${failedReason}`),
 );
 new QueueEvents("analyze-video", { connection }).on("failed", ({ jobId, failedReason }) =>
   log.error(`analyze-video ${jobId} failed: ${failedReason}`),
@@ -387,6 +426,16 @@ export async function tick(): Promise<void> {
     );
   }
 
+  // community posts: one fetch per channel per hour (posts change slowly).
+  const postsBucket = Math.floor(now / (60 * 60 * 1000));
+  for (const c of allChannels) {
+    await postsQueue.add(
+      "posts",
+      { channelId: c.id },
+      { jobId: `posts-${c.id}-${postsBucket}`, removeOnComplete: 50, removeOnFail: 20 },
+    );
+  }
+
   // channel aggregates every ~10 min
   const aggBucket = Math.floor(now / (10 * 60 * 1000));
   for (const c of allChannels) {
@@ -417,6 +466,59 @@ export async function tick(): Promise<void> {
       "thumb",
       { videoId: t.id },
       { jobId: `thumbimg-${t.id}`, removeOnComplete: 200, removeOnFail: 100 },
+    );
+  }
+
+  // Storyboards: hot-tier or high-view, non-Short videos that haven't been captured
+  // yet (or whose "none available" sentinel is a week stale, in case it has since
+  // crossed YouTube's threshold). Gentle backfill — a few per tick — since each job
+  // scrapes a full watch page. Mirrored to disk, so storage stays bounded to the
+  // videos most likely to be shown on the kiosk.
+  const storyboardBacklog = await db.execute<{ id: string }>(sql`
+    SELECT v.id
+    FROM ${videos} v
+    LEFT JOIN video_storyboard sb ON sb.video_id = v.id
+    LEFT JOIN LATERAL (
+      SELECT vs.views FROM video_stats vs WHERE vs.video_id = v.id ORDER BY vs.observed_at DESC LIMIT 1
+    ) s ON true
+    WHERE v.is_short IS NOT TRUE
+      AND (v.tier = 'hot' OR s.views > 100000)
+      AND (sb.video_id IS NULL OR (sb.sheet_count = 0 AND sb.captured_at < now() - interval '7 days'))
+    ORDER BY v.published_at DESC NULLS LAST
+    LIMIT 6
+  `);
+  for (const s of storyboardBacklog) {
+    await storyboardQueue.add(
+      "storyboard",
+      { videoId: s.id },
+      { jobId: `sb-${s.id}`, removeOnComplete: 200, removeOnFail: 100 },
+    );
+  }
+
+  // Ad/sponsor positions: same audience as storyboards (hot or high-view non-Shorts),
+  // for the channel "Typische Wiederholungs-Kurve" overlay. One SponsorBlock call + a
+  // transcript scan each, so a few per tick. Refresh a row at most weekly (positions
+  // are static; SponsorBlock votes drift slowly). Requires a transcript so the
+  // broad-coverage source has something to scan.
+  const adSegBacklog = await db.execute<{ id: string }>(sql`
+    SELECT v.id
+    FROM ${videos} v
+    JOIN ${transcripts} t ON t.video_id = v.id AND t.no_transcript = false
+    LEFT JOIN video_ad_segments a ON a.video_id = v.id
+    LEFT JOIN LATERAL (
+      SELECT vs.views FROM video_stats vs WHERE vs.video_id = v.id ORDER BY vs.observed_at DESC LIMIT 1
+    ) s ON true
+    WHERE v.is_short IS NOT TRUE
+      AND (v.tier = 'hot' OR s.views > 100000)
+      AND (a.video_id IS NULL OR a.captured_at < now() - interval '7 days')
+    ORDER BY v.published_at DESC NULLS LAST
+    LIMIT 6
+  `);
+  for (const a of adSegBacklog) {
+    await adSegmentsQueue.add(
+      "ad-segments",
+      { videoId: a.id },
+      { jobId: `ads-${a.id}`, removeOnComplete: 200, removeOnFail: 100 },
     );
   }
 

@@ -15,38 +15,16 @@ import type { DuelVideo } from "@/lib/api";
 import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
+import { useGameComplete, useGameSeen } from "./gameComplete";
 
 const TURN_SECONDS = 10;
 
 const fmtViews = new Intl.NumberFormat("de-DE");
 const MIN_RATIO = 1.15;
 
-// Remember the last N videos played across reloads/restarts so the same ones
-// don't recur right away. The kiosk edge-caches the page, so every visit can be
-// served the identical deck — this is what makes a fresh chain actually feel
-// fresh. Lives in localStorage so a cached reload still respects the history.
-const SEEN_KEY = "duelSeen";
-const SEEN_CAP = 50;
-
-function loadSeen(): string[] {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]");
-    return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveSeen(ids: string[]) {
-  try {
-    localStorage.setItem(SEEN_KEY, JSON.stringify(ids.slice(-SEEN_CAP)));
-  } catch {
-    /* private mode / quota — recency is best-effort */
-  }
-}
-
-// Shuffle, then float videos not seen in the last SEEN_CAP plays to the front,
-// so a chain works through fresh material before any repeat.
+// Shuffle, then float videos this player hasn't seen in this game to the front, so a
+// chain works through fresh material before any repeat. The seen-set is DB-backed
+// (via the gate), so it follows the badge across kiosk devices.
 function dealDeck(videos: DuelVideo[], seen: Set<string>): DuelVideo[] {
   const s = shuffled(videos);
   return [...s.filter((v) => !seen.has(v.videoId)), ...s.filter((v) => seen.has(v.videoId))];
@@ -203,21 +181,23 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   const [started, setStarted] = useState(false);
   // Read the clock only after mount so relative ages don't trip hydration.
   const [now, setNow] = useState<number | null>(null);
-  // Recently-played video IDs (most recent last), mirrored to localStorage.
-  const seenRef = useRef<string[]>([]);
+  // The player's working set of already-seen video ids for this game.
+  const seenRef = useRef<Set<string>>(new Set());
+
+  // Each video appears only once in this game for a given badge; the DB-backed
+  // seen-set (via the gate) makes that span every kiosk device, and it can still show
+  // up in other games. New plays go via markSeen.
+  const { seen: seenInit, markSeen } = useGameSeen();
 
   function record(...ids: string[]) {
-    let cur = seenRef.current;
-    for (const id of ids) cur = [...cur.filter((x) => x !== id), id];
-    cur = cur.slice(-SEEN_CAP);
-    seenRef.current = cur;
-    saveSeen(cur);
+    for (const id of ids) seenRef.current.add(id);
+    markSeen(ids);
   }
 
-  // Deal a fresh chain that avoids recently-seen videos, and mark the opening
-  // pair as played.
+  // Deal a fresh chain that avoids already-seen videos, and mark the opening pair
+  // as played.
   function deal(): { deck: DuelVideo[]; pair: { left: number; right: number } } {
-    const d = dealDeck(videos, new Set(seenRef.current));
+    const d = dealDeck(videos, seenRef.current);
     const p = initPair(d);
     const ids: string[] = [];
     if (d[p.left]) ids.push(d[p.left]!.videoId);
@@ -226,13 +206,10 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
     return { deck: d, pair: p };
   }
 
-  // The kiosk edge-caches the rendered page, so the server's "fresh draw per
-  // visit" can be the same payload for every load until the cache expires.
-  // Re-deal once after hydration (client-only, so SSR markup still matches),
-  // skipping videos from the last SEEN_CAP plays, so each load plays a fresh
-  // chain even from a cached deal.
+  // Deal the opening chain after mount (client-only, so SSR markup matches),
+  // seeded with this player's seen history so every chain is fresh material.
   useEffect(() => {
-    seenRef.current = loadSeen();
+    seenRef.current = new Set(seenInit);
     const { deck: d, pair: p } = deal();
     setDeck(d);
     setPair(p);
@@ -256,6 +233,17 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
     setLosses((n) => n + 1);
   });
   const urgent = timerActive && remaining <= 3;
+
+  // The run ends when a guess misses (or the deck is exhausted). Report the streak
+  // reached to the gate once, so it's stored under the scanned badge.
+  const reportComplete = useGameComplete();
+  const reportedRef = useRef(false);
+  useEffect(() => {
+    if ((lost || exhausted) && !reportedRef.current) {
+      reportedRef.current = true;
+      reportComplete({ score: streak, max: null, label: `${streak} Treffer in Folge` });
+    }
+  }, [lost, exhausted, streak, reportComplete]);
 
   if (!left || !right) {
     return (
