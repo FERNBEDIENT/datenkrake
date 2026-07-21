@@ -41,6 +41,9 @@ function signedPct(f: number): string {
 }
 
 const DOW = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+// Daypart blocks of /upload-success (block 0..3, Europe/Berlin).
+const BLOCKS = ["nachts", "vormittags", "nachmittags", "abends"];
+const BLOCK_HOURS = ["0–5", "6–11", "12–17", "18–23"];
 
 // "Trend baskets" of scene terms we probe for recent momentum. The keyword-trends
 // endpoint takes at most 6 terms per request, so we send two baskets (each keyword
@@ -117,6 +120,8 @@ export default async function KioskRezeptPage() {
     abR,
     changesR,
     commentsR,
+    usucR,
+    ceR,
     trendsAR,
     trendsBR,
   ] = await Promise.all([
@@ -132,6 +137,8 @@ export default async function KioskRezeptPage() {
     safe(api.abTests()),
     safe(api.videoChanges()),
     safe(api.commentStats()),
+    safe(api.uploadSuccess()),
+    safe(api.communityEffect()),
     safe(api.keywordTrends(TREND_BASKET_A.join(","))),
     safe(api.keywordTrends(TREND_BASKET_B.join(","))),
   ]);
@@ -148,6 +155,8 @@ export default async function KioskRezeptPage() {
   const ab = abR;
   const changes = changesR;
   const comments = commentsR;
+  const usuc = usucR && usucR.n >= 30 ? usucR : null;
+  const ce = ceR;
   // Merge the two trend baskets into one result (same months/baseline cache) so the
   // riser computation sees every probed term at once.
   const trendsA = trendsAR?.status === "ok" ? trendsAR : null;
@@ -251,6 +260,39 @@ export default async function KioskRezeptPage() {
   if (gapDays != null && stats)
     add(`Bleib im Takt — etwa alle ${fmtDec(gapDays, 1)} Tage ein Video.`, `${fmtDec(gapDays, 1)} T`, stats.publishingDetail.n);
 
+  // Upload-Zeit → Erfolg: statt roher Zuschauer-Aktivität das Aufruf-Perzentil im
+  // eigenen Kanal und Upload-Jahr (50 = Kanal-Median), gebuckelt nach Wochentag ×
+  // Tageszeit. Buckets zählen erst ab 8 Videos, Gleichstand geht an die größere
+  // Stichprobe — wie auf der Aktivität-Karte (UploadSuccess.tsx).
+  const MIN_US_BUCKET = 8;
+  const usBucket = (
+    bs: Array<{ key: number; n: number; score: number }>,
+    dir: "max" | "min",
+  ) => {
+    let best: { key: number; n: number; score: number } | null = null;
+    for (const b of bs) {
+      if (b.n < MIN_US_BUCKET) continue;
+      if (
+        !best ||
+        (dir === "max" ? b.score > best.score : b.score < best.score) ||
+        (b.score === best.score && b.n > best.n)
+      )
+        best = b;
+    }
+    return best;
+  };
+  const bestUsDow = usuc ? usBucket(usuc.byDow, "max") : null;
+  const worstUsDow = usuc ? usBucket(usuc.byDow, "min") : null;
+  const bestUsBlock = usuc ? usBucket(usuc.byBlock, "max") : null;
+  const usSpread = bestUsDow && worstUsDow ? bestUsDow.score - worstUsDow.score : null;
+  const usTimingMatters = usSpread != null && usSpread >= 10;
+  if (usuc && bestUsDow && bestUsBlock && usTimingMatters)
+    add(
+      `Lade ${DOW[bestUsDow.key - 1]} ${BLOCKS[bestUsBlock.key]} hoch (${BLOCK_HOURS[bestUsBlock.key]} Uhr).`,
+      `Ø ${Math.round(bestUsDow.score)}. Perzentil`,
+      usuc.n,
+    );
+
   // =================== 8. Erste Stunde ===================
   const day1 = half?.overall.medianDay1Share ?? null;
   const week1 = half?.overall.medianWeek1Share ?? null;
@@ -279,6 +321,23 @@ export default async function KioskRezeptPage() {
     add("Pfleg eine positive Community.", `${Math.round(positivePct)}% positiv`, sentN);
   if (creatorReplies != null && totalComments)
     add("Beantworte Fragen und greif Wünsche auf.", `${fmtShort(creatorReplies)} Creator-Antworten`, totalComments);
+
+  // Community-Effekt: Videos, in denen der Creator herzt bzw. antwortet, vs. Videos
+  // ohne — verglichen über Kommentare je 1.000 Aufrufe (Median), damit Reichweite
+  // nicht als Engagement durchgeht. Henne-Ei bleibt: die Karte sagt es dazu.
+  const ceLift = (a: number, p: number) => (p > 0 ? a / p - 1 : null);
+  const heartN = ce ? Math.min(ce.hearted.active.nVideos, ce.hearted.passive.nVideos) : null;
+  const heartLift =
+    ce && heartN && heartN >= 5
+      ? ceLift(ce.hearted.active.medianCommentsPer1k, ce.hearted.passive.medianCommentsPer1k)
+      : null;
+  const replyCeN = ce ? Math.min(ce.replied.active.nVideos, ce.replied.passive.nVideos) : null;
+  const replyLift =
+    ce && replyCeN && replyCeN >= 5
+      ? ceLift(ce.replied.active.medianCommentsPer1k, ce.replied.passive.medianCommentsPer1k)
+      : null;
+  if (heartLift != null && heartLift > 0 && heartN != null)
+    add("Herz gute Kommentare — geherzte Videos haben lebhaftere Kommentarspalten.", signedPct(heartLift), heartN);
 
   // =================== exact optimal length band ===================
   // Bucket every (duration, views) point and find which length class actually
@@ -493,6 +552,12 @@ export default async function KioskRezeptPage() {
     spec.push({ label: "Thumbnail", value: "Gesicht zeigen", sub: `${signedPct(faceGain)} Median-Aufrufe` });
   if (trans?.overall) spec.push({ label: "Sprechtempo", value: `${fmtNum(trans.overall.medianWpm)} W/Min.`, sub: "Median der Szene" });
   if (bestCell) spec.push({ label: "Upload-Fenster", value: `${DOW[bestCell.dow - 1]}, ${String(bestCell.hour).padStart(2, "0")} Uhr`, sub: "stärkster Aufruf-Zuwachs" });
+  if (usuc && bestUsDow && bestUsBlock && usTimingMatters)
+    spec.push({
+      label: "Upload-Tag (Erfolg)",
+      value: `${DOW[bestUsDow.key - 1]}, ${BLOCKS[bestUsBlock.key]}`,
+      sub: `Ø ${Math.round(bestUsDow.score)}. Kanal-Perzentil (n = ${fmtNum(usuc.n)})`,
+    });
   if (gapDays != null) spec.push({ label: "Takt", value: `alle ${fmtDec(gapDays, 1)} Tage`, sub: "typischer Upload-Abstand" });
 
   const NOTE =
@@ -853,6 +918,30 @@ export default async function KioskRezeptPage() {
                 }
               />
             )}
+            {usuc && bestUsDow && bestUsBlock && (
+              <RecipeStep
+                n={usuc.n}
+                instruction={
+                  usTimingMatters
+                    ? `Lade ${DOW[bestUsDow.key - 1]} ${BLOCKS[bestUsBlock.key]} hoch — da schneiden Videos im eigenen Kanal am besten ab.`
+                    : "Häng dich nicht an der Uhrzeit auf — Inhalt schlägt Timing."
+                }
+                stat={`Ø ${Math.round(bestUsDow.score)}.`}
+                statSub="Kanal-Perzentil"
+                tone={usTimingMatters ? "good" : undefined}
+                evidence={
+                  <>
+                    Erfolg = Aufruf-Perzentil im eigenen Kanal und Upload-Jahr (50 = Kanal-Median).
+                    Bester Tag: {DOW[bestUsDow.key - 1]} (Ø {Math.round(bestUsDow.score)}., {fmtNum(bestUsDow.n)} Videos) ·
+                    beste Tageszeit: {BLOCKS[bestUsBlock.key]} {BLOCK_HOURS[bestUsBlock.key]} Uhr
+                    (Ø {Math.round(bestUsBlock.score)}.)
+                    {usSpread != null
+                      ? ` — Spanne zwischen bestem und schwächstem Tag: ${Math.round(usSpread)} Punkte.`
+                      : "."}
+                  </>
+                }
+              />
+            )}
             {weekdayPct != null && stats && (
               <RecipeStep
                 n={stats.publishingDetail.n}
@@ -999,6 +1088,31 @@ export default async function KioskRezeptPage() {
                     {fmtShort(creatorReplies)} direkte Creator-Antworten unter {fmtShort(totalComments)} erfassten
                     Kommentaren. Häufigste Anliegen:{" "}
                     {topIntents.map((i) => i.label).join(", ") || "—"}.
+                  </>
+                }
+              />
+            )}
+            {ce && heartLift != null && heartN != null && (
+              <RecipeStep
+                n={heartN}
+                instruction={
+                  heartLift > 0
+                    ? "Herz gute Kommentare — geherzte Videos haben die lebhafteren Kommentarspalten."
+                    : "Herzen allein macht die Kommentarspalte nicht voller."
+                }
+                stat={signedPct(heartLift)}
+                statSub="Kommentare / 1.000 Aufrufe"
+                tone={heartLift > 0 ? "good" : undefined}
+                evidence={
+                  <>
+                    Videos mit mindestens einem Creator-Herz: Median{" "}
+                    {fmtDec(ce.hearted.active.medianCommentsPer1k, 1)} Kommentare je 1.000 Aufrufe
+                    ({fmtNum(ce.hearted.active.nVideos)} Videos) · ohne Herz:{" "}
+                    {fmtDec(ce.hearted.passive.medianCommentsPer1k, 1)} ({fmtNum(ce.hearted.passive.nVideos)}).
+                    {replyLift != null
+                      ? ` Antwortet der Creator selbst: ${signedPct(replyLift)}.`
+                      : ""}{" "}
+                    Henne-Ei: lebhafte Spalten laden auch eher zum Herzen ein.
                   </>
                 }
               />
