@@ -14,7 +14,7 @@ import Link from "next/link";
 import type { GuessRound, GuessVariant } from "@/lib/api";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { useGameComplete, useGameSeen } from "./gameComplete";
+import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
 
 // storage_path → browser URL under /thumbs/ (nginx serves that prefix). Mirrors the
@@ -93,6 +93,7 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
   // Report the play-through's result to the surrounding gate exactly once, when the
   // final screen appears, so the score is recorded under the scanned badge.
   const reportComplete = useGameComplete();
+  const showResults = useShowResults();
   const reportedRef = useRef(false);
   useEffect(() => {
     if (done && !reportedRef.current) {
@@ -174,12 +175,20 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
           </div>
           <div className="k-quiz-final-pct">{pct}% richtig geraten</div>
           <p className="k-quiz-final-msg">{verdict}</p>
-          <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
-            Nochmal spielen →
-          </button>
-          <p className="k-card-note k-quiz-final-note">
-            Die nächste Runde zeigt frische Videos. Lade die Ansicht neu für eine ganz neue Auswahl.
-          </p>
+          {showResults ? (
+            <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
+              Ergebnis &amp; Bestenliste →
+            </button>
+          ) : (
+            <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
+              Nochmal spielen →
+            </button>
+          )}
+          {!showResults && (
+            <p className="k-card-note k-quiz-final-note">
+              Die nächste Runde zeigt frische Videos. Lade die Ansicht neu für eine ganz neue Auswahl.
+            </p>
+          )}
         </div>
       </section>
     );

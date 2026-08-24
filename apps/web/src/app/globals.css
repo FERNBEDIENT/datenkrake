@@ -3451,6 +3451,51 @@ button.k-foot-item {
 .k-gate-board-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k-gate-board-score { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
 
+.k-gate-pct { font-size: 15px; color: var(--secondary-text-color); }
+.k-gate-hist .k-gate-board-pos { width: auto; }
+
+/* Guest entry: a plain visible button on the lock and result screens. */
+.k-gate-guest {
+  margin-top: 12px;
+  background: transparent;
+  color: var(--secondary-text-color);
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  padding: 9px 18px;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+.k-gate-guest:hover { border-color: var(--primary-color); color: var(--primary-text-color); }
+
+/* Slim status bar under a finished game: the score saved in the background while
+   the game's own end screen stays readable; the button opens the full result view. */
+.k-gate-savedbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  background: var(--card-background-color, transparent);
+}
+.k-gate-savedbar-txt { font-size: 14px; color: var(--secondary-text-color); }
+.k-gate-savedbar-btn {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.12s;
+}
+.k-gate-savedbar-btn:hover { filter: brightness(1.12); }
+
 /* New-player name dialog (shown over the kiosk on a first-seen badge). */
 .k-scan-modal-scrim {
   position: fixed;

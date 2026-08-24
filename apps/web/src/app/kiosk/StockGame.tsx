@@ -18,7 +18,7 @@ import type { StockRound } from "@/lib/api";
 import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { useGameComplete, useGamePlayer, useGameSeen } from "./gameComplete";
+import { useGameComplete, useGamePlayer, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
 const ROUND_LEN = 8; // trades per play-through
 const ROUND_SECONDS = 14; // reading a chart needs a touch longer than a tap
@@ -268,6 +268,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
 
   // Report the closing depot to the gate once the bilanz screen appears.
   const reportComplete = useGameComplete();
+  const showResults = useShowResults();
   const reportedRef = useRef(false);
   useEffect(() => {
     if (done && !reportedRef.current) {
@@ -381,12 +382,20 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
           </div>
           <EquityCurve equity={equity} base={opening} />
           <p className="k-quiz-final-msg">{verdict}</p>
-          <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
-            Neue Handelsrunde →
-          </button>
-          <p className="k-card-note k-quiz-final-note">
-            Die nächste Runde zeigt frische Kurven. Lade die Ansicht neu für eine ganz neue Auswahl.
-          </p>
+          {showResults ? (
+            <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
+              Ergebnis &amp; Bestenliste →
+            </button>
+          ) : (
+            <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
+              Neue Handelsrunde →
+            </button>
+          )}
+          {!showResults && (
+            <p className="k-card-note k-quiz-final-note">
+              Die nächste Runde zeigt frische Kurven. Lade die Ansicht neu für eine ganz neue Auswahl.
+            </p>
+          )}
         </div>
       </section>
     );

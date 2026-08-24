@@ -1,4 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
+import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Top-Kommentar" — each round shows a video thumbnail and four real top-level
 // comments from that video. The player taps the one they think collected the most
@@ -80,6 +81,7 @@ export async function computeCommentQuiz(
   // single row; we do the winner/decoy selection (and the MIN_RATIO gate) in JS.
   const rows = await db.execute<{
     video_id: string;
+    channel_id: string;
     video_title: string | null;
     channel_title: string | null;
     thumbnail: string | null;
@@ -88,7 +90,10 @@ export async function computeCommentQuiz(
     WITH cand AS (
       SELECT v.id AS video_id, v.channel_id
       FROM videos v
-      WHERE COALESCE(v.is_short, false) = false
+      WHERE v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+        -- Forced channels skip the no-Shorts gate; enough comments to fill a round
+        -- stays required — they ARE the options.
+        AND (v.channel_id = ANY(${GAME_FORCED_CHANNELS}) OR COALESCE(v.is_short, false) = false)
         AND (
           SELECT count(*) FROM comments c
           WHERE c.video_id = v.id
@@ -96,11 +101,12 @@ export async function computeCommentQuiz(
             AND c.like_count IS NOT NULL
             AND NULLIF(btrim(c.text), '') IS NOT NULL
         ) >= ${OPTIONS_PER_ROUND}
-      ORDER BY random()
+      ORDER BY (v.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC, random()
       LIMIT ${limit * 5}
     )
     SELECT
       cand.video_id,
+      cand.channel_id,
       ch.title AS channel_title,
       vt.title AS video_title,
       th.storage_path AS thumbnail,
@@ -131,9 +137,10 @@ export async function computeCommentQuiz(
     ) cm ON true
   `);
 
-  const rounds: CommentQuizRound[] = [];
+  const rounds: Array<CommentQuizRound & { channelId: string }> = [];
   for (const r of rows) {
     if (!r.thumbnail || !Array.isArray(r.comments)) continue;
+    const forced = isForcedChannel(r.channel_id);
 
     // Dedupe identical comment bodies (reposts/copypasta) — keep the first (most
     // liked, since the list arrives sorted) and drop ties so options stay distinct.
@@ -147,14 +154,15 @@ export async function computeCommentQuiz(
     if (pool.length < OPTIONS_PER_ROUND) continue;
 
     const winner = pool[0]!;
-    if (winner.like_count < MIN_WINNER_LIKES) continue;
+    if (winner.like_count < MIN_WINNER_LIKES && !forced) continue;
 
     // Decoys: the closest contenders that the winner still beats by ≥ MIN_RATIO.
     // Taking the highest eligible makes the round genuinely hard (four popular
-    // comments) without ever being a toss-up.
-    const eligible = pool
-      .slice(1)
-      .filter((c) => winner.like_count >= MIN_RATIO * Math.max(c.like_count, 1));
+    // comments) without ever being a toss-up. Forced channels skip the fairness
+    // gates and just take the next contenders.
+    const eligible = forced
+      ? pool.slice(1)
+      : pool.slice(1).filter((c) => winner.like_count >= MIN_RATIO * Math.max(c.like_count, 1));
     if (eligible.length < OPTIONS_PER_ROUND - 1) continue;
     const decoys = eligible.slice(0, OPTIONS_PER_ROUND - 1);
 
@@ -170,14 +178,18 @@ export async function computeCommentQuiz(
 
     rounds.push({
       videoId: r.video_id,
+      channelId: r.channel_id,
       videoTitle: r.video_title,
       channelTitle: r.channel_title,
       thumbnail: r.thumbnail,
       options: shuffle([toOption(winner, true), ...decoys.map((c) => toOption(c, false))]),
     });
-
-    if (rounds.length >= limit) break;
   }
 
-  return { rounds };
+  // Forced channels keep a reserved slice of the deal; the rest is random.
+  return {
+    rounds: mixWithForced(rounds, (r) => isForcedChannel(r.channelId), limit).map(
+      ({ channelId: _c, ...r }) => r,
+    ),
+  };
 }

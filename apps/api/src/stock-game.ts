@@ -1,4 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
+import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // -----------------------------------------------------------------------------
 // "Video-Börse" (Aktien-Modus) — read a video's launch curve like a stock chart.
@@ -111,14 +112,6 @@ function median(xs: number[]): number {
   return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
 }
 
-function shuffle<T>(xs: T[]): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
-}
 
 export async function computeStockUniverse(db: ReturnType<typeof createDb>): Promise<StockUniverse> {
   // Qualifying videos: caught near publish, old enough to have a full 14-day
@@ -128,9 +121,17 @@ export async function computeStockUniverse(db: ReturnType<typeof createDb>): Pro
       SELECT v.id, v.channel_id, v.published_at
       FROM videos v
       WHERE v.published_at IS NOT NULL
-        AND v.published_at >= now() - ${MAX_AGE}
-        AND COALESCE(v.is_short, false) = false
-        AND v.was_livestream = false
+        AND v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+        -- Forced channels skip the quality gates; catching the launch (below) and
+        -- the tracked horizon stay required — without them there is no curve.
+        AND (
+          v.channel_id = ANY(${GAME_FORCED_CHANNELS})
+          OR (
+            v.published_at >= now() - ${MAX_AGE}
+            AND COALESCE(v.is_short, false) = false
+            AND v.was_livestream = false
+          )
+        )
         AND v.first_seen_at <= v.published_at + (${FIRST_SNAPSHOT_MAX_H} * interval '1 hour')
         AND v.published_at <= now() - (${MIN_TRACK_DAYS} * interval '1 day')
     ),
@@ -217,6 +218,9 @@ export async function computeStockUniverse(db: ReturnType<typeof createDb>): Pro
   const candidates: Candidate[] = [];
   for (const [videoId, raw] of byVideo) {
     if (!meta.has(videoId) || raw.length < 4) continue;
+    // Forced channels only need a curve with any real base — the view floors are
+    // quality gates, not structure.
+    const forced = isForcedChannel(meta.get(videoId)!.channel_id);
     raw.sort((a, b) => a.age - b.age);
     const points: Point[] = [{ age: 0, views: 0 }];
     let run = 0;
@@ -225,12 +229,12 @@ export async function computeStockUniverse(db: ReturnType<typeof createDb>): Pro
       points.push({ age: p.age, views: run });
     }
     const horizonViews = interp(points, HORIZON_H);
-    if (horizonViews < MIN_HORIZON_VIEWS) continue;
+    if (horizonViews < (forced ? 1 : MIN_HORIZON_VIEWS)) continue;
     // A decision age is usable only if there's a real base to grow from and room
     // left to grow (so neither side of the bet is a foregone conclusion).
     const validAges = DECISION_AGES_H.filter((a) => {
       const dv = interp(points, a);
-      return dv >= MIN_DECISION_VIEWS && dv < horizonViews * 0.999;
+      return dv >= (forced ? 1 : MIN_DECISION_VIEWS) && dv < horizonViews * 0.999;
     });
     if (validAges.length === 0) continue;
     candidates.push({ videoId, points, horizonViews, validAges });
@@ -286,7 +290,8 @@ export async function computeStockUniverse(db: ReturnType<typeof createDb>): Pro
 // the game, just sampling an in-memory pool instead of re-hitting the DB.
 export function sampleStockRounds(universe: StockUniverse, limit: number = POOL): StockGameResponse {
   const rounds: StockRound[] = [];
-  for (const c of shuffle(universe.candidates)) {
+  // Forced channels keep a reserved slice of every deal; the rest is random.
+  for (const c of mixWithForced(universe.candidates, (x) => isForcedChannel(x.channelId), limit)) {
     if (rounds.length >= limit) break;
     const d = c.decisions[Math.floor(Math.random() * c.decisions.length)]!;
     rounds.push({

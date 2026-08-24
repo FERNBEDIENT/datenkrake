@@ -1,5 +1,6 @@
 import { sql, type createDb } from "@datenkrake/db";
 import { validateSponsor, SPONSORS, type SponsorInfo } from "./sponsors-config.js";
+import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // Every round shows exactly this many options (one correct + decoys).
 const OPTIONS_PER_ROUND = 4;
@@ -35,6 +36,7 @@ export async function computeSponsorQuiz(
   // For each video, extract all sponsors and use them to create quiz options.
   const rows = await db.execute<{
     video_id: string;
+    channel_id: string;
     video_title: string | null;
     thumbnail_path: string | null;
     channel_title: string | null;
@@ -43,6 +45,7 @@ export async function computeSponsorQuiz(
   }>(sql`
     SELECT
       a.video_id,
+      v.channel_id,
       (SELECT title FROM video_titles WHERE video_id = a.video_id AND is_canonical = true
        ORDER BY last_seen_at DESC LIMIT 1) AS video_title,
       (SELECT storage_path FROM thumbnails WHERE video_id = a.video_id
@@ -56,7 +59,10 @@ export async function computeSponsorQuiz(
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
     WHERE NULLIF(trim(s->>'sponsor'), '') IS NOT NULL
       AND COALESCE((s->>'isOwnProduct')::boolean, false) = false
-    ORDER BY random()
+      AND v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+    -- Forced channels first so they always reach the sample; mixWithForced
+    -- rebalances the final deal below.
+    ORDER BY (v.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC, random()
     LIMIT ${limit * 20}
   `);
 
@@ -66,6 +72,7 @@ export async function computeSponsorQuiz(
 
   // Group by video and construct quiz rounds
   type VideoSponsors = {
+    channelId: string;
     videoTitle: string | null;
     thumbnail: string | null;
     channelTitle: string | null;
@@ -77,6 +84,7 @@ export async function computeSponsorQuiz(
     let acc = byVideo.get(r.video_id);
     if (!acc) {
       acc = {
+        channelId: r.channel_id,
         videoTitle: r.video_title,
         thumbnail: r.thumbnail_path,
         channelTitle: r.channel_title,
@@ -111,7 +119,7 @@ export async function computeSponsorQuiz(
     return { rounds: [] };
   }
 
-  const rounds: SponsorQuizRound[] = [];
+  const rounds: Array<SponsorQuizRound & { channelId: string }> = [];
   for (const [videoId, data] of byVideo) {
     // Sort sponsors by position (appearance order in video). The correct answer
     // must be an *enabled* sponsor; if this video's sponsors are all switched off,
@@ -151,6 +159,7 @@ export async function computeSponsorQuiz(
 
     rounds.push({
       videoId,
+      channelId: data.channelId,
       videoTitle: data.videoTitle,
       thumbnail: data.thumbnail,
       channelTitle: data.channelTitle,
@@ -161,14 +170,10 @@ export async function computeSponsorQuiz(
     });
   }
 
-  // Shuffle and return up to `limit` rounds
-  const shuffle = <T>(xs: T[]): T[] => {
-    for (let i = xs.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [xs[i], xs[j]] = [xs[j]!, xs[i]!];
-    }
-    return xs;
+  // Forced channels keep a reserved slice of the deal; the rest is random.
+  return {
+    rounds: mixWithForced(rounds, (r) => isForcedChannel(r.channelId), limit).map(
+      ({ channelId: _c, ...r }) => r,
+    ),
   };
-
-  return { rounds: shuffle(rounds).slice(0, limit) };
 }

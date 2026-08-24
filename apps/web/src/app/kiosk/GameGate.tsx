@@ -1,17 +1,20 @@
 "use client";
 
-// Locks a single game behind a badge scan. Until the player scans, the game isn't
-// rendered at all — just a lock screen. A scan arms exactly one play-through; when
-// the game reports its result (via useGameComplete → GameCompleteProvider) the score
-// is recorded and a result + leaderboard screen takes over. Rescanning starts a
-// fresh run, so every round is gated and stored.
+// Locks a single game behind a badge scan. Until the player scans (or taps the
+// guest button), the game isn't rendered at all — just a lock screen. A scan arms
+// exactly one play-through. When the game reports its result (via useGameComplete →
+// GameCompleteProvider) the score is saved in the background while the game keeps
+// the screen — so the player still sees the final reveal / recap the game renders.
+// A "Ergebnis & Bestenliste" step (opened from the game's end screen or the saved
+// bar) then shows the run's standing and the leaderboard. Rescanning — possible as
+// soon as the result is saved — starts a fresh run, so every round is gated and
+// stored.
 
 import {
   useCallback,
   useEffect,
   useRef,
   useState,
-  type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from "react";
 import { GameCompleteProvider, type GameResult } from "./gameComplete";
@@ -30,6 +33,10 @@ function Glyph({ path }: { path: string }) {
   );
 }
 
+// The saved-state of the current run's score: in flight, failed (after a retry),
+// or the API's answer with the fresh standing.
+type SubmitState = "saving" | "failed" | SubmitResult;
+
 export function GameGate({
   game,
   label,
@@ -45,7 +52,11 @@ export function GameGate({
   const [runKey, setRunKey] = useState(0);
   const [runPlayer, setRunPlayer] = useState<Player | null>(null);
   const [result, setResult] = useState<GameResult | null>(null);
-  const [submitRes, setSubmitRes] = useState<SubmitResult | null>(null);
+  // True once the current run reported its result: the game keeps the screen (its
+  // reveal / final screen stays readable) while the score saves in the background,
+  // and the scanner is re-armed so the next scan starts a fresh run.
+  const [reported, setReported] = useState(false);
+  const [submitState, setSubmitState] = useState<SubmitState>("saving");
   const [board, setBoard] = useState<Leaderboard | null>(null);
   // This player's already-seen item ids for this game, as an array passed down to the
   // game so it deals only fresh rounds. Backed by the DB (fetched per run), so the
@@ -66,7 +77,8 @@ export function GameGate({
     const p = player;
     setRunPlayer(p);
     setResult(null);
-    setSubmitRes(null);
+    setReported(false);
+    setSubmitState("saving");
     setBoard(null);
     reportedRef.current = false;
     setPhase("loading");
@@ -88,19 +100,24 @@ export function GameGate({
     setPhase("playing");
   }, [player, game]);
 
+  // A fresh scan starts a run from the lock or result screen — and also straight
+  // out of a finished game (reported), so "scan again to play again" always works
+  // without hunting for a button first.
   useEffect(() => {
-    if (armedToken !== consumedRef.current && phase !== "playing" && phase !== "loading" && player) {
+    const idle = phase === "locked" || phase === "done" || (phase === "playing" && reported);
+    if (armedToken !== consumedRef.current && idle && player) {
       consumedRef.current = armedToken;
       void startRun();
     }
-  }, [armedToken, phase, player, startRun]);
+  }, [armedToken, phase, reported, player, startRun]);
 
-  // Pause the global scanner while a game is loading or on screen so a passer-by's
-  // scan can't interrupt the run.
+  // Pause the global scanner while a game is loading or mid-run, so a passer-by's
+  // scan can't interrupt. Once the run has reported, scanning is live again — the
+  // next badge starts the next round.
   useEffect(() => {
-    setBusy(phase === "playing" || phase === "loading");
+    setBusy(phase === "loading" || (phase === "playing" && !reported));
     return () => setBusy(false);
-  }, [phase, setBusy]);
+  }, [phase, reported, setBusy]);
 
   // Persist newly-played items to the DB (and locally, so a fast rescan still sees
   // them). Called by the game as each round is played.
@@ -119,46 +136,60 @@ export function GameGate({
     [game, runPlayer, player],
   );
 
-  // Hidden gesture: right-click the lock three times (within ~1.5s between clicks) to
-  // start a run as the shared guest account — scores count normally, just as "Gast".
-  const guestClicksRef = useRef<{ n: number; t: number }>({ n: 0, t: 0 });
-  const onLockContextMenu = useCallback(
-    (e: ReactMouseEvent) => {
-      e.preventDefault();
-      const t = performance.now();
-      const g = guestClicksRef.current;
-      g.n = t - g.t > 1500 ? 1 : g.n + 1;
-      g.t = t;
-      if (g.n >= 3) {
-        g.n = 0;
-        playAsGuest();
-      }
-    },
-    [playAsGuest],
-  );
-
   const handleComplete = useCallback(
     (r: GameResult) => {
       if (reportedRef.current) return;
       reportedRef.current = true;
       setResult(r);
-      setPhase("done");
+      setReported(true);
+      setSubmitState("saving");
+      const code = runPlayer?.code;
       void (async () => {
-        const s = await submitScore(game, r);
-        setSubmitRes(s);
-        const b = await fetchLeaderboard(game);
+        // Save under the run's own player, not whoever scanned since; retry once so
+        // a network blip doesn't swallow a finished round.
+        let s = await submitScore(game, r, code);
+        if (!s) {
+          await new Promise((res) => setTimeout(res, 2000));
+          s = await submitScore(game, r, code);
+        }
+        setSubmitState(s ?? "failed");
+        const b = await fetchLeaderboard(game, code);
         setBoard(b);
       })();
     },
-    [game, submitScore, fetchLeaderboard],
+    [game, runPlayer, submitScore, fetchLeaderboard],
   );
+
+  const showResults = useCallback(() => {
+    setPhase("done");
+  }, []);
 
   if (phase === "playing") {
     return (
       <GameCompleteProvider
-        value={{ report: handleComplete, playerCode: runPlayer?.code ?? null, seen, markSeen }}
+        value={{
+          report: handleComplete,
+          showResults,
+          playerCode: runPlayer?.code ?? null,
+          seen,
+          markSeen,
+        }}
       >
         <div key={runKey}>{children}</div>
+        {reported && (
+          <div className="k-gate-savedbar">
+            <span className="k-gate-savedbar-txt">
+              {submitState === "saving"
+                ? "Ergebnis wird gespeichert…"
+                : submitState === "failed"
+                  ? "Ergebnis konnte nicht gespeichert werden."
+                  : `Gespeichert als ${runPlayer?.name ?? "—"} · Platz ${submitState.rank} von ${submitState.entries}`}
+            </span>
+            <button type="button" className="k-gate-savedbar-btn" onClick={showResults}>
+              Ergebnis &amp; Bestenliste →
+            </button>
+          </div>
+        )}
       </GameCompleteProvider>
     );
   }
@@ -174,7 +205,13 @@ export function GameGate({
       </div>
 
       {done ? (
-        <DoneBody result={result} submitRes={submitRes} board={board} runPlayer={runPlayer} />
+        <DoneBody
+          result={result}
+          submitState={submitState}
+          board={board}
+          runPlayer={runPlayer}
+          onGuest={playAsGuest}
+        />
       ) : loading ? (
         <div className="k-gate-lock">
           <Glyph path={ICON_SCAN} />
@@ -185,7 +222,7 @@ export function GameGate({
           </div>
         </div>
       ) : (
-        <div className="k-gate-lock" onContextMenu={onLockContextMenu}>
+        <div className="k-gate-lock">
           <Glyph path={ICON_LOCK} />
           <div className="k-gate-title">Gesperrt</div>
           <p className="k-gate-sub">
@@ -196,6 +233,9 @@ export function GameGate({
             <span className="k-gate-dot" />
             Warte auf Scan…
           </div>
+          <button type="button" className="k-gate-guest" onClick={playAsGuest}>
+            Ohne Badge spielen — als Gast
+          </button>
         </div>
       )}
     </section>
@@ -207,38 +247,67 @@ function fmtScore(r: GameResult): string {
   return r.max != null ? `${r.score} / ${r.max}` : `${r.score}`;
 }
 
+const fmtTime = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" });
+
 function DoneBody({
   result,
-  submitRes,
+  submitState,
   board,
   runPlayer,
+  onGuest,
 }: {
   result: GameResult | null;
-  submitRes: SubmitResult | null;
+  submitState: SubmitState;
   board: Leaderboard | null;
   runPlayer: Player | null;
+  onGuest: () => void;
 }) {
+  const pct =
+    result && result.max != null && result.max > 0
+      ? Math.round((result.score / result.max) * 100)
+      : null;
+
+  // Top 10, with the run's player appended when their best sits below the cut, so
+  // everyone finds themselves on the board.
+  const top = board?.top.slice(0, 10) ?? [];
+  const meBelowTop =
+    board?.me && board.me.rank > 0 && runPlayer && !top.some((e) => e.code === runPlayer.code)
+      ? board.me
+      : null;
+
+  const history = board?.me?.history ?? [];
+
   return (
     <div className="k-gate-done">
       <div className="k-gate-result">
         <div className="k-gate-result-score">{result ? fmtScore(result) : "—"}</div>
+        {pct != null && <div className="k-gate-pct">{pct}% erreicht</div>}
         {runPlayer && (
           <div className="k-gate-saved">Gespeichert als {runPlayer.name}</div>
         )}
-        {submitRes ? (
-          <div className="k-gate-rank">
-            Platz {submitRes.rank} von {submitRes.entries}
+        {submitState === "saving" ? (
+          <div className="k-gate-rank k-gate-rank-pending">Ergebnis wird gespeichert…</div>
+        ) : submitState === "failed" ? (
+          <div className="k-gate-rank k-gate-rank-pending">
+            Konnte nicht gespeichert werden — die Runde zählt leider nicht.
           </div>
         ) : (
-          <div className="k-gate-rank k-gate-rank-pending">Ergebnis wird gespeichert…</div>
+          <div className="k-gate-rank">
+            Platz {submitState.rank} von {submitState.entries}
+          </div>
+        )}
+        {board?.me && board.me.plays > 1 && (
+          <div className="k-gate-saved">
+            {board.me.plays} Runden gespielt · Bestwert {bestLabel(board)}
+          </div>
         )}
       </div>
 
-      {board && board.top.length > 0 && (
+      {top.length > 0 && (
         <div className="k-gate-board">
           <div className="k-gate-board-h">Bestenliste</div>
           <ol className="k-gate-board-list">
-            {board.top.map((e, i) => (
+            {top.map((e, i) => (
               <li
                 key={e.code}
                 className={`k-gate-board-row${runPlayer && e.code === runPlayer.code ? " me" : ""}`}
@@ -246,6 +315,28 @@ function DoneBody({
                 <span className="k-gate-board-pos">{i + 1}</span>
                 <span className="k-gate-board-name">{e.name ?? "—"}</span>
                 <span className="k-gate-board-score">{e.label || e.score}</span>
+              </li>
+            ))}
+            {meBelowTop && (
+              <li className="k-gate-board-row me">
+                <span className="k-gate-board-pos">{meBelowTop.rank}</span>
+                <span className="k-gate-board-name">{meBelowTop.name ?? "—"}</span>
+                <span className="k-gate-board-score">{meBelowTop.best}</span>
+              </li>
+            )}
+          </ol>
+        </div>
+      )}
+
+      {history.length > 1 && (
+        <div className="k-gate-board k-gate-hist">
+          <div className="k-gate-board-h">Deine letzten Runden</div>
+          <ol className="k-gate-board-list">
+            {history.slice(0, 5).map((h, i) => (
+              <li key={`${h.playedAt}-${i}`} className="k-gate-board-row">
+                <span className="k-gate-board-pos">{fmtTime.format(new Date(h.playedAt))}</span>
+                <span className="k-gate-board-name">{h.label || h.score}</span>
+                <span className="k-gate-board-score" />
               </li>
             ))}
           </ol>
@@ -256,6 +347,18 @@ function DoneBody({
         <span className="k-gate-dot" />
         Erneut scannen, um nochmal zu spielen
       </div>
+      <button type="button" className="k-gate-guest" onClick={onGuest}>
+        {runPlayer?.code === "guest" ? "Nochmal als Gast spielen" : "Ohne Badge spielen — als Gast"}
+      </button>
     </div>
   );
+}
+
+// The board's best-run label for the player, falling back to the bare best score
+// when no run in the fetched history matches it (older runs beyond the window).
+function bestLabel(board: Leaderboard): string | number {
+  const me = board.me;
+  if (!me) return "";
+  const hit = me.history.find((h) => h.score === me.best && h.label);
+  return hit ? hit.label : me.best;
 }

@@ -34,6 +34,7 @@ import { computeStatusQuiz } from "./status-quiz.js";
 import { computeChannelQuiz } from "./channel-quiz.js";
 import { computeCommentQuiz } from "./comment-quiz.js";
 import { resolvePlayer, setPlayerName, submitScore, getLeaderboard, getSeen, addSeen, getBalance, setBalance } from "./kiosk-play.js";
+import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
 import { computePolitics } from "./politics.js";
 import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
@@ -1279,6 +1280,7 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
   const MIN_GAP_PCT = 5; // winner must lead the runner-up by ≥5 percentage points
   const rows = await db.execute<{
     video_id: string;
+    channel_id: string;
     variant_id: number;
     thumbnail_id: number;
     observation_n: number;
@@ -1292,15 +1294,22 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
     WITH eligible AS (
       SELECT vv.video_id
       FROM ${videoVariants} vv
+      JOIN ${videos} ev ON ev.id = vv.video_id
+      WHERE ev.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
       GROUP BY vv.video_id
       -- at least two *different thumbnails* so the choice is visual, not just textual
       HAVING count(DISTINCT vv.thumbnail_id) >= 2 AND count(*) <= 12
     ),
     picked AS (
-      SELECT video_id FROM eligible ORDER BY random() LIMIT ${limit * 4}
+      -- Forced channels first so they always reach the sample; mixWithForced
+      -- rebalances the final deal below.
+      SELECT e.video_id FROM eligible e
+      JOIN ${videos} pv ON pv.id = e.video_id
+      ORDER BY (pv.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC, random()
+      LIMIT ${limit * 4}
     )
     SELECT
-      vv.video_id, vv.id AS variant_id, vv.thumbnail_id, vv.observation_n, vv.custom_slot,
+      vv.video_id, v.channel_id, vv.id AS variant_id, vv.thumbnail_id, vv.observation_n, vv.custom_slot,
       vt.title AS title, th.storage_path,
       c.title AS channel_title, c.avatar_path AS channel_avatar, ct.title AS video_title
     FROM ${videoVariants} vv
@@ -1322,12 +1331,12 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
 
   // Group raw rows per video, collapsing to one representative variant per thumbnail
   // (the most-observed), so each option is a visually distinct image.
-  type Acc = { videoTitle: string | null; channelTitle: string | null; channelAvatar: string | null; byThumb: Map<number, GuessVariant> };
+  type Acc = { channelId: string; videoTitle: string | null; channelTitle: string | null; channelAvatar: string | null; byThumb: Map<number, GuessVariant> };
   const byVideo = new Map<string, Acc>();
   for (const r of rows) {
     let acc = byVideo.get(r.video_id);
     if (!acc) {
-      acc = { videoTitle: r.video_title, channelTitle: r.channel_title, channelAvatar: r.channel_avatar, byThumb: new Map() };
+      acc = { channelId: r.channel_id, videoTitle: r.video_title, channelTitle: r.channel_title, channelAvatar: r.channel_avatar, byThumb: new Map() };
       byVideo.set(r.video_id, acc);
     }
     const obs = Number(r.observation_n);
@@ -1351,19 +1360,24 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
     return xs;
   };
 
-  const rounds: GuessRound[] = [];
+  const rounds: Array<GuessRound & { channelId: string }> = [];
   for (const [videoId, acc] of byVideo) {
     // Show every distinct thumbnail the video tested, ordered most-seen first, then
-    // require the winner to lead the runner-up by ≥MIN_GAP_PCT points of total share.
+    // require the winner to lead the runner-up by ≥MIN_GAP_PCT points of total share
+    // (forced channels skip the margin gate — their tests are always dealt).
     const opts = [...acc.byThumb.values()].sort((a, b) => b.observationN - a.observationN);
     if (opts.length < 2) continue;
     const total = opts.reduce((s, v) => s + v.observationN, 0) || 1;
     const gapPct = ((opts[0]!.observationN - opts[1]!.observationN) / total) * 100;
-    if (gapPct < MIN_GAP_PCT) continue;
-    rounds.push({ videoId, videoTitle: acc.videoTitle, channelTitle: acc.channelTitle, channelAvatar: acc.channelAvatar, variants: shuffle(opts) });
+    if (gapPct < MIN_GAP_PCT && !isForcedChannel(acc.channelId)) continue;
+    rounds.push({ videoId, channelId: acc.channelId, videoTitle: acc.videoTitle, channelTitle: acc.channelTitle, channelAvatar: acc.channelAvatar, variants: shuffle(opts) });
   }
 
-  return { rounds: shuffle(rounds).slice(0, limit) };
+  return {
+    rounds: mixWithForced(rounds, (r) => isForcedChannel(r.channelId), limit).map(
+      ({ channelId: _c, ...r }) => r,
+    ),
+  };
 });
 
 // "Höher oder Tiefer" higher-lower chain: a random pool of videos the client

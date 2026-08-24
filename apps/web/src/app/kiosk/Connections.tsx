@@ -18,7 +18,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ConnGroup, ConnPuzzle, ConnRank } from "@/lib/api";
-import { useGameComplete, useGameSeen } from "./gameComplete";
+import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
 
 const MAX_MISTAKES = 4;
@@ -187,6 +187,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   // Report the puzzle's outcome to the gate once it's won or lost, so the score
   // (groups cracked) is stored under the scanned badge.
   const reportComplete = useGameComplete();
+  const showResults = useShowResults();
   const reportedRef = useRef(false);
   useEffect(() => {
     if (done && puzzle && !reportedRef.current) {
@@ -321,7 +322,13 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
               : "Vorbei — so hätten die vier Gruppen ausgesehen."}
           </div>
           <div className="k-quiz-actions">
-            <button type="button" className="k-quiz-btn" onClick={next}>Nochmal spielen</button>
+            {showResults ? (
+              <button type="button" className="k-quiz-btn" onClick={showResults}>
+                Ergebnis &amp; Bestenliste →
+              </button>
+            ) : (
+              <button type="button" className="k-quiz-btn" onClick={next}>Nochmal spielen</button>
+            )}
           </div>
         </div>
       )}

@@ -1,4 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
+import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Wessen Kanal?" — each round shows a single video thumbnail and four channels.
 // The player taps the channel that actually published the video. The correct
@@ -46,6 +47,7 @@ export async function computeChannelQuiz(
     FROM channels c
     JOIN videos v ON v.channel_id = c.id
     WHERE NULLIF(trim(c.title), '') IS NOT NULL
+      AND c.id <> ALL(${GAME_BLOCKED_CHANNELS})
   `);
 
   if (channelRows.length < OPTIONS_PER_ROUND) {
@@ -87,10 +89,15 @@ export async function computeChannelQuiz(
     FROM videos v
     JOIN channels c ON c.id = v.channel_id
     WHERE NULLIF(trim(c.title), '') IS NOT NULL
-      AND COALESCE(v.is_short, false) = false
+      AND v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
       AND EXISTS (SELECT 1 FROM thumbnails t WHERE t.video_id = v.id)
-      ${difficultFilter}
-    ORDER BY random()
+      -- Forced channels skip the quality gates (no-Shorts, difficult-mode face
+      -- filter); a stored thumbnail stays required — it IS the question.
+      AND (
+        v.channel_id = ANY(${GAME_FORCED_CHANNELS})
+        OR (COALESCE(v.is_short, false) = false ${difficultFilter})
+      )
+    ORDER BY (v.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC, random()
     LIMIT ${limit * 4}
   `);
 
@@ -98,10 +105,15 @@ export async function computeChannelQuiz(
     return { rounds: [] };
   }
 
-  const rounds: ChannelQuizRound[] = [];
-  for (const r of rows) {
-    if (!r.thumbnail_path) continue;
+  // Forced channels keep a reserved slice of the deal; the rest is random.
+  const picked = mixWithForced(
+    rows.filter((r) => r.thumbnail_path),
+    (r) => isForcedChannel(r.channel_id),
+    limit,
+  );
 
+  const rounds: ChannelQuizRound[] = [];
+  for (const r of picked) {
     const correct: ChannelQuizOption = {
       id: r.channel_id,
       title: r.channel_title,

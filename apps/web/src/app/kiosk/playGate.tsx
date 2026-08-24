@@ -4,9 +4,10 @@
 // wedge: it "types" the badge code as a fast burst of keystrokes ending in Enter.
 // This provider listens globally for that burst, resolves the code to a player (or
 // prompts once for a name on a new badge), and "arms" a single play-through. The
-// GameGate around each game stays locked until armed. After a run the score is
-// recorded under the badge; to play again the player rescans — every round needs a
-// fresh scan, which is what lets scores be stored and shown afterwards.
+// GameGate around each game stays locked until armed; players without a badge use
+// the visible guest button instead. After a run the score is recorded under the
+// badge; to play again the player rescans — every round needs a fresh scan, which
+// is what lets scores be stored and shown afterwards.
 
 import {
   createContext,
@@ -61,11 +62,14 @@ type PlayCtx = {
   // (e.g. a passer-by) doesn't pop the name dialog or restart the run.
   setBusy: (busy: boolean) => void;
   // Arm a run as the shared guest account (its own player row, code "guest"): scores
-  // and seen-history count normally, just under "Gast". The hidden gesture for it
-  // lives on the lock screen (right-click ×3).
+  // and seen-history count normally, just under "Gast". Started from the visible
+  // guest button on the lock and result screens.
   playAsGuest: () => void;
-  submitScore: (game: string, r: GameResult) => Promise<SubmitResult | null>;
-  fetchLeaderboard: (game: string) => Promise<Leaderboard | null>;
+  // `code` pins the score to the run's player; without it the current player is
+  // used. Passing it explicitly makes a late submit (POST after the next scan
+  // already switched players) land on the account that actually played the run.
+  submitScore: (game: string, r: GameResult, code?: string) => Promise<SubmitResult | null>;
+  fetchLeaderboard: (game: string, code?: string) => Promise<Leaderboard | null>;
 };
 
 // The shared guest account. A real player row so its scores and seen-history behave
@@ -208,14 +212,15 @@ export function PlayGateProvider({ children }: { children: ReactNode }) {
   }
 
   const submitScore = useCallback(
-    async (game: string, r: GameResult): Promise<SubmitResult | null> => {
-      if (!player) return null;
+    async (game: string, r: GameResult, code?: string): Promise<SubmitResult | null> => {
+      const c = code ?? player?.code;
+      if (!c) return null;
       try {
         const res = await fetch("/kiosk/data/play/score", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            code: player.code,
+            code: c,
             game,
             score: r.score,
             max: r.max,
@@ -232,10 +237,11 @@ export function PlayGateProvider({ children }: { children: ReactNode }) {
   );
 
   const fetchLeaderboard = useCallback(
-    async (game: string): Promise<Leaderboard | null> => {
+    async (game: string, code?: string): Promise<Leaderboard | null> => {
       try {
         const qs = new URLSearchParams({ game });
-        if (player) qs.set("code", player.code);
+        const c = code ?? player?.code;
+        if (c) qs.set("code", c);
         const res = await fetch(`/kiosk/data/play/leaderboard?${qs.toString()}`, {
           cache: "no-store",
         });

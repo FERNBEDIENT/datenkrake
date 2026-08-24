@@ -19,7 +19,7 @@ import type { StatusKey, StatusQuizRound } from "@/lib/api";
 import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { useGameComplete, useGameSeen } from "./gameComplete";
+import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
 const ROUND_LEN = 8; // rounds per play-through
 const ROUND_SECONDS = 16; // a five-way call with a product to read needs a beat
@@ -176,6 +176,7 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
 
   // Report the points tally to the gate once the final screen appears.
   const reportComplete = useGameComplete();
+  const showResults = useShowResults();
   const reportedRef = useRef(false);
   useEffect(() => {
     if (done && !reportedRef.current) {
@@ -264,12 +265,20 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
           </div>
           <div className="k-quiz-final-pct">{pct}% Treffsicherheit</div>
           <p className="k-quiz-final-msg">{verdict}</p>
-          <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
-            Nochmal spielen →
-          </button>
-          <p className="k-card-note k-quiz-final-note">
-            Die nächste Runde zeigt frische Produkte. Lade die Ansicht neu für eine ganz neue Auswahl.
-          </p>
+          {showResults ? (
+            <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
+              Ergebnis &amp; Bestenliste →
+            </button>
+          ) : (
+            <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
+              Nochmal spielen →
+            </button>
+          )}
+          {!showResults && (
+            <p className="k-card-note k-quiz-final-note">
+              Die nächste Runde zeigt frische Produkte. Lade die Ansicht neu für eine ganz neue Auswahl.
+            </p>
+          )}
         </div>
       </section>
     );

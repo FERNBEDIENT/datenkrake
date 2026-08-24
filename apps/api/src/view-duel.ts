@@ -1,4 +1,5 @@
 import { createDb, sql } from "@datenkrake/db";
+import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Höher oder Tiefer" (classic higher-lower chain): the API deals a random pool
 // of videos drawn across the whole scene; the client chains them — the current
@@ -7,7 +8,8 @@ import { createDb, sql } from "@datenkrake/db";
 // (≤3 years) with a real audience (>5k views) qualify, so ancient outliers and
 // barely-seen uploads don't decide rounds. Shorts and livestreams are excluded
 // so the visuals stay comparable (vertical shorts thumbnails and stream archives
-// follow very different view dynamics).
+// follow very different view dynamics). Hand-tuned exceptions live in
+// game-channels.ts: blocked channels are never dealt, forced channels always are.
 export type DuelVideo = {
   videoId: string;
   channelId: string;
@@ -45,14 +47,24 @@ export async function computeViewDuel(db: ReturnType<typeof createDb>, limit: nu
         ORDER BY observed_at DESC LIMIT 1
       ) vs ON true
       WHERE v.published_at IS NOT NULL
-        AND v.published_at >= now() - ${MAX_AGE}
-        AND COALESCE(v.is_short, false) = false
-        AND v.was_livestream = false
-        AND vs.views >= ${MIN_VIEWS}
+        AND v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+        -- Forced channels skip the quality gates; the data requirements (views,
+        -- title, thumbnail) still apply below.
+        AND (
+          v.channel_id = ANY(${GAME_FORCED_CHANNELS})
+          OR (
+            v.published_at >= now() - ${MAX_AGE}
+            AND COALESCE(v.is_short, false) = false
+            AND v.was_livestream = false
+            AND vs.views >= ${MIN_VIEWS}
+          )
+        )
       -- Weighted random sampling (Efraimidis–Spirakis): a video's chance of being
       -- drawn scales with ln(views), so popular videos show up a bit more often
-      -- without crowding out the long tail.
-      ORDER BY power(random(), 1.0 / ln(greatest(vs.views, exp(1.0)))) DESC
+      -- without crowding out the long tail. Forced channels come first so they
+      -- always reach the sample; mixWithForced rebalances the final deal.
+      ORDER BY (v.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC,
+        power(random(), 1.0 / ln(greatest(vs.views, exp(1.0)))) DESC
       LIMIT ${limit * 4}
     )
     SELECT
@@ -72,15 +84,15 @@ export async function computeViewDuel(db: ReturnType<typeof createDb>, limit: nu
     ) th ON true
   `);
 
-  const videos: DuelVideo[] = [];
+  const pool: DuelVideo[] = [];
   const seen = new Set<string>();
   for (const r of rows) {
     const views = Number(r.views);
-    if (!Number.isFinite(views) || views < MIN_VIEWS) continue;
+    if (!Number.isFinite(views) || (views < MIN_VIEWS && !isForcedChannel(r.channel_id))) continue;
     if (!r.title || !r.storage_path) continue;
     if (seen.has(r.id)) continue;
     seen.add(r.id);
-    videos.push({
+    pool.push({
       videoId: r.id,
       channelId: r.channel_id,
       channelTitle: r.channel_title,
@@ -89,8 +101,9 @@ export async function computeViewDuel(db: ReturnType<typeof createDb>, limit: nu
       views,
       publishedAt: r.published_at,
     });
-    if (videos.length >= limit) break;
   }
 
-  return { videos };
+  // The deal: forced channels keep their reserved slice, everything else fills up
+  // from the (already randomly ordered) pool.
+  return { videos: mixWithForced(pool, (v) => isForcedChannel(v.channelId), limit) };
 }

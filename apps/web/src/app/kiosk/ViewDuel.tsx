@@ -15,7 +15,7 @@ import type { DuelVideo } from "@/lib/api";
 import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
-import { useGameComplete, useGameSeen } from "./gameComplete";
+import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 
 const TURN_SECONDS = 10;
 
@@ -237,6 +237,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   // The run ends when a guess misses (or the deck is exhausted). Report the streak
   // reached to the gate once, so it's stored under the scanned badge.
   const reportComplete = useGameComplete();
+  const showResults = useShowResults();
   const reportedRef = useRef(false);
   useEffect(() => {
     if ((lost || exhausted) && !reportedRef.current) {
@@ -334,9 +335,15 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
           </p>
           <div className="k-quiz-actions" style={{ justifyContent: "center", marginTop: 4 }}>
             <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>
-            <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
-              Nochmal spielen →
-            </button>
+            {showResults ? (
+              <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
+                Ergebnis &amp; Bestenliste →
+              </button>
+            ) : (
+              <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={restart}>
+                Nochmal spielen →
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -422,7 +429,13 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
           <div className="k-quiz-actions">
             <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>
             {lost || exhausted ? (
-              <button type="button" className="k-quiz-btn" onClick={restart}>Nochmal spielen</button>
+              showResults ? (
+                <button type="button" className="k-quiz-btn" onClick={showResults}>
+                  Ergebnis &amp; Bestenliste →
+                </button>
+              ) : (
+                <button type="button" className="k-quiz-btn" onClick={restart}>Nochmal spielen</button>
+              )
             ) : (
               <button type="button" className="k-quiz-btn" onClick={advance}>Weiter →</button>
             )}
