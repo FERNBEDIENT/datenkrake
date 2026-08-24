@@ -1,5 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
-import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // -----------------------------------------------------------------------------
 // "Video-Börse" (Aktien-Modus) — read a video's launch curve like a stock chart.
@@ -121,11 +121,11 @@ export async function computeStockUniverse(db: ReturnType<typeof createDb>): Pro
       SELECT v.id, v.channel_id, v.published_at
       FROM videos v
       WHERE v.published_at IS NOT NULL
-        AND v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+        AND v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
         -- Forced channels skip the quality gates; catching the launch (below) and
         -- the tracked horizon stay required — without them there is no curve.
         AND (
-          v.channel_id = ANY(${GAME_FORCED_CHANNELS})
+          v.channel_id = ANY(${FORCED_CHANNELS_SQL})
           OR (
             v.published_at >= now() - ${MAX_AGE}
             AND COALESCE(v.is_short, false) = false

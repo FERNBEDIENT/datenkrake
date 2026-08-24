@@ -1,6 +1,6 @@
 import { sql, type createDb } from "@datenkrake/db";
 import { validateSponsor, SPONSORS, type SponsorInfo } from "./sponsors-config.js";
-import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // Every round shows exactly this many options (one correct + decoys).
 const OPTIONS_PER_ROUND = 4;
@@ -59,10 +59,10 @@ export async function computeSponsorQuiz(
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
     WHERE NULLIF(trim(s->>'sponsor'), '') IS NOT NULL
       AND COALESCE((s->>'isOwnProduct')::boolean, false) = false
-      AND v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+      AND v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
     -- Forced channels first so they always reach the sample; mixWithForced
     -- rebalances the final deal below.
-    ORDER BY (v.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC, random()
+    ORDER BY (v.channel_id = ANY(${FORCED_CHANNELS_SQL})) DESC, random()
     LIMIT ${limit * 20}
   `);
 

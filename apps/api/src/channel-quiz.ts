@@ -1,5 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
-import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Wessen Kanal?" — each round shows a single video thumbnail and four channels.
 // The player taps the channel that actually published the video. The correct
@@ -47,7 +47,7 @@ export async function computeChannelQuiz(
     FROM channels c
     JOIN videos v ON v.channel_id = c.id
     WHERE NULLIF(trim(c.title), '') IS NOT NULL
-      AND c.id <> ALL(${GAME_BLOCKED_CHANNELS})
+      AND c.id <> ALL(${BLOCKED_CHANNELS_SQL})
   `);
 
   if (channelRows.length < OPTIONS_PER_ROUND) {
@@ -89,15 +89,15 @@ export async function computeChannelQuiz(
     FROM videos v
     JOIN channels c ON c.id = v.channel_id
     WHERE NULLIF(trim(c.title), '') IS NOT NULL
-      AND v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+      AND v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
       AND EXISTS (SELECT 1 FROM thumbnails t WHERE t.video_id = v.id)
       -- Forced channels skip the quality gates (no-Shorts, difficult-mode face
       -- filter); a stored thumbnail stays required — it IS the question.
       AND (
-        v.channel_id = ANY(${GAME_FORCED_CHANNELS})
+        v.channel_id = ANY(${FORCED_CHANNELS_SQL})
         OR (COALESCE(v.is_short, false) = false ${difficultFilter})
       )
-    ORDER BY (v.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC, random()
+    ORDER BY (v.channel_id = ANY(${FORCED_CHANNELS_SQL})) DESC, random()
     LIMIT ${limit * 4}
   `);
 

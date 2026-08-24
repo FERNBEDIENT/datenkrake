@@ -1,3 +1,5 @@
+import { sql } from "@datenkrake/db";
+
 // Hand-tuned channel rules for the kiosk games (see the per-game compute modules
 // for where they hook in):
 //
@@ -11,6 +13,17 @@
 //   variants, a captured launch curve, enough comments, a detected sponsor, …).
 export const GAME_BLOCKED_CHANNELS: string[] = ["UC-5KmnMSdcO0w1ignxi4Ofw"];
 export const GAME_FORCED_CHANNELS: string[] = ["UCXHn09U_ix_Lk4URSoAiDig"];
+
+// The lists as SQL ARRAY[...] literals for `= ANY(...)` / `<> ALL(...)`. Inlined
+// via sql.raw because the driver binds a JS array parameter as a plain string
+// ("malformed array literal"); the ids are code constants, single-quoted and
+// escaped, so raw interpolation is safe.
+function pgTextArray(xs: string[]) {
+  if (xs.length === 0) return sql.raw(`ARRAY[]::text[]`);
+  return sql.raw(`ARRAY[${xs.map((x) => `'${x.replace(/'/g, "''")}'`).join(",")}]::text[]`);
+}
+export const BLOCKED_CHANNELS_SQL = pgTextArray(GAME_BLOCKED_CHANNELS);
+export const FORCED_CHANNELS_SQL = pgTextArray(GAME_FORCED_CHANNELS);
 
 export function isForcedChannel(id: string | null | undefined): boolean {
   return id != null && GAME_FORCED_CHANNELS.includes(id);

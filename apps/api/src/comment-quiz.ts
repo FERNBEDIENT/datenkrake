@@ -1,5 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
-import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Top-Kommentar" — each round shows a video thumbnail and four real top-level
 // comments from that video. The player taps the one they think collected the most
@@ -90,10 +90,10 @@ export async function computeCommentQuiz(
     WITH cand AS (
       SELECT v.id AS video_id, v.channel_id
       FROM videos v
-      WHERE v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+      WHERE v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
         -- Forced channels skip the no-Shorts gate; enough comments to fill a round
         -- stays required — they ARE the options.
-        AND (v.channel_id = ANY(${GAME_FORCED_CHANNELS}) OR COALESCE(v.is_short, false) = false)
+        AND (v.channel_id = ANY(${FORCED_CHANNELS_SQL}) OR COALESCE(v.is_short, false) = false)
         AND (
           SELECT count(*) FROM comments c
           WHERE c.video_id = v.id
@@ -101,7 +101,7 @@ export async function computeCommentQuiz(
             AND c.like_count IS NOT NULL
             AND NULLIF(btrim(c.text), '') IS NOT NULL
         ) >= ${OPTIONS_PER_ROUND}
-      ORDER BY (v.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC, random()
+      ORDER BY (v.channel_id = ANY(${FORCED_CHANNELS_SQL})) DESC, random()
       LIMIT ${limit * 5}
     )
     SELECT

@@ -34,7 +34,7 @@ import { computeStatusQuiz } from "./status-quiz.js";
 import { computeChannelQuiz } from "./channel-quiz.js";
 import { computeCommentQuiz } from "./comment-quiz.js";
 import { resolvePlayer, setPlayerName, submitScore, getLeaderboard, getSeen, addSeen, getBalance, setBalance } from "./kiosk-play.js";
-import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 import { computePolitics } from "./politics.js";
 import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
@@ -1295,7 +1295,7 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
       SELECT vv.video_id
       FROM ${videoVariants} vv
       JOIN ${videos} ev ON ev.id = vv.video_id
-      WHERE ev.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+      WHERE ev.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
       GROUP BY vv.video_id
       -- at least two *different thumbnails* so the choice is visual, not just textual
       HAVING count(DISTINCT vv.thumbnail_id) >= 2 AND count(*) <= 12
@@ -1305,7 +1305,7 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
       -- rebalances the final deal below.
       SELECT e.video_id FROM eligible e
       JOIN ${videos} pv ON pv.id = e.video_id
-      ORDER BY (pv.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC, random()
+      ORDER BY (pv.channel_id = ANY(${FORCED_CHANNELS_SQL})) DESC, random()
       LIMIT ${limit * 4}
     )
     SELECT

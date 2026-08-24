@@ -1,5 +1,5 @@
 import { createDb, sql } from "@datenkrake/db";
-import { GAME_BLOCKED_CHANNELS, GAME_FORCED_CHANNELS, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Höher oder Tiefer" (classic higher-lower chain): the API deals a random pool
 // of videos drawn across the whole scene; the client chains them — the current
@@ -47,11 +47,11 @@ export async function computeViewDuel(db: ReturnType<typeof createDb>, limit: nu
         ORDER BY observed_at DESC LIMIT 1
       ) vs ON true
       WHERE v.published_at IS NOT NULL
-        AND v.channel_id <> ALL(${GAME_BLOCKED_CHANNELS})
+        AND v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
         -- Forced channels skip the quality gates; the data requirements (views,
         -- title, thumbnail) still apply below.
         AND (
-          v.channel_id = ANY(${GAME_FORCED_CHANNELS})
+          v.channel_id = ANY(${FORCED_CHANNELS_SQL})
           OR (
             v.published_at >= now() - ${MAX_AGE}
             AND COALESCE(v.is_short, false) = false
@@ -63,7 +63,7 @@ export async function computeViewDuel(db: ReturnType<typeof createDb>, limit: nu
       -- drawn scales with ln(views), so popular videos show up a bit more often
       -- without crowding out the long tail. Forced channels come first so they
       -- always reach the sample; mixWithForced rebalances the final deal.
-      ORDER BY (v.channel_id = ANY(${GAME_FORCED_CHANNELS})) DESC,
+      ORDER BY (v.channel_id = ANY(${FORCED_CHANNELS_SQL})) DESC,
         power(random(), 1.0 / ln(greatest(vs.views, exp(1.0)))) DESC
       LIMIT ${limit * 4}
     )
