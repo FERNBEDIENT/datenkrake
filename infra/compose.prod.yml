@@ -171,6 +171,12 @@ services:
       OAUTH2_PROXY_COOKIE_DOMAINS: datenkrake.gastspiel.rath.li
       OAUTH2_PROXY_WHITELIST_DOMAINS: datenkrake.gastspiel.rath.li,kiosk.datenkrake.gastspiel.rath.li
       OAUTH2_PROXY_UPSTREAMS: static://202
+      # The kiosk TV (kiosk-electron/) logs in on a phone via the OAuth device flow
+      # (QR code) using the public Keycloak client `datenkrake-kiosk` and then sends
+      # its ID token as `Authorization: Bearer …` instead of a cookie. Accept such
+      # JWTs, and accept that client id as audience.
+      OAUTH2_PROXY_SKIP_JWT_BEARER_TOKENS: "true"
+      OAUTH2_PROXY_OIDC_EXTRA_AUDIENCES: datenkrake-kiosk
       # Server-side sessions in Redis: the Keycloak tokens are too big for a 4kb
       # cookie, so keep only a small ticket in the cookie and the rest in Redis.
       OAUTH2_PROXY_SESSION_STORE_TYPE: redis

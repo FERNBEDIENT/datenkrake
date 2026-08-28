@@ -1,0 +1,36 @@
+# systemd *user* unit: ~/.config/systemd/user/datenkrake-kiosk.service
+#
+#   systemctl --user enable --now datenkrake-kiosk
+#   journalctl --user -u datenkrake-kiosk -f
+#
+# Needs a running graphical session for the same user (autologin on Ubuntu
+# → Settings → Users → Automatic Login) and `loginctl enable-linger <user>`
+# is NOT required as long as the session starts on boot.
+# Alternative without systemd: linux/datenkrake-kiosk.desktop in ~/.config/autostart/.
+
+[Unit]
+Description=Datenkrake Kiosk (fullscreen dashboard)
+After=graphical-session.target network-online.target
+Wants=network-online.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+# Installed by linux/install.sh; adjust if you use the AppImage instead.
+ExecStart=/usr/bin/datenkrake-kiosk --no-sandbox
+# Overrides (see kiosk.config.js for all keys); ~/.config/datenkrake-kiosk/config.json also works.
+#Environment=KIOSK_URL=https://kiosk.datenkrake.gastspiel.rath.li/kiosk
+#Environment=KIOSK_HIDE_CURSOR=1
+#Environment=KIOSK_UNLOCK_PIN=1234
+Restart=always
+RestartSec=3
+# Electron talks to the display of the graphical session.
+Environment=DISPLAY=:0
+# Wayland sessions: uncomment (and drop DISPLAY) if you run the kiosk on Wayland.
+#Environment=WAYLAND_DISPLAY=wayland-0
+#Environment=ELECTRON_OZONE_PLATFORM_HINT=auto
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=graphical-session.target

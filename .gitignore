@@ -53,3 +53,6 @@ backups/
 # --- Claude Code (keep shared settings.json, ignore local + secrets) ---
 .claude/settings.local.json
 .claude/*.local.json
+
+# --- kiosk-electron: build/ holds the app icon, not build output ---
+!kiosk-electron/build/

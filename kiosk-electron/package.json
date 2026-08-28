@@ -1,0 +1,75 @@
+{
+  "name": "datenkrake-kiosk",
+  "version": "1.0.0",
+  "description": "Fullscreen, unclosable Electron kiosk shell for the Datenkrake touch-TV dashboard",
+  "private": true,
+  "main": "main.js",
+  "author": {
+    "name": "Linus Rath",
+    "email": "139418639+rathlinus@users.noreply.github.com"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "start:windowed": "cross-env KIOSK_START_WINDOWED=1 electron .",
+    "dist": "electron-builder --linux",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "dist:wsl": "wsl.exe -d Ubuntu -e bash scripts/build-linux-wsl.sh",
+    "smoke": "node scripts/smoke.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "li.rath.datenkrake.kiosk",
+    "productName": "Datenkrake Kiosk",
+    "executableName": "datenkrake-kiosk",
+    "artifactName": "datenkrake-kiosk-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "auth.js",
+      "kiosk.config.js",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "desktop": {
+        "Name": "Datenkrake Kiosk",
+        "Comment": "Fullscreen kiosk for the Datenkrake dashboard",
+        "StartupWMClass": "datenkrake-kiosk"
+      }
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "maintainer": "Linus Rath <139418639+rathlinus@users.noreply.github.com>"
+    }
+  },
+  "homepage": "https://kiosk.datenkrake.gastspiel.rath.li"
+}
