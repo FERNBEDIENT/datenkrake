@@ -1,0 +1,5 @@
+# Shell scripts and Linux unit files must stay LF even on Windows checkouts
+*.sh text eol=lf
+*.service text eol=lf
+*.desktop text eol=lf
+kiosk-electron/linux/kiosk text eol=lf
