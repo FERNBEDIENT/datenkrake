@@ -22,8 +22,8 @@ ConditionEnvironment=|WAYLAND_DISPLAY
 
 [Service]
 Type=simple
-# Installed by linux/install.sh; adjust if you use the AppImage instead.
-ExecStart=/usr/bin/datenkrake-kiosk --no-sandbox
+# /usr/local/bin/kiosk is installed by linux/install.sh (set KIOSK_BIN=… for the AppImage).
+ExecStart=/usr/local/bin/kiosk
 # Overrides (see kiosk.config.js for all keys); ~/.config/datenkrake-kiosk/config.json also works.
 #Environment=KIOSK_URL=https://kiosk.datenkrake.gastspiel.rath.li/kiosk
 #Environment=KIOSK_HIDE_CURSOR=1

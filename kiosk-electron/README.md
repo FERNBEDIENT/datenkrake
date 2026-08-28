@@ -107,7 +107,7 @@ npm run dist:wsl         # from Windows: builds inside the "Ubuntu" WSL distro
 npm run dist             # on a Linux host / inside WSL
 ```
 
-Output: `dist/datenkrake-kiosk-1.0.2.deb` and `dist/datenkrake-kiosk-1.0.2.AppImage`.
+Output: `dist/datenkrake-kiosk-1.0.3.deb` and `dist/datenkrake-kiosk-1.0.3.AppImage`.
 
 `dist:wsl` runs [scripts/build-linux-wsl.sh](scripts/build-linux-wsl.sh): it
 installs Node 22 into WSL if missing, rsyncs the sources to
@@ -119,7 +119,7 @@ Building Linux targets directly on Windows does not work (app-builder crashes).
 ## Install on the TV box (Ubuntu 22.04/24.04)
 
 ```sh
-sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.2.deb kiosk
+sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.3.deb kiosk
 ```
 
 That installs the .deb, drops the autostart entry
@@ -143,7 +143,7 @@ graphical session via `loginctl`, fills in `DISPLAY` / `XAUTHORITY` /
 `DBUS_SESSION_BUS_ADDRESS` when they're missing, re-execs as the session user
 if you started it as root, and runs the binary with `--no-sandbox`. Stop it
 with the unlock combo + close, Ctrl+Alt+Shift+Q, or `pkill datenkrake-kiosk`.
-If you want to skip `install.sh` entirely: `apt install ./datenkrake-kiosk-1.0.2.deb`
+If you want to skip `install.sh` entirely: `apt install ./datenkrake-kiosk-1.0.3.deb`
 and `datenkrake-kiosk --no-sandbox` from inside the desktop session works too.
 
 Prefer systemd over autostart? Use `linux/datenkrake-kiosk.service` as a
@@ -167,23 +167,24 @@ Notes:
 
 ## Troubleshooting
 
-**`Authorization required, but no authorization protocol specified`, `Could not open the default X display`, `Exiting GPU process`, `Failed to connect to the bus: Could not parse server address`**
-— the shell was started outside the desktop session: via `sudo`, from an ssh
-shell with `DISPLAY=:0`, or from a systemd unit that hardcoded `DISPLAY`
-without `XAUTHORITY`. The window may still appear (the browser process
-sometimes gets through) but the GPU process dies and everything renders
-through the slow X11 software path. Fixes, in order of preference:
+**`Authorization required, but no authorization protocol specified`, white window, `Failed to connect to the bus: Could not parse server address`, `Exiting GPU process`**
+— reproduced 1:1 in a GNOME 50 Wayland session (Ubuntu 26.04): this is the raw
+binary started with `DISPLAY=:0` but without the X auth cookie, i.e. from
+outside the desktop session (ssh, `sudo`, a unit that hardcodes `DISPLAY`).
+On Ubuntu's default Wayland session `:0` is XWayland and its cookie is
+`/run/user/<uid>/.mutter-Xwaylandauth.*`; on an Xorg session it's
+`/run/user/<uid>/gdm/Xauthority`. The browser process connects to the display
+before any JavaScript runs, so the app can't repair this itself — the launcher
+has to. Fix: **start it through `kiosk`** (`/usr/local/bin/kiosk`, from
+`install.sh`). It finds the cookie / Wayland socket, sets the ozone platform
+explicitly (Chromium's `auto` only picks Wayland when `XDG_SESSION_TYPE=wayland`)
+and re-execs as the session user when run as root. Verified: `kiosk` from a
+clean env, `sudo kiosk`, autostart. `KIOSK_FORCE_WAYLAND=1 kiosk` uses native
+Wayland instead of XWayland (works, but Electron's kiosk handling is less solid there).
 
-1. Start it *as the logged-in desktop user, from inside that session* — the
-   autostart `.desktop` entry or the user systemd unit (which inherits the
-   session env from GNOME). Never `sudo datenkrake-kiosk`.
-2. From an ssh shell for a quick test:
-   `DISPLAY=:0 XAUTHORITY=/run/user/$(id -u)/gdm/Xauthority DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus datenkrake-kiosk --no-sandbox`
-   (Xorg session; on Wayland use `WAYLAND_DISPLAY=wayland-0` instead of the two X vars).
-3. Since 1.0.2 the shell repairs these itself on Linux when the files exist
-   (`/run/user/<uid>/gdm/Xauthority`, `~/.Xauthority`, `/run/user/<uid>/bus`),
-   so a plain `DISPLAY=:0 datenkrake-kiosk` from ssh works as long as it runs
-   as the session user.
+If even `kiosk` fails with "no X auth cookie and no Wayland socket found", no
+desktop session is running for that user — the box is sitting at the GDM login
+screen. Log the kiosk user in / enable automatic login.
 
 **Blank/black window, `GLDisplayEGL::Initialize failed` even inside the session**
 — no usable GL driver (VM, ancient GPU): set `KIOSK_DISABLE_GPU=1`.

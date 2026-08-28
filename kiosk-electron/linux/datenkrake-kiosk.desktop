@@ -4,7 +4,8 @@ Name=Datenkrake Kiosk
 Comment=Fullscreen kiosk for the Datenkrake dashboard
 # Autostart entry: copy to ~/.config/autostart/ (install.sh does this).
 # The AppImage / deb both install the binary as datenkrake-kiosk.
-Exec=/usr/bin/datenkrake-kiosk --no-sandbox
+# /usr/local/bin/kiosk (from install.sh) picks the display path and adds --no-sandbox.
+Exec=/usr/local/bin/kiosk
 Terminal=false
 X-GNOME-Autostart-enabled=true
 X-GNOME-Autostart-Delay=3

@@ -38,20 +38,36 @@ fi
 uid=$(id -u)
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$uid}"
 
-# Native Wayland needs no cookie; prefer it whenever the session socket exists
-# (Ubuntu's default GNOME session is Wayland, and DISPLAY=:0 there is XWayland).
-if [[ -z "${WAYLAND_DISPLAY:-}" && -S "$XDG_RUNTIME_DIR/wayland-0" ]]; then
-  export WAYLAND_DISPLAY=wayland-0
-fi
-if [[ -z "${WAYLAND_DISPLAY:-}" && -z "${DISPLAY:-}" ]]; then
-  export DISPLAY=:0
-fi
-if [[ -n "${DISPLAY:-}" && ! -r "${XAUTHORITY:-/nonexistent}" ]]; then
+# Display selection. Electron's kiosk/fullscreen handling is most solid on X11,
+# so prefer X (Xorg session, or XWayland inside a GNOME Wayland session) whenever
+# we can find its auth cookie; fall back to native Wayland (needs no cookie).
+find_xauth() {
+  [[ -r "${XAUTHORITY:-/nonexistent}" ]] && { echo "$XAUTHORITY"; return; }
   for f in "$XDG_RUNTIME_DIR/gdm/Xauthority" "$XDG_RUNTIME_DIR"/.mutter-Xwaylandauth.* "$HOME/.Xauthority"; do
-    if [[ -r "$f" ]]; then export XAUTHORITY="$f"; break; fi
+    [[ -r "$f" ]] && { echo "$f"; return; }
   done
+}
+find_wayland() {
+  [[ -n "${WAYLAND_DISPLAY:-}" ]] && { echo "$WAYLAND_DISPLAY"; return; }
+  for s in "$XDG_RUNTIME_DIR"/wayland-[0-9]*; do
+    [[ -S "$s" ]] && { basename "$s"; return; }
+  done
+}
+xauth=$(find_xauth || true)
+wl=$(find_wayland || true)
+if [[ "${KIOSK_FORCE_WAYLAND:-0}" != 1 && -n "$xauth" ]]; then
+  export DISPLAY="${DISPLAY:-:0}" XAUTHORITY="$xauth"
+  unset WAYLAND_DISPLAY
+  export ELECTRON_OZONE_PLATFORM_HINT="${ELECTRON_OZONE_PLATFORM_HINT:-x11}" XDG_SESSION_TYPE=x11
+elif [[ -n "$wl" ]]; then
+  export WAYLAND_DISPLAY="$wl"
+  export ELECTRON_OZONE_PLATFORM_HINT="${ELECTRON_OZONE_PLATFORM_HINT:-wayland}" XDG_SESSION_TYPE=wayland
+else
+  # No cookie, no Wayland socket: try X anyway (xhost may allow it) and say why it might fail.
+  export DISPLAY="${DISPLAY:-:0}"
+  export ELECTRON_OZONE_PLATFORM_HINT="${ELECTRON_OZONE_PLATFORM_HINT:-x11}" XDG_SESSION_TYPE=x11
+  echo "kiosk: no X auth cookie and no Wayland socket found in $XDG_RUNTIME_DIR — is the desktop session for $(id -un) running?" >&2
 fi
-export ELECTRON_OZONE_PLATFORM_HINT="${ELECTRON_OZONE_PLATFORM_HINT:-auto}"
 if [[ -S "$XDG_RUNTIME_DIR/bus" ]]; then
   export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
 fi

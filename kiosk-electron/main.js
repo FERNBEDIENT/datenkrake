@@ -42,8 +42,13 @@ if (process.platform === 'linux') {
   env.XDG_RUNTIME_DIR = runDir;
   // GNOME on Wayland (Ubuntu default): DISPLAY=:0 is XWayland, whose cookie is
   // .mutter-Xwaylandauth.*; native Wayland needs no cookie at all → prefer it.
-  if (!env.WAYLAND_DISPLAY && fs.existsSync(path.join(runDir, 'wayland-0'))) {
-    env.WAYLAND_DISPLAY = 'wayland-0';
+  if (!env.WAYLAND_DISPLAY) {
+    try {
+      const sock = fs.readdirSync(runDir).filter((f) => /^wayland-\d+$/.test(f)).sort()[0];
+      if (sock) env.WAYLAND_DISPLAY = sock;
+    } catch {
+      /* ignore */
+    }
   }
   if (env.DISPLAY && !readable(env.XAUTHORITY || '')) {
     const candidates = [path.join(runDir, 'gdm/Xauthority'), path.join(os.homedir(), '.Xauthority')];
@@ -73,7 +78,7 @@ if (process.platform === 'linux') {
     else delete env.DBUS_SESSION_BUS_ADDRESS;
   }
   if (!env.ELECTRON_OZONE_PLATFORM_HINT) {
-    env.ELECTRON_OZONE_PLATFORM_HINT = env.WAYLAND_DISPLAY ? 'auto' : 'x11';
+    env.ELECTRON_OZONE_PLATFORM_HINT = env.WAYLAND_DISPLAY ? 'wayland' : 'x11';
   }
 }
 
