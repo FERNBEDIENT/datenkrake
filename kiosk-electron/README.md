@@ -107,7 +107,7 @@ npm run dist:wsl         # from Windows: builds inside the "Ubuntu" WSL distro
 npm run dist             # on a Linux host / inside WSL
 ```
 
-Output: `dist/datenkrake-kiosk-1.0.0.deb` and `dist/datenkrake-kiosk-1.0.0.AppImage`.
+Output: `dist/datenkrake-kiosk-1.0.1.deb` and `dist/datenkrake-kiosk-1.0.1.AppImage`.
 
 `dist:wsl` runs [scripts/build-linux-wsl.sh](scripts/build-linux-wsl.sh): it
 installs Node 22 into WSL if missing, rsyncs the sources to
@@ -119,7 +119,7 @@ Building Linux targets directly on Windows does not work (app-builder crashes).
 ## Install on the TV box (Ubuntu 22.04/24.04)
 
 ```sh
-sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.0.deb kiosk
+sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.1.deb kiosk
 ```
 
 That installs the .deb, drops the autostart entry
@@ -129,6 +129,22 @@ lock screen / notifications for that user and writes a starter
 (Settings → Users, or `AutomaticLogin=kiosk` in `/etc/gdm3/custom.conf`) and
 reboot. First boot shows the QR code; after that the stored refresh token logs
 in by itself.
+
+### Run it by hand (no service, no autostart)
+
+```sh
+kiosk                # fullscreen, locked — from the TV's terminal, an ssh shell, or sudo
+kiosk --windowed     # unlocked window for a look around
+KIOSK_URL=https://… kiosk
+```
+
+[linux/kiosk](linux/kiosk) (installed to `/usr/local/bin/kiosk`) finds the
+graphical session via `loginctl`, fills in `DISPLAY` / `XAUTHORITY` /
+`DBUS_SESSION_BUS_ADDRESS` when they're missing, re-execs as the session user
+if you started it as root, and runs the binary with `--no-sandbox`. Stop it
+with the unlock combo + close, Ctrl+Alt+Shift+Q, or `pkill datenkrake-kiosk`.
+If you want to skip `install.sh` entirely: `apt install ./datenkrake-kiosk-1.0.1.deb`
+and `datenkrake-kiosk --no-sandbox` from inside the desktop session works too.
 
 Prefer systemd over autostart? Use `linux/datenkrake-kiosk.service` as a
 user unit (`systemctl --user enable --now datenkrake-kiosk`). It restarts the
@@ -147,3 +163,27 @@ Notes:
 - Touch: the page is what handles touch; the shell disables pinch zoom and
   swipe-back navigation.
 - Logs go to stdout (`journalctl --user -u datenkrake-kiosk -f` with the unit).
+- `KIOSK_DISABLE_GPU=1` (or `--disable-gpu`) for boxes without usable GL.
+
+## Troubleshooting
+
+**`Authorization required, but no authorization protocol specified`, `Could not open the default X display`, `Exiting GPU process`, `Failed to connect to the bus: Could not parse server address`**
+— the shell was started outside the desktop session: via `sudo`, from an ssh
+shell with `DISPLAY=:0`, or from a systemd unit that hardcoded `DISPLAY`
+without `XAUTHORITY`. The window may still appear (the browser process
+sometimes gets through) but the GPU process dies and everything renders
+through the slow X11 software path. Fixes, in order of preference:
+
+1. Start it *as the logged-in desktop user, from inside that session* — the
+   autostart `.desktop` entry or the user systemd unit (which inherits the
+   session env from GNOME). Never `sudo datenkrake-kiosk`.
+2. From an ssh shell for a quick test:
+   `DISPLAY=:0 XAUTHORITY=/run/user/$(id -u)/gdm/Xauthority DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus datenkrake-kiosk --no-sandbox`
+   (Xorg session; on Wayland use `WAYLAND_DISPLAY=wayland-0` instead of the two X vars).
+3. Since 1.0.1 the shell repairs these itself on Linux when the files exist
+   (`/run/user/<uid>/gdm/Xauthority`, `~/.Xauthority`, `/run/user/<uid>/bus`),
+   so a plain `DISPLAY=:0 datenkrake-kiosk` from ssh works as long as it runs
+   as the session user.
+
+**Blank/black window, `GLDisplayEGL::Initialize failed` even inside the session**
+— no usable GL driver (VM, ancient GPU): set `KIOSK_DISABLE_GPU=1`.

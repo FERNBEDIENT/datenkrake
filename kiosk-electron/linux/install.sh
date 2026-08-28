@@ -23,6 +23,9 @@ install -d -o "$KIOSK_USER" -g "$KIOSK_USER" "$HOME_DIR/.config/autostart" "$HOM
 install -o "$KIOSK_USER" -g "$KIOSK_USER" -m 0644 \
   "$(dirname "$0")/datenkrake-kiosk.desktop" "$HOME_DIR/.config/autostart/datenkrake-kiosk.desktop"
 
+# `kiosk` = run it by hand from any shell (terminal, ssh, sudo) without the service.
+install -m 0755 "$(dirname "$0")/kiosk" /usr/local/bin/kiosk
+
 if [[ ! -f "$HOME_DIR/.config/datenkrake-kiosk/config.json" ]]; then
   cat >"$HOME_DIR/.config/datenkrake-kiosk/config.json" <<'JSON'
 {
@@ -56,4 +59,5 @@ chown "$KIOSK_USER:$KIOSK_USER" "$HOME_DIR/.config/autostart/datenkrake-kiosk-no
 
 echo
 echo "done. Log the kiosk user in (or reboot with autologin) and the kiosk starts fullscreen."
+echo "Run by hand any time with:  kiosk   (also from ssh / sudo; kiosk --windowed for a look around)"
 echo "Unlock: hold Ctrl+Alt+Shift and press W twice. Logs: ~/.config/datenkrake-kiosk/ + journalctl."

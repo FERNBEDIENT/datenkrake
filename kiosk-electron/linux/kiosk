@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Run the Datenkrake kiosk directly — from a terminal, an ssh shell or via sudo —
+# without the systemd unit or the autostart entry.
+#
+#   kiosk                 # fullscreen, locked
+#   kiosk --windowed      # for a look around
+#   KIOSK_URL=… kiosk     # any KIOSK_* env override works
+#
+# It finds the graphical session, fills in DISPLAY / XAUTHORITY /
+# DBUS_SESSION_BUS_ADDRESS if they're missing and execs the shell as the
+# session user (re-execs via sudo -u when started as root). Installed to
+# /usr/local/bin/kiosk by linux/install.sh.
+set -euo pipefail
+
+BIN="${KIOSK_BIN:-/usr/bin/datenkrake-kiosk}"
+[[ -x "$BIN" ]] || BIN="/opt/Datenkrake Kiosk/datenkrake-kiosk"
+[[ -x "$BIN" ]] || { echo "datenkrake-kiosk is not installed (install the .deb first)" >&2; exit 1; }
+
+# Who owns the graphical session?
+sess_user=""
+if command -v loginctl >/dev/null 2>&1; then
+  while read -r sid _; do
+    [[ -n "$sid" ]] || continue
+    t=$(loginctl show-session "$sid" -p Type --value 2>/dev/null || true)
+    if [[ "$t" == x11 || "$t" == wayland ]]; then
+      sess_user=$(loginctl show-session "$sid" -p Name --value 2>/dev/null || true)
+      [[ -n "$sess_user" ]] && break
+    fi
+  done < <(loginctl list-sessions --no-legend 2>/dev/null || true)
+fi
+sess_user="${sess_user:-${SUDO_USER:-$USER}}"
+
+if [[ "$(id -u)" == 0 && "$sess_user" != root ]]; then
+  # X auth cookie, session bus and ~/.config belong to the session user.
+  exec sudo -u "$sess_user" -H env KIOSK_BIN="$BIN" "$(readlink -f "$0")" "$@"
+fi
+
+uid=$(id -u)
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$uid}"
+
+if [[ -z "${WAYLAND_DISPLAY:-}" && -z "${DISPLAY:-}" ]]; then
+  if [[ -S "$XDG_RUNTIME_DIR/wayland-0" ]]; then
+    export WAYLAND_DISPLAY=wayland-0
+  else
+    export DISPLAY=:0
+  fi
+fi
+if [[ -n "${DISPLAY:-}" && ! -r "${XAUTHORITY:-/nonexistent}" ]]; then
+  for f in "$XDG_RUNTIME_DIR/gdm/Xauthority" "$HOME/.Xauthority"; do
+    if [[ -r "$f" ]]; then export XAUTHORITY="$f"; break; fi
+  done
+fi
+if [[ -S "$XDG_RUNTIME_DIR/bus" ]]; then
+  export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+fi
+
+exec "$BIN" --no-sandbox "$@"

@@ -1,6 +1,6 @@
 {
   "name": "datenkrake-kiosk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fullscreen, unclosable Electron kiosk shell for the Datenkrake touch-TV dashboard",
   "private": true,
   "main": "main.js",

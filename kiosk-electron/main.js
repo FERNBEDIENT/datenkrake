@@ -16,8 +16,47 @@ const {
   dialog,
 } = require('electron');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { DeviceAuth } = require('./auth.js');
+
+// ------------------------------------------------- linux session env fix ----
+// When the shell is started from outside the desktop session (sudo, an ssh
+// shell with DISPLAY=:0, a systemd unit before the session env was imported)
+// the X cookie and the session bus are missing. Chromium then prints
+// "Authorization required, but no authorization protocol specified", the GPU
+// process dies and rendering falls back to the slow X11 software path.
+// Repair what we can before any child process is spawned.
+if (process.platform === 'linux') {
+  const env = process.env;
+  const uid = process.getuid();
+  const readable = (f) => {
+    try {
+      fs.accessSync(f, fs.constants.R_OK);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  if (env.DISPLAY && !readable(env.XAUTHORITY || '')) {
+    const candidates = [`/run/user/${uid}/gdm/Xauthority`, path.join(os.homedir(), '.Xauthority')];
+    try {
+      for (const d of fs.readdirSync('/run/user')) candidates.push(`/run/user/${d}/gdm/Xauthority`);
+    } catch {
+      /* ignore */
+    }
+    const found = candidates.find(readable);
+    if (found) env.XAUTHORITY = found;
+  }
+  const bus = `/run/user/${uid}/bus`;
+  if (!/^(unix|tcp|unixexec):/.test(env.DBUS_SESSION_BUS_ADDRESS || '')) {
+    if (fs.existsSync(bus)) env.DBUS_SESSION_BUS_ADDRESS = `unix:path=${bus}`;
+    else delete env.DBUS_SESSION_BUS_ADDRESS;
+  }
+  if (env.DISPLAY && !env.WAYLAND_DISPLAY && !env.ELECTRON_OZONE_PLATFORM_HINT) {
+    env.ELECTRON_OZONE_PLATFORM_HINT = 'x11';
+  }
+}
 
 // ---------------------------------------------------------------- config ----
 
@@ -93,6 +132,10 @@ app.commandLine.appendSwitch('disable-pinch');
 app.commandLine.appendSwitch('overscroll-history-navigation', '0');
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('disable-features', 'TranslateUI');
+// Old TV boxes / VMs without usable GL: KIOSK_DISABLE_GPU=1 (or --disable-gpu).
+if (process.env.KIOSK_DISABLE_GPU === '1' || process.argv.includes('--disable-gpu')) {
+  app.disableHardwareAcceleration();
+}
 
 let cfg;
 let auth = null; // DeviceAuth when cfg.auth.enabled
