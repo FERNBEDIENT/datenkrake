@@ -38,10 +38,29 @@ if (process.platform === 'linux') {
       return false;
     }
   };
+  const runDir = env.XDG_RUNTIME_DIR || `/run/user/${uid}`;
+  env.XDG_RUNTIME_DIR = runDir;
+  // GNOME on Wayland (Ubuntu default): DISPLAY=:0 is XWayland, whose cookie is
+  // .mutter-Xwaylandauth.*; native Wayland needs no cookie at all → prefer it.
+  if (!env.WAYLAND_DISPLAY && fs.existsSync(path.join(runDir, 'wayland-0'))) {
+    env.WAYLAND_DISPLAY = 'wayland-0';
+  }
   if (env.DISPLAY && !readable(env.XAUTHORITY || '')) {
-    const candidates = [`/run/user/${uid}/gdm/Xauthority`, path.join(os.homedir(), '.Xauthority')];
+    const candidates = [path.join(runDir, 'gdm/Xauthority'), path.join(os.homedir(), '.Xauthority')];
     try {
-      for (const d of fs.readdirSync('/run/user')) candidates.push(`/run/user/${d}/gdm/Xauthority`);
+      for (const f of fs.readdirSync(runDir)) if (f.startsWith('.mutter-Xwaylandauth')) candidates.push(path.join(runDir, f));
+    } catch {
+      /* ignore */
+    }
+    try {
+      for (const d of fs.readdirSync('/run/user')) {
+        candidates.push(`/run/user/${d}/gdm/Xauthority`);
+        try {
+          for (const f of fs.readdirSync(`/run/user/${d}`)) if (f.startsWith('.mutter-Xwaylandauth')) candidates.push(`/run/user/${d}/${f}`);
+        } catch {
+          /* ignore */
+        }
+      }
     } catch {
       /* ignore */
     }
@@ -53,8 +72,8 @@ if (process.platform === 'linux') {
     if (fs.existsSync(bus)) env.DBUS_SESSION_BUS_ADDRESS = `unix:path=${bus}`;
     else delete env.DBUS_SESSION_BUS_ADDRESS;
   }
-  if (env.DISPLAY && !env.WAYLAND_DISPLAY && !env.ELECTRON_OZONE_PLATFORM_HINT) {
-    env.ELECTRON_OZONE_PLATFORM_HINT = 'x11';
+  if (!env.ELECTRON_OZONE_PLATFORM_HINT) {
+    env.ELECTRON_OZONE_PLATFORM_HINT = env.WAYLAND_DISPLAY ? 'auto' : 'x11';
   }
 }
 

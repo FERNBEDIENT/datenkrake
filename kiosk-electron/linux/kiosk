@@ -38,18 +38,20 @@ fi
 uid=$(id -u)
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$uid}"
 
+# Native Wayland needs no cookie; prefer it whenever the session socket exists
+# (Ubuntu's default GNOME session is Wayland, and DISPLAY=:0 there is XWayland).
+if [[ -z "${WAYLAND_DISPLAY:-}" && -S "$XDG_RUNTIME_DIR/wayland-0" ]]; then
+  export WAYLAND_DISPLAY=wayland-0
+fi
 if [[ -z "${WAYLAND_DISPLAY:-}" && -z "${DISPLAY:-}" ]]; then
-  if [[ -S "$XDG_RUNTIME_DIR/wayland-0" ]]; then
-    export WAYLAND_DISPLAY=wayland-0
-  else
-    export DISPLAY=:0
-  fi
+  export DISPLAY=:0
 fi
 if [[ -n "${DISPLAY:-}" && ! -r "${XAUTHORITY:-/nonexistent}" ]]; then
-  for f in "$XDG_RUNTIME_DIR/gdm/Xauthority" "$HOME/.Xauthority"; do
+  for f in "$XDG_RUNTIME_DIR/gdm/Xauthority" "$XDG_RUNTIME_DIR"/.mutter-Xwaylandauth.* "$HOME/.Xauthority"; do
     if [[ -r "$f" ]]; then export XAUTHORITY="$f"; break; fi
   done
 fi
+export ELECTRON_OZONE_PLATFORM_HINT="${ELECTRON_OZONE_PLATFORM_HINT:-auto}"
 if [[ -S "$XDG_RUNTIME_DIR/bus" ]]; then
   export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
 fi

@@ -107,7 +107,7 @@ npm run dist:wsl         # from Windows: builds inside the "Ubuntu" WSL distro
 npm run dist             # on a Linux host / inside WSL
 ```
 
-Output: `dist/datenkrake-kiosk-1.0.1.deb` and `dist/datenkrake-kiosk-1.0.1.AppImage`.
+Output: `dist/datenkrake-kiosk-1.0.2.deb` and `dist/datenkrake-kiosk-1.0.2.AppImage`.
 
 `dist:wsl` runs [scripts/build-linux-wsl.sh](scripts/build-linux-wsl.sh): it
 installs Node 22 into WSL if missing, rsyncs the sources to
@@ -119,7 +119,7 @@ Building Linux targets directly on Windows does not work (app-builder crashes).
 ## Install on the TV box (Ubuntu 22.04/24.04)
 
 ```sh
-sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.1.deb kiosk
+sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.2.deb kiosk
 ```
 
 That installs the .deb, drops the autostart entry
@@ -143,7 +143,7 @@ graphical session via `loginctl`, fills in `DISPLAY` / `XAUTHORITY` /
 `DBUS_SESSION_BUS_ADDRESS` when they're missing, re-execs as the session user
 if you started it as root, and runs the binary with `--no-sandbox`. Stop it
 with the unlock combo + close, Ctrl+Alt+Shift+Q, or `pkill datenkrake-kiosk`.
-If you want to skip `install.sh` entirely: `apt install ./datenkrake-kiosk-1.0.1.deb`
+If you want to skip `install.sh` entirely: `apt install ./datenkrake-kiosk-1.0.2.deb`
 and `datenkrake-kiosk --no-sandbox` from inside the desktop session works too.
 
 Prefer systemd over autostart? Use `linux/datenkrake-kiosk.service` as a
@@ -180,7 +180,7 @@ through the slow X11 software path. Fixes, in order of preference:
 2. From an ssh shell for a quick test:
    `DISPLAY=:0 XAUTHORITY=/run/user/$(id -u)/gdm/Xauthority DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus datenkrake-kiosk --no-sandbox`
    (Xorg session; on Wayland use `WAYLAND_DISPLAY=wayland-0` instead of the two X vars).
-3. Since 1.0.1 the shell repairs these itself on Linux when the files exist
+3. Since 1.0.2 the shell repairs these itself on Linux when the files exist
    (`/run/user/<uid>/gdm/Xauthority`, `~/.Xauthority`, `/run/user/<uid>/bus`),
    so a plain `DISPLAY=:0 datenkrake-kiosk` from ssh works as long as it runs
    as the session user.
