@@ -1,6 +1,6 @@
 {
   "name": "datenkrake-kiosk",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Fullscreen, unclosable Electron kiosk shell for the Datenkrake touch-TV dashboard",
   "private": true,
   "main": "main.js",
@@ -69,7 +69,8 @@
         "libsecret-1-0"
       ],
       "maintainer": "Linus Rath <139418639+rathlinus@users.noreply.github.com>"
-    }
+    },
+    "afterPack": "scripts/after-pack.js"
   },
   "homepage": "https://kiosk.datenkrake.gastspiel.rath.li"
 }

@@ -107,7 +107,7 @@ npm run dist:wsl         # from Windows: builds inside the "Ubuntu" WSL distro
 npm run dist             # on a Linux host / inside WSL
 ```
 
-Output: `dist/datenkrake-kiosk-1.0.3.deb` and `dist/datenkrake-kiosk-1.0.3.AppImage`.
+Output: `dist/datenkrake-kiosk-1.0.4.deb` and `dist/datenkrake-kiosk-1.0.4.AppImage`.
 
 `dist:wsl` runs [scripts/build-linux-wsl.sh](scripts/build-linux-wsl.sh): it
 installs Node 22 into WSL if missing, rsyncs the sources to
@@ -116,35 +116,37 @@ the Windows Electron binary and must not be reused), runs `npm ci` +
 `electron-builder --linux`, and copies the artifacts back to `dist/`.
 Building Linux targets directly on Windows does not work (app-builder crashes).
 
-## Install on the TV box (Ubuntu 22.04/24.04)
+## Install on the TV box (Ubuntu 22.04 – 26.04)
 
 ```sh
-sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.3.deb kiosk
+sudo apt install ./datenkrake-kiosk-1.0.4.deb
+datenkrake-kiosk                 # that's it — fullscreen, locked
 ```
 
-That installs the .deb, drops the autostart entry
-(`~/.config/autostart/datenkrake-kiosk.desktop`), disables screen blanking /
-lock screen / notifications for that user and writes a starter
-`config.json`. Then enable **automatic login** for the `kiosk` user
-(Settings → Users, or `AutomaticLogin=kiosk` in `/etc/gdm3/custom.conf`) and
-reboot. First boot shows the QR code; after that the stored refresh token logs
-in by itself.
+Works from the app grid, a terminal inside the session, an ssh shell, or via
+`sudo`. The installed `datenkrake-kiosk` is a wrapper
+([build/launcher.sh](build/launcher.sh), put in place by
+[scripts/after-pack.js](scripts/after-pack.js); the real Electron binary is
+`datenkrake-kiosk.bin` next to it). It finds the graphical session via
+`loginctl`, re-execs as the session user if started as root, picks X11/XWayland
+with its auth cookie (`/run/user/<uid>/gdm/Xauthority` or
+`.mutter-Xwaylandauth.*`) or falls back to native Wayland, sets the session bus
+and runs the binary with `--no-sandbox`. `datenkrake-kiosk --windowed` for an
+unlocked window. Stop it with the unlock combo + close, Ctrl+Alt+Shift+Q, or
+`pkill -f datenkrake-kiosk.bin`. Env knobs: `KIOSK_FORCE_WAYLAND=1`,
+`KIOSK_DISABLE_GPU=1`, `KIOSK_SANDBOX=1`, `KIOSK_NO_WRAPPER=1`, plus every
+`KIOSK_*` from the configuration section.
 
-### Run it by hand (no service, no autostart)
+Optional extras via `install.sh` (autostart on login, screen-blanking off,
+`kiosk` as a short alias):
 
 ```sh
-kiosk                # fullscreen, locked — from the TV's terminal, an ssh shell, or sudo
-kiosk --windowed     # unlocked window for a look around
-KIOSK_URL=https://… kiosk
+sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.4.deb <desktop-user>
 ```
 
-[linux/kiosk](linux/kiosk) (installed to `/usr/local/bin/kiosk`) finds the
-graphical session via `loginctl`, fills in `DISPLAY` / `XAUTHORITY` /
-`DBUS_SESSION_BUS_ADDRESS` when they're missing, re-execs as the session user
-if you started it as root, and runs the binary with `--no-sandbox`. Stop it
-with the unlock combo + close, Ctrl+Alt+Shift+Q, or `pkill datenkrake-kiosk`.
-If you want to skip `install.sh` entirely: `apt install ./datenkrake-kiosk-1.0.3.deb`
-and `datenkrake-kiosk --no-sandbox` from inside the desktop session works too.
+Then enable **automatic login** for that user (Settings → Users, or
+`AutomaticLogin=<user>` in `/etc/gdm3/custom.conf`) and reboot. First boot
+shows the QR code; after that the stored refresh token logs in by itself.
 
 Prefer systemd over autostart? Use `linux/datenkrake-kiosk.service` as a
 user unit (`systemctl --user enable --now datenkrake-kiosk`). It restarts the
@@ -175,11 +177,11 @@ On Ubuntu's default Wayland session `:0` is XWayland and its cookie is
 `/run/user/<uid>/.mutter-Xwaylandauth.*`; on an Xorg session it's
 `/run/user/<uid>/gdm/Xauthority`. The browser process connects to the display
 before any JavaScript runs, so the app can't repair this itself — the launcher
-has to. Fix: **start it through `kiosk`** (`/usr/local/bin/kiosk`, from
-`install.sh`). It finds the cookie / Wayland socket, sets the ozone platform
+has to. Fix: since 1.0.4 the packaged `datenkrake-kiosk` is a wrapper that handles this
+(older builds: start through `kiosk` from `install.sh`). It finds the cookie / Wayland socket, sets the ozone platform
 explicitly (Chromium's `auto` only picks Wayland when `XDG_SESSION_TYPE=wayland`)
-and re-execs as the session user when run as root. Verified: `kiosk` from a
-clean env, `sudo kiosk`, autostart. `KIOSK_FORCE_WAYLAND=1 kiosk` uses native
+and re-execs as the session user when run as root. Verified: from a clean env,
+via `sudo`, and from autostart. `KIOSK_FORCE_WAYLAND=1` uses native
 Wayland instead of XWayland (works, but Electron's kiosk handling is less solid there).
 
 If even `kiosk` fails with "no X auth cookie and no Wayland socket found", no
