@@ -56,3 +56,8 @@ backups/
 
 # --- kiosk-electron: build/ holds the app icon, not build output ---
 !kiosk-electron/build/
+
+# --- Video material (too large for GitHub) ---
+*.mp4
+*.mov
+*.mkv
