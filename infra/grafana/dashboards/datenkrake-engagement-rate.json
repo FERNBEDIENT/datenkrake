@@ -291,7 +291,7 @@
           "refId": "A"
         }
       ],
-      "title": "Engagement je Aufruf - Index (Median im Zeitfenster = 100)",
+      "title": "Engagement je Aufruf — Index (Median im Zeitfenster = 100)",
       "type": "timeseries"
     },
     {
@@ -599,7 +599,7 @@
           "refId": "A"
         }
       ],
-      "title": "Likes je 1.000 Aufrufe - Shorts gegen Longform",
+      "title": "Likes je 1.000 Aufrufe — Shorts gegen Longform",
       "type": "timeseries"
     },
     {
@@ -660,7 +660,7 @@
           "refId": "A"
         }
       ],
-      "title": "Likes je 1.000 Aufrufe - je Kanal",
+      "title": "Likes je 1.000 Aufrufe — je Kanal",
       "type": "timeseries"
     },
     {
@@ -861,7 +861,7 @@
           "refId": "A"
         }
       ],
-      "title": "Kohorten nach Upload-Woche - Engagement je Aufruf (Lebenszeit)",
+      "title": "Kohorten nach Upload-Woche — Engagement je Aufruf (Lebenszeit)",
       "type": "timeseries"
     }
   ],
@@ -974,7 +974,7 @@
   },
   "timepicker": {},
   "timezone": "browser",
-  "title": "Datenkrake - Engagement je Aufruf (Zählweise)",
+  "title": "Datenkrake — Engagement je Aufruf (Zählweise)",
   "uid": "datenkrake-engagement-rate",
   "weekStart": ""
 }
