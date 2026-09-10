@@ -1,0 +1,980 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Engagement je Aufruf über alle Kanäle - Frühwarnung für eine geänderte Aufruf-Zählung bei YouTube.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "links": [],
+  "panels": [
+    {
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false,
+          "showMiniMap": false
+        },
+        "content": "**Wozu:** erkennen, ob YouTube seine Aufruf-Zählung geändert hat. Alle Panels rechnen mit *Zuwächsen* pro Zeitfenster, nicht mit Gesamtständen - nur so schlägt eine Umstellung sofort durch, statt sich über Jahre Bestand zu verdünnen.\n\n**Lesart:** Die Engagement-Raten je Aufruf sind über alle Kanäle hinweg träge. Ein Knick, der bei Likes, Kommentaren *und* Abos gleichzeitig auftritt, während die absoluten Zuwächse unverändert weiterlaufen, deutet auf eine geänderte Zählung im Nenner - also bei den Aufrufen. Bewegt sich nur eine Kurve, ist es eher Publikum oder Inhalt.\n\n**Welcher Zähler?** Likes und Kommentare teilen sich denselben Nenner (Video-Aufrufe aus video_stats), Abos haben einen eigenen (die Kanal-Gesamtaufrufe). Fallen Likes und Kommentare, während die Abo-Rate flach bleibt, betrifft die Umstellung die Video-Aufrufe. Fallen alle drei, hat YouTube beide Zähler angefasst.\n\n**Vorsicht:** Kommentare haben keinen YouTube-Zähler in der DB - sie werden über comments.first_seen_at gezählt und hängen damit am Abruf-Rhythmus des Workers. Abo-Zahlen großer Kanäle rundet YouTube auf drei signifikante Stellen, die Kurve läuft deshalb treppig.",
+        "mode": "markdown"
+      },
+      "title": "Ablesehilfe",
+      "transparent": true,
+      "type": "text"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Mittelwert über das sichtbare Zeitfenster. Zuwachs an Likes geteilt durch den Zuwachs an Aufrufen derselben Videos, beides aus demselben video_stats-Sample.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 0,
+        "y": 7
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nvagg AS (\n  SELECT\n    vd.b,\n    SUM(vd.dv)                                  AS dv,\n    SUM(vd.dl) FILTER (WHERE vd.dl IS NOT NULL) AS dl,\n    SUM(vd.dv) FILTER (WHERE vd.dl IS NOT NULL) AS dv_l\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv > 0\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY vd.b\n)\nSELECT\n  vagg.b AS time,\n  (vagg.dl::numeric * 1000) / NULLIF(vagg.dv_l, 0) AS \"Likes je 1.000 Aufrufe\"\nFROM vagg\nWHERE vagg.b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY vagg.b",
+          "refId": "A"
+        }
+      ],
+      "title": "Likes je 1.000 neue Aufrufe (Mittel)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Neu erfasste Kommentare geteilt durch den Zuwachs an Aufrufen. Folgt dem Abruf-Rhythmus des Comment-Jobs, taugt als Trend, nicht als exakte Rate.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 8,
+        "y": 7
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nvagg AS (\n  SELECT\n    vd.b,\n    SUM(vd.dv)                                  AS dv,\n    SUM(vd.dl) FILTER (WHERE vd.dl IS NOT NULL) AS dl,\n    SUM(vd.dv) FILTER (WHERE vd.dl IS NOT NULL) AS dv_l\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv > 0\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY vd.b\n),\ncagg AS (\n  SELECT date_bin('$bucket'::interval, c.first_seen_at, TIMESTAMPTZ '2020-01-01') AS b, count(*) AS dc\n  FROM comments c\n  JOIN videos v    ON v.id = c.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE c.first_seen_at >= $__timeFrom()::timestamptz\n    AND c.first_seen_at <  $__timeTo()::timestamptz\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= c.first_seen_at - make_interval(days => $minage))\n  GROUP BY 1\n)\nSELECT\n  vagg.b AS time,\n  (cagg.dc::numeric * 1000) / NULLIF(vagg.dv, 0) AS \"Kommentare je 1.000 Aufrufe\"\nFROM vagg\nJOIN cagg ON cagg.b = vagg.b\nWHERE vagg.b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY vagg.b",
+          "refId": "A"
+        }
+      ],
+      "title": "Kommentare je 1.000 neue Aufrufe (Mittel)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Zuwachs an Abonnenten geteilt durch den Zuwachs der Kanal-Gesamtaufrufe, beides aus channel_stats.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 16,
+        "y": 7
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "none",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH cb AS (\n  -- wie vb, aber auf Kanalebene (siehe Kommentar dort zum max(ARRAY[...])-Trick)\n  SELECT\n    cs.channel_id,\n    date_bin('$bucket'::interval, cs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM cs.observed_at), cs.subscribers::float8])\n       FILTER (WHERE cs.subscribers IS NOT NULL))[2]::bigint AS subs,\n    (max(ARRAY[extract(epoch FROM cs.observed_at), cs.total_views::float8])\n       FILTER (WHERE cs.total_views IS NOT NULL))[2]::bigint AS tv\n  FROM channel_stats cs\n  JOIN channels ch ON ch.id = cs.channel_id\n  WHERE cs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND cs.observed_at <  $__timeTo()::timestamptz\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n  GROUP BY 1, 2\n),\ncd AS (\n  SELECT\n    cb.channel_id,\n    cb.b,\n    cb.subs - lag(cb.subs) OVER w AS dsub,\n    cb.tv   - lag(cb.tv)   OVER w AS dtv,\n    cb.b    - lag(cb.b)    OVER w AS gap\n  FROM cb\n  WINDOW w AS (PARTITION BY cb.channel_id ORDER BY cb.b)\n),\nsagg AS (\n  SELECT cd.b, SUM(cd.dsub) AS dsub, SUM(cd.dtv) AS dtv\n  FROM cd\n  WHERE cd.gap = '$bucket'::interval\n    AND cd.dtv > 0\n    AND cd.dsub IS NOT NULL\n  GROUP BY cd.b\n)\nSELECT\n  sagg.b AS time,\n  (sagg.dsub::numeric * 1000000) / NULLIF(sagg.dtv, 0) AS \"Abos je 1 Mio. Aufrufe\"\nFROM sagg\nWHERE sagg.b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY sagg.b",
+          "refId": "A"
+        }
+      ],
+      "title": "Abos je 1 Mio. neue Kanal-Aufrufe (Mittel)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Alle drei Raten auf ihren eigenen Median normiert, damit sie trotz sehr unterschiedlicher Größenordnung vergleichbar sind. Ein gemeinsamer Sprung aller drei Linien ist das Signal für eine geänderte Aufruf-Zählung.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 0,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "pointSize": 4
+          },
+          "decimals": 1,
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 11
+      },
+      "id": 5,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nvagg AS (\n  SELECT\n    vd.b,\n    SUM(vd.dv)                                  AS dv,\n    SUM(vd.dl) FILTER (WHERE vd.dl IS NOT NULL) AS dl,\n    SUM(vd.dv) FILTER (WHERE vd.dl IS NOT NULL) AS dv_l\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv > 0\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY vd.b\n),\ncagg AS (\n  SELECT date_bin('$bucket'::interval, c.first_seen_at, TIMESTAMPTZ '2020-01-01') AS b, count(*) AS dc\n  FROM comments c\n  JOIN videos v    ON v.id = c.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE c.first_seen_at >= $__timeFrom()::timestamptz\n    AND c.first_seen_at <  $__timeTo()::timestamptz\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= c.first_seen_at - make_interval(days => $minage))\n  GROUP BY 1\n),\ncb AS (\n  -- wie vb, aber auf Kanalebene (siehe Kommentar dort zum max(ARRAY[...])-Trick)\n  SELECT\n    cs.channel_id,\n    date_bin('$bucket'::interval, cs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM cs.observed_at), cs.subscribers::float8])\n       FILTER (WHERE cs.subscribers IS NOT NULL))[2]::bigint AS subs,\n    (max(ARRAY[extract(epoch FROM cs.observed_at), cs.total_views::float8])\n       FILTER (WHERE cs.total_views IS NOT NULL))[2]::bigint AS tv\n  FROM channel_stats cs\n  JOIN channels ch ON ch.id = cs.channel_id\n  WHERE cs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND cs.observed_at <  $__timeTo()::timestamptz\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n  GROUP BY 1, 2\n),\ncd AS (\n  SELECT\n    cb.channel_id,\n    cb.b,\n    cb.subs - lag(cb.subs) OVER w AS dsub,\n    cb.tv   - lag(cb.tv)   OVER w AS dtv,\n    cb.b    - lag(cb.b)    OVER w AS gap\n  FROM cb\n  WINDOW w AS (PARTITION BY cb.channel_id ORDER BY cb.b)\n),\nsagg AS (\n  SELECT cd.b, SUM(cd.dsub) AS dsub, SUM(cd.dtv) AS dtv\n  FROM cd\n  WHERE cd.gap = '$bucket'::interval\n    AND cd.dtv > 0\n    AND cd.dsub IS NOT NULL\n  GROUP BY cd.b\n),\nr AS (\n  SELECT\n    COALESCE(vagg.b, sagg.b, cagg.b) AS b,\n    (vagg.dl::numeric   * 1000)    / NULLIF(vagg.dv_l, 0) AS lv,\n    (cagg.dc::numeric   * 1000)    / NULLIF(vagg.dv, 0)   AS cv,\n    (sagg.dsub::numeric * 1000000) / NULLIF(sagg.dtv, 0)  AS sv\n  FROM vagg\n  FULL JOIN sagg ON sagg.b = vagg.b\n  FULL JOIN cagg ON cagg.b = vagg.b\n  WHERE COALESCE(vagg.b, sagg.b, cagg.b) < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\n),\nm AS (\n  SELECT\n    percentile_cont(0.5) WITHIN GROUP (ORDER BY r.lv::float8) AS lv,\n    percentile_cont(0.5) WITHIN GROUP (ORDER BY r.cv::float8) AS cv,\n    percentile_cont(0.5) WITHIN GROUP (ORDER BY r.sv::float8) AS sv\n  FROM r\n)\nSELECT\n  r.b AS time,\n  r.lv * 100 / NULLIF(m.lv::numeric, 0) AS \"Likes je Aufruf\",\n  r.cv * 100 / NULLIF(m.cv::numeric, 0) AS \"Kommentare je Aufruf\",\n  r.sv * 100 / NULLIF(m.sv::numeric, 0) AS \"Abos je Aufruf\"\nFROM r\nCROSS JOIN m\nORDER BY r.b",
+          "refId": "A"
+        }
+      ],
+      "title": "Engagement je Aufruf - Index (Median im Zeitfenster = 100)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Sauberstes Signal des Dashboards: Zähler und Nenner stammen aus demselben Poll und derselben Tabelle.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "pointSize": 4
+          },
+          "decimals": 2,
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 21
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nvagg AS (\n  SELECT\n    vd.b,\n    SUM(vd.dv)                                  AS dv,\n    SUM(vd.dl) FILTER (WHERE vd.dl IS NOT NULL) AS dl,\n    SUM(vd.dv) FILTER (WHERE vd.dl IS NOT NULL) AS dv_l\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv > 0\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY vd.b\n)\nSELECT\n  vagg.b AS time,\n  (vagg.dl::numeric * 1000) / NULLIF(vagg.dv_l, 0) AS \"Likes je 1.000 Aufrufe\"\nFROM vagg\nWHERE vagg.b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY vagg.b",
+          "refId": "A"
+        }
+      ],
+      "title": "Likes je 1.000 neue Aufrufe",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Zähler kommt aus comments.first_seen_at, nicht von YouTube. Ausschläge können auch am Abruf-Zeitplan liegen.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "pointSize": 4
+          },
+          "decimals": 2,
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 8,
+        "y": 21
+      },
+      "id": 7,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nvagg AS (\n  SELECT\n    vd.b,\n    SUM(vd.dv)                                  AS dv,\n    SUM(vd.dl) FILTER (WHERE vd.dl IS NOT NULL) AS dl,\n    SUM(vd.dv) FILTER (WHERE vd.dl IS NOT NULL) AS dv_l\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv > 0\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY vd.b\n),\ncagg AS (\n  SELECT date_bin('$bucket'::interval, c.first_seen_at, TIMESTAMPTZ '2020-01-01') AS b, count(*) AS dc\n  FROM comments c\n  JOIN videos v    ON v.id = c.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE c.first_seen_at >= $__timeFrom()::timestamptz\n    AND c.first_seen_at <  $__timeTo()::timestamptz\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= c.first_seen_at - make_interval(days => $minage))\n  GROUP BY 1\n)\nSELECT\n  vagg.b AS time,\n  (cagg.dc::numeric * 1000) / NULLIF(vagg.dv, 0) AS \"Kommentare je 1.000 Aufrufe\"\nFROM vagg\nJOIN cagg ON cagg.b = vagg.b\nWHERE vagg.b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY vagg.b",
+          "refId": "A"
+        }
+      ],
+      "title": "Kommentare je 1.000 neue Aufrufe",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Treppig, weil YouTube Abo-Zahlen großer Kanäle rundet. Ueber längere Zeitfenster mitteln.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "pointSize": 4
+          },
+          "decimals": 2,
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 21
+      },
+      "id": 8,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH cb AS (\n  -- wie vb, aber auf Kanalebene (siehe Kommentar dort zum max(ARRAY[...])-Trick)\n  SELECT\n    cs.channel_id,\n    date_bin('$bucket'::interval, cs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM cs.observed_at), cs.subscribers::float8])\n       FILTER (WHERE cs.subscribers IS NOT NULL))[2]::bigint AS subs,\n    (max(ARRAY[extract(epoch FROM cs.observed_at), cs.total_views::float8])\n       FILTER (WHERE cs.total_views IS NOT NULL))[2]::bigint AS tv\n  FROM channel_stats cs\n  JOIN channels ch ON ch.id = cs.channel_id\n  WHERE cs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND cs.observed_at <  $__timeTo()::timestamptz\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n  GROUP BY 1, 2\n),\ncd AS (\n  SELECT\n    cb.channel_id,\n    cb.b,\n    cb.subs - lag(cb.subs) OVER w AS dsub,\n    cb.tv   - lag(cb.tv)   OVER w AS dtv,\n    cb.b    - lag(cb.b)    OVER w AS gap\n  FROM cb\n  WINDOW w AS (PARTITION BY cb.channel_id ORDER BY cb.b)\n),\nsagg AS (\n  SELECT cd.b, SUM(cd.dsub) AS dsub, SUM(cd.dtv) AS dtv\n  FROM cd\n  WHERE cd.gap = '$bucket'::interval\n    AND cd.dtv > 0\n    AND cd.dsub IS NOT NULL\n  GROUP BY cd.b\n)\nSELECT\n  sagg.b AS time,\n  (sagg.dsub::numeric * 1000000) / NULLIF(sagg.dtv, 0) AS \"Abos je 1 Mio. Aufrufe\"\nFROM sagg\nWHERE sagg.b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY sagg.b",
+          "refId": "A"
+        }
+      ],
+      "title": "Abos je 1 Mio. neue Kanal-Aufrufe",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Kontrolle zu den Raten darüber: bleibt hier alles glatt und knickt trotzdem eine Rate weg, liegt es nicht am Publikumsvolumen. Log-Skala, weil die Größenordnungen weit auseinanderliegen.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 0,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "log",
+              "log": 10
+            }
+          },
+          "decimals": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 30
+      },
+      "id": 9,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nvagg AS (\n  SELECT\n    vd.b,\n    SUM(vd.dv)                                  AS dv,\n    SUM(vd.dl) FILTER (WHERE vd.dl IS NOT NULL) AS dl,\n    SUM(vd.dv) FILTER (WHERE vd.dl IS NOT NULL) AS dv_l\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv > 0\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY vd.b\n),\ncagg AS (\n  SELECT date_bin('$bucket'::interval, c.first_seen_at, TIMESTAMPTZ '2020-01-01') AS b, count(*) AS dc\n  FROM comments c\n  JOIN videos v    ON v.id = c.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE c.first_seen_at >= $__timeFrom()::timestamptz\n    AND c.first_seen_at <  $__timeTo()::timestamptz\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= c.first_seen_at - make_interval(days => $minage))\n  GROUP BY 1\n),\ncb AS (\n  -- wie vb, aber auf Kanalebene (siehe Kommentar dort zum max(ARRAY[...])-Trick)\n  SELECT\n    cs.channel_id,\n    date_bin('$bucket'::interval, cs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM cs.observed_at), cs.subscribers::float8])\n       FILTER (WHERE cs.subscribers IS NOT NULL))[2]::bigint AS subs,\n    (max(ARRAY[extract(epoch FROM cs.observed_at), cs.total_views::float8])\n       FILTER (WHERE cs.total_views IS NOT NULL))[2]::bigint AS tv\n  FROM channel_stats cs\n  JOIN channels ch ON ch.id = cs.channel_id\n  WHERE cs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND cs.observed_at <  $__timeTo()::timestamptz\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n  GROUP BY 1, 2\n),\ncd AS (\n  SELECT\n    cb.channel_id,\n    cb.b,\n    cb.subs - lag(cb.subs) OVER w AS dsub,\n    cb.tv   - lag(cb.tv)   OVER w AS dtv,\n    cb.b    - lag(cb.b)    OVER w AS gap\n  FROM cb\n  WINDOW w AS (PARTITION BY cb.channel_id ORDER BY cb.b)\n),\nsagg AS (\n  SELECT cd.b, SUM(cd.dsub) AS dsub, SUM(cd.dtv) AS dtv\n  FROM cd\n  WHERE cd.gap = '$bucket'::interval\n    AND cd.dtv > 0\n    AND cd.dsub IS NOT NULL\n  GROUP BY cd.b\n),\nr AS (\n  SELECT\n    COALESCE(vagg.b, sagg.b, cagg.b) AS b,\n    (vagg.dl::numeric   * 1000)    / NULLIF(vagg.dv_l, 0) AS lv,\n    (cagg.dc::numeric   * 1000)    / NULLIF(vagg.dv, 0)   AS cv,\n    (sagg.dsub::numeric * 1000000) / NULLIF(sagg.dtv, 0)  AS sv\n  FROM vagg\n  FULL JOIN sagg ON sagg.b = vagg.b\n  FULL JOIN cagg ON cagg.b = vagg.b\n  WHERE COALESCE(vagg.b, sagg.b, cagg.b) < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\n)\nSELECT\n  r.b AS time,\n  vagg.dv   AS \"neue Aufrufe\",\n  vagg.dl   AS \"neue Likes\",\n  cagg.dc   AS \"neu erfasste Kommentare\",\n  sagg.dsub AS \"neue Abos\"\nFROM r\nLEFT JOIN vagg ON vagg.b = r.b\nLEFT JOIN cagg ON cagg.b = r.b\nLEFT JOIN sagg ON sagg.b = r.b\nORDER BY r.b",
+          "refId": "A"
+        }
+      ],
+      "title": "Absolute Zuwächse je Zeitfenster (log)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "YouTube zählt Shorts-Aufrufe nach anderen Regeln als Longform. Eine Umstellung trifft meist nur eine der beiden Kurven - das trennt Zähl-Änderung von Publikums-Änderung.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 0,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "pointSize": 4
+          },
+          "decimals": 2,
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 38
+      },
+      "id": 10,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nsplit AS (\n  SELECT\n    vd.b,\n    CASE WHEN v.is_short THEN 'Shorts' ELSE 'Longform' END AS form,\n    SUM(vd.dl) FILTER (WHERE vd.dl IS NOT NULL) AS dl,\n    SUM(vd.dv) FILTER (WHERE vd.dl IS NOT NULL) AS dv\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv > 0\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY 1, 2\n)\nSELECT b AS time, form AS metric, (dl::numeric * 1000) / NULLIF(dv, 0) AS value\nFROM split\nWHERE b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY 1, 2",
+          "refId": "A"
+        }
+      ],
+      "title": "Likes je 1.000 Aufrufe - Shorts gegen Longform",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Bricht die Rate überall gleichzeitig weg, ist es plattformseitig. Bricht sie nur bei einem Kanal weg, ist es dieser Kanal.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 0,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "pointSize": 4
+          },
+          "decimals": 2,
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 38
+      },
+      "id": 11,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nperch AS (\n  SELECT\n    vd.b,\n    ch.title AS ch,\n    SUM(vd.dl) FILTER (WHERE vd.dl IS NOT NULL) AS dl,\n    SUM(vd.dv) FILTER (WHERE vd.dl IS NOT NULL) AS dv\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv > 0\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY 1, 2\n)\nSELECT b AS time, ch AS metric, (dl::numeric * 1000) / NULLIF(dv, 0) AS value\nFROM perch\nWHERE b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY 1, 2",
+          "refId": "A"
+        }
+      ],
+      "title": "Likes je 1.000 Aufrufe - je Kanal",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Anteil der gemessenen Videos, deren Aufrufzahl im Zeitfenster gefallen ist. Normal sind einzelne Prozent (Spam-Bereinigung). Ein breiter Ausschlag an einem Stichtag heißt: YouTube hat Aufrufe rückwirkend neu gezählt - das ist der direkteste Beleg für eine Umstellung und erklärt Knicke in den Raten darüber.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 12,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "pointSize": 4
+          },
+          "decimals": 2,
+          "unit": "percent",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 47
+      },
+      "id": 12,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "WITH vb AS (\n  -- Letzter bekannter Stand je Video und Zeitfenster. max(ARRAY[Zeitstempel, Wert])\n  -- vergleicht zuerst den Zeitstempel, Element [2] ist also der neueste Wert -- das\n  -- ist ein Ersatz für ein LAST(), das Postgres nicht hat. Lesbarer wäre\n  -- array_agg(... ORDER BY observed_at), das erzwingt aber einen zusätzlichen\n  -- Sortierschritt über alle Rohmesswerte (auf ~2,7 Mio. Zeilen >120 MB Temp-Dateien).\n  -- Aufrufe und Likes werden getrennt gewählt, weil /next (Likes) öfter fehlschlägt\n  -- als /player (Aufrufe) und ein fehlender Like-Wert nicht die Aufruf-Messung mitreißen darf.\n  SELECT\n    vs.video_id,\n    date_bin('$bucket'::interval, vs.observed_at, TIMESTAMPTZ '2020-01-01') AS b,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  WHERE vs.observed_at >= $__timeFrom()::timestamptz - '$bucket'::interval\n    AND vs.observed_at <  $__timeTo()::timestamptz\n  GROUP BY 1, 2\n),\nvd AS (\n  SELECT\n    vb.video_id,\n    vb.b,\n    vb.views - lag(vb.views) OVER w AS dv,\n    vb.likes - lag(vb.likes) OVER w AS dl,\n    vb.b     - lag(vb.b)     OVER w AS gap\n  FROM vb\n  WINDOW w AS (PARTITION BY vb.video_id ORDER BY vb.b)\n),\nfallen AS (\n  SELECT\n    vd.b,\n    count(*) FILTER (WHERE vd.dv < 0) AS fell,\n    count(*)                          AS measured\n  FROM vd\n  JOIN videos v    ON v.id = vd.video_id\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE vd.gap = '$bucket'::interval\n    AND vd.dv IS NOT NULL\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n    AND (v.published_at IS NULL OR v.published_at <= vd.b - make_interval(days => $minage))\n  GROUP BY vd.b\n)\nSELECT b AS time, fell * 100.0 / NULLIF(measured, 0) AS \"Anteil mit gesunkener Aufrufzahl\"\nFROM fallen\nWHERE b < date_bin('$bucket'::interval, now(), TIMESTAMPTZ '2020-01-01')\nORDER BY b",
+          "refId": "A"
+        }
+      ],
+      "title": "Videos mit gesunkener Aufrufzahl",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Feste Fenster, unabhängig vom Zeitwähler oben. Ein plattformweiter Effekt zeigt sich als ähnliches Delta in allen Zeilen; ein Kanal-Effekt als ein Ausreißer.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          },
+          "mappings": []
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Delta %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "gradient",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-RdYlGr"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 54
+      },
+      "id": 13,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "table",
+          "rawSql": "WITH b AS (\n  SELECT\n    vs.video_id,\n    v.channel_id,\n    date_trunc('day', vs.observed_at) AS d,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.views::float8])\n       FILTER (WHERE vs.views IS NOT NULL))[2]::bigint AS views,\n    (max(ARRAY[extract(epoch FROM vs.observed_at), vs.likes::float8])\n       FILTER (WHERE vs.likes IS NOT NULL))[2]::bigint AS likes\n  FROM video_stats vs\n  JOIN videos v ON v.id = vs.video_id\n  WHERE vs.observed_at >= date_trunc('day', now()) - interval '15 days'\n  GROUP BY 1, 2, 3\n),\nd AS (\n  SELECT\n    b.channel_id,\n    b.d,\n    b.views - lag(b.views) OVER w AS dv,\n    b.likes - lag(b.likes) OVER w AS dl,\n    b.d     - lag(b.d)     OVER w AS gap\n  FROM b\n  WINDOW w AS (PARTITION BY b.video_id ORDER BY b.d)\n),\nagg AS (\n  SELECT\n    ch.title AS ch,\n    SUM(d.dl) FILTER (WHERE d.d >= date_trunc('day', now()) - interval '7 days') AS dl1,\n    SUM(d.dv) FILTER (WHERE d.d >= date_trunc('day', now()) - interval '7 days'\n                        AND d.dl IS NOT NULL) AS dv1,\n    SUM(d.dl) FILTER (WHERE d.d <  date_trunc('day', now()) - interval '7 days'\n                        AND d.d >= date_trunc('day', now()) - interval '14 days') AS dl0,\n    SUM(d.dv) FILTER (WHERE d.d <  date_trunc('day', now()) - interval '7 days'\n                        AND d.d >= date_trunc('day', now()) - interval '14 days'\n                        AND d.dl IS NOT NULL) AS dv0\n  FROM d\n  JOIN channels ch ON ch.id = d.channel_id\n  WHERE d.gap = interval '1 day'\n    AND d.dv > 0\n    AND d.d < date_trunc('day', now())\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n  GROUP BY ch.title\n)\nSELECT\n  ch AS \"Kanal\",\n  ROUND(dl1 * 1000.0 / NULLIF(dv1, 0), 2) AS \"Likes/1k (7 Tage)\",\n  ROUND(dl0 * 1000.0 / NULLIF(dv0, 0), 2) AS \"Likes/1k (Vorwoche)\",\n  ROUND((dl1 * 1000.0 / NULLIF(dv1, 0)) * 100\n        / NULLIF(dl0 * 1000.0 / NULLIF(dv0, 0), 0) - 100, 1) AS \"Delta %\",\n  dv1 AS \"neue Aufrufe (7 Tage)\"\nFROM agg\nWHERE dv1 > 0\nORDER BY 4 NULLS LAST",
+          "refId": "A"
+        }
+      ],
+      "title": "Letzte 7 Tage gegen die 7 Tage davor",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Pro Upload-Woche: aktuelle Likes bzw. erfasste Kommentare geteilt durch die aktuellen Aufrufe. Unabhängig vom Poll-Rhythmus. Zählt YouTube ab einem Stichtag mehr Aufrufe, fallen alle Kohorten ab diesem Datum ab. Nur Videos ab 30 Tagen Alter.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 0,
+            "lineWidth": 2,
+            "showPoints": "always",
+            "pointSize": 4
+          },
+          "decimals": 2,
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 54
+      },
+      "id": 14,
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "format": "time_series",
+          "rawSql": "SELECT\n  date_trunc('week', v.published_at) AS time,\n  SUM(ls.likes)::numeric * 1000 / NULLIF(SUM(ls.views), 0) AS \"Likes je 1.000 Aufrufe\",\n  SUM(cc.n)::numeric     * 1000 / NULLIF(SUM(ls.views), 0) AS \"erfasste Kommentare je 1.000 Aufrufe\"\nFROM videos v\nJOIN channels ch ON ch.id = v.channel_id\nLEFT JOIN LATERAL (\n  SELECT views, likes FROM video_stats\n  WHERE video_id = v.id AND views IS NOT NULL AND likes IS NOT NULL\n  ORDER BY observed_at DESC\n  LIMIT 1\n) ls ON TRUE\nLEFT JOIN LATERAL (\n  SELECT count(*) AS n FROM comments WHERE video_id = v.id\n) cc ON TRUE\nWHERE v.published_at IS NOT NULL\n  AND v.published_at <  now() - interval '30 days'\n  AND v.published_at >= now() - interval '3 years'\n  AND ls.views > 0\n  AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\nGROUP BY 1\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "title": "Kohorten nach Upload-Woche - Engagement je Aufruf (Lebenszeit)",
+      "type": "timeseries"
+    }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 40,
+  "tags": [
+    "datenkrake"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": "1 Tag",
+          "value": "1 day"
+        },
+        "includeAll": false,
+        "label": "Zeitfenster",
+        "multi": false,
+        "name": "bucket",
+        "options": [
+          {
+            "selected": false,
+            "text": "1 Stunde",
+            "value": "1 hour"
+          },
+          {
+            "selected": false,
+            "text": "6 Stunden",
+            "value": "6 hours"
+          },
+          {
+            "selected": true,
+            "text": "1 Tag",
+            "value": "1 day"
+          },
+          {
+            "selected": false,
+            "text": "7 Tage",
+            "value": "7 days"
+          }
+        ],
+        "query": "1 Stunde : 1 hour, 6 Stunden : 6 hours, 1 Tag : 1 day, 7 Tage : 7 days",
+        "type": "custom"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": "ab 7 Tagen",
+          "value": "7"
+        },
+        "includeAll": false,
+        "label": "Video-Mindestalter",
+        "multi": false,
+        "name": "minage",
+        "options": [
+          {
+            "selected": false,
+            "text": "alle",
+            "value": "0"
+          },
+          {
+            "selected": true,
+            "text": "ab 7 Tagen",
+            "value": "7"
+          },
+          {
+            "selected": false,
+            "text": "ab 30 Tagen",
+            "value": "30"
+          },
+          {
+            "selected": false,
+            "text": "ab 90 Tagen",
+            "value": "90"
+          }
+        ],
+        "query": "alle : 0, ab 7 Tagen : 7, ab 30 Tagen : 30, ab 90 Tagen : 90",
+        "type": "custom"
+      },
+      {
+        "allValue": ".+",
+        "current": {
+          "text": [
+            "Alle"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "datenkrake-postgres"
+        },
+        "includeAll": true,
+        "label": "Kanal",
+        "multi": true,
+        "name": "channel",
+        "query": "SELECT title AS __text, title AS __value FROM channels WHERE title IS NOT NULL ORDER BY title",
+        "refresh": 1,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Datenkrake - Engagement je Aufruf (Zählweise)",
+  "uid": "datenkrake-engagement-rate",
+  "weekStart": ""
+}

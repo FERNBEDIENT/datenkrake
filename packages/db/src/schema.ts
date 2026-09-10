@@ -75,6 +75,9 @@ export const videoStats = pgTable(
   },
   (t) => ({
     pk: primaryKey({ columns: [t.videoId, t.observedAt] }),
+    // The PK is (video_id, observed_at); the engagement-rate dashboard filters on
+    // observed_at alone and cannot use it. Without this, every panel full-scans.
+    observedIdx: index("video_stats_observed_idx").on(t.observedAt),
   }),
 );
 
@@ -91,6 +94,7 @@ export const channelStats = pgTable(
   },
   (t) => ({
     pk: primaryKey({ columns: [t.channelId, t.observedAt] }),
+    observedIdx: index("channel_stats_observed_idx").on(t.observedAt),
   }),
 );
 
