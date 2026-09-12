@@ -1,0 +1,9 @@
+slug,grp_size,channel_cluster,dim_majority_cluster,dim_majority_share,dim_n
+technikinside,size_30k_100k,cluster_1,cluster_2,0.7777777777777778,9
+steckerchecker,size_30k_100k,cluster_1,cluster_2,0.7777777777777778,9
+niels-maseberg,size_3k_10k,cluster_1,cluster_2,0.6666666666666666,6
+smarterathome,size_3k_10k,cluster_1,cluster_2,0.6666666666666666,6
+smarthomefox9323,size_over100k,cluster_1,cluster_2,0.875,8
+jonas-TechThings,size_under3k,cluster_1,cluster_2,0.625,8
+PowerHausAI,size_under3k,cluster_1,cluster_2,0.625,8
+FERN.BEDIENT,size_under3k,cluster_1,cluster_2,0.625,8

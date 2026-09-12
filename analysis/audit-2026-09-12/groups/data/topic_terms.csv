@@ -1,0 +1,9 @@
+topic_cluster,grp_topic,n_channels,top_terms
+1,topic_saugroboter-dreamy-teppich,2,"saugroboter, dreamy, teppich, schmutz, bürste, dyson, reinigen, wischsauger, reinigungsmittel, haare, reinigungsleistung, kurevo, roborock, roborok, navigation"
+2,topic_matter-beispielsweise-kindle,8,"matter, beispielsweise, kindle, echo, homekit, smattex, hue, jelly, aqara, tedee, switchboard, nuki, jedoch, switchbot, homepod"
+3,topic_ipad-nochmal-sicht,7,"ipad, nochmal, sicht, offenbar, drucken, macbook, kopfhörer, guckt, fahrrad, podcast, tisch, angucken, fort, tschüss, schiff"
+4,topic_knx-unify-mhm,7,"knx, unify, mhm, gelächter, letztendlich, wechselrichter, smartlock, elektriker, anlage, esp, wärmepumpe, moin, leuchte, ets, akara"
+5,topic_entitäten-entität-mqtt,12,"entitäten, entität, mqtt, solltest, auslöser, möchtet, helfer, beispielsweise, template, integrationen, card, tristan, backups, esp, addon"
+6,topic_esp-speaker-endeffekt,5,"esp, speaker, endeffekt, raspberry, mqtt, beispielsweise, zumindestens, platine, falle, entität, nachher, proxmox, hacks, möchtet, chat"
+7,topic_broker-mqtt-container,3,"broker, mqtt, container, relais, raspberry, knx, zellen, proxmox, ikea, endeffekt, verzeichnis, docker, bms, blogbeitrag, esp"
+8,topic_nextcloud-domain-linux,3,"nextcloud, domain, linux, raspberry, drinnen, image, next, grunde, docker, dns, beispielsweise, container, esb, enter, simpel"

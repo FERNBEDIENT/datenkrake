@@ -1,0 +1,2 @@
+video_id,handle,observed_at,prev_t,dt_h,d_views,velocity,velocity_z,ratio_prev,ratio_curr,ratio_delta,ratio_delta_z,views,prev_views,likes,prev_likes,is_short,was_livestream,video_age_at_spike_days,video_total_samples
+jn_N9dCMdMM,WeLoveTechDE,2026-09-11 20:29:27.736000+00:00,2026-09-11 16:30:20.121000+00:00,3.985448611111111,39849.0,9998.623464596729,15148.58289020155,0.048176664273512734,0.031798400132631494,-0.01637826414088124,-7227.034947278862,120635,80786.0,3836.0,3892.0,True,False,5,30

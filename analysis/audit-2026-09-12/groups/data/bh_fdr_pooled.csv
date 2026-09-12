@@ -1,0 +1,13 @@
+test,p,family,q_bh_pooled,reject_bh_pooled
+uploads_in_window,0.3990454685921248,cohort_confound (Kruskal-Wallis),0.4764138081474614,False
+stats_samples,0.1887050829215025,cohort_confound (Kruskal-Wallis),0.3234944278654329,False
+samples_per_video,0.5904457941951833,cohort_confound (Kruskal-Wallis),0.5904457941951833,False
+median_views,0.2332640386177036,cohort_confound (Kruskal-Wallis),0.34989605792655537,False
+subscribers,0.1698696047427104,cohort_confound (Kruskal-Wallis),0.3234944278654329,False
+grp_size,0.0185962807438512,agreement (permutation ARI),0.1811637672465504,False
+grp_topic,0.0301939612077584,agreement (permutation ARI),0.1811637672465504,False
+grp_cohort,0.0833833233353329,agreement (permutation ARI),0.2627474505098979,False
+grp_sponsor,0.0875824835032993,agreement (permutation ARI),0.2627474505098979,False
+grp_livestream,0.1135772845430913,agreement (permutation ARI),0.2725854829034191,False
+grp_cadence,0.2943411317736453,agreement (permutation ARI),0.3924548423648604,False
+grp_format,0.4367126574685063,agreement (permutation ARI),0.4764138081474614,False

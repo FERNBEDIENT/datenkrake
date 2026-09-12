@@ -1,0 +1,16 @@
+pair,var1,var2,spec,controls,fe,r,p,lo,hi,n,q_fdr,reject_fdr
+views vs. duration,views,duration_s,raw,(none),,0.31275919006008207,0.0,0.2955016136445511,0.3287254886012614,15131,0.0,True
+views vs. duration,views,duration_s,partial_pooled,age_days_at_snapshot+publish_hour_utc+channel_subscribers,,0.2047985133521908,0.0,0.18595815917903316,0.22390672586184604,15131,0.0,True
+views vs. duration,views,duration_s,partial_channelFE,age_days_at_snapshot+publish_hour_utc,channel_id,0.16141903942033867,0.0,0.14386397382673843,0.17963440592190744,15131,0.0,True
+views vs. speaking rate,views,transcript_speaking_rate_wpm,raw,(none),,0.22422155853956588,0.0,0.2085869043365904,0.23841037043449279,12711,0.0,True
+views vs. speaking rate,views,transcript_speaking_rate_wpm,partial_pooled,age_days_at_snapshot+duration_s+publish_hour_utc+channel_subscribers,,0.181233746168008,0.0,0.16046294750270176,0.20262305511398,8775,0.0,True
+views vs. speaking rate,views,transcript_speaking_rate_wpm,partial_channelFE,age_days_at_snapshot+duration_s+publish_hour_utc,channel_id,0.03117295233185277,0.003501216320198397,0.008822180053632145,0.05450667192833594,8775,0.0037513032002125684,True
+views vs. thumbnail brightness,views,thumb_brightness,raw,(none),,0.31410766317485594,0.0,0.3017601552525119,0.3264896134554412,19379,0.0,True
+views vs. thumbnail brightness,views,thumb_brightness,partial_pooled,age_days_at_snapshot+duration_s+publish_hour_utc+channel_subscribers,,0.19071309967046685,0.0,0.1741808389331228,0.20838875738981272,12399,0.0,True
+views vs. thumbnail brightness,views,thumb_brightness,partial_channelFE,age_days_at_snapshot+duration_s+publish_hour_utc,channel_id,0.01588866323816182,0.07690480172882452,-0.002088208204165764,0.033747976761174615,12399,0.07690480172882452,False
+views vs. likes,views,likes,raw,(none),,0.8740352076912452,0.0,0.8701271440895084,0.8780324703683151,22311,0.0,True
+views vs. likes,views,likes,partial_pooled,age_days_at_snapshot+duration_s+publish_hour_utc+channel_subscribers,,0.853996360150064,0.0,0.8474536290665954,0.8596575622401378,15079,0.0,True
+views vs. likes,views,likes,partial_channelFE,age_days_at_snapshot+duration_s+publish_hour_utc,channel_id,0.841592456634744,0.0,0.8344330402684847,0.8471194787736983,15079,0.0,True
+views vs. our fetched comment count,views,comment_count_fetched,raw,(none),,0.7879929917011887,0.0,0.7828364612824518,0.7926925311790178,22410,0.0,True
+views vs. our fetched comment count,views,comment_count_fetched,partial_pooled,age_days_at_snapshot+duration_s+publish_hour_utc+channel_subscribers,,0.7724187559013204,0.0,0.7644586450165076,0.7805463940339826,15131,0.0,True
+views vs. our fetched comment count,views,comment_count_fetched,partial_channelFE,age_days_at_snapshot+duration_s+publish_hour_utc,channel_id,0.7240774895525092,0.0,0.7131694311482902,0.7334221611138886,15131,0.0,True

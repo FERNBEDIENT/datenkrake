@@ -1,0 +1,6 @@
+mag_bucket,median_abs_step,mode_abs_step,n_nonzero_changes
+<1k,1.0,1.0,358
+1k-10k,10.0,10.0,713
+10k-30k,100.0,100.0,382
+30k-100k,100.0,100.0,460
+100k-500k,1000.0,1000.0,260

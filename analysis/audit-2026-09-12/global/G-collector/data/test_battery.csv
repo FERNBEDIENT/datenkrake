@@ -1,0 +1,5 @@
+test,rho,p,n,bh_reject_q05,q_value
+"hourly samples/h vs likes_null_rate (non-gap, post-feature hours)",0.106270698296862,1.654393224293688e-06,2024,True,6.617572897174752e-06
+coverage_fraction vs videos (catalogue size),0.5171529845214076,0.00019755594128616344,47,True,0.00019755594128616344
+coverage_fraction vs uploads_per_week (cadence),0.527157507755537,0.00014061810650091392,47,True,0.00018749080866788524
+coverage_fraction vs onboarding order,-0.5828055014291178,1.7205769348287123e-05,47,True,3.4411538696574246e-05

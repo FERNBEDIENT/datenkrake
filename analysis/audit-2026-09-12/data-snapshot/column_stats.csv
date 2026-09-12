@@ -1,0 +1,184 @@
+table,column,dtype,rows,non_null,null_rate,distinct,min,max
+channels,id,string,47,47,0.0,47,len24,len24
+channels,handle,string,47,47,0.0,47,len5,len19
+channels,title,string,47,47,0.0,47,len7,len49
+channels,description,string,47,44,0.06382978723404253,44,len20,len995
+channels,country,string,47,0,1.0,0,,
+channels,created_at,"datetime64[ms, UTC]",47,0,1.0,0,,
+channels,inserted_at,"datetime64[us, UTC]",47,47,0.0,29,2026-05-25 20:05:43.620272+00:00,2026-06-28 20:27:01.367863+00:00
+channels,avatar_url,str,47,47,0.0,47,,
+channels,avatar_path,str,47,47,0.0,47,,
+channels,banner_url,str,47,42,0.1063829787234043,42,,
+channels,banner_path,str,47,42,0.1063829787234043,42,,
+videos,id,string,22410,22410,0.0,22410,len11,len11
+videos,channel_id,string,22410,22410,0.0,47,len24,len24
+videos,published_at,"datetime64[us, UTC]",22410,22410,0.0,22327,2008-01-02 20:32:05+00:00,2026-09-12 13:00:09+00:00
+videos,duration_s,float64,22410,15131,0.32481035252119594,2575,5.0,36001.0
+videos,is_short,boolean,22410,22410,0.0,2,False,True
+videos,search_query,string,22410,22410,0.0,22293,len15,len120
+videos,tier,string,22410,22410,0.0,4,len3,len4
+videos,first_seen_at,"datetime64[us, UTC]",22410,22410,0.0,22410,2026-05-25 20:09:20.038907+00:00,2026-09-12 13:08:50.384961+00:00
+videos,last_polled_at,"datetime64[us, UTC]",22410,22410,0.0,22301,2026-06-13 07:45:50.924000+00:00,2026-09-12 13:44:08.404000+00:00
+videos,uploaded_at,"datetime64[us, UTC]",22410,22410,0.0,22327,2008-01-02 20:32:05+00:00,2026-09-12 13:00:09+00:00
+videos,was_livestream,boolean,22410,22410,0.0,2,False,True
+video_stats,video_id,string,3779942,3779942,0.0,22410,len11,len11
+video_stats,observed_at,"datetime64[us, UTC]",3779942,3779942,0.0,3774858,2026-05-25 20:09:49.549000+00:00,2026-09-12 13:44:49.472000+00:00
+video_stats,views,int64,3779942,3779942,0.0,139120,0,3662780
+video_stats,likes,float64,3779942,3610218,0.04490121806101788,10040,0.0,45990.0
+video_stats,comments,float64,3779942,0,1.0,0,,
+channel_stats,channel_id,string,1026109,1026109,0.0,47,len24,len24
+channel_stats,observed_at,"datetime64[us, UTC]",1026109,1026109,0.0,1025757,2026-05-25 20:06:11.833000+00:00,2026-09-12 13:39:57.160000+00:00
+channel_stats,subscribers,float64,1026109,1025764,0.0003362215904938459,1362,3.0,414000.0
+channel_stats,total_views,float64,1026109,0,1.0,0,,
+channel_stats,video_count,float64,1026109,1018760,0.007162007155185224,1380,1.0,2575.0
+video_titles,id,int64,23413,23413,0.0,23413,1,430718030
+video_titles,video_id,string,23413,23413,0.0,22410,len11,len11
+video_titles,title,string,23413,23413,0.0,23281,len3,len115
+video_titles,is_canonical,boolean,23413,23413,0.0,2,False,True
+video_titles,first_seen_at,"datetime64[us, UTC]",23413,23413,0.0,23413,2026-05-25 20:19:13.518417+00:00,2026-09-12 13:29:13.374168+00:00
+video_titles,last_seen_at,"datetime64[us, UTC]",23413,23413,0.0,23257,2026-05-25 20:19:13.518417+00:00,2026-09-12 13:44:59.516000+00:00
+video_titles,observation_n,int64,23413,23413,0.0,4665,1,45720
+video_descriptions,id,int64,21153,21153,0.0,21153,1,2954362
+video_descriptions,video_id,string,21153,21153,0.0,20612,len11,len11
+video_descriptions,description,string,21153,21153,0.0,19066,len4,len5000
+video_descriptions,first_seen_at,"datetime64[us, UTC]",21153,21153,0.0,21153,2026-05-29 00:02:52.512438+00:00,2026-09-12 13:19:43.435099+00:00
+video_descriptions,last_seen_at,"datetime64[us, UTC]",21153,21153,0.0,21153,2026-05-30 03:29:49.192489+00:00,2026-09-12 13:44:59.318649+00:00
+thumbnails,id,int64,23599,23599,0.0,23599,1,3243554
+thumbnails,video_id,string,23599,23599,0.0,19379,len11,len11
+thumbnails,phash,string,23599,23599,0.0,21574,len18,len18
+thumbnails,width,int64,23599,23599,0.0,10,120,1280
+thumbnails,height,int64,23599,23599,0.0,5,90,720
+thumbnails,bytes,int64,23599,23599,0.0,19571,1214,535060
+thumbnails,storage_path,string,23599,23599,0.0,23599,len45,len45
+thumbnails,custom_slot,float64,23599,466,0.9802534005678206,3,1.0,3.0
+thumbnails,first_seen_at,"datetime64[us, UTC]",23599,23599,0.0,23599,2026-05-25 20:09:58.133586+00:00,2026-09-12 13:39:33.376567+00:00
+thumbnails,last_seen_at,"datetime64[us, UTC]",23599,23599,0.0,23594,2026-05-27 09:26:22.074000+00:00,2026-09-12 13:44:59.526000+00:00
+thumbnails,observation_n,int64,23599,23599,0.0,713,1,3509
+video_variants,id,int64,8534,8534,0.0,8534,1,195742
+video_variants,video_id,string,8534,8534,0.0,7823,len11,len11
+video_variants,title_id,int64,8534,8534,0.0,8273,19,430718030
+video_variants,thumbnail_id,int64,8534,8534,0.0,8206,1,3243124
+video_variants,custom_slot,float64,8534,563,0.9340285915162878,3,1.0,3.0
+video_variants,first_seen_at,"datetime64[us, UTC]",8534,8534,0.0,8534,2026-05-25 20:59:02.221435+00:00,2026-09-12 13:29:13.602404+00:00
+video_variants,last_seen_at,"datetime64[us, UTC]",8534,8534,0.0,8533,2026-05-27 09:26:22.075000+00:00,2026-09-12 13:39:47.071000+00:00
+video_variants,observation_n,int64,8534,8534,0.0,314,1,1515
+transcripts,video_id,str,22407,22407,0.0,22407,,
+transcripts,lang,str,22407,12711,0.4327219172579997,1,,
+transcripts,is_generated,boolean,22407,12711,0.4327219172579997,2,False,True
+transcripts,segments,str,22407,22407,0.0,12707,,
+transcripts,fetched_at,"datetime64[us, UTC]",22407,22407,0.0,22407,2026-05-25 20:47:39.764429+00:00,2026-09-12 13:09:11.705622+00:00
+transcripts,is_translated,boolean,22407,12711,0.4327219172579997,2,False,True
+transcripts,no_transcript,boolean,22407,22407,0.0,2,False,True
+analysis_video,video_id,str,12711,12711,0.0,12711,,
+analysis_video,generated_at,"datetime64[us, UTC]",12711,12711,0.0,12710,2026-05-25 21:45:52.544321+00:00,2026-09-12 13:09:34.190677+00:00
+analysis_video,data,str,12711,12711,0.0,12711,,
+video_heatmap,video_id,str,1988,1988,0.0,1988,,
+video_heatmap,captured_at,"datetime64[us, UTC]",1988,1988,0.0,1988,2026-06-22 12:18:57.306745+00:00,2026-09-12 13:44:58.433455+00:00
+video_heatmap,duration_ms,int64,1988,1988,0.0,1144,6000,16007000
+video_heatmap,markers,str,1988,1988,0.0,1988,,
+video_ad_segments,video_id,str,785,785,0.0,785,,
+video_ad_segments,captured_at,"datetime64[us, UTC]",785,785,0.0,784,2026-06-22 16:06:35.152003+00:00,2026-09-12 13:09:35.373076+00:00
+video_ad_segments,duration_ms,int64,785,785,0.0,610,11000,11045000
+video_ad_segments,segments,str,785,785,0.0,419,,
+video_storyboard,video_id,str,1354,1354,0.0,1354,,
+video_storyboard,captured_at,"datetime64[us, UTC]",1354,1354,0.0,1354,2026-06-22 14:44:49.752434+00:00,2026-09-12 13:22:47.509191+00:00
+video_storyboard,level,int64,1354,1354,0.0,3,0,3
+video_storyboard,frame_width,int64,1354,1354,0.0,8,0,359
+video_storyboard,frame_height,int64,1354,1354,0.0,3,0,180
+video_storyboard,cols,int64,1354,1354,0.0,3,0,5
+video_storyboard,rows,int64,1354,1354,0.0,3,0,5
+video_storyboard,interval_ms,int64,1354,1354,0.0,5,0,10000
+video_storyboard,total_frames,int64,1354,1354,0.0,182,0,1250
+video_storyboard,sheet_count,int64,1354,1354,0.0,45,0,139
+video_storyboard,rel_dir,str,1354,1177,0.13072378138847862,1177,,
+video_storyboard,ext,str,1354,1177,0.13072378138847862,1,,
+video_music,video_id,str,253,253,0.0,253,,
+video_music,captured_at,"datetime64[us, UTC]",253,253,0.0,253,2026-06-25 21:04:57.956592+00:00,2026-09-12 13:39:58.721593+00:00
+video_music,tracks,str,253,253,0.0,151,,
+channel_posts,id,string,437,437,0.0,437,len26,len36
+channel_posts,channel_id,string,437,437,0.0,38,len24,len24
+channel_posts,sort_index,int64,437,437,0.0,12,0,11
+channel_posts,published_text,string,437,437,0.0,38,len10,len26
+channel_posts,votes_text,string,437,408,0.06636155606407323,86,len1,len3
+channel_posts,data,str,437,437,0.0,437,,
+channel_posts,first_seen_at,"datetime64[us, UTC]",437,437,0.0,437,2026-06-22 15:16:01.019039+00:00,2026-09-12 12:16:53.719267+00:00
+channel_posts,captured_at,"datetime64[us, UTC]",437,437,0.0,437,2026-06-22 15:16:06.921442+00:00,2026-09-12 13:08:38.760000+00:00
+analysis_channel,channel_id,str,47,47,0.0,47,,
+analysis_channel,generated_at,"datetime64[us, UTC]",47,47,0.0,47,2026-09-12 13:35:39.651000+00:00,2026-09-12 13:45:26.561000+00:00
+analysis_channel,data,str,47,47,0.0,47,,
+comments,id,string,802502,802502,0.0,802502,len20,len49
+comments,video_id,string,802502,802502,0.0,16665,len11,len11
+comments,author_name,string,802502,802495,8.72271969420968e-06,201413,len3,len31
+comments,author_channel_id,string,802502,802502,0.0,201185,len24,len24
+comments,author_is_creator,boolean,802502,802502,0.0,2,False,True
+comments,author_is_verified,boolean,802502,802502,0.0,2,False,True
+comments,text,string,802502,802382,0.00014953233761416662,773048,len1,len9527
+comments,like_count,int64,802502,802502,0.0,527,0,4834
+comments,reply_count,int64,802502,802502,0.0,76,0,162
+comments,is_hearted,boolean,802502,802502,0.0,2,False,True
+comments,published_time_text,string,802502,802502,0.0,246,len9,len27
+comments,rank_snapshot,float64,802502,437726,0.45454839987937723,500,1.0,500.0
+comments,first_seen_at,"datetime64[us, UTC]",802502,802502,0.0,802499,2026-05-25 21:14:37.797142+00:00,2026-09-12 13:37:51.148604+00:00
+comments,last_seen_at,"datetime64[us, UTC]",802502,802502,0.0,801059,2026-05-25 21:15:21.874291+00:00,2026-09-12 13:39:59.020000+00:00
+comments,observation_n,int64,802502,802502,0.0,53,1,53
+comments,parent_id,string,802502,364776,0.5454516001206228,192666,len20,len26
+comments,reply_level,int64,802502,802502,0.0,2,0,1
+analysis_llm_video,video_id,str,890,890,0.0,890,,
+analysis_llm_video,model,str,890,890,0.0,2,,
+analysis_llm_video,generated_at,"datetime64[us, UTC]",890,890,0.0,890,2026-06-07 12:07:13.067670+00:00,2026-06-09 21:48:44.941812+00:00
+analysis_llm_video,data,str,890,890,0.0,890,,
+analysis_llm_sponsor,brand_key,str,201,201,0.0,201,,
+analysis_llm_sponsor,brand,str,201,201,0.0,201,,
+analysis_llm_sponsor,model,str,201,201,0.0,1,,
+analysis_llm_sponsor,generated_at,"datetime64[us, UTC]",201,201,0.0,201,2026-06-10 20:42:40.238596+00:00,2026-06-10 21:01:36.378568+00:00
+analysis_llm_sponsor,videos_analyzed,int64,201,201,0.0,16,1,30
+analysis_llm_sponsor,comments_analyzed,int64,201,201,0.0,52,0,150
+analysis_llm_sponsor,data,str,201,201,0.0,201,,
+analysis_comments_video,video_id,str,2004,2004,0.0,2004,,
+analysis_comments_video,generated_at,"datetime64[us, UTC]",2004,2004,0.0,2002,2026-05-25 22:45:36.364398+00:00,2026-09-12 10:09:35.519000+00:00
+analysis_comments_video,data,str,2004,2004,0.0,2004,,
+analysis_comments_channel,channel_id,str,47,47,0.0,47,,
+analysis_comments_channel,generated_at,"datetime64[us, UTC]",47,47,0.0,47,2026-09-12 13:36:18.954000+00:00,2026-09-12 13:45:24.146000+00:00
+analysis_comments_channel,data,str,47,47,0.0,47,,
+analysis_network,scope,str,147,147,0.0,147,,
+analysis_network,generated_at,"datetime64[us, UTC]",147,147,0.0,147,2026-09-12 12:01:58.937000+00:00,2026-09-12 12:43:31.077000+00:00
+analysis_network,data,str,147,147,0.0,147,,
+thumbnail_features,video_id,str,19379,19379,0.0,19379,,
+thumbnail_features,source_phash,str,19379,19379,0.0,18025,,
+thumbnail_features,generated_at,"datetime64[us, UTC]",19379,19379,0.0,19379,2026-06-01 23:54:56.736176+00:00,2026-09-12 13:40:51.730018+00:00
+thumbnail_features,data,str,19379,19379,0.0,19235,,
+comments_meta,video_id,string,22410,22410,0.0,22410,len11,len11
+comments_meta,total_fetched,int64,22410,22410,0.0,590,0,1316
+comments_meta,last_fetched_at,"datetime64[us, UTC]",22410,22410,0.0,22409,2026-05-25 21:16:08.950436+00:00,2026-09-12 13:39:59.022000+00:00
+comments_meta,comments_disabled,boolean,22410,22410,0.0,2,False,True
+sponsor_quiz_config,sponsor_key,object,0,0,,0,,
+sponsor_quiz_config,enabled,boolean,0,0,,0,,
+sponsor_quiz_config,updated_at,"datetime64[ms, UTC]",0,0,,0,,
+api_calls,id,object,0,0,,0,,
+api_calls,observed_at,"datetime64[ms, UTC]",0,0,,0,,
+api_calls,endpoint,object,0,0,,0,,
+api_calls,units,object,0,0,,0,,
+api_calls,ok,boolean,0,0,,0,,
+kiosk_players,code,str,6,6,0.0,6,,
+kiosk_players,name,str,6,6,0.0,5,,
+kiosk_players,created_at,"datetime64[us, UTC]",6,6,0.0,6,2026-06-25 18:35:21.764509+00:00,2026-08-29 10:04:39.246911+00:00
+kiosk_scores,id,int64,42,42,0.0,42,1,42
+kiosk_scores,player_code,str,42,42,0.0,5,,
+kiosk_scores,game,str,42,42,0.0,6,,
+kiosk_scores,score,int64,42,42,0.0,31,0,30198
+kiosk_scores,max,float64,42,9,0.7857142857142857,3,4.0,8.0
+kiosk_scores,label,str,42,42,0.0,34,,
+kiosk_scores,played_at,"datetime64[us, UTC]",42,42,0.0,42,2026-06-25 18:52:08.124042+00:00,2026-08-31 12:50:48.109634+00:00
+kiosk_seen,player_code,str,343,343,0.0,5,,
+kiosk_seen,game,str,343,343,0.0,8,,
+kiosk_seen,item_id,str,343,343,0.0,299,,
+kiosk_seen,seen_at,"datetime64[us, UTC]",343,343,0.0,327,2026-06-25 19:21:25.763200+00:00,2026-08-31 12:50:47.438928+00:00
+kiosk_balances,player_code,str,3,3,0.0,3,,
+kiosk_balances,game,str,3,3,0.0,1,,
+kiosk_balances,balance,int64,3,3,0.0,3,45,1818
+kiosk_balances,updated_at,"datetime64[us, UTC]",3,3,0.0,3,2026-08-29 09:58:50.831202+00:00,2026-08-31 12:40:15.794334+00:00
+channel_stats_purged_20260619,channel_id,str,193,193,0.0,5,,
+channel_stats_purged_20260619,observed_at,"datetime64[us, UTC]",193,193,0.0,193,2026-05-25 20:06:09.300000+00:00,2026-05-27 11:32:08.325000+00:00
+channel_stats_purged_20260619,subscribers,int64,193,193,0.0,12,119,195000
+channel_stats_purged_20260619,total_views,float64,193,0,1.0,0,,
+channel_stats_purged_20260619,video_count,float64,193,189,0.020725388601036232,5,132.0,703.0

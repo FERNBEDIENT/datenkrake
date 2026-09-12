@@ -1,0 +1,2 @@
+n_comments,like_count_zero_share,like_count_median,like_count_p90,like_count_p99,like_count_max,emoji_only_share,very_short_le3_chars_share,is_hearted_share,author_is_creator_share,author_is_verified_share
+802502,0.6111586014738905,0.0,2.0,21.0,4834,0.006333940600771089,0.008149512399969097,0.14802206100420934,0.2281277803669025,0.09797109539913919

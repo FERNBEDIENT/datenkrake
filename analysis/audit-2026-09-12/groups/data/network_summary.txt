@@ -1,0 +1,1 @@
+channels=47 commenters=201185 nonzero_pairs=1013 modularity=0.1117 n_communities=3 cached_generated_at=2026-09-12 12:23:52.451000+00:00 jaccard_vs_cosine_spearman=0.9324
