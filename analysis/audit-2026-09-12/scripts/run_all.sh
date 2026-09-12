@@ -61,6 +61,7 @@ step "2. global overview + the poll-stats zero-views defect"
 run "$HERE/02_global_overview.py"
 run "$HERE/03_zero_views_bug.py"
 run "$HERE/04_composition_sunburst.py"
+run "$HERE/05_delivery_shape.py"
 
 # ---------------------------------------------------------------------------
 # 3. Family G first among the families: it produces collector_gaps.csv and the

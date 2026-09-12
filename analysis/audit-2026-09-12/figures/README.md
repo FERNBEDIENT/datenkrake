@@ -1,6 +1,6 @@
 # Figure gallery and index
 
-543 figures, snapshot `data/csv-2026-09-12` (DB clock `2026-09-12 13:44:47.079252+00`). Full provenance for every figure — source tables, producing script, SQL, N, date range — is in `../manifest.csv`; this page is the skimmable view.
+545 figures, snapshot `data/csv-2026-09-12` (DB clock `2026-09-12 13:44:47.079252+00`). Full provenance for every figure — source tables, producing script, SQL, N, date range — is in `../manifest.csv`; this page is the skimmable view.
 
 ## Contact sheets
 
@@ -452,7 +452,7 @@
 | [`xc_f2_faces_resolution_confound.png`](xc_f2_faces_resolution_confound.png) | Cross-check: does thumbnail resolution (which changed over the tracking window per the pixeledi finding) confound the reported face-count time trend? | crosscheck | `thumbnail_features videos` | n=19379 |
 | [`xc_zerobug_alt_explanations.png`](xc_zerobug_alt_explanations.png) | Cross-check: do livestream, Shorts, or single-channel concentration explain the zero-views sentinel set better than a members-only hypothesis? | crosscheck | `videos` | n=94 |
 
-### global — 96 figures
+### global — 98 figures
 
 | figure | title | scope | source tables | N |
 |---|---|---|---|---:|
@@ -544,6 +544,8 @@
 | [`g_tier_staleness.png`](g_tier_staleness.png) | Stored tier vs age-implied tier per video, by stored tier | collector | `videos` | 22410 |
 | [`gl_archive_vs_window.png`](gl_archive_vs_window.png) | Corpus publication history vs the 110-day observation window | nan | `videos` | 22410 |
 | [`gl_collector_pulse.png`](gl_collector_pulse.png) | Daily video_stats throughput with flagged coverage gaps shaded | nan | `video_stats` | 3779942 |
+| [`gl_delivery_shape.png`](gl_delivery_shape.png) | Per-channel view-delivery shape (drip-delivery screen) with format control | nan | `video_stats videos channels` | 1388 videos observed from publication; 260 long-form |
+| [`gl_delivery_shape_pervideo.png`](gl_delivery_shape_pervideo.png) | Per-video view-delivery shape: persistence and linearity, long-form only | nan | `video_stats videos channels` | 260 long-form videos observed from publication |
 | [`gl_ecdf_by_group.png`](gl_ecdf_by_group.png) | Step-ECDF of views, faceted by a-priori channel group | nan | `video_stats videos channels` | 22410 |
 | [`gl_gini_forest.png`](gl_gini_forest.png) | Dot-and-whisker: within-channel view Gini with 95% bootstrap CIs | nan | `video_stats videos` | 22239 |
 | [`gl_inequality.png`](gl_inequality.png) | Global view concentration: CCDF and Lorenz curve with bootstrap CI | nan | `video_stats videos` | 22315 |
