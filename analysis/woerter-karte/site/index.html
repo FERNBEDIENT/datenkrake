@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wörter-Karte</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; }
+  #map { position: absolute; inset: 0; background: #fff; }
+  #map.dunkel { background: #101010; }
+  #bar { position: absolute; top: 10px; left: 10px; z-index: 10; display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+         background: #1a1a1a; border: 1px solid #333; padding: 6px 8px; max-width: calc(100vw - 20px); box-sizing: border-box; }
+  #bar b { font-weight: 600; margin-right: 4px; }
+  #bar input { background: #111; color: #eee; border: 1px solid #444; padding: 4px 6px; width: 200px; font: inherit; }
+  #bar button { background: #222; color: #ddd; border: 1px solid #444; padding: 4px 8px; font: inherit; cursor: pointer; }
+  #bar button:hover { background: #2c2c2c; }
+  #bar button.on { background: #383838; border-color: #666; }
+  #hits { position: absolute; top: 46px; left: 10px; z-index: 11; background: #1a1a1a; border: 1px solid #333; max-height: 50vh; overflow: auto; min-width: 240px; }
+  #hits div { padding: 4px 8px; cursor: pointer; border-bottom: 1px solid #262626; display: flex; gap: 8px; align-items: center; }
+  #hits div:hover, #hits div.sel { background: #2c2c2c; }
+  #hits i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  #hits small { color: #888; margin-left: auto; }
+  #legend { position: absolute; top: 10px; right: 10px; z-index: 10; background: #1a1a1a; border: 1px solid #333; padding: 6px 8px; max-width: 320px; max-height: calc(100vh - 20px); overflow: auto; box-sizing: border-box; }
+  #legend h2 { font-size: 13px; margin: 0 0 6px; font-weight: 600; }
+  #legend div { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; cursor: pointer; }
+  #legend div:hover { background: #242424; }
+  #legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; position: relative; top: 1px; }
+  #legend span { color: #bbb; }
+  #legend span b { color: #eee; font-weight: 600; }
+  #legend p { margin: 6px 0 0; color: #888; font-size: 12px; }
+  .mark { border: 3px solid #000; border-radius: 50%; box-sizing: border-box; pointer-events: none; }
+  #map.dunkel .mark { border-color: #fff; }
+  #status { position: absolute; bottom: 8px; left: 10px; z-index: 10; color: #777; font-size: 12px; background: rgba(17,17,17,.7); padding: 2px 6px; }
+  #map.dunkel + #status { background: rgba(0,0,0,.5); }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) { #legend { display: none; } #bar input { width: 140px; } }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="bar">
+  <b>Wörter-Karte</b>
+  <input id="q" type="search" placeholder="Wort suchen …" autocomplete="off" spellcheck="false">
+  <button id="theme" title="Hell / Dunkel">Dunkel</button>
+  <button id="legendbtn" title="Gruppen ein/aus" class="on">Gruppen</button>
+  <button id="reset" title="Ganze Karte">Alles</button>
+</div>
+<div id="hits" hidden></div>
+<div id="legend">
+  <h2>Gruppen</h2>
+  <div id="groups"></div>
+  <p>Größe = Häufigkeit × Vernetzung, Farbe = Themengruppe, Linie = kommt im selben Titel, Transkript oder Kommentar vor. Stand 2026-09-12.</p>
+</div>
+<div id="status"></div>
+<script src="vendor/openseadragon.min.js"></script>
+<script>
+(function () {
+  var map = document.getElementById('map');
+  var q = document.getElementById('q');
+  var hits = document.getElementById('hits');
+  var legend = document.getElementById('legend');
+  var status = document.getElementById('status');
+  var theme = 'hell';
+  try { theme = localStorage.getItem('wk-theme') || 'hell'; } catch (e) {}
+  var data = { width: 27000, height: 27000, words: [], groups: [] };
+  var mark = null;
+
+  var viewer = OpenSeadragon({
+    element: map,
+    tileSources: 'tiles/' + theme + '.dzi',
+    showNavigationControl: false,
+    showNavigator: false,
+    gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
+    gestureSettingsTouch: { pinchToZoom: true, flickEnabled: true },
+    minZoomImageRatio: 0.8,
+    maxZoomPixelRatio: 2.5,
+    visibilityRatio: 0.5,
+    constrainDuringPan: true,
+    animationTime: 0.6,
+    springStiffness: 8,
+    immediateRender: true,
+    imageLoaderLimit: 8,
+    maxImageCacheCount: 400,
+    preserveViewport: true
+  });
+  applyTheme();
+
+  function applyTheme() {
+    map.classList.toggle('dunkel', theme === 'dunkel');
+    document.getElementById('theme').textContent = theme === 'dunkel' ? 'Hell' : 'Dunkel';
+  }
+
+  document.getElementById('theme').onclick = function () {
+    theme = theme === 'dunkel' ? 'hell' : 'dunkel';
+    try { localStorage.setItem('wk-theme', theme); } catch (e) {}
+    var bounds = viewer.viewport.getBounds();
+    viewer.open('tiles/' + theme + '.dzi');
+    viewer.addOnceHandler('open', function () { viewer.viewport.fitBounds(bounds, true); if (mark) placeMark(mark.word); });
+    applyTheme();
+  };
+  document.getElementById('reset').onclick = function () { clearMark(); viewer.viewport.goHome(); };
+  document.getElementById('legendbtn').onclick = function () {
+    legend.hidden = !legend.hidden;
+    this.classList.toggle('on', !legend.hidden);
+  };
+
+  function rectFor(w, pad) {
+    var r = Math.max(w.r * 4, 300) * (pad || 1);
+    return viewer.viewport.imageToViewportRectangle(new OpenSeadragon.Rect(w.x - r, w.y - r, 2 * r, 2 * r));
+  }
+  function clearMark() { if (mark) { viewer.removeOverlay(mark.el); mark = null; } }
+  function placeMark(w) {
+    clearMark();
+    var el = document.createElement('div');
+    el.className = 'mark';
+    var r = Math.max(w.r * 1.6, 40);
+    viewer.addOverlay({ element: el, location: viewer.viewport.imageToViewportRectangle(new OpenSeadragon.Rect(w.x - r, w.y - r, 2 * r, 2 * r)) });
+    mark = { el: el, word: w };
+  }
+  function goTo(w) {
+    hits.hidden = true;
+    q.value = w.w;
+    placeMark(w);
+    viewer.viewport.fitBounds(rectFor(w));
+    status.textContent = w.w + ' · ' + w.n.toLocaleString('de-DE') + ' Dokumente';
+  }
+  function goToGroup(g) {
+    var ws = data.words.filter(function (w) { return w.g === g; });
+    if (!ws.length) return;
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    ws.forEach(function (w) { x0 = Math.min(x0, w.x - w.r); y0 = Math.min(y0, w.y - w.r); x1 = Math.max(x1, w.x + w.r); y1 = Math.max(y1, w.y + w.r); });
+    clearMark();
+    viewer.viewport.fitBounds(viewer.viewport.imageToViewportRectangle(new OpenSeadragon.Rect(x0, y0, x1 - x0, y1 - y0)));
+  }
+
+  var sel = -1, list = [];
+  function render() {
+    hits.innerHTML = '';
+    list.forEach(function (w, i) {
+      var d = document.createElement('div');
+      if (i === sel) d.className = 'sel';
+      d.innerHTML = '<i style="background:' + w.c + '"></i><span></span><small>' + w.n.toLocaleString('de-DE') + '</small>';
+      d.children[1].textContent = w.w;
+      d.onmousedown = function (e) { e.preventDefault(); goTo(w); };
+      hits.appendChild(d);
+    });
+    hits.hidden = list.length === 0;
+  }
+  function search() {
+    var s = q.value.trim().toLowerCase();
+    sel = -1;
+    if (!s) { list = []; render(); return; }
+    var starts = [], contains = [];
+    data.words.forEach(function (w) {
+      var t = w.w.toLowerCase();
+      if (t.indexOf(s) === 0) starts.push(w); else if (t.indexOf(s) >= 0) contains.push(w);
+    });
+    list = starts.concat(contains).slice(0, 25);
+    render();
+  }
+  q.addEventListener('input', search);
+  q.addEventListener('focus', function () { if (list.length) hits.hidden = false; });
+  q.addEventListener('blur', function () { setTimeout(function () { hits.hidden = true; }, 150); });
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, list.length - 1); render(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); render(); e.preventDefault(); }
+    else if (e.key === 'Enter') { if (list.length) goTo(list[Math.max(sel, 0)]); e.preventDefault(); }
+    else if (e.key === 'Escape') { hits.hidden = true; q.blur(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q) { q.focus(); q.select(); e.preventDefault(); }
+  });
+
+  fetch('words.json').then(function (r) { return r.json(); }).then(function (d) {
+    data = d;
+    var box = document.getElementById('groups');
+    d.groups.forEach(function (g) {
+      if (g.size < 15) return;
+      var el = document.createElement('div');
+      el.innerHTML = '<i style="background:' + g.c + '"></i><span><b></b> · ' + g.size + ' Wörter</span>';
+      el.querySelector('b').textContent = g.top.split(', ').slice(0, 3).join(', ');
+      el.title = g.top;
+      el.onclick = function () { goToGroup(g.g); };
+      box.appendChild(el);
+    });
+    status.textContent = d.words.length + ' Wörter · Scrollen zum Zoomen, / für die Suche';
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h) { var w = d.words.find(function (x) { return x.w === h; }); if (w) viewer.addOnceHandler('open', function () { goTo(w); }); }
+  });
+})();
+</script>
+</body>
+</html>
