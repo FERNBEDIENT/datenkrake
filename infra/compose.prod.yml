@@ -136,7 +136,9 @@ services:
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.path=/prometheus"
-      - "--storage.tsdb.retention.time=90d"
+      - "--storage.tsdb.retention.time=10y"
+      # Size cap guards the shared disk (61G, ~46 MB/day of TSDB growth); raise with the disk.
+      - "--storage.tsdb.retention.size=12GB"
       - "--web.external-url=https://prometheus.datenkrake.gastspiel.rath.li"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
