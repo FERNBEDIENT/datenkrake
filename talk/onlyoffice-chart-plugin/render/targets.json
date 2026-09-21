@@ -1,0 +1,6325 @@
+{
+"channels": [
+{
+"id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"title": "Aber Einfach"
+},
+{
+"id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"title": "achNina"
+},
+{
+"id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"title": "Alex Kly"
+},
+{
+"id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"title": "Alles Automatisch"
+},
+{
+"id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"title": "appgefahren"
+},
+{
+"id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"title": "Carsten's world"
+},
+{
+"id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"title": "c't 3003"
+},
+{
+"id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"title": "CTech&Media"
+},
+{
+"id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"title": "FERNBEDIENT"
+},
+{
+"id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"title": "Flotomation | Flo"
+},
+{
+"id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"title": "haus:automation"
+},
+{
+"id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"title": "Daniel Klozbücher / IT-ION GmbH"
+},
+{
+"id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"title": "Jan Pörtner - Smart Home | Heimnetzwerk | Technik"
+},
+{
+"id": "UC-y96Krw0FjF9nJpF4Nbh9g",
+"handle": "jonas-TechThings",
+"title": "Tech:Things - Vieles Rund um Technik-Gadgets"
+},
+{
+"id": "UCl-yo1WhrZcGeCJF90jlUvg",
+"handle": "KleinesZuhause",
+"title": "Kleines Zuhause"
+},
+{
+"id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"title": "Marc testet..."
+},
+{
+"id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"title": "Meine smarte Welt"
+},
+{
+"id": "UCUCb8xPz36YBQrwlixHrZfw",
+"handle": "niels-maseberg",
+"title": "Niels Maseberg"
+},
+{
+"id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"title": "pixeledi Tech Hub"
+},
+{
+"id": "UC78B-KYk8lu9wCpJrMfY6aA",
+"handle": "PowerHausAI",
+"title": "PowerHausAI"
+},
+{
+"id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"title": "Richard Polzer"
+},
+{
+"id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"title": "simon42"
+},
+{
+"id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"title": "Smart Dome"
+},
+{
+"id": "UCrtm7z0VFSjLSMMgjHTOcGA",
+"handle": "smarterathome",
+"title": "SmarterAtHome"
+},
+{
+"id": "UCM7eEwh4LABV-lnG2yRdVFA",
+"handle": "smarterkram",
+"title": "smarterkram | Olli"
+},
+{
+"id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"title": "smart home & more"
+},
+{
+"id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"title": "SmarthomeAssistent"
+},
+{
+"id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"title": "SmartHomeFox"
+},
+{
+"id": "UCiIVot3G9fFiKBTQB9THP7w",
+"handle": "SmartHomeNerd",
+"title": "Smart Home Nerd"
+},
+{
+"id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"title": "SmartHome yourself"
+},
+{
+"id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"title": "SmartHütte"
+},
+{
+"id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"title": "Smart-Live"
+},
+{
+"id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"title": "smartrev"
+},
+{
+"id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"title": "Smartzeug"
+},
+{
+"id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"title": "smattex"
+},
+{
+"id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"title": "Spiel und Zeug"
+},
+{
+"id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"title": "Stecker Checker"
+},
+{
+"id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"title": "Steuer dein Leben"
+},
+{
+"id": "UCbyW8m3hBRICIf4Oi4ZXN1g",
+"handle": "tech_sweety",
+"title": "Tech_Sweety I Svetlana"
+},
+{
+"id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"title": "TechLicious"
+},
+{
+"id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"title": "technik inside"
+},
+{
+"id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"title": "Techpool"
+},
+{
+"id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"title": "T-Flow Smart Home"
+},
+{
+"id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"title": "Tipps, Tests & News"
+},
+{
+"id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"title": "Tristans Smartes Heim"
+},
+{
+"id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"title": "verdrahtet"
+},
+{
+"id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"title": "WeLoveTech"
+}
+],
+"videos": [
+{
+"id": "-0C2NoR92g4",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 72634
+},
+{
+"id": "-4YfAIM34ow",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 87935
+},
+{
+"id": "-9iT7lakG-w",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 167384
+},
+{
+"id": "-EIh_9MvUas",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 71162
+},
+{
+"id": "-H8T8CNsJQk",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 317177
+},
+{
+"id": "-J8_iEuXX3Q",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 31881
+},
+{
+"id": "-L0lnwOtSws",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 23273
+},
+{
+"id": "-Lr0S9JCbN4",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 171398
+},
+{
+"id": "-Rjs9VeHpto",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 69120
+},
+{
+"id": "-i_fbE9aO30",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 31790
+},
+{
+"id": "-tG_GE5KwMw",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 191541
+},
+{
+"id": "-ynpptwhhME",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 42291
+},
+{
+"id": "03JgdHTRSEc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 130946
+},
+{
+"id": "04ZdISxkWr8",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 108636
+},
+{
+"id": "07xSqi6MVLQ",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 67496
+},
+{
+"id": "09CkTVXPu-o",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 131243
+},
+{
+"id": "0A45pj7V7H0",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 131864
+},
+{
+"id": "0CSRX5ol8mY",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 678686
+},
+{
+"id": "0ExvXr52yIk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 765298
+},
+{
+"id": "0QQ3y8fgRVA",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 69209
+},
+{
+"id": "0UzYlh8bAVA",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 159341
+},
+{
+"id": "0bPLLLgMIvU",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 33630
+},
+{
+"id": "0jvumKljPt0",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 1543
+},
+{
+"id": "0lIS_65N_P0",
+"channel_id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"views": 374
+},
+{
+"id": "0pOycctZIas",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 209854
+},
+{
+"id": "0spsa3q__Sk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 292397
+},
+{
+"id": "0zP1tHHtqic",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 37463
+},
+{
+"id": "16BzMZ4ZfaY",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 403907
+},
+{
+"id": "179sD7rOHH0",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 62309
+},
+{
+"id": "18PlviZsEAE",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 141990
+},
+{
+"id": "1Ag35KQM5fM",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 52180
+},
+{
+"id": "1E-5Lkq9LHg",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 13398
+},
+{
+"id": "1EVAKRC0mUY",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 615781
+},
+{
+"id": "1MwdfLDgCvI",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 100563
+},
+{
+"id": "1Ot3teVHHjs",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 366566
+},
+{
+"id": "1VEvKXpQ_U0",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 23135
+},
+{
+"id": "1Xb4BVPXLM8",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 294257
+},
+{
+"id": "1Zn2Af1ikgA",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 527234
+},
+{
+"id": "1ayE4Ipifa8",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 33250
+},
+{
+"id": "1c-UqCeMPj8",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 101959
+},
+{
+"id": "1jKyHUztJHo",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 8943
+},
+{
+"id": "1mvLrabQ58U",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 93509
+},
+{
+"id": "1tAjc_jjpYM",
+"channel_id": "UC78B-KYk8lu9wCpJrMfY6aA",
+"handle": "PowerHausAI",
+"views": 2771
+},
+{
+"id": "1zOcvjCiGfA",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 184175
+},
+{
+"id": "1zsjlE1xEDo",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 22940
+},
+{
+"id": "21zHZ34YNaE",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 584196
+},
+{
+"id": "27kz7YXOKy4",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 92636
+},
+{
+"id": "27l_trLqa_A",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 33117
+},
+{
+"id": "2GTI00pFcLc",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 135765
+},
+{
+"id": "2IMR4RBlOHc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 516232
+},
+{
+"id": "2KVfiftAaJ0",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 111444
+},
+{
+"id": "2LKe6DOddCQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 379348
+},
+{
+"id": "2M8ykzFNC-U",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 108241
+},
+{
+"id": "2OOcaeKXaSY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 572129
+},
+{
+"id": "2RB9Yc3Wg08",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 136062
+},
+{
+"id": "2RT1V4ckkhE",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 82337
+},
+{
+"id": "2Rb3vdCjjPw",
+"channel_id": "UCiIVot3G9fFiKBTQB9THP7w",
+"handle": "SmartHomeNerd",
+"views": 16
+},
+{
+"id": "2RjsxpwMJ-k",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 75277
+},
+{
+"id": "2gF6gTgUiJY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 153657
+},
+{
+"id": "2ijlyipMEeY",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 46659
+},
+{
+"id": "2slPJRew-oQ",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 2396
+},
+{
+"id": "2yv2w4Ut2SE",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 77101
+},
+{
+"id": "36nn42abR-w",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 227540
+},
+{
+"id": "37-B-M7zhCc",
+"channel_id": "UCl-yo1WhrZcGeCJF90jlUvg",
+"handle": "KleinesZuhause",
+"views": 1827
+},
+{
+"id": "37OUtL72JvM",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 50576
+},
+{
+"id": "37yyXTKxSXI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 295400
+},
+{
+"id": "39rKFTFuURM",
+"channel_id": "UCiIVot3G9fFiKBTQB9THP7w",
+"handle": "SmartHomeNerd",
+"views": 31794
+},
+{
+"id": "39rTfPV58F4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 127574
+},
+{
+"id": "3M1eY-cUl2U",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 254461
+},
+{
+"id": "3T-WU43CKh4",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 412370
+},
+{
+"id": "3TfQXEcpbJw",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 105026
+},
+{
+"id": "3afPFg6kUdc",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 59847
+},
+{
+"id": "3dmoLIIhD4M",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 75028
+},
+{
+"id": "3esxnNFNI9U",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 107510
+},
+{
+"id": "3fsYQHoIOFU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 252964
+},
+{
+"id": "3gm71ABbXVo",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 309965
+},
+{
+"id": "3jGlPqqR2lA",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 2119
+},
+{
+"id": "3jOQ9AVjeMk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 132525
+},
+{
+"id": "3qWN-NIntMI",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 2653
+},
+{
+"id": "3qX2eveg2Z8",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 31474
+},
+{
+"id": "3saI3azMlT4",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 148910
+},
+{
+"id": "4-ipjIBMtog",
+"channel_id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"views": 797
+},
+{
+"id": "40zvJJaWbtI",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 1330
+},
+{
+"id": "42za1H8tPNQ",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 435582
+},
+{
+"id": "433BjcDwgqU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 145197
+},
+{
+"id": "46rcW_Aul3s",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 58913
+},
+{
+"id": "4F-wyxQBupw",
+"channel_id": "UCM7eEwh4LABV-lnG2yRdVFA",
+"handle": "smarterkram",
+"views": 20029
+},
+{
+"id": "4JKOQbgOlig",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 362346
+},
+{
+"id": "4KuygnAiu5k",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 1341
+},
+{
+"id": "4L67dzHsWrY",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 159282
+},
+{
+"id": "4bYE4yV_8JA",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 127255
+},
+{
+"id": "4cT3NspHRUc",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 109398
+},
+{
+"id": "4e8BnSUkY6s",
+"channel_id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"views": 68869
+},
+{
+"id": "4iRxkzd70XY",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 113761
+},
+{
+"id": "4jyzn9r0WGI",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 78918
+},
+{
+"id": "4qX8JYV9adE",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 203248
+},
+{
+"id": "52_suJg2xVM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 232363
+},
+{
+"id": "548Cd3G-eoQ",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 165874
+},
+{
+"id": "56yB10Wuvec",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 115010
+},
+{
+"id": "592TiGJv0cQ",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 172777
+},
+{
+"id": "5ElcFvWt9d0",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 102194
+},
+{
+"id": "5KSDXRD3jQ0",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 13587
+},
+{
+"id": "5VcFrqC9UMk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 182378
+},
+{
+"id": "5YxNE79Wbp0",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 138338
+},
+{
+"id": "5dq22cfibX8",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 20818
+},
+{
+"id": "5kBPHOVDZkM",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 55059
+},
+{
+"id": "5ngKmitKm5Y",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 113475
+},
+{
+"id": "5pFJHYs_Jiw",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 166906
+},
+{
+"id": "5reApY8A07U",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 158288
+},
+{
+"id": "60lvlhxnUZE",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 71136
+},
+{
+"id": "63qZKSm56-M",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 126345
+},
+{
+"id": "6K-pJc6CAeI",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 168937
+},
+{
+"id": "6ZNMRCyk1yA",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 90920
+},
+{
+"id": "6atG4JC-u5A",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 1073
+},
+{
+"id": "6eWx3Myks7U",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 204856
+},
+{
+"id": "6gyxDrDNoMw",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 115425
+},
+{
+"id": "6ju6mTntvMI",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 45993
+},
+{
+"id": "6o-Id61MWzE",
+"channel_id": "UC-y96Krw0FjF9nJpF4Nbh9g",
+"handle": "jonas-TechThings",
+"views": 46998
+},
+{
+"id": "6x1eEW25uRQ",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 108552
+},
+{
+"id": "6xCRJxyhxxU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 120669
+},
+{
+"id": "70Dvf9LNrEc",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 14476
+},
+{
+"id": "74yM0BEmBjg",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 240868
+},
+{
+"id": "781-leYRLLs",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 55548
+},
+{
+"id": "7IfL3K1T0NU",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 190181
+},
+{
+"id": "7LSGPaxK2eg",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 2457
+},
+{
+"id": "7MYc_8vShKo",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 92
+},
+{
+"id": "7OtSpb7GvUA",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 42913
+},
+{
+"id": "7Y5O1HmpzQY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 188185
+},
+{
+"id": "7YI6jeR8gTo",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 120881
+},
+{
+"id": "7kg-SsjDYCM",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 304008
+},
+{
+"id": "7qzWVDZ2M4g",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 75514
+},
+{
+"id": "7vaEDWCSay0",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 161219
+},
+{
+"id": "88aNuESBLD8",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 120662
+},
+{
+"id": "8JeIp7MnrxM",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 144280
+},
+{
+"id": "8MLoAbaBQIs",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 12751
+},
+{
+"id": "8S-q7OG5B6U",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 58202
+},
+{
+"id": "8XEEC-i5dQQ",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 127952
+},
+{
+"id": "8hd3teYW6yY",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 88547
+},
+{
+"id": "8kZg6r_zmv4",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 232069
+},
+{
+"id": "8lkfpxbMAQQ",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 176072
+},
+{
+"id": "8qBlzTRvbv0",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 70575
+},
+{
+"id": "94_GbODLIN0",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 2189
+},
+{
+"id": "95-r8HgHmcs",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 239890
+},
+{
+"id": "9Bcbw4DkQfw",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 624267
+},
+{
+"id": "9EJEXqiQmfU",
+"channel_id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"views": 101001
+},
+{
+"id": "9VbjRVaRUFI",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 22542
+},
+{
+"id": "9Y9dOK0ktQI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 113527
+},
+{
+"id": "9YkICApObvo",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 362018
+},
+{
+"id": "9b6Hb_ZlX2Y",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 30436
+},
+{
+"id": "9c5TVCLjhV0",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 5149
+},
+{
+"id": "9cUTFT7ZVYg",
+"channel_id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"views": 35609
+},
+{
+"id": "9fxJAc4NJEQ",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 642
+},
+{
+"id": "9jPL2oACwKY",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 166049
+},
+{
+"id": "9pXl2IVHUmo",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 102320
+},
+{
+"id": "9u23-nUdSZ4",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 104264
+},
+{
+"id": "A-9VVnrItnM",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 101593
+},
+{
+"id": "A09RcrOUYbc",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 97462
+},
+{
+"id": "A0_13IvBFNE",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 40
+},
+{
+"id": "A17sYeDcnws",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 128780
+},
+{
+"id": "A52TxpIzt7c",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 130861
+},
+{
+"id": "A5HJ1YnbTIk",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 21979
+},
+{
+"id": "A8N3zKUJ0yE",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 202746
+},
+{
+"id": "AFTqlvp2AUk",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 107962
+},
+{
+"id": "AK3omLeq5_0",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 5632
+},
+{
+"id": "AL391nkWGIc",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 230780
+},
+{
+"id": "AOJHgE5yv00",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 133361
+},
+{
+"id": "AOsiBv-xxis",
+"channel_id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"views": 37572
+},
+{
+"id": "ASMvbHWxd1o",
+"channel_id": "UC-y96Krw0FjF9nJpF4Nbh9g",
+"handle": "jonas-TechThings",
+"views": 2881
+},
+{
+"id": "AXGuGgEf6AU",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 92997
+},
+{
+"id": "Agegx5wC_Lo",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 440714
+},
+{
+"id": "AicX_0Ytxgg",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 210552
+},
+{
+"id": "Awfuw1OtZHg",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 543
+},
+{
+"id": "AzwAtEZFW5Q",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 115928
+},
+{
+"id": "B2D3pNJRpu8",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 1327
+},
+{
+"id": "B6L8s5YfKYo",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 195191
+},
+{
+"id": "B6wXWQqAIys",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 71754
+},
+{
+"id": "BCyNG5tIsPA",
+"channel_id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"views": 20144
+},
+{
+"id": "BKNeLLYQhSc",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 115736
+},
+{
+"id": "BLYZ7ueZNqA",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 297672
+},
+{
+"id": "BLdFaotuPhE",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 72081
+},
+{
+"id": "BNLRh4X27I0",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 69642
+},
+{
+"id": "BO7RGjQVa7Y",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 164662
+},
+{
+"id": "BSFWBDnGRMk",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 41444
+},
+{
+"id": "BTkBKz4zwZg",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 102462
+},
+{
+"id": "BUpYYtoeuA4",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 298786
+},
+{
+"id": "BXbsirOsw0g",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 155609
+},
+{
+"id": "BbpTm9-rYjo",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 191444
+},
+{
+"id": "Bc1dQFP1HNM",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 187392
+},
+{
+"id": "BdVPU-HZGHk",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 162114
+},
+{
+"id": "BeZZiNaNBvU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 110586
+},
+{
+"id": "Bg59WfXR1Zs",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 208241
+},
+{
+"id": "BgIDxzHOyhE",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 134655
+},
+{
+"id": "BkJRS9Z-tgY",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 345276
+},
+{
+"id": "BkMHnVJVKcU",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 62528
+},
+{
+"id": "BlYEp1q73FM",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 105044
+},
+{
+"id": "BpLTo7ohqEU",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 166968
+},
+{
+"id": "BrmaaIr6oJM",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 50477
+},
+{
+"id": "Bsn6JcQHoKg",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 60717
+},
+{
+"id": "Bvvc6qTepnw",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 36672
+},
+{
+"id": "BwTSTivF8sQ",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 1735723
+},
+{
+"id": "By9XWOQ136E",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 169089
+},
+{
+"id": "C61OxOGpoSE",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 39621
+},
+{
+"id": "C9hTaMChiG8",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 26255
+},
+{
+"id": "CFLbsrY0Qew",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 1053
+},
+{
+"id": "CG6n37rL820",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 54089
+},
+{
+"id": "CHLsboYypmI",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 8
+},
+{
+"id": "CHrtlQ4xH2k",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 141490
+},
+{
+"id": "CM_Q1IWNj9o",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 592733
+},
+{
+"id": "CUmiKb18YKs",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 53848
+},
+{
+"id": "CZVRVuAQnpE",
+"channel_id": "UCbyW8m3hBRICIf4Oi4ZXN1g",
+"handle": "tech_sweety",
+"views": 3289
+},
+{
+"id": "CxxSe2-m07Y",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 126841
+},
+{
+"id": "D-FFMEYzoPw",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 682
+},
+{
+"id": "D5lYX08XdqY",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 139645
+},
+{
+"id": "D97_F4HPLfI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 46872
+},
+{
+"id": "DB-0JHFEFDc",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 74386
+},
+{
+"id": "DGQ9U431on0",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 31240
+},
+{
+"id": "DIftauGHsuI",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 162108
+},
+{
+"id": "DPkrgUE9PPk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 186129
+},
+{
+"id": "DQIbbwHPAqo",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 128484
+},
+{
+"id": "DWVTOnoojVA",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 38640
+},
+{
+"id": "DWqJEhtCehM",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 1338
+},
+{
+"id": "DXb_Jnliqr8",
+"channel_id": "UCUCb8xPz36YBQrwlixHrZfw",
+"handle": "niels-maseberg",
+"views": 3493
+},
+{
+"id": "DaI4fN_MWjE",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 20
+},
+{
+"id": "DdJg11wnCRc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 124280
+},
+{
+"id": "Dev1qvhp0vM",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 592128
+},
+{
+"id": "DfbBwIhxgm8",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 19157
+},
+{
+"id": "Dh_39GmC4Mc",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 133602
+},
+{
+"id": "DpAh4pW5_NA",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 800861
+},
+{
+"id": "DsN4B0t-hZM",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 71923
+},
+{
+"id": "DtElFt57Lx0",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 38455
+},
+{
+"id": "E1TeDk2tRVw",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 40657
+},
+{
+"id": "E1tb0z8mHDI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 141959
+},
+{
+"id": "E8WfpU9_074",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 160219
+},
+{
+"id": "EAOjhmXxTuo",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 19880
+},
+{
+"id": "EC2WJcTMYiY",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 908609
+},
+{
+"id": "EEFMxeXMd1Q",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 71116
+},
+{
+"id": "EZSgsSlskKw",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 12917
+},
+{
+"id": "EZVYKFpxW6c",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 2277
+},
+{
+"id": "E_eVpmCrBZI",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 49869
+},
+{
+"id": "EfCev9MS3Cw",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 88648
+},
+{
+"id": "Eidq4GtARbo",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 125415
+},
+{
+"id": "EsNPqoHAjs0",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 379560
+},
+{
+"id": "EydJcYIlI8o",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 75945
+},
+{
+"id": "EyhsIoVUXrg",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 524196
+},
+{
+"id": "EzQBaqA8jUk",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 347769
+},
+{
+"id": "F5H6lklaPa4",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 22834
+},
+{
+"id": "F90IbgRND08",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 2173
+},
+{
+"id": "FAXeKkYyNqM",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 43177
+},
+{
+"id": "FAeMu6BWPu4",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 95957
+},
+{
+"id": "FCtF4aeOuv4",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 342007
+},
+{
+"id": "F_40dkzQfPg",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 53774
+},
+{
+"id": "FeCQ_TTlQdM",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 34298
+},
+{
+"id": "FgsA0BbWj_w",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 44154
+},
+{
+"id": "FjNkv2aPiiA",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 592242
+},
+{
+"id": "FlDjOOncB0g",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 22568
+},
+{
+"id": "FnG2Qwjg88I",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 40294
+},
+{
+"id": "FpfpLjIW5_w",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 59769
+},
+{
+"id": "Fqi34LIz7R4",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 162386
+},
+{
+"id": "FrI-9x8S_Ic",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 188787
+},
+{
+"id": "FsrF0WQC6JA",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 66656
+},
+{
+"id": "Ft-Ru1fllpc",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 218725
+},
+{
+"id": "Fux81wtZDA4",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 7290
+},
+{
+"id": "FzI3auyOdsw",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 141502
+},
+{
+"id": "G00SLJsu-_I",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 25793
+},
+{
+"id": "G1Bog28PKx8",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 432273
+},
+{
+"id": "G1CK96PqWSU",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 66454
+},
+{
+"id": "G892ii7YTL8",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 91
+},
+{
+"id": "GCqB2YntLwU",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 226282
+},
+{
+"id": "GHqvV8KHoSg",
+"channel_id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"views": 57180
+},
+{
+"id": "GI8XigRAS1Q",
+"channel_id": "UCbyW8m3hBRICIf4Oi4ZXN1g",
+"handle": "tech_sweety",
+"views": 6131
+},
+{
+"id": "GIq3A8CxUIw",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 127730
+},
+{
+"id": "GMOyTYCfovU",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 210137
+},
+{
+"id": "GQrvfio69D8",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 229492
+},
+{
+"id": "GTVUvAw8pnI",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 3113
+},
+{
+"id": "GV9cBB3j_6E",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 110844
+},
+{
+"id": "GVSns_qiztI",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 210786
+},
+{
+"id": "GZE4NSKKaZ0",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 144240
+},
+{
+"id": "GfSvnVixAfs",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 243230
+},
+{
+"id": "GgD-t3yPM3A",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 87652
+},
+{
+"id": "GqgVIWPTxuw",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 217567
+},
+{
+"id": "GuiE_T9ik78",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 5627
+},
+{
+"id": "H05IWamwr2g",
+"channel_id": "UCl-yo1WhrZcGeCJF90jlUvg",
+"handle": "KleinesZuhause",
+"views": 80820
+},
+{
+"id": "H1wp-AOSk7Y",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 25058
+},
+{
+"id": "H2l1RnQDxeE",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 54666
+},
+{
+"id": "H6fb96oFhQU",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 248399
+},
+{
+"id": "HFf3gUnNQI8",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 117325
+},
+{
+"id": "HGNJaDmRsUE",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 247798
+},
+{
+"id": "HKBofb1cnNc",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 58742
+},
+{
+"id": "HUobfQJylck",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 104975
+},
+{
+"id": "HX3mAWo91ZI",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 89539
+},
+{
+"id": "HgLisH9WG5Y",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 108883
+},
+{
+"id": "HnxTX-vKFw8",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 81150
+},
+{
+"id": "HuRgLNkgmis",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 163025
+},
+{
+"id": "HxdqUr8rD98",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 635642
+},
+{
+"id": "I71iiSqF2Yw",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 794
+},
+{
+"id": "IAuvtAWTnzY",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 168813
+},
+{
+"id": "IDpfCWEjbV4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 448180
+},
+{
+"id": "IFXFk7FwN38",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 65219
+},
+{
+"id": "IFmKthah23Y",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 19946
+},
+{
+"id": "IIgkqzO52rc",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 24475
+},
+{
+"id": "IKl2o4ChJY8",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 475267
+},
+{
+"id": "ISiGisqlR6s",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 25968
+},
+{
+"id": "IUkveGISeEY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 101678
+},
+{
+"id": "I_wusC87bxA",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 170403
+},
+{
+"id": "IaqGASd5AkA",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 37179
+},
+{
+"id": "Id8vyGfidLE",
+"channel_id": "UCbyW8m3hBRICIf4Oi4ZXN1g",
+"handle": "tech_sweety",
+"views": 5334
+},
+{
+"id": "Ifx7fsTqzis",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 78534
+},
+{
+"id": "Im1O89MhZxY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 110787
+},
+{
+"id": "IssbmXRZexw",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 179202
+},
+{
+"id": "ItabmRRaytE",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 118749
+},
+{
+"id": "IyzcgOAgRbY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 374394
+},
+{
+"id": "J3FexH-p2tk",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 45960
+},
+{
+"id": "J6Sen1ummmI",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 23446
+},
+{
+"id": "J6hS1tQtWuQ",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 230203
+},
+{
+"id": "JGx2n7rkfr8",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 231396
+},
+{
+"id": "JNNtB1PVdUM",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 337994
+},
+{
+"id": "JPC6WHL3bnI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 110592
+},
+{
+"id": "JQUoEkZhUOI",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 141289
+},
+{
+"id": "JWHDqJW-_YY",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 1667
+},
+{
+"id": "JZzcPNDHRh8",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 75285
+},
+{
+"id": "JnNBnRzxrYY",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 271599
+},
+{
+"id": "Jp5KMFXVJ8k",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 53925
+},
+{
+"id": "JwZ5t0hWulA",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 112829
+},
+{
+"id": "JyRPW8yO0o0",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 57790
+},
+{
+"id": "K9_rYf1qHv4",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 128023
+},
+{
+"id": "KEkkUogxt60",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 54278
+},
+{
+"id": "KF6mNQNiGog",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 72794
+},
+{
+"id": "KSUfEhRCW3Y",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 51519
+},
+{
+"id": "KasddyVI1u8",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 3534
+},
+{
+"id": "KexoTA1hct0",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 120717
+},
+{
+"id": "KhUKkVFDQX4",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 229818
+},
+{
+"id": "Kqzt4AqD9vM",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 98075
+},
+{
+"id": "KtBNI-xF23w",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 113612
+},
+{
+"id": "KuVTXet_Ncw",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 279776
+},
+{
+"id": "KvZRRgjfDkI",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 1389
+},
+{
+"id": "LBG51Gygg7A",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 524694
+},
+{
+"id": "LKBHjAg-hus",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 863970
+},
+{
+"id": "LQ2cgMNRips",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 40074
+},
+{
+"id": "LQ5p5501JhY",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 186864
+},
+{
+"id": "LQzyOBoj098",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 100814
+},
+{
+"id": "LRCl0f0J1TA",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 104831
+},
+{
+"id": "LS87IVTlrp8",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 82405
+},
+{
+"id": "LXX4x44uF5g",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 17347
+},
+{
+"id": "LdG2t0HTMCY",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 13901
+},
+{
+"id": "Ll3MkfVR3Nc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 197847
+},
+{
+"id": "LlqJbJzI3eU",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 79727
+},
+{
+"id": "LmNNTFgKBBw",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 155728
+},
+{
+"id": "LoUlFlMhXeM",
+"channel_id": "UCrtm7z0VFSjLSMMgjHTOcGA",
+"handle": "smarterathome",
+"views": 64739
+},
+{
+"id": "LsfOVLg2gi8",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 32
+},
+{
+"id": "LwJ5fhNpVGA",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 20815
+},
+{
+"id": "LzrqFAkcDp8",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 212556
+},
+{
+"id": "M1R8xX_HELI",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 767
+},
+{
+"id": "M6hadpFztaU",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 323563
+},
+{
+"id": "M9otV1uMwbA",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 156744
+},
+{
+"id": "MBR2HxEqL9w",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 229344
+},
+{
+"id": "MCayBntBlqk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 239270
+},
+{
+"id": "MDE2JTbujzo",
+"channel_id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"views": 4716
+},
+{
+"id": "MEHbg6SgDpc",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 111563
+},
+{
+"id": "MJioFAwJE7U",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 194525
+},
+{
+"id": "MKvDdsa6oyY",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 124164
+},
+{
+"id": "MYSRjsp3lO0",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 22317
+},
+{
+"id": "MblPSS6De54",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 283377
+},
+{
+"id": "Me1uEGq9QlI",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 68836
+},
+{
+"id": "MgMIZ_-mcT4",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 22310
+},
+{
+"id": "MjgALk_I5uY",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 40895
+},
+{
+"id": "MwSM4hTroMY",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 26910
+},
+{
+"id": "MwlKlC2gBSs",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 138616
+},
+{
+"id": "N6tY2_HU5_8",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 113343
+},
+{
+"id": "NCpylBZu8HM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 233486
+},
+{
+"id": "NK-qjmaI4bo",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 208033
+},
+{
+"id": "NK5Pykpu5JY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 440389
+},
+{
+"id": "NMbIb_-Gq54",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 13362
+},
+{
+"id": "NRdrhAtlc-M",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 266
+},
+{
+"id": "Ne2UH682x9I",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 251460
+},
+{
+"id": "Ng3iA6vu79A",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 19862
+},
+{
+"id": "Ngs7Zc-HCnc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 142647
+},
+{
+"id": "Ni5ptseC7qA",
+"channel_id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"views": 7044
+},
+{
+"id": "NomKKu7PjG0",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 5903
+},
+{
+"id": "Ntaj8g1g9no",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 485526
+},
+{
+"id": "O17d2bDVtyI",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 608940
+},
+{
+"id": "O1q2prpYuDA",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 413688
+},
+{
+"id": "O2I2YHbN4wM",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 36720
+},
+{
+"id": "O8JSvvl07fU",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 8003
+},
+{
+"id": "OJm9RONSQ7U",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 28235
+},
+{
+"id": "OOHszBodhbc",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 369404
+},
+{
+"id": "OPUlZvufK8A",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 10537
+},
+{
+"id": "OQEBes2wt8M",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 57885
+},
+{
+"id": "ORLSl8dFcdU",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 110764
+},
+{
+"id": "OT8lQH39GxU",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 15926
+},
+{
+"id": "OUPwE4_dpwQ",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 53485
+},
+{
+"id": "OUrs5Mv2L54",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 73026
+},
+{
+"id": "OjHP6QbTDUw",
+"channel_id": "UC-y96Krw0FjF9nJpF4Nbh9g",
+"handle": "jonas-TechThings",
+"views": 5991
+},
+{
+"id": "Orjj9irRJRA",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 639656
+},
+{
+"id": "Ov7MIhe7Ue8",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 69264
+},
+{
+"id": "P4Z5H0n9qf0",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 1297
+},
+{
+"id": "PDjqjs9tY7k",
+"channel_id": "UCM7eEwh4LABV-lnG2yRdVFA",
+"handle": "smarterkram",
+"views": 16314
+},
+{
+"id": "PFlsEV5H8FU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 413742
+},
+{
+"id": "PNvbv6m1Buo",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 132894
+},
+{
+"id": "PQ-Zknqvsjo",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 62885
+},
+{
+"id": "PR-ugz1uLWc",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 372311
+},
+{
+"id": "PTo82UK1f5o",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 36277
+},
+{
+"id": "PUOU5qdhMro",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 124465
+},
+{
+"id": "PY8vJifdT4E",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 58279
+},
+{
+"id": "PpE14o-NGpk",
+"channel_id": "UCiIVot3G9fFiKBTQB9THP7w",
+"handle": "SmartHomeNerd",
+"views": 63558
+},
+{
+"id": "Pqs-mvOSe3E",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 107434
+},
+{
+"id": "PsXi_4XMGNw",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 3363
+},
+{
+"id": "Q28SZpH-9GQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 532523
+},
+{
+"id": "Q6QkzJwcrEc",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 52355
+},
+{
+"id": "QF3_6VbQ7pQ",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 553584
+},
+{
+"id": "QIAHW57WO0I",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 26928
+},
+{
+"id": "QK8csnIjqFw",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 111382
+},
+{
+"id": "QKiz63OB6Xo",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 56252
+},
+{
+"id": "QOy6Z814Z7M",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 122696
+},
+{
+"id": "QRQULMZXPRQ",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 20592
+},
+{
+"id": "QXrFKhcWL38",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 170625
+},
+{
+"id": "Q_QlX8U86cI",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 151873
+},
+{
+"id": "QbCBI4uZ9s0",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 484383
+},
+{
+"id": "QdThQ92WmmA",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 152146
+},
+{
+"id": "QdjwL3KK0Ys",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 246198
+},
+{
+"id": "QhFfgoEV8Ws",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 198048
+},
+{
+"id": "QmAA5LH7HP0",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 31926
+},
+{
+"id": "QtqOit9G5Eg",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 454325
+},
+{
+"id": "R0BcrVYVx0g",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 88829
+},
+{
+"id": "R5_0RUW5kog",
+"channel_id": "UC78B-KYk8lu9wCpJrMfY6aA",
+"handle": "PowerHausAI",
+"views": 759
+},
+{
+"id": "R9JV3Pat8MY",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 142730
+},
+{
+"id": "RD2JjdKEepI",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 49714
+},
+{
+"id": "RNgXAfCV9rY",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 7624
+},
+{
+"id": "RZO91wETuvE",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 323822
+},
+{
+"id": "RbckqPEreJk",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 145264
+},
+{
+"id": "Rcr8j2LWAgg",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 104599
+},
+{
+"id": "Rf9cI9KHKfg",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 150455
+},
+{
+"id": "RhnHzXINijU",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 396889
+},
+{
+"id": "RjUBvlTxXPw",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 140067
+},
+{
+"id": "RjxucQD_xfs",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 28729
+},
+{
+"id": "RozGUafkges",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 107641
+},
+{
+"id": "S0LCGdYe8t4",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 20502
+},
+{
+"id": "S3uVkVDevQk",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 38623
+},
+{
+"id": "SGYcei4pvWQ",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 47715
+},
+{
+"id": "SLXsvXbPoag",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 52066
+},
+{
+"id": "SNg8AoiGVjM",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 854857
+},
+{
+"id": "SR6qpppjZto",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 242624
+},
+{
+"id": "SR7gk_GTa2w",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 32584
+},
+{
+"id": "STea_73AB7M",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 156540
+},
+{
+"id": "SYUj-Vl16wk",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 64820
+},
+{
+"id": "S_4VUJ-x8hE",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 352471
+},
+{
+"id": "Sf-qBddRY5k",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 8467
+},
+{
+"id": "Si23_VY7Gzo",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 57849
+},
+{
+"id": "SiclH8SwdWk",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 14530
+},
+{
+"id": "SjBVdR8dbhs",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 56593
+},
+{
+"id": "SlOci21_XoM",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 163165
+},
+{
+"id": "SmTnLw1mi1U",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 588991
+},
+{
+"id": "SpEqC9LM7xY",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 7
+},
+{
+"id": "SuU7vrNCl50",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 55096
+},
+{
+"id": "Sv1aiegbc_M",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 17751
+},
+{
+"id": "SxL9lON7Cu8",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 147650
+},
+{
+"id": "T45WSUNHrx4",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 168963
+},
+{
+"id": "T6x7b_4RU98",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 75650
+},
+{
+"id": "TCKLjhCI-bU",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 587346
+},
+{
+"id": "TEf12DVOE1g",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 135186
+},
+{
+"id": "TRSk_Qw9jiU",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 8181
+},
+{
+"id": "TSHAo7VRWgc",
+"channel_id": "UCUCb8xPz36YBQrwlixHrZfw",
+"handle": "niels-maseberg",
+"views": 5728
+},
+{
+"id": "TTy3vgLwh-c",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 353152
+},
+{
+"id": "TUHKTD81474",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 80371
+},
+{
+"id": "TWmSnGEnexQ",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 18408
+},
+{
+"id": "T_4SaI4z8G8",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 66223
+},
+{
+"id": "TavgyraNhtU",
+"channel_id": "UCiIVot3G9fFiKBTQB9THP7w",
+"handle": "SmartHomeNerd",
+"views": 50924
+},
+{
+"id": "Ti3Kt1WlZUM",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 66277
+},
+{
+"id": "Tq2QjRNYc54",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 106278
+},
+{
+"id": "TrL54jai_cE",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 28
+},
+{
+"id": "Ttbl6Jx4ltQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 190804
+},
+{
+"id": "U58ho52VbSU",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 109317
+},
+{
+"id": "UKGNtBge45w",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 64706
+},
+{
+"id": "URWNr0W_ixE",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 43938
+},
+{
+"id": "UX6X1n_c_Ak",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 2537
+},
+{
+"id": "UhPNbf4KcTc",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 26593
+},
+{
+"id": "UjhpaE_kxDI",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 90644
+},
+{
+"id": "UqYEUWg2i2Q",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 135469
+},
+{
+"id": "VEfKwGqZTEo",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 106987
+},
+{
+"id": "VJfymwNkr7A",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 308774
+},
+{
+"id": "VJqUzFei8-o",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 201902
+},
+{
+"id": "VMC2L2gRrRM",
+"channel_id": "UCrtm7z0VFSjLSMMgjHTOcGA",
+"handle": "smarterathome",
+"views": 70778
+},
+{
+"id": "VMw8DnwDj_w",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 106991
+},
+{
+"id": "VYaRf-trBhc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 160082
+},
+{
+"id": "VcuSifegMa0",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 171962
+},
+{
+"id": "VgMsjRGoMrM",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 8982
+},
+{
+"id": "ViqiBEUeBWw",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 129220
+},
+{
+"id": "VkQpLgD1O-I",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 51700
+},
+{
+"id": "Vm6N6IUop8E",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 138728
+},
+{
+"id": "VoSV-VpdX6E",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 157873
+},
+{
+"id": "VorZ2JAIpG4",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 262593
+},
+{
+"id": "VpxV2iscV5E",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 1590
+},
+{
+"id": "VxJwyK95M9c",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 3628
+},
+{
+"id": "VyS17tUh_Jg",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 23841
+},
+{
+"id": "W0S9uf2vj9k",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 80429
+},
+{
+"id": "W0UoX27HO2w",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 22801
+},
+{
+"id": "W1g0jrTinXo",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 99059
+},
+{
+"id": "WBkgBGmJF8o",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 9
+},
+{
+"id": "WFQDcMmFYIk",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 103968
+},
+{
+"id": "WFzT8vVSJkU",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 125807
+},
+{
+"id": "WKjJE3Q3fK4",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 188303
+},
+{
+"id": "WM2cG-J0BFs",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 55302
+},
+{
+"id": "WNlWDGCWL94",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 300767
+},
+{
+"id": "WOg_DQLcFfU",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 80304
+},
+{
+"id": "WRyBPMH9zf0",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 144478
+},
+{
+"id": "WU8Elg4OiMA",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 53736
+},
+{
+"id": "WW0-zIha4iw",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 322772
+},
+{
+"id": "WXqwsaTAYbM",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 84561
+},
+{
+"id": "W_ncCNI4Wo4",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 75009
+},
+{
+"id": "WaCwT9DISDw",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 247152
+},
+{
+"id": "WbFmof5gnrE",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 233787
+},
+{
+"id": "WdHHCB3ndSw",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 1731
+},
+{
+"id": "We-9jzTAPlY",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 36382
+},
+{
+"id": "Wrv1sEn6hiw",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 109738
+},
+{
+"id": "Wv1fug9iRzE",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 228306
+},
+{
+"id": "WwJTFCmasK4",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 216212
+},
+{
+"id": "WxbZ7kctXps",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 16556
+},
+{
+"id": "X2LSA8_Rh10",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 151616
+},
+{
+"id": "X2c2YN0bVlI",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 110715
+},
+{
+"id": "X9chdlbUEPs",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 63322
+},
+{
+"id": "XE4Q4X4Nu_w",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 31846
+},
+{
+"id": "XJcyJ5EYcA4",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 107966
+},
+{
+"id": "XKuUj0ojpZw",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 34791
+},
+{
+"id": "XNJH0JireDY",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 27219
+},
+{
+"id": "XPuFdLI_ApQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 125607
+},
+{
+"id": "XXN2ho367ZE",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 68999
+},
+{
+"id": "Xdlh11Bgrx4",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 368985
+},
+{
+"id": "XhCX2uzwAf4",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 602
+},
+{
+"id": "XhK5F7qWl58",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 145668
+},
+{
+"id": "XiEuCRhkzY0",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 11007
+},
+{
+"id": "XjZVI8f2cx4",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 26575
+},
+{
+"id": "XmDC2E3apmA",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 10890
+},
+{
+"id": "XnbmFqu08hI",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 11
+},
+{
+"id": "XsCVVFNuG2U",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 177331
+},
+{
+"id": "XxEkUIp4CW4",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 326510
+},
+{
+"id": "Xy3svlE4gIs",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 354467
+},
+{
+"id": "Y7bxlR-MxxM",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 137858
+},
+{
+"id": "YBZ8nEqh4RU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 212933
+},
+{
+"id": "YI5QsBWQQZI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 145867
+},
+{
+"id": "YKZc0mvvklI",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 147167
+},
+{
+"id": "YQu2C0KWSpI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 28090
+},
+{
+"id": "YRnF76mkG7U",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 111990
+},
+{
+"id": "YWISR33ApLs",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 236363
+},
+{
+"id": "Y_C9HQAI4fU",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 281227
+},
+{
+"id": "YerRUR4K2QY",
+"channel_id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"views": 51424
+},
+{
+"id": "YhaORCb2Uo4",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 63823
+},
+{
+"id": "Yi_-y08zKJ4",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 143939
+},
+{
+"id": "YkhdP9ZYi3s",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 403487
+},
+{
+"id": "Yo9c1dYgGQ0",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 148241
+},
+{
+"id": "YuH5QV-Rg2o",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 152533
+},
+{
+"id": "Z-8tZcbI06I",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 97400
+},
+{
+"id": "Z-RpxPEkBB4",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 136615
+},
+{
+"id": "Z-wUEYkNd7o",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 142794
+},
+{
+"id": "Z59YMfvlFvE",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 10796
+},
+{
+"id": "ZFlAoPEA5Rg",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 806787
+},
+{
+"id": "ZMQCejcC7M0",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 9
+},
+{
+"id": "ZOH1p1ph0VE",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 14369
+},
+{
+"id": "ZQioZoavxi4",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 128424
+},
+{
+"id": "ZRB7PPWVwho",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 208123
+},
+{
+"id": "ZVdW_S7vCa4",
+"channel_id": "UCrtm7z0VFSjLSMMgjHTOcGA",
+"handle": "smarterathome",
+"views": 88477
+},
+{
+"id": "ZWgOvGkTmXg",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 14838
+},
+{
+"id": "Z_SHFNcXLCA",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 241502
+},
+{
+"id": "Zco-kKKgLY8",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 58885
+},
+{
+"id": "ZdnRyIM9-cQ",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 135010
+},
+{
+"id": "Zg7Kdq1kF50",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 161065
+},
+{
+"id": "ZgCoizq7Cuk",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 108260
+},
+{
+"id": "Zpme5r6dQLU",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 104307
+},
+{
+"id": "ZuNG_W_qUgA",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 47193
+},
+{
+"id": "ZuyIo-TWZBo",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 37837
+},
+{
+"id": "_0wyATg7nnk",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 254949
+},
+{
+"id": "_2_4N4QuUGs",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 877074
+},
+{
+"id": "_4gejAsNyvI",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 38688
+},
+{
+"id": "_AHbR7J6fbQ",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 241526
+},
+{
+"id": "_E2FhIIY5aw",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 436637
+},
+{
+"id": "_HkbCXATNGY",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 44256
+},
+{
+"id": "_Sp0m__v5DY",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 152777
+},
+{
+"id": "_UsDOAuCUwU",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 103607
+},
+{
+"id": "_YPhHB90V3E",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 72896
+},
+{
+"id": "_agAmQqnzMI",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 108811
+},
+{
+"id": "_faVLYQBjxk",
+"channel_id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"views": 279
+},
+{
+"id": "_jCfVvSTN10",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 14
+},
+{
+"id": "_jGiKh4VBS4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 156806
+},
+{
+"id": "_jMyAnPjkLQ",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 173693
+},
+{
+"id": "_obzD4EjHC0",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 125070
+},
+{
+"id": "_prUFiF9BZk",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 114930
+},
+{
+"id": "_xjR5jq1cr8",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 103501
+},
+{
+"id": "_ynmfbC-Tzg",
+"channel_id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"views": 16551
+},
+{
+"id": "_yyznX8W1Yc",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 429121
+},
+{
+"id": "a-ZKjT8AIIk",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 166894
+},
+{
+"id": "a4FmLCYKKwI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 170385
+},
+{
+"id": "aBM6t-2_4X4",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 153318
+},
+{
+"id": "aCKLKGYiA7w",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 60432
+},
+{
+"id": "aCk1HiCFr0E",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 55831
+},
+{
+"id": "aGlFv1JJ22I",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 60271
+},
+{
+"id": "aHAJIlsU-oc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 108025
+},
+{
+"id": "aNXxnPvyN_Q",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 27346
+},
+{
+"id": "aPq8k2MronY",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 72618
+},
+{
+"id": "abOQzJ_-7wo",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 127958
+},
+{
+"id": "abpuHz_SZQg",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 10402
+},
+{
+"id": "aih0JMjp_tg",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 142342
+},
+{
+"id": "anIsuuebkN8",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 30367
+},
+{
+"id": "ans5Qvklcgg",
+"channel_id": "UCUCb8xPz36YBQrwlixHrZfw",
+"handle": "niels-maseberg",
+"views": 64366
+},
+{
+"id": "aoC3O_WB9EA",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 73258
+},
+{
+"id": "ayrMF9ENMAM",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 113128
+},
+{
+"id": "b-x8GziX13M",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 50333
+},
+{
+"id": "bFjFuWQf8lw",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 44362
+},
+{
+"id": "bK90DiEjpPI",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 15194
+},
+{
+"id": "bKoQMUFKd0s",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 575605
+},
+{
+"id": "bLQJMZh8KAc",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 80850
+},
+{
+"id": "bXGwQwbtIPU",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 38569
+},
+{
+"id": "bruKBf_BZQE",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 23469
+},
+{
+"id": "bwvbJ5qnnvQ",
+"channel_id": "UCUCb8xPz36YBQrwlixHrZfw",
+"handle": "niels-maseberg",
+"views": 2071
+},
+{
+"id": "bycsAIryFhM",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 19260
+},
+{
+"id": "c14xG8ug-04",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 155618
+},
+{
+"id": "c40GuGmOr3o",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 13
+},
+{
+"id": "cB5n_cWJor8",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 716034
+},
+{
+"id": "cBOZQULTHjk",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 139996
+},
+{
+"id": "cF48y5_lzhQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 133347
+},
+{
+"id": "cKfqzTBFssI",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 19073
+},
+{
+"id": "cNkJXEVkVbE",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 176914
+},
+{
+"id": "cQQCRlJaq08",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 443871
+},
+{
+"id": "cX21v6_x3qM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 115948
+},
+{
+"id": "cXSurX2aBlk",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 55962
+},
+{
+"id": "c_2YyznljvY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 384131
+},
+{
+"id": "cdNF5Z6AK5o",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 34927
+},
+{
+"id": "cdfbdjdY6B8",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 150656
+},
+{
+"id": "cdhNeshzTiM",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 230969
+},
+{
+"id": "ce-WFlqRFOI",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 102915
+},
+{
+"id": "cfV4NFYSQcE",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 19398
+},
+{
+"id": "chV5xwz1g_s",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 544081
+},
+{
+"id": "cj6xz-EJ6Bo",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 15694
+},
+{
+"id": "coZKcZ9dVV8",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 27844
+},
+{
+"id": "cpTGG6BIJUY",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 234836
+},
+{
+"id": "d5_yG9VAhRM",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 91071
+},
+{
+"id": "dBprHgJ2klU",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 125152
+},
+{
+"id": "dBs57O0gQkc",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 24032
+},
+{
+"id": "dF2aMhHFeLQ",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 1066
+},
+{
+"id": "dF_h8UAm3DI",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 117122
+},
+{
+"id": "dGBwnpTcZS4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 71751
+},
+{
+"id": "dJyUyL7oj64",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 819553
+},
+{
+"id": "dU40CavEFjQ",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 12425
+},
+{
+"id": "dUitQn6cknk",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 78084
+},
+{
+"id": "dc0wAgqcvgI",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 61725
+},
+{
+"id": "deHfKYaO1uA",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 85373
+},
+{
+"id": "deUSH8VNMpY",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 39945
+},
+{
+"id": "dgGvqbD4rqE",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 97360
+},
+{
+"id": "dhZl73zh_U4",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 109321
+},
+{
+"id": "didTD8czPKI",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 117802
+},
+{
+"id": "dm7pVq5vT4M",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 621963
+},
+{
+"id": "dqazA6k-fsc",
+"channel_id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"views": 62375
+},
+{
+"id": "dsJQbozy31I",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 137959
+},
+{
+"id": "dtyJvNRbKLc",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 1391
+},
+{
+"id": "e4WV_fmyoMs",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 203615
+},
+{
+"id": "e9NOvxSh_7s",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 116112
+},
+{
+"id": "eCGTGIg60DQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 121605
+},
+{
+"id": "eIAtyGq29xs",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 1951
+},
+{
+"id": "eSGIVZ8eJto",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 383214
+},
+{
+"id": "eT7bpVKRj5Q",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 544858
+},
+{
+"id": "eUcO6VS4QLk",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 111204
+},
+{
+"id": "eXGHof6BRus",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 114300
+},
+{
+"id": "eYwGMY90Bow",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 707
+},
+{
+"id": "eZ5Bgxb4eSY",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 43708
+},
+{
+"id": "enTKL3J9mkg",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 158636
+},
+{
+"id": "eti46lGTl1M",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 13092
+},
+{
+"id": "ewLm6AbyOy8",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 155870
+},
+{
+"id": "ezNF-DeBp3I",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 375347
+},
+{
+"id": "ezQ8E6u-4s8",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 892896
+},
+{
+"id": "f-OfHH4LYZ4",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 12851
+},
+{
+"id": "fAp-jgHwTZ4",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 87638
+},
+{
+"id": "fB4iIYUFc7Q",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 22150
+},
+{
+"id": "fH1cDRCESl8",
+"channel_id": "UCbyW8m3hBRICIf4Oi4ZXN1g",
+"handle": "tech_sweety",
+"views": 6085
+},
+{
+"id": "fKC2iYAZ07I",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 191156
+},
+{
+"id": "f_8PLJAwRj0",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 152615
+},
+{
+"id": "fe4Qsr3h-E0",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 103624
+},
+{
+"id": "fiLM_o4CUlw",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 6333
+},
+{
+"id": "fingCTEHGdc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 232333
+},
+{
+"id": "fqod5JMJXYM",
+"channel_id": "UCM7eEwh4LABV-lnG2yRdVFA",
+"handle": "smarterkram",
+"views": 37805
+},
+{
+"id": "fs0vDBuj-iw",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 2291
+},
+{
+"id": "fvHvvGDLGjo",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 177889
+},
+{
+"id": "fwPNSHMzf1s",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 375194
+},
+{
+"id": "g5WdodZbky4",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 851937
+},
+{
+"id": "g73I7nS5HPI",
+"channel_id": "UCbyW8m3hBRICIf4Oi4ZXN1g",
+"handle": "tech_sweety",
+"views": 43831
+},
+{
+"id": "g8WWRq2o2jg",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 84052
+},
+{
+"id": "gAL277o9DC0",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 262006
+},
+{
+"id": "gFSsPr29OpY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 101763
+},
+{
+"id": "gI93GC-Pxf0",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 51534
+},
+{
+"id": "gJNIzYjIvCA",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 36736
+},
+{
+"id": "gSR9RdMzMao",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 115430
+},
+{
+"id": "gSg4ehBi3MA",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 144351
+},
+{
+"id": "gTZqoucuTN0",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 51533
+},
+{
+"id": "gW03EounKNI",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 195690
+},
+{
+"id": "g_jqzOc5GeM",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 431412
+},
+{
+"id": "gaEqaaVHTOQ",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 892835
+},
+{
+"id": "gdv4J-Db0kA",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 165970
+},
+{
+"id": "ggHgiHpCNoc",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 24278
+},
+{
+"id": "giyo6Pv3GLo",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 52160
+},
+{
+"id": "gr04GSTNJqI",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 269552
+},
+{
+"id": "gwbWr2txtA0",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 5498
+},
+{
+"id": "h-NtA7COLsI",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 17709
+},
+{
+"id": "h0MbScgMThc",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 193305
+},
+{
+"id": "h0uxqDSpTz8",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 360141
+},
+{
+"id": "h5l2y00yeOY",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 105401
+},
+{
+"id": "h8teDBw1PYw",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 208389
+},
+{
+"id": "hDtX0kT3VEE",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 161326
+},
+{
+"id": "hEBnSUJtDpk",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 65223
+},
+{
+"id": "hUOWfTb6krI",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 35299
+},
+{
+"id": "hWQWZDHW1ME",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 545580
+},
+{
+"id": "hed7t2BNQBU",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 146597
+},
+{
+"id": "hf-Ecn9gPgo",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 62538
+},
+{
+"id": "hfOe7RgQBrk",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 490857
+},
+{
+"id": "i1AGLdDDPNw",
+"channel_id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"views": 7749
+},
+{
+"id": "i2TIjUs7nc0",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 296805
+},
+{
+"id": "i2dy8c3S6_I",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 50194
+},
+{
+"id": "i3mBRdY1gDI",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 280268
+},
+{
+"id": "i5afBfq7pVY",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 857
+},
+{
+"id": "i5s-5qORpyg",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 83870
+},
+{
+"id": "i6jURGFhEIY",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 35
+},
+{
+"id": "i7MFY-olqDk",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 409662
+},
+{
+"id": "i8Q6i05t4Bg",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 3401
+},
+{
+"id": "i9Icy2Uza2Q",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 239216
+},
+{
+"id": "iAr12iE5YzE",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 116187
+},
+{
+"id": "iAx1E_ethKA",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 366636
+},
+{
+"id": "iCXIsuCwfvg",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 88877
+},
+{
+"id": "iLQ10S6eOOQ",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 37720
+},
+{
+"id": "iMtFhich54w",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 107296
+},
+{
+"id": "iNyjEK0ttjc",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 463881
+},
+{
+"id": "iS4ZHHGwycU",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 267111
+},
+{
+"id": "iUXrq7ElPLk",
+"channel_id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"views": 34697
+},
+{
+"id": "iVhQWu7LA-A",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 17873
+},
+{
+"id": "iXSoeYQi0yg",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 77097
+},
+{
+"id": "i_c24pGjQmU",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 16730
+},
+{
+"id": "ii8Npn8H2BQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 425226
+},
+{
+"id": "inmM6yUddqI",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 106309
+},
+{
+"id": "ipvElLf709o",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 79266
+},
+{
+"id": "iwVTDWG22PI",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 68989
+},
+{
+"id": "j3lWpEFMUF4",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 52171
+},
+{
+"id": "j57JQQScSxY",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 222688
+},
+{
+"id": "j5ZpnZKAZJs",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 45134
+},
+{
+"id": "jBgUuh_CRnY",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 70302
+},
+{
+"id": "jCYfbjJTeZM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 118780
+},
+{
+"id": "jDD6dWGJZg8",
+"channel_id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"views": 4549
+},
+{
+"id": "jIn4CbIj3aA",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 243906
+},
+{
+"id": "jJ3hbjT4nCg",
+"channel_id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"views": 271
+},
+{
+"id": "jMNh8u0W274",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 25
+},
+{
+"id": "jRYvbBvL4P0",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 285678
+},
+{
+"id": "jYKdc6aDxeg",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 151079
+},
+{
+"id": "jjAHe4Khw64",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 71792
+},
+{
+"id": "jn_N9dCMdMM",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 122278
+},
+{
+"id": "jqstdyHLKDQ",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 54941
+},
+{
+"id": "juhBm_5Ce1Y",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 77263
+},
+{
+"id": "k0dGYzO9Ib0",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 377821
+},
+{
+"id": "kDdYihEsuZA",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 6879
+},
+{
+"id": "kNYBtdUAsNg",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 205149
+},
+{
+"id": "kT_x7qxQuac",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 699562
+},
+{
+"id": "kV2paGvUY88",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 151642
+},
+{
+"id": "kXlr0YJko3Q",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 232239
+},
+{
+"id": "kYcl-FJ9dcM",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 39367
+},
+{
+"id": "kYhQTOh9cmI",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 40858
+},
+{
+"id": "kZTtuiDImrg",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 491
+},
+{
+"id": "k_J7FhjWBAg",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 14450
+},
+{
+"id": "kc7xL1JL2ok",
+"channel_id": "UC-y96Krw0FjF9nJpF4Nbh9g",
+"handle": "jonas-TechThings",
+"views": 58096
+},
+{
+"id": "kem6EjHg8Og",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 3662777
+},
+{
+"id": "kiu5DGCIEBw",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 569289
+},
+{
+"id": "klNQarhkUes",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 128843
+},
+{
+"id": "klk4wdh26ec",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 697126
+},
+{
+"id": "ktGprvHi5jU",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 203112
+},
+{
+"id": "kwE4QfrpJT4",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 29531
+},
+{
+"id": "kzkfEZ74lgU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 201620
+},
+{
+"id": "l3LajeYf_nI",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 27907
+},
+{
+"id": "l3uJb9MreXg",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 80397
+},
+{
+"id": "l48ehZmMlDc",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 4952
+},
+{
+"id": "lIXoNE9Uo4w",
+"channel_id": "UCbyW8m3hBRICIf4Oi4ZXN1g",
+"handle": "tech_sweety",
+"views": 3107
+},
+{
+"id": "lJtGoD5n4BU",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 76107
+},
+{
+"id": "lKDrxJ-KUMU",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 83771
+},
+{
+"id": "l_f6hT-m4Qc",
+"channel_id": "UCQFKC_zmRnhR3DcGL4JtWuQ",
+"handle": "richardpolzer",
+"views": 1986
+},
+{
+"id": "lj8pHEX2FwM",
+"channel_id": "UCl-yo1WhrZcGeCJF90jlUvg",
+"handle": "KleinesZuhause",
+"views": 14724
+},
+{
+"id": "lqVhHL4BzXM",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 67529
+},
+{
+"id": "ls8_DCFpv1o",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 462819
+},
+{
+"id": "lzajcT1_-aQ",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 14153
+},
+{
+"id": "m2GvRU5r0Mc",
+"channel_id": "UCrtm7z0VFSjLSMMgjHTOcGA",
+"handle": "smarterathome",
+"views": 142692
+},
+{
+"id": "m3dDbq7RtH0",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 124204
+},
+{
+"id": "m7AEBmkP-08",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 6319
+},
+{
+"id": "mDIJEyElkAU",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 251717
+},
+{
+"id": "mFbK1W3LE30",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 103206
+},
+{
+"id": "mGqWq8eGweg",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 82759
+},
+{
+"id": "mIto12auaxo",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 157273
+},
+{
+"id": "mO-ytowm3XU",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 129641
+},
+{
+"id": "mX35etJzGcw",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 267242
+},
+{
+"id": "m_XxhXjfqGE",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 31316
+},
+{
+"id": "mcgrsg-9e28",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 9270
+},
+{
+"id": "mcvoiclYl1Y",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 220608
+},
+{
+"id": "mifk2g6pZcA",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 142137
+},
+{
+"id": "mkZvB0u7otM",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 202638
+},
+{
+"id": "mld_fkOeE00",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 53661
+},
+{
+"id": "mnGMI2zdNGo",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 160239
+},
+{
+"id": "moZDIedBqaY",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 399805
+},
+{
+"id": "mrHfgqnPvyE",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 1093672
+},
+{
+"id": "mulNOSsq0GE",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 141871
+},
+{
+"id": "mv4TtLk5nDM",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 158507
+},
+{
+"id": "mvcDJq6RYaI",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 68834
+},
+{
+"id": "n8WlZN4KdZY",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 57621
+},
+{
+"id": "nKXdGELBKc8",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 232703
+},
+{
+"id": "nOY70yh7IkA",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 172874
+},
+{
+"id": "nRjdgiUkhRc",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 104807
+},
+{
+"id": "nXBaemeKxZg",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 231290
+},
+{
+"id": "neSjsLvqhNA",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 37691
+},
+{
+"id": "nf41Cfi3_wU",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 24
+},
+{
+"id": "njcGoCFo78I",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 151918
+},
+{
+"id": "nl1m7M0vZ54",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 23214
+},
+{
+"id": "noEMWfvNRc8",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 157752
+},
+{
+"id": "noo1LEsei1Q",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 79880
+},
+{
+"id": "nrjlI_T9rOA",
+"channel_id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"views": 1314
+},
+{
+"id": "nvjEaUTmslA",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 67253
+},
+{
+"id": "nwZQrdy9JGE",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 116017
+},
+{
+"id": "nwf92drxMlg",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 11
+},
+{
+"id": "o2pob8YsB2I",
+"channel_id": "UCPpzG1lA071gQegxfKoKiqQ",
+"handle": "meinesmartewelt",
+"views": 41462
+},
+{
+"id": "oBZ-gusQnsQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 168327
+},
+{
+"id": "oC8BYGMeV-o",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 117135
+},
+{
+"id": "oF1_ggDZaOM",
+"channel_id": "UCUCb8xPz36YBQrwlixHrZfw",
+"handle": "niels-maseberg",
+"views": 13670
+},
+{
+"id": "oPeevX3PiXg",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 229124
+},
+{
+"id": "oQzZC74aPHc",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 179838
+},
+{
+"id": "oX6BJmIwjzk",
+"channel_id": "UCiIVot3G9fFiKBTQB9THP7w",
+"handle": "SmartHomeNerd",
+"views": 2949
+},
+{
+"id": "ogjmZb0V8M4",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 78295
+},
+{
+"id": "oi5u0ca7Rzo",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 220324
+},
+{
+"id": "olCk1L_SVow",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 86533
+},
+{
+"id": "othwIey6oeI",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 10680
+},
+{
+"id": "oucK4aSqk7c",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 13946
+},
+{
+"id": "ozyGSNLC0rI",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 16555
+},
+{
+"id": "p-DH9V5iBZk",
+"channel_id": "UCM7eEwh4LABV-lnG2yRdVFA",
+"handle": "smarterkram",
+"views": 10927
+},
+{
+"id": "p3dvOksF_VU",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 125035
+},
+{
+"id": "p6t78I4-ytA",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 12026
+},
+{
+"id": "p7zCR-Sxin4",
+"channel_id": "UCiIVot3G9fFiKBTQB9THP7w",
+"handle": "SmartHomeNerd",
+"views": 58460
+},
+{
+"id": "p8MT3EEc3WA",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 1560
+},
+{
+"id": "pB68ddIMnJQ",
+"channel_id": "UCJyUUL1IvGZCMTKK_nAIINA",
+"handle": "pixeledi",
+"views": 25192
+},
+{
+"id": "pK2DeJStDVM",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 103583
+},
+{
+"id": "pN_uamVJOnE",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 119819
+},
+{
+"id": "pOAu4t8C_Oc",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 558213
+},
+{
+"id": "pOUA5zofM0g",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 131284
+},
+{
+"id": "pR8wqOGYk-4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 142572
+},
+{
+"id": "pXhFM7kgg_U",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 60071
+},
+{
+"id": "piyqB8X5Kss",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 306236
+},
+{
+"id": "pjQJoO3d-8E",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 200047
+},
+{
+"id": "pjhq6WSGZsE",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 40162
+},
+{
+"id": "pkjX7z5cmyg",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 363711
+},
+{
+"id": "ppZLVYGt3Bg",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 144853
+},
+{
+"id": "ps7kqEXkwEs",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 405483
+},
+{
+"id": "q0XzLj9dB6I",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 1492505
+},
+{
+"id": "q1UM6grX-IM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 123730
+},
+{
+"id": "q5utDMuVhag",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 132013
+},
+{
+"id": "q8b3WfMAGP8",
+"channel_id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"views": 152210
+},
+{
+"id": "q9KRDebumfc",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 110457
+},
+{
+"id": "qAcTPe0JZhw",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 120421
+},
+{
+"id": "qBEm5qTfKs0",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 21051
+},
+{
+"id": "qVDTlPSCJ8E",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 82517
+},
+{
+"id": "qWzIxJzw5oQ",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 16432
+},
+{
+"id": "qYkUj3m6xyE",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 89109
+},
+{
+"id": "q_lwlW1NIlQ",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 133246
+},
+{
+"id": "qgwp_OaXNEU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 224554
+},
+{
+"id": "qk3xzXvrbSU",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 53407
+},
+{
+"id": "qnsVCq6C6o0",
+"channel_id": "UCiIVot3G9fFiKBTQB9THP7w",
+"handle": "SmartHomeNerd",
+"views": 64846
+},
+{
+"id": "qoA5RfK7K1U",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 148995
+},
+{
+"id": "qvB6sde-n0Y",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 143695
+},
+{
+"id": "qwXOqiCLdRA",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 129710
+},
+{
+"id": "qz7rPKgDKmE",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 69229
+},
+{
+"id": "r3Ht_LWrf2c",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 397771
+},
+{
+"id": "r4qyDl22a7o",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 31741
+},
+{
+"id": "rAHZJQhBZiw",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 584778
+},
+{
+"id": "rF70RlmEVCY",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 20606
+},
+{
+"id": "rHxqFkNqkM0",
+"channel_id": "UCd-TcFifNC20TrnEiESNumw",
+"handle": "Smarthomeyourself",
+"views": 94348
+},
+{
+"id": "rKOLpStegCc",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 76614
+},
+{
+"id": "rMvA74j0458",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 52455
+},
+{
+"id": "rV42EIEcjXE",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 116669
+},
+{
+"id": "rc4HImiaH1g",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 217288
+},
+{
+"id": "rg2kWAtSZ7Y",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 172817
+},
+{
+"id": "rkwF2jk8D2M",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 143147
+},
+{
+"id": "rlQfa3JNzks",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 215084
+},
+{
+"id": "rtd_3rINCk4",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 117773
+},
+{
+"id": "ruD0PgFRaRE",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 93622
+},
+{
+"id": "rwwy5Ktqu70",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 137588
+},
+{
+"id": "s1cyNnRd5qk",
+"channel_id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"views": 16226
+},
+{
+"id": "s6qQs4FN9B0",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 248836
+},
+{
+"id": "s73uDSKY3pA",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 120702
+},
+{
+"id": "sATOO3Hm-jA",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 89898
+},
+{
+"id": "sCqOls2XXFI",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 110244
+},
+{
+"id": "sD3G6dY_R18",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 62660
+},
+{
+"id": "sEC0NI1ujyQ",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 72017
+},
+{
+"id": "sGoYo9NskSM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 109043
+},
+{
+"id": "sNNYyU760Dc",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 362297
+},
+{
+"id": "sOHRATRX8Y4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 535263
+},
+{
+"id": "sPqkJZ5OcsM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 211085
+},
+{
+"id": "sWXyiNADbFk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 428583
+},
+{
+"id": "scoPFa1UeGs",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 250399
+},
+{
+"id": "sf8M_Q8v8Ng",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 135903
+},
+{
+"id": "sinR9HX4RmM",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 103564
+},
+{
+"id": "sk7CE2LoVEg",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 102892
+},
+{
+"id": "sykmeQTuR8A",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 36097
+},
+{
+"id": "t1PDIvc2Pc4",
+"channel_id": "UC5skEvfXKjNRnxtd5M5Yv9Q",
+"handle": "abereinfach",
+"views": 111968
+},
+{
+"id": "t2BL9JOcXfw",
+"channel_id": "UCgqVMEUtOJTby0udjMA_PYA",
+"handle": "appgefahren",
+"views": 88968
+},
+{
+"id": "t2WvJVKJpqs",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 111614
+},
+{
+"id": "tAqxhfZqjoA",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 18552
+},
+{
+"id": "tBn-i-wKs5s",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 115036
+},
+{
+"id": "tM--eCrun0c",
+"channel_id": "UCVYMlBWR5WRXQBRwWeFLn0A",
+"handle": "TheT_Flow",
+"views": 4090
+},
+{
+"id": "tN8hTsJt6BU",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 136953
+},
+{
+"id": "tRsZOmPyQJo",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 33419
+},
+{
+"id": "tSDJ9Ko23dI",
+"channel_id": "UCO7l1F-8kyiveCXyqlj96CA",
+"handle": "Flotomation",
+"views": 48487
+},
+{
+"id": "tUBwxOMVRYI",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 151265
+},
+{
+"id": "tbY3F988pgc",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 718303
+},
+{
+"id": "tgZqukb2jHo",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 204875
+},
+{
+"id": "tlFG0INQDUg",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 141993
+},
+{
+"id": "toeyPKZM2bg",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 37
+},
+{
+"id": "ttEHsjjvRS4",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 259446
+},
+{
+"id": "u-YCiFlzlZU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 176897
+},
+{
+"id": "u7FITCIF5cI",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 24541
+},
+{
+"id": "u7Ti-Jc-b3A",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 283652
+},
+{
+"id": "uAfyysiylYE",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 350587
+},
+{
+"id": "uHiknmguywE",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 53608
+},
+{
+"id": "uIMTB-Y7xA0",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 267449
+},
+{
+"id": "uXzsGQ4yhm4",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 76669
+},
+{
+"id": "uZjHeNiCq5s",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 310813
+},
+{
+"id": "uco2OgIekS4",
+"channel_id": "UC9GhECy9pXpEnzedm_w07wA",
+"handle": "Smartzeug",
+"views": 66347
+},
+{
+"id": "ughQB1e_j7g",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 27341
+},
+{
+"id": "ul5ZZCx755Y",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 57369
+},
+{
+"id": "ulBwurFGQo0",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 180596
+},
+{
+"id": "unifFVPH9B4",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 75013
+},
+{
+"id": "uqbInsCglrk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 158497
+},
+{
+"id": "uvQ2ymLriV8",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 214056
+},
+{
+"id": "uvZqZakzDQE",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 142383
+},
+{
+"id": "uwEzePULIyo",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 238959
+},
+{
+"id": "v-S3L9aahEw",
+"channel_id": "UC-5KmnMSdcO0w1ignxi4Ofw",
+"handle": "TippsTestsNews",
+"views": 67742
+},
+{
+"id": "v5QFTFtqD3w",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 160899
+},
+{
+"id": "vGJ1LYxzSBk",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 260599
+},
+{
+"id": "vGUikKbKKaA",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 148078
+},
+{
+"id": "vHy9zfa_Mzs",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 109095
+},
+{
+"id": "vJDKFL-HoKQ",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 105896
+},
+{
+"id": "vJegHQbHMVM",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 70103
+},
+{
+"id": "vNkwpJFkBa4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 124091
+},
+{
+"id": "vPXi3HrOurw",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 408151
+},
+{
+"id": "vREg53FdZ5M",
+"channel_id": "UCUCb8xPz36YBQrwlixHrZfw",
+"handle": "niels-maseberg",
+"views": 735
+},
+{
+"id": "vSK8lmnEcCY",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 115031
+},
+{
+"id": "vYVVRySM0B0",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 613178
+},
+{
+"id": "vdlm62L0K4A",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 157083
+},
+{
+"id": "vdtuU33aHrc",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 193692
+},
+{
+"id": "vfHJ8O9BreM",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 1510
+},
+{
+"id": "vgHytSNaIQ0",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 54443
+},
+{
+"id": "viC9Wyhh5fU",
+"channel_id": "UCRDCsZvUg75Bibp9qYbHivw",
+"handle": "haus_automation",
+"views": 311364
+},
+{
+"id": "vnqznMXsOLY",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 112526
+},
+{
+"id": "volB6DU8dqQ",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 73311
+},
+{
+"id": "vpw1rgDCddI",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 229370
+},
+{
+"id": "vwoy4nhLvdE",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 60439
+},
+{
+"id": "vzJEDcPSysU",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 51728
+},
+{
+"id": "wBRssO-zLig",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 51617
+},
+{
+"id": "wCUCybgK3qM",
+"channel_id": "UCXHn09U_ix_Lk4URSoAiDig",
+"handle": "FERN.BEDIENT",
+"views": 2059
+},
+{
+"id": "wCiSkHQtYEE",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 62351
+},
+{
+"id": "wKDT6mcHnyE",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 124084
+},
+{
+"id": "wbslt7r2-Xk",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 101167
+},
+{
+"id": "wgC95gJpDGI",
+"channel_id": "UCaI0fhScgG93rrjX0J5hr9w",
+"handle": "SmarthomeAssistent",
+"views": 130198
+},
+{
+"id": "wlgz4PP-8fU",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 62785
+},
+{
+"id": "wmsnXBq5ERU",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 93449
+},
+{
+"id": "wpDxSh7Jtps",
+"channel_id": "UCe06G4hqXjUlYhB-rDmns4g",
+"handle": "tristanssmartesheim",
+"views": 27324
+},
+{
+"id": "wudgwF4cV_8",
+"channel_id": "UCXKmTBTiP4rH3hjGgyDH98Q",
+"handle": "TechLicious21",
+"views": 59396
+},
+{
+"id": "wwW2GcycBZY",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 55041
+},
+{
+"id": "wzd_qH5By3E",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 438181
+},
+{
+"id": "x43n3X3kuM4",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 55387
+},
+{
+"id": "x6MNHgtkAUA",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 169472
+},
+{
+"id": "x9T9Ap491KQ",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 58218
+},
+{
+"id": "xMTijDq6sqA",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 145620
+},
+{
+"id": "xQ0rHC02YYc",
+"channel_id": "UCOyx07uWVpEgQClNRz2x-gA",
+"handle": "alles-automatisch",
+"views": 40309
+},
+{
+"id": "xQ2M-1Apmqw",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 38332
+},
+{
+"id": "xTmFKa8BGws",
+"channel_id": "UCvU3GpIlqhoO64SKM53LEYw",
+"handle": "WeLoveTechDE",
+"views": 1111201
+},
+{
+"id": "xVMp1sXcb_k",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 102745
+},
+{
+"id": "xZNu-qx07dE",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 108041
+},
+{
+"id": "xaz51n1PqbU",
+"channel_id": "UC9rJWdu8-jyyxo73DPevpKg",
+"handle": "smartlivenet",
+"views": 94296
+},
+{
+"id": "xb-S8pWtwu4",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 119056
+},
+{
+"id": "xcISTbt6cEw",
+"channel_id": "UCKubwNhhZgd7tn9K8VdwxkQ",
+"handle": "smarthomefox9323",
+"views": 105369
+},
+{
+"id": "xcbzm5Taxvw",
+"channel_id": "UCNvXHh8fiVdYo4NkbHph-9w",
+"handle": "smartrev",
+"views": 92151
+},
+{
+"id": "xcznTcHLte4",
+"channel_id": "UCz2tJ0QDNx8uA189xvMyMfA",
+"handle": "achNina",
+"views": 925366
+},
+{
+"id": "xgyZWnliZwQ",
+"channel_id": "UCmFmdM1ZMo0xJW-A4vMrcfw",
+"handle": "JanPoertner",
+"views": 95526
+},
+{
+"id": "xhf7Lo6dXKM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 105437
+},
+{
+"id": "xhwjEna8Lyo",
+"channel_id": "UCkwdS6Kc2yibIyjM04A0bFQ",
+"handle": "smarthome_more",
+"views": 1414
+},
+{
+"id": "xsSsGEaRrT0",
+"channel_id": "UC66phreQvczj6k74rwLCqLQ",
+"handle": "carstensworld",
+"views": 19310
+},
+{
+"id": "xsjZwdmgu1o",
+"channel_id": "UCkiS_mf8Y6YkkVThPIn8uDQ",
+"handle": "smarthuette",
+"views": 8
+},
+{
+"id": "xtvKw2BL_KA",
+"channel_id": "UC8RvGxjoMXrUj5g6TTkJMEw",
+"handle": "SmartDome",
+"views": 538
+},
+{
+"id": "y95q79dLxq4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 106968
+},
+{
+"id": "yFAXUlcOmEA",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 198996
+},
+{
+"id": "yKHrxseX2wU",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 161654
+},
+{
+"id": "yMtmUNJRzys",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 79737
+},
+{
+"id": "yT-Ym0QkTO4",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 154491
+},
+{
+"id": "yTcTPa2iax8",
+"channel_id": "UCJJ0fiqPkZ3obx-JWU13YJQ",
+"handle": "marctestet",
+"views": 245353
+},
+{
+"id": "yUQ5BbHD_dI",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 209223
+},
+{
+"id": "yVhqc2jI-OA",
+"channel_id": "UCDkSQpc1PUXPY0ipXTDUKjA",
+"handle": "smattex-smarthome",
+"views": 26162
+},
+{
+"id": "yYp4tOC0ffE",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 133217
+},
+{
+"id": "y_FkxfbXOaE",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 142966
+},
+{
+"id": "yf0w7fu_KYw",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 221688
+},
+{
+"id": "yp7ZDe6VlVM",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 67074
+},
+{
+"id": "yp8riMUhbt8",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 244893
+},
+{
+"id": "ysaDWTdgzBs",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 123141
+},
+{
+"id": "yyLjYkXLCsA",
+"channel_id": "UCGhqHo8Qfv1WSqFvK2eLugA",
+"handle": "Techpool",
+"views": 117622
+},
+{
+"id": "z-4qCDg46cc",
+"channel_id": "UC0zj_ofOhrOkkXgLCRpOiBw",
+"handle": "steckerchecker",
+"views": 144050
+},
+{
+"id": "z-gL6KYN2Ak",
+"channel_id": "UCrtm7z0VFSjLSMMgjHTOcGA",
+"handle": "smarterathome",
+"views": 52679
+},
+{
+"id": "z2ywHiE50N0",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 38166
+},
+{
+"id": "z37bD9JJ3sI",
+"channel_id": "UCGzvjCcqc9U6KkmgNx9t6VA",
+"handle": "it-ion",
+"views": 106754
+},
+{
+"id": "z5wjhQXRaKk",
+"channel_id": "UC-y96Krw0FjF9nJpF4Nbh9g",
+"handle": "jonas-TechThings",
+"views": 4675
+},
+{
+"id": "z7N-lMZ3XCc",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 59429
+},
+{
+"id": "z8IJ5YiaWw0",
+"channel_id": "UCvgSyOl0NdnpBEYF7fX7Y_A",
+"handle": "alkly",
+"views": 56571
+},
+{
+"id": "z8v7BfyFQvk",
+"channel_id": "UC6tOdC66bmw1PTYZ9Mxup0g",
+"handle": "SteuerdeinLeben",
+"views": 61308
+},
+{
+"id": "zBqTB2soAxA",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 62113
+},
+{
+"id": "zMFD_NA27Wo",
+"channel_id": "UCiU--5PKQOMdfMTG7dTKc7g",
+"handle": "simon42",
+"views": 218343
+},
+{
+"id": "zMzIBcyE01w",
+"channel_id": "UCoOZ8x60iJYz8aqpKZJ5Mkw",
+"handle": "CTechMedia",
+"views": 73586
+},
+{
+"id": "zVa5oix2oAw",
+"channel_id": "UC0rgZGosPuTxo2sWM-8KLOg",
+"handle": "technikinside",
+"views": 161952
+},
+{
+"id": "zZG5CGwODQo",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 134633
+},
+{
+"id": "zdkr23jcF38",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 146471
+},
+{
+"id": "zoiasiMe5Ks",
+"channel_id": "UCbyW8m3hBRICIf4Oi4ZXN1g",
+"handle": "tech_sweety",
+"views": 796
+},
+{
+"id": "ztPVkJ1Pn8w",
+"channel_id": "UCYh0OOdITnYFgkO_vjuvupA",
+"handle": "verdrahtet",
+"views": 57646
+},
+{
+"id": "zu_BPTw9bns",
+"channel_id": "UCM1jNA8DM90LE4ywxBe8RmA",
+"handle": "spielundzeug",
+"views": 214212
+},
+{
+"id": "zw_oAuLcXxM",
+"channel_id": "UC1t9VFj-O6YUDPQxaVg-NkQ",
+"handle": "ct3003",
+"views": 265941
+}
+]
+}

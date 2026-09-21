@@ -1,0 +1,11 @@
+[Unit]
+Description=Render Datenkrake app charts for the ONLYOFFICE chart plugin
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/datenkrake-charts-render/run.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=6h

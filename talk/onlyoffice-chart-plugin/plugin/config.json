@@ -1,0 +1,25 @@
+{
+	"name": "Datenkrake-Diagramme",
+	"nameLocale": { "de": "Datenkrake-Diagramme" },
+	"guid": "asc.{92168885-74FD-4B53-9EA5-FAE07376A2D6}",
+	"version": "1.0.0",
+	"minVersion": "9.0.0",
+	"offered": "FERNBEDIENT",
+
+	"variations": [
+		{
+			"description": "Find a Datenkrake audit chart and put it on the slide with its source line.",
+			"descriptionLocale": { "de": "Diagramme aus dem Datenkrake-Audit suchen und mit Quellenzeile auf die Folie setzen." },
+			"url": "index.html",
+			"icons": "resources/%theme-type%(light|dark)/icon%scale%(default).%extension%(png)",
+			"isViewer": false,
+			"isDisplayedInViewer": false,
+			"EditorsSupport": [ "slide" ],
+			"type": "panel",
+			"initDataType": "ole",
+			"initData": "",
+			"isUpdateOleOnResize": false,
+			"buttons": []
+		}
+	]
+}

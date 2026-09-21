@@ -1,0 +1,56 @@
+# oauth2-proxy that gates https://woerter.datenkrake.gastspiel.rath.li (the Datenkrake maps).
+# Deployed to /opt/datenkrake-karten/ on VM 102. Secrets in .env next to this file (root-only):
+# OAUTH2_PROXY_CLIENT_SECRET, OAUTH2_PROXY_COOKIE_SECRET.
+#
+# Why its own proxy: the shared datenkrake oauth2-proxy (:4180) authenticates against the
+# authentik app `datenkrake`, and everyone who can log in there also reaches the dashboard,
+# the kiosk and Grafana. This proxy uses its own authentik app `datenkrake-karten`, so a
+# member of the group `karten` can open the maps and nothing else. Members of
+# realm-datenkrake keep access as before.
+#
+#   sudo docker compose --project-directory /opt/datenkrake-karten \
+#     -f /opt/datenkrake-karten/docker-compose.yml --env-file /opt/datenkrake-karten/.env up -d
+services:
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.7.1
+    container_name: datenkrake-karten-oauth2-proxy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4183:4180"
+    # Joins the datenkrake stack's network purely to reach its redis for session storage.
+    networks:
+      - datenkrake
+    env_file: .env
+    environment:
+      OAUTH2_PROXY_PROVIDER: oidc
+      OAUTH2_PROXY_OIDC_ISSUER_URL: https://identitaet.rathblume.de/application/o/datenkrake-karten/
+      OAUTH2_PROXY_CLIENT_ID: datenkrake-karten
+      OAUTH2_PROXY_REDIRECT_URL: https://woerter.datenkrake.gastspiel.rath.li/oauth2/callback
+      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      OAUTH2_PROXY_UPSTREAMS: static://202
+      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
+      OAUTH2_PROXY_CODE_CHALLENGE_METHOD: S256
+      OAUTH2_PROXY_SCOPE: openid email profile
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      # Only these groups may pass. `karten` = maps only, realm-datenkrake = the old crowd.
+      OAUTH2_PROXY_ALLOWED_GROUPS: karten,realm-datenkrake
+      # Host-only cookie: it must NOT be shared with datenkrake.gastspiel.rath.li, otherwise
+      # a maps-only session would be presented to the dashboard's proxy as well.
+      OAUTH2_PROXY_COOKIE_NAME: _datenkrake_karten
+      OAUTH2_PROXY_COOKIE_SECURE: "true"
+      OAUTH2_PROXY_COOKIE_SAMESITE: lax
+      OAUTH2_PROXY_COOKIE_EXPIRE: 168h
+      OAUTH2_PROXY_COOKIE_REFRESH: 1h
+      # authentik's tokens do not fit in a 4kb cookie. Without Redis the session is split
+      # across _datenkrake_karten_0, _1, … which leaves nginx's auth cache key (built from
+      # the cookie) empty. Keep the session server-side, like the shared datenkrake proxy.
+      OAUTH2_PROXY_SESSION_STORE_TYPE: redis
+      OAUTH2_PROXY_REDIS_CONNECTION_URL: redis://redis:6379/3
+      OAUTH2_PROXY_WHITELIST_DOMAINS: woerter.datenkrake.gastspiel.rath.li
+      OAUTH2_PROXY_SET_XAUTHREQUEST: "true"
+
+networks:
+  datenkrake:
+    external: true
+    name: datenkrake_default

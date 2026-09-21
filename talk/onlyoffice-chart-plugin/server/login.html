@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Angemeldet</title>
+<body style="background:#1a1a19;color:#c3c2b7;font:14px monospace;padding:2em">
+Angemeldet. Das Diagramm-Panel lädt jetzt von selbst.<br>Dieses Fenster kann geschlossen werden.
+<script>
+try { if (window.opener) window.opener.postMessage("datenkrake-charts-login", location.origin); } catch (e) {}
+setTimeout(function () { window.close(); }, 400);
+</script>
+</body>

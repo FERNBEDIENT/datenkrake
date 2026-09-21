@@ -282,8 +282,11 @@ def check_runall():
         if not (dk.AUDIT / f"scripts/ch_batch{b}.py").exists():
             miss.append(f"scripts/ch_batch{b}.py")
     # Every script in the tree should be reachable from run_all.sh, or be a library.
+    # cx_* and 93_render_lib are the coverage set's shared modules: imported by
+    # 92/94/95/98, never run on their own (CHART_COVERAGE_BRIEF.md section 7).
     LIBS = {"dk.py", "ch_common.py", "30_common.py", "50_lib.py", "f1_util.py",
-            "grouplib.py", "99_verify.py", "export_snapshot.sh"}
+            "grouplib.py", "99_verify.py", "export_snapshot.sh",
+            "cx_metrics.py", "cx_labels.py", "cx_registry.py", "93_render_lib.py"}
     all_py = {p for p in dk.AUDIT.rglob("*.py") if "__pycache__" not in p.parts}
     named = set()
     for m in re.finditer(r'([0-9a-zA-Z_]+)\.py', txt):

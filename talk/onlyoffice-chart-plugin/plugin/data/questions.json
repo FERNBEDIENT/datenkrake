@@ -1,0 +1,81 @@
+{
+  "_comment": "\"Nach Frage\" on the start page. Each question lists chart families (shown first, in this order) and optionally a search text whose results follow. Family keys: m:<metric id> (audit metric, all levels), v:<kind> (video charts), ch:<template> (older channel charts), a:<name> (one older figure), app:c/<tab>/<title>, app:v/<tab>/<title>, app:g/<page>/<title>, grafana:<page>. custom: offers \"Eigene Abbildung\" with this scope. tests/search.test.mjs checks that every family exists.",
+  "questions": [
+    {
+      "id": "wachstum",
+      "label": "Wie wächst ein Kanal?",
+      "families": ["v:aufrufe", "m:video_stats__views_per_day", "m:channel_stats__subs_per_day", "app:c/uberblick/abonnenten-verlauf", "grafana:grafana-wachstum-1", "grafana:grafana-wachstum-2", "ch:growth", "ch:velocity_1", "m:channel_stats__videos_added"]
+    },
+    {
+      "id": "ungleich",
+      "label": "Wie ungleich verteilen sich die Aufrufe?",
+      "families": ["a:gl_inequality_1", "a:gl_inequality_2", "m:video_stats__views_latest", "ch:viewtail_1", "ch:viewtail_2", "app:g/kiosk-videos/aufruf-ungleichheit"]
+    },
+    {
+      "id": "werbung-position",
+      "label": "Wo sitzt die Werbung im Video?",
+      "families": ["m:video_ad_segments__position_density", "v:werbung", "m:video_ad_segments__start_pct", "m:analysis_llm_sponsor__creator_typicalPlacement", "m:video_ad_segments__len_s", "m:video_ad_segments__segments_per_video"]
+    },
+    {
+      "id": "sponsoren",
+      "label": "Wie viele Videos haben Sponsoren, und wie offen wird es gesagt?",
+      "families": ["m:analysis_llm_video__videoStats_hasSponsor", "m:video_ad_segments__has_segment", "m:analysis_llm_sponsor__creator_disclosureQuality", "m:analysis_llm_sponsor__creator_recurringSponsor", "m:analysis_llm_video__description_sponsors_strings", "m:analysis_channel__sponsorVideoCount", "app:g/kiosk-werbung/eigenwerbung"]
+    },
+    {
+      "id": "upload-zeit",
+      "label": "Wann wird hochgeladen?",
+      "families": ["m:videos__published_hour_x_weekday", "m:videos__published_at", "m:videos__published_at_x_is_short", "ch:cadence", "app:c/dashboard/veroffentlichungs-heatmap-1", "app:g/kiosk-rezept/7-upload-timing"]
+    },
+    {
+      "id": "gross-klein",
+      "label": "Wie unterscheiden sich große und kleine Kanäle?",
+      "families": ["m:channel_stats__subscribers_latest", "m:channel_stats__subs_vs_videos", "m:videos__videos_per_channel"],
+      "custom": {"scope": "groups", "dim": "grp_size", "hint": "Eine Messgröße als Gruppenvergleich nach Kanalgröße zeichnen"}
+    },
+    {
+      "id": "kommentare-themen",
+      "label": "Worüber wird kommentiert?",
+      "families": ["m:analysis_comments_video__topUnigrams_strings", "m:analysis_comments_video__topEntities_strings", "m:analysis_comments_channel__intentsRatePer100_contentRequest", "m:analysis_comments_channel__intentsRatePer100_productInquiry", "m:analysis_comments_channel__intentsRatePer100_howToQuestion", "m:analysis_llm_video__comments_themes_count", "app:v/community/was-das-publikum-will", "app:g/kommentare/antwort-verteilung"]
+    },
+    {
+      "id": "sprache",
+      "label": "Wie sprechen die Kanäle?",
+      "families": ["m:analysis_video__wordsPerMinute", "m:analysis_video__fillerRate", "m:analysis_channel__registerLabel", "m:analysis_video__tokensPerMinute_profile", "m:analysis_video__topFillers_strings", "app:g/kiosk-sprache/meiste-fullworter"]
+    },
+    {
+      "id": "wiederholt",
+      "label": "Welche Stellen werden wiederholt angesehen?",
+      "families": ["m:video_heatmap__retention_profile", "v:wiedergabe", "m:video_heatmap__peak_pos_pct"]
+    },
+    {
+      "id": "ab-test",
+      "label": "Wie testen Kanäle Titel und Vorschaubilder?",
+      "families": ["m:video_variants__per_video_count", "m:thumbnails__per_video_count", "m:thumbnails__distinct_phash_per_video", "m:video_titles__per_video_count", "m:video_variants__lifetime_h", "m:thumbnails__custom_slot", "ch:edits_1", "ch:edits_2"]
+    },
+    {
+      "id": "laenge-shorts",
+      "label": "Wie lang sind die Videos, wie viele Shorts?",
+      "families": ["m:videos__duration_s", "m:videos__is_short", "ch:duration", "m:video_stats__views_by_videoart", "m:videos__was_livestream"]
+    },
+    {
+      "id": "likes-kommentare",
+      "label": "Wie viele Likes und Kommentare bekommt ein Video?",
+      "families": ["m:video_stats__likes_per_1k", "m:video_stats__views_vs_likes", "m:comments__per_video_count", "ch:engagement_1", "ch:engagement_2", "m:video_stats__likes_per_1k_by_videoart", "grafana:grafana-engagement-rate-6", "grafana:grafana-engagement-rate-7"]
+    },
+    {
+      "id": "abonnieren",
+      "label": "Wie oft wird zum Abonnieren aufgefordert?",
+      "families": ["m:analysis_video__ctas_subscribe", "m:analysis_channel__ctaProfile_subscribe", "m:analysis_video__ctas_total", "m:analysis_channel__ctaPerVideo", "m:analysis_llm_video__description_callsToAction_count"]
+    },
+    {
+      "id": "aufrufzahlen",
+      "label": "Stimmen die Aufrufzahlen?",
+      "families": ["a:fx_zero_views_bug_1", "a:fx_zero_views_bug_2", "a:b_decrements_calendar", "a:b_decrements_waterfall", "a:b_decrements_gap_share", "a:b_cusum_smallmultiples", "a:b_ewma_control_chart", "a:gl_delivery_shape", "grafana:grafana-engagement-rate-12"]
+    },
+    {
+      "id": "messung",
+      "label": "Wie misst die Datenkrake?",
+      "families": ["a:gl_collector_pulse", "a:gl_sampling_bias_1", "a:gl_sampling_bias_2", "m:video_stats__observed_at", "m:videos__tier", "m:video_stats__n_samples", "grafana:grafana-tech-50", "grafana:grafana-progress-30"]
+    }
+  ]
+}

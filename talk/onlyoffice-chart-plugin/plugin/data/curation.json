@@ -1,0 +1,33 @@
+{
+  "_comment": "Team curation for the chart panel. pinned: chart names shown first under \"Empfohlen\" and scored higher (the seed list is the simplified figures FINDINGS.md points to, analysis/audit-2026-09-12/figures/simple/README.md). hidden: chart names or family keys never shown on the start page. app_pages / app_families: app and Grafana pages scored higher. After editing: talk/onlyoffice-chart-plugin/server/deploy.sh charts (the score is part of the index) and deploy.sh plugin.",
+  "pinned": [
+    "fx_zero_views_bug_1",
+    "fx_zero_views_bug_2",
+    "b_decrements_calendar",
+    "b_decrements_waterfall",
+    "b_decrements_gap_share",
+    "b_cusum_smallmultiples",
+    "b_ewma_control_chart",
+    "gl_collector_pulse",
+    "gl_inequality_1",
+    "gl_inequality_2",
+    "gl_sampling_bias_1",
+    "gl_sampling_bias_2",
+    "gl_delivery_shape",
+    "f1_nmf_topic_streamgraph"
+  ],
+  "hidden": [],
+  "app_pages": [
+    "grafana-wachstum-1",
+    "grafana-wachstum-2",
+    "kiosk-halbwertszeit",
+    "kiosk-videos",
+    "kiosk-werbung",
+    "kiosk-sprache"
+  ],
+  "app_families": [
+    "app:c/uberblick/abonnenten-verlauf",
+    "app:v/uberblick/aufrufe-uber-zeit",
+    "app:c/dashboard/veroffentlichungs-heatmap-1"
+  ]
+}

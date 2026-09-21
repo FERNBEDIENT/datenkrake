@@ -155,13 +155,41 @@ step "13. adversarial cross-check of the top findings"
 run "$AUDIT/forensics/crosscheck/scripts/98_crosscheck.py"
 
 # ---------------------------------------------------------------------------
-# 14. Galleries, then verification. 97 must precede 99: it dedupes the manifest
+# 14. The phone-legible re-rendering of the figure set, into figures/simple/.
+#     Presentation only -- it re-draws figures the families already produced,
+#     from their own saved tables, and writes its own manifest. Must run after
+#     every family, since it reads what they wrote.
+# ---------------------------------------------------------------------------
+step "14. simplified figure set (German, phone-legible)"
+run "$HERE/90_simple_channels.py"
+run "$HERE/91_simple_headline.py"
+
+# ---------------------------------------------------------------------------
+# 14b. Coverage set: a chart for every statistic in the snapshot, at three
+#      levels. Strictly ordered -- the census decides what exists, the corpus
+#      level writes the reference every channel chart compares itself against,
+#      and the video level is the most expensive and least reusable, so it is
+#      last. cx_reset first, so a metric that stopped being charted does not
+#      leave an orphan PNG inflating the coverage percentage.
+# ---------------------------------------------------------------------------
+step "14b. metric census and the coverage figure set"
+run "$HERE/cx_reset.py"
+run "$HERE/92_metric_census.py"
+run "$HERE/94_corpus_charts.py"
+run "$HERE/95_channel_charts.py"
+run "$HERE/98_video_charts.py"
+
+step "14c. acceptance check over figures/simple/ (geometry + coverage)"
+run "$HERE/96_check_simple.py"
+
+# ---------------------------------------------------------------------------
+# 15. Galleries, then verification. 97 must precede 99: it dedupes the manifest
 #     and normalises the level labels that 99 checks.
 # ---------------------------------------------------------------------------
-step "14. contact-sheet galleries and the figure index"
+step "15. contact-sheet galleries and the figure index"
 run "$HERE/97_gallery.py"
 
-step "15. verify"
+step "16. verify"
 run "$HERE/99_verify.py"
 
 echo

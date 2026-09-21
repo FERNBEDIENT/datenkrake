@@ -1,0 +1,66 @@
+{
+  "_comment": "Search vocabulary of the chart panel and the API. Each group is a set of words that mean the same for search; a query word that matches one also searches the others (shown as \"auch gesucht\"). Words are compared without case and accents. channels: extra names for a channel handle. groups: phrases that become a channel-group chip. levels and sources: words that become a level or source chip.",
+  "synonyms": [
+    ["werbung", "sponsor", "sponsoren", "werbeblock", "werbeblöcke", "anzeige", "werbepartner", "werbenennung", "eigenwerbung", "reklame"],
+    ["aufrufe", "views", "klicks", "aufruf", "aufrufzahl"],
+    ["abos", "abonnenten", "abonnent", "abo", "subscriber"],
+    ["uhrzeit", "tageszeit", "zeitpunkt"],
+    ["länge", "dauer", "laufzeit", "videolänge"],
+    ["kommentare", "kommentar", "comments"],
+    ["likes", "like", "daumen hoch"],
+    ["vorschaubild", "vorschaubilder", "thumbnail", "thumbnails"],
+    ["shorts", "short", "kurzvideo"],
+    ["livestream", "livestreams", "stream"],
+    ["sprechtempo", "sprechgeschwindigkeit", "wörter pro minute"],
+    ["füllwörter", "füllwort", "filler"],
+    ["wiederholt", "wiedergabe", "wiedergabe-intensität", "replay", "heatmap"],
+    ["hochladen", "upload", "hochgeladen", "veröffentlichung", "veröffentlichungen"],
+    ["wachstum", "zuwachs", "wächst"],
+    ["ungleich", "ungleichheit", "lorenz"],
+    ["stimmung", "sentiment"],
+    ["marke", "marken", "brand", "hersteller"],
+    ["titel", "videotitel"],
+    ["ki", "künstliche intelligenz"],
+    ["rabatt", "rabattcode", "rabattcodes", "gutschein"],
+    ["anrede", "duzen", "siezen"],
+    ["aufforderung", "aufforderungen", "handlungsaufruf", "call to action"],
+    ["messung", "messungen", "messpunkte", "abfrage"],
+    ["rückgang", "rückgänge", "gesunken", "sinkt"]
+  ],
+  "channels": {
+    "c't": "ct3003",
+    "ct": "ct3003",
+    "c't 3003": "ct3003",
+    "fernbedient": "FERN.BEDIENT",
+    "fern.bedient": "FERN.BEDIENT",
+    "tflow": "TheT_Flow",
+    "t-flow": "TheT_Flow",
+    "jan pörtner": "JanPoertner",
+    "techthings": "jonas-TechThings",
+    "it-ion": "it-ion"
+  },
+  "groups": {
+    "große kanäle": "grp_size:size_over100k",
+    "grosse kanäle": "grp_size:size_over100k",
+    "kleine kanäle": "grp_size:size_under3k",
+    "shorts-kanäle": "grp_format:format_shorts_heavy",
+    "livestream-kanäle": "grp_livestream:stream_heavy",
+    "vielschreiber": "grp_cadence:cadence_firehose",
+    "viel werbung": "grp_sponsor:sponsor_heavy",
+    "wenig werbung": "grp_sponsor:sponsor_light"
+  },
+  "levels": {
+    "alle kanäle": "g",
+    "gesamtbestand": "g",
+    "kanal": "c",
+    "video": "v",
+    "einzelnes video": "v"
+  },
+  "sources": {
+    "grafana": "grafana",
+    "app": "app",
+    "datenkrake-app": "app",
+    "audit": "audit",
+    "eigene": "custom"
+  }
+}

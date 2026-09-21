@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Datenkrake-Diagramme</title>
+  <script type="text/javascript" src="./../v1/plugins.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <section id="view-login" hidden>
+      <p class="lead">Die Diagramme sind nur für die Gruppe <code>realm-datenkrake</code> freigegeben.</p>
+      <p>Einmal anmelden, danach bleibt die Anmeldung eine Woche gültig. Es öffnet sich ein kleines Fenster, das sich von selbst wieder schließt.</p>
+      <button id="login" class="primary" type="button">Anmelden</button>
+      <p id="login-msg" class="muted"></p>
+    </section>
+
+    <div id="api-note" class="banner" hidden>
+      <span id="api-note-text"></span>
+      <button id="api-retry" type="button">Erneut versuchen</button>
+    </div>
+    <div id="selection-banner" class="banner" hidden>
+      <span>Auf der Folie ist eine Datenkrake-Abbildung ausgewählt.</span>
+      <button id="selection-edit" type="button">Bearbeiten</button>
+    </div>
+    <div id="edit-banner" class="banner" hidden>
+      <span>Du bearbeitest eine Abbildung auf der Folie. Wähle eine andere Fassung oder in der Liste eine andere Abbildung zum Ersetzen.</span>
+      <button id="edit-back" type="button">Zur Abbildung</button>
+      <button id="edit-end" type="button">Bearbeitung beenden</button>
+    </div>
+    <div id="deckbar" class="deckbar" hidden>
+      <label class="check"><input id="freeze" type="checkbox" /> Stand einfrieren</label>
+      <span id="freeze-help" class="muted small"></span>
+    </div>
+
+    <section id="view-list" hidden>
+      <label class="field">
+        <span class="sr">Suche</span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Suchen, z. B. simon42 Werbung, Sprechtempo, große Kanäle" />
+      </label>
+      <div id="chips" class="chips-row" hidden></div>
+      <p id="also" class="muted small" hidden></p>
+
+      <div class="filterbar">
+        <button id="toggle-filters" type="button" aria-expanded="false">Filter anzeigen</button>
+        <span id="active-count" class="muted small"></span>
+        <span class="spacer"></span>
+        <button id="home" type="button">Startseite</button>
+        <button id="reset-filters" type="button">Zurücksetzen</button>
+      </div>
+
+      <div id="filters" class="filters" hidden>
+        <label>Quelle
+          <select id="f-source" data-filter="source"></select>
+        </label>
+        <label>Ebene
+          <select id="f-level" data-filter="level"></select>
+        </label>
+        <label class="wide">Kanal
+          <select id="f-channel" data-filter="channel"></select>
+        </label>
+        <details id="more-filters" class="wide">
+          <summary>Mehr Filter</summary>
+          <div class="filters">
+            <label class="wide">Themenbereich
+              <select id="f-topic" data-filter="topic"></select>
+            </label>
+            <label class="wide">Messgröße
+              <select id="f-metric" data-filter="metric"></select>
+            </label>
+            <label class="wide">Diagrammart
+              <select id="f-form" data-filter="form"></select>
+            </label>
+            <label class="wide">Kanalgruppe
+              <select id="f-group" data-filter="group"></select>
+            </label>
+            <label>Videobild
+              <select id="f-kind" data-filter="kind"></select>
+            </label>
+            <label>Hinweis
+              <select id="f-caveat" data-filter="caveat"></select>
+            </label>
+            <label class="wide">Datenpunkte
+              <select id="f-minn" data-filter="minn"></select>
+            </label>
+            <label class="wide">Sortierung
+              <select id="f-sort">
+                <option value="relevance">Aussagekraft und Suche</option>
+                <option value="headline">Überschrift A–Z</option>
+                <option value="n">meiste Datenpunkte</option>
+                <option value="views">meistgesehene Videos</option>
+                <option value="channel">nach Kanal</option>
+              </select>
+            </label>
+          </div>
+        </details>
+        <label class="check wide"><input id="flat" type="checkbox" /> Einzelne Abbildungen zeigen</label>
+      </div>
+
+      <div id="start" class="start"></div>
+
+      <div id="listwrap" hidden>
+        <div id="question-head" class="qhead" hidden>
+          <h2 id="question-title"></h2>
+          <div id="question-extra"></div>
+        </div>
+        <p id="level-help" class="muted small"></p>
+        <p id="count" class="muted small"></p>
+        <ul id="results" class="cards"></ul>
+        <button id="more" type="button" hidden>Weitere anzeigen</button>
+      </div>
+    </section>
+
+    <section id="view-preview" hidden>
+      <div class="topline">
+        <button id="back" type="button">Zurück</button>
+        <span class="spacer"></span>
+        <button id="p-fav" type="button">Merken</button>
+      </div>
+      <div id="stale" class="banner warn" hidden>
+        <span>Diese Abbildung wurde neu erzeugt. Auf der Folie steht noch die alte Fassung.</span>
+        <button id="stale-update" type="button">Auf der Folie aktualisieren</button>
+      </div>
+      <div id="frozen" class="banner" hidden>
+        <span id="frozen-text"></span>
+        <button id="frozen-current" type="button">Neue Fassung ansehen</button>
+      </div>
+      <div id="missing" class="banner warn" hidden>
+        <span>Diese Abbildung ist nicht mehr in der Bibliothek.</span>
+      </div>
+      <p id="p-claim" class="claim"></p>
+      <h2 id="p-headline"></h2>
+      <p id="p-meta" class="muted small"></p>
+
+      <div id="p-family" class="family" hidden>
+        <label class="field-label" for="p-member">Diese Abbildung für</label>
+        <div class="member-row">
+          <input id="p-member-filter" type="search" autocomplete="off" placeholder="Kanal oder Video suchen" />
+          <select id="p-member"></select>
+        </div>
+        <div id="p-strip" class="strip"></div>
+      </div>
+
+      <div class="variants" role="radiogroup" aria-label="Fassung">
+        <label><input type="radio" name="variant" value="mit-hinweisen" checked /> mit Hinweisen</label>
+        <label><input type="radio" name="variant" value="ohne-hinweise" /> ohne Hinweise</label>
+      </div>
+      <p id="variant-help" class="muted small"></p>
+      <div class="chart"><img id="p-img" alt="" title="Klicken für die große Ansicht" /></div>
+      <div class="imgbar">
+        <button id="p-big" type="button">Groß ansehen</button>
+        <button id="p-compare" type="button">Vergleichen</button>
+      </div>
+      <dl>
+        <dt>Hinweis</dt><dd id="p-caveat"></dd>
+        <dt>Quelle</dt><dd id="p-footer" class="mono"></dd>
+      </dl>
+      <p class="muted small">Beim Einfügen kommt die Quellenzeile als eigenes Textfeld unter das Diagramm und der Hinweis in die Sprechernotizen.</p>
+      <div class="actions">
+        <button id="insert" class="primary" type="button">Auf Folie einfügen</button>
+        <button id="replace" class="primary" type="button" hidden>Abbildung ersetzen</button>
+        <button id="insert-extra" type="button" hidden>Zusätzlich einfügen</button>
+      </div>
+      <p id="status" class="small" role="status"></p>
+      <div class="actions secondary">
+        <select id="p-collection" aria-label="In Mappe legen"></select>
+        <button id="p-custom" type="button" hidden>Mit anderem Umfang zeichnen</button>
+      </div>
+      <div id="p-newcoll" class="inline-form" hidden>
+        <input id="p-newcoll-name" type="text" maxlength="120" placeholder="Name der neuen Mappe" />
+        <button id="p-newcoll-save" type="button">Anlegen und hineinlegen</button>
+      </div>
+
+      <div id="related" class="related"></div>
+    </section>
+
+    <section id="view-collection" hidden>
+      <div class="topline">
+        <button id="c-back" type="button">Zur Startseite</button>
+        <span class="spacer"></span>
+        <button id="c-delete" type="button">Mappe löschen</button>
+      </div>
+      <label class="field-label" for="c-name">Mappe</label>
+      <input id="c-name" class="wide-input" type="text" maxlength="120" />
+      <label class="field-label" for="c-note">Notiz</label>
+      <textarea id="c-note" rows="2" maxlength="2000"></textarea>
+      <p id="c-meta" class="muted small"></p>
+      <ul id="c-items" class="cards"></ul>
+      <div class="actions">
+        <button id="c-save" type="button">Speichern</button>
+        <button id="c-insert-all" class="primary" type="button">Alle einfügen …</button>
+      </div>
+      <div id="c-confirm" class="banner warn" hidden>
+        <span id="c-confirm-text"></span>
+        <button id="c-confirm-yes" type="button">Einfügen</button>
+        <button id="c-confirm-no" type="button">Abbrechen</button>
+      </div>
+      <p id="c-status" class="small" role="status"></p>
+    </section>
+
+    <section id="view-custom" hidden>
+      <div class="topline">
+        <button id="cm-back" type="button">Zurück</button>
+      </div>
+      <h2>Eigene Abbildung</h2>
+      <p class="muted small">Gezeichnet wie die Audit-Abbildungen, aus dem Datenstand vom 12.09.2026. Es entstehen beide Fassungen, mit Hinweis und Quellenzeile.</p>
+      <h3>1. Messgröße</h3>
+      <input id="cm-q" class="wide-input" type="search" autocomplete="off" placeholder="Messgröße suchen, z. B. Sprechtempo" />
+      <p id="cm-chosen" class="chosen" hidden></p>
+      <ul id="cm-list" class="pick-list"></ul>
+      <div id="cm-step2" hidden>
+        <h3>2. Umfang</h3>
+        <div id="cm-scopes" class="scopes"></div>
+        <div id="cm-scope-detail" class="scope-detail"></div>
+        <p id="cm-unavailable" class="muted small"></p>
+        <h3>3. Diagrammart</h3>
+        <div id="cm-forms"></div>
+        <p id="cm-summary" class="chosen"></p>
+        <div class="actions">
+          <button id="cm-go" class="primary" type="button">Zeichnen</button>
+        </div>
+      </div>
+      <p id="cm-status" class="small" role="status"></p>
+      <div id="cm-result"></div>
+    </section>
+
+    <p id="boot" class="muted">Lade Diagramme …</p>
+  </div>
+
+  <div id="overlay" hidden>
+    <div class="ov-top">
+      <span id="ov-title" class="small"></span>
+      <span class="spacer"></span>
+      <button id="ov-close" type="button">Schließen</button>
+    </div>
+    <div id="ov-body"></div>
+  </div>
+
+  <script type="text/javascript" src="scripts/model.js"></script>
+  <script type="text/javascript" src="scripts/search.js"></script>
+  <script type="text/javascript" src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# datenkrake-charts-api on VM 100: /opt/datenkrake-charts-api/ (deployed by server/deploy.sh api).
+# Host network, bound to 127.0.0.1:4183 only; nginx proxies /datenkrake-charts/api/ to it behind
+# the oauth2-proxy gate and passes the user as X-Datenkrake-User (trusted only from loopback).
+#
+# Mounts:
+#   /var/lib/datenkrake-charts/public          chart library, read-only (index.json, app/, png/, thumbs/)
+#   .../public/custom, .../public/archive        written: custom charts, frozen app charts (served by nginx)
+#   /opt/datenkrake-charts/plugin               the panel's model.js, search.js and data/*.json, read-only
+#   /srv/datenkrake-charts-snapshot             audit scripts + snapshot data 2026-09-12, read-only,
+#                                               root:10001 0750 (never served, contains comment texts)
+#   ./data (SQLite), ./state (render scratch, service manifest)
+services:
+  api:
+    build: .
+    image: datenkrake-charts-api:1
+    container_name: datenkrake-charts-api
+    restart: unless-stopped
+    network_mode: host
+    user: "10001:10001"
+    mem_limit: 3g
+    memswap_limit: 3g
+    cpus: 2
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    environment:
+      HOST: 127.0.0.1
+      PORT: "4183"
+      DK_PUBLIC: /data/public
+      DK_PLUGIN: /plugin
+      DK_DB: /data/db/charts.sqlite
+      DK_PYTHON: python3
+      DK_WORKER: /app/render_worker.py
+      DK_AUDIT_SCRIPTS: /srv/datenkrake/analysis/audit-2026-09-12/scripts
+      DK_OUT: /data/public/custom
+      DK_STATE: /state
+      DK_JOB_TIMEOUT_MS: "180000"
+    volumes:
+      - /var/lib/datenkrake-charts/public:/data/public:ro
+      - /var/lib/datenkrake-charts/public/custom:/data/public/custom
+      - /var/lib/datenkrake-charts/public/archive:/data/public/archive
+      - /opt/datenkrake-charts/plugin:/plugin:ro
+      - /srv/datenkrake-charts-snapshot:/srv/datenkrake:ro
+      - ./data:/data/db
+      - ./state:/state
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4183/api/v1/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 60s
+      timeout: 5s
+      start_period: 60s

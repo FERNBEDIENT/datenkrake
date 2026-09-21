@@ -1,5 +1,9 @@
 # Wörter-Karte
 
+> Superseded for the web viewer: the site at woerter.datenkrake.gastspiel.rath.li is now built from
+> `analysis/karten/` (ten maps behind one map switcher). This folder still renders the Wörter-Karte
+> poster; its tiles are copied into `analysis/karten/site/woerter/`.
+
 Spiegel-Mining-style poster of the Datenkrake keyword co-occurrence graph: every
 word that appears in enough titles, transcripts and comments is a dot, two words
 are linked when they occur in the same document, colour is the topic group.

@@ -2,6 +2,8 @@
 
 545 figures, snapshot `data/csv-2026-09-12` (DB clock `2026-09-12 13:44:47.079252+00`). Full provenance for every figure — source tables, producing script, SQL, N, date range — is in `../manifest.csv`; this page is the skimmable view.
 
+`simple/` holds a second rendering of the same analysis: 3635 German, phone-legible figures for a reader with no statistics training, each in two variants (`mit-hinweisen/` and `ohne-hinweise/`, 7270 files). **Those images carry no title, no caveat line and no provenance footer — that text is metadata instead.** It is written into each PNG's own tEXt chunks (Title / Description / Source / Comment) and into [simple/manifest.csv](simple/manifest.csv), which also carries the full provenance: source tables, producing script, N, date range, export timestamp, sha256, and the original figure each one was derived from. What changed in each is in [simple/README.md](simple/README.md).
+
 ## Contact sheets
 
 - [gallery_channel_1.png](gallery_channel_1.png)
