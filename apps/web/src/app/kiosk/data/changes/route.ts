@@ -1,4 +1,6 @@
-import { NextResponse } from "next/server";
+import { proxyFiltered } from "@/lib/kioskProxy";
+import { filterActivity } from "@/lib/kioskFilters";
+import type { Activity } from "@/lib/api";
 
 const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
 
@@ -15,9 +17,9 @@ export async function GET(req: Request) {
   const res = await fetch(`${API}/recent-activity?limit=${encodeURIComponent(limit)}`, {
     cache: "no-store",
   });
-  const body = await res.text();
-  return new NextResponse(body, {
-    status: res.status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-  });
+  // Channels hidden from the kiosk must not surface in the drawer either.
+  return proxyFiltered<{ activity: Activity[] }>(res, (d, h) => ({
+    ...d,
+    activity: filterActivity(d.activity, h.ids),
+  }));
 }

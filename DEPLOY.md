@@ -76,6 +76,19 @@ Always `nginx -t` **before** reloading — a bad config that reloads takes the k
 
 **Kiosk caching model** (in that config): the kiosk is edge-cached for 10 min with `proxy_cache_use_stale` (serves a stale copy while the container restarts). Exceptions: `/_next/` (30 d), `/thumbs/` (30 d), and `location /kiosk/quiz` which is **`proxy_cache off`** — the games re-render fresh every load so each draw is genuinely random. After a deploy, the kiosk cache is purged automatically (`redeploy.sh` step 5).
 
+**Hiding a channel from the kiosk** (dashboard → *Kiosk-Kanäle*, e.g. before a Gastspiel) writes to
+`kiosk_channel_config` and needs no deploy. The games pick it up within 30 s (in-process cache,
+dropped on save) and `/kiosk/quiz` isn't edge-cached, but the kiosk **pages** are — so a change shows
+on the monitors within ~10 min, and the commenter map at `/kiosk/data/commenters` within 1 h. To
+force it immediately:
+
+```bash
+ssh <server> 'find /var/cache/nginx/kiosk -mindepth 1 -delete && systemctl reload nginx'
+```
+
+Un-hiding a channel's own pages is instant either way: `/kiosk/c/<id>` returns 404 while hidden, and
+nginx only caches `200`/`302`.
+
 ---
 
 ## Local dev stack — `npm run local-dev`

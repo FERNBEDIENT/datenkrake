@@ -1,4 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
+import { blockedChannelsSql } from "./game-channels.js";
 
 // "Preis-Alarm": guess the euro price of a smart-home product. The pool is every
 // product the LLM extracted with an explicitly stated price (products[].priceEur),
@@ -32,6 +33,7 @@ export async function computePriceQuiz(
   db: ReturnType<typeof createDb>,
   limit: number = 20,
 ): Promise<PriceQuizResponse> {
+  const blocked = await blockedChannelsSql(db);
   // One row per priced product, with the video it came from for visual context.
   // priceEur is a free-text string in the JSON; the regex keeps only clean numerics
   // ("39.99", "129") before the cast so a stray "ca. 40€" can't blow up the query.
@@ -60,7 +62,8 @@ export async function computePriceQuiz(
     JOIN videos v ON v.id = a.video_id
     JOIN channels c ON c.id = v.channel_id
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'products', '[]'::jsonb)) p
-    WHERE (p->>'priceEur') ~ '^[0-9]+(\\.[0-9]+)?$'
+    WHERE v.channel_id <> ALL(${blocked})
+      AND (p->>'priceEur') ~ '^[0-9]+(\\.[0-9]+)?$'
       AND (p->>'priceEur')::numeric BETWEEN ${MIN_EUR} AND ${MAX_EUR}
       AND NULLIF(trim(p->>'name'), '') IS NOT NULL
       AND NULLIF(trim(p->>'brand'), '') IS NOT NULL

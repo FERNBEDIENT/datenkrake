@@ -1,4 +1,6 @@
-import { NextResponse } from "next/server";
+import { proxyFiltered } from "@/lib/kioskProxy";
+import { filterSearchResult } from "@/lib/kioskFilters";
+import type { SearchResult } from "@/lib/api";
 
 const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
 
@@ -12,9 +14,6 @@ export async function GET(req: Request) {
     `${API}/search?q=${encodeURIComponent(q)}&scope=all&limit=60`,
     { cache: "no-store" },
   );
-  const body = await res.text();
-  return new NextResponse(body, {
-    status: res.status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-  });
+  // Hits on a channel hidden from the kiosk would name it in the result list.
+  return proxyFiltered<SearchResult>(res, (d, h) => filterSearchResult(d, h.ids));
 }

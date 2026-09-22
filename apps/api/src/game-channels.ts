@@ -1,4 +1,5 @@
-import { sql } from "@datenkrake/db";
+import { sql, type DB } from "@datenkrake/db";
+import { getHiddenChannelIds } from "./channel-visibility.js";
 
 // Hand-tuned channel rules for the kiosk games (see the per-game compute modules
 // for where they hook in):
@@ -22,8 +23,23 @@ function pgTextArray(xs: string[]) {
   if (xs.length === 0) return sql.raw(`ARRAY[]::text[]`);
   return sql.raw(`ARRAY[${xs.map((x) => `'${x.replace(/'/g, "''")}'`).join(",")}]::text[]`);
 }
-export const BLOCKED_CHANNELS_SQL = pgTextArray(GAME_BLOCKED_CHANNELS);
 export const FORCED_CHANNELS_SQL = pgTextArray(GAME_FORCED_CHANNELS);
+
+// Channels blocked from the games: the hardcoded list above plus everything the
+// operator has hidden from the kiosk (kiosk_channel_config). Hiding wins over
+// forcing — blocking is a hard WHERE, forcing only relaxes the quality gates —
+// so a channel that is both simply never shows up.
+export async function blockedChannelIds(db: DB): Promise<Set<string>> {
+  return new Set([...GAME_BLOCKED_CHANNELS, ...(await getHiddenChannelIds(db))]);
+}
+
+// The block list as an ARRAY[...]::text[] literal, for `<> ALL(...)`. Async
+// because the kiosk-hidden half lives in the database; the old module-level
+// BLOCKED_CHANNELS_SQL constant is gone on purpose, so the type checker points
+// at every call site that still needs converting.
+export async function blockedChannelsSql(db: DB) {
+  return pgTextArray([...(await blockedChannelIds(db))]);
+}
 
 export function isForcedChannel(id: string | null | undefined): boolean {
   return id != null && GAME_FORCED_CHANNELS.includes(id);

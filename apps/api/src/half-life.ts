@@ -60,6 +60,7 @@ export type HalfLifeVideo = {
 export type HalfLifeCurve = {
   videoId: string;
   title: string | null;
+  channelId: string;
   channelTitle: string | null;
   halfLifeH: number;
   refViews: number;
@@ -306,6 +307,7 @@ export async function computeHalfLife(db: ReturnType<typeof createDb>): Promise<
     .map((v) => ({
       videoId: v.videoId,
       title: v.title,
+      channelId: v.channelId,
       channelTitle: v.channelTitle,
       halfLifeH: v.halfLifeH,
       refViews: v.refViews,

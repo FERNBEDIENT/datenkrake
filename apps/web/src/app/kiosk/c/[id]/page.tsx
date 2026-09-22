@@ -18,6 +18,7 @@ import { TranscriptPanel } from "../../TranscriptPanel";
 import { ChannelPosts } from "@/components/ChannelPosts";
 import { ChannelContent } from "@/components/ChannelContent";
 import { resolveChannelTab } from "../../channelTabs";
+import { assertChannelVisible } from "@/lib/kioskChannels";
 
 export const dynamic = "force-dynamic";
 
@@ -96,6 +97,8 @@ export default async function KioskChannelPage({
   searchParams: Promise<{ tab?: string; shorts?: string }>;
 }) {
   const { id } = await params;
+  // Hidden from the kiosk (dashboard setting) — the admin /c/<id> still works.
+  await assertChannelVisible(id);
   const sp = await searchParams;
   const tab = resolveChannelTab(sp.tab);
   const includeShorts = sp.shorts === "1";

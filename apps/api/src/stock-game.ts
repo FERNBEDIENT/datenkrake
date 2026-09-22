@@ -1,5 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
-import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { blockedChannelsSql, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // -----------------------------------------------------------------------------
 // "Video-Börse" (Aktien-Modus) — read a video's launch curve like a stock chart.
@@ -114,6 +114,7 @@ function median(xs: number[]): number {
 
 
 export async function computeStockUniverse(db: ReturnType<typeof createDb>): Promise<StockUniverse> {
+  const blocked = await blockedChannelsSql(db);
   // Qualifying videos: caught near publish, old enough to have a full 14-day
   // horizon, real uploads (no shorts/streams). Mirrors the half-life filter.
   const qualified = sql`
@@ -121,7 +122,7 @@ export async function computeStockUniverse(db: ReturnType<typeof createDb>): Pro
       SELECT v.id, v.channel_id, v.published_at
       FROM videos v
       WHERE v.published_at IS NOT NULL
-        AND v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
+        AND v.channel_id <> ALL(${blocked})
         -- Forced channels skip the quality gates; catching the launch (below) and
         -- the tracked horizon stay required — without them there is no curve.
         AND (
@@ -288,10 +289,21 @@ export async function computeStockUniverse(db: ReturnType<typeof createDb>): Pro
 // computeStockUniverse is cached hourly, every visit gets a different set of
 // videos AND different decision ages. Mirrors how /view-duel's random draw "is"
 // the game, just sampling an in-memory pool instead of re-hitting the DB.
-export function sampleStockRounds(universe: StockUniverse, limit: number = POOL): StockGameResponse {
+// `blocked` is applied again here, on top of the SQL filter in computeStockUniverse:
+// the universe is cached for an hour, so a channel hidden from the kiosk in the
+// meantime would otherwise keep being dealt until the cache expires.
+export function sampleStockRounds(
+  universe: StockUniverse,
+  limit: number = POOL,
+  blocked: Set<string> = new Set(),
+): StockGameResponse {
   const rounds: StockRound[] = [];
+  const candidates =
+    blocked.size === 0
+      ? universe.candidates
+      : universe.candidates.filter((c) => !blocked.has(c.channelId));
   // Forced channels keep a reserved slice of every deal; the rest is random.
-  for (const c of mixWithForced(universe.candidates, (x) => isForcedChannel(x.channelId), limit)) {
+  for (const c of mixWithForced(candidates, (x) => isForcedChannel(x.channelId), limit)) {
     if (rounds.length >= limit) break;
     const d = c.decisions[Math.floor(Math.random() * c.decisions.length)]!;
     rounds.push({

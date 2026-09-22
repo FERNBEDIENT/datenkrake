@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { proxyFiltered } from "@/lib/kioskProxy";
+import { filterCommenterGraph } from "@/lib/kioskFilters";
 
 const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
 
@@ -9,9 +10,7 @@ export const dynamic = "force-dynamic";
 // API, which nginx doesn't expose to the browser directly).
 export async function GET() {
   const res = await fetch(`${API}/network/commenters`, { cache: "no-store" });
-  const body = await res.text();
-  return new NextResponse(body, {
-    status: res.status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-  });
+  // Only the labelled channel hubs name a channel; the commenter dots are
+  // anonymous aggregates and stay as they are.
+  return proxyFiltered(res, (d, h) => filterCommenterGraph(d, h.ids));
 }

@@ -15,6 +15,7 @@ export type TranscriptStats = {
   // Median views of the faster-talking vs the slower-talking half of all videos.
   speedLift: { fastMedianViews: number; slowMedianViews: number; fastN: number; slowN: number; thresholdWpm: number } | null;
   channels: Array<{
+    channelId: string;
     channel: string | null;
     n: number;
     wpm: number;
@@ -68,6 +69,7 @@ const WORD_RE = /[A-Za-zÄÖÜäöüß]+(?:['’-][A-Za-zÄÖÜäöüß]+)*/g;
 
 // Per-video speaking metrics. Returns null when the transcript is too thin to score.
 type Per = {
+  channelId: string;
   channel: string | null;
   views: number | null;
   wpm: number;
@@ -77,7 +79,7 @@ type Per = {
   richness: number;
 };
 
-function scoreTranscript(channel: string | null, durationS: number | null, views: number | null, segs: Seg[]): Per | null {
+function scoreTranscript(chId: string, channel: string | null, durationS: number | null, views: number | null, segs: Seg[]): Per | null {
   let words = 0;
   let fillers = 0;
   let minStart = Infinity;
@@ -120,7 +122,7 @@ function scoreTranscript(channel: string | null, durationS: number | null, views
   // type-token ratio, barely moves with transcript length.
   const richness = contentTokens > 0 ? contentTypes.size / Math.sqrt(contentTokens) : 0;
 
-  return { channel, views, wpm, words, talkDensity, fillerPer100, richness };
+  return { channelId: chId, channel, views, wpm, words, talkDensity, fillerPer100, richness };
 }
 
 export async function computeTranscriptStats(
@@ -128,12 +130,13 @@ export async function computeTranscriptStats(
   channelId?: string,
 ): Promise<TranscriptStats> {
   const rows = await db.execute<{
+    channel_id: string;
     channel: string | null;
     duration_s: number | null;
     views: number | null;
     segments: Seg[];
   }>(sql`
-    SELECT ch.title AS channel, v.duration_s, vs.views, t.segments
+    SELECT v.channel_id, ch.title AS channel, v.duration_s, vs.views, t.segments
     FROM transcripts t
     JOIN videos v ON v.id = t.video_id
     JOIN channels ch ON ch.id = v.channel_id
@@ -146,7 +149,7 @@ export async function computeTranscriptStats(
 
   const per: Per[] = [];
   for (const r of rows) {
-    const p = scoreTranscript(r.channel, r.views !== null ? Number(r.views) : null, r.duration_s, (r.segments ?? []) as Seg[]);
+    const p = scoreTranscript(r.channel_id, r.channel, r.views !== null ? Number(r.views) : null, r.duration_s, (r.segments ?? []) as Seg[]);
     if (p) per.push(p);
   }
 
@@ -196,17 +199,18 @@ export async function computeTranscriptStats(
   }
 
   // ---- per-channel speaking signatures ----
-  const byCh = new Map<string | null, Per[]>();
+  const byCh = new Map<string, Per[]>();
   for (const p of per) {
-    if (!byCh.has(p.channel)) byCh.set(p.channel, []);
-    byCh.get(p.channel)!.push(p);
+    if (!byCh.has(p.channelId)) byCh.set(p.channelId, []);
+    byCh.get(p.channelId)!.push(p);
   }
   const mean = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
   const channels = [...byCh.entries()]
-    .map(([channel, ps]) => {
+    .map(([chId, ps]) => {
       const dens = ps.map((p) => p.talkDensity).filter((x): x is number => x !== null);
       return {
-        channel,
+        channelId: chId,
+        channel: ps[0]!.channel,
         n: ps.length,
         wpm: Math.round(mean(ps.map((p) => p.wpm))),
         wordsPerVideo: Math.round(mean(ps.map((p) => p.words))),

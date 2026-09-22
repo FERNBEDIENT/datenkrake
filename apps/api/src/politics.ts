@@ -18,6 +18,7 @@ import { sql, type createDb } from "@datenkrake/db";
 export type PoliticsExampleVideo = {
   videoId: string;
   title: string | null;
+  channelId: string;
   channelTitle: string | null;
   views: number;
 };
@@ -100,6 +101,7 @@ export async function computePolitics(
     lean: string;
     video_id: string;
     title: string | null;
+    channel_id: string;
     channel_title: string | null;
     views: number;
   }>(sql`
@@ -124,7 +126,7 @@ export async function computePolitics(
     )
     SELECT r.lean, r.video_id, r.views::bigint AS views,
       vt.title AS title,
-      c.title AS channel_title
+      v.channel_id, c.title AS channel_title
     FROM ranked r
     JOIN videos v ON v.id = r.video_id
     JOIN channels c ON c.id = v.channel_id
@@ -142,6 +144,7 @@ export async function computePolitics(
     list.push({
       videoId: r.video_id,
       title: r.title,
+      channelId: r.channel_id,
       channelTitle: r.channel_title,
       views: Number(r.views),
     });
@@ -182,6 +185,7 @@ export async function computePolitics(
     topic_key: string;
     video_id: string;
     title: string | null;
+    channel_id: string;
     channel_title: string | null;
     views: number;
   }>(sql`
@@ -212,7 +216,7 @@ export async function computePolitics(
     )
     SELECT r.topic_key, r.video_id, r.views::bigint AS views,
       vt.title AS title,
-      c.title AS channel_title
+      v.channel_id, c.title AS channel_title
     FROM ranked r
     JOIN videos v ON v.id = r.video_id
     JOIN channels c ON c.id = v.channel_id
@@ -230,6 +234,7 @@ export async function computePolitics(
     list.push({
       videoId: r.video_id,
       title: r.title,
+      channelId: r.channel_id,
       channelTitle: r.channel_title,
       views: Number(r.views),
     });

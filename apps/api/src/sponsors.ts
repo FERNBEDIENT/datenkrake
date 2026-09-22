@@ -23,6 +23,7 @@ import { sql, type createDb } from "@datenkrake/db";
 export type ExampleVideo = {
   videoId: string;
   title: string | null;
+  channelId: string;
   channelTitle: string | null;
   views: number;
 };
@@ -73,6 +74,7 @@ export type DiscountCode = {
   type: string;
   detail: string | null;
   videoId: string;
+  channelId: string;
   channelTitle: string | null;
   publishedAt: string | null;
 };
@@ -193,6 +195,7 @@ export async function computeSponsors(
     skey: string;
     video_id: string;
     title: string | null;
+    channel_id: string;
     channel_title: string | null;
     views: number;
   }>(sql`
@@ -220,7 +223,7 @@ export async function computeSponsors(
     )
     SELECT r.skey, r.video_id, r.views::bigint AS views,
       vt.title AS title,
-      c.title AS channel_title
+      v.channel_id, c.title AS channel_title
     FROM ranked r
     JOIN videos v ON v.id = r.video_id
     JOIN channels c ON c.id = v.channel_id
@@ -238,6 +241,7 @@ export async function computeSponsors(
     list.push({
       videoId: r.video_id,
       title: r.title,
+      channelId: r.channel_id,
       channelTitle: r.channel_title,
       views: Number(r.views),
     });
@@ -345,6 +349,7 @@ export async function computeSponsors(
     type: string;
     detail: string | null;
     video_id: string;
+    channel_id: string;
     channel_title: string | null;
     published_at: string | null;
   }>(sql`
@@ -358,7 +363,7 @@ export async function computeSponsors(
           COALESCE(NULLIF(trim(d->>'type'), ''), 'unknown') AS type,
           NULLIF(trim(d->>'detail'), '') AS detail,
           a.video_id,
-          c.title AS channel_title,
+          v.channel_id, c.title AS channel_title,
           COALESCE(v.published_at, v.uploaded_at) AS published_at
         FROM analysis_llm_video a
         JOIN videos v ON v.id = a.video_id
@@ -430,6 +435,7 @@ export async function computeSponsors(
     type: string;
     video_id: string;
     title: string | null;
+    channel_id: string;
     channel_title: string | null;
     views: number;
   }>(sql`
@@ -456,7 +462,7 @@ export async function computeSponsors(
     )
     SELECT r.type, r.video_id, r.views::bigint AS views,
       vt.title AS title,
-      c.title AS channel_title
+      v.channel_id, c.title AS channel_title
     FROM ranked r
     JOIN videos v ON v.id = r.video_id
     JOIN channels c ON c.id = v.channel_id
@@ -474,6 +480,7 @@ export async function computeSponsors(
     list.push({
       videoId: r.video_id,
       title: r.title,
+      channelId: r.channel_id,
       channelTitle: r.channel_title,
       views: Number(r.views),
     });
@@ -495,6 +502,7 @@ export async function computeSponsors(
     intent: number;
     video_id: string;
     title: string | null;
+    channel_id: string;
     channel_title: string | null;
     views: number;
   }>(sql`
@@ -519,7 +527,7 @@ export async function computeSponsors(
     )
     SELECT r.intent, r.video_id, r.views::bigint AS views,
       vt.title AS title,
-      c.title AS channel_title
+      v.channel_id, c.title AS channel_title
     FROM ranked r
     JOIN videos v ON v.id = r.video_id
     JOIN channels c ON c.id = v.channel_id
@@ -538,6 +546,7 @@ export async function computeSponsors(
     list.push({
       videoId: r.video_id,
       title: r.title,
+      channelId: r.channel_id,
       channelTitle: r.channel_title,
       views: Number(r.views),
     });
@@ -616,6 +625,7 @@ export async function computeSponsors(
       type: r.type,
       detail: r.detail,
       videoId: r.video_id,
+      channelId: r.channel_id,
       channelTitle: r.channel_title,
       publishedAt: r.published_at ? new Date(r.published_at).toISOString() : null,
     })),

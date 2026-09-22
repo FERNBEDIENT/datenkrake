@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { resolve } from "node:path";
-import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, videoHeatmap, videoAdSegments, videoStoryboard, videoMusic, channelPosts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, eq, desc, asc, sql, and } from "@datenkrake/db";
+import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, videoHeatmap, videoAdSegments, videoStoryboard, videoMusic, channelPosts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, kioskChannelConfig, eq, desc, asc, sql, and } from "@datenkrake/db";
 import { SPONSORS, validateSponsor } from "./sponsors-config.js";
 import { env, createLogger } from "@datenkrake/shared";
 import { createMetrics } from "./metrics.js";
@@ -34,7 +34,8 @@ import { computeStatusQuiz } from "./status-quiz.js";
 import { computeChannelQuiz } from "./channel-quiz.js";
 import { computeCommentQuiz } from "./comment-quiz.js";
 import { resolvePlayer, setPlayerName, submitScore, getLeaderboard, getSeen, addSeen, getBalance, setBalance } from "./kiosk-play.js";
-import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { blockedChannelIds, blockedChannelsSql, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { setChannelVisibility } from "./channel-visibility.js";
 import { computePolitics } from "./politics.js";
 import { generateVideoIdeas } from "./video-ideas.js";
 import { computePublishing } from "./publishing.js";
@@ -139,7 +140,9 @@ app.get("/channel-growth", async () => cachedStats("channel-growth", () => compu
 // videos, random decision age each), so the game stays random despite the cache.
 app.get("/stock-game", async () => {
   const universe = await cachedStats("stock-game", () => computeStockUniverse(db));
-  return sampleStockRounds(universe);
+  // The universe is an hour old at worst; re-apply the block list at deal time so
+  // hiding a channel takes effect on the next request rather than the next hour.
+  return sampleStockRounds(universe, undefined, await blockedChannelIds(db));
 });
 
 app.get("/ab-tests", async () => cachedStats("ab-tests", () => computeAbTests(db)));
@@ -247,6 +250,75 @@ app.post<{ Body: { enabled?: unknown } }>("/sponsor-config", async (req, reply) 
   return { ok: true, enabled: SPONSORS.filter((s) => enabledNames.has(s.name)).length };
 });
 
+// ---- kiosk channel visibility (dashboard settings page) ----
+// Which tracked channels the public kiosk shows. Used for the venue monitors: a
+// channel switched off here disappears from the kiosk sidebar, from every
+// per-channel breakdown, from all games, and its own kiosk pages 404 — while the
+// dashboard keeps listing it as before. A channel with no row counts as visible.
+type KioskChannelConfigItem = {
+  id: string;
+  title: string | null;
+  handle: string | null;
+  avatarPath: string | null;
+  subscribers: number | null;
+  trackedVideos: number;
+  visible: boolean;
+};
+
+app.get("/kiosk-channel-config", async () => {
+  const rows = await db.execute<{
+    id: string;
+    title: string | null;
+    handle: string | null;
+    avatar_path: string | null;
+    subscribers: number | null;
+    tracked_videos: number;
+    visible: boolean;
+  }>(sql`
+    SELECT
+      c.id, c.title, c.handle, c.avatar_path,
+      cs.subscribers,
+      (SELECT count(*) FROM ${videos} v WHERE v.channel_id = c.id) AS tracked_videos,
+      COALESCE(kcc.visible, true) AS visible
+    FROM ${channels} c
+    LEFT JOIN ${kioskChannelConfig} kcc ON kcc.channel_id = c.id
+    LEFT JOIN LATERAL (
+      SELECT subscribers
+      FROM ${channelStats}
+      WHERE channel_id = c.id
+      ORDER BY observed_at DESC
+      LIMIT 1
+    ) cs ON true
+    ORDER BY cs.subscribers DESC NULLS LAST, c.title
+  `);
+  const items: KioskChannelConfigItem[] = rows.map((r) => ({
+    id: r.id,
+    title: r.title,
+    handle: r.handle,
+    avatarPath: r.avatar_path,
+    subscribers: r.subscribers,
+    trackedVideos: Number(r.tracked_videos),
+    visible: r.visible,
+  }));
+  return { channels: items };
+});
+
+// Persist the selection. Body: { visible: string[] } — the channel ids that should
+// stay on the kiosk. setChannelVisibility writes an explicit row for every channel
+// that actually exists (ids come from the table, not the body) and drops the
+// in-process cache the games read.
+app.post<{ Body: { visible?: unknown } }>("/kiosk-channel-config", async (req, reply) => {
+  const raw = req.body?.visible;
+  if (!Array.isArray(raw) || raw.some((x) => typeof x !== "string")) {
+    return reply.code(400).send({ error: "expected { visible: string[] }" });
+  }
+  const result = await setChannelVisibility(db, new Set(raw as string[]));
+  // The stock game deals from an hourly cached universe; drop it so the next deal
+  // is rebuilt without the newly hidden channels instead of only masking them.
+  statsCache.delete("stock-game");
+  return { ok: true, ...result };
+});
+
 app.get<{ Querystring: { limit?: string; difficult?: string } }>("/channel-quiz", async (req) => {
   const limit = Math.min(parseInt(req.query.limit ?? "20", 10) || 20, 60);
   const difficult = req.query.difficult === "1" || req.query.difficult === "true";
@@ -352,6 +424,11 @@ app.get("/metrics", async (_req, reply) => {
   return metrics.registry.metrics();
 });
 
+// The full channel list, unfiltered: the dashboard shows every channel, and the
+// kiosk does its own hiding in the web layer (the same rows also feed /stats,
+// /netzwerk and the admin pages, which must keep seeing everything). `hidden` is
+// carried along so both the admin marker and the kiosk filter come out of the
+// fetch each already makes.
 app.get("/channels", async () => {
   const rows = await db.execute<{
     id: string;
@@ -362,12 +439,15 @@ app.get("/channels", async () => {
     total_views: number | null;
     video_count: number | null;
     tracked_videos: number;
+    hidden: boolean;
   }>(sql`
     SELECT
       c.id, c.handle, c.title, c.avatar_path,
       cs.subscribers, cs.total_views, cs.video_count,
-      (SELECT count(*) FROM ${videos} v WHERE v.channel_id = c.id) AS tracked_videos
+      (SELECT count(*) FROM ${videos} v WHERE v.channel_id = c.id) AS tracked_videos,
+      (COALESCE(kcc.visible, true) = false) AS hidden
     FROM ${channels} c
+    LEFT JOIN ${kioskChannelConfig} kcc ON kcc.channel_id = c.id
     LEFT JOIN LATERAL (
       SELECT subscribers, total_views, video_count
       FROM ${channelStats}
@@ -1278,6 +1358,7 @@ app.get<{ Querystring: { limit?: string } }>("/recent-activity", async (req) => 
 app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
   const limit = Math.min(parseInt(req.query.limit ?? "24", 10) || 24, 60);
   const MIN_GAP_PCT = 5; // winner must lead the runner-up by ≥5 percentage points
+  const blocked = await blockedChannelsSql(db);
   const rows = await db.execute<{
     video_id: string;
     channel_id: string;
@@ -1295,7 +1376,7 @@ app.get<{ Querystring: { limit?: string } }>("/guess-variants", async (req) => {
       SELECT vv.video_id
       FROM ${videoVariants} vv
       JOIN ${videos} ev ON ev.id = vv.video_id
-      WHERE ev.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
+      WHERE ev.channel_id <> ALL(${blocked})
       GROUP BY vv.video_id
       -- at least two *different thumbnails* so the choice is visual, not just textual
       HAVING count(DISTINCT vv.thumbnail_id) >= 2 AND count(*) <= 12

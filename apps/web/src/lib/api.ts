@@ -36,6 +36,9 @@ export type ChannelRow = {
   total_views: number | null;
   video_count: number | null;
   tracked_videos: number;
+  // Hidden from the kiosk (kiosk_channel_config). The dashboard still lists the
+  // channel and only marks it; the kiosk filters on this — see lib/kioskChannels.
+  hidden: boolean;
 };
 
 export type VideoRow = {
@@ -819,6 +822,7 @@ export type HalfLifeChannel = {
 export type HalfLifeCurve = {
   videoId: string;
   title: string | null;
+  channelId: string;
   channelTitle: string | null;
   halfLifeH: number;
   refViews: number;
@@ -928,6 +932,7 @@ export type UploadRhythm = {
 export type ExampleVideo = {
   videoId: string;
   title: string | null;
+  channelId: string;
   channelTitle: string | null;
   views: number;
 };
@@ -967,6 +972,7 @@ export type SponsorDiscountCode = {
   type: string;
   detail: string | null;
   videoId: string;
+  channelId: string;
   channelTitle: string | null;
   publishedAt: string | null;
 };
@@ -1064,6 +1070,7 @@ export type SponsorInsightsResp =
 export type PoliticsExampleVideo = {
   videoId: string;
   title: string | null;
+  channelId: string;
   channelTitle: string | null;
   views: number;
 };
@@ -1385,6 +1392,18 @@ export type VideoChangesResp = {
   changes: VideoChange[];
 };
 
+// ---- kiosk channel visibility (dashboard settings page) ----
+export type KioskChannelConfigItem = {
+  id: string;
+  title: string | null;
+  handle: string | null;
+  avatarPath: string | null;
+  subscribers: number | null;
+  trackedVideos: number;
+  visible: boolean;
+};
+export type KioskChannelConfigResp = { channels: KioskChannelConfigItem[] };
+
 export const api = {
   stats: () => get<OverallStats>("/stats"),
   engagementTiming: () => get<EngagementTiming>("/engagement-timing"),
@@ -1406,6 +1425,7 @@ export const api = {
   priceQuiz: (limit = 24) => get<PriceQuizResp>(`/price-quiz?limit=${limit}`),
   statusQuiz: (limit = 24) => get<StatusQuizResp>(`/status-quiz?limit=${limit}`),
   sponsorConfig: () => get<SponsorConfigResp>("/sponsor-config"),
+  kioskChannelConfig: () => get<KioskChannelConfigResp>("/kiosk-channel-config"),
   channelQuiz: (limit = 20, difficult = false) =>
     get<ChannelQuizResp>(`/channel-quiz?limit=${limit}${difficult ? "&difficult=1" : ""}`),
   commentQuiz: (limit = 20) => get<CommentQuizResp>(`/comment-quiz?limit=${limit}`),
@@ -1479,6 +1499,7 @@ export type TranscriptStats = {
   correlations: Array<{ key: string; label: string; spearman: number; n: number }>;
   speedLift: { fastMedianViews: number; slowMedianViews: number; fastN: number; slowN: number; thresholdWpm: number } | null;
   channels: Array<{
+    channelId: string;
     channel: string | null;
     n: number;
     wpm: number;

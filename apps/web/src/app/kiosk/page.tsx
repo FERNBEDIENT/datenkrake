@@ -14,6 +14,18 @@ import {
 } from "@/components/KioskStats";
 import type { EngagementTimingCell } from "@/lib/api";
 import Link from "next/link";
+import { kioskChannels } from "@/lib/kioskChannels";
+import {
+  filterActivity,
+  filterCommentStats,
+  filterGrowth,
+  filterHalfLife,
+  filterNetwork,
+  filterRhythm,
+  filterSponsors,
+  filterStats,
+  filterVideoChanges,
+} from "@/lib/kioskFilters";
 import { resolveTab } from "./overviewTabs";
 import { HalfLifePanel, HalfLifeEmpty } from "./HalfLifePanel";
 import { KeywordTrends } from "./KeywordTrends";
@@ -68,8 +80,8 @@ export default async function KioskHome({
   const [
     chanResp,
     net,
-    comments,
-    stats,
+    commentsResp,
+    statsResp,
     llmTrends,
     engagement,
     halfLifeResp,
@@ -99,28 +111,47 @@ export default async function KioskHome({
     needCommunityEffect ? safe(api.communityEffect()) : Promise.resolve(null),
   ]);
   const communityEffect = communityEffectResp ?? null;
+
+  // Channels the dashboard has hidden from the kiosk. Everything below is stripped
+  // of them before it renders: the aggregates keep their totals (see lib/kioskFilters),
+  // but a hidden channel is never named. `hiddenIds` is empty in the normal case and
+  // every filter short-circuits on that.
+  const { hiddenIds, hiddenTitles } = await kioskChannels();
+
   // Newest published videos for the bottom of the Videos tab. The activity feed
   // mixes in post-upload title/thumbnail edits, so keep only genuine uploads.
-  const newestVideos = (recentResp?.activity ?? []).filter((a) => a.kind === "video").slice(0, 12);
+  const newestVideos = filterActivity(recentResp?.activity, hiddenIds)
+    .filter((a) => a.kind === "video")
+    .slice(0, 12);
   const llm = llmTrends?.status === "ok" ? llmTrends : null;
-  const halfLife = halfLifeResp?.status === "ok" ? halfLifeResp : null;
-  const sponsors = sponsorsResp?.status === "ok" ? sponsorsResp : null;
+  const halfLifeFiltered = filterHalfLife(halfLifeResp, hiddenIds);
+  const halfLife = halfLifeFiltered?.status === "ok" ? halfLifeFiltered : null;
+  const sponsorsFiltered = filterSponsors(sponsorsResp, hiddenIds, hiddenTitles);
+  const sponsors = sponsorsFiltered?.status === "ok" ? sponsorsFiltered : null;
   const sponsorInsights =
     sponsorInsightsResp?.status === "ok" ? sponsorInsightsResp : null;
-  const rhythm = rhythmResp ?? null;
+  const rhythm = filterRhythm(rhythmResp, hiddenIds);
   const uploadSuccess = uploadSuccessResp ?? null;
-  const changes = changesResp ?? null;
-  const growth = growthResp?.status === "ok" ? growthResp : null;
+  const changes = filterVideoChanges(changesResp, hiddenIds);
+  const growthFiltered = filterGrowth(growthResp, hiddenIds);
+  const growth = growthFiltered?.status === "ok" ? growthFiltered : null;
 
-  const channels = chanResp?.channels ?? [];
-  if (channels.length === 0) throw new Error("kiosk: no channel data");
+  // The throw is the "API has no data" signal nginx serves the stale page for, so
+  // it must stay on the raw response — hiding every channel is a config choice,
+  // not an outage, and renders an empty kiosk instead of a 500.
+  const allChannels = chanResp?.channels ?? [];
+  if (allChannels.length === 0) throw new Error("kiosk: no channel data");
+  const channels = allChannels.filter((c) => !c.hidden);
   const totalSubs = channels.reduce((a, c) => a + Number(c.subscribers ?? 0), 0);
   const topChannels = [...channels]
     .sort((a, b) => Number(b.subscribers ?? 0) - Number(a.subscribers ?? 0))
     .slice(0, 12);
   const maxSub = Math.max(1, ...topChannels.map((c) => Number(c.subscribers ?? 0)));
 
-  const netOk = net?.status === "ok" ? net : null;
+  const comments = filterCommentStats(commentsResp, hiddenIds);
+  const stats = filterStats(statsResp, hiddenIds);
+  const netFiltered = filterNetwork(net, hiddenIds);
+  const netOk = netFiltered?.status === "ok" ? netFiltered : null;
   const topLiked = comments?.topLikedComments?.slice(0, 8) ?? [];
   const topEmojis = comments?.topEmojis?.slice(0, 16) ?? [];
 
@@ -146,6 +177,22 @@ export default async function KioskHome({
   const avgViews = totalViews && totalVideos ? Math.round(totalViews / totalVideos) : null;
   const top1 = stats?.views.pareto.find((p) => p.topPct === 1);
   const likesPer1k = stats ? Math.round(stats.views.medianLikesPerView * 1000) : null;
+
+  // Every channel switched off in den Einstellungen. A deliberate state, not an
+  // outage — say so instead of rendering a page of empty charts.
+  if (channels.length === 0) {
+    return (
+      <div className="k-page">
+        <section className="k-card">
+          <div className="k-card-h"><span>Keine Kanäle freigegeben</span></div>
+          <p className="k-empty">
+            Für den Kiosk ist aktuell kein Kanal freigegeben. In der Datenkrake unter
+            „Kiosk-Kanäle" lässt sich wieder einer sichtbar schalten.
+          </p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="k-page">

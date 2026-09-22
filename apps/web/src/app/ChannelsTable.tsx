@@ -9,7 +9,18 @@ export function ChannelsTable({ rows }: { rows: ChannelRow[] }) {
     {
       key: "title",
       header: "Kanal",
-      render: (c) => <a href={`/c/${c.id}`}>{c.title ?? "(unbekannt)"}</a>,
+      // Channels hidden from the kiosk stay listed here — this dashboard is the
+      // full view; the badge just says they won't show up on the venue monitors.
+      render: (c) => (
+        <>
+          <a href={`/c/${c.id}`}>{c.title ?? "(unbekannt)"}</a>
+          {c.hidden && (
+            <span className="chan-hidden" title="Wird im Kiosk nicht angezeigt">
+              nicht im Kiosk
+            </span>
+          )}
+        </>
+      ),
       sortValue: (c) => c.title ?? "",
       width: 280,
     },

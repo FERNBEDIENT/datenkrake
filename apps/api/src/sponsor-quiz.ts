@@ -1,6 +1,6 @@
 import { sql, type createDb } from "@datenkrake/db";
 import { validateSponsor, SPONSORS, type SponsorInfo } from "./sponsors-config.js";
-import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { blockedChannelsSql, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // Every round shows exactly this many options (one correct + decoys).
 const OPTIONS_PER_ROUND = 4;
@@ -24,6 +24,7 @@ export async function computeSponsorQuiz(
   db: ReturnType<typeof createDb>,
   limit: number = 20,
 ): Promise<SponsorQuizResponse> {
+  const blocked = await blockedChannelsSql(db);
   // Which sponsors the dashboard has switched off (absent = on). Applies to both
   // the correct answer and the decoys, so a disabled brand never appears.
   const cfg = await db.execute<{ sponsor_key: string }>(sql`
@@ -59,7 +60,7 @@ export async function computeSponsorQuiz(
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'adSegments', '[]'::jsonb)) s
     WHERE NULLIF(trim(s->>'sponsor'), '') IS NOT NULL
       AND COALESCE((s->>'isOwnProduct')::boolean, false) = false
-      AND v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
+      AND v.channel_id <> ALL(${blocked})
     -- Forced channels first so they always reach the sample; mixWithForced
     -- rebalances the final deal below.
     ORDER BY (v.channel_id = ANY(${FORCED_CHANNELS_SQL})) DESC, random()

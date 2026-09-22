@@ -1,4 +1,6 @@
 import { api } from "@/lib/api";
+import { hiddenChannelIds } from "@/lib/kioskChannels";
+import { filterTranscriptStats } from "@/lib/kioskFilters";
 import { fmtNum, fmtShort, fmtDec } from "@/lib/fmt";
 import { BigStat, StatGrid, CorrelationBars } from "@/components/KioskStats";
 import { HBars } from "@/components/KioskCharts";
@@ -10,10 +12,13 @@ import { HBars } from "@/components/KioskCharts";
 export async function TranscriptPanel({ channelId }: { channelId?: string } = {}) {
   let stats;
   try {
-    stats = await api.transcriptStats(channelId);
+    // Self-fetching panel, so it does its own kiosk-hiding: the per-channel
+    // speaking signatures below name every channel they list.
+    stats = filterTranscriptStats(await api.transcriptStats(channelId), await hiddenChannelIds());
   } catch {
     return null;
   }
+  if (!stats) return null;
 
   if (stats.counts.analyzed === 0) {
     return (

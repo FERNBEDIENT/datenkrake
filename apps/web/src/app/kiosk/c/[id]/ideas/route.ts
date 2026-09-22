@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isChannelHidden } from "@/lib/kioskChannels";
 
 const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
 
@@ -16,6 +17,9 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // and always hand the client a parseable JSON body — never an empty 500.
 export async function POST(_req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
+  if (await isChannelHidden(id)) {
+    return NextResponse.json({ status: "error", reason: "unbekannter Kanal" }, { status: 404 });
+  }
   const url = `${API}/channels/${encodeURIComponent(id)}/video-ideas`;
 
   let lastErr: unknown;

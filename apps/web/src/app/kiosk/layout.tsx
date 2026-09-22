@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Roboto } from "next/font/google";
-import { api, type ChannelRow } from "@/lib/api";
+import { type ChannelRow } from "@/lib/api";
+import { visibleChannels } from "@/lib/kioskChannels";
 import { KioskShell } from "./KioskShell";
 
 export const dynamic = "force-dynamic";
@@ -17,9 +18,12 @@ const roboto = Roboto({
 // Public, no-auth, touch-TV kiosk. Rendered as a fixed full-screen shell that
 // covers the admin chrome from the root layout, so it stands alone on a wall display.
 export default async function KioskLayout({ children }: { children: ReactNode }) {
+  // Channels hidden from the kiosk are dropped here, which is enough for the
+  // sidebar, the header count, the account dialog and the fake-HA settings
+  // sections — they all derive from this one array.
   let channels: ChannelRow[] = [];
   try {
-    channels = (await api.channels()).channels;
+    channels = await visibleChannels();
   } catch {
     channels = [];
   }

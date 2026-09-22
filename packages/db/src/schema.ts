@@ -413,6 +413,19 @@ export const sponsorQuizConfig = pgTable("sponsor_quiz_config", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// Which tracked channels the public kiosk shows. Operated from the dashboard
+// settings page so a channel can be pulled off the venue monitors without a
+// deploy. A channel with no row counts as visible, so the kiosk keeps working
+// untouched until someone first saves a selection — and a newly discovered
+// channel never starts out hidden by accident.
+export const kioskChannelConfig = pgTable("kiosk_channel_config", {
+  channelId: text("channel_id")
+    .primaryKey()
+    .references(() => channels.id, { onDelete: "cascade" }),
+  visible: boolean("visible").notNull().default(true),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const apiCalls = pgTable(
   "api_calls",
   {

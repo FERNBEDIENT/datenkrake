@@ -9,6 +9,7 @@ import { Storyboard } from "@/components/Storyboard";
 import { Music } from "@/components/Music";
 import type { CtaStats, PronounStats } from "@/lib/api";
 import { resolveVideoTab } from "../../videoTabs";
+import { isChannelHidden } from "@/lib/kioskChannels";
 
 export const dynamic = "force-dynamic";
 
@@ -180,6 +181,9 @@ export default async function KioskVideoPage({
     ]);
   if (!("video" in data) || !data.video) notFound();
   const { video, titles, thumbnails, variants, stats } = data;
+  // A video of a channel hidden from the kiosk is a 404 here too, or the channel
+  // would still be named on every one of its video pages.
+  if (await isChannelHidden(video.channelId)) notFound();
 
   // The channel-wide language profile ("gesamt") gives context to this video's
   // own numbers; only needed on the Sprache tab, and degrades gracefully.

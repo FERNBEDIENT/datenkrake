@@ -25,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <a href="/kommentare">Kommentar-Analyse</a>
             <a href="/netzwerk">Netzwerk</a>
             <a href="/einstellungen/sponsoren">Quiz-Sponsoren</a>
+            <a href="/einstellungen/kiosk-kanaele">Kiosk-Kanäle</a>
           </nav>
         </header>
         <main>{children}</main>

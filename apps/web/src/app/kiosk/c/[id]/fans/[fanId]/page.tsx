@@ -3,6 +3,7 @@ import { fmtNum, fmtShort, fmtDec, fmtTs } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BarsV, HBars, SentimentBar } from "@/components/KioskCharts";
+import { assertChannelVisible } from "@/lib/kioskChannels";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,8 @@ function monthLabel(key: string): string {
 
 export default async function FanDetailPage({ params }: { params: Promise<{ id: string; fanId: string }> }) {
   const { id, fanId } = await params;
+  // Hidden from the kiosk (dashboard setting) — the admin /c/<id> still works.
+  await assertChannelVisible(id);
   const [chan, detail] = await Promise.all([safe(api.channel(id)), safe(api.superfanDetail(id, fanId))]);
 
   if (!detail || detail.status !== "ok") notFound();

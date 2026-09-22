@@ -1,5 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
-import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { blockedChannelsSql, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Wessen Kanal?" — each round shows a single video thumbnail and four channels.
 // The player taps the channel that actually published the video. The correct
@@ -40,6 +40,7 @@ export async function computeChannelQuiz(
   limit: number = 20,
   difficult: boolean = false,
 ): Promise<ChannelQuizResponse> {
+  const blocked = await blockedChannelsSql(db);
   // The decoy pool: every tracked channel that has a name. Need at least
   // OPTIONS_PER_ROUND channels for a round to have enough distinct options.
   const channelRows = await db.execute<{ id: string; title: string }>(sql`
@@ -47,7 +48,7 @@ export async function computeChannelQuiz(
     FROM channels c
     JOIN videos v ON v.channel_id = c.id
     WHERE NULLIF(trim(c.title), '') IS NOT NULL
-      AND c.id <> ALL(${BLOCKED_CHANNELS_SQL})
+      AND c.id <> ALL(${blocked})
   `);
 
   if (channelRows.length < OPTIONS_PER_ROUND) {
@@ -89,7 +90,7 @@ export async function computeChannelQuiz(
     FROM videos v
     JOIN channels c ON c.id = v.channel_id
     WHERE NULLIF(trim(c.title), '') IS NOT NULL
-      AND v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
+      AND v.channel_id <> ALL(${blocked})
       AND EXISTS (SELECT 1 FROM thumbnails t WHERE t.video_id = v.id)
       -- Forced channels skip the quality gates (no-Shorts, difficult-mode face
       -- filter); a stored thumbnail stays required — it IS the question.

@@ -3,6 +3,7 @@ import { fmtNum, fmtShort } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { HBars, LorenzCurve } from "@/components/KioskCharts";
+import { assertChannelVisible } from "@/lib/kioskChannels";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,8 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
 
 export default async function FansPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  // Hidden from the kiosk (dashboard setting) — the admin /c/<id> still works.
+  await assertChannelVisible(id);
   const [chan, fans] = await Promise.all([safe(api.channel(id)), safe(api.channelSuperfans(id))]);
 
   if (!fans) notFound();

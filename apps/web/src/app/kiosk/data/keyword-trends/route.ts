@@ -1,4 +1,6 @@
-import { NextResponse } from "next/server";
+import { proxyFiltered } from "@/lib/kioskProxy";
+import { filterKeywordTrends } from "@/lib/kioskFilters";
+import type { KeywordTrendsResult } from "@/lib/api";
 
 const API = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3011";
 
@@ -11,9 +13,8 @@ export async function GET(req: Request) {
   const res = await fetch(`${API}/keyword-trends?q=${encodeURIComponent(q)}`, {
     cache: "no-store",
   });
-  const body = await res.text();
-  return new NextResponse(body, {
-    status: res.status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-  });
+  // The view has a per-channel dropdown and names the channel a word debuted on.
+  return proxyFiltered<KeywordTrendsResult>(res, (d, h) =>
+    d.status === "ok" ? filterKeywordTrends(d, h.ids) : d,
+  );
 }

@@ -3,6 +3,8 @@ import type { KeywordTrendsResult } from "@/lib/api";
 import { fmtNum, fmtShort, fmtDec } from "@/lib/fmt";
 import { BigStat, StatGrid, CorrelationBars, ActivityGrid } from "@/components/KioskStats";
 import { RecipeStep, RecipeCheck } from "../RecipeStep";
+import { hiddenChannelIds } from "@/lib/kioskChannels";
+import { filterGrowth } from "@/lib/kioskFilters";
 
 export const dynamic = "force-dynamic";
 
@@ -149,7 +151,10 @@ export default async function KioskRezeptPage() {
   const engage = engageR;
   const rhythm = rhythmR;
   const half = halfR?.status === "ok" ? halfR : null;
-  const growth = growthR?.status === "ok" ? growthR : null;
+  // The only spot on this page that names a channel ("… von den N Kanälen mit
+  // messbarem Zuwachs"); the rest is aggregate medians, which keep every channel.
+  const growthFiltered = filterGrowth(growthR, await hiddenChannelIds());
+  const growth = growthFiltered?.status === "ok" ? growthFiltered : null;
   const llm = llmR?.status === "ok" ? llmR : null;
   const sponsors = sponsorsR?.status === "ok" ? sponsorsR : null;
   const ab = abR;

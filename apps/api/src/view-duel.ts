@@ -1,5 +1,5 @@
 import { createDb, sql } from "@datenkrake/db";
-import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { blockedChannelsSql, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Höher oder Tiefer" (classic higher-lower chain): the API deals a random pool
 // of videos drawn across the whole scene; the client chains them — the current
@@ -26,6 +26,7 @@ const MIN_VIEWS = 5000;
 const MAX_AGE = sql`interval '3 years'`;
 
 export async function computeViewDuel(db: ReturnType<typeof createDb>, limit: number): Promise<ViewDuel> {
+  const blocked = await blockedChannelsSql(db);
   // Oversample random candidates in SQL (the missing-title/thumb/views filters
   // below thin the sample), keep the random order — it IS the deal. Never cached;
   // a fresh draw on every visit, like /guess-variants.
@@ -47,7 +48,7 @@ export async function computeViewDuel(db: ReturnType<typeof createDb>, limit: nu
         ORDER BY observed_at DESC LIMIT 1
       ) vs ON true
       WHERE v.published_at IS NOT NULL
-        AND v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
+        AND v.channel_id <> ALL(${blocked})
         -- Forced channels skip the quality gates; the data requirements (views,
         -- title, thumbnail) still apply below.
         AND (

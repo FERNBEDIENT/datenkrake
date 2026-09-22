@@ -4462,3 +4462,23 @@ button.k-foot-item {
 .sp-cfg-name { flex: 1; }
 .sp-cfg-n { color: var(--fg-mute); font-size: 11px; white-space: nowrap; }
 .sp-cfg-item.on .sp-cfg-n { color: var(--fg-dim); }
+/* Badge on the channel table for a channel the kiosk doesn't show. */
+.chan-hidden {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--fg-mute);
+  font-size: 11px;
+  white-space: nowrap;
+}
+/* The .sp-cfg-* grid above is shared by the sponsor whitelist and the kiosk
+   channel visibility page; only the avatar is specific to the latter. */
+.sp-cfg-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  background: #2a2a2a;
+}

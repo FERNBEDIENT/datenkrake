@@ -1,4 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
+import { blockedChannelsSql } from "./game-channels.js";
 
 // "Hype-Friedhof" — Gibt's das schon? Each round names a real smart-home product
 // the LLM extracted and asks where in its lifecycle the video placed it: a mere
@@ -67,6 +68,7 @@ export async function computeStatusQuiz(
   db: ReturnType<typeof createDb>,
   limit: number = 24,
 ): Promise<StatusQuizResponse> {
+  const blocked = await blockedChannelsSql(db);
   // One row per product that carries a usable lifecycle status, with the video it
   // came from for visual context. Oversample heavily (random order) so the JS
   // balancing below has plenty to draw a varied hand from.
@@ -88,7 +90,8 @@ export async function computeStatusQuiz(
     JOIN videos v ON v.id = a.video_id
     JOIN channels c ON c.id = v.channel_id
     CROSS JOIN LATERAL jsonb_array_elements(COALESCE(a.data->'products', '[]'::jsonb)) p
-    WHERE (p->>'status') IN ('rumor', 'concept', 'announced', 'preorder', 'available', 'discontinued')
+    WHERE v.channel_id <> ALL(${blocked})
+      AND (p->>'status') IN ('rumor', 'concept', 'announced', 'preorder', 'available', 'discontinued')
       AND NULLIF(trim(p->>'name'), '') IS NOT NULL
       AND NULLIF(trim(p->>'brand'), '') IS NOT NULL
     ORDER BY random()

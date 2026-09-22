@@ -1,5 +1,5 @@
 import { sql, type createDb } from "@datenkrake/db";
-import { BLOCKED_CHANNELS_SQL, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
+import { blockedChannelsSql, FORCED_CHANNELS_SQL, isForcedChannel, mixWithForced } from "./game-channels.js";
 
 // "Top-Kommentar" — each round shows a video thumbnail and four real top-level
 // comments from that video. The player taps the one they think collected the most
@@ -76,6 +76,7 @@ export async function computeCommentQuiz(
   db: ReturnType<typeof createDb>,
   limit: number = 20,
 ): Promise<CommentQuizResponse> {
+  const blocked = await blockedChannelsSql(db);
   // Oversample random videos that have enough qualifying top-level comments. The
   // per-video comment list is aggregated as JSON in a lateral so a round needs a
   // single row; we do the winner/decoy selection (and the MIN_RATIO gate) in JS.
@@ -90,7 +91,7 @@ export async function computeCommentQuiz(
     WITH cand AS (
       SELECT v.id AS video_id, v.channel_id
       FROM videos v
-      WHERE v.channel_id <> ALL(${BLOCKED_CHANNELS_SQL})
+      WHERE v.channel_id <> ALL(${blocked})
         -- Forced channels skip the no-Shorts gate; enough comments to fill a round
         -- stays required — they ARE the options.
         AND (v.channel_id = ANY(${FORCED_CHANNELS_SQL}) OR COALESCE(v.is_short, false) = false)

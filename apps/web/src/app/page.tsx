@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function ChannelsPage() {
   const { channels } = await api.channels();
 
+  const hidden = channels.filter((c) => c.hidden).length;
   const totalSubs = channels.reduce((a, c) => a + Number(c.subscribers ?? 0), 0);
   const totalVideos = channels.reduce((a, c) => a + Number(c.video_count ?? 0), 0);
   const totalTracked = channels.reduce((a, c) => a + Number(c.tracked_videos ?? 0), 0);
@@ -15,7 +16,10 @@ export default async function ChannelsPage() {
     <>
       <div className="page-head">
         <h1>Kanäle</h1>
-        <span className="sub">{channels.length} getrackte Kanäle</span>
+        <span className="sub">
+          {channels.length} getrackte Kanäle
+          {hidden > 0 && ` · ${hidden} nicht im Kiosk`}
+        </span>
       </div>
 
       {channels.length > 0 && (
