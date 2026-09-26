@@ -1219,6 +1219,137 @@
     },
     {
       "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "datenkrake-postgres"
+      },
+      "description": "Veröffentlichte Videos je Kalendermonat (UTC), gestapelt nach Videoart. Beendete Livestreams zählen als lange Videos. Der laufende Monat fehlt, weil er noch nicht vollständig ist. Das Panel zeigt immer die letzten 20 Jahre, unabhängig vom Zeitfenster oben.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "Videos pro Monat",
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 100,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "min": 0,
+          "unit": "locale"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lange Videos"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#3987e5",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Shorts"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#d95926",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:MM/YYYY"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "id": 35,
+      "options": {
+        "legend": {
+          "calcs": [
+            "sum"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "datenkrake-postgres"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "WITH counts AS (\n  -- Kalendermonat in UTC, wie im Audit-Chart. Beendete Livestreams zählen als lange Videos.\n  SELECT\n    date_trunc('month', v.published_at AT TIME ZONE 'UTC') AS month,\n    count(*) FILTER (WHERE v.is_short IS NOT TRUE) AS long_videos,\n    count(*) FILTER (WHERE v.is_short)            AS shorts\n  FROM videos v\n  JOIN channels ch ON ch.id = v.channel_id\n  WHERE $__timeFilter(v.published_at)\n    AND ch.title ~ ('^(' || '${channel:regex}' || ')$')\n  GROUP BY 1\n),\nmonths AS (\n  -- Lückenlose Monatsreihe, damit Monate ohne Upload als 0 erscheinen statt die\n  -- Fläche über die Lücke zu ziehen. Der laufende Monat fehlt, er ist noch unvollständig.\n  SELECT generate_series(\n           (SELECT min(month) FROM counts),\n           date_trunc('month', now() AT TIME ZONE 'UTC') - interval '1 month',\n           interval '1 month') AS month\n)\nSELECT\n  m.month AT TIME ZONE 'UTC'   AS time,\n  coalesce(c.long_videos, 0)   AS \"lange Videos\",\n  coalesce(c.shorts, 0)        AS \"Shorts\"\nFROM months m\nLEFT JOIN counts c ON c.month = m.month\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "20y",
+      "title": "Videos pro Monat — lange Videos und Shorts",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
         "type": "prometheus"
       },
       "fieldConfig": {
@@ -1281,7 +1412,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 26
+        "y": 35
       },
       "id": 40,
       "options": {
@@ -1356,7 +1487,7 @@
         "h": 8,
         "w": 6,
         "x": 12,
-        "y": 26
+        "y": 35
       },
       "id": 41,
       "options": {
@@ -1426,7 +1557,7 @@
         "h": 4,
         "w": 3,
         "x": 18,
-        "y": 26
+        "y": 35
       },
       "id": 42,
       "options": {
@@ -1487,7 +1618,7 @@
         "h": 4,
         "w": 3,
         "x": 21,
-        "y": 26
+        "y": 35
       },
       "id": 43,
       "options": {
@@ -1546,7 +1677,7 @@
         "h": 4,
         "w": 6,
         "x": 18,
-        "y": 30
+        "y": 39
       },
       "id": 44,
       "options": {
@@ -1725,7 +1856,7 @@
         "h": 12,
         "w": 24,
         "x": 0,
-        "y": 34
+        "y": 43
       },
       "id": 50,
       "options": {
