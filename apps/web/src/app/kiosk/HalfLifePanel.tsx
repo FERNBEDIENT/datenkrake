@@ -5,6 +5,7 @@ import Link from "next/link";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import { channelColor } from "@/components/PublishingPerChannel";
 import type { HalfLifeCurve, HalfLifeOk, HalfLifeVideo } from "@/lib/api";
+import { zoomOf } from "./kioskScale";
 
 // Highlight colours for the "all videos" graph: warm = burns out fast,
 // green = evergreen / carried for weeks. Everything else stays a faint backdrop.
@@ -157,7 +158,8 @@ function AllVideosChart({
     .join(" ");
 
   const [hover, setHover] = useState<string | null>(null);
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  // pointer position in the kiosk's (possibly scaled) CSS pixels + that scale
+  const [pos, setPos] = useState<{ x: number; y: number; zoom: number } | null>(null);
   const hovered = hover && hover !== AVG_ID ? curves.find((c) => c.videoId === hover) ?? null : null;
   const line = (c: HalfLifeCurve, color: string) => (
     <HoverLine
@@ -195,7 +197,10 @@ function AllVideosChart({
       <svg
         viewBox={`0 0 ${W} ${H}`}
         style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}
-        onPointerMove={(e) => setPos({ x: e.clientX, y: e.clientY })}
+        onPointerMove={(e) => {
+          const zoom = zoomOf(e.currentTarget);
+          setPos({ x: e.clientX / zoom, y: e.clientY / zoom, zoom });
+        }}
         onPointerLeave={() => setPos(null)}
       >
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
@@ -258,7 +263,7 @@ function AllVideosChart({
           </span>
         ) : null}
       </HoverInfo>
-      {hovered && pos ? <FloatingThumb videoId={hovered.videoId} x={pos.x} y={pos.y} /> : null}
+      {hovered && pos ? <FloatingThumb videoId={hovered.videoId} x={pos.x} y={pos.y} zoom={pos.zoom} /> : null}
     </>
   );
 }
@@ -276,12 +281,14 @@ function HoverInfo({ children }: { children: ReactNode }) {
 // Video thumbnail that floats next to the cursor while a line is hovered. Built
 // straight from the video id (YouTube's mqdefault is a clean 16:9 frame); flips
 // to the other side of the cursor near the viewport edges so it stays on screen.
-function FloatingThumb({ videoId, x, y }: { videoId: string; x: number; y: number }) {
+// x/y are in the kiosk's scaled CSS pixels, which is what position: fixed uses
+// inside the zoomed .kiosk; the viewport is divided down to match.
+function FloatingThumb({ videoId, x, y, zoom }: { videoId: string; x: number; y: number; zoom: number }) {
   const w = 240;
   const h = 135;
   const pad = 18;
-  const vw = typeof window === "undefined" ? 1920 : window.innerWidth;
-  const vh = typeof window === "undefined" ? 1080 : window.innerHeight;
+  const vw = (typeof window === "undefined" ? 1920 : window.innerWidth) / zoom;
+  const vh = (typeof window === "undefined" ? 1080 : window.innerHeight) / zoom;
   const left = x + pad + w > vw ? x - pad - w : x + pad;
   const top = y + pad + h > vh ? y - pad - h : y + pad;
   return (

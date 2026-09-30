@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { ChannelRow } from "@/lib/api";
@@ -15,6 +15,7 @@ import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
 import { PlayGateProvider } from "./playGate";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
 import { SettingsToolbar, sectionDefaultTab } from "./KioskSettingsSections";
+import { applyScale, readScale } from "./kioskScale";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
 // recognisable swatch.
@@ -202,6 +203,13 @@ export function KioskShell({
       html.style.overflow = prev.html;
       body.style.overflow = prev.body;
     };
+  }, []);
+
+  // Per-device UI scale. The layout's inline script sets it on a full page load;
+  // this covers arriving here by client-side navigation, where that script
+  // doesn't run.
+  useLayoutEffect(() => {
+    applyScale(readScale());
   }, []);
 
   // The docked-rail collapse is a desktop-only affordance; in drawer mode the

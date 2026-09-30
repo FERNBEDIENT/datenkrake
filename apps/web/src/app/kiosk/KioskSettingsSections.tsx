@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { ChannelRow } from "@/lib/api";
 import { fmtShort } from "@/lib/fmt";
 import { Glyph, SI, SettingsRow, type SetItem } from "./KioskPanels";
+import { SCALE_STEPS, readScale, setScale, subscribeScale } from "./kioskScale";
 
 // ---------------------------------------------------------------------------
 // Full Home-Assistant settings sub-pages. Each nav row on the settings screen
@@ -318,6 +319,12 @@ function RestartScreen() {
   );
 }
 
+function useKioskScale(): number {
+  return useSyncExternalStore(subscribeScale, readScale, () => 1);
+}
+
+const pct = (s: number) => Math.round(s * 100);
+
 function SystemSection({ onOpen }: Ctx) {
   const [restarting, setRestarting] = useState(false);
   useEffect(() => {
@@ -325,8 +332,11 @@ function SystemSection({ onOpen }: Ctx) {
     const t = setTimeout(() => setRestarting(false), 10000);
     return () => clearTimeout(t);
   }, [restarting]);
+  const scale = useKioskScale();
 
   const rows: SetItem[] = [
+    // the one real setting in here
+    { d: SI.monitor, color: "#546E7A", title: "Anzeige", sub: `Skalierung ${pct(scale)} % auf diesem Gerät`, section: "sys-display" },
     { d: SI.update, color: "#4A5963", title: "Updates", sub: "31 ausstehende Updates", section: "sys-updates" },
     { d: SI.console, color: "#4A5963", title: "Protokolle", sub: "Die Protokolle des Systems anzeigen", section: "sys-logs" },
     { d: SI.cloudLock, color: "#0288D1", title: "Backups", sub: "Letztes Backup: noch nie (Trust-Based Backup glaubt an dich)", section: "sys-backups" },
@@ -350,6 +360,74 @@ function SystemSection({ onOpen }: Ctx) {
 }
 
 // ---- System sub-pages (the rows above) -----------------------------------
+
+// Real, working page: scales the whole kiosk UI on this device (kioskScale.ts).
+// −/+ walk Chrome's zoom ladder; the presets are one tap each, since every tap
+// rescales the page and moves the buttons under the finger.
+const SCALE_PRESETS = [0.75, 1, 1.25, 1.5, 2];
+
+function SysDisplay() {
+  const scale = useKioskScale();
+  const smaller = [...SCALE_STEPS].reverse().find((s) => s < scale);
+  const larger = SCALE_STEPS.find((s) => s > scale);
+  return (
+    <>
+      <section className="k-set-card k-kv-card">
+        <div className="k-kv-h">
+          <span className="k-set-ico" style={{ background: "#546E7A" }}><Glyph d={SI.monitor} /></span>
+          <span className="k-set-text">
+            <span className="k-set-title">Skalierung</span>
+            <span className="k-set-sub">Macht die ganze Kiosk-Ansicht auf diesem Gerät größer oder kleiner</span>
+          </span>
+        </div>
+        <div className="k-scale">
+          <button
+            type="button"
+            className="k-scale-step"
+            aria-label="Kleiner"
+            disabled={smaller === undefined}
+            onClick={() => smaller !== undefined && setScale(smaller)}
+          >
+            <Glyph d={SI.minus} />
+          </button>
+          <span className="k-scale-val">{pct(scale)} %</span>
+          <button
+            type="button"
+            className="k-scale-step"
+            aria-label="Größer"
+            disabled={larger === undefined}
+            onClick={() => larger !== undefined && setScale(larger)}
+          >
+            <Glyph d={SI.plus} />
+          </button>
+        </div>
+        <div className="k-scale-presets" role="group" aria-label="Voreinstellungen">
+          {SCALE_PRESETS.map((p) => (
+            <button
+              key={p}
+              type="button"
+              className={`k-scale-preset ${scale === p ? "on" : ""}`}
+              aria-pressed={scale === p}
+              onClick={() => setScale(p)}
+            >
+              {pct(p)} %
+            </button>
+          ))}
+        </div>
+        <div className="k-kv-actions">
+          <button type="button" className="k-ha-btn plain" disabled={scale === 1} onClick={() => setScale(1)}>
+            Zurücksetzen
+          </button>
+        </div>
+      </section>
+      <p className="k-set-tip">
+        <span className="k-set-tip-text">
+          Gilt nur für diesen Bildschirm und bleibt nach einem Neustart erhalten.
+        </span>
+      </p>
+    </>
+  );
+}
 
 function SysUpdates() {
   const updates = [
@@ -911,6 +989,7 @@ const SECTIONS: Record<string, { title: string; render: (ctx: Ctx) => ReactNode;
   developer: { title: "Entwicklerwerkzeuge", wide: true, render: (c) => <DeveloperSection {...c} /> },
   about: { title: "Über", render: (c) => <AboutSection {...c} /> },
   // System sub-pages
+  "sys-display": { title: "Anzeige", render: () => <SysDisplay /> },
   "sys-updates": { title: "Updates", render: () => <SysUpdates /> },
   "sys-logs": { title: "Protokolle", render: () => <SysLogs /> },
   "sys-backups": { title: "Sicherungen", render: () => <SysBackups /> },

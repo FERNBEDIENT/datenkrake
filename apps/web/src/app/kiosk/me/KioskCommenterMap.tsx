@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CommenterGraph } from "@/lib/api";
+import { localPoint } from "../kioskScale";
 
 type View = { scale: number; tx: number; ty: number };
 
@@ -182,10 +183,17 @@ export function KioskCommenterMap({
   const pointers = useRef<Map<number, { x: number; y: number }>>(new Map());
   const pinchDist = useRef(0);
 
+  // Pointer position in the canvas' own CSS pixels — differs from screen pixels
+  // under the kiosk's UI scale (kioskScale.ts).
+  function local(e: { clientX: number; clientY: number }) {
+    return localPoint(canvasRef.current!, e.clientX, e.clientY);
+  }
+
   function onPointerDown(e: React.PointerEvent) {
     (e.target as Element).setPointerCapture?.(e.pointerId);
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.current.size === 1) drag.current = { x: e.clientX, y: e.clientY };
+    const p = local(e);
+    pointers.current.set(e.pointerId, p);
+    if (pointers.current.size === 1) drag.current = p;
     else if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
       pinchDist.current = Math.hypot(a!.x - b!.x, a!.y - b!.y);
@@ -194,24 +202,20 @@ export function KioskCommenterMap({
   }
   function onPointerMove(e: React.PointerEvent) {
     if (!pointers.current.has(e.pointerId)) return;
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const p = local(e);
+    pointers.current.set(e.pointerId, p);
     if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
       const d = Math.hypot(a!.x - b!.x, a!.y - b!.y);
-      if (pinchDist.current > 0) {
-        const rect = canvasRef.current!.getBoundingClientRect();
-        const mx = (a!.x + b!.x) / 2 - rect.left;
-        const my = (a!.y + b!.y) / 2 - rect.top;
-        zoomAt(mx, my, d / pinchDist.current);
-      }
+      if (pinchDist.current > 0) zoomAt((a!.x + b!.x) / 2, (a!.y + b!.y) / 2, d / pinchDist.current);
       pinchDist.current = d;
       return;
     }
     if (drag.current) {
       const v = viewRef.current;
-      v.tx += e.clientX - drag.current.x;
-      v.ty += e.clientY - drag.current.y;
-      drag.current = { x: e.clientX, y: e.clientY };
+      v.tx += p.x - drag.current.x;
+      v.ty += p.y - drag.current.y;
+      drag.current = p;
       draw();
     }
   }
@@ -236,8 +240,8 @@ export function KioskCommenterMap({
     if (!canvas) return;
     const onWheelNative = (e: WheelEvent) => {
       e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.15 : 1 / 1.15);
+      const p = localPoint(canvas, e.clientX, e.clientY);
+      zoomAt(p.x, p.y, e.deltaY < 0 ? 1.15 : 1 / 1.15);
     };
     canvas.addEventListener("wheel", onWheelNative, { passive: false });
     return () => canvas.removeEventListener("wheel", onWheelNative);

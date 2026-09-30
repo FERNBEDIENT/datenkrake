@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import type { KeywordGraph } from "@/lib/api";
+import { localPoint } from "../kioskScale";
 
 type View = { scale: number; tx: number; ty: number };
 
@@ -223,13 +224,15 @@ export function KioskKeywordMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [highlight]);
 
+  // Pointer position in the canvas' own CSS pixels — differs from screen pixels
+  // under the kiosk's UI scale (kioskScale.ts).
+  function local(e: { clientX: number; clientY: number }) {
+    return localPoint(canvasRef.current!, e.clientX, e.clientY);
+  }
+
   // Tap a node to highlight it + its connections; tap empty space to clear.
-  function hitTest(clientX: number, clientY: number): number {
-    const canvas = canvasRef.current;
-    if (!canvas) return -1;
-    const rect = canvas.getBoundingClientRect();
-    const mx = clientX - rect.left;
-    const my = clientY - rect.top;
+  function hitTest(mx: number, my: number): number {
+    if (!canvasRef.current) return -1;
     const v = viewRef.current;
     const wx = (mx - v.tx) / v.scale;
     const wy = (my - v.ty) / v.scale;
@@ -253,10 +256,11 @@ export function KioskKeywordMap({
 
   function onPointerDown(e: React.PointerEvent) {
     (e.target as Element).setPointerCapture?.(e.pointerId);
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const p = local(e);
+    pointers.current.set(e.pointerId, p);
     if (pointers.current.size === 1) {
-      drag.current = { x: e.clientX, y: e.clientY };
-      tap.current = { x: e.clientX, y: e.clientY };
+      drag.current = p;
+      tap.current = p;
     } else if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
       pinchDist.current = Math.hypot(a!.x - b!.x, a!.y - b!.y);
@@ -266,25 +270,21 @@ export function KioskKeywordMap({
   }
   function onPointerMove(e: React.PointerEvent) {
     if (!pointers.current.has(e.pointerId)) return;
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const p = local(e);
+    pointers.current.set(e.pointerId, p);
     if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
       const d = Math.hypot(a!.x - b!.x, a!.y - b!.y);
-      if (pinchDist.current > 0) {
-        const rect = canvasRef.current!.getBoundingClientRect();
-        const mx = (a!.x + b!.x) / 2 - rect.left;
-        const my = (a!.y + b!.y) / 2 - rect.top;
-        zoomAt(mx, my, d / pinchDist.current);
-      }
+      if (pinchDist.current > 0) zoomAt((a!.x + b!.x) / 2, (a!.y + b!.y) / 2, d / pinchDist.current);
       pinchDist.current = d;
       return;
     }
     if (drag.current) {
       const v = viewRef.current;
-      v.tx += e.clientX - drag.current.x;
-      v.ty += e.clientY - drag.current.y;
-      drag.current = { x: e.clientX, y: e.clientY };
-      if (tap.current && Math.hypot(e.clientX - tap.current.x, e.clientY - tap.current.y) > 8) tap.current = null;
+      v.tx += p.x - drag.current.x;
+      v.ty += p.y - drag.current.y;
+      drag.current = p;
+      if (tap.current && Math.hypot(p.x - tap.current.x, p.y - tap.current.y) > 8) tap.current = null;
       draw();
     }
   }
@@ -316,8 +316,8 @@ export function KioskKeywordMap({
     if (!canvas) return;
     const onWheelNative = (e: WheelEvent) => {
       e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.15 : 1 / 1.15);
+      const p = localPoint(canvas, e.clientX, e.clientY);
+      zoomAt(p.x, p.y, e.deltaY < 0 ? 1.15 : 1 / 1.15);
     };
     canvas.addEventListener("wheel", onWheelNative, { passive: false });
     return () => canvas.removeEventListener("wheel", onWheelNative);
