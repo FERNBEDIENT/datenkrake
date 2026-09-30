@@ -90,6 +90,10 @@ file at `~/.config/datenkrake-kiosk/config.json`, e.g.
 { "hideCursor": true, "unlockPin": "2468", "unlock": { "presses": 3 } }
 ```
 
+To resize the UI on the TV itself, use the kiosk page's own setting instead:
+Einstellungen → System → Anzeige. It's stored per device in the page's
+localStorage (kept in the `persist:kiosk` partition) and multiplies with `zoom`.
+
 ## Development
 
 ```sh
@@ -107,7 +111,7 @@ npm run dist:wsl         # from Windows: builds inside the "Ubuntu" WSL distro
 npm run dist             # on a Linux host / inside WSL
 ```
 
-Output: `dist/datenkrake-kiosk-1.0.4.deb` and `dist/datenkrake-kiosk-1.0.4.AppImage`.
+Output: `dist/datenkrake-kiosk-1.0.5.deb` and `dist/datenkrake-kiosk-1.0.5.AppImage`.
 
 `dist:wsl` runs [scripts/build-linux-wsl.sh](scripts/build-linux-wsl.sh): it
 installs Node 22 into WSL if missing, rsyncs the sources to
@@ -119,7 +123,7 @@ Building Linux targets directly on Windows does not work (app-builder crashes).
 ## Install on the TV box (Ubuntu 22.04 – 26.04)
 
 ```sh
-sudo apt install ./datenkrake-kiosk-1.0.4.deb
+sudo apt install ./datenkrake-kiosk-1.0.5.deb
 datenkrake-kiosk                 # that's it — fullscreen, locked
 ```
 
@@ -141,7 +145,7 @@ Optional extras via `install.sh` (autostart on login, screen-blanking off,
 `kiosk` as a short alias):
 
 ```sh
-sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.4.deb <desktop-user>
+sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.5.deb <desktop-user>
 ```
 
 Then enable **automatic login** for that user (Settings → Users, or
@@ -163,7 +167,8 @@ Notes:
   kiosk hints are weaker than on X11. For a dedicated kiosk box pick
   "Ubuntu on Xorg" at the login screen once; GDM remembers it.
 - Touch: the page is what handles touch; the shell disables pinch zoom and
-  swipe-back navigation.
+  swipe-back navigation, and turns on Chromium's smooth scrolling (off by
+  default on Linux) so wheel and keyboard scrolls glide.
 - Logs go to stdout (`journalctl --user -u datenkrake-kiosk -f` with the unit).
 - `KIOSK_DISABLE_GPU=1` (or `--disable-gpu`) for boxes without usable GL.
 

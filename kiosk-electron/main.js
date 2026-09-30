@@ -156,6 +156,8 @@ app.commandLine.appendSwitch('disable-pinch');
 app.commandLine.appendSwitch('overscroll-history-navigation', '0');
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('disable-features', 'TranslateUI');
+// Animated wheel/keyboard scrolling; Chromium leaves it off on Linux.
+app.commandLine.appendSwitch('enable-smooth-scrolling');
 // Old TV boxes / VMs without usable GL: KIOSK_DISABLE_GPU=1 (or --disable-gpu).
 if (process.env.KIOSK_DISABLE_GPU === '1' || process.argv.includes('--disable-gpu')) {
   app.disableHardwareAcceleration();
