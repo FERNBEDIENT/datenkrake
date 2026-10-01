@@ -115,6 +115,7 @@ class DeviceAuth {
       sub: claims.sub,
       email: claims.email || claims.preferred_username,
     };
+    this.retryMs = 0;
     this._save();
     this._scheduleRefresh();
     this.log(`auth: token for ${this.tokens.email || this.tokens.sub || '?'} valid until ${new Date(exp * 1000).toISOString()}`);
@@ -128,7 +129,12 @@ class DeviceAuth {
     this.refreshTimer = setTimeout(() => this.refresh().catch(() => {}), ms);
   }
 
-  /** Try to become authenticated from the stored refresh token. */
+  /**
+   * Try to become authenticated from the stored refresh token.
+   * Resolves true (authenticated), 'pending' (login server not reachable yet –
+   * the stored session is kept and refresh() keeps retrying in the background;
+   * onChange('authenticated') fires once it works) or false (no usable session).
+   */
   async resume() {
     const stored = this._load();
     if (!stored || !stored.refresh_token) return false;
@@ -137,41 +143,61 @@ class DeviceAuth {
       await this.refresh();
       return true;
     } catch (err) {
+      if (err && err.transient) {
+        this.log(`auth: login server not reachable (${err.message}); keeping stored session`);
+        return 'pending';
+      }
       this.log(`auth: stored session unusable (${err.message})`);
-      this.clear();
+      if (this.tokens) this.clear(); // invalid_grant has already cleared
       return false;
     }
   }
 
   async refresh() {
     if (!this.tokens || !this.tokens.refresh_token) throw new Error('no refresh token');
-    const meta = await this.discover();
-    const body = new URLSearchParams({
-      grant_type: 'refresh_token',
-      client_id: this.o.clientId,
-      refresh_token: this.tokens.refresh_token,
-    });
-    const res = await fetch(meta.token_endpoint, {
-      method: 'POST',
-      headers: { 'content-type': 'application/x-www-form-urlencoded' },
-      body,
-    });
-    const json = await res.json().catch(() => ({}));
+    let res;
+    let json;
+    try {
+      const meta = await this.discover();
+      const body = new URLSearchParams({
+        grant_type: 'refresh_token',
+        client_id: this.o.clientId,
+        refresh_token: this.tokens.refresh_token,
+      });
+      res = await fetch(meta.token_endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded' },
+        body,
+      });
+      json = await res.json().catch(() => ({}));
+    } catch (err) {
+      // No network / DNS / TLS / IdP unreachable: fetch() *throws* here.
+      // Keep the refresh token and retry – otherwise the refresh loop dies.
+      throw this._retryRefresh(`network: ${err.message}`);
+    }
     if (!res.ok) {
       if (json.error === 'invalid_grant') {
         // Refresh token revoked / expired → forget it, caller shows the QR again.
         this.log('auth: refresh token rejected, logging out');
         this.clear();
-      } else {
-        // Transient (network, IdP down): keep the old token, retry soon.
-        this.log(`auth: refresh failed (${json.error || res.status}), retrying in 30s`);
-        clearTimeout(this.refreshTimer);
-        this.refreshTimer = setTimeout(() => this.refresh().catch(() => {}), 30_000);
+        throw new Error(json.error_description || json.error);
       }
-      throw new Error(json.error_description || json.error || `refresh ${res.status}`);
+      // Transient (IdP 5xx, rate limit, ...): keep the old token, retry soon.
+      throw this._retryRefresh(json.error || `HTTP ${res.status}`);
     }
     this._setTokens(json);
     return this.tokens;
+  }
+
+  /** Schedule another refresh with backoff (5 s → 30 s) and return a transient error. */
+  _retryRefresh(reason) {
+    this.retryMs = Math.min((this.retryMs || 2_500) * 2, 30_000);
+    this.log(`auth: refresh failed (${reason}), retrying in ${this.retryMs / 1000}s`);
+    clearTimeout(this.refreshTimer);
+    this.refreshTimer = setTimeout(() => this.refresh().catch(() => {}), this.retryMs);
+    const err = new Error(reason);
+    err.transient = true;
+    return err;
   }
 
   // -------------------------------------------------------- device flow ----

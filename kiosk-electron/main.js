@@ -259,7 +259,7 @@ function applyLocked(w) {
   w.setMenuBarVisibility(false);
   w.setClosable(false);
   w.setMinimizable(false);
-  w.setResizable(false);
+  if (process.platform !== 'linux') w.setResizable(false); // see createWindow()
   w.setMovable(false);
   w.setKiosk(true);
   w.setFullScreen(true);
@@ -411,7 +411,10 @@ function createWindow() {
     alwaysOnTop: cfg.alwaysOnTop && !cfg.startWindowed,
     closable: cfg.startWindowed,
     minimizable: cfg.startWindowed,
-    resizable: cfg.startWindowed,
+    // Linux: keep resizable. Electron implements "not resizable" as min = max =
+    // current size, which pins the window at 1280x720 under Wayland – fullscreen
+    // is granted by the compositor but the window never grows.
+    resizable: cfg.startWindowed || process.platform === 'linux',
     autoHideMenuBar: true,
     backgroundColor: '#0b0d10',
     width: 1280,
@@ -646,7 +649,12 @@ app.whenReady().then(async () => {
     } catch {
       ok = false;
     }
-    if (!ok) {
+    if (ok === 'pending') {
+      // Login server not reachable yet (e.g. router still booting): keep the
+      // stored session. The "preparing login" page stays up until the background
+      // refresh succeeds → onChange('authenticated') → showApp().
+      mode = 'login';
+    } else if (!ok) {
       mode = 'login';
       auth.startDeviceLogin().catch((e) => auth._retryStart(e));
     }

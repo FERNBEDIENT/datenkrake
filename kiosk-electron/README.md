@@ -111,7 +111,7 @@ npm run dist:wsl         # from Windows: builds inside the "Ubuntu" WSL distro
 npm run dist             # on a Linux host / inside WSL
 ```
 
-Output: `dist/datenkrake-kiosk-1.0.5.deb` and `dist/datenkrake-kiosk-1.0.5.AppImage`.
+Output: `dist/datenkrake-kiosk-1.0.6.deb` and `dist/datenkrake-kiosk-1.0.6.AppImage`.
 
 `dist:wsl` runs [scripts/build-linux-wsl.sh](scripts/build-linux-wsl.sh): it
 installs Node 22 into WSL if missing, rsyncs the sources to
@@ -123,7 +123,7 @@ Building Linux targets directly on Windows does not work (app-builder crashes).
 ## Install on the TV box (Ubuntu 22.04 – 26.04)
 
 ```sh
-sudo apt install ./datenkrake-kiosk-1.0.5.deb
+sudo apt install ./datenkrake-kiosk-1.0.6.deb
 datenkrake-kiosk                 # that's it — fullscreen, locked
 ```
 
@@ -145,7 +145,7 @@ Optional extras via `install.sh` (autostart on login, screen-blanking off,
 `kiosk` as a short alias):
 
 ```sh
-sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.5.deb <desktop-user>
+sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.6.deb <desktop-user>
 ```
 
 Then enable **automatic login** for that user (Settings → Users, or
