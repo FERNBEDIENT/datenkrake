@@ -5,7 +5,7 @@ import Link from "next/link";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import { channelColor } from "@/components/PublishingPerChannel";
 import type { HalfLifeCurve, HalfLifeOk, HalfLifeVideo } from "@/lib/api";
-import { zoomOf } from "./kioskScale";
+import { zoomOf } from "./kioskDisplay";
 
 // Highlight colours for the "all videos" graph: warm = burns out fast,
 // green = evergreen / carried for weeks. Everything else stays a faint backdrop.

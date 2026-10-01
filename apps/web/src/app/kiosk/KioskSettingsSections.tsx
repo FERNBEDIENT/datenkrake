@@ -4,7 +4,20 @@ import { useEffect, useState, useSyncExternalStore, type CSSProperties, type Rea
 import type { ChannelRow } from "@/lib/api";
 import { fmtShort } from "@/lib/fmt";
 import { Glyph, SI, SettingsRow, type SetItem } from "./KioskPanels";
-import { SCALE_STEPS, readScale, setScale, subscribeScale } from "./kioskScale";
+import {
+  DEFAULT_PREFS,
+  PIN_LENGTH,
+  SCALE_STEPS,
+  checkPin,
+  readPrefs,
+  readScale,
+  resetDisplay,
+  setPref,
+  setScale,
+  subscribeDisplay,
+  type DisplayPref,
+  type DisplayPrefs,
+} from "./kioskDisplay";
 
 // ---------------------------------------------------------------------------
 // Full Home-Assistant settings sub-pages. Each nav row on the settings screen
@@ -320,7 +333,11 @@ function RestartScreen() {
 }
 
 function useKioskScale(): number {
-  return useSyncExternalStore(subscribeScale, readScale, () => 1);
+  return useSyncExternalStore(subscribeDisplay, readScale, () => 1);
+}
+
+function useDisplayPrefs(): DisplayPrefs {
+  return useSyncExternalStore(subscribeDisplay, readPrefs, () => DEFAULT_PREFS);
 }
 
 const pct = (s: number) => Math.round(s * 100);
@@ -336,7 +353,7 @@ function SystemSection({ onOpen }: Ctx) {
 
   const rows: SetItem[] = [
     // the one real setting in here
-    { d: SI.monitor, color: "#546E7A", title: "Anzeige", sub: `Skalierung ${pct(scale)} % auf diesem Gerät`, section: "sys-display" },
+    { d: SI.monitor, color: "#546E7A", title: "Anzeige", sub: `Skalierung ${pct(scale)} %, Uhr, Seitenleiste, Tastatur – nur auf diesem Gerät, mit PIN`, section: "sys-display" },
     { d: SI.update, color: "#4A5963", title: "Updates", sub: "31 ausstehende Updates", section: "sys-updates" },
     { d: SI.console, color: "#4A5963", title: "Protokolle", sub: "Die Protokolle des Systems anzeigen", section: "sys-logs" },
     { d: SI.cloudLock, color: "#0288D1", title: "Backups", sub: "Letztes Backup: noch nie (Trust-Based Backup glaubt an dich)", section: "sys-backups" },
@@ -361,13 +378,154 @@ function SystemSection({ onOpen }: Ctx) {
 
 // ---- System sub-pages (the rows above) -----------------------------------
 
-// Real, working page: scales the whole kiosk UI on this device (kioskScale.ts).
-// −/+ walk Chrome's zoom ladder; the presets are one tap each, since every tap
-// rescales the page and moves the buttons under the finger.
+// Real, working page: per-device display settings (kioskDisplay.ts). −/+ walk
+// Chrome's zoom ladder; the presets are one tap each, since every tap rescales
+// the page and moves the buttons under the finger.
 const SCALE_PRESETS = [0.75, 1, 1.25, 1.5, 2];
 
+// The show/hide switches, grouped into cards like HA's settings pages.
+const DISPLAY_GROUPS: Array<{
+  title: string;
+  rows: Array<{ key: DisplayPref; title: string; sub: string; needs?: DisplayPref }>;
+}> = [
+  {
+    title: "Kopfzeile",
+    rows: [
+      { key: "clock", title: "Uhrzeit", sub: "Oben rechts in der Kopfzeile" },
+      { key: "seconds", title: "Sekunden", sub: "Die Uhrzeit mit Sekunden", needs: "clock" },
+      { key: "date", title: "Datum", sub: "Wochentag und Datum vor der Uhrzeit" },
+    ],
+  },
+  {
+    title: "Seitenleiste",
+    rows: [
+      { key: "channels", title: "Kanalliste", sub: "Alle Kanäle unter Übersicht, Rezept und Quiz" },
+      { key: "subscribers", title: "Abonnentenzahlen", sub: "Hinter jedem Kanal in der Liste", needs: "channels" },
+      { key: "badge", title: "Zähler an Einstellungen", sub: "Die Zahl offener Reparaturen und Updates" },
+    ],
+  },
+  {
+    title: "Bedienung",
+    rows: [
+      { key: "keyboard", title: "Bildschirmtastatur", sub: "QWERTZ-Tastatur am unteren Rand, sobald ein Textfeld angetippt wird" },
+      { key: "reduceMotion", title: "Animationen reduzieren", sub: "Übergänge und Animationen aus, entlastet schwache Hardware" },
+      { key: "hideCursor", title: "Mauszeiger ausblenden", sub: "Für reine Touch-Bedienung" },
+    ],
+  },
+];
+
+// A settings row that is itself the switch (ha-settings-row + ha-switch).
+function ToggleRow({ title, sub, on, disabled, onChange }: { title: string; sub: string; on: boolean; disabled?: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      className="k-set-row k-toggle-row"
+      disabled={disabled}
+      onClick={() => onChange(!on)}
+    >
+      <span className="k-set-text">
+        <span className="k-set-title">{title}</span>
+        <span className="k-set-sub">{sub}</span>
+      </span>
+      <span className={`k-switch ${on ? "on" : ""}`} />
+    </button>
+  );
+}
+
+// The page opens on a PIN pad (checkPin in kioskDisplay.ts). Unlocked it stays
+// unlocked while you're on it; leaving the page, tapping Sperren or two idle
+// minutes lock it again.
+const PIN_IDLE_MS = 120_000;
+const PIN_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
 function SysDisplay() {
+  const [unlocked, setUnlocked] = useState(false);
+  useEffect(() => {
+    if (!unlocked) return;
+    let t = window.setTimeout(() => setUnlocked(false), PIN_IDLE_MS);
+    const bump = () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => setUnlocked(false), PIN_IDLE_MS);
+    };
+    window.addEventListener("pointerdown", bump);
+    window.addEventListener("keydown", bump);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("pointerdown", bump);
+      window.removeEventListener("keydown", bump);
+    };
+  }, [unlocked]);
+  return unlocked ? (
+    <DisplaySettings onLock={() => setUnlocked(false)} />
+  ) : (
+    <PinPad onUnlock={() => setUnlocked(true)} />
+  );
+}
+
+// Phone-style keypad: the TV has no keyboard. Digits/Backspace on a real
+// keyboard work too. Checks as soon as the last digit is in.
+function PinPad({ onUnlock }: { onUnlock: () => void }) {
+  const [pin, setPin] = useState("");
+  const [wrong, setWrong] = useState(false);
+
+  function input(key: string) {
+    if (key === "back") {
+      setPin(pin.slice(0, -1));
+      return;
+    }
+    const next = pin + key;
+    if (next.length < PIN_LENGTH) {
+      setPin(next);
+      setWrong(false);
+    } else if (checkPin(next)) {
+      onUnlock();
+    } else {
+      setPin("");
+      setWrong(true);
+    }
+  }
+
+  // no deps: re-registers each render so the handler always sees the current pin
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (/^[0-9]$/.test(e.key)) input(e.key);
+      else if (e.key === "Backspace") input("back");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  return (
+    <section className="k-set-card k-pin">
+      <span className="k-set-ico" style={{ background: "#546E7A" }}><Glyph d={SI.lock} /></span>
+      <p className="k-pin-title">Anzeige gesperrt</p>
+      <p className={`k-pin-msg ${wrong ? "wrong" : ""}`} role="status">
+        {wrong ? "Falscher PIN, bitte noch einmal" : "PIN eingeben, um die Anzeige-Einstellungen zu ändern"}
+      </p>
+      <div className="k-pin-dots" aria-label={`${pin.length} von ${PIN_LENGTH} Ziffern`}>
+        {Array.from({ length: PIN_LENGTH }, (_, i) => (
+          <span key={i} className={`k-pin-dot ${i < pin.length ? "on" : ""}`} />
+        ))}
+      </div>
+      <div className="k-pin-pad">
+        {PIN_KEYS.map((d) => (
+          <button key={d} type="button" className="k-pin-key" onClick={() => input(d)}>{d}</button>
+        ))}
+        <span />
+        <button type="button" className="k-pin-key" onClick={() => input("0")}>0</button>
+        <button type="button" className="k-pin-key plain" aria-label="Löschen" disabled={!pin} onClick={() => input("back")}>
+          <Glyph d={SI.backspace} />
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function DisplaySettings({ onLock }: { onLock: () => void }) {
   const scale = useKioskScale();
+  const prefs = useDisplayPrefs();
   const smaller = [...SCALE_STEPS].reverse().find((s) => s < scale);
   const larger = SCALE_STEPS.find((s) => s > scale);
   return (
@@ -420,9 +578,36 @@ function SysDisplay() {
           </button>
         </div>
       </section>
+      {DISPLAY_GROUPS.map((g) => (
+        <div key={g.title} className="k-set-group">
+          <CardTitle>{g.title}</CardTitle>
+          <section className="k-set-card">
+            {g.rows.map((r) => (
+              <ToggleRow
+                key={r.key}
+                title={r.title}
+                sub={r.sub}
+                on={prefs[r.key]}
+                disabled={r.needs !== undefined && !prefs[r.needs]}
+                onChange={(v) => setPref(r.key, v)}
+              />
+            ))}
+          </section>
+        </div>
+      ))}
+      <section className="k-set-card k-sys-restart k-display-actions">
+        <button type="button" className="k-ha-btn plain" onClick={resetDisplay}>
+          Alle Anzeige-Einstellungen zurücksetzen
+        </button>
+        <button type="button" className="k-ha-btn plain" onClick={onLock}>
+          <Glyph d={SI.lock} />
+          Sperren
+        </button>
+      </section>
       <p className="k-set-tip">
         <span className="k-set-tip-text">
-          Gilt nur für diesen Bildschirm und bleibt nach einem Neustart erhalten.
+          Gilt nur für diesen Bildschirm und bleibt nach einem Neustart erhalten. Sperrt sich
+          nach zwei Minuten ohne Eingabe wieder.
         </span>
       </p>
     </>

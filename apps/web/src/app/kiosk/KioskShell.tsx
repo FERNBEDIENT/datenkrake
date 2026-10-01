@@ -15,7 +15,8 @@ import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
 import { PlayGateProvider } from "./playGate";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
 import { SettingsToolbar, sectionDefaultTab, sectionTabs } from "./KioskSettingsSections";
-import { applyScale, readScale } from "./kioskScale";
+import { applyDisplay } from "./kioskDisplay";
+import { KioskKeyboard } from "./KioskKeyboard";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
 // recognisable swatch.
@@ -67,9 +68,11 @@ function Icon({ name }: { name: keyof typeof ICONS | string }) {
 function Clock() {
   const [date, setDate] = useState<string>("");
   const [time, setTime] = useState<string>("");
+  const [sec, setSec] = useState<string>("");
 
   // Wall clock: the date and HH:MM:SS only carry second granularity, so a 1 Hz
-  // tick is all they need.
+  // tick is all they need. Seconds sit in their own span so the Anzeige
+  // settings can hide them (kioskDisplay.ts).
   useEffect(() => {
     const tick = () => {
       const d = new Date();
@@ -85,9 +88,9 @@ function Clock() {
         d.toLocaleTimeString("de-DE", {
           hour: "2-digit",
           minute: "2-digit",
-          second: "2-digit",
         }),
       );
+      setSec(String(d.getSeconds()).padStart(2, "0"));
     };
     tick();
     const t = setInterval(tick, 1_000);
@@ -98,7 +101,10 @@ function Clock() {
     <span className="k-clock">
       <span className="k-clock-date">{date}</span>
       <span className="k-clock-sep">|</span>
-      <span className="k-clock-time">{time} Uhr</span>
+      <span className="k-clock-time">
+        {time}
+        {sec && <span className="k-clock-sec">:{sec}</span>} Uhr
+      </span>
     </span>
   );
 }
@@ -210,11 +216,11 @@ export function KioskShell({
     };
   }, []);
 
-  // Per-device UI scale. The layout's inline script sets it on a full page load;
-  // this covers arriving here by client-side navigation, where that script
-  // doesn't run.
+  // Per-device display settings (scale, hidden clock parts, …). The layout's
+  // inline script applies them on a full page load; this covers arriving here by
+  // client-side navigation, where that script doesn't run.
   useLayoutEffect(() => {
-    applyScale(readScale());
+    applyDisplay();
   }, []);
 
   // The docked-rail collapse is a desktop-only affordance; in drawer mode the
@@ -414,6 +420,7 @@ export function KioskShell({
 
       <NotificationDrawer open={panel === "notes"} onClose={closePanel} />
       <AccountDialog open={panel === "account"} onClose={closePanel} channelCount={channels.length} />
+      <KioskKeyboard />
     </div>
     </QuizTimerProvider>
   );

@@ -3,7 +3,7 @@ import { Roboto } from "next/font/google";
 import { type ChannelRow } from "@/lib/api";
 import { visibleChannels } from "@/lib/kioskChannels";
 import { KioskShell } from "./KioskShell";
-import { SCALE_BOOT_SCRIPT } from "./kioskScale";
+import { DISPLAY_BOOT_SCRIPT } from "./kioskDisplay";
 
 export const dynamic = "force-dynamic";
 
@@ -30,8 +30,8 @@ export default async function KioskLayout({ children }: { children: ReactNode })
   }
   return (
     <>
-      {/* per-device UI scale, set before the kiosk markup paints (kioskScale.ts) */}
-      <script dangerouslySetInnerHTML={{ __html: SCALE_BOOT_SCRIPT }} />
+      {/* per-device display settings, applied before the kiosk markup paints (kioskDisplay.ts) */}
+      <script dangerouslySetInnerHTML={{ __html: DISPLAY_BOOT_SCRIPT }} />
       <KioskShell channels={channels} fontClass={roboto.variable}>
         {children}
       </KioskShell>

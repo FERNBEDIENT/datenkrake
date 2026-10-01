@@ -525,7 +525,7 @@ a.jump:hover .jump-mark { color: var(--accent); }
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
-  /* per-device UI scale (Einstellungen → System → Anzeige, kioskScale.ts).
+  /* per-device UI scale (Einstellungen → System → Anzeige, kioskDisplay.ts).
      Inside the zoom, vh/vw grow with the scale — divide them by
      var(--kiosk-scale, 1) to size against the real screen. */
   zoom: var(--kiosk-scale, 1);
@@ -1568,6 +1568,20 @@ button.k-foot-item {
   cursor: pointer;
 }
 .k-scale-preset:first-child { border-left: none; }
+/* titled card group + switch rows (ha-settings-row with ha-switch) */
+.k-set-group { display: flex; flex-direction: column; gap: 8px; }
+.k-toggle-row {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--divider-color);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.k-toggle-row:first-child { border-top: none; }
+.k-toggle-row:disabled { opacity: 0.45; cursor: default; }
+.k-toggle-row:disabled:hover { background: none; }
 .k-scale-preset.on { background: rgba(var(--rgb-primary-color), 0.2); color: var(--primary-color); font-weight: 500; }
 
 /* Developer tools: tab bar + states table */
@@ -4529,3 +4543,132 @@ button.k-foot-item {
   flex: none;
   background: #2a2a2a;
 }
+
+/* Anzeige PIN gate: lock icon, six dots and a phone-style keypad */
+.k-pin { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 28px; }
+.k-pin .k-set-ico { flex: 0 0 56px; width: 56px; height: 56px; }
+.k-pin .k-set-ico svg { width: 30px; height: 30px; }
+.k-pin-title { margin: 16px 0 4px; font-size: 20px; font-weight: 400; color: var(--primary-text-color); }
+.k-pin-msg { margin: 0; font-size: 14px; color: var(--secondary-text-color); text-align: center; }
+.k-pin-msg.wrong { color: var(--error-color); }
+.k-pin-dots { display: flex; gap: 14px; margin: 24px 0 26px; }
+.k-pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--secondary-text-color); }
+.k-pin-dot.on { background: var(--primary-color); border-color: var(--primary-color); }
+.k-pin-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; }
+.k-pin-key {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--divider-color);
+  border-radius: 50%;
+  background: var(--secondary-background-color);
+  color: var(--primary-text-color);
+  font: inherit;
+  font-size: 26px;
+  cursor: pointer;
+}
+.k-pin-key:active { background: rgba(var(--rgb-primary-color), 0.2); }
+.k-pin-key.plain { border-color: transparent; background: none; }
+.k-pin-key svg { width: 26px; height: 26px; fill: currentColor; }
+.k-pin-key:disabled { opacity: 0.35; cursor: default; }
+.k-display-actions { gap: 8px; flex-wrap: wrap; }
+
+/* ---- on-screen keyboard (KioskKeyboard.tsx). Docked across the bottom of the
+   kiosk; the kiosk reserves its height via --osk-h so content and dialogs sit
+   above it. Sizes are cqw of the key block, so keys stay a fixed share of the
+   screen width at any kiosk scale; on landscape screens the block is capped by
+   the viewport height so the keyboard doesn't eat the whole screen. */
+.kiosk { padding-bottom: var(--osk-h, 0px); }
+.k-scrim, .k-scan-modal-scrim { bottom: var(--osk-h, 0px); }
+.k-osk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 250; /* above the badge-name dialog (200), below the boot splash */
+  background: var(--card-background-color);
+  border-top: 1px solid var(--divider-color);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: k-osk-in 160ms ease-out;
+}
+@keyframes k-osk-in { from { transform: translateY(100%); } }
+.k-osk-inner {
+  container-type: inline-size;
+  max-width: calc(80vh / var(--kiosk-scale, 1));
+  margin: 0 auto;
+}
+.k-osk-body { display: flex; flex-direction: column; gap: 0.9cqw; padding: 1.3cqw 1.2cqw 1.6cqw; }
+
+/* preview line: HA filled textfield (focused underline) + clear / hide */
+.k-osk-bar { display: flex; align-items: center; gap: 0.8cqw; height: 7cqw; margin-bottom: 0.5cqw; }
+.k-osk-field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 1.8cqw;
+  overflow: hidden;
+  white-space: pre;
+  background: var(--secondary-background-color);
+  border-radius: 1cqw 1cqw 0 0;
+  border-bottom: 0.3cqw solid var(--primary-color);
+  color: var(--primary-text-color);
+  font-size: 3.1cqw;
+}
+.k-osk-caret {
+  flex: 0 0 auto;
+  width: 0.25cqw;
+  height: 1.2em;
+  margin: 0 0.05cqw;
+  background: var(--primary-color);
+  animation: k-osk-blink 1s steps(1) infinite;
+}
+@keyframes k-osk-blink { 50% { opacity: 0; } }
+.k-osk-ph { color: var(--disabled-text-color); }
+.k-osk-bar-btn {
+  flex: 0 0 7cqw;
+  height: 7cqw;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--secondary-text-color);
+  cursor: pointer;
+}
+.k-osk-bar-btn svg { width: 3.8cqw; height: 3.8cqw; fill: currentColor; }
+.k-osk-bar-btn:disabled { opacity: 0.35; cursor: default; }
+
+/* keys: 22-unit grid rows, a plain key spans 2 */
+.k-osk-row { display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: 0.9cqw; }
+.k-osk-key {
+  grid-column: span 2;
+  height: 7cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8cqw;
+  padding: 0;
+  border: none;
+  border-radius: 1cqw;
+  background: rgba(225, 225, 225, 0.11);
+  color: var(--primary-text-color);
+  font: inherit;
+  font-size: 3.4cqw;
+  line-height: 1;
+  cursor: pointer;
+}
+.k-osk-key svg { width: 3.6cqw; height: 3.6cqw; fill: currentColor; flex: 0 0 auto; }
+.k-osk-key.mod { background: rgba(225, 225, 225, 0.05); color: var(--secondary-text-color); font-size: 2.3cqw; font-weight: 500; }
+.k-osk-key.mod.on { color: var(--primary-color); }
+.k-osk-key.mod.lock { background: rgba(var(--rgb-primary-color), 0.22); color: var(--primary-color); }
+.k-osk-key.space { color: var(--disabled-text-color); font-size: 2cqw; }
+.k-osk-key.action { background: var(--primary-color); color: #fff; font-size: 2.6cqw; font-weight: 500; }
+.k-osk-key.pressed { background: rgba(var(--rgb-primary-color), 0.38); color: #fff; }
+.k-osk-key.action.pressed { background: var(--primary-color); filter: brightness(1.18); }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CommenterGraph } from "@/lib/api";
-import { localPoint } from "../kioskScale";
+import { localPoint } from "../kioskDisplay";
 
 type View = { scale: number; tx: number; ty: number };
 
@@ -184,7 +184,7 @@ export function KioskCommenterMap({
   const pinchDist = useRef(0);
 
   // Pointer position in the canvas' own CSS pixels — differs from screen pixels
-  // under the kiosk's UI scale (kioskScale.ts).
+  // under the kiosk's UI scale (kioskDisplay.ts).
   function local(e: { clientX: number; clientY: number }) {
     return localPoint(canvasRef.current!, e.clientX, e.clientY);
   }
