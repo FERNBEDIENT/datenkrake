@@ -14,7 +14,7 @@ import { QuizTabBar } from "./QuizTabBar";
 import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
 import { PlayGateProvider } from "./playGate";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
-import { SettingsToolbar, sectionDefaultTab } from "./KioskSettingsSections";
+import { SettingsToolbar, sectionDefaultTab, sectionTabs } from "./KioskSettingsSections";
 import { applyScale, readScale } from "./kioskScale";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
@@ -132,6 +132,11 @@ export function KioskShell({
   useEffect(() => {
     setSectionTab(settingsSection ? sectionDefaultTab(settingsSection) : "");
   }, [settingsSection]);
+  // That effect only runs after the new section's first render, which would
+  // otherwise get the previous section's tab ("" from the dashboard) and crash
+  // tabbed pages like Geräte & Dienste — so validate it during render too.
+  const tabs = settingsSection ? sectionTabs(settingsSection) : [];
+  const activeTab = tabs.some((t) => t.key === sectionTab) ? sectionTab : (tabs[0]?.key ?? "");
   // Leaving settings returns to the dashboard view.
   useEffect(() => {
     if (panel !== "settings") setSettingsStack([]);
@@ -350,7 +355,7 @@ export function KioskShell({
               <SettingsToolbar
                 section={settingsSection}
                 onBack={goBack}
-                tab={sectionTab}
+                tab={activeTab}
                 setTab={setSectionTab}
               />
             ) : (
@@ -385,7 +390,7 @@ export function KioskShell({
               channels={channels}
               section={settingsSection}
               setSection={pushSection}
-              tab={sectionTab}
+              tab={activeTab}
               setTab={setSectionTab}
             />
           ) : isQuiz ? (
