@@ -211,7 +211,12 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
           Klicks und Watchtime. Tippe das Bündel an, das sich durchgesetzt hat.
         </p>
 
-        <div className="k-quiz-grid" data-n={round.variants.length}>
+        {/* --rows lets the portrait layout size the thumbnails so every row fits */}
+        <div
+          className="k-quiz-grid k-var-grid"
+          data-n={round.variants.length}
+          style={{ "--rows": Math.ceil(round.variants.length / 2) } as React.CSSProperties}
+        >
           {round.variants.map((v) => {
             const share = (v.observationN / total) * 100;
             const isWinner = v.observationN === maxObs;

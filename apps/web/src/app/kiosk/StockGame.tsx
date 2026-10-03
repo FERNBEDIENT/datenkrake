@@ -460,7 +460,8 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
   // the same gridlines into view as yMax grows.
   const yStep = niceStep(geo.decideMax / 3);
   const yTicks: number[] = [];
-  for (let val = yStep; val < yMax * 0.999 && yTicks.length < 8; val += yStep) yTicks.push(val);
+  // stop short of the top: a tick up there would print over the "Aufrufe" caption
+  for (let val = yStep; val < yMax * 0.93 && yTicks.length < 8; val += yStep) yTicks.push(val);
   const xTicks = X_TICKS_H.filter((h) => h <= geo.horizonH);
 
   return (

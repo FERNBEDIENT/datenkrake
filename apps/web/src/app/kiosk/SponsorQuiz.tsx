@@ -196,18 +196,10 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
         {round.thumbnail ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
+            className="k-quiz-hero"
             src={thumbHref(round.thumbnail)}
             alt={round.videoTitle ?? "Video thumbnail"}
             loading="lazy"
-            style={{
-              display: "block",
-              width: "100%",
-              maxWidth: 480,
-              margin: "0 auto 16px",
-              aspectRatio: "16 / 9",
-              objectFit: "cover",
-              borderRadius: 8,
-            }}
             onError={(e) => {
               const img = e.currentTarget as HTMLImageElement;
               const fallback = `https://i.ytimg.com/vi/${round.videoId}/hqdefault.jpg`;

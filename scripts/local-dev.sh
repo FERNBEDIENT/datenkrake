@@ -14,10 +14,16 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_rath}"
-HOST="${HOST:-root@195.90.220.171}"
-PG_IP="${PG_IP:-172.24.0.2}"
-REDIS_IP="${REDIS_IP:-172.24.0.3}"
+# Prod = colo VM 102. The stack there is root-owned, hence the sudo below.
+SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_colo_ed25519}"
+HOST="${HOST:-ubuntu@62.176.249.205}"
+# Postgres/Redis container addresses on the server's docker network. Looked up
+# over SSH at every tunnel start unless pinned here — they change whenever the
+# containers are recreated.
+PG_IP="${PG_IP:-}"
+REDIS_IP="${REDIS_IP:-}"
+# Same as the prod image build (compose.prod.yml build arg).
+export NEXT_PUBLIC_MAPS_ENABLED="${NEXT_PUBLIC_MAPS_ENABLED:-1}"
 export THUMBS_URL="${THUMBS_URL:-https://kiosk.datenkrake.gastspiel.rath.li}"
 export THUMB_DIR="$(pwd)/data/thumbs"
 export API_PORT=3011
@@ -27,9 +33,11 @@ say(){ echo "[local-dev $(date '+%H:%M:%S')] $*"; }
 kill_port(){ powershell -NoProfile -Command "\$o=Get-NetTCPConnection -LocalPort $1 -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -First 1; if(\$o){ taskkill /PID \$o /T /F 2>&1 | Out-Null }" >/dev/null 2>&1; }
 port_listening(){ [ "$(powershell -NoProfile -Command "(Get-NetTCPConnection -LocalPort $1 -State Listen -ErrorAction SilentlyContinue | Measure-Object).Count" 2>/dev/null | tr -d '[:space:]')" != "0" ]; }
 http(){ curl -s -o /dev/null -w '%{http_code}' --max-time 8 "$1" 2>/dev/null; }
+remote(){ ssh -i "$SSH_KEY" -o BatchMode=yes -o ConnectTimeout=10 "$HOST" "$@" 2>/dev/null; }
+container_ip(){ remote "sudo docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $1"; }
 
 mkdir -p "$THUMB_DIR"
-PGPASS="$(ssh -i "$SSH_KEY" -o BatchMode=yes "$HOST" 'grep "^POSTGRES_PASSWORD=" /opt/datenkrake/.env | cut -d= -f2-' 2>/dev/null)"
+PGPASS="$(remote 'sudo grep "^POSTGRES_PASSWORD=" /opt/datenkrake/.env | cut -d= -f2-')"
 [ -n "$PGPASS" ] || { say "ERROR: could not fetch prod POSTGRES_PASSWORD over SSH; aborting"; exit 1; }
 export DATABASE_URL="postgres://datenkrake:${PGPASS}@127.0.0.1:15432/datenkrake"
 export REDIS_URL="redis://127.0.0.1:16379"
@@ -39,8 +47,11 @@ TUNNEL=0; API=0; WEB=0
 
 start_tunnel(){
   kill_port 15432; kill_port 16379
+  local pg="${PG_IP:-$(container_ip datenkrake-postgres-1)}" redis="${REDIS_IP:-$(container_ip datenkrake-redis-1)}"
+  # The supervise loop below retries, so a failed lookup just means "not yet".
+  [ -n "$pg" ] && [ -n "$redis" ] || { say "could not look up the Postgres/Redis container addresses"; return; }
   ssh -i "$SSH_KEY" -N -o BatchMode=yes -o ServerAliveInterval=20 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes \
-    -L 127.0.0.1:15432:"$PG_IP":5432 -L 127.0.0.1:16379:"$REDIS_IP":6379 "$HOST" >/tmp/local-dev-tunnel.log 2>&1 &
+    -L 127.0.0.1:15432:"$pg":5432 -L 127.0.0.1:16379:"$redis":6379 "$HOST" >/tmp/local-dev-tunnel.log 2>&1 &
   TUNNEL=$!; say "tunnel pid $TUNNEL"
 }
 start_api(){ kill_port 3011; pnpm --filter @datenkrake/api dev >/tmp/local-dev-api.log 2>&1 & API=$!; say "api pid $API"; }
@@ -54,6 +65,7 @@ start_tunnel; sleep 4
 start_api;    sleep 5
 start_web
 say "up: web http://localhost:3010/kiosk  api :3011 (first compile ~10-30s)"
+say "from other devices (kiosk NUCs): http://<this machine's LAN address>:3010/kiosk"
 
 apifail=0
 while true; do

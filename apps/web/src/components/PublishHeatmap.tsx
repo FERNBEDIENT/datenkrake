@@ -37,7 +37,7 @@ export function PublishHeatmap({
 
   return (
     <>
-      <svg viewBox="0 0 460 200" style={{ width: "100%", maxWidth: 720, height: "auto", display: "block" }}>
+      <svg className="pub-heat" viewBox="0 0 460 200" style={{ width: "100%", maxWidth: 720, height: "auto", display: "block" }}>
         {(() => {
           const cellW = 15;
           const cellH = 18;

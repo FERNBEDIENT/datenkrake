@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fmtNum, fmtShort } from "@/lib/fmt";
+import { useChartScrub, useDismissOutside } from "./ChartTap";
 
 // One row shown in the popover — a variant (A/B test) or a released video.
 export type TLItem = {
@@ -28,6 +29,11 @@ export type TLPoint = { t: number; v: number; likes?: number | null; comments?: 
  * markers: each title/thumbnail/variant is pinned to the curve at the moment it
  * was first discovered, showing a small thumbnail preview. Hover (desktop) or
  * tap (touch kiosk) a marker to reveal the full variants.
+ *
+ * Touch: a tap on the curve sets the crosshair and it stays until a tap
+ * elsewhere; a sideways drag scrubs. The markers overlap where a channel
+ * released often, so a pinned popover carries previous/next buttons that step
+ * through all of them: every marker is reachable whatever lies on top of it.
  */
 export function ViewTimeline({
   points,
@@ -58,6 +64,11 @@ export function ViewTimeline({
     document.addEventListener("mousedown", onDoc);
     return () => document.removeEventListener("mousedown", onDoc);
   }, [pinned]);
+  // A crosshair set by touch has no pointer-leave to end it: a tap outside does.
+  useDismissOutside(rootRef, cursor !== null, () => setCursor(null));
+  // (the scrub itself is defined below the early return; hooks may not be)
+  const scrubFn = useRef<(e: { clientX: number }) => void>(() => {});
+  const scrub = useChartScrub((p) => scrubFn.current(p), () => setCursor(null));
 
   if (points.length < 2) return <p className="k-empty">zu wenige Datenpunkte</p>;
 
@@ -105,7 +116,7 @@ export function ViewTimeline({
   const mx = (t: number) => clamp((t - t0) / tSpan);
 
   // Scrub: snap the hover crosshair to the nearest sample by horizontal distance.
-  const onScrub = (e: React.PointerEvent<HTMLDivElement>) => {
+  const onScrub = (e: { clientX: number }) => {
     const rect = plotRef.current?.getBoundingClientRect();
     if (!rect || rect.width === 0) return;
     const cf = (e.clientX - rect.left) / rect.width;
@@ -120,6 +131,7 @@ export function ViewTimeline({
     }
     setCursor(best);
   };
+  scrubFn.current = onScrub;
   const cp = cursor !== null ? points[cursor] : null;
 
   const fmtDay = (t: number) => new Date(t).toLocaleDateString("de-DE", { day: "numeric", month: "short" });
@@ -144,8 +156,7 @@ export function ViewTimeline({
         className="k-tl-plot"
         ref={plotRef}
         style={{ height }}
-        onPointerMove={onScrub}
-        onPointerLeave={() => setCursor(null)}
+        {...scrub}
       >
         <svg className="k-chart" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ height }}>
           {rows.map((_, i) => {
@@ -190,8 +201,12 @@ export function ViewTimeline({
                 className={`k-tl-flag ${multiple ? "stacked" : ""}`}
                 aria-label={`${m.dateLabel}: ${m.kindLabel}`}
                 onClick={() => setPinned((p) => (p === i ? null : i))}
-                onMouseEnter={() => setHover(i)}
-                onMouseLeave={() => setHover((h) => (h === i ? null : h))}
+                // mouse only: a tap also "enters", and that hover would never end
+                onPointerEnter={(e) => e.pointerType === "mouse" && setHover(i)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setHover((h) => (h === i ? null : h))}
+                // a tap on a marker is not a tap on the curve
+                onPointerDown={(e) => e.stopPropagation()}
+                onPointerUp={(e) => e.stopPropagation()}
               >
                 {previews.length === 0 ? (
                   <span className="k-tl-flag-dot" />
@@ -233,6 +248,9 @@ export function ViewTimeline({
             x={mx(markers[active]!.t)}
             pinned={pinned === active}
             onClose={() => setPinned(null)}
+            index={active}
+            total={markers.length}
+            onStep={(d) => setPinned((p) => (p === null ? p : (p + d + markers.length) % markers.length))}
           />
         )}
       </div>
@@ -274,11 +292,17 @@ function MarkerPopover({
   x,
   pinned,
   onClose,
+  index,
+  total,
+  onStep,
 }: {
   marker: TLMarker;
   x: number;
   pinned: boolean;
   onClose: () => void;
+  index: number;
+  total: number;
+  onStep: (d: 1 | -1) => void;
 }) {
   // Anchor the popover so it never overflows the plot edges.
   const anchor: React.CSSProperties =
@@ -289,7 +313,7 @@ function MarkerPopover({
         : { left: `${x * 100}%`, transform: "translateX(-50%)" };
 
   return (
-    <div className="k-tl-pop" style={anchor}>
+    <div className="k-tl-pop" style={anchor} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}>
       <div className="k-tl-pop-head">
         <div>
           <div className="k-tl-pop-date">{marker.dateLabel}</div>
@@ -301,6 +325,20 @@ function MarkerPopover({
           </button>
         )}
       </div>
+      {/* touch only (hidden by CSS where a mouse hovers): step to the neighbours */}
+      {pinned && total > 1 && (
+        <div className="k-tl-pop-nav">
+          <button type="button" className="k-tl-pop-step" onClick={() => onStep(-1)} aria-label="Vorheriger Marker">
+            ‹
+          </button>
+          <span className="k-tl-pop-pos">
+            {index + 1} von {total}
+          </span>
+          <button type="button" className="k-tl-pop-step" onClick={() => onStep(1)} aria-label="Nächster Marker">
+            ›
+          </button>
+        </div>
+      )}
 
       <div className="k-tl-pop-variants">
         {marker.items.map((it, i) => {

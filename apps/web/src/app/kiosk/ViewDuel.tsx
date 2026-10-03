@@ -351,7 +351,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   }
 
   return (
-    <section className={`k-card${urgent ? " k-quiz-urgent" : ""}`}>
+    <section className={`k-card k-duel${urgent ? " k-quiz-urgent" : ""}`}>
       <div className="k-card-h">
         <span>Höher oder Tiefer</span>
         <span className="k-quiz-score">
@@ -367,7 +367,10 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
 
       <div className="k-quiz-grid" data-n={2}>
         {/* Tap a thumbnail to pick the video you think has more views — the left
-            card claims "left is higher" (= right lower), the right "right higher". */}
+            card claims "left is higher" (= right lower), the right "right higher".
+            Each card ends in a slot that keeps its height through the reveal, so
+            the cards don't shrink under the player's finger: hint and buttons
+            before, the true answer after. */}
         <Card
           video={left}
           showViews
@@ -375,7 +378,9 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
           now={now}
           onPick={revealed ? undefined : () => guess("lower")}
         >
-          {!revealed && <div className="k-duel-pick-hint">Tippen, wenn <b>mehr</b> Aufrufe</div>}
+          <div className="k-duel-slot">
+            {!revealed && <div className="k-duel-pick-hint">Tippen, wenn <b>mehr</b> Aufrufe</div>}
+          </div>
         </Card>
         <Card
           video={right}
@@ -385,30 +390,36 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
           onPick={revealed ? undefined : () => guess("higher")}
           className={revealed ? (correct ? "winner" : "wrong") : ""}
         >
-          {!revealed && (
-            <div className="k-quiz-actions" style={{ marginTop: 12, justifyContent: "center" }}>
-              <button
-                type="button"
-                className="k-quiz-btn k-duel-less"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  guess("lower");
-                }}
-              >
-                ▼ Weniger Aufrufe
-              </button>
-              <button
-                type="button"
-                className="k-quiz-btn k-duel-more"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  guess("higher");
-                }}
-              >
-                ▲ Mehr Aufrufe
-              </button>
-            </div>
-          )}
+          <div className="k-duel-slot">
+            {revealed ? (
+              <div className="k-duel-truth">
+                {right.views > left.views ? "▲ Mehr Aufrufe" : "▼ Weniger Aufrufe"}
+              </div>
+            ) : (
+              <div className="k-quiz-actions k-duel-btns">
+                <button
+                  type="button"
+                  className="k-quiz-btn k-duel-less"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    guess("lower");
+                  }}
+                >
+                  ▼ Weniger Aufrufe
+                </button>
+                <button
+                  type="button"
+                  className="k-quiz-btn k-duel-more"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    guess("higher");
+                  }}
+                >
+                  ▲ Mehr Aufrufe
+                </button>
+              </div>
+            )}
+          </div>
         </Card>
       </div>
 

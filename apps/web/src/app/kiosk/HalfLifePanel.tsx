@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import { channelColor } from "@/components/PublishingPerChannel";
 import type { HalfLifeCurve, HalfLifeOk, HalfLifeVideo } from "@/lib/api";
+import { useChartScrub, useDismissOutside } from "@/components/ChartTap";
 import { zoomOf } from "./kioskDisplay";
 
 // Highlight colours for the "all videos" graph: warm = burns out fast,
@@ -27,9 +28,59 @@ function fmtHl(h: number): string {
 
 const pct = (f: number) => `${Math.round(f * 100)}%`;
 
-// A single decay line that highlights itself on hover/tap. A fat transparent
-// twin underneath makes the thin visible line easy to grab. When some other line
-// is hovered (`dimmed`) this one fades back so the active one stands out.
+type XY = [number, number];
+const toPoints = (pts: XY[]) => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+
+// Touch: which line did the finger mean? Ten to fifteen lines cross each other
+// and none is wider than two pixels, so a tap picks the line nearest to it (in
+// viewBox units), not the one that happens to lie on top. A tap further than
+// `reach` from every line picks nothing, which is how a selection is dropped.
+function nearestLine(lines: Array<{ id: string; pts: XY[] }>, x: number, y: number, reach: number): string | null {
+  let best: string | null = null;
+  let bd = reach * reach;
+  for (const l of lines) {
+    for (let i = 0; i < l.pts.length - 1; i++) {
+      const [ax, ay] = l.pts[i]!;
+      const [bx, by] = l.pts[i + 1]!;
+      const dx = bx - ax;
+      const dy = by - ay;
+      const len = dx * dx + dy * dy;
+      const t = len === 0 ? 0 : Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len));
+      const d = (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2;
+      if (d < bd) {
+        bd = d;
+        best = l.id;
+      }
+    }
+  }
+  return best;
+}
+
+// Tap and sideways-drag handlers for a line chart's <svg>: the pointer position
+// in viewBox units goes to nearestLine. Mouse is left to HoverLine.
+function useLinePick(
+  W: number,
+  H: number,
+  lines: Array<{ id: string; pts: XY[] }>,
+  setHover: (id: string | null) => void,
+) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const handlers = useChartScrub(
+    (p) => {
+      const r = svgRef.current?.getBoundingClientRect();
+      if (!r || !r.width || !r.height) return;
+      setHover(nearestLine(lines, ((p.clientX - r.left) / r.width) * W, ((p.clientY - r.top) / r.height) * H, 34));
+    },
+    () => setHover(null),
+    false,
+  );
+  return { svgRef, handlers };
+}
+
+// A single decay line that highlights itself on hover. A fat transparent twin
+// underneath makes the thin visible line easy to grab with the mouse (touch goes
+// through useLinePick). When some other line is active (`dimmed`) this one fades
+// back so the active one stands out.
 function HoverLine({
   points,
   color,
@@ -41,7 +92,7 @@ function HoverLine({
   title,
   onHover,
 }: {
-  points: string;
+  points: XY[];
   color: string;
   width: number;
   baseOpacity: number;
@@ -51,17 +102,19 @@ function HoverLine({
   title: string;
   onHover: (on: boolean) => void;
 }) {
-  if (!points) return null;
+  if (points.length === 0) return null;
+  const d = toPoints(points);
   return (
     <g
       style={{ cursor: "pointer" }}
-      onMouseEnter={() => onHover(true)}
-      onMouseLeave={() => onHover(false)}
-      onPointerDown={() => onHover(true)}
+      // mouse only: a tap "enters" too and would never leave again
+      onPointerEnter={(e) => e.pointerType === "mouse" && onHover(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && onHover(false)}
+      onPointerDown={(e) => e.pointerType === "mouse" && onHover(true)}
     >
-      <polyline points={points} fill="none" stroke="transparent" strokeWidth={11} strokeLinejoin="round" />
+      <polyline points={d} fill="none" stroke="transparent" strokeWidth={11} strokeLinejoin="round" />
       <polyline
-        points={points}
+        points={d}
         fill="none"
         stroke={color}
         strokeWidth={active ? width + 1.4 : width}
@@ -133,12 +186,11 @@ function AllVideosChart({
           { h: 336, label: "14 Tage" },
         ];
 
-  const pointsOf = (c: HalfLifeCurve) =>
+  const pointsOf = (c: HalfLifeCurve): XY[] =>
     c.curve
       .map((v, k) => ({ h: checkpointsH[k], v }))
       .filter((p): p is { h: number; v: number } => p.h != null && p.v != null)
-      .map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.v).toFixed(1)}`)
-      .join(" ");
+      .map((p) => [xOf(p.h), yOf(p.v)]);
 
   // The N most extreme of each tagged bundle: fastest (smallest half-life) and
   // slowest (largest), driven by the Top-1/3/5 buttons.
@@ -151,13 +203,20 @@ function AllVideosChart({
     .sort((a, b) => b.halfLifeH - a.halfLifeH)
     .slice(0, topN);
 
-  const avgPts = average
+  const avgPts: XY[] = average
     .map((v, k) => ({ h: checkpointsH[k], v }))
     .filter((p): p is { h: number; v: number } => p.h != null && p.v != null)
-    .map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.v).toFixed(1)}`)
-    .join(" ");
+    .map((p) => [xOf(p.h), yOf(p.v)]);
 
   const [hover, setHover] = useState<string | null>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+  const { svgRef, handlers } = useLinePick(
+    W,
+    H,
+    [...slow, ...fast].map((c) => ({ id: c.videoId, pts: pointsOf(c) })).concat({ id: AVG_ID, pts: avgPts }),
+    setHover,
+  );
+  useDismissOutside(chartRef, hover !== null, () => setHover(null));
   // pointer position in the kiosk's (possibly scaled) CSS pixels + that scale
   const [pos, setPos] = useState<{ x: number; y: number; zoom: number } | null>(null);
   const hovered = hover && hover !== AVG_ID ? curves.find((c) => c.videoId === hover) ?? null : null;
@@ -177,7 +236,7 @@ function AllVideosChart({
 
   return (
     <>
-      <div className="k-sortbar">
+      <div className="k-sortbar k-hl-sortbar">
         <span className="k-sortbar-label">Achse</span>
         <button type="button" className={`k-sortbtn ${scale === "lin" ? "active" : ""}`} onClick={() => setScale("lin")}>
           linear
@@ -194,10 +253,17 @@ function AllVideosChart({
           </button>
         ))}
       </div>
+      <div className="k-hl-chart" ref={chartRef}>
       <svg
+        ref={svgRef}
+        className="k-hl-svg"
         viewBox={`0 0 ${W} ${H}`}
         style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}
+        {...handlers}
         onPointerMove={(e) => {
+          handlers.onPointerMove(e);
+          // the thumbnail beside the cursor is for the mouse; a finger would cover it
+          if (e.pointerType !== "mouse") return;
           const zoom = zoomOf(e.currentTarget);
           setPos({ x: e.clientX / zoom, y: e.clientY / zoom, zoom });
         }}
@@ -250,11 +316,16 @@ function AllVideosChart({
       <HoverInfo>
         {hovered ? (
           <Link href={`/kiosk/v/${hovered.videoId}`} className="k-hl-hover">
-            <span style={{ color: hovered.kind === "fast" ? STROHFEUER : DAUERBRENNER }}>●</span>{" "}
-            {hovered.title ?? hovered.videoId}
-            <span style={{ color: "var(--fg-dim)" }}>
-              {" "}· {hovered.channelTitle ?? "—"} · Halbwertszeit {fmtHl(hovered.halfLifeH)} ·{" "}
-              {fmtShort(hovered.refViews)} Aufrufe
+            {/* touch: the thumbnail sits in the readout (CSS shows it there) instead of beside the cursor */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="k-hl-thumb" src={`https://i.ytimg.com/vi/${hovered.videoId}/mqdefault.jpg`} alt="" />
+            <span className="k-hl-hover-t">
+              <span style={{ color: hovered.kind === "fast" ? STROHFEUER : DAUERBRENNER }}>●</span>{" "}
+              {hovered.title ?? hovered.videoId}
+              <span style={{ color: "var(--fg-dim)" }}>
+                {" "}· {hovered.channelTitle ?? "—"} · Halbwertszeit {fmtHl(hovered.halfLifeH)} ·{" "}
+                {fmtShort(hovered.refViews)} Aufrufe
+              </span>
             </span>
           </Link>
         ) : hover === AVG_ID ? (
@@ -263,6 +334,7 @@ function AllVideosChart({
           </span>
         ) : null}
       </HoverInfo>
+      </div>
       {hovered && pos ? <FloatingThumb videoId={hovered.videoId} x={pos.x} y={pos.y} zoom={pos.zoom} /> : null}
     </>
   );
@@ -273,7 +345,7 @@ function AllVideosChart({
 function HoverInfo({ children }: { children: ReactNode }) {
   return (
     <div className="k-hl-hoverbar">
-      {children ?? <span style={{ color: "var(--fg-dim)" }}>Linie überfahren oder antippen für Details</span>}
+      {children ?? <span className="k-hl-hint" style={{ color: "var(--fg-dim)" }}>Linie überfahren oder antippen für Details</span>}
     </div>
   );
 }
@@ -326,10 +398,10 @@ function AllVideosLegend() {
     { color: AVERAGE, label: "Durchschnitt aller Videos" },
   ];
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 12 }}>
+    <div className="k-hl-legend">
       {items.map((s, i) => (
-        <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13 }}>
-          <span style={{ width: 14, height: 3, background: s.color, display: "inline-block", borderRadius: 2 }} />
+        <span key={i} className="k-hl-leg">
+          <span className="k-hl-leg-line" style={{ background: s.color }} />
           <span>{s.label}</span>
         </span>
       ))}
@@ -337,7 +409,7 @@ function AllVideosLegend() {
   );
 }
 
-type Series = { label: string; color: string; halfLifeH: number };
+type Series = { id: string; label: string; color: string; halfLifeH: number };
 
 /** Normalised decay curves, one line per channel: share of the 28-day views (y)
  *  over video age (x, log scale so the launch hours stay readable). */
@@ -345,10 +417,14 @@ function DecayChart({
   channels,
   checkpointsH,
   average,
+  legend,
+  averageHl,
 }: {
   channels: HalfLifeOk["channels"];
   checkpointsH: number[];
   average: (number | null)[];
+  legend: Series[];
+  averageHl: number;
 }) {
   const W = 760;
   const H = 340;
@@ -375,20 +451,33 @@ function DecayChart({
     { h: 672, label: "28 Tage" },
   ];
 
-  const ptsOf = (curve: (number | null)[]) =>
+  const ptsOf = (curve: (number | null)[]): XY[] =>
     checkpointsH
       .map((h, k) => ({ h, v: curve[k] }))
       .filter((p): p is { h: number; v: number } => p.v != null)
-      .map((p) => `${xOf(p.h).toFixed(1)},${yOf(p.v).toFixed(1)}`)
-      .join(" ");
+      .map((p) => [xOf(p.h), yOf(p.v)]);
 
   const [hover, setHover] = useState<string | null>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+  const { svgRef, handlers } = useLinePick(
+    W,
+    H,
+    channels.map((c) => ({ id: c.channelId, pts: ptsOf(c.curve) })).concat({ id: AVG_ID, pts: ptsOf(average) }),
+    setHover,
+  );
+  useDismissOutside(chartRef, hover !== null, () => setHover(null));
   const hovered = hover && hover !== AVG_ID ? channels.find((c) => c.channelId === hover) ?? null : null;
   const hoveredColor = hovered ? channelColor(channels.indexOf(hovered), channels.length) : AVERAGE;
 
   return (
-    <>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}>
+    <div className="k-hl-chart" ref={chartRef}>
+      <svg
+        ref={svgRef}
+        className="k-hl-svg"
+        viewBox={`0 0 ${W} ${H}`}
+        style={{ width: "100%", maxWidth: 980, height: "auto", display: "block" }}
+        {...handlers}
+      >
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
           <g key={f}>
             <line
@@ -445,9 +534,11 @@ function DecayChart({
       <HoverInfo>
         {hovered ? (
           <Link href={`/kiosk/c/${hovered.channelId}`} className="k-hl-hover">
-            <span style={{ color: hoveredColor }}>●</span> {hovered.title ?? hovered.channelId}
-            <span style={{ color: "var(--fg-dim)" }}>
-              {" "}· Halbwertszeit {fmtHl(hovered.medianHalfLifeH)} · {hovered.n} Videos
+            <span className="k-hl-hover-t">
+              <span style={{ color: hoveredColor }}>●</span> {hovered.title ?? hovered.channelId}
+              <span style={{ color: "var(--fg-dim)" }}>
+                {" "}· Halbwertszeit {fmtHl(hovered.medianHalfLifeH)} · {hovered.n} Videos
+              </span>
             </span>
           </Link>
         ) : hover === AVG_ID ? (
@@ -456,25 +547,42 @@ function DecayChart({
           </span>
         ) : null}
       </HoverInfo>
-    </>
+      <ChartLegend series={legend} average={averageHl} active={hover} onPick={setHover} />
+    </div>
   );
 }
 
-function ChartLegend({ series, average }: { series: Series[]; average: number }) {
+// The legend doubles as the line picker: fifteen thin lines are hard to tell
+// apart and harder to hit, a name is neither. Tapping an entry highlights its
+// line and fills the readout; tapping it again lets go.
+function ChartLegend({
+  series,
+  average,
+  active,
+  onPick,
+}: {
+  series: Series[];
+  average: number;
+  active: string | null;
+  onPick: (id: string | null) => void;
+}) {
+  const item = (id: string, color: string, label: string, hl: number) => (
+    <button
+      key={id}
+      type="button"
+      className={`k-hl-leg k-hl-leg-btn${active === id ? " active" : ""}`}
+      aria-pressed={active === id}
+      onClick={() => onPick(active === id ? null : id)}
+    >
+      <span className="k-hl-leg-line" style={{ background: color }} />
+      <span>{label}</span>
+      <span style={{ color: "var(--fg-dim)" }}>{fmtHl(hl)}</span>
+    </button>
+  );
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 12 }}>
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13 }}>
-        <span style={{ width: 14, height: 3, background: AVERAGE, display: "inline-block", borderRadius: 2 }} />
-        <span>Durchschnitt aller Videos</span>
-        <span style={{ color: "var(--fg-dim)" }}>{fmtHl(average)}</span>
-      </span>
-      {series.map((s, i) => (
-        <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 13 }}>
-          <span style={{ width: 14, height: 3, background: s.color, display: "inline-block", borderRadius: 2 }} />
-          <span>{s.label}</span>
-          <span style={{ color: "var(--fg-dim)" }}>{fmtHl(s.halfLifeH)}</span>
-        </span>
-      ))}
+    <div className="k-hl-legend">
+      {item(AVG_ID, AVERAGE, "Durchschnitt aller Videos", average)}
+      {series.map((s) => item(s.id, s.color, s.label, s.halfLifeH))}
     </div>
   );
 }
@@ -500,6 +608,7 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
   const maxHl = Math.max(1, ...channels.map((c) => c.medianHalfLifeH));
   const fastestChannel = channels[0] ?? null;
   const legend: Series[] = channels.map((c, i) => ({
+    id: c.channelId,
     label: c.title ?? c.channelId,
     color: channelColor(i, channels.length),
     halfLifeH: c.medianHalfLifeH,
@@ -571,15 +680,20 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
             die Halbwertszeit. Steile Kurven = Strohfeuer, flache = Dauerbrenner, die noch Wochen später gefunden
             werden. Die weiße gestrichelte Linie ist der Durchschnitt aller Videos.
           </p>
-          <DecayChart channels={channels} checkpointsH={data.checkpointsH} average={data.overallCurve} />
-          <ChartLegend series={legend} average={data.overall.medianHalfLifeH} />
+          <DecayChart
+            channels={channels}
+            checkpointsH={data.checkpointsH}
+            average={data.overallCurve}
+            legend={legend}
+            averageHl={data.overall.medianHalfLifeH}
+          />
         </section>
       )}
 
       {channels.length > 0 && (
         <section className="k-card">
           <div className="k-card-h"><span>Median-Halbwertszeit je Kanal</span></div>
-          <div className="k-bars">
+          <div className="k-bars k-bars-wideval">
             {channels.map((c) => (
               <Link key={c.channelId} href={`/kiosk/c/${c.channelId}`} className="k-bar-row">
                 <span className="k-bar-label">{c.title ?? c.channelId}</span>

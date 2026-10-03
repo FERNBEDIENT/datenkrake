@@ -246,7 +246,7 @@ export function SponsorsPanel({
           <p className="k-card-note">
             Anteil gesponserter Videos je Kanal (mind. 3 analysierte Videos). Antippen öffnet den Kanal.
           </p>
-          <div className="k-bars">
+          <div className="k-bars k-bars-wideval">
             {sponsors.perChannel.map((c) => (
               <Link key={c.channelId} href={`/kiosk/c/${c.channelId}`} className="k-bar-row">
                 <span className="k-bar-label">{c.title ?? c.channelId}</span>

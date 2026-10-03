@@ -195,7 +195,7 @@ export default async function KioskHome({
   }
 
   return (
-    <div className="k-page">
+    <div className="k-page" data-ov={tab}>
       {tab === "ueberblick" && (
         <>
           <div className="k-hero">
@@ -297,6 +297,8 @@ export default async function KioskHome({
                 {llm.products.slice(0, 40).map((p, i) => (
                   <span key={i} className="k-chip" style={{ fontSize: `${Math.min(30, 14 + p.videos * 3)}px` }} title={`${p.videos}× Video · ${p.mentions} Nennungen`}>
                     {p.name}
+                    {/* the hover title's figure, for a screen without hover */}
+                    <span className="k-chip-count k-tap-only">{p.videos}</span>
                   </span>
                 ))}
               </div>
@@ -495,7 +497,10 @@ export default async function KioskHome({
                 <div className="k-sub-h">Häufigste Emojis</div>
                 <div className="k-emojis">
                   {topEmojis.map((e, i) => (
-                    <span key={i} className="k-emoji" title={String(e.total)}>{e.emoji}</span>
+                    <span key={i} className="k-emoji" title={String(e.total)}>
+                      {e.emoji}
+                      <span className="k-emoji-n k-tap-only">{fmtShort(e.total)}</span>
+                    </span>
                   ))}
                 </div>
               </>

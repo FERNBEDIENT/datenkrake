@@ -588,7 +588,7 @@ a.jump:hover .jump-mark { color: var(--accent); }
   border-radius: 50%;
   color: var(--sidebar-icon-color);
 }
-.k-menu-btn:hover { background: rgba(255, 255, 255, 0.06); }
+@media (hover: hover) and (orientation: landscape) { .k-menu-btn:hover { background: rgba(255, 255, 255, 0.06); } }
 .k-menu-btn svg { width: 24px; height: 24px; fill: currentColor; }
 .k-menu-title {
   flex: 1;
@@ -616,8 +616,8 @@ a.jump:hover .jump-mark { color: var(--accent); }
   font-size: 14px;
   font-weight: 500;
 }
-.k-nav-item:hover,
-.k-chan:hover { background: rgba(255, 255, 255, 0.06); }
+@media (hover: hover) and (orientation: landscape) { .k-nav-item:hover,
+.k-chan:hover { background: rgba(255, 255, 255, 0.06); } }
 .k-nav-item.active,
 .k-chan.active { color: var(--primary-color); }
 .k-nav-item.active .k-ico,
@@ -684,7 +684,7 @@ a.jump:hover .jump-mark { color: var(--accent); }
   font-size: 14px;
   font-weight: 500;
 }
-.k-foot-item:hover { background: rgba(255, 255, 255, 0.06); }
+@media (hover: hover) and (orientation: landscape) { .k-foot-item:hover { background: rgba(255, 255, 255, 0.06); } }
 .k-foot-badge {
   margin-left: auto;
   background: var(--accent-color);
@@ -816,7 +816,7 @@ button.k-foot-item {
   border-radius: 50%;
   color: var(--sidebar-icon-color);
 }
-.k-icon-btn:hover { background: rgba(255, 255, 255, 0.06); }
+@media (hover: hover) and (orientation: landscape) { .k-icon-btn:hover { background: rgba(255, 255, 255, 0.06); } }
 .k-icon-btn svg { width: 22px; height: 22px; fill: currentColor; }
 .k-drawer-sub {
   flex: 0 0 auto;
@@ -834,7 +834,7 @@ button.k-foot-item {
   padding: 12px 8px;
   border-radius: 8px;
 }
-.k-note:hover { background: rgba(255, 255, 255, 0.05); }
+@media (hover: hover) and (orientation: landscape) { .k-note:hover { background: rgba(255, 255, 255, 0.05); } }
 .k-note-ico {
   flex: 0 0 36px;
   width: 36px;
@@ -976,7 +976,7 @@ button.k-foot-item {
   padding: 12px 16px;
   cursor: pointer;
 }
-.k-set-row:hover { background: rgba(255, 255, 255, 0.04); }
+@media (hover: hover) and (orientation: landscape) { .k-set-row:hover { background: rgba(255, 255, 255, 0.04); } }
 .k-set-ico {
   flex: 0 0 40px;
   width: 40px;
@@ -1028,7 +1028,7 @@ button.k-foot-item {
 .k-set-tip-prefix { font-weight: 500; margin-left: 4px; }
 .k-set-tip-text { margin-left: 2px; color: var(--secondary-text-color); }
 .k-set-tip a { color: var(--primary-color); }
-.k-set-tip a:hover { text-decoration: underline; }
+@media (hover: hover) and (orientation: landscape) { .k-set-tip a:hover { text-decoration: underline; } }
 
 /* ---- fake repair-issue + update more-info dialogs, opened from the settings
    rows. Mirrors HA's ha-dialog chrome: X button + title + subtitle header, a
@@ -1074,7 +1074,7 @@ button.k-foot-item {
 .k-ha-key { color: var(--secondary-text-color); }
 .k-ha-val { color: var(--primary-text-color); }
 .k-ha-link { color: var(--primary-color); font-size: 14px; }
-.k-ha-link:hover { text-decoration: underline; }
+@media (hover: hover) and (orientation: landscape) { .k-ha-link:hover { text-decoration: underline; } }
 .k-ha-hr { border: none; border-top: 1px solid var(--divider-color); margin: 16px 0; }
 
 .k-ha-progress { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-bottom: 12px; }
@@ -1113,9 +1113,9 @@ button.k-foot-item {
   color: var(--primary-color);
 }
 .k-ha-btn svg { width: 18px; height: 18px; fill: currentColor; }
-.k-ha-btn.plain:hover { background: rgba(255, 255, 255, 0.06); }
+@media (hover: hover) and (orientation: landscape) { .k-ha-btn.plain:hover { background: rgba(255, 255, 255, 0.06); } }
 .k-ha-btn.filled { background: var(--primary-color); color: #fff; }
-.k-ha-btn.filled:hover { filter: brightness(1.08); }
+@media (hover: hover) and (orientation: landscape) { .k-ha-btn.filled:hover { filter: brightness(1.08); } }
 .k-ha-btn:disabled { opacity: 0.5; cursor: default; }
 
 /* ---- full settings sub-pages (Über, System, Geräte & Dienste, …). Each opens
@@ -1351,7 +1351,7 @@ button.k-foot-item {
   min-height: 52px;
   border-bottom: 1px solid var(--divider-color);
 }
-.k-dt-row:hover { background: rgba(255, 255, 255, 0.04); }
+@media (hover: hover) and (orientation: landscape) { .k-dt-row:hover { background: rgba(255, 255, 255, 0.04); } }
 .k-dt-icon svg { width: 24px; height: 24px; fill: var(--secondary-text-color); display: block; }
 .k-dt-main {
   font-size: 14px;
@@ -1581,7 +1581,7 @@ button.k-foot-item {
 }
 .k-toggle-row:first-child { border-top: none; }
 .k-toggle-row:disabled { opacity: 0.45; cursor: default; }
-.k-toggle-row:disabled:hover { background: none; }
+@media (hover: hover) and (orientation: landscape) { .k-toggle-row:disabled:hover { background: none; } }
 .k-scale-preset.on { background: rgba(var(--rgb-primary-color), 0.2); color: var(--primary-color); font-weight: 500; }
 
 /* Developer tools: tab bar + states table */
@@ -1654,7 +1654,7 @@ button.k-foot-item {
   border-radius: 50%;
   color: var(--sidebar-icon-color);
 }
-.k-toolbar-menu:hover { background: rgba(255, 255, 255, 0.06); }
+@media (hover: hover) and (orientation: landscape) { .k-toolbar-menu:hover { background: rgba(255, 255, 255, 0.06); } }
 .k-toolbar-menu svg { width: 24px; height: 24px; fill: currentColor; }
 
 /* back arrow + overflow button in the top app bar for settings sub-pages
@@ -1673,7 +1673,7 @@ button.k-foot-item {
   border-radius: 50%;
   color: var(--primary-text-color);
 }
-.k-toolbar-back:hover { background: rgba(255, 255, 255, 0.06); }
+@media (hover: hover) and (orientation: landscape) { .k-toolbar-back:hover { background: rgba(255, 255, 255, 0.06); } }
 .k-toolbar-back svg { width: 24px; height: 24px; fill: currentColor; }
 .k-toolbar-back:first-of-type { margin-left: -8px; }
 
@@ -1776,9 +1776,9 @@ button.k-foot-item {
    accent colour for the active tab (HA's tab indicator) */
 .k-tabs.center { justify-content: center; }
 .k-tabs.center .k-tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
-.k-tabs.center .k-tab:hover { background: none; color: var(--primary-text-color); }
+@media (hover: hover) and (orientation: landscape) { .k-tabs.center .k-tab:hover { background: none; color: var(--primary-text-color); } }
 .k-tab svg { width: 24px; height: 24px; fill: currentColor; flex: 0 0 24px; }
-.k-tab:hover { color: var(--primary-text-color); background: rgba(255, 255, 255, 0.04); }
+@media (hover: hover) and (orientation: landscape) { .k-tab:hover { color: var(--primary-text-color); background: rgba(255, 255, 255, 0.04); } }
 .k-tab.active { color: var(--primary-text-color); border-bottom-color: var(--primary-text-color); }
 
 .k-content { flex: 1; overflow-y: auto; overflow-x: hidden; }
@@ -1817,7 +1817,7 @@ button.k-foot-item {
   text-decoration: none;
   transition: border-color 120ms ease, background 120ms ease;
 }
-.k-game-card:hover { border-color: var(--primary-text-color); background: rgba(255, 255, 255, 0.04); }
+@media (hover: hover) and (orientation: landscape) { .k-game-card:hover { border-color: var(--primary-text-color); background: rgba(255, 255, 255, 0.04); } }
 .k-game-card svg { width: 32px; height: 32px; flex: 0 0 32px; fill: var(--primary-color); }
 .k-game-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .k-game-title { font-size: 18px; font-weight: 500; }
@@ -1896,15 +1896,15 @@ button.k-foot-item {
 /* half-life charts: readout under a chart that fills with the hovered line */
 .k-hl-hoverbar { min-height: 22px; margin-top: 8px; font-size: 13px; line-height: 1.5; }
 .k-hl-hover { color: var(--primary-text-color); text-decoration: none; }
-.k-hl-hover:hover { text-decoration: underline; }
+@media (hover: hover) and (orientation: landscape) { .k-hl-hover:hover { text-decoration: underline; } }
 
 .k-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 
 /* horizontal bars */
 .k-bars { display: flex; flex-direction: column; gap: 2px; }
 .k-bar-row { display: flex; align-items: center; gap: 16px; min-height: 40px; padding: 4px 8px; border-radius: 4px; }
-.k-bar-row:hover { background: rgba(255, 255, 255, 0.05); }
-.k-bar-row:hover .k-bar-label { color: var(--primary-color); }
+@media (hover: hover) and (orientation: landscape) { .k-bar-row:hover { background: rgba(255, 255, 255, 0.05); } }
+@media (hover: hover) and (orientation: landscape) { .k-bar-row:hover .k-bar-label { color: var(--primary-color); } }
 .k-bar-label { flex: 0 0 220px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .k-bar-track { flex: 1; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 4px; overflow: hidden; }
 .k-bar-fill { display: block; height: 100%; background: var(--primary-color); border-radius: 4px; }
@@ -2011,7 +2011,7 @@ button.k-foot-item {
   border-radius: 14px;
   cursor: pointer;
 }
-.k-sortbtn:hover { color: var(--primary-text-color); }
+@media (hover: hover) and (orientation: landscape) { .k-sortbtn:hover { color: var(--primary-text-color); } }
 .k-sortbtn.active {
   color: var(--primary-color);
   border-color: var(--primary-color);
@@ -2102,7 +2102,7 @@ button.k-foot-item {
 .k-codes-old > summary::-webkit-details-marker { display: none; }
 .k-codes-old > summary::before { content: "▸ "; color: var(--secondary-text-color); }
 .k-codes-old[open] > summary::before { content: "▾ "; }
-.k-codes-old > summary:hover { color: var(--primary-text-color); }
+@media (hover: hover) and (orientation: landscape) { .k-codes-old > summary:hover { color: var(--primary-text-color); } }
 .k-code {
   display: flex;
   flex-direction: column;
@@ -2138,7 +2138,7 @@ button.k-foot-item {
   text-align: left;
   cursor: pointer;
 }
-.k-topic:hover { border-color: var(--primary-color); }
+@media (hover: hover) and (orientation: landscape) { .k-topic:hover { border-color: var(--primary-color); } }
 .k-topic.is-active { border-color: var(--primary-color); box-shadow: inset 0 0 0 1px var(--primary-color); }
 .k-topic-label { line-height: 1.3; }
 .k-topic-n {
@@ -2158,7 +2158,7 @@ button.k-foot-item {
 .k-fan-meta { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; font-size: 13px; }
 /* clickable superfan row → drill into the fan's comments/stats */
 .k-fan-link { text-decoration: none; align-items: baseline; padding-left: 8px; padding-right: 8px; margin: 0 -8px; border-radius: 6px; transition: background 0.12s; }
-.k-fan-link:hover { background: var(--divider-color); }
+@media (hover: hover) and (orientation: landscape) { .k-fan-link:hover { background: var(--divider-color); } }
 .k-fan-link .k-fan-name { color: var(--primary-color); }
 
 /* aligned superfan table (full roster) */
@@ -2182,7 +2182,7 @@ button.k-foot-item {
 }
 .k-ftrow { text-decoration: none; border-radius: 6px; border-bottom: 1px solid var(--divider-color); transition: background 0.12s; }
 .k-ftrow:last-child { border-bottom: none; }
-.k-ftrow:hover { background: var(--divider-color); }
+@media (hover: hover) and (orientation: landscape) { .k-ftrow:hover { background: var(--divider-color); } }
 .k-ft-rank { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
 .k-ft-name { color: var(--primary-color); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k-ft-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--primary-text-color); font-size: 14px; }
@@ -2202,7 +2202,7 @@ button.k-foot-item {
 }
 /* clickable stat tile (e.g. Superfans count → roster) */
 .k-tile-link { text-decoration: none; border-radius: 8px; transition: background 0.12s; }
-.k-tile-link:hover { background: var(--divider-color); }
+@media (hover: hover) and (orientation: landscape) { .k-tile-link:hover { background: var(--divider-color); } }
 .k-tile-link .l { color: var(--primary-color); }
 
 /* video gallery */
@@ -2218,7 +2218,7 @@ button.k-foot-item {
   border-radius: 8px;
   transition: opacity 0.15s;
 }
-.k-vid:hover img { opacity: 0.85; }
+@media (hover: hover) and (orientation: landscape) { .k-vid:hover img { opacity: 0.85; } }
 /* corner badges (sponsored / AI analysis) */
 .k-vid-badges { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; }
 .k-vid-badge {
@@ -2260,11 +2260,11 @@ button.k-foot-item {
   pointer-events: none;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
-.k-vid-badge-sponsor:hover .k-vid-badge-label,
+@media (hover: hover) and (orientation: landscape) { .k-vid-badge-sponsor:hover .k-vid-badge-label,
 .k-vid:hover .k-vid-badge-sponsor .k-vid-badge-label {
   opacity: 1;
   transform: translateX(0);
-}
+} }
 .k-vid-title {
   padding: 8px 2px 2px;
   font-size: 14px;
@@ -2275,7 +2275,7 @@ button.k-foot-item {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.k-vid:hover .k-vid-title { color: var(--primary-color); }
+@media (hover: hover) and (orientation: landscape) { .k-vid:hover .k-vid-title { color: var(--primary-color); } }
 .k-vid-meta { padding: 0 2px; font-size: 12px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
 
 /* search (find yourself / find word) */
@@ -2328,7 +2328,7 @@ button.k-foot-item {
   cursor: pointer;
   font-family: inherit;
 }
-.k-map-controls button:hover { border-color: var(--primary-color); color: var(--primary-color); }
+@media (hover: hover) and (orientation: landscape) { .k-map-controls button:hover { border-color: var(--primary-color); color: var(--primary-color); } }
 .k-map-controls button.accent { background: var(--primary-color); color: #fff; border-color: var(--primary-color); font-weight: 500; }
 .k-map-hint { color: var(--secondary-text-color); font-size: 13px; margin-left: auto; }
 .k-map-wrap {
@@ -2482,10 +2482,10 @@ button.k-foot-item {
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
-.k-tl-flag:hover,
 .k-tl-marker.active .k-tl-flag { transform: scale(1.08); }
-.k-tl-flag:hover .k-tl-card,
+@media (hover: hover) and (orientation: landscape) { .k-tl-flag:hover { transform: scale(1.08); } }
 .k-tl-marker.active .k-tl-card { border-color: var(--accent); }
+@media (hover: hover) and (orientation: landscape) { .k-tl-flag:hover .k-tl-card { border-color: var(--accent); } }
 
 .k-tl-pop {
   position: absolute;
@@ -2513,7 +2513,7 @@ button.k-foot-item {
   line-height: 1;
   padding: 2px 4px;
 }
-.k-tl-pop-close:hover { color: var(--primary-text-color); }
+@media (hover: hover) and (orientation: landscape) { .k-tl-pop-close:hover { color: var(--primary-text-color); } }
 .k-tl-pop-variants { display: flex; flex-direction: column; gap: 14px; max-height: 320px; overflow-y: auto; }
 .k-tl-pop-single { display: flex; flex-direction: column; gap: 6px; }
 .k-tl-pop-variant img,
@@ -2528,8 +2528,8 @@ button.k-foot-item {
 }
 .k-tl-pop-noimg { background: var(--secondary-background-color); }
 .k-tl-pop-link { display: block; border-radius: 6px; transition: opacity 120ms ease; }
-.k-tl-pop-link:hover { opacity: 0.85; }
-.k-tl-pop-link:hover .k-tl-pop-vt { color: var(--accent); }
+@media (hover: hover) and (orientation: landscape) { .k-tl-pop-link:hover { opacity: 0.85; } }
+@media (hover: hover) and (orientation: landscape) { .k-tl-pop-link:hover .k-tl-pop-vt { color: var(--accent); } }
 .k-tl-pop-vt {
   font-size: 13px;
   color: var(--primary-text-color);
@@ -2575,7 +2575,7 @@ button.k-foot-item {
   margin-bottom: 4px;
   height: 14px;
 }
-.k-barsv-btn:not(:disabled):hover .k-barsv-bar { background: var(--primary-color); filter: brightness(1.25); }
+@media (hover: hover) and (orientation: landscape) { .k-barsv-btn:not(:disabled):hover .k-barsv-bar { background: var(--primary-color); filter: brightness(1.25); } }
 .k-barsv-btn.is-active .k-barsv-bar { background: var(--primary-color); box-shadow: inset 0 0 0 2px #fff; }
 .k-barsv-btn.is-active .k-barsv-val,
 .k-barsv-btn.is-active .k-barsv-x { color: var(--primary-text-color); }
@@ -2716,7 +2716,7 @@ button.k-foot-item {
   color: inherit; font: inherit; text-align: inherit;
 }
 .k-rt th.num .k-rt-sortbtn { justify-content: flex-end; }
-.k-rt-sortbtn:hover { color: var(--primary-text-color); }
+@media (hover: hover) and (orientation: landscape) { .k-rt-sortbtn:hover { color: var(--primary-text-color); } }
 .k-rt-sortbtn.active { color: var(--primary-text-color); }
 .k-rt-arrow { font-size: 10px; color: var(--secondary-text-color); }
 .k-rt-sortbtn.active .k-rt-arrow { color: var(--accent-color); }
@@ -2733,7 +2733,7 @@ button.k-foot-item {
   font-size: 14px;
   cursor: pointer;
 }
-.k-chan-select-btn:hover { border-color: var(--primary-color); }
+@media (hover: hover) and (orientation: landscape) { .k-chan-select-btn:hover { border-color: var(--primary-color); } }
 .k-chan-select-backdrop { position: fixed; inset: 0; z-index: 30; }
 .k-chan-select-panel {
   position: absolute;
@@ -2754,9 +2754,9 @@ button.k-foot-item {
   font-size: 13px; color: var(--primary-color); background: none; border: 1px solid var(--divider-color);
   border-radius: 6px; padding: 4px 10px; cursor: pointer;
 }
-.k-chan-select-actions button:hover { border-color: var(--primary-color); }
+@media (hover: hover) and (orientation: landscape) { .k-chan-select-actions button:hover { border-color: var(--primary-color); } }
 .k-chan-select-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; cursor: pointer; }
-.k-chan-select-row:hover { background: rgba(255, 255, 255, 0.05); }
+@media (hover: hover) and (orientation: landscape) { .k-chan-select-row:hover { background: rgba(255, 255, 255, 0.05); } }
 .k-chan-select-row input { accent-color: var(--primary-color); width: 16px; height: 16px; }
 .k-chan-select-name { flex: 1; font-size: 14px; color: var(--primary-text-color); }
 .k-chan-select-n { font-size: 12px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
@@ -2982,8 +2982,7 @@ button.k-foot-item {
   cursor: pointer;
   transition: border-color 0.12s, transform 0.12s, box-shadow 0.12s;
 }
-.k-quiz-opt:not(.revealed):hover { border-color: var(--primary-color); transform: translateY(-2px); }
-.k-quiz-opt:not(.revealed):active { transform: translateY(0); }
+.k-quiz-opt:not(.revealed):active { border-color: var(--primary-color); }
 .k-quiz-opt.revealed { cursor: default; }
 .k-quiz-opt img:not(.k-quiz-opt-avatar) {
   width: 100%;
@@ -3030,7 +3029,6 @@ button.k-foot-item {
   opacity: 0.55;
   transition: border-color 0.12s, opacity 0.12s;
 }
-.k-quiz-sel:hover { border-color: var(--primary-color); }
 .k-quiz-sel.on { opacity: 1; border-color: var(--primary-color); }
 .k-quiz-sel-name { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; }
 .k-quiz-sel-meta { display: block; font-size: 11px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
@@ -3056,7 +3054,6 @@ button.k-foot-item {
   cursor: pointer;
   transition: border-color 0.12s, color 0.12s;
 }
-.k-quiz-ghost:hover { border-color: var(--primary-color); color: var(--primary-text-color); }
 
 /* barcode quiz: channel-name options with mirrored avatar */
 .k-quiz-opt-chan { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
@@ -3090,8 +3087,14 @@ button.k-foot-item {
 /* whole card is a "this one has more views" button while a pick is open */
 .k-quiz-opt.pickable { outline: none; }
 .k-quiz-opt.pickable:focus-visible { border-color: var(--primary-color); box-shadow: inset 0 0 0 1px var(--primary-color); }
-.k-duel-pick-hint { margin-top: 12px; text-align: center; font-size: 13px; color: var(--secondary-text-color); }
+/* slot under each card: hint / guess buttons while deciding, the true answer
+   after — same height in both phases so the reveal doesn't resize the cards */
+.k-duel-slot { margin-top: 12px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+.k-duel-pick-hint { text-align: center; font-size: 13px; color: var(--secondary-text-color); }
 .k-duel-pick-hint b { color: var(--primary-text-color); font-weight: 600; }
+.k-duel-truth { font-size: 14px; font-weight: 600; color: var(--secondary-text-color); }
+.k-quiz-opt.winner .k-duel-truth { color: var(--success-color); }
+.k-quiz-opt.wrong .k-duel-truth { color: var(--error-color); }
 .k-duel-views.hidden .k-duel-views-num { color: var(--disabled-text-color); }
 .k-quiz-opt.winner .k-duel-views-num { color: var(--success-color); }
 .k-quiz-opt.wrong .k-duel-views-num { color: var(--error-color); }
@@ -3102,6 +3105,19 @@ button.k-foot-item {
 .k-quiz-opt.wrong { opacity: 1; border-color: var(--error-color); box-shadow: inset 0 0 0 1px var(--error-color); }
 .k-quiz-opt.wrong .k-bar-fill { background: var(--error-color); }
 .k-quiz-opt.picked .k-quiz-opt-meta { color: var(--primary-text-color); }
+
+/* the round's video thumbnail above the answer grid (sponsor, channel, comment quiz) */
+.k-quiz-hero {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 16px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #000;
+}
+.k-quiz-hero.sm { max-width: 360px; margin-bottom: 6px; }
 
 /* Sponsor quiz: logos in place of images/text */
 .k-quiz-sponsor-opt {
@@ -3239,7 +3255,8 @@ button.k-foot-item {
   cursor: pointer;
   transition: filter 0.12s;
 }
-.k-quiz-btn:hover { filter: brightness(1.12); }
+.k-quiz-btn:active { filter: brightness(0.9); }
+.k-quiz-btn:disabled { opacity: 0.45; cursor: default; }
 
 /* ── Preis-Alarm (price-guess slider) ─────────────────────────────────────── */
 .k-price-product {
@@ -3317,6 +3334,7 @@ button.k-foot-item {
   font-variant-numeric: tabular-nums;
 }
 .k-price-lock { padding: 11px 26px; font-size: 16px; }
+.k-price-actions { justify-content: center; margin-top: 8px; }
 
 /* reveal: log-scale bar with the guess + the truth marked, then the big number */
 .k-price-reveal { max-width: 560px; margin: 0 auto; }
@@ -3527,7 +3545,7 @@ button.k-foot-item {
   cursor: pointer;
   transition: border-color 0.12s, color 0.12s;
 }
-.k-gate-guest:hover { border-color: var(--primary-color); color: var(--primary-text-color); }
+.k-gate-guest:active { border-color: var(--primary-color); color: var(--primary-text-color); }
 
 /* Slim status bar under a finished game: the score saved in the background while
    the game's own end screen stays readable; the button opens the full result view. */
@@ -3555,7 +3573,7 @@ button.k-foot-item {
   cursor: pointer;
   transition: filter 0.12s;
 }
-.k-gate-savedbar-btn:hover { filter: brightness(1.12); }
+.k-gate-savedbar-btn:active { filter: brightness(0.9); }
 
 /* New-player name dialog (shown over the kiosk on a first-seen badge). */
 .k-scan-modal-scrim {
@@ -3895,12 +3913,12 @@ button.k-foot-item {
 .k-grave-label { font-size: 16px; font-weight: 600; color: var(--primary-text-color); text-align: center; line-height: 1.2; }
 .k-grave-sub { font-size: 11px; color: var(--disabled-text-color); text-align: center; line-height: 1.2; }
 
-/* hover affordance while deciding */
-.k-grave-stage:not(:disabled):hover .k-grave-dot {
+/* press affordance while deciding (the hover twin lives in the hover block below) */
+.k-grave-stage:not(:disabled):active .k-grave-dot {
   border-color: var(--primary-color);
   transform: translate(-50%, -50%) scale(1.25);
 }
-.k-grave-stage:not(:disabled):hover .k-grave-label { color: var(--primary-color); }
+.k-grave-stage:not(:disabled):active .k-grave-label { color: var(--primary-color); }
 
 /* reveal states */
 .k-grave-stage.dim { opacity: 0.45; }
@@ -3969,7 +3987,6 @@ button.k-foot-item {
   cursor: pointer;
   transition: border-color 0.12s, color 0.12s, background 0.12s;
 }
-.k-conn-diff-btn:hover { border-color: var(--primary-color); }
 .k-conn-diff-btn.active {
   background: var(--primary-color);
   border-color: var(--primary-color);
@@ -4001,8 +4018,7 @@ button.k-foot-item {
   cursor: pointer;
   transition: border-color 0.12s, transform 0.08s, background 0.12s;
 }
-.k-conn-tile:hover { border-color: var(--primary-color); }
-.k-conn-tile:active { transform: translateY(1px); }
+.k-conn-tile:active { transform: translateY(1px); border-color: var(--primary-color); }
 .k-conn-tile.on {
   background: var(--primary-color);
   border-color: var(--primary-color);
@@ -4042,12 +4058,492 @@ button.k-foot-item {
   cursor: pointer;
   transition: border-color 0.12s;
 }
-.k-conn-ghost:hover { border-color: var(--primary-color); }
+.k-conn-ghost:not(:disabled):active { border-color: var(--primary-color); }
 .k-conn-ghost:disabled { opacity: 0.4; cursor: default; }
 
 @media (max-width: 640px) {
   .k-conn-grid { gap: 8px; }
   .k-conn-tile { min-height: 60px; font-size: 14px; }
+}
+
+/* hover feedback only where a pointer can actually hover: on the touchscreen
+   :hover sticks to the last tapped element until the next tap elsewhere, which
+   left a deselected Verbindungen tile outlined and a picked variant lifted.
+   Touch gets the :active rules next to each control instead. Landscape only,
+   because the upright kiosk has no mouse whatever its compositor reports (a
+   seat with pointer emulation still answers hover: hover). */
+@media (hover: hover) and (orientation: landscape) {
+  .k-quiz-opt:not(.revealed):hover { border-color: var(--primary-color); transform: translateY(-2px); }
+  .k-quiz-opt:not(.revealed):active { transform: translateY(0); }
+  .k-quiz-sel:hover { border-color: var(--primary-color); }
+  .k-quiz-ghost:hover { border-color: var(--primary-color); color: var(--primary-text-color); }
+  .k-quiz-btn:not(:disabled):hover { filter: brightness(1.12); }
+  .k-gate-guest:hover { border-color: var(--primary-color); color: var(--primary-text-color); }
+  .k-gate-savedbar-btn:hover { filter: brightness(1.12); }
+  .k-grave-stage:not(:disabled):hover .k-grave-dot {
+    border-color: var(--primary-color);
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  .k-grave-stage:not(:disabled):hover .k-grave-label { color: var(--primary-color); }
+  .k-conn-diff-btn:hover { border-color: var(--primary-color); }
+  .k-conn-tile:hover { border-color: var(--primary-color); }
+  .k-conn-ghost:not(:disabled):hover { border-color: var(--primary-color); }
+  .k-game-pick:not(.active):hover { border-color: var(--primary-color); }
+}
+
+/* touch: no grey tap flash, no double-tap zoom delay, no text selection or image
+   drag from a long press on an answer */
+.k-quiz-page { -webkit-tap-highlight-color: transparent; }
+.k-quiz-page button,
+.k-quiz-page a,
+.k-quiz-page .k-quiz-opt { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.k-quiz-page img { -webkit-user-drag: none; -webkit-user-select: none; user-select: none; }
+
+/* Game tiles under the lock/result screen (GameGate.tsx). Portrait stage only. */
+.k-game-picker { display: none; }
+
+/* The quiz app bar holds six tabs, the timer switch and the clock. When that
+   does not fit, the tab row scrolls with nothing to show for it: on the portrait
+   screen "Mehr Spiele" and the four games behind it were simply cut off. Give up
+   the date first, then the labels of the inactive tabs. */
+.k-toolbar:has(> .k-tswitch) { container: ktoolbar / inline-size; }
+@container ktoolbar (max-width: 1359px) {
+  .k-clock-date, .k-clock-sep { display: none; }
+  .k-tab { padding: 0 12px; }
+}
+@container ktoolbar (max-width: 1140px) {
+  .k-tab:not(.active) .k-tab-label { display: none; }
+  .k-tab { padding: 0 14px; }
+}
+
+/* ============================================================
+   QUIZ ON THE PORTRAIT TOUCHSCREEN
+   The convention kiosk is a 55" 4K panel mounted upright (2160x3840, 1440x2560
+   CSS px at the shell's zoom). The games were laid out for a 16:9 wall: there
+   they fill the pane, here they sat in the top quarter of a 1.2 m tall screen,
+   above eye level, with the "next" button a small target in a corner.
+
+   On an upright screen the quiz page becomes a stage exactly the height of the
+   content pane. The game is centred a little above the middle, where hands
+   reach, and laid out for touch: large answers, a full-width "next" button, no
+   scrolling. Everything is sized against the stage (container units), not the
+   viewport, so it holds with the sidebar docked or collapsed and under any
+   UI scale (kioskDisplay.ts): cq units are not multiplied by the zoom.
+   ============================================================ */
+@media (orientation: portrait) and (min-width: 871px) {
+  .k-page.k-quiz-page {
+    height: 100%;
+    max-width: none;
+    container: kquiz / size;
+    /* safe: a game taller than the stage starts at the top and scrolls */
+    justify-content: safe center;
+    padding-bottom: calc(16px + 6vh / var(--kiosk-scale, 1));
+  }
+
+  /* new-player dialog (rendered beside the page, outside the container) */
+  .k-scan-modal { max-width: 640px; padding: 32px; gap: 18px; }
+  .k-scan-modal-h { font-size: 30px; }
+  .k-scan-modal-sub { font-size: 19px; }
+  .k-scan-input { padding: 18px 20px; font-size: 26px; }
+  .k-scan-error { font-size: 17px; }
+  .k-scan-modal-actions { gap: 12px; margin-top: 8px; }
+  .k-scan-cancel, .k-scan-save { min-height: 64px; padding: 0 28px; font-size: 20px; }
+}
+
+@container kquiz (min-width: 1px) {
+  .k-quiz-page > * {
+    --q-btn: 68px;
+    /* outer height of the verdict + "next" strip: margin 24 + (20 padding +
+       two verdict lines + 16 gap + button) */
+    --q-foot: 196px;
+    /* one Verbindungen row, tile or solved */
+    --q-tile: clamp(104px, 6.2cqh, 160px);
+  }
+
+  /* ---- shared chrome ---- */
+  .k-quiz-page .k-card { padding: 24px 28px 28px; }
+  .k-quiz-page .k-card-h { font-size: clamp(22px, 2.8cqw, 32px); margin: 0 0 14px; align-items: center; }
+  .k-quiz-page .k-quiz-score { font-size: clamp(16px, 1.9cqw, 22px); white-space: nowrap; }
+  .k-quiz-page .k-quiz-timer { font-size: clamp(20px, 2.3cqw, 26px); font-weight: 700; margin-right: 10px; }
+  .k-quiz-page .k-card-note { font-size: clamp(15px, 1.6cqw, 18px); line-height: 1.5; max-width: none; margin-bottom: 20px; }
+  .k-quiz-page .k-empty { font-size: 18px; }
+
+  .k-quiz-page .k-quiz-btn,
+  .k-quiz-page .k-conn-ghost {
+    min-height: var(--q-btn);
+    padding: 0 28px;
+    font-size: 20px;
+    border-radius: 10px;
+  }
+
+  /* verdict + next: a strip across the card, the next button the full width.
+     Its height is reserved below the card while the round is open, so the
+     reveal extends the card downward instead of re-centring the answers. */
+  .k-quiz-page .k-quiz-foot {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 20px;
+    min-height: calc(var(--q-foot) - 24px);
+  }
+  .k-quiz-page :is(.k-quiz-card:not(.k-quiz-final, .k-stock), .k-duel):not(:has(.k-quiz-foot)) {
+    margin-bottom: var(--q-foot);
+  }
+  .k-quiz-page .k-quiz-verdict { font-size: 24px; line-height: 1.35; min-height: 66px; }
+  .k-quiz-page .k-quiz-verdict .k-quiz-chan { margin: 4px 0 0; font-size: 18px; }
+  .k-quiz-page .k-quiz-chan { font-size: 18px; margin-top: 16px; gap: 12px; }
+  .k-quiz-page .k-quiz-chan-avatar { width: 36px; height: 36px; }
+  .k-quiz-page .k-quiz-actions { gap: 16px; }
+  .k-quiz-page .k-quiz-foot .k-quiz-actions { width: 100%; flex-wrap: wrap; }
+  .k-quiz-page .k-quiz-foot .k-quiz-actions .k-quiz-btn { flex: 1 1 0; }
+  .k-quiz-page .k-quiz-actions .k-card-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--q-btn);
+    padding: 0 24px;
+    border: 1px solid var(--divider-color);
+    border-radius: 10px;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  /* the saved-score bar under a finished game: its place is held open too. Here
+     it is a status line only; every game's end state already carries the
+     "Ergebnis & Bestenliste" button right above it. */
+  .k-quiz-page .k-game-run:not(:has(+ .k-gate-savedbar)) { margin-bottom: 72px; }
+  .k-quiz-page .k-gate-savedbar { min-height: 56px; margin-top: 0; padding: 10px 20px; justify-content: center; }
+  .k-quiz-page .k-gate-savedbar-txt { font-size: 18px; }
+  .k-quiz-page .k-gate-savedbar-btn { display: none; }
+
+  /* ---- answer cards ---- */
+  .k-quiz-page .k-quiz-opt { padding: 12px; border-radius: 12px; }
+  .k-quiz-page .k-quiz-opt img:not(.k-quiz-opt-avatar) { border-radius: 8px; }
+  .k-quiz-page .k-quiz-opt-title { font-size: 19px; margin-top: 12px; }
+  .k-quiz-page .k-quiz-opt-hint,
+  .k-quiz-page .k-quiz-opt-meta { font-size: 16px; }
+  .k-quiz-page .k-quiz-result .k-bar-track { height: 12px; border-radius: 6px; }
+
+  /* Varianten-Duell: two columns as wide as the pane allows, but never so tall
+     that the rows push the "next" button out. Budget = stage minus header,
+     intro, channel line, foot and paddings; each card spends 150px on title and
+     result under its 16:9 thumbnail. */
+  .k-quiz-page .k-quiz-card .k-var-grid[data-n] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 16px;
+    max-width: max(
+      480px,
+      calc(2 * ((100cqh - 620px - (var(--rows) - 1) * 16px) / var(--rows) - 150px) * 16 / 9 + 16px)
+    );
+    margin-inline: auto;
+  }
+  /* an odd one out sits centred under the pairs */
+  .k-quiz-page .k-var-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8px);
+  }
+  .k-quiz-page .k-quiz-card .k-quiz-opt-hint,
+  .k-quiz-page .k-quiz-card .k-quiz-result { min-height: 50px; }
+
+  /* Höher oder Tiefer */
+  .k-quiz-page .k-duel .k-quiz-grid { gap: 16px; }
+  .k-quiz-page .k-duel-age { font-size: 17px; }
+  .k-quiz-page .k-duel-views { min-height: 62px; margin-top: 6px; gap: 10px; }
+  .k-quiz-page .k-duel-views-num { font-size: clamp(34px, 4.4cqw, 50px); }
+  .k-quiz-page .k-duel-views-lbl { font-size: 17px; }
+  .k-quiz-page .k-duel-slot { min-height: var(--q-btn); margin-top: 16px; }
+  .k-quiz-page .k-duel-pick-hint { font-size: 18px; }
+  .k-quiz-page .k-duel-truth { font-size: 20px; }
+  .k-quiz-page .k-duel-btns { width: 100%; gap: 12px; }
+  .k-quiz-page .k-duel-btns .k-quiz-btn { flex: 1 1 0; padding: 0 10px; font-size: clamp(15px, 1.75cqw, 20px); }
+
+  /* Sponsor-Spiegel, Wessen Kanal?, Top-Kommentar: thumbnail over a 2x2 grid */
+  .k-quiz-page .k-quiz-hero {
+    max-width: max(320px, min(100%, 880px, calc((100cqh - 900px) * 16 / 9)));
+    margin-bottom: 24px;
+    border-radius: 12px;
+  }
+  .k-quiz-page .k-quiz-hero.sm {
+    max-width: max(280px, min(100%, 640px, calc((100cqh - 1200px) * 16 / 9)));
+    margin-bottom: 12px;
+  }
+  .k-quiz-page .k-quiz-card .k-quiz-sponsor-grid[data-n] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 880px;
+    gap: 16px;
+  }
+  .k-quiz-page .k-quiz-sponsor-opt { min-height: 132px; padding: 16px; }
+  .k-quiz-page .k-quiz-sponsor-opt .k-quiz-opt-title {
+    font-size: clamp(20px, 2.7cqw, 30px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .k-quiz-page .k-quiz-sponsor-opt .k-quiz-opt-meta { margin-top: 6px; }
+  .k-quiz-page .k-quiz-mode { margin-bottom: 20px; border-radius: 10px; }
+  .k-quiz-page .k-quiz-mode-btn { min-height: 56px; padding: 0 26px; font-size: 18px; }
+
+  .k-quiz-page .k-comquiz-vtitle { font-size: 18px; max-width: 640px; margin-bottom: 20px; }
+  .k-quiz-page .k-quiz-card .k-comquiz-grid[data-n] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    gap: 16px;
+  }
+  .k-quiz-page .k-comquiz-opt { padding: 20px; gap: 12px; min-height: 250px; }
+  .k-quiz-page .k-comquiz-author { font-size: 16px; }
+  .k-quiz-page .k-comquiz-badge { font-size: 13px; }
+  .k-quiz-page .k-comquiz-text { font-size: clamp(16px, 1.7cqw, 19px); line-height: 1.45; -webkit-line-clamp: 7; }
+  .k-quiz-page .k-comquiz-likes { min-height: 32px; }
+  .k-quiz-page .k-comquiz-likes-num { font-size: 22px; }
+  .k-quiz-page .k-comquiz-hearted { font-size: 15px; }
+  .k-quiz-page .k-comquiz-tag { font-size: 14px; }
+
+  /* Preis-Alarm (and the product strip Hype-Friedhof shares): thumbnail on top,
+     a long slider with a thumb the size of a fingertip */
+  .k-quiz-page .k-price-product {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    max-width: 880px;
+    margin: 4px auto 28px;
+  }
+  .k-quiz-page .k-price-thumb {
+    width: 100%;
+    max-width: max(320px, min(100%, calc((100cqh - 1150px) * 16 / 9)));
+    border-radius: 12px;
+  }
+  .k-quiz-page .k-price-name { font-size: clamp(24px, 3cqw, 34px); }
+  .k-quiz-page .k-price-brand { font-size: 20px; }
+  .k-quiz-page .k-price-cat { padding: 5px 14px; font-size: 15px; }
+  /* guess and reveal take the same room, so locking in does not resize the card
+     (flow-root: the bar's top margin must not collapse out of the box) */
+  .k-quiz-page .k-price-guess,
+  .k-quiz-page .k-price-reveal { display: flow-root; max-width: 880px; min-height: 330px; }
+  .k-quiz-page .k-price-value { font-size: 80px; line-height: 1.1; }
+  /* the slider box is as tall as its thumb, the visible track is its content
+     box: a tap anywhere in that band moves the thumb */
+  .k-quiz-page .k-price-slider {
+    height: 64px;
+    padding: 24px 0;
+    margin: 20px 0 6px;
+    border: none;
+    background-clip: content-box;
+  }
+  .k-quiz-page .k-price-slider::-webkit-slider-thumb { width: 64px; height: 64px; border-width: 4px; }
+  .k-quiz-page .k-price-slider::-moz-range-thumb { width: 64px; height: 64px; border-width: 4px; }
+  .k-quiz-page .k-price-scale-ends { font-size: 16px; }
+  .k-quiz-page .k-price-actions { margin-top: 20px; }
+  .k-quiz-page .k-price-lock { flex: 1 1 0; min-height: 76px; font-size: 22px; }
+  .k-quiz-page .k-price-bar { height: 96px; margin: 44px 0 12px; }
+  .k-quiz-page .k-price-track { height: 12px; }
+  .k-quiz-page .k-price-marker { width: 6px; height: 44px; border-radius: 3px; }
+  .k-quiz-page .k-price-marker-lbl { font-size: 16px; }
+  .k-quiz-page .k-price-marker.guess .k-price-marker-lbl { top: -28px; }
+  .k-quiz-page .k-price-marker.actual .k-price-marker-lbl { bottom: -28px; }
+  .k-quiz-page .k-price-actual { margin-top: 16px; }
+  .k-quiz-page .k-price-actual-num { font-size: 72px; line-height: 1.1; }
+  .k-quiz-page .k-price-actual-lbl { font-size: 18px; }
+
+  /* Hype-Friedhof: each stage is a boxed button under its dot */
+  .k-quiz-page .k-grave-tags { justify-content: center; }
+  .k-quiz-page .k-grave-age { font-size: 16px; }
+  .k-quiz-page .k-grave-line { max-width: none; margin: 36px auto 8px; }
+  .k-quiz-page .k-grave-baseline,
+  .k-quiz-page .k-grave-gap,
+  .k-quiz-page .k-grave-token,
+  .k-quiz-page .k-grave-dot { top: 44px; }
+  .k-quiz-page .k-grave-baseline,
+  .k-quiz-page .k-grave-gap { height: 4px; }
+  .k-quiz-page .k-grave-token { width: 26px; height: 26px; border-width: 4px; }
+  .k-quiz-page .k-grave-dot { width: 22px; height: 22px; border-width: 3px; }
+  .k-quiz-page .k-grave-stage { padding: 92px 14px 24px; gap: 6px; min-height: 196px; justify-content: center; }
+  .k-quiz-page .k-grave-stage::after {
+    content: "";
+    position: absolute;
+    inset: 72px 6px 0;
+    z-index: -1;
+    border: 1px solid var(--divider-color);
+    border-radius: 12px;
+    background: var(--secondary-background-color);
+    transition: border-color 0.12s;
+  }
+  .k-quiz-page .k-grave-stage:not(:disabled):active::after { border-color: var(--primary-color); }
+  .k-quiz-page .k-grave-stage.truth::after { border-color: var(--success-color); }
+  .k-quiz-page .k-grave-stage.wrong::after { border-color: var(--error-color); }
+  .k-quiz-page .k-grave-label { font-size: clamp(16px, 1.9cqw, 22px); }
+  .k-quiz-page .k-grave-sub { font-size: clamp(12px, 1.3cqw, 15px); }
+  .k-quiz-page .k-grave-badge { top: 6px; font-size: 14px; }
+  .k-quiz-page .k-grave-evidence {
+    max-width: 880px;
+    min-height: 150px;
+    margin-top: 28px;
+    padding: 18px 22px;
+    border-radius: 10px;
+  }
+  .k-quiz-page .k-grave-evidence-lbl { font-size: 16px; }
+  .k-quiz-page .k-grave-evidence-text { font-size: 19px; margin-top: 8px; }
+  /* evidence box and foot both arrive with the reveal: 150 + its 28 margin,
+     which swallows the lifeline's 8 */
+  .k-quiz-page .k-quiz-card.k-grave:not(:has(.k-quiz-foot)) { margin-bottom: calc(var(--q-foot) + 170px); }
+
+  /* Verbindungen: a solved group is exactly as tall as the row of tiles it
+     replaces, so the board keeps its size from first tap to solution */
+  .k-quiz-page .k-conn-life { font-size: 26px; margin-left: 6px; }
+  .k-quiz-page .k-conn-diff { gap: 12px; margin: 4px 0 18px; flex-wrap: wrap; }
+  .k-quiz-page .k-conn-diff-btn { min-height: 56px; padding: 0 24px; font-size: 18px; border-radius: 10px; }
+  .k-quiz-page .k-conn-grid { gap: 12px; margin-top: 12px; }
+  .k-quiz-page .k-conn-tile {
+    min-height: var(--q-tile);
+    padding: 8px;
+    border-radius: 12px;
+    font-size: clamp(15px, 1.95cqw, 22px);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  /* five across: smaller type, so "Mehrfachsteckdose" still fits on one line */
+  .k-quiz-page .k-conn-grid[data-n="5"] .k-conn-tile { font-size: clamp(12px, 1.6cqw, 19px); }
+  .k-quiz-page .k-conn-solved {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--q-tile);
+    margin-top: 12px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .k-quiz-page .k-conn-solved-label { font-size: 15px; }
+  .k-quiz-page .k-conn-solved-words { font-size: clamp(17px, 2.1cqw, 24px); margin-top: 6px; }
+  .k-quiz-page .k-quiz-card:has(.k-conn-diff) .k-quiz-verdict { min-height: 33px; }
+
+  /* Video-Börse: the 16:9 rule pinned the card to the pane height; here it is as
+     tall as its content, with the chart at its drawn proportions */
+  .k-quiz-page .k-card.k-stock { height: auto; max-height: none; overflow: visible; padding: 24px 28px 28px; }
+  .k-quiz-page .k-card.k-stock .k-card-h { margin: 0 0 14px; }
+  .k-quiz-page .k-stock-id { gap: 24px; margin-bottom: 18px; }
+  .k-quiz-page .k-stock-thumb { width: clamp(180px, 26cqw, 300px); border-radius: 10px; }
+  .k-quiz-page .k-stock-id-title { font-size: clamp(20px, 2.5cqw, 28px); }
+  .k-quiz-page .k-stock-id-chan { font-size: 18px; margin-top: 8px; }
+  .k-quiz-page .k-stock-quote-num { font-size: clamp(28px, 3.5cqw, 40px); }
+  .k-quiz-page .k-stock-quote-lbl { font-size: 16px; }
+  .k-quiz-page .k-stock-chart { flex: none; aspect-ratio: 1000 / 470; margin: 8px 0; }
+  .k-quiz-page .k-stock-deck { height: 232px; margin-top: 14px; padding-top: 20px; }
+  .k-quiz-page .k-stock-prompt { font-size: 18px; max-width: 900px; margin-bottom: 18px; }
+  .k-quiz-page .k-stock-actions { width: 100%; max-width: 900px; gap: 16px; }
+  .k-quiz-page .k-stock-actions .k-quiz-btn { min-height: 112px; padding: 14px 20px; gap: 6px; }
+  .k-quiz-page .k-stock-btn-main { font-size: clamp(22px, 2.5cqw, 28px); }
+  .k-quiz-page .k-stock-btn-sub { font-size: 16px; }
+  /* verdict left, P&L right, the buttons across: within the deck's fixed height */
+  .k-quiz-page .k-stock-deck .k-quiz-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px 24px;
+    min-height: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .k-quiz-page .k-stock-deck .k-quiz-actions { grid-column: 1 / -1; }
+  .k-quiz-page .k-stock-pnl { align-items: flex-end; }
+  .k-quiz-page .k-stock-pnl-pct { font-size: 44px; }
+  .k-quiz-page .k-stock-pnl-eur { font-size: 18px; }
+  .k-quiz-page .k-stock-equity { width: min(640px, 90%); margin: 20px 0 8px; }
+
+  /* ---- end-of-run screen ---- */
+  .k-quiz-page .k-quiz-final { min-height: 0; }
+  .k-quiz-page .k-quiz-final-body { min-height: clamp(460px, 32cqh, 800px); gap: 14px; padding: 24px 0 32px; }
+  .k-quiz-page .k-quiz-final-score { font-size: clamp(84px, 11cqw, 128px); }
+  .k-quiz-page .k-quiz-final-of { font-size: clamp(40px, 5cqw, 58px); }
+  .k-quiz-page .k-quiz-final-pct { font-size: 26px; }
+  .k-quiz-page .k-quiz-final-msg { font-size: 24px; max-width: 760px; margin: 10px 0 6px; }
+  .k-quiz-page .k-quiz-final-note { font-size: 18px; max-width: 680px; }
+  .k-quiz-page .k-quiz-final-btn { min-height: 76px; padding: 0 44px; font-size: 22px; margin-top: 18px; }
+
+  /* ---- badge gate: lock, loading, result + leaderboard ---- */
+  .k-quiz-page .k-gate { min-height: 0; }
+  .k-quiz-page .k-gate-who { font-size: 20px; }
+  .k-quiz-page .k-gate-lock { min-height: clamp(440px, 28cqh, 720px); gap: 14px; padding: 32px 16px 40px; }
+  .k-quiz-page .k-gate-glyph { width: 104px; height: 104px; }
+  .k-quiz-page .k-gate-title { font-size: 44px; }
+  .k-quiz-page .k-gate-sub { font-size: 21px; max-width: 620px; }
+  .k-quiz-page .k-gate-wait { font-size: 19px; gap: 12px; margin-top: 12px; }
+  .k-quiz-page .k-gate-dot { width: 13px; height: 13px; }
+  .k-quiz-page .k-gate-guest {
+    min-height: 72px;
+    margin-top: 24px;
+    padding: 0 36px;
+    font-size: 21px;
+    border-radius: 10px;
+    color: var(--primary-text-color);
+  }
+  .k-quiz-page .k-gate-done { gap: 10px; padding: 20px 0 12px; }
+  .k-quiz-page .k-gate-result { gap: 8px; margin-bottom: 20px; }
+  .k-quiz-page .k-gate-result-score { font-size: clamp(64px, 8.5cqw, 96px); }
+  .k-quiz-page .k-gate-pct,
+  .k-quiz-page .k-gate-saved { font-size: 20px; }
+  .k-quiz-page .k-gate-rank { font-size: 28px; }
+  .k-quiz-page .k-gate-board { max-width: 760px; margin-top: 16px; }
+  .k-quiz-page .k-gate-board-h { font-size: 16px; margin-bottom: 8px; }
+  .k-quiz-page .k-gate-board-row { grid-template-columns: 44px 1fr auto; gap: 16px; padding: 13px 16px; font-size: 21px; }
+  .k-quiz-page .k-gate-hist .k-gate-board-row { grid-template-columns: 84px 1fr auto; }
+  .k-quiz-page .k-gate-again { margin-top: 24px; }
+
+  /* every game, within reach, while no round is running */
+  .k-quiz-page .k-game-picker { display: block; padding: 20px 28px 28px; }
+  .k-game-picker-h {
+    margin-bottom: 14px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--secondary-text-color);
+  }
+  .k-game-picker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .k-game-pick {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 84px;
+    padding: 0 18px;
+    border: 1px solid var(--divider-color);
+    border-radius: 10px;
+    background: var(--secondary-background-color);
+    color: var(--primary-text-color);
+    font-size: clamp(16px, 1.7cqw, 19px);
+    font-weight: 500;
+    line-height: 1.25;
+    transition: border-color 0.12s;
+  }
+  .k-game-pick svg { width: 30px; height: 30px; flex: 0 0 30px; fill: var(--primary-color); }
+  .k-game-pick:not(.active):active { border-color: var(--primary-color); }
+  .k-game-pick.active { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color), 0.14); }
+
+  /* ---- "Mehr Spiele" list ---- */
+  .k-quiz-page > .k-hero,
+  .k-quiz-page > .k-game-list { width: 100%; max-width: 880px; margin-inline: auto; }
+  .k-quiz-page .k-hero h1 { font-size: 40px; }
+  .k-quiz-page .k-hero p { font-size: 20px; }
+  .k-quiz-page .k-game-list { gap: 16px; }
+  .k-quiz-page .k-game-card { min-height: 124px; padding: 24px 28px; gap: 24px; }
+  .k-quiz-page .k-game-card svg { width: 48px; height: 48px; flex-basis: 48px; }
+  .k-quiz-page .k-game-title { font-size: 26px; }
+  .k-quiz-page .k-game-blurb { font-size: 19px; }
+}
+
+/* a narrow stage (a large UI scale) */
+@container kquiz (max-width: 900px) {
+  /* "Prüfen" gets its own row, so the foot keeps its height when "Neue Wörter"
+     leaves after the first move */
+  .k-quiz-page .k-quiz-card:has(.k-conn-diff) .k-quiz-foot .k-quiz-btn { flex-basis: 100%; }
+  .k-quiz-page .k-quiz-card:has(.k-conn-diff) .k-conn-ghost { flex: 1 1 auto; padding: 0 16px; }
+}
+@container kquiz (max-width: 760px) {
+  .k-game-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .k-quiz-page .k-card { padding: 20px 18px 22px; }
 }
 
 /* ---- channel idea generator (Ideen tab) ---- */
@@ -4190,7 +4686,7 @@ button.k-foot-item {
   line-height: 1;
   transition: background 120ms ease, color 120ms ease;
 }
-.k-trend-term-x:hover { background: rgba(255, 255, 255, 0.06); color: var(--primary-text-color); }
+@media (hover: hover) and (orientation: landscape) { .k-trend-term-x:hover { background: rgba(255, 255, 255, 0.06); color: var(--primary-text-color); } }
 .k-trend-term-x:active { background: rgba(255, 255, 255, 0.12); color: var(--primary-text-color); }
 .k-trend-add {
   display: flex;
@@ -4242,11 +4738,11 @@ button.k-foot-item {
   font-size: 14px;
   transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
 }
-.k-trend-preset:hover {
+@media (hover: hover) and (orientation: landscape) { .k-trend-preset:hover {
   color: var(--primary-color);
   border-color: var(--primary-color);
   background: rgba(var(--rgb-primary-color), 0.08);
-}
+} }
 .k-trend-preset:active { color: var(--primary-text-color); }
 
 /* filter rows under the chart heading */
@@ -4288,12 +4784,15 @@ button.k-foot-item {
   transition: background 120ms ease, color 120ms ease;
 }
 .k-seg-btn:first-child { border-left: none; }
-.k-seg-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--primary-text-color); }
-.k-seg-btn.on,
-.k-seg-btn.on:hover {
+@media (hover: hover) and (orientation: landscape) { .k-seg-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--primary-text-color); } }
+.k-seg-btn.on {
   background: var(--primary-color);
   color: #fff;
 }
+@media (hover: hover) and (orientation: landscape) { .k-seg-btn.on:hover {
+  background: var(--primary-color);
+  color: #fff;
+} }
 
 /* HA ha-select-style dropdown for long filter lists (e.g. channel) */
 .k-trend-select { position: relative; display: inline-flex; }

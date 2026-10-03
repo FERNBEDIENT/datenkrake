@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { KeywordTrendsResult, KeywordTrendSeries, TrendSource } from "@/lib/api";
 import { fmtNum } from "@/lib/fmt";
+import { useChartScrub, useDismissOutside } from "@/components/ChartTap";
 
 // "Google Trends" für die Szene: Anteil der Videos pro Monat, in denen ein Begriff
 // auftaucht — gesprochen im Transkript, im Titel, in der Beschreibung oder in den
@@ -457,7 +458,8 @@ export function KeywordTrends() {
 // Multi-line SVG in the AreaChart/ViewTimeline mold (KioskCharts.tsx): y labels
 // as an HTML column, x labels as positioned spans, flat 1.8px lines, no fills or
 // gradients. Pointer scrub (mouse or touch drag) snaps a dashed crosshair to the
-// nearest month and shows every term's raw value for it.
+// nearest month and shows every term's raw value for it. On touch a tap sets the
+// crosshair and it stays until a tap outside the chart (ChartTap.tsx).
 
 function TrendChart({
   months,
@@ -505,13 +507,15 @@ function TrendChart({
   const rows = [max, max / 2, 0];
 
   // Scrub: snap to the nearest month by horizontal pointer position.
-  const onScrub = (e: React.PointerEvent<HTMLDivElement>) => {
+  const onScrub = (e: { clientX: number }) => {
     const rect = plotRef.current?.getBoundingClientRect();
     if (!rect || rect.width === 0) return;
     const f = (e.clientX - rect.left) / rect.width;
     const i = Math.round(f * (months.length - 1));
     setCursor(Math.max(0, Math.min(months.length - 1, i)));
   };
+  const scrub = useChartScrub(onScrub, () => setCursor(null));
+  useDismissOutside(plotRef, cursor !== null, () => setCursor(null));
 
   // Tooltip anchor: above the highest line value at the cursor month; tip slides
   // to stay inside the plot near the edges.
@@ -541,9 +545,7 @@ function TrendChart({
       <div
         className="k-tl-plot"
         ref={plotRef}
-        onPointerDown={onScrub}
-        onPointerMove={onScrub}
-        onPointerLeave={() => setCursor(null)}
+        {...scrub}
       >
         <svg className="k-chart" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ height: H }}>
           {rows.map((_, i) => {

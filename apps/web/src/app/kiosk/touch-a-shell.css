@@ -1,0 +1,282 @@
+/* ============================================================
+   SHELL AND INPUT ON THE PORTRAIT TOUCHSCREEN
+   Sidebar, top app bar, drawer, dialogs, the fake settings pages, the PIN pad
+   and the two search pages on the upright 55" panel (1440x2560 CSS px, see
+   "QUIZ ON THE PORTRAIT TOUCHSCREEN"). The chrome keeps its Home Assistant
+   proportions: sidebar width and app bar height are unchanged, so the content
+   pane is the same size as before. What changes is what a finger and an eye at
+   arm's length need: every row at least 48px tall, no text under 14px, and a
+   tab row that fits instead of scrolling out of sight.
+   ============================================================ */
+
+/* The two maps take their height from here instead of a constant in the
+   component (KioskCommenterMap / KioskKeywordMap read the canvas' own height). */
+.k-map-wrap canvas { height: var(--map-h, 560px); }
+
+@media (orientation: portrait) and (min-width: 871px) {
+  /* ---- sidebar ---- */
+  .k-nav-item,
+  .k-chan,
+  .k-foot-item { height: 48px; font-size: 15px; }
+  .k-nav-item:active,
+  .k-chan:active,
+  .k-foot-item:active,
+  .k-menu-btn:active { background: rgba(255, 255, 255, 0.06); }
+  /* the wordmark is a link home: as tall as the header it sits in */
+  .k-menu-title { align-self: stretch; display: flex; align-items: center; }
+  .k-side-label { font-size: 14px; }
+  .k-chan-subs { font-size: 14px; }
+  .k-chan-avatar { width: 24px; height: 24px; }
+  .k-foot-badge { font-size: 14px; padding: 1px 8px; }
+  /* collapsed rail: 56px minus its border leaves 55, so 4px margins made the
+     targets 47 wide */
+  .kiosk.collapsed .k-nav-item,
+  .kiosk.collapsed .k-chan,
+  .kiosk.collapsed .k-foot-item { margin-left: 3px; margin-right: 3px; }
+  .kiosk.collapsed button.k-foot-item { width: calc(100% - 6px); }
+  .k-foot-badge-mini { top: -10px; left: 11px; font-size: 14px; line-height: 1.3; padding: 0 5px; border-radius: 10px; }
+
+  /* ---- top app bar ---- */
+  .k-toolbar-back { width: 48px; height: 48px; }
+  .k-toolbar-back:active,
+  .k-tab:active { background: rgba(255, 255, 255, 0.06); }
+  /* centred settings tabs that do not fit start at the first tab, not cut off
+     on both sides */
+  .k-tabs.center { justify-content: safe center; }
+
+  /* The Übersicht and channel bars hold nine tabs and the clock; docked at
+     scale 1 the row was 223px short and the last tabs were cut off with nothing
+     to show for it. Same answer as the quiz bar (ktoolbar): measure the bar and
+     give up the date first, then spacing, then the labels of the inactive
+     tabs. The quiz bar keeps its own rules. */
+  .k-toolbar:has(> .k-tabs):not(:has(> .k-tswitch)) { container: kbar / inline-size; }
+
+  /* ---- notification drawer ---- */
+  .k-drawer { width: 520px; }
+  .k-icon-btn { width: 48px; height: 48px; flex-basis: 48px; }
+  .k-icon-btn svg { width: 24px; height: 24px; }
+  .k-icon-btn:active { background: rgba(255, 255, 255, 0.06); }
+  .k-drawer-count { font-size: 14px; }
+  .k-drawer-sub { font-size: 15px; }
+  .k-drawer-empty { font-size: 16px; }
+  .k-note { gap: 16px; padding: 14px 10px; }
+  .k-note:active { background: rgba(255, 255, 255, 0.05); }
+  .k-note-ico { flex-basis: 44px; width: 44px; height: 44px; }
+  .k-note-ico svg { width: 24px; height: 24px; }
+  .k-note-kind { font-size: 14px; }
+  .k-note-detail { font-size: 16px; }
+  .k-note-thumb img { max-width: 280px; }
+  .k-note-meta { font-size: 14px; }
+
+  /* ---- account dialog and the settings dialogs ---- */
+  .k-dialog { width: 600px; padding: 24px 28px 28px; }
+  .k-dialog-avatar { flex-basis: 52px; width: 52px; height: 52px; font-size: 24px; }
+  .k-dialog-title { font-size: 24px; }
+  .k-dialog-sub { font-size: 15px; }
+  .k-dialog-lead { font-size: 16px; }
+  .k-dialog-row { padding: 12px 0; }
+  .k-dialog-row dt { flex-basis: 130px; font-size: 15px; }
+  .k-dialog-row dd { font-size: 16px; }
+  .k-dialog-foot { font-size: 14px; }
+  .k-ha-dialog { width: 640px; padding: 0; }
+  .k-ha-h { padding: 12px 20px 12px 8px; }
+  .k-ha-h .k-icon-btn { margin-top: 0; }
+  .k-ha-htext { padding-top: 8px; }
+  .k-ha-title { font-size: 22px; }
+  .k-ha-sub { font-size: 15px; }
+  .k-ha-md { font-size: 16px; }
+  .k-ha-uptitle { font-size: 18px; }
+  .k-ha-row { font-size: 16px; margin: 6px 0; }
+  .k-ha-link { display: inline-flex; align-items: center; min-height: 48px; font-size: 16px; }
+  .k-ha-footer { gap: 12px; padding: 12px 20px 20px; }
+  .k-ha-btn { height: 52px; padding: 0 24px; border-radius: 26px; font-size: 16px; }
+  .k-ha-btn svg { width: 22px; height: 22px; }
+  .k-ha-btn.plain:active { background: rgba(255, 255, 255, 0.06); }
+  .k-ha-btn.filled:not(:disabled):active { filter: brightness(1.08); }
+  .k-ha-btn.k-sm { height: 48px; padding: 0 18px; font-size: 15px; }
+
+  /* ---- settings dashboard and sub-pages ---- */
+  .k-set-page { max-width: 760px; padding: 20px 16px 96px; }
+  .k-set-card-h { min-height: 48px; padding: 14px 20px 6px; font-size: 18px; }
+  .k-set-card-h svg { width: 24px; height: 24px; }
+  .k-set-row { min-height: 68px; padding: 12px 20px; }
+  .k-set-row:active { background: rgba(255, 255, 255, 0.04); }
+  .k-set-ico { flex-basis: 44px; width: 44px; height: 44px; }
+  .k-set-title { font-size: 17px; line-height: 1.45; }
+  .k-set-sub { font-size: 14px; line-height: 1.45; }
+  .k-set-tip { font-size: 16px; }
+  .k-sub-section-h { font-size: 14px; }
+  .k-about-name { font-size: 24px; }
+  .k-about-versions { max-width: 440px; }
+  .k-about-versions li { padding: 6px 0; font-size: 16px; }
+  .k-about-ohf { font-size: 15px; }
+
+  /* switches are drawn larger; the whole row is the target */
+  .k-switch { width: 48px; height: 26px; border-radius: 13px; }
+  .k-switch::after { width: 22px; height: 22px; }
+  .k-switch.on::after { left: 24px; }
+
+  .k-int-search { height: 72px; }
+  .k-int-search-field { height: 52px; padding: 0 18px; border-radius: 26px; }
+  .k-int-search-field svg { width: 24px; height: 24px; }
+  .k-int-search-field input { align-self: stretch; font-size: 17px; }
+  .k-int-name { font-size: 17px; }
+  .k-int-actions { min-height: 52px; }
+  .k-int-count { font-size: 15px; }
+  .k-int-disc-name { font-size: 17px; }
+  .k-int-disc-flow { font-size: 14px; }
+  .k-int-disc-actions { gap: 12px; }
+  .k-wrow { min-height: 68px; padding: 10px 20px; }
+  .k-wrow-ico { flex-basis: 44px; width: 44px; height: 44px; }
+  .k-wrow-title { font-size: 17px; }
+  .k-wrow-sub { font-size: 14px; }
+  .k-pill { padding: 4px 12px; border-radius: 14px; font-size: 14px; }
+  .k-dt-head { height: 52px; }
+  .k-dt-h { font-size: 14px; }
+  .k-dt-row { min-height: 64px; }
+  .k-dt-main { font-size: 16px; }
+  .k-dt-text { font-size: 15px; }
+  .k-log { padding: 9px 16px; font-size: 14px; }
+  .k-log-lvl { flex-basis: 52px; }
+  .k-empty-sub { font-size: 15px; max-width: 420px; }
+  .k-empty-title { font-size: 18px; }
+  .k-area-name { font-size: 17px; }
+  .k-area-sub { font-size: 14px; }
+  .k-fab { height: 56px; padding: 0 24px; border-radius: 28px; font-size: 16px; }
+  .k-fab svg { width: 24px; height: 24px; }
+  .k-kv-row { padding: 12px 0; font-size: 16px; }
+  .k-kv-actions { gap: 12px; }
+  .k-dev-tab { min-height: 48px; padding: 0 18px; font-size: 16px; }
+  .k-dev-table { font-size: 15px; }
+  .k-dev-table th, .k-dev-table td { padding: 14px 16px; }
+  /* the admin table header style (11px caps) reaches in here */
+  .kiosk .k-dev-table th { font-size: 14px; }
+  .k-dev-empty { font-size: 16px; }
+  .k-boot-text { font-size: 16px; }
+  .k-boot-ohf-1 { font-size: 14px; }
+  .k-boot-ohf-2 { font-size: 16px; }
+
+  /* Anzeige: stepper and presets */
+  .k-scale-step { width: 64px; height: 64px; }
+  .k-scale-step:not(:disabled):active,
+  .k-scale-preset:active { background: rgba(var(--rgb-primary-color), 0.2); }
+  .k-scale-preset { min-height: 56px; font-size: 17px; }
+
+  /* Anzeige PIN gate: the only thing on its page, so it sits where the hands
+     are (a little above the middle, like the games) instead of at the top edge,
+     1.8 m up. Keys the size of a fingertip. */
+  .k-set-page:has(> .k-pin) {
+    min-height: 100%;
+    justify-content: center;
+    padding-bottom: calc(16px + 6vh / var(--kiosk-scale, 1));
+  }
+  .k-pin { padding: 36px 16px 40px; }
+  .k-pin .k-set-ico { flex-basis: 64px; width: 64px; height: 64px; }
+  .k-pin .k-set-ico svg { width: 34px; height: 34px; }
+  .k-pin-title { margin: 20px 0 6px; font-size: 24px; }
+  .k-pin-msg { font-size: 17px; }
+  .k-pin-dots { gap: 18px; margin: 28px 0 32px; }
+  .k-pin-dot { width: 18px; height: 18px; }
+  .k-pin-pad { grid-template-columns: repeat(3, 96px); gap: 18px; }
+  .k-pin-key { width: 96px; height: 96px; font-size: 34px; }
+  .k-pin-key svg { width: 32px; height: 32px; }
+
+  /* ============================================================
+     FIND PAGES (Finde dich selbst, Finde ein Wort)
+     Both are a search field over a map. On a 16:9 wall the field sat on top
+     and the map below; upright, that put the field in the top 8% of a 1.2 m
+     tall screen and left the lower 60% empty. Here the map comes first and
+     takes the upper part of the screen, where eyes rest; its controls and the
+     search field follow in the middle band, where hands reach; results grow
+     downwards from there. The map height is a share of the screen, not of the
+     pane, so nothing moves when the on-screen keyboard takes the bottom of the
+     kiosk: the field stays where it was tapped, above the keys.
+     ============================================================ */
+  .k-find-page {
+    /* 38% of the screen at scale 1, a little less on a scaled-up kiosk, whose
+       chrome above the map is taller: the field has to stay above the keyboard
+       (the lower 28% of the screen). vh grows with the kiosk zoom, hence the
+       division (see .kiosk). */
+    --find-map-h: max(480px, calc((47vh - 9vh * var(--kiosk-scale, 1)) / var(--kiosk-scale, 1)));
+  }
+  .k-find-page > .k-hero { order: 1; }
+  .k-find-page > .k-find-map,
+  .k-find-page > .k-empty { order: 2; }
+  .k-find-page > .k-search { order: 3; }
+  .k-find-page > .k-find-result { order: 4; }
+  .k-find-page > .k-card:not(.k-find-map) { order: 5; }
+  /* while the map loads, its place is held open so the field does not jump
+     down under the finger when it arrives (the card around the canvas adds
+     273px: heading, note, controls, hint, padding) */
+  .k-find-page > .k-empty {
+    justify-content: center;
+    margin: 0;
+    min-height: calc(var(--find-map-h) + 273px);
+    border: 1px solid var(--divider-color);
+    border-radius: var(--ha-card-border-radius);
+    font-size: 18px;
+  }
+
+  .k-find-page .k-map { display: flex; flex-direction: column; }
+  .k-find-page .k-map-wrap canvas { height: var(--find-map-h); }
+  /* zoom buttons under the map, next to the search field */
+  .k-find-page .k-map-controls { order: 2; gap: 12px; margin: 16px 0 0; }
+  .k-find-page .k-map-controls button {
+    min-width: 72px;
+    min-height: 64px;
+    padding: 0 24px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+  .k-find-page .k-map-controls button:active { border-color: var(--primary-color); color: var(--primary-color); }
+  .k-find-page .k-map-controls button.accent:active { color: #fff; filter: brightness(1.12); }
+  /* the hint has its own line, so the row of buttons has room for "Zu mir
+     springen" when a search adds it and nothing below moves */
+  .k-find-page .k-map-hint { order: 9; flex: 1 0 100%; margin: 0; font-size: 15px; line-height: 1.4; }
+
+  .k-find-page .k-search { gap: 16px; }
+  .k-find-page .k-search input[type="search"] {
+    min-height: 76px;
+    padding: 0 24px;
+    border-radius: 10px;
+    font-size: 24px;
+  }
+  .k-find-page .k-search button { min-width: 200px; border-radius: 10px; font-size: 20px; }
+  .k-find-page .k-find-summary .hit { font-size: 22px; }
+  .k-find-page .k-find-summary .hit.dim { font-size: 18px; }
+  .k-find-page .k-empty.big { font-size: 18px; }
+  .k-find-page .k-person { padding: 14px 4px; }
+  .k-find-page .k-person-name { font-size: 20px; }
+  .k-find-page .k-person-meta { font-size: 16px; }
+}
+
+/* ---- tab rows that fit (portrait only: kbar exists only there) ----
+   Widths are the bar's content box (its width minus 32px of padding): 1152
+   docked and 1352 collapsed at scale 1, 864 / 1064 at 125 %, 672 / 872 at 150 %.
+   Seven tabs or more (Übersicht, channel): the labelled row is 1082px wide, the
+   clock 277px with the date (more in a long month) and 85px without. */
+@container kbar (max-width: 1419px) {
+  .k-toolbar:has(> .k-tabs > .k-tab:nth-child(7)) :is(.k-clock-date, .k-clock-sep) { display: none; }
+  .k-tabs:has(> .k-tab:nth-child(7)) .k-tab { padding: 0 12px; gap: 6px; }
+}
+@container kbar (max-width: 1091px) {
+  .k-tabs:has(> .k-tab:nth-child(7)) .k-tab { padding: 0 8px; }
+}
+/* below that only the active tab keeps its label, as on the quiz bar */
+@container kbar (max-width: 1029px) {
+  .k-tabs:has(> .k-tab:nth-child(7)) .k-tab { padding: 0 14px; gap: 8px; }
+  .k-tabs:has(> .k-tab:nth-child(7)) .k-tab:not(.active) .k-tab-label { display: none; }
+}
+/* the narrowest bar (docked at 150 %): icons at the 48px minimum */
+@container kbar (max-width: 719px) {
+  .k-tabs:has(> .k-tab:nth-child(7)) .k-tab { padding: 0 12px; }
+}
+/* up to six tabs (video, settings sub-pages): these fit at scale 1 and only
+   need the date and some spacing back on a scaled-up bar */
+@container kbar (max-width: 919px) {
+  .k-clock-date, .k-clock-sep { display: none; }
+  .k-tabs:not(:has(> .k-tab:nth-child(7))) .k-tab { padding: 0 12px; gap: 6px; }
+}
+@container kbar (max-width: 719px) {
+  .k-tabs:not(:has(> .k-tab:nth-child(7))) .k-tab { padding: 0 8px; }
+}

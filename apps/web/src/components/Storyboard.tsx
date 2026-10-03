@@ -52,13 +52,7 @@ export function Storyboard({ data, videoId }: { data: Ok; videoId: string }) {
         Jedes Vorschaubild aus dem YouTube-Player, im {everyS}-Sekunden-Takt — der ganze Film als Kontaktabzug.
         {" "}{totalFrames} Bilder.
       </p>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(116px, 1fr))",
-          gap: 3,
-        }}
-      >
+      <div className="k-sb-grid">
         {frames.map((f) => (
           <a
             key={f.i}
@@ -66,34 +60,15 @@ export function Storyboard({ data, videoId }: { data: Ok; videoId: string }) {
             target="_blank"
             rel="noreferrer"
             title={mmss(f.t)}
+            className="k-sb-frame"
             style={{
-              position: "relative",
               aspectRatio: `${frameWidth} / ${frameHeight}`,
               backgroundImage: `url(${f.url})`,
               backgroundSize: `${f.sizeX}% ${f.sizeY}%`,
               backgroundPosition: `${f.posX}% ${f.posY}%`,
-              backgroundRepeat: "no-repeat",
-              borderRadius: 3,
-              overflow: "hidden",
-              display: "block",
             }}
           >
-            <span
-              style={{
-                position: "absolute",
-                left: 3,
-                bottom: 3,
-                padding: "0 4px",
-                fontSize: 10,
-                lineHeight: "15px",
-                fontFamily: 'ui-monospace, "JetBrains Mono", Consolas, monospace',
-                color: "#fff",
-                background: "rgba(0,0,0,0.6)",
-                borderRadius: 2,
-              }}
-            >
-              {mmss(f.t)}
-            </span>
+            <span className="k-sb-time">{mmss(f.t)}</span>
           </a>
         ))}
       </div>

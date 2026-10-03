@@ -32,11 +32,13 @@ function extreme(buckets: UploadSuccessBucket[], dir: "max" | "min"): UploadSucc
 
 // Diverging cell colour: above the channel median tilts green, below tilts red,
 // intensity scales with the distance from 50.
+// Colour and strength go out as custom properties: the wall layout fades the whole
+// cell (figure included), the portrait touchscreen fades only the tint behind it.
 function cellStyle(score: number, n: number): React.CSSProperties {
-  if (n < MIN_CELL) return { background: "var(--bg-soft, rgba(255,255,255,0.02))" };
+  if (n < MIN_CELL) return { "--tint": "var(--bg-soft, rgba(255,255,255,0.02))", "--o": 1 } as React.CSSProperties;
   const dist = Math.min(1, Math.abs(score - 50) / 35);
   const color = score >= 50 ? "var(--good)" : "var(--bad)";
-  return { background: color, opacity: dist * 0.85 + 0.12 };
+  return { "--tint": color, "--o": dist * 0.85 + 0.12 } as React.CSSProperties;
 }
 
 export function UploadSuccess({ data }: { data: UploadSuccessData }) {
@@ -100,14 +102,15 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
         )}
       </StatGrid>
 
-      <div className="k-success-grid" style={{ marginTop: 18 }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
+      {/* sizes live in CSS (.k-success-*), so the portrait touchscreen can enlarge them */}
+      <div className="k-success-grid">
+        <table>
           <thead>
             <tr>
-              <th style={{ width: 38 }} />
+              <th className="k-success-corner" />
               {BLOCKS.map((b, i) => (
-                <th key={b} style={{ padding: "4px 2px", fontSize: 11, fontWeight: 500, color: "var(--fg-dim)" }}>
-                  {b}<br /><span style={{ fontSize: 9 }}>{BLOCK_HOURS[i]}</span>
+                <th key={b} className="k-success-col">
+                  {b}<br /><span className="k-success-hours">{BLOCK_HOURS[i]}</span>
                 </th>
               ))}
             </tr>
@@ -117,28 +120,23 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
               const dow = di + 1;
               return (
                 <tr key={d}>
-                  <td style={{ fontSize: 11, color: "var(--fg-dim)", textAlign: "right", paddingRight: 6 }}>{d}</td>
+                  <td className="k-success-dow">{d}</td>
                   {BLOCKS.map((_, b) => {
                     const c = cell.get(dow * 4 + b);
                     const n = c?.n ?? 0;
                     const score = c?.score ?? 0;
                     return (
-                      <td key={b} style={{ padding: 2 }}>
+                      <td key={b} className="k-success-cell">
                         <div
-                          style={{
-                            ...cellStyle(score, n),
-                            height: 30,
-                            borderRadius: 3,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontSize: 12,
-                            fontVariantNumeric: "tabular-nums",
-                            color: "var(--fg)",
-                          }}
+                          className="k-success-box"
+                          style={cellStyle(score, n)}
                           title={n >= MIN_CELL ? `${DOW_FULL[di]} ${BLOCKS[b]}: Perzentil ${Math.round(score)} (${n} Videos)` : `${DOW_FULL[di]} ${BLOCKS[b]}: zu wenige Videos`}
                         >
-                          {n >= MIN_CELL ? Math.round(score) : ""}
+                          <span className="k-success-val">
+                            {n >= MIN_CELL ? Math.round(score) : ""}
+                            {/* what the hover title says, for a screen without hover */}
+                            {n >= MIN_CELL && <span className="k-tap-only"> · {n} Videos</span>}
+                          </span>
                         </div>
                       </td>
                     );

@@ -256,7 +256,7 @@ function DataTable({ cols, rows }: { cols: DTCol[]; rows: DTRow[] }) {
 // =====================  individual sections  ===============================
 
 function AboutSection({ channels }: Ctx) {
-  const tracked = channels.reduce((n, c) => n + (c.tracked_videos ?? 0), 0);
+  const tracked = channels.reduce((n, c) => n + Number(c.tracked_videos ?? 0), 0);
   const versions: Array<[string, string]> = [
     ["Installationstyp", "Container (datenkrake)"],
     ["Core", "2026.6.1"],
@@ -1115,7 +1115,7 @@ function CloudSection() {
 }
 
 function DeveloperSection({ channels, tab }: Ctx) {
-  const tracked = channels.reduce((n, c) => n + (c.tracked_videos ?? 0), 0);
+  const tracked = channels.reduce((n, c) => n + Number(c.tracked_videos ?? 0), 0);
   const subs = channels.reduce((n, c) => n + Number(c.subscribers ?? 0), 0);
   const states: Array<[string, string, string]> = [
     ["sensor.datenkrake_kanaele", String(channels.length), "friendly_name: Verfolgte Kanäle"],

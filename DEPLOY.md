@@ -95,7 +95,7 @@ nginx only caches `200`/`302`.
 
 `scripts/local-dev.sh` runs the app **on your machine against prod data**, supervised. One persistent process that:
 
-- Opens an SSH tunnel: prod Postgres → `localhost:15432`, prod Redis → `localhost:16379` (fetches the prod DB password over SSH; never written to disk).
+- Opens an SSH tunnel to the prod server (colo VM 102, `ubuntu@62.176.249.205`, key `~/.ssh/id_colo_ed25519`): prod Postgres → `localhost:15432`, prod Redis → `localhost:16379`. It looks up the two container addresses and fetches the prod DB password over SSH; nothing is written to disk.
 - Starts the **API** (`tsx watch`, port 3011) wired to those tunnels, with `THUMBS_URL=https://kiosk.datenkrake.gastspiel.rath.li` so `/thumbs` proxy to prod images (the local `THUMB_DIR` is empty).
 - Starts the **web** (`tsx`/`next dev`, port 3010), clearing a stale `apps/web/.next` first.
 - **Supervises** all three on a 15 s loop: if the tunnel drops, the api loses its DB, or a process dies, it restarts just that piece. Web is only restarted on actual death (never mid-compile — that's what corrupts `.next` and 404s the CSS).
@@ -103,6 +103,32 @@ nginx only caches `200`/`302`.
 Open **http://localhost:3010/kiosk**. Heavy queries (`comment-stats`) run on your machine, not the prod box. **Ctrl-C** tears the whole stack down.
 
 If it dies (laptop sleep, etc.), just re-run `npm run local-dev`.
+
+### Testing on a kiosk NUC
+
+The web dev server listens on all interfaces, so a NUC on the same network can load `http://<dev machine>:3010/kiosk`, hot reload included. The first render of a page takes a minute or two (compile + queries through the tunnel); after that it is fast.
+
+On the NUC, over SSH as the kiosk user, stop the service and run the shell by hand against the dev server:
+
+```bash
+systemctl --user stop datenkrake-kiosk
+KIOSK_URL=http://<dev machine>:3010/kiosk KIOSK_AUTH=0 KIOSK_ALLOW_ANY_HOST=1 \
+  KIOSK_FORCE_WAYLAND=1 datenkrake-kiosk
+# Ctrl-C when done, then back to prod:
+systemctl --user start datenkrake-kiosk
+```
+
+- `KIOSK_AUTH=0`: the dev server has no login. With auth on, the shell would also send the Keycloak token to the dev host over plain HTTP.
+- `KIOSK_ALLOW_ANY_HOST=1`: the shell otherwise blocks navigation to hosts outside `allowedHosts`.
+- Nothing is persisted: a reboot or a service start is back on the real URL.
+
+NUC not on the same network? Put the dev server behind ngrok and use that URL as `KIOSK_URL`:
+
+```bash
+ngrok http 3010 --traffic-policy-file infra/ngrok-kiosk-dev.yml
+```
+
+The policy lets only `/kiosk`, `/_next/` and `/thumbs/` through (the admin pages and the `/api` proxy answer 404). There is no login in front of it: anyone with the link sees the kiosk. The free URL changes on every start.
 
 > Local data source is **prod** (via tunnel). The alternative — a local Postgres/Redis (`npm run dev:db`, `infra/compose.dev.yml` on ports 5433/6380, env defaults in `packages/shared/src/env.ts`) — starts empty; only useful if you seed it.
 

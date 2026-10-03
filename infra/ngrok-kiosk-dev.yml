@@ -1,0 +1,14 @@
+# ngrok traffic policy for exposing the local dev stack (scripts/local-dev.sh):
+#   ngrok http 3010 --traffic-policy-file infra/ngrok-kiosk-dev.yml
+#
+# Only what the prod kiosk host serves gets through: the kiosk pages (and their
+# /kiosk/data route handlers), Next's assets + hot-reload socket, and thumbnails.
+# Everything else answers 404 — the dev server also carries the admin pages and
+# the /api proxy, which write to the real database and have no login here.
+on_http_request:
+  - expressions:
+      - "!(req.url.path.startsWith('/kiosk') || req.url.path.startsWith('/_next/') || req.url.path.startsWith('/thumbs/'))"
+    actions:
+      - type: deny
+        config:
+          status_code: 404

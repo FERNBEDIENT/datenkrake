@@ -707,7 +707,10 @@ export default async function KioskRezeptPage() {
               <div className="k-sub-h">Produkte, die die Szene bewegen</div>
               <div className="k-chips">
                 {llm.products.slice(0, 24).map((p, i) => (
-                  <span key={i} className="k-chip" title={`${p.videos}× Video`}>{p.name}</span>
+                  <span key={i} className="k-chip" title={`${p.videos}× Video`}>
+                    {p.name}
+                    <span className="k-chip-count k-tap-only">{p.videos}</span>
+                  </span>
                 ))}
               </div>
             </>

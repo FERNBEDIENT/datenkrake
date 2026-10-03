@@ -1,0 +1,414 @@
+/* Portrait touchscreen, work package c-channel. Folded into globals.css when done. */
+
+/* ---- community posts (ChannelPosts.tsx): a feed of plain cards ---- */
+.k-posts { display: grid; gap: 14px; max-width: 760px; }
+.k-card-note.k-post-meta { margin: 0 0 10px; }
+.k-post-text { white-space: pre-wrap; margin: 0 0 12px; line-height: 1.6; }
+.k-post-imgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px; }
+.k-post-imgs.single { grid-template-columns: 1fr; }
+.k-post-imgs img { width: 100%; max-height: 240px; object-fit: contain; border-radius: 6px; background: #000; }
+.k-post-imgs.single img { max-height: 460px; }
+.k-poll { display: grid; gap: 6px; }
+.k-poll-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--divider-color);
+  border-radius: 6px;
+}
+.k-poll-choice img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 4px; object-fit: cover; }
+.k-card-note.k-poll-total { margin: 2px 0 0; }
+.k-post-video {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--divider-color);
+  border-radius: 6px;
+}
+.k-post-video img { flex: 0 0 auto; width: 168px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.k-post-video span { font-weight: 500; }
+
+/* ---- music in this video (Music.tsx): cover, song, artist, album ---- */
+.k-music { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.k-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--divider-color);
+  border-radius: 6px;
+}
+.k-track-cover { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 4px; object-fit: cover; background: var(--divider-color); }
+.k-track-text { min-width: 0; }
+.k-track-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k-track-artist { margin-top: 2px; font-size: 13px; color: var(--secondary-text-color); }
+.k-track-album { margin-top: 1px; font-size: 12px; color: var(--secondary-text-color); }
+
+/* ---- storyboard contact sheet (Storyboard.tsx): the frame is cut out of the
+   sprite sheet inline, everything else is here ---- */
+.k-sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 3px; }
+.k-sb-frame { position: relative; display: block; background-repeat: no-repeat; border-radius: 3px; overflow: hidden; }
+.k-sb-time {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+/* a comment that is a link to its video (superfan detail) */
+.k-comment-link { display: block; }
+
+/* ============================================================
+   CHANNEL AND VIDEO PAGES ON THE PORTRAIT TOUCHSCREEN
+   Channel (nine tabs), superfan roster, superfan detail and video (five tabs).
+   The shared primitives (cards, tiles, lists, comment feed, video cards) are
+   sized in the "content pages" block above; this block is what only these four
+   pages render, plus where they place themselves in the pane.
+
+   The pages carry `data-kpage` and `data-tab` on `.k-page`. No container on the
+   page (it would capture the fixed chart readouts inside it); containers sit
+   on the inner blocks that need one.
+   ============================================================ */
+@media (orientation: portrait) and (min-width: 871px) {
+  /* A page shorter than the pane sat in its top third, 1.5 m and more above the
+     floor, with the back link at the very top edge. Like the games it is now
+     centred a little above the middle; `safe` keeps a longer page starting at
+     the top and scrolling. vh is multiplied by the UI scale, hence the division. */
+  .k-page[data-kpage] {
+    min-height: 100%;
+    justify-content: safe center;
+    padding-bottom: calc(96px + 6vh / var(--kiosk-scale, 1));
+  }
+  /* Ideen: the results arrive under the button after a tap and make the page
+     longer than the pane. Centring would throw the button from the middle to
+     the top edge at that moment, so this tab hangs from a fixed offset instead:
+     the button stays where the finger is and the ideas run down from it. */
+  .k-page[data-kpage="channel"][data-tab="ideen"] {
+    justify-content: flex-start;
+    padding-top: calc(27vh / var(--kiosk-scale, 1));
+  }
+
+  /* ---- page head ---- */
+  /* back link: a button, not a line of text stretched across the page */
+  .k-page[data-kpage] .k-back {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 48px;
+    margin-bottom: 6px;
+    padding: 0 18px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .k-page[data-kpage] .k-back:active { border-color: var(--primary-color); }
+  /* "↗ auf YouTube" / "↗ Kanal" inside the meta line: the text stays where it
+     is, the box around it is 48 px high */
+  .k-page[data-kpage] .k-hero p a {
+    display: inline-block;
+    margin: -11px -8px;
+    padding: 11px 8px;
+    color: var(--primary-color);
+  }
+  .k-page[data-kpage="channel"] .k-chan-head { gap: 20px; }
+  .k-page[data-kpage="channel"] .k-chan-head-avatar { width: 88px; height: 88px; }
+
+  /* ---- video page: thumbnail and figures ---- */
+  /* The figures were two fixed rows that scrolled sideways once they ran out of
+     room. Here they wrap, beside the thumbnail while the head has 500 px left
+     for them and under it otherwise (a large UI scale); alone on its line the
+     thumbnail is centred by its auto margins. It is not blown up past its
+     480 px source. The basis is set inline on the wrapper, hence !important. */
+  .k-page[data-kpage="video"] .k-vid-head { gap: 20px; }
+  .k-page[data-kpage="video"] .k-vid-hero-img {
+    flex: 0 0 auto;
+    width: clamp(320px, 42%, 480px);
+    margin-inline: auto;
+    border-radius: 12px;
+  }
+  .k-page[data-kpage="video"] .k-vid-head > div { flex: 1 1 500px !important; }
+  .k-page[data-kpage="video"] .k-vid-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    align-content: center;
+    gap: 22px 12px;
+    padding: 20px 16px;
+    overflow: visible;
+  }
+  .k-page[data-kpage="video"] .k-vid-tiles .k-tile .v { font-size: 30px; }
+  /* a sponsor's name instead of a figure: two lines rather than an ellipsis */
+  .k-page[data-kpage="video"] .k-tile .v.k-tile-text {
+    font-size: 20px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  /* ---- video page: analysis blocks ---- */
+  .k-page[data-kpage="video"] .k-lead { font-size: 19px; line-height: 1.55; }
+  .k-page[data-kpage] .k-facts { gap: 16px 36px; margin-top: 20px; padding-top: 18px; }
+  .k-page[data-kpage] .k-fact { gap: 4px; }
+  .k-page[data-kpage] .k-fact-l { font-size: 14px; letter-spacing: 0.04em; }
+  .k-page[data-kpage] .k-fact-v { font-size: 17px; }
+
+  .k-page[data-kpage="video"] .k-rankrow { gap: 16px; padding: 14px 0; }
+  .k-page[data-kpage="video"] .k-rankrow:first-child { padding-top: 0; }
+  .k-page[data-kpage="video"] .k-ranknum { font-size: 16px; min-width: 24px; }
+  .k-page[data-kpage="video"] .k-ranktext { font-size: 16px; }
+  .k-page[data-kpage="video"] .k-quotes { gap: 14px; }
+  .k-page[data-kpage="video"] .k-quote { font-size: 16px; padding-left: 18px; border-left-width: 3px; }
+  .k-page[data-kpage="video"] .k-pclist { gap: 12px; }
+  .k-page[data-kpage="video"] .k-pc { font-size: 16px; padding-left: 16px; border-left-width: 3px; }
+
+  .k-page[data-kpage="video"] .k-prodgrid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .k-page[data-kpage="video"] .k-prod { padding: 16px; gap: 10px; }
+  .k-page[data-kpage="video"] .k-prod-name { font-size: 17px; }
+  .k-page[data-kpage="video"] .k-prod-tags { gap: 8px; }
+  .k-page[data-kpage="video"] .k-prod-tag { font-size: 14px; padding: 2px 9px; }
+  .k-page[data-kpage="video"] .k-prod-ctx { font-size: 15px; }
+
+  .k-page[data-kpage="video"] .k-diff { gap: 14px; }
+  .k-page[data-kpage="video"] .k-diff-side { padding: 16px 18px; font-size: 16px; }
+  .k-page[data-kpage="video"] .k-diff-tag { font-size: 14px; letter-spacing: 0.04em; margin-bottom: 8px; }
+
+  /* A/B variants (Verlauf): four across in the docked pane, three at UI scale 1.25 */
+  .k-page[data-kpage="video"] .k-variants { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px 20px; }
+  .k-page[data-kpage="video"] .k-variant-title { font-size: 16px; margin: 12px 0 10px; }
+  .k-page[data-kpage="video"] .k-variant .k-bar-track { height: 10px; border-radius: 5px; }
+  .k-page[data-kpage="video"] .k-variant-meta { font-size: 14px; margin-top: 10px; }
+
+  /* label, bar, share (Anrede-Profil, CTAs, "Was das Publikum will"): the bar
+     has an inline 160 px basis (hence !important), give it the room the row has */
+  .k-page[data-kpage="video"] .k-titlerow > .k-bar-track {
+    flex: 0 1 38% !important;
+    max-width: none !important;
+    height: 10px;
+    align-self: center;
+    border-radius: 5px;
+  }
+  .k-page[data-kpage="video"] .k-titlerow > .k-bar-track + .k-titlerow-m { flex: 0 0 56px; text-align: right; }
+
+  /* storyboard: larger frames, a timestamp that can be read; each frame opens
+     the video at that second */
+  .k-page[data-kpage="video"] .k-sb-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+  .k-page[data-kpage="video"] .k-sb-frame { border-radius: 4px; }
+  .k-page[data-kpage="video"] .k-sb-frame:active { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+  .k-page[data-kpage="video"] .k-sb-time { left: 4px; bottom: 4px; padding: 0 6px; font-size: 14px; line-height: 20px; }
+
+  /* music: rows tall enough to tap, artist and album readable */
+  .k-page[data-kpage="video"] .k-music { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .k-page[data-kpage="video"] .k-track { gap: 14px; padding: 12px; border-radius: 10px; font-size: 16px; }
+  .k-page[data-kpage="video"] a.k-track:active { border-color: var(--primary-color); }
+  .k-page[data-kpage="video"] .k-track-cover { width: 64px; height: 64px; border-radius: 6px; }
+  .k-page[data-kpage="video"] .k-track-artist { font-size: 15px; }
+  .k-page[data-kpage="video"] .k-track-album { font-size: 14px; }
+
+  /* ---- channel page ---- */
+  /* Alle Videos / Shorts: five across instead of four in the docked pane (six
+     collapsed, four at UI scale 1.25). 630 cards are 126 rows instead of 158. */
+  .k-page[data-kpage="channel"]:is([data-tab="videos"], [data-tab="shorts"]) .k-vid-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px 14px;
+  }
+  .k-page[data-kpage="channel"]:is([data-tab="videos"], [data-tab="shorts"]) .k-vid-title { font-size: 15px; }
+
+  /* sponsor badge on a video card: the name slid in on hover. Here it is part
+     of the badge, on one line, cut off where the thumbnail ends. */
+  .k-page[data-kpage="channel"] .k-vid-badges { left: 8px; top: 8px; right: 8px; gap: 6px; justify-content: flex-end; }
+  .k-page[data-kpage="channel"] .k-vid-badge { flex: 0 0 auto; width: 30px; height: 30px; }
+  .k-page[data-kpage="channel"] .k-vid-badge svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .k-page[data-kpage="channel"] .k-vid-badge-sponsor { flex: 0 1 auto; width: auto; min-width: 30px; padding: 0 8px 0 6px; gap: 5px; }
+  .k-page[data-kpage="channel"] .k-vid-badge-label {
+    position: static;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    font-size: 14px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* community posts: one column like the games' stage, centred in the pane */
+  .k-page[data-kpage="channel"] .k-posts { width: 100%; max-width: 880px; margin-inline: auto; gap: 20px; }
+  .k-page[data-kpage="channel"] .k-card-note.k-post-meta { margin-bottom: 12px; font-size: 15px; }
+  .k-page[data-kpage="channel"] .k-post-text { font-size: 17px; margin-bottom: 16px; }
+  .k-page[data-kpage="channel"] .k-post-imgs { gap: 8px; }
+  .k-page[data-kpage="channel"] .k-post-imgs img { max-height: 280px; border-radius: 8px; }
+  .k-page[data-kpage="channel"] .k-post-imgs.single img { max-height: 480px; }
+  .k-page[data-kpage="channel"] .k-poll { gap: 8px; }
+  .k-page[data-kpage="channel"] .k-poll-choice { gap: 14px; min-height: 56px; padding: 8px 16px; border-radius: 8px; font-size: 16px; }
+  .k-page[data-kpage="channel"] .k-poll-choice img { width: 48px; height: 48px; }
+  .k-page[data-kpage="channel"] .k-post-video { gap: 16px; padding: 10px; border-radius: 10px; font-size: 16px; }
+  .k-page[data-kpage="channel"] .k-post-video:active { border-color: var(--primary-color); }
+  .k-page[data-kpage="channel"] .k-post-video img { width: 220px; border-radius: 6px; }
+
+  /* Inhalt: the Shorts switch sits in the chapter line, which is small caps;
+     the switch itself is sized with the other segmented switches */
+  .k-page[data-kpage="channel"] .k-section-h .k-seg { flex: 0 0 auto; }
+  .k-page[data-kpage="channel"] .k-section-h .k-seg-btn { font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+  /* Ideen */
+  .k-page[data-kpage="channel"] .k-idea-launch { gap: 20px; }
+  /* as wide as its longest label, so it keeps its size from idle to done */
+  .k-page[data-kpage="channel"] .k-idea-btn { min-height: 68px; min-width: 280px; padding: 0 32px; border-radius: 10px; font-size: 20px; }
+  .k-page[data-kpage="channel"] .k-idea-error { font-size: 16px; }
+  .k-page[data-kpage="channel"] .k-idea-profile { font-size: 17px; }
+  .k-page[data-kpage="channel"] .k-idea-list { gap: 14px; }
+  .k-page[data-kpage="channel"] .k-idea-card { padding: 18px 20px; }
+  .k-page[data-kpage="channel"] .k-idea-card-h { gap: 14px; }
+  .k-page[data-kpage="channel"] .k-idea-num { width: 34px; height: 34px; font-size: 16px; }
+  .k-page[data-kpage="channel"] .k-idea-title { font-size: 20px; }
+  .k-page[data-kpage="channel"] .k-idea-format { font-size: 14px; padding: 3px 12px; border-radius: 14px; }
+  .k-page[data-kpage="channel"] .k-idea-hook { font-size: 16px; margin: 10px 0 12px; }
+  .k-page[data-kpage="channel"] .k-idea-tags .k-chip { font-size: 15px; }
+  .k-page[data-kpage="channel"] .k-idea-basedon { font-size: 14px; padding: 5px 12px; border-radius: 14px; }
+  .k-page[data-kpage="channel"] .k-idea-sponsorrow { margin-top: 12px; }
+  .k-page[data-kpage="channel"] .k-idea-sponsorrow-l { font-size: 15px; }
+  .k-page[data-kpage="channel"] .k-idea-sponsorgrid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .k-page[data-kpage="channel"] .k-idea-sponsor { padding: 16px 18px; border-left-width: 4px; }
+  .k-page[data-kpage="channel"] .k-idea-sponsor-name { font-size: 17px; }
+  .k-page[data-kpage="channel"] .k-idea-sponsor-fit,
+  .k-page[data-kpage="channel"] .k-idea-sponsor-meta { font-size: 14px; }
+  .k-page[data-kpage="channel"] .k-idea-sponsor-why { font-size: 15px; margin-top: 10px; }
+
+  /* Maps: the dashboard's map components, embedded as they are. Their controls
+     and captions were sized for a mouse on a desk. */
+  .k-page[data-tab="maps"] .net-controls { gap: 12px 16px; margin-bottom: 12px; font-size: 15px; }
+  .k-page[data-tab="maps"] .net-controls label { display: inline-flex; align-items: center; gap: 8px; }
+  .k-page[data-tab="maps"] .net-controls select {
+    min-height: 48px;
+    padding: 0 12px;
+    border-color: var(--divider-color);
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  /* the edge filter: the same finger-sized slider as the network graph on the
+     Übersicht (same values, to be merged into one rule at the fold) */
+  .k-page[data-tab="maps"] .net-controls input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 320px;
+    max-width: 640px;
+    height: 48px;
+    margin: 0;
+    padding: 20px 0;
+    border-radius: 999px;
+    background: var(--secondary-background-color);
+    background-clip: content-box;
+    outline: none;
+    touch-action: manipulation;
+  }
+  .k-page[data-tab="maps"] .net-controls input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    border: 3px solid var(--card-background-color);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+  .k-page[data-tab="maps"] .net-controls input[type="range"]::-moz-range-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    border: 3px solid var(--card-background-color);
+  }
+  .k-page[data-tab="maps"] .net-controls .dim,
+  .k-page[data-tab="maps"] .net-controls strong { font-size: 15px; }
+  .k-page[data-tab="maps"] .dl {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-color: var(--divider-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+  }
+  .k-page[data-tab="maps"] .dl:active { border-color: var(--primary-color); }
+  .k-page[data-tab="maps"] .legend { gap: 8px 20px; margin-bottom: 12px; font-size: 15px; }
+  .k-page[data-tab="maps"] .legend-item { gap: 7px; white-space: normal; }
+  .k-page[data-tab="maps"] .legend .dot { flex: 0 0 auto; width: 12px; height: 12px; }
+  .k-page[data-tab="maps"] details.section > summary { font-size: 15px; }
+  .k-page[data-tab="maps"] details.section > summary .count { font-size: 15px; }
+  .k-page[data-tab="maps"] .metric-row { gap: 16px 32px; padding: 14px 0; font-size: 16px; }
+  .k-page[data-tab="maps"] .metric-row .m { gap: 4px; }
+  .k-page[data-tab="maps"] .metric-row .m .l { font-size: 14px; }
+  .k-page[data-tab="maps"] .metric-row .m .v { font-size: 22px; }
+  .k-page[data-tab="maps"] .metric-row .m .v.small { font-size: 18px; }
+  .k-page[data-tab="maps"] .note { font-size: 15px; line-height: 1.5; margin: 8px 0 12px; }
+  .k-page[data-tab="maps"] th { font-size: 14px; padding-top: 10px; padding-bottom: 10px; }
+  .k-page[data-tab="maps"] td { font-size: 16px; padding-top: 10px; padding-bottom: 10px; }
+  .k-page[data-tab="maps"] td .dim { font-size: 14px; }
+  .k-page[data-tab="maps"] .net-tip { padding: 8px 12px; font-size: 15px; }
+  .k-page[data-tab="maps"] .net-tip .dim { font-size: 14px; }
+  /* node labels are drawn in viewBox units (11): at 14 they render at 14.5 px */
+  .k-page[data-tab="maps"] .net-svg text { font-size: 14px; }
+  /* The graphs swallowed every touch, so a finger that landed on one could not
+     scroll the page. Only a node needs that (it is dragged); the empty space
+     between them scrolls. */
+  .k-page[data-tab="maps"] .net-svg { touch-action: pan-y; }
+  .k-page[data-tab="maps"] .net-svg g[style*="grab"] { touch-action: none; }
+
+  /* ---- superfan roster ---- */
+  .k-page[data-kpage="fans"] .k-ftable { container: kftable / inline-size; }
+  .k-page[data-kpage="fans"] .k-ftable-head,
+  .k-page[data-kpage="fans"] .k-ftrow {
+    grid-template-columns: 3rem minmax(8rem, 1fr) 8rem 8rem 6rem 7rem;
+    align-items: center;
+    gap: 16px;
+    padding: 0 10px;
+    margin: 0 -10px;
+  }
+  .k-page[data-kpage="fans"] .k-ftable-head { min-height: 40px; font-size: 14px; }
+  .k-page[data-kpage="fans"] .k-ftable-head .k-ft-num,
+  .k-page[data-kpage="fans"] .k-ftable-head .k-ft-name,
+  .k-page[data-kpage="fans"] .k-ftable-head .k-ft-rank { font-size: 14px; }
+  .k-page[data-kpage="fans"] .k-ftrow { min-height: 56px; }
+  .k-page[data-kpage="fans"] .k-ftrow:active { background: var(--divider-color); }
+  .k-page[data-kpage="fans"] .k-ft-rank { font-size: 15px; }
+  .k-page[data-kpage="fans"] .k-ft-name,
+  .k-page[data-kpage="fans"] .k-ft-num { font-size: 17px; }
+  .k-page[data-kpage="fans"] .k-ft-sub { margin-left: 8px; font-size: 14px; }
+
+  /* ---- superfan detail: each comment opens its video ---- */
+  /* several hundred comments: keep two columns down to 340 px each, so UI
+     scale 1.25 does not fall back to one column and double the page */
+  .k-page[data-kpage="fan"] .k-comments-2col { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .k-page[data-kpage="fan"] .k-comment-link { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 6px; }
+  .k-page[data-kpage="fan"] .k-comment-link:active { background: var(--divider-color); }
+  .k-page[data-kpage="fan"] .k-comment-link .k-comment-author { color: var(--primary-color); }
+}
+
+/* a narrow pane (a large UI scale): the roster gives up the creator column */
+@container kftable (max-width: 760px) {
+  .k-page[data-kpage="fans"] .k-ftable-head,
+  .k-page[data-kpage="fans"] .k-ftrow { grid-template-columns: 2.5rem minmax(6rem, 1fr) 5rem 6rem 5rem; gap: 12px; }
+  .k-page[data-kpage="fans"] .k-ft-sub,
+  .k-page[data-kpage="fans"] .k-ft-creator,
+  .k-page[data-kpage="fans"] .k-ftable-head .k-ft-num:last-child { display: none; }
+}

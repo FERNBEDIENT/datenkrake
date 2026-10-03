@@ -210,9 +210,12 @@ export function VideoChanges({ data }: { data: VideoChangesResp }) {
           </div>
         </div>
       </section>
-      {changes.slice(0, MAX_CHANGES).map((c) => (
-        <ChangeCard change={c} key={`${c.videoId}-${c.kind}-${c.changedAt}`} />
-      ))}
+      {/* no box of its own on the wall (display: contents); two columns on the portrait touchscreen */}
+      <div className="k-vchanges">
+        {changes.slice(0, MAX_CHANGES).map((c) => (
+          <ChangeCard change={c} key={`${c.videoId}-${c.kind}-${c.changedAt}`} />
+        ))}
+      </div>
     </>
   );
 }

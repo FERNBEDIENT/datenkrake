@@ -59,10 +59,18 @@ function RaceChart({
   const xTickIdx = [0, Math.floor(dayOffsets.length / 2), dayOffsets.length - 1];
 
   return (
-    <div className="k-area" style={{ height: H }}>
+    <div className="k-area k-race" style={{ height: H }}>
       <div className="k-area-yaxis">
         {[yMax, (yMax + yMin) / 2, yMin].map((v, i) => (
           <span key={i}>{Math.round(v)}</span>
+        ))}
+      </div>
+      {/* The day labels are drawn into the stretched viewBox, where their size
+          follows the chart. On the portrait touchscreen CSS hides them and shows
+          this row instead: plain text at a set size, over the bottom edge. */}
+      <div className="k-race-ticks" aria-hidden="true">
+        {xTickIdx.map((i) => (
+          <span key={i}>{`Tag ${Math.round(dayOffsets[i]!)}`}</span>
         ))}
       </div>
       <svg className="k-chart" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ height: H }}>
@@ -142,7 +150,7 @@ function Leaderboard({
 }) {
   const max = Math.max(1, ...rows.map((r) => Math.abs(r.value)));
   return (
-    <div className="k-bars">
+    <div className="k-bars k-bars-wideval">
       {rows.map((r) => (
         <Link key={r.id} href={href(r.id)} className="k-bar-row">
           <span className="k-bar-label">{r.label}</span>

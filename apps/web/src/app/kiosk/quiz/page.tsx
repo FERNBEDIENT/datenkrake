@@ -47,7 +47,9 @@ export default async function KioskQuizPage({
     ]);
 
   return (
-    <div className="k-page">
+    // k-quiz-page: on the portrait touchscreen the page is a fixed stage the height
+    // of the content pane, with the game centred in reach (see globals.css).
+    <div className="k-page k-quiz-page">
       {tab === "varianten" && (
         <GameGate game="varianten" label="Varianten-Duell">
           <VariantGuess rounds={guessResp?.rounds ?? []} />

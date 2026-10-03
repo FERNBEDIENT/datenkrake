@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
+import type { CSSProperties } from "react";
 import type { KeywordGraph } from "@/lib/api";
 import { localPoint } from "../kioskDisplay";
 
 type View = { scale: number; tx: number; ty: number };
 
-const CH = 600;
+// Canvas height when the stylesheet gives none (.k-map-wrap canvas reads --map-h;
+// the upright touchscreen makes the map taller, see "FIND PAGES" in the kiosk CSS).
+const CH_DEFAULT = 600;
 
 export function KioskKeywordMap({
   data,
@@ -49,6 +52,9 @@ export function KioskKeywordMap({
   hiSet.current = new Set(highlight);
   const clickRef = useRef<number>(-1); // tapped node (-1 = none)
 
+  // The canvas is as tall as the CSS makes it; drawing follows that height.
+  const ch = () => canvasRef.current?.clientHeight || CH_DEFAULT;
+
   // primary = the searched/tapped words; focus = primary + their neighbours.
   function focusSets() {
     const primary = new Set<number>(hiSet.current);
@@ -65,10 +71,12 @@ export function KioskKeywordMap({
     if (!canvas || !wrap) return;
     const dpr = window.devicePixelRatio || 1;
     const cw = wrap.clientWidth;
+    const CH = ch();
+    // a tall map is the touchscreen: labels a size up, readable at arm's length
+    const big = CH > 700;
     if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(CH * dpr)) {
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(CH * dpr);
-      canvas.style.height = CH + "px";
     }
     const ctx = canvas.getContext("2d")!;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -128,7 +136,7 @@ export function KioskKeywordMap({
       const X = sx(data.xs[i]!);
       const Y = sy(data.ys[i]!);
       if (X < -20 || X > cw + 20 || Y < -20 || Y > CH + 20) continue;
-      const fs = 10 + 13 * Math.sqrt(data.size[i]! / maxSize);
+      const fs = (big ? 14 : 10) + 13 * Math.sqrt(data.size[i]! / maxSize);
       ctx.font = `${fs}px system-ui, sans-serif`;
       const tx = X + rOf(i) + 3;
       const w = ctx.measureText(data.terms[i]!).width;
@@ -159,7 +167,7 @@ export function KioskKeywordMap({
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = "#fff";
-        ctx.font = "bold 16px system-ui, sans-serif";
+        ctx.font = `bold ${big ? 20 : 16}px system-ui, sans-serif`;
         ctx.fillText(data.terms[i]!, x + 12, y);
       }
     }
@@ -169,6 +177,7 @@ export function KioskKeywordMap({
     const wrap = wrapRef.current;
     if (!wrap) return;
     const cw = wrap.clientWidth;
+    const CH = ch();
     const scale = (Math.min(cw, CH) / L) * 0.95;
     viewRef.current = { scale, tx: (cw - L * scale) / 2, ty: (CH - L * scale) / 2 };
     draw();
@@ -185,6 +194,7 @@ export function KioskKeywordMap({
       maxY = Math.max(maxY, data.ys[i]!);
     }
     const cw = wrap.clientWidth;
+    const CH = ch();
     const spanX = Math.max(200, maxX - minX);
     const spanY = Math.max(200, maxY - minY);
     const scale = Math.max(0.1, Math.min(8, Math.min(cw / spanX, CH / spanY) * 0.5));
@@ -236,7 +246,8 @@ export function KioskKeywordMap({
     const v = viewRef.current;
     const wx = (mx - v.tx) / v.scale;
     const wy = (my - v.ty) / v.scale;
-    const tol = 10 / v.scale;
+    // a fingertip is less exact than a mouse pointer
+    const tol = (ch() > 700 ? 22 : 10) / v.scale;
     let best = -1, bestD = Infinity;
     for (let i = 0; i < data.count; i++) {
       const dx = data.xs[i]! - wx;
@@ -327,11 +338,11 @@ export function KioskKeywordMap({
   function btnZoom(factor: number) {
     const wrap = wrapRef.current;
     if (!wrap) return;
-    zoomAt(wrap.clientWidth / 2, CH / 2, factor);
+    zoomAt(wrap.clientWidth / 2, ch() / 2, factor);
   }
 
   return (
-    <div>
+    <div className="k-map">
       <div className="k-map-controls">
         <button type="button" onClick={() => btnZoom(1.4)}>＋</button>
         <button type="button" onClick={() => btnZoom(1 / 1.4)}>－</button>
@@ -341,7 +352,7 @@ export function KioskKeywordMap({
         )}
         <span className="k-map-hint">ziehen zum Verschieben · zwei Finger zum Zoomen · auf ein Wort tippen zeigt seine Verbindungen</span>
       </div>
-      <div className="k-map-wrap" ref={wrapRef}>
+      <div className="k-map-wrap" ref={wrapRef} style={{ "--map-h": `${CH_DEFAULT}px` } as CSSProperties}>
         <canvas
           ref={canvasRef}
           onPointerDown={onPointerDown}

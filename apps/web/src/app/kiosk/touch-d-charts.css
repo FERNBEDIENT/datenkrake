@@ -1,0 +1,400 @@
+/* Portrait touchscreen, work package d-charts. Folded into globals.css when done. */
+
+/* ============================================================
+   CHARTS: PARTS THAT ONLY EXIST FOR TOUCH
+   The charts were read with a mouse: a crosshair under the pointer, SVG <title>
+   tooltips, title attributes. A finger has none of that, so every chart that
+   kept a value in a tooltip now carries a tap path (components/ChartTap.tsx):
+   tap or drag sideways, the pick stays, a readout line under the chart prints
+   it. The markup for that is always rendered; these base rules keep it out of
+   the way wherever a mouse hovers, so the landscape wall looks as it did.
+   ============================================================ */
+.k-tap { position: relative; }
+.k-tap-cursor,
+.k-tap-read,
+.k-hl-thumb,
+.k-race-ticks,
+.k-tl-pop-nav { display: none; }
+
+/* a sideways drag scrubs the chart, a vertical one still scrolls the page */
+.k-tl-plot,
+.k-hl-svg,
+[data-tap-plot] { touch-action: pan-y; }
+
+/* year ticks under the weekly/monthly bars and the thumbnail barcode (these
+   were inline styles; same values, as classes the portrait block can size them) */
+.k-axis-ticks { position: relative; height: 16px; margin-top: 6px; }
+.k-axis-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--secondary-text-color);
+  white-space: nowrap;
+}
+
+/* half-life legends (were inline styles too). The per-channel entries are
+   buttons: they pick the line, see HalfLifePanel.tsx */
+.k-hl-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
+.k-hl-leg { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+button.k-hl-leg {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.k-hl-leg-line { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+
+/* comparison bars (CompareBars) keep a narrower name column than the top-N lists
+   (was an inline flex-basis, which the portrait block could not widen) */
+.k-bar-label.k-bar-label-sm { flex-basis: 140px; }
+
+/* Touch of any size (the kiosk, a phone, a landscape touch wall): the readout
+   line, the outline around the picked slot, the marker stepper. `hover: none`
+   alone would miss the upright kiosk, whose compositor may report a hovering
+   pointer; portrait alone would miss a tablet lying on its side. */
+@media (orientation: portrait), (hover: none) {
+  .k-tl-plot,
+  .k-tap,
+  .k-hl-chart { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+
+  /* two lines are held open, so picking a long label moves nothing */
+  .k-tap-read {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--primary-text-color);
+    font-variant-numeric: tabular-nums;
+  }
+  .k-tap-hint { color: var(--secondary-text-color); }
+  .k-tap-read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    color: var(--primary-text-color);
+    text-decoration: none;
+  }
+  .k-tap-read-link > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .k-tap-read-link:active { border-color: var(--primary-color); }
+  .k-tap-read-go { flex: 0 0 auto; color: var(--primary-color); }
+  /* the picked bar / stripe / weekday: an outline, so the colour under it stays readable */
+  .k-tap-cursor {
+    display: block;
+    position: absolute;
+    min-width: 2px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px var(--primary-text-color);
+    pointer-events: none;
+  }
+
+  /* previous / next marker in a pinned timeline popover */
+  .k-tl-pop-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .k-tl-pop-step {
+    flex: 0 0 64px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    background: none;
+    color: var(--primary-text-color);
+    font: inherit;
+    font-size: 26px;
+    line-height: 1;
+    touch-action: manipulation;
+  }
+  .k-tl-pop-step:active { border-color: var(--primary-color); }
+  .k-tl-pop-pos { font-size: 14px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+  .k-tl-pop-close { min-width: 48px; min-height: 48px; margin: -10px -8px 0 0; font-size: 20px; }
+  .k-tl-flag:active { transform: scale(1.08); }
+
+  /* half-life: the picked line's legend entry, and the thumbnail in the readout
+     (beside the cursor it would sit under the finger) */
+  .k-hl-leg-btn.active { color: var(--primary-color); }
+  .k-hl-hover { display: flex; align-items: center; gap: 14px; min-height: 48px; }
+  .k-hl-thumb { display: block; flex: 0 0 auto; width: 128px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+  /* room for three lines (or the thumbnail) is held open; a longer title is cut */
+  .k-hl-hoverbar { min-height: 76px; display: flex; align-items: center; }
+  .k-hl-hover-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+}
+
+/* ============================================================
+   CHARTS ON THE PORTRAIT TOUCHSCREEN
+   Labels of 9 to 13 px, switches 30 px tall and plots 120 to 200 px high were
+   fine on a 16:9 wall with a mouse. On the upright panel the card is 1090 px
+   wide and two metres of screen are free below it: plots get taller, every
+   label reaches 14 px at its drawn size, every control 48 px, and a pressed
+   control answers with :active (no hover rule applies here at all).
+
+   SVG text is sized in viewBox units, so what the visitor sees is unit size x
+   drawn width / viewBox width. The sizes below are picked for the narrowest
+   width each chart is drawn at here (half a card, or a whole one at UI scale
+   1.5); the max-widths cap how large they get at the widest.
+
+   `.k-page:not(.k-quiz-page)`: Video-Börse and Varianten-Duell use .k-area,
+   .k-chart and .k-bar-track too, and the quiz must not move. In :where(), so
+   these rules weigh what the base rules weigh. `!important` only where a
+   component sets the size inline.
+   ============================================================ */
+@media (orientation: portrait) and (min-width: 871px) {
+  /* ---- value axis, time axis, legends ---- */
+  :where(.k-page:not(.k-quiz-page)) .k-area-yaxis span { font-size: 14px; }
+  .k-tl-xaxis { height: 20px; }
+  .k-tl-tick { font-size: 14px; }
+  .k-tl-legend { gap: 8px 22px; margin-top: 4px; }
+  .k-tl-leg-item { font-size: 15px; gap: 9px; }
+  .k-tl-leg-line { width: 22px; height: 3px; }
+  .k-tl-leg-flag { width: 18px; height: 12px; }
+  .k-sentlegend,
+  .k-chart-legend { gap: 10px 24px; font-size: 15px; }
+  .k-sentbar { height: 28px; }
+  .k-axis-ticks { height: 20px; margin-top: 8px; }
+  .k-axis-tick { font-size: 14px; }
+  /* a year that starts right after the previous one (a few stray early uploads)
+     would print on top of it at this size */
+  .k-axis-tick.tight { display: none; }
+
+  /* ---- line charts on the shared time-axis grid (views over time, replay
+     curves, keyword trends): taller, with the value axis following the plot ---- */
+  :where(.k-page:not(.k-quiz-page)) .k-vtl { column-gap: 10px; row-gap: 8px; }
+  :where(.k-page:not(.k-quiz-page)) .k-vtl > .k-tl-plot { height: 300px !important; }
+  :where(.k-page:not(.k-quiz-page)) .k-vtl > .k-tl-plot > .k-chart { height: 100% !important; }
+  :where(.k-page:not(.k-quiz-page)) .k-vtl > .k-area-yaxis { height: auto !important; }
+
+  /* crosshair readout: stays after the tap, so it is read at leisure */
+  .k-tl-tip { padding: 10px 14px; border-radius: 8px; }
+  .k-tl-tip-v { font-size: 18px; }
+  .k-tl-tip-s { font-size: 15px; margin-top: 3px; }
+  .k-tl-tip-d { font-size: 14px; margin-top: 5px; }
+
+  /* timeline markers: a thumbnail the size of a fingertip. They still overlap
+     where a channel released weekly; the popover's stepper reaches the rest. */
+  .k-tl-flag { width: 64px; height: 48px; touch-action: manipulation; }
+  .k-tl-card { top: 6px; width: 64px; height: 36px; }
+  .k-tl-flag-dot { top: 16px; left: 24px; width: 16px; height: 16px; }
+  .k-tl-flag-badge { top: -4px; right: -10px; min-width: 24px; padding: 1px 6px; border-radius: 12px; font-size: 14px; }
+  .k-tl-pop { top: 56px; width: 400px; padding: 16px; }
+  .k-tl-pop-date { font-size: 14px; }
+  .k-tl-pop-kind { font-size: 18px; }
+  .k-tl-pop-variants { gap: 18px; max-height: 560px; }
+  .k-tl-pop-vt { font-size: 16px; margin-top: 8px; }
+  .k-tl-pop-vm { font-size: 14px; }
+  .k-tl-pop-link:active { opacity: 0.85; }
+
+  /* ---- weekly / monthly upload bars (ChannelRhythm). The card pinned the row
+     to the plot's height and let the year ticks hang out of it, into the note
+     below; here the row is as tall as what it holds. ---- */
+  :where(.k-page:not(.k-quiz-page)) .k-area.k-svgbars { height: auto !important; gap: 10px; }
+  :where(.k-page:not(.k-quiz-page)) .k-svgbars > .k-area-yaxis { align-self: flex-start; box-sizing: border-box; height: 260px; }
+  :where(.k-page:not(.k-quiz-page)) .k-svgbars .k-chart { height: 260px !important; }
+  /* thumbnail barcode: a taller strip is easier to run a finger along */
+  :where(.k-page:not(.k-quiz-page)) .k-chart.k-barcode { height: 160px !important; }
+
+  /* ---- "Aufrufe-Rennen" (ChannelGrowth): the day labels leave the stretched
+     viewBox and sit under the plot as text ---- */
+  :where(.k-page:not(.k-quiz-page)) .k-area.k-race {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 10px;
+    height: auto !important;
+  }
+  :where(.k-page:not(.k-quiz-page)) .k-race > .k-area-yaxis { grid-area: 1 / 1; }
+  :where(.k-page:not(.k-quiz-page)) .k-race > .k-chart { grid-area: 1 / 2; height: 360px !important; }
+  .k-race-ticks {
+    grid-area: 2 / 2;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--secondary-text-color);
+    font-variant-numeric: tabular-nums;
+  }
+  .k-race svg text { display: none; }
+
+  /* ---- vertical bars ---- */
+  .k-barsv-x { height: 20px; font-size: 14px; }
+  .k-barsv-val { height: 20px; font-size: 14px; }
+  /* only every n-th column is labelled, and a label is wider than its column:
+     let it reach over its unlabelled neighbours instead of being cut off */
+  .k-barsv:not(.k-barsv-click) .k-barsv-x { display: flex; justify-content: center; overflow: visible; }
+  .k-barsv-btn { touch-action: manipulation; }
+  .k-barsv-btn:not(:disabled):active .k-barsv-bar { filter: brightness(1.25); }
+
+  /* ---- horizontal bars: rows a finger can hit, names that are not cut after
+     twenty characters ---- */
+  :where(.k-page:not(.k-quiz-page)) .k-bar-row { min-height: 48px; gap: 18px; }
+  :where(.k-page:not(.k-quiz-page)) :is(a, button).k-bar-row { touch-action: manipulation; }
+  :where(.k-page:not(.k-quiz-page)) :is(a, button).k-bar-row:active { background: rgba(255, 255, 255, 0.05); }
+  :where(.k-page:not(.k-quiz-page)) :is(a, button).k-bar-row:active .k-bar-label { color: var(--primary-color); }
+  :where(.k-page:not(.k-quiz-page)) .k-bar-label { flex-basis: clamp(140px, 30%, 280px); font-size: 16px; }
+  .k-bar-label.k-bar-label-sm { flex-basis: clamp(140px, 36%, 240px); }
+  :where(.k-page:not(.k-quiz-page)) .k-bar-track { height: 10px; border-radius: 5px; }
+  :where(.k-page:not(.k-quiz-page)) .k-bar-fill { border-radius: 5px; }
+  :where(.k-page:not(.k-quiz-page)) .k-bar-val { flex-basis: 88px; font-size: 15px; }
+  /* value plus context ("19,4 Std. · 16 Videos") on one line */
+  :where(.k-page:not(.k-quiz-page)) .k-bars-wideval .k-bar-val { flex-basis: 200px; white-space: nowrap; }
+
+  .k-corr { gap: 6px; }
+  .k-corr-row { min-height: 44px; gap: 18px; }
+  .k-corr-label { flex-basis: clamp(150px, 32%, 320px); font-size: 16px; }
+  .k-corr-track { height: 16px; }
+  .k-corr-val { flex-basis: 64px; font-size: 16px; }
+  .k-pareto { gap: 14px; }
+  .k-pareto-head { flex-basis: 170px; font-size: 16px; }
+  .k-pareto-track { height: 16px; }
+  .k-pareto-val { flex-basis: 190px; font-size: 15px; }
+
+  /* ---- headline figures and chart captions ---- */
+  .k-bigstats { gap: 18px; }
+  .k-bigstat { padding: 18px 20px; }
+  .k-bigstat-v { font-size: 34px; }
+  .k-bigstat-l { font-size: 16px; }
+  .k-bigstat-c { font-size: 15px; line-height: 1.5; }
+  .k-lorenz { gap: 28px; }
+  .k-lorenz svg { width: 280px !important; height: 280px !important; }
+  .k-lorenz-meta { max-width: 420px; }
+  .k-lorenz-meta .v { font-size: 34px; }
+  .k-lorenz-meta .l { font-size: 15px; }
+  .k-scatter-axes { gap: 8px; font-size: 15px; }
+  .k-scatter-axes .k-scatter-y,
+  .k-scatter-axes .k-scatter-x { font-size: 16px; }
+
+  /* ---- SVG text, in viewBox units (see the note at the top of this block) ---- */
+  /* weekday x hour grids: 460 and 400 units wide, drawn 500 to 720 px wide */
+  .kiosk .pub-heat { overflow: visible; }
+  .kiosk .pub-heat text { font-size: 13px; }
+  .k-actgrid text { font-size: 12px; }
+  /* Benford and Zipf: 360 units, drawn 400 to 520 px wide */
+  .k-benford-svg text,
+  .k-zipf-svg text { font-size: 13px; }
+  /* half-life curves: 760 units across the whole card, 900 px at UI scale 1.5 */
+  /* overflow: the last tick label ("14 Tage") is centred on the right edge */
+  .k-hl-svg { max-width: none !important; overflow: visible; }
+  .k-hl-svg text { font-size: 13px; }
+  /* the admin caption under the publishing heatmap */
+  .kiosk .k-card > .note { font-size: 15px; line-height: 1.5; margin-top: 10px; }
+
+  /* ---- half-life readout and legend ---- */
+  .k-hl-hoverbar { margin-top: 12px; font-size: 16px; }
+  .k-hl-hover { padding: 0 14px 0 0; }
+  .k-hl-legend { gap: 10px 12px; margin-top: 16px; }
+  .k-hl-leg { gap: 10px; font-size: 15px; }
+  button.k-hl-leg {
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--divider-color);
+    border-radius: 24px;
+    font-size: 15px;
+    touch-action: manipulation;
+  }
+  button.k-hl-leg.active { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color), 0.1); color: var(--primary-text-color); }
+  .k-hl-leg-line { width: 20px; height: 4px; }
+
+  /* ---- segmented switch (period, source, scale) ---- */
+  .k-seg { border-radius: 24px; }
+  .k-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 64px;
+    padding: 0 20px;
+    font-size: 16px;
+    touch-action: manipulation;
+  }
+  .k-seg-btn:not(.on):active { background: rgba(255, 255, 255, 0.05); color: var(--primary-text-color); }
+
+  /* ---- Begriffs-Trends ---- */
+  .k-trend-clear { min-height: 48px; padding: 0 20px; border-radius: 24px; font-size: 16px; touch-action: manipulation; }
+  .k-trend-clear:active { border-color: var(--primary-color); }
+  .k-trend-terms { gap: 14px; }
+  .k-trend-term { min-width: 250px; min-height: 68px; padding: 8px 8px 8px 14px; gap: 14px; }
+  .k-trend-badge { width: 44px; height: 44px; }
+  .k-trend-badge-dot { width: 16px; height: 16px; }
+  .k-trend-term-name { font-size: 18px; }
+  .k-trend-term-sub { font-size: 14px; margin-top: 2px; }
+  .k-trend-term-x { width: 48px; height: 48px; font-size: 28px; touch-action: manipulation; }
+  .k-trend-add { min-width: 280px; min-height: 68px; padding: 8px 10px 8px 16px; gap: 10px; }
+  .k-trend-add-plus { font-size: 26px; }
+  .k-trend-add input { height: 48px; font-size: 18px; }
+  .k-trend-add button { min-height: 48px; padding: 0 20px; font-size: 16px; touch-action: manipulation; }
+  /* the suggestions are buttons: B sizes a plain chip as a label */
+  :where(.k-page:not(.k-quiz-page)) .k-chip.k-trend-preset {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 24px;
+    font-size: 16px;
+    touch-action: manipulation;
+  }
+  .k-trend-preset:active { color: var(--primary-color); border-color: var(--primary-color); background: rgba(var(--rgb-primary-color), 0.08); }
+  .k-trend-filterrow { gap: 12px; margin-bottom: 14px; }
+  .k-trend-filterlabel { flex-basis: 104px; font-size: 14px; }
+  .k-trend-select select { min-height: 48px; max-width: 100%; padding: 0 44px 0 16px; font-size: 16px; }
+  .k-trend-select::after { right: 14px; width: 20px; height: 20px; }
+  /* the average column moves under the chart: beside it, five terms had 200 px
+     for five bars and five names */
+  .k-trend-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 10px; }
+  :where(.k-page:not(.k-quiz-page)) .k-trend-layout .k-vtl > .k-tl-plot { height: 380px !important; }
+  .k-trend-avg { border-left: none; padding-left: 0; border-top: 1px solid var(--divider-color); padding-top: 16px; }
+  .k-trend-avg-h { font-size: 14px; }
+  .k-trend-avg-bars { gap: 24px; }
+  .k-trend-avg-col { flex: 0 1 140px; gap: 8px; }
+  .k-trend-avg-val { font-size: 16px; }
+  .k-trend-avg-track { width: 44px; height: 140px; }
+  .k-trend-avg-name { max-width: 100%; font-size: 14px; }
+  .k-trend-tip { min-width: 240px; }
+  .k-trend-tip-month { font-size: 14px; margin-bottom: 6px; padding-bottom: 6px; }
+  .k-trend-tip-row { gap: 9px; margin-top: 4px; }
+  .k-trend-tip-row .k-trend-dot { width: 10px; height: 10px; }
+  .k-trend-tip-kw,
+  .k-trend-tip-val { font-size: 15px; }
+  .k-trend-fact { gap: 12px; padding-bottom: 16px; }
+  .k-trend-facts { gap: 16px; }
+  .k-trend-kw { font-size: 18px; }
+  .k-trend-meta { font-size: 16px; line-height: 1.7; }
+  /* a link inside running text: the padding makes its box a 48 px target without
+     moving the lines around it */
+  .k-trend-vid { padding: 15px 0; }
+
+  /* ---- Upload-Rhythmus: channel picker, clock dials, small heatmaps ---- */
+  .k-chan-select-btn { min-height: 48px; padding: 0 18px; gap: 12px; font-size: 16px; touch-action: manipulation; }
+  .k-chan-select-btn:active { border-color: var(--primary-color); }
+  .k-chan-select-panel {
+    min-width: 420px;
+    max-height: calc(34vh / var(--kiosk-scale, 1));
+    padding: 8px;
+    overscroll-behavior: contain;
+  }
+  .k-chan-select-actions { gap: 10px; padding: 4px 4px 10px; margin-bottom: 6px; }
+  .k-chan-select-actions button { min-height: 48px; min-width: 96px; padding: 0 18px; border-radius: 8px; font-size: 16px; touch-action: manipulation; }
+  .k-chan-select-actions button:active { border-color: var(--primary-color); }
+  .k-chan-select-row { min-height: 52px; padding: 0 12px; gap: 14px; }
+  .k-chan-select-row:active { background: rgba(255, 255, 255, 0.05); }
+  .k-chan-select-row input { width: 26px; height: 26px; }
+  .k-chan-select-name { font-size: 16px; }
+  .k-chan-select-n { font-size: 14px; }
+  .k-chan-legend { gap: 10px 22px; }
+  .k-chan-legend-item { font-size: 16px; }
+  .k-chan-legend-time { font-size: 15px; }
+  .k-winner-dot { width: 12px; height: 12px; flex-basis: 12px; }
+  /* dials at least 280 px: their 9-unit hour labels then read at 15 px */
+  .k-dial-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 20px; }
+  .k-dial-svg { max-width: 420px !important; }
+  .k-dial-cap { font-size: 16px; }
+  .k-dial-sub { font-size: 15px; }
+  /* a weekday x hour grid needs more width than a dial to be legible */
+  .k-dial-grid:has(> .k-heat-cell) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
+}

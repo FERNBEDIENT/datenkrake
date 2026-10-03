@@ -39,7 +39,7 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
     }));
 
   return (
-    <div className="k-page">
+    <div className="k-page" data-kpage="fans">
       <div className="k-hero">
         <Link href={`/kiosk/c/${id}`} className="k-back">← {channelTitle}</Link>
         <h1>Superfans</h1>

@@ -387,7 +387,7 @@ export default async function KioskVideoPage({
         llm.description.callsToAction.length > 0));
 
   return (
-    <div className="k-page">
+    <div className="k-page" data-kpage="video" data-tab={tab}>
       <div className="k-hero">
         <Link href={`/kiosk/c/${video.channelId}`} className="k-back">← Kanal</Link>
         <h1>{canonical?.title ?? video.id}</h1>

@@ -199,18 +199,10 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
       {round.thumbnail ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          className="k-quiz-hero sm"
           src={thumbHref(round.thumbnail)}
           alt={round.videoTitle ?? "Video thumbnail"}
           loading="lazy"
-          style={{
-            display: "block",
-            width: "100%",
-            maxWidth: 360,
-            margin: "0 auto 6px",
-            aspectRatio: "16 / 9",
-            objectFit: "cover",
-            borderRadius: 8,
-          }}
           onError={(e) => {
             const img = e.currentTarget as HTMLImageElement;
             const fallback = `https://i.ytimg.com/vi/${round.videoId}/hqdefault.jpg`;

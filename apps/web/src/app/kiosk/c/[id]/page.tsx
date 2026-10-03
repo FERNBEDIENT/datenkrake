@@ -298,7 +298,9 @@ export default async function KioskChannelPage({
     : [];
 
   return (
-    <div className="k-page">
+    // data-kpage / data-tab: hooks for the portrait-touchscreen rules (a second
+    // class would do, but these keep the page's box paths stable for the survey)
+    <div className="k-page" data-kpage="channel" data-tab={tab}>
       {channel.bannerPath && (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="k-chan-banner" src={thumbHref(channel.bannerPath)} alt="" />
@@ -376,6 +378,10 @@ export default async function KioskChannelPage({
                 {subMarkers.length > 0 ? " · Marker = Video-Releases (tippen für Details)" : ""}
                 {subsPerLikeLabel != null
                   ? ` · +${fmtShort(Math.abs(subGain!))} Abonnenten gegen ${fmtShort(likesGained)} neue Likes ≈ ${subsPerLikeLabel.replace("-", "")} Abos pro Like`
+                  : ""}
+                {/* the tiles explain this in a hover title only; a touchscreen has none */}
+                {subsPerViewLabel != null
+                  ? ` und gegen ${fmtShort(viewsGained)} neue Aufrufe ≈ ${subsPerViewLabel.replace("-", "")} Abos pro Aufruf`
                   : ""}
               </p>
             </section>
@@ -461,9 +467,10 @@ export default async function KioskChannelPage({
                     <div className="k-sub-h">Wiederkehrende Fragen der Community</div>
                     <div className="k-titlelist">
                       {llm.questions.slice(0, 14).map((q, i) => (
-                        <div className="k-titlerow" key={i}>
-                          <Link className="k-titlerow-t" href={`/kiosk/v/${q.video_id}`}>{q.question}</Link>
-                        </div>
+                        // the row is the link, so the target is the row and not one line of text
+                        <Link className="k-titlerow" key={i} href={`/kiosk/v/${q.video_id}`}>
+                          <span className="k-titlerow-t">{q.question}</span>
+                        </Link>
                       ))}
                     </div>
                   </div>

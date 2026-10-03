@@ -309,7 +309,7 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
             <span>{fmtEur(LO)}</span>
             <span>{fmtEur(HI)}</span>
           </div>
-          <div className="k-quiz-actions" style={{ justifyContent: "center", marginTop: 8 }}>
+          <div className="k-quiz-actions k-price-actions">
             <button type="button" className="k-quiz-btn k-price-lock" onClick={() => lockIn(false)}>
               Preis festlegen →
             </button>

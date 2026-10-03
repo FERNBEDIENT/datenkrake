@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import type { UploadRhythm, UploadRhythmChannel, UploadRhythmPeriodKey } from "@/lib/api";
 import { CompareBars, ActivityGrid } from "@/components/KioskStats";
-import { chanColor, fmtClock, DOW_SHORT } from "./rhythm";
+import { TapReadout } from "@/components/ChartTap";
+import { chanColor, fmtClock, DOW_SHORT, DOW_FULL } from "./rhythm";
 import { fmtDec } from "@/lib/fmt";
 
 const ACCENT2 = "var(--accent-color)";
@@ -55,18 +56,19 @@ function ClockDial({
   });
   const [needleX, needleY] = xy(typicalHour / 24, rMax);
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} style={{ width: "100%", maxWidth: size, height: "auto" }}>
+    <svg className="k-dial-svg" viewBox={`0 0 ${size} ${size}`} style={{ width: "100%", maxWidth: size, height: "auto" }}>
       <circle cx={cx} cy={cy} r={rMax} fill="none" stroke="var(--line)" strokeWidth={1} />
       <circle cx={cx} cy={cy} r={rMin} fill="none" stroke="var(--line)" strokeWidth={1} />
       {slices.map((d, h) => (
         <path key={h} d={d} fill={color} fillOpacity={0.85} stroke="var(--card-background-color)" strokeWidth={0.5} />
       ))}
-      <line x1={cx} y1={cy} x2={needleX} y2={needleY} stroke={ACCENT2} strokeWidth={2} />
+      {/* rounded like the wedges: raw cos/sin differ in the last digit between Node and the browser (hydration mismatch) */}
+      <line x1={cx} y1={cy} x2={needleX.toFixed(1)} y2={needleY.toFixed(1)} stroke={ACCENT2} strokeWidth={2} />
       <circle cx={cx} cy={cy} r={2.5} fill={ACCENT2} />
       {[0, 6, 12, 18].map((h) => {
         const [lx, ly] = xy(h / 24, rMax + 10);
         return (
-          <text key={h} x={lx} y={ly} fontSize="9" fill="var(--fg-dim)" textAnchor="middle" dominantBaseline="middle">
+          <text key={h} x={lx.toFixed(1)} y={ly.toFixed(1)} fontSize="9" fill="var(--fg-dim)" textAnchor="middle" dominantBaseline="middle">
             {h}
           </text>
         );
@@ -91,8 +93,14 @@ function GroupedDow({ selected }: { selected: UploadRhythmChannel[] }) {
   const padB = 18;
   const groupW = (W - padL) / 7;
   const barW = Math.min(18, (groupW - 8) / Math.max(1, selected.length));
+  // touch: a tap on a weekday prints every channel's share for it
+  const labels = DOW_FULL.map(
+    (day, d) =>
+      `${day}: ` + selected.map((c, ci) => `${c.title ?? c.id} ${(shares[ci]![d]! * 100).toFixed(0)} %`).join(" · "),
+  );
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
+    <TapReadout labels={labels} x0={padL / W} hint="Wochentag antippen zeigt die Anteile">
+    <svg className="k-dow-svg" data-tap-plot viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }}>
       {[0.25, 0.5, 0.75, 1].map((g) => (
         <line key={g} x1={padL} y1={(H - padB) * (1 - g)} x2={W} y2={(H - padB) * (1 - g)} stroke="var(--line)" strokeWidth={0.75} />
       ))}
@@ -123,6 +131,7 @@ function GroupedDow({ selected }: { selected: UploadRhythmChannel[] }) {
         );
       })}
     </svg>
+    </TapReadout>
   );
 }
 

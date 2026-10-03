@@ -4,6 +4,10 @@ import { type ChannelRow } from "@/lib/api";
 import { visibleChannels } from "@/lib/kioskChannels";
 import { KioskShell } from "./KioskShell";
 import { DISPLAY_BOOT_SCRIPT } from "./kioskDisplay";
+import "./touch-a-shell.css";
+import "./touch-d-charts.css";
+import "./touch-b-overview.css";
+import "./touch-c-channel.css";
 
 export const dynamic = "force-dynamic";
 

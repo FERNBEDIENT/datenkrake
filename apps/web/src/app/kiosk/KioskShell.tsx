@@ -283,6 +283,10 @@ export function KioskShell({
             <span className="k-ico"><Icon name="gamepad" /></span>
             <span className="k-item-text">Quiz</span>
           </Link>
+          <Link href="/kiosk/me" className={`k-nav-item ${isMe ? "active" : ""}`}>
+            <span className="k-ico"><Icon name="accountSearch" /></span>
+            <span className="k-item-text">Finde dich selbst</span>
+          </Link>
         </nav>
 
         <div className="k-side-divider" />

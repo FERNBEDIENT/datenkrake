@@ -17,8 +17,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import Link from "next/link";
 import { GameCompleteProvider, type GameResult } from "./gameComplete";
 import { usePlayGate, type Leaderboard, type Player, type SubmitResult } from "./playGate";
+import { MORE_GAMES, MORE_TAB_KEY, QUIZ_TABS, quizTabHref } from "./quizTabs";
 
 const ICON_LOCK =
   "M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z";
@@ -30,6 +32,36 @@ function Glyph({ path }: { path: string }) {
     <svg className="k-gate-glyph" viewBox="0 0 24 24" aria-hidden="true">
       <path d={path} />
     </svg>
+  );
+}
+
+const ALL_GAMES = [...QUIZ_TABS.filter((t) => t.key !== MORE_TAB_KEY), ...MORE_GAMES];
+
+// Every game as a tile, under the lock and result screens. Only shown on the
+// portrait touchscreen (globals.css): there the top app bar's tabs sit above head
+// height, so switching games has to be possible from the middle of the screen.
+function GamePicker({ current }: { current: string }) {
+  return (
+    <nav className="k-card k-game-picker" aria-label="Spiel wechseln">
+      <div className="k-game-picker-h">Anderes Spiel</div>
+      <div className="k-game-picker-grid">
+        {ALL_GAMES.map((g) => {
+          const body = (
+            <>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={g.icon} />
+              </svg>
+              <span>{g.label}</span>
+            </>
+          );
+          return g.key === current ? (
+            <span key={g.key} className="k-game-pick active" aria-current="page">{body}</span>
+          ) : (
+            <Link key={g.key} href={quizTabHref(g.key)} className="k-game-pick">{body}</Link>
+          );
+        })}
+      </div>
+    </nav>
   );
 }
 
@@ -175,7 +207,7 @@ export function GameGate({
           markSeen,
         }}
       >
-        <div key={runKey}>{children}</div>
+        <div key={runKey} className="k-game-run">{children}</div>
         {reported && (
           <div className="k-gate-savedbar">
             <span className="k-gate-savedbar-txt">
@@ -198,6 +230,7 @@ export function GameGate({
   const loading = phase === "loading";
 
   return (
+    <>
     <section className="k-card k-gate">
       <div className="k-card-h">
         <span>{label}</span>
@@ -239,6 +272,8 @@ export function GameGate({
         </div>
       )}
     </section>
+    {!loading && <GamePicker current={game} />}
+    </>
   );
 }
 

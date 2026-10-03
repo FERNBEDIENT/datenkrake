@@ -82,7 +82,7 @@ export function FindWord() {
   }, [map, highlight]);
 
   return (
-    <div className="k-page">
+    <div className="k-page k-find-page">
       <div className="k-hero">
         <h1>Finde ein Wort</h1>
         <p>
@@ -137,7 +137,7 @@ export function FindWord() {
       )}
 
       {map ? (
-        <section className="k-card">
+        <section className="k-card k-find-map">
           <div className="k-card-h"><span>Wörter-Karte</span></div>
           <p className="k-card-note">
             Jeder Punkt ist ein wichtiges Wort. Position = zwischen den Kanälen, die es benutzen; Farbe = Kohorte.

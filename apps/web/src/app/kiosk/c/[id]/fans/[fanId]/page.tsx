@@ -44,7 +44,7 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
   }));
 
   return (
-    <div className="k-page">
+    <div className="k-page" data-kpage="fan">
       <div className="k-hero">
         <Link href={`/kiosk/c/${id}/fans`} className="k-back">← Superfans · {channelTitle}</Link>
         <h1>{name}</h1>
@@ -116,11 +116,10 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
         </div>
         <div className="k-comments k-comments-2col">
           {detail.comments.map((cm) => (
-            <div className="k-comment" key={cm.id}>
+            // the whole comment opens its video: one line of title was a 22 px target
+            <Link className="k-comment k-comment-link" key={cm.id} href={`/kiosk/v/${cm.videoId}`}>
               <div className="k-comment-top">
-                <Link className="k-comment-author" href={`/kiosk/v/${cm.videoId}`}>
-                  {cm.videoTitle ?? cm.videoId}
-                </Link>
+                <span className="k-comment-author">{cm.videoTitle ?? cm.videoId}</span>
                 <span className="k-comment-likes">
                   {fmtShort(cm.likes)} ♥{cm.isHearted ? " ·💗" : ""}
                 </span>
@@ -131,7 +130,7 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
                 {cm.replies > 0 ? ` · ${fmtNum(cm.replies)} Antworten` : ""}
                 {cm.postedAt ? ` · ${fmtTs(cm.postedAt)}` : ""}
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

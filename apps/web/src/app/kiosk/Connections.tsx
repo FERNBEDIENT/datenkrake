@@ -266,7 +266,11 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
 
       {!done && (
         <>
-          <div className="k-conn-grid" style={{ gridTemplateColumns: `repeat(${groupSize}, 1fr)` }}>
+          <div
+            className="k-conn-grid"
+            data-n={groupSize}
+            style={{ gridTemplateColumns: `repeat(${groupSize}, 1fr)` }}
+          >
             {board.tiles.map((w) => {
               const on = board.selected.includes(w);
               return (

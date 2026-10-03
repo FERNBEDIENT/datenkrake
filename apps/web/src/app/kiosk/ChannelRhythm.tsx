@@ -1,6 +1,7 @@
 import type { VideoRow, PublishingDetail, UploadRhythmChannel } from "@/lib/api";
 import { fmtNum, fmtDec } from "@/lib/fmt";
 import { DOW_FULL, fmtClock } from "./uploads/rhythm";
+import { TapReadout } from "@/components/ChartTap";
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -45,6 +46,7 @@ type Bar = { value: number; title: string; tick?: string | null };
 // breaks once there are hundreds of columns because its fixed per-column gap
 // overflows the row). Bars fill the width evenly via a stretched viewBox; the
 // crisp axis labels are positioned over the plot as HTML so they aren't skewed.
+// What a bar stands for is its <title> (mouse) and the tap readout (touch).
 function SvgBars({ bars, height = 200 }: { bars: Bar[]; height?: number }) {
   if (bars.length === 0) return <p className="k-empty">keine Daten</p>;
   const W = 1000;
@@ -54,8 +56,19 @@ function SvgBars({ bars, height = 200 }: { bars: Bar[]; height?: number }) {
   const barW = Math.max(0.6, slot * (n > 120 ? 0.9 : 0.72));
   const inset = (slot - barW) / 2;
   const rows = [max, max / 2, 0];
+  // A tick closer than this to the one before it is marked `tight`: at the label
+  // size of the portrait touchscreen the two would overprint, so CSS drops it there.
+  const minGap = n * 0.065;
+  let lastTick = -Infinity;
+  const tight = bars.map((b, i) => {
+    if (!b.tick) return false;
+    if (i - lastTick < minGap) return true;
+    lastTick = i;
+    return false;
+  });
   return (
-    <div className="k-area" style={{ height }}>
+    <TapReadout labels={bars.map((b) => b.title)} hint="Säule antippen oder darüber wischen zeigt die Woche bzw. den Monat">
+    <div className="k-area k-svgbars" style={{ height }}>
       <div className="k-area-yaxis">
         {rows.map((v, i) => (
           <span key={i}>{fmtNum(Math.round(v))}</span>
@@ -64,6 +77,7 @@ function SvgBars({ bars, height = 200 }: { bars: Bar[]; height?: number }) {
       <div style={{ flex: 1, minWidth: 0 }}>
         <svg
           className="k-chart"
+          data-tap-plot
           viewBox={`0 0 ${W} ${height}`}
           preserveAspectRatio="none"
           style={{ width: "100%", height, display: "block" }}
@@ -93,20 +107,10 @@ function SvgBars({ bars, height = 200 }: { bars: Bar[]; height?: number }) {
             );
           })}
         </svg>
-        <div style={{ position: "relative", height: 16, marginTop: 6 }}>
+        <div className="k-axis-ticks">
           {bars.map((b, i) =>
             b.tick ? (
-              <span
-                key={i}
-                style={{
-                  position: "absolute",
-                  left: `${((i + 0.5) / n) * 100}%`,
-                  transform: "translateX(-50%)",
-                  fontSize: 10,
-                  color: "var(--secondary-text-color)",
-                  whiteSpace: "nowrap",
-                }}
-              >
+              <span key={i} className={`k-axis-tick${tight[i] ? " tight" : ""}`} style={{ left: `${((i + 0.5) / n) * 100}%` }}>
                 {b.tick}
               </span>
             ) : null,
@@ -114,6 +118,7 @@ function SvgBars({ bars, height = 200 }: { bars: Bar[]; height?: number }) {
         </div>
       </div>
     </div>
+    </TapReadout>
   );
 }
 
@@ -233,7 +238,7 @@ export function ChannelRhythm({
       {detail.byYear.length > 0 && (
         <section className="k-card">
           <div className="k-card-h"><span>Pro Jahr</span></div>
-          <div className="k-bars">
+          <div className="k-bars k-bars-wideval">
             {detail.byYear.map((y) => (
               <div className="k-bar-row" key={y.year}>
                 <span className="k-bar-label">{y.year}</span>

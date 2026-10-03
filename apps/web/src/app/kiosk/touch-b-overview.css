@@ -1,0 +1,419 @@
+/* Portrait touchscreen, work package b-overview. Folded into globals.css when done. */
+
+/* ============================================================
+   CONTENT PAGES ON THE PORTRAIT TOUCHSCREEN: SHARED PRIMITIVES
+   The analysis pages were set for a 16:9 wall read from a sofa: 12-13 px
+   captions, links the height of a text line, rows 40 px tall. On the upright
+   55" panel a visitor stands an arm's length away and uses a finger.
+
+   Every rule here is for the classes several pages share (page, hero, card,
+   tiles, grids, chips, lists, video cards, sort buttons). Three constraints:
+   - `.k-page.k-quiz-page` is a finished stage with its own sizes and must not
+     move, so everything hangs off `.k-page:not(.k-quiz-page)`.
+   - That prefix sits in `:where()`, so a rule here weighs exactly as much as
+     the base rule it replaces. A page-specific rule (one more class) wins
+     without tricks.
+   - No container on the page: containment would turn `.k-page` into the
+     containing block of the fixed backdrops and readouts inside it. The grids
+     collapse on their own instead (auto-fit against a minimum track), which
+     is what keeps them whole at UI scale 1.5, where the pane is 704 px wide
+     while the media query still sees 1440.
+
+   Sizes: body text 16, captions and meta 14-15, nothing below 14; anything
+   tappable at least 48 px high.
+   ============================================================ */
+@media (orientation: portrait) and (min-width: 871px) {
+  :where(.k-page:not(.k-quiz-page)) { padding: 20px 24px 96px; gap: 20px; }
+
+  :where(.k-page:not(.k-quiz-page)) .k-hero { gap: 10px; padding: 8px 4px 0; }
+  :where(.k-page:not(.k-quiz-page)) .k-hero h1 { font-size: 34px; }
+  :where(.k-page:not(.k-quiz-page)) .k-hero p { font-size: 18px; line-height: 1.55; max-width: 1040px; }
+
+  /* glance strip: figures large enough to read from a step back */
+  :where(.k-page:not(.k-quiz-page)) .k-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px 16px;
+    padding: 24px 16px;
+  }
+  :where(.k-page:not(.k-quiz-page) .k-card) .k-tiles { padding: 0; margin-bottom: 20px; }
+  :where(.k-page:not(.k-quiz-page)) .k-tile { gap: 8px; }
+  :where(.k-page:not(.k-quiz-page)) .k-tile .v { font-size: 34px; }
+  :where(.k-page:not(.k-quiz-page)) .k-tile .l { font-size: 15px; line-height: 1.3; }
+  /* a tile that is a link (Superfans → roster) gets a finger-sized box */
+  :where(.k-page:not(.k-quiz-page)) .k-tile-link { justify-content: center; min-height: 64px; padding: 6px 8px; }
+  :where(.k-page:not(.k-quiz-page)) .k-tile-link:active { background: var(--divider-color); }
+
+  :where(.k-page:not(.k-quiz-page)) .k-card { padding: 20px 22px 22px; }
+  :where(.k-page:not(.k-quiz-page)) .k-card-h {
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 14px;
+    /* a header with a link in it: the link is 48 px high, the title stays centred on it */
+    align-items: center;
+    /* a long title and its caption or link: the second drops below instead of being squeezed */
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  :where(.k-page:not(.k-quiz-page)) .k-card-note { font-size: 16px; line-height: 1.55; max-width: 960px; }
+  /* the count on the right of a header is a caption, not a paragraph */
+  :where(.k-page:not(.k-quiz-page)) .k-card-h > .k-card-note { font-size: 15px; white-space: nowrap; }
+  /* header link ("Finde dich →"): a bordered button the height of a fingertip */
+  :where(.k-page:not(.k-quiz-page)) .k-card-cta {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  :where(.k-page:not(.k-quiz-page)) .k-card-cta:active { border-color: var(--primary-color); }
+  :where(.k-page:not(.k-quiz-page)) .k-sub-h { font-size: 16px; margin: 24px 0 12px; }
+  :where(.k-page:not(.k-quiz-page)) .k-section-h { font-size: 15px; margin: 20px 4px 0; }
+  :where(.k-page:not(.k-quiz-page)) .k-empty { font-size: 16px; line-height: 1.5; }
+  :where(.k-page:not(.k-quiz-page)) .k-empty.big { font-size: 18px; }
+
+  /* two cards side by side while each gets 400 px, otherwise stacked; a lone
+     card takes the row instead of leaving half of it empty */
+  :where(.k-page:not(.k-quiz-page)) .k-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 20px;
+  }
+  :where(.k-page:not(.k-quiz-page)) .k-grid-2 > * { min-width: 0; }
+  :where(.k-page:not(.k-quiz-page)) .k-split {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 20px;
+  }
+
+  /* chips are labels, not buttons: readable, not finger-sized. A chip that is a
+     button is sized by its owner. */
+  :where(.k-page:not(.k-quiz-page)) .k-chips { gap: 10px; }
+  :where(.k-page:not(.k-quiz-page)) .k-chip { font-size: 16px; padding: 6px 14px; border-radius: 18px; }
+
+  /* label / value rows */
+  :where(.k-page:not(.k-quiz-page)) .k-titlerow { padding: 13px 0; align-items: baseline; }
+  :where(.k-page:not(.k-quiz-page)) .k-titlerow-t { font-size: 16px; line-height: 1.4; min-width: 0; }
+  /* a long value wraps (right-aligned) instead of pushing the row out of the card */
+  :where(.k-page:not(.k-quiz-page)) .k-titlerow-m { font-size: 15px; white-space: normal; text-align: right; }
+  /* a row that is a link is a 48 px target */
+  :where(.k-page:not(.k-quiz-page)) a.k-titlerow { min-height: 48px; align-items: center; }
+
+  /* comment feed */
+  :where(.k-page:not(.k-quiz-page)) .k-comment { padding: 14px 0; }
+  :where(.k-page:not(.k-quiz-page)) .k-comment:first-child { padding-top: 0; }
+  :where(.k-page:not(.k-quiz-page)) .k-comment-author { font-size: 16px; }
+  :where(.k-page:not(.k-quiz-page)) .k-comment-likes { font-size: 15px; }
+  :where(.k-page:not(.k-quiz-page)) .k-comment-text { font-size: 16px; margin-top: 6px; }
+  :where(.k-page:not(.k-quiz-page)) .k-comment-meta { font-size: 14px; margin-top: 6px; }
+  :where(.k-page:not(.k-quiz-page)) .k-comments-2col {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 0 40px;
+  }
+  /* both columns start on the same line */
+  :where(.k-page:not(.k-quiz-page)) .k-comments-2col > .k-comment:first-child { padding-top: 14px; }
+  :where(.k-page:not(.k-quiz-page)) .k-emojis { gap: 14px; }
+  :where(.k-page:not(.k-quiz-page)) .k-emoji { font-size: 32px; }
+
+  /* superfan rows */
+  :where(.k-page:not(.k-quiz-page)) .k-fan { font-size: 16px; padding: 13px 0; align-items: baseline; }
+  :where(.k-page:not(.k-quiz-page)) .k-fan-meta { font-size: 15px; text-align: right; }
+  :where(.k-page:not(.k-quiz-page)) .k-fan-link { min-height: 48px; padding: 0 8px; align-items: center; }
+  :where(.k-page:not(.k-quiz-page)) .k-fan-link:active { background: var(--divider-color); }
+
+  /* video gallery: four across in the docked pane, the whole card is the target */
+  :where(.k-page:not(.k-quiz-page)) .k-vid-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px 16px;
+  }
+  :where(.k-page:not(.k-quiz-page)) .k-vid-title { font-size: 16px; padding: 10px 2px 4px; }
+  :where(.k-page:not(.k-quiz-page)) .k-vid-meta { font-size: 14px; line-height: 1.4; }
+  :where(.k-page:not(.k-quiz-page)) .k-vid:active img { opacity: 0.85; }
+  :where(.k-page:not(.k-quiz-page)) .k-vid:active .k-vid-title { color: var(--primary-color); }
+
+  /* sort / view switches above a list */
+  :where(.k-page:not(.k-quiz-page)) .k-sortbar { gap: 10px; margin: 4px 0 16px; }
+  :where(.k-page:not(.k-quiz-page)) .k-sortbar-label { font-size: 15px; }
+  :where(.k-page:not(.k-quiz-page)) .k-sortbtn {
+    min-height: 48px;
+    min-width: 64px;
+    padding: 0 18px;
+    border-radius: 24px;
+    font-size: 16px;
+    touch-action: manipulation;
+  }
+  :where(.k-page:not(.k-quiz-page)) .k-sortbtn:active { color: var(--primary-text-color); border-color: var(--primary-color); }
+
+  /* example videos that open under a tapped bar */
+  :where(.k-page:not(.k-quiz-page)) .k-intent-examples { margin-top: 8px; }
+
+  /* the admin table rule `tr:hover td` would stick to the last tapped row */
+  :where(.k-page:not(.k-quiz-page)) tr:hover td { background: none; }
+}
+
+/* ============================================================
+   ÜBERSICHT AND REZEPT ON THE PORTRAIT TOUCHSCREEN
+   Page-specific rules for the nine Übersicht tabs (page root
+   `.k-page[data-ov="<tab>"]`), the Werbung panel (also on the channel page)
+   and the Rezept.
+   ============================================================ */
+
+/* Figures a mouse gets from a hover title (the video count of a chip, the total
+   of an emoji, the sample behind a heatmap cell). Printed next to the thing on
+   the touchscreen, absent everywhere else. */
+.k-tap-only { display: none; }
+
+/* change cards (VideoChanges): the wrapper only exists for the portrait grid */
+.k-vchanges { display: contents; }
+
+/* Erfolg vs. Upload-Zeit: day x time-of-day grid. These were inline styles; the
+   values are the same, as classes they can be enlarged below. The cell fades as
+   a whole here (figure included), as it always did. */
+.k-success-grid { margin-top: 18px; }
+.k-success-grid table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.k-success-corner { width: 38px; }
+.k-success-grid .k-success-col { padding: 4px 2px; font-size: 11px; font-weight: 500; color: var(--fg-dim); }
+.k-success-hours { font-size: 9px; }
+.k-success-grid .k-success-dow { font-size: 11px; color: var(--fg-dim); text-align: right; padding-right: 6px; }
+.k-success-grid .k-success-cell { padding: 2px; }
+.k-success-box {
+  height: 30px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  background: var(--tint);
+  opacity: var(--o, 1);
+}
+
+@media (orientation: portrait) and (min-width: 871px) {
+  .k-tap-only { display: inline; }
+
+  /* ---- Überblick: one screen. Centred in the pane a little above the middle,
+     like the games, instead of hanging from the top edge with a fifth of the
+     screen empty below. `safe`: at a large UI scale it is taller than the pane
+     and simply starts at the top. ---- */
+  .k-page[data-ov="ueberblick"] { min-height: 100%; justify-content: safe center; padding-bottom: calc(24px + 5vh / var(--kiosk-scale, 1)); }
+  /* word-cloud chips carry an inline font size; the count beside the name is a caption */
+  .k-chip > .k-chip-count.k-tap-only { font-size: 14px; vertical-align: 0.1em; }
+  .k-emoji { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 48px; }
+  .k-emoji-n { font-size: 14px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+  /* network graph (netzwerk/NetworkGraph.tsx, shared with the admin page): the
+     edge filter becomes a slider a finger can grab, labels reach 14 px at the
+     drawn size (one viewBox unit is 1.1 px in the docked pane) */
+  .k-page[data-ov] .net-controls { gap: 8px 16px; margin-bottom: 12px; font-size: 16px; }
+  .k-page[data-ov] .net-controls label { flex: 1 1 100%; }
+  .k-page[data-ov] .net-controls strong { font-size: 16px; }
+  .k-page[data-ov] .net-controls input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 320px;
+    max-width: 640px;
+    height: 48px;
+    margin: 0;
+    padding: 20px 0;
+    border-radius: 999px;
+    background: var(--secondary-background-color);
+    background-clip: content-box;
+    outline: none;
+    touch-action: manipulation;
+  }
+  .k-page[data-ov] .net-controls input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    border: 3px solid var(--card-background-color);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+  .k-page[data-ov] .net-controls input[type="range"]::-moz-range-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    border: 3px solid var(--card-background-color);
+  }
+  .k-page[data-ov] .net-svg { max-height: none; }
+  .k-page[data-ov] .net-svg text { font-size: 13px; }
+
+  /* ---- Videos ---- */
+  /* "zum Video →" in the header of a change card: the same button as a header link */
+  .k-vchanges .k-card-h > .k-card-note > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--primary-color);
+  }
+  .k-vchanges .k-card-h > .k-card-note > a:active { border-color: var(--primary-color); }
+  /* the header carries channel and video title: let it wrap beside the button, smaller */
+  .k-vchanges .k-card-h { font-size: 20px; align-items: flex-start; }
+  .k-vchanges .k-card-h > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  /* twelve full-width cards were a screen and a half of mostly empty rows */
+  .k-vchanges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .k-vchanges > .k-card { min-width: 0; }
+  .k-vchange-titles { gap: 8px; font-size: 16px; line-height: 1.4; }
+  .k-vchange-l { flex-basis: 84px; font-size: 14px; }
+  .k-vchanges .k-variants { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .k-vchanges .k-variant-meta { font-size: 14px; }
+  .k-abtest-spark.has-tag { padding-top: 48px; }
+  /* centred on a point 20-80% along the line: at 40% wide it cannot leave the card */
+  .k-abtest-spark-tag { font-size: 14px; max-width: 40%; }
+  .k-abtest-spark-l { font-size: 14px; margin-top: 6px; }
+
+  /* ---- Werbung (SponsorsPanel, also the Werbung tab of the channel page) ---- */
+  .k-sp-search { min-height: 56px; margin: 0 0 16px; padding: 0 18px; font-size: 18px; border-radius: 10px; }
+  /* A sponsor leaderboard is up to 200 rows. Side by side while a column gets
+     370 px (so also in the docked pane at UI scale 1.25), which halves the scrolling; in a half-width card (Eigenwerbung) or a
+     narrow pane it stays one column. The detail under a tapped row spans the
+     grid; `dense` lets the neighbour of the row stay beside it, so only what is
+     below moves. */
+  .k-bars:has(> .k-bar-btn) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+    grid-auto-flow: row dense;
+    gap: 2px 28px;
+  }
+  /* (row height, type and :active come from the shared bar rules in the charts block) */
+  .k-bars:has(> .k-bar-btn) .k-bar-label { flex-basis: clamp(130px, 36%, 220px); }
+  .k-bars:has(> .k-bar-btn) .k-bar-val { flex-basis: 56px; }
+  .k-sponsor-detail { grid-column: 1 / -1; margin: 4px 0 14px; padding: 16px 18px 18px; }
+  .k-sp-text { font-size: 16px; line-height: 1.55; }
+  .k-sp-tiles { gap: 12px; margin: 14px 0; }
+  /* four across even in a half-width column */
+  .k-sp-tile { flex-basis: 76px; padding: 12px 6px; }
+  .k-sp-tile .v { font-size: 22px; }
+  .k-sp-tile .l { font-size: 14px; margin-top: 4px; }
+  .k-sp-verdict { font-size: 16px; line-height: 1.5; padding: 12px 14px; }
+
+  /* code wall: even columns instead of ragged wrapping, each code a finger-sized link */
+  .k-codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .k-code { min-width: 0; min-height: 68px; justify-content: center; padding: 10px 14px; border-radius: 8px; }
+  .k-code:active { border-color: var(--primary-color); }
+  .k-code-code { font-size: 18px; }
+  .k-code-meta { font-size: 14px; line-height: 1.3; }
+  .k-codes-old { margin-top: 20px; padding-top: 4px; }
+  .k-codes-old > summary { display: flex; align-items: center; min-height: 56px; font-size: 16px; touch-action: manipulation; }
+  .k-codes-old > summary:active { color: var(--primary-text-color); }
+
+  /* Sponsoren unter der Lupe: 160 collapsed brands, two across. An opened card
+     grows inside its own column, so the summary under the finger stays put. */
+  .k-sp-insights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    align-items: start;
+    gap: 12px 16px;
+  }
+  .k-sp-insight { min-width: 0; padding: 0 16px; }
+  .k-sp-insight > summary { align-items: center; min-height: 64px; padding: 12px 0; touch-action: manipulation; }
+  .k-sp-insight > summary:active .k-sp-brand { color: var(--primary-color); }
+  .k-sp-score small { font-size: 14px; }
+  .k-sp-brand { font-size: 19px; overflow-wrap: anywhere; }
+  .k-sp-reception { font-size: 15px; }
+  .k-sp-summary-meta { font-size: 14px; }
+  .k-sp-block { margin: 18px 0; }
+  .k-sp-block-h { font-size: 15px; margin-bottom: 10px; }
+  .k-sp-quote { font-size: 16px; padding: 10px 14px; }
+  .k-sp-controversy { font-size: 16px; }
+
+  /* political-topic wall (same panel family) */
+  .k-topics { gap: 12px; }
+  .k-topic { min-height: 48px; padding: 0 16px; border-radius: 8px; font-size: 16px; touch-action: manipulation; }
+  .k-topic:active { border-color: var(--primary-color); }
+  .k-topic-n { font-size: 14px; padding: 2px 9px; }
+
+  /* ---- tables (Sprache: signature per channel, Aktivität: ranking). Seven
+     columns each. The wrapper is a container, so a narrow pane (UI scale 1.25
+     docked: 800 px) tightens the cells and wraps the channel name; narrower
+     still, the table scrolls sideways inside its card. ---- */
+  .k-rt-wrap { container: krt / inline-size; }
+  .k-sig td:first-child, .k-rt tbody th { white-space: normal; overflow-wrap: anywhere; }
+  .k-sig { font-size: 16px; }
+  .k-sig th { padding: 10px 12px; font-size: 14px; letter-spacing: 0.02em; white-space: nowrap; }
+  .k-sig td { padding: 12px; white-space: nowrap; }
+  .k-sig td.n { font-size: 15px; }
+
+  /* ---- Aktivität ---- */
+  .k-success-grid { margin-top: 22px; }
+  .k-success-corner { width: 52px; }
+  .k-success-grid .k-success-col { padding: 6px 4px 8px; font-size: 16px; line-height: 1.35; text-transform: none; letter-spacing: 0; }
+  .k-success-hours { font-size: 14px; }
+  .k-success-grid .k-success-dow { font-size: 16px; padding-right: 10px; vertical-align: middle; }
+  .k-success-grid .k-success-cell { padding: 3px; }
+  /* only the tint fades with the score; the figure on it stays at full strength */
+  .k-success-box { position: relative; height: 52px; border-radius: 6px; font-size: 17px; background: none; opacity: 1; }
+  .k-success-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--tint);
+    opacity: var(--o, 1);
+  }
+  .k-success-val { position: relative; }
+  .k-success-val .k-tap-only { font-size: 14px; color: var(--secondary-text-color); }
+
+  .k-winners { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .k-winner { padding: 18px; gap: 8px; }
+  .k-winner-cat { font-size: 14px; letter-spacing: 0.04em; }
+  .k-winner-name { font-size: 19px; }
+  .k-winner-metric { font-size: 30px; }
+  .k-winner-ctx { font-size: 15px; }
+  .k-winner .k-winner-dot { width: 12px; height: 12px; flex-basis: 12px; }
+
+  /* ranking table: every header is a sort button */
+  .k-rt { font-size: 16px; }
+  .k-rt th, .k-rt td { padding: 13px 10px; }
+  .k-rt thead th { padding: 0; font-size: 15px; text-transform: none; letter-spacing: 0; }
+  /* channel names are row headers and inherited the admin table header: 11 px capitals */
+  .k-rt tbody th { font-size: 16px; text-transform: none; letter-spacing: 0; }
+  .k-rt-sortbtn { min-height: 52px; padding: 0 10px; touch-action: manipulation; }
+  .k-rt-sortbtn:active { color: var(--primary-text-color); }
+  .k-rt-arrow { font-size: 14px; }
+  .k-rt-sub { font-size: 14px; }
+  .k-rt-meter { width: 72px; height: 10px; border-radius: 5px; }
+  .k-rt-score { font-size: 15px; }
+  .k-rt tbody th { min-width: 150px; }
+  .k-sig td:first-child { min-width: 150px; }
+
+  /* ---- Rezept ---- */
+  .k-recipe { gap: 12px; }
+  .k-recipe-step { gap: 20px; padding: 16px 18px; }
+  .k-recipe-main { gap: 6px; }
+  .k-recipe-instruction { font-size: 19px; }
+  .k-recipe-evidence, .k-recipe-thin { font-size: 15px; }
+  .k-recipe-stat { min-width: 104px; }
+  .k-recipe-stat-v { font-size: 28px; }
+  .k-recipe-stat-l { font-size: 14px; margin-top: 4px; }
+  .k-recipe-check { gap: 14px; padding: 12px 0; }
+  .k-recipe-check-mark { flex-basis: 20px; font-size: 18px; }
+  .k-recipe-check-t { font-size: 17px; }
+  .k-recipe-check-n { font-size: 15px; }
+}
+
+@container krt (max-width: 900px) {
+  .k-sig th { padding: 10px 6px; letter-spacing: 0; }
+  .k-sig td { padding: 12px 6px; }
+  .k-rt th, .k-rt td { padding: 13px 5px; }
+  .k-rt thead th { padding: 0; font-size: 14px; }
+  .k-rt-sortbtn { padding: 0 5px; gap: 3px; }
+  .k-rt-meter { width: 36px; }
+  .k-rt-score { margin-left: 5px; }
+  /* the spread of the upload hour: under the time instead of beside it */
+  .k-rt-sub { display: block; }
+}

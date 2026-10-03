@@ -1,4 +1,5 @@
 import { fmtNum, fmtShort } from "@/lib/fmt";
+import { TapReadout } from "./ChartTap";
 
 // Extra kiosk charts — the "mind-blowing" panels: relations (correlations,
 // scatter + fit), statistical laws (Zipf, Benford, Pareto/power-law) and
@@ -179,7 +180,7 @@ export function BenfordChart({
     .join(" ");
   return (
     <div className="k-benford" style={{ height: "auto" }}>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 520, height: "auto" }}>
+      <svg className="k-benford-svg" viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 520, height: "auto" }}>
         {digits.map((d, i) => {
           const x = pad + i * bw + bw * 0.18;
           const w = bw * 0.64;
@@ -234,7 +235,7 @@ export function ZipfChart({
   const labelIdx = [0, Math.floor(pts.length * 0.25), Math.floor(pts.length * 0.6), pts.length - 1];
   return (
     <div className="k-zipf">
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 520, height: "auto" }}>
+      <svg className="k-zipf-svg" viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 520, height: "auto" }}>
         <rect x={pad} y={pad} width={W - 2 * pad} height={H - 2 * pad} fill="none" stroke={LINE} />
         <path d={path} stroke={ACCENT} strokeWidth={1.5} fill="none" vectorEffect="non-scaling-stroke" />
         {pts.map((p, i) => (
@@ -309,15 +310,19 @@ export function CrossChannelBars({
   }
   const rows = [...buckets.entries()].sort((a, b) => a[0] - b[0]);
   const max = Math.max(1, ...rows.map(([, v]) => v));
+  const label = (k: number, v: number) =>
+    `${k === maxChannels ? `${k}+` : k} ${k === 1 ? "Kanal" : "Kanäle"}: ${fmtNum(v)} Personen`;
   return (
-    <div className="k-barsv" style={{ height: 180 }}>
-      {rows.map(([k, v]) => (
-        <div className="k-barsv-col" key={k} title={`${k} Kanäle: ${fmtNum(v)} Personen`}>
-          <span className="k-barsv-bar" style={{ height: `${(v / max) * 100}%` }} />
-          <span className="k-barsv-x">{k === maxChannels ? `${k}+` : k}</span>
-        </div>
-      ))}
-    </div>
+    <TapReadout labels={rows.map(([k, v]) => label(k, v))} hint="Balken antippen zeigt den Wert">
+      <div className="k-barsv" data-tap-plot style={{ height: 180 }}>
+        {rows.map(([k, v]) => (
+          <div className="k-barsv-col" key={k} title={`${k} Kanäle: ${fmtNum(v)} Personen`}>
+            <span className="k-barsv-bar" style={{ height: `${(v / max) * 100}%` }} />
+            <span className="k-barsv-x">{k === maxChannels ? `${k}+` : k}</span>
+          </div>
+        ))}
+      </div>
+    </TapReadout>
   );
 }
 
@@ -337,7 +342,7 @@ export function CompareBars({
     <div className="k-bars">
       {data.map((d, i) => (
         <div className="k-bar-row" key={i}>
-          <span className="k-bar-label" style={{ flexBasis: 140 }}>{d.label}</span>
+          <span className="k-bar-label k-bar-label-sm">{d.label}</span>
           <span className="k-bar-track">
             <span className="k-bar-fill" style={{ width: `${(d.value / max) * 100}%`, background: d.color ?? ACCENT }} />
           </span>
@@ -374,7 +379,7 @@ export function ActivityGrid({
   }
   const cellW = 15, cellH = 18, left = 30, top = 20;
   return (
-    <div>
+    <div className="k-actgrid">
       <svg viewBox="0 0 400 170" style={{ width: "100%", maxWidth: 640, height: "auto", display: "block" }}>
         {Array.from({ length: 24 }, (_, h) =>
           h % 3 === 0 ? (

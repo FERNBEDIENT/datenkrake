@@ -1,7 +1,9 @@
 import { fmtNum, fmtShort } from "@/lib/fmt";
+import { TapReadout } from "./ChartTap";
 
-// Plain SVG charts for the kiosk. Pure server components (no interactivity needed
-// on a wall display), styled to match the Home Assistant ECharts theme: thin
+// Plain SVG charts for the kiosk. Server components; the one interactive part is
+// the tap readout (ChartTap.tsx) around charts whose values a mouse reads from a
+// tooltip. Styled to match the Home Assistant ECharts theme: thin
 // 1.5px lines, subtle --divider-color gridlines, Roboto axis labels (inherited),
 // and the --primary-color accent. Like HA's charts, area fills are *flat and
 // translucent* (HA uses `color + "3F"` ≈ 0.25 alpha for statistics areas), never
@@ -58,7 +60,8 @@ export function AreaChart({
   );
 }
 
-/** Vertical bar chart with sparse x-axis labels. */
+/** Vertical bar chart with sparse x-axis labels. The value of a bar is in its
+ *  title (mouse) and in the tap readout under the chart (touch). */
 export function BarsV({
   data,
   height = 180,
@@ -72,14 +75,16 @@ export function BarsV({
   const max = Math.max(1, ...data.map((d) => d.value));
   const everyN = Math.ceil(data.length / 12);
   return (
-    <div className="k-barsv" style={{ height }}>
-      {data.map((d, i) => (
-        <div className="k-barsv-col" key={i} title={`${d.label}: ${fmt(d.value)}`}>
-          <span className="k-barsv-bar" style={{ height: `${(d.value / max) * 100}%` }} />
-          <span className="k-barsv-x">{i % everyN === 0 ? d.label : ""}</span>
-        </div>
-      ))}
-    </div>
+    <TapReadout labels={data.map((d) => `${d.label}: ${fmt(d.value)}`)} hint="Balken antippen zeigt den Wert">
+      <div className="k-barsv" data-tap-plot style={{ height }}>
+        {data.map((d, i) => (
+          <div className="k-barsv-col" key={i} title={`${d.label}: ${fmt(d.value)}`}>
+            <span className="k-barsv-bar" style={{ height: `${(d.value / max) * 100}%` }} />
+            <span className="k-barsv-x">{i % everyN === 0 ? d.label : ""}</span>
+          </div>
+        ))}
+      </div>
+    </TapReadout>
   );
 }
 

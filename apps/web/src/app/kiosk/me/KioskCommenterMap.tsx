@@ -6,7 +6,9 @@ import { localPoint } from "../kioskDisplay";
 
 type View = { scale: number; tx: number; ty: number };
 
-const CH = 560; // canvas height
+// Canvas height when the stylesheet gives none (.k-map-wrap canvas sets it; the
+// upright touchscreen makes the map taller, see "FIND PAGES" in the kiosk CSS).
+const CH_DEFAULT = 560;
 
 export function KioskCommenterMap({
   data,
@@ -40,16 +42,21 @@ export function KioskCommenterMap({
   const hiSet = useRef<Set<number>>(new Set());
   hiSet.current = new Set(highlight);
 
+  // The canvas is as tall as the CSS makes it; drawing follows that height.
+  const ch = () => canvasRef.current?.clientHeight || CH_DEFAULT;
+
   function draw() {
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
     const dpr = window.devicePixelRatio || 1;
     const cw = wrap.clientWidth;
+    const CH = ch();
+    // a tall map is the touchscreen: labels a size up, readable at arm's length
+    const big = CH > 700;
     if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(CH * dpr)) {
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(CH * dpr);
-      canvas.style.height = CH + "px";
     }
     const ctx = canvas.getContext("2d")!;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -87,7 +94,7 @@ export function KioskCommenterMap({
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = "#f0f0f0";
-      ctx.font = "13px system-ui, sans-serif";
+      ctx.font = `${big ? 16 : 13}px system-ui, sans-serif`;
       ctx.fillText(h.title ?? h.id, x + 9, y + 4);
     }
     ctx.globalAlpha = 1;
@@ -113,7 +120,7 @@ export function KioskCommenterMap({
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = "#fff";
-        ctx.font = "bold 15px system-ui, sans-serif";
+        ctx.font = `bold ${big ? 20 : 15}px system-ui, sans-serif`;
         const name = data.names[i] || "(du)";
         ctx.fillText(name, x + 14, y + 5);
       }
@@ -125,6 +132,7 @@ export function KioskCommenterMap({
     const wrap = wrapRef.current;
     if (!wrap) return;
     const cw = wrap.clientWidth;
+    const CH = ch();
     const scale = (Math.min(cw, CH) / L) * 0.92;
     viewRef.current = { scale, tx: (cw - L * scale) / 2, ty: (CH - L * scale) / 2 };
     draw();
@@ -142,6 +150,7 @@ export function KioskCommenterMap({
       maxY = Math.max(maxY, data.ys[i]!);
     }
     const cw = wrap.clientWidth;
+    const CH = ch();
     const spanX = Math.max(120, maxX - minX);
     const spanY = Math.max(120, maxY - minY);
     const scale = Math.min(cw / spanX, CH / spanY) * 0.45;
@@ -251,11 +260,11 @@ export function KioskCommenterMap({
   function btnZoom(factor: number) {
     const wrap = wrapRef.current;
     if (!wrap) return;
-    zoomAt(wrap.clientWidth / 2, CH / 2, factor);
+    zoomAt(wrap.clientWidth / 2, ch() / 2, factor);
   }
 
   return (
-    <div>
+    <div className="k-map">
       <div className="k-map-controls">
         <button type="button" onClick={() => btnZoom(1.4)}>＋</button>
         <button type="button" onClick={() => btnZoom(1 / 1.4)}>－</button>

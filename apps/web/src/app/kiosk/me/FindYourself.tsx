@@ -80,7 +80,7 @@ export function FindYourself() {
   }, [hits]);
 
   return (
-    <div className="k-page">
+    <div className="k-page k-find-page">
       <div className="k-hero">
         <h1>Finde dich selbst</h1>
         <p>
@@ -142,7 +142,7 @@ export function FindYourself() {
       )}
 
       {map ? (
-        <section className="k-card">
+        <section className="k-card k-find-map">
           <div className="k-card-h"><span>Kommentar-Karte</span></div>
           <p className="k-card-note">
             Jeder Punkt ist eine Person, die bei mindestens {map.minChannels} der Kanäle kommentiert hat. Position =

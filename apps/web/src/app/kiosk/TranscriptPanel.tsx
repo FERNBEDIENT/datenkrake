@@ -140,7 +140,9 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
       {!channelId && (
         <section className="k-card">
           <div className="k-card-h"><span>Sprech-Signatur pro Kanal</span></div>
-          <table>
+          {/* seven columns: scrolls sideways inside the card when the pane is narrow */}
+          <div className="k-rt-wrap">
+          <table className="k-sig">
             <thead>
               <tr>
                 <th>Kanal</th>
@@ -166,6 +168,7 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
               ))}
             </tbody>
           </table>
+          </div>
           <p className="k-card-note" style={{ margin: "12px 0 0" }}>
             Sprechanteil = Redezeit geteilt durch Videolänge. Wortschatz = Guiraud-Index
             (Vielfalt der Inhaltswörter, längenrobust). n = ausgewertete Videos.
