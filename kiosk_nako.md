@@ -2,7 +2,7 @@
 
 Stand: 4. Okt. 2026 · gilt für `apps/web/src/app/kiosk/` und `apps/web/src/components/Kiosk*.tsx`
 
-Dieses Dokument legt fest, wie Zahlen, Einheiten, Satzzeichen und Begriffe im Kiosk geschrieben werden. Es ist ein reines Regelwerk: Der Bestand wird damit nicht geändert, die bekannten Abweichungen stehen in Abschnitt 9.
+Dieses Dokument legt fest, wie Zahlen, Einheiten, Satzzeichen und Begriffe im Kiosk geschrieben werden. Die Zahlenregeln (Abschnitte 2 bis 5) sind in `apps/web/src/lib/fmt.ts` umgesetzt; was im Bestand noch abweicht, steht in Abschnitt 9.
 
 Die Beispiele enthalten die echten Zeichen (geschützte Leerzeichen, Minus, Auslassungspunkte) und lassen sich so kopieren.
 
@@ -40,6 +40,11 @@ Dazu gelten diese Regeln:
 
 Raten, Faktoren und Durchschnitte unter 10 bekommen genau eine Nachkommastelle (`2,4×`, `4,0`), ab 10 sind sie ganzzahlig (`12×`). Hier bleibt „,0“ stehen, damit Spalten bündig sind und die Genauigkeit erkennbar ist. Ab 1.000 gilt Abschnitt 2.1.
 
+Zwei Fälle brauchen mehr Stellen:
+
+- **Kennzahlen zwischen 0 und 1** (Gini, Korrelation, R², Exponenten) stehen mit zwei Nachkommastellen: `0,62`.
+- **Sehr kleine Verhältnisse**, die sonst zu „0,0“ würden, stehen mit drei Nachkommastellen: `0,014` Abos pro Like.
+
 ## 3. Ausnahmen: immer exakt
 
 Diese Werte werden nie gerundet oder abgekürzt, sondern mit allen Stellen und Tausenderpunkt gezeigt:
@@ -57,6 +62,7 @@ Ohne Tausenderpunkt stehen Jahreszahlen (`2026`), IDs und Versionsnummern.
 
 - **Prozent** mit schmalem geschütztem Leerzeichen (U+202F) vor dem Zeichen, nach DIN 5008: `12 %`.
 - Prozentwerte unter 10 haben eine Nachkommastelle (`4,5 %`), ab 10 sind sie ganzzahlig (`38 %`).
+- Ganzzahlig bleiben Werte, die schon ganzzahlig entstehen: Achsenmarken (`0 %`, `50 %`), Schwellen und Spielergebnisse (`80 % richtig geraten`). Ein gerundeter Nullwert steht als `0 %`.
 - **Prozentpunkte** heißen `Pp.`: `+3 Pp.`
 - **Minus** ist das echte Minuszeichen `−` (U+2212), nicht der Bindestrich.
 - **Veränderungen** tragen immer ein Vorzeichen: `+12 %`, `−3 %`, bei null `±0 %`. Bestände tragen keins.
@@ -115,7 +121,19 @@ Zahlen vor einem Substantiv stehen immer als Ziffern (`3 Kanäle`, nicht „drei
 
 ## 8. Referenz-Algorithmus und Testfälle
 
-Der Ablauf ist: Betrag runden, Klasse wählen, formatieren. Der Code ist eine Vorlage für eine spätere Umsetzung in `apps/web/src/lib/fmt.ts` und ersetzt dort `fmtShort`.
+Die Formatierer liegen in `apps/web/src/lib/fmt.ts`. Zahlen im Kiosk laufen immer über eine dieser Funktionen, nie über `toFixed` oder ein von Hand angehängtes Zeichen.
+
+| Funktion | Zweck | Beispiel |
+|---|---|---|
+| `fmtNum` | exakter Wert (Abschnitt 3) | 1.234.567 |
+| `fmtShort` | gerundeter Wert (Abschnitt 2.1) | 1,2 Mio. |
+| `fmtRate` | Raten, Faktoren, Durchschnitte (Abschnitt 2.2) | 2,4 |
+| `fmtDec` | feste Zahl an Nachkommastellen | 0,62 |
+| `fmtPct` | Prozent, mit `signed` für Veränderungen und `digits` für feste Stellen | +12 % |
+| `fmtAgo` | relative Zeit, ausgeschrieben | vor 3 Tagen |
+| `NBSP`, `NNBSP` | geschütztes und schmales geschütztes Leerzeichen | |
+
+Der Ablauf für die gerundeten Werte ist: Betrag runden, Klasse wählen, formatieren. So arbeitet `fmtShort`:
 
 ```ts
 const STUFEN = [
@@ -147,10 +165,10 @@ function fmtKurz(n: number | null | undefined): string {
   const r = runde(Math.abs(n));
   const vz = n < 0 && r > 0 ? "−" : "";
   if (r < 1e6) return vz + ganz(r);
-  if (r < 1e7) return vz + dez(r / 1e6) + " Mio.";
-  if (r < 1e9) return vz + ganz(r / 1e6) + " Mio.";
-  if (r < 1e10) return vz + dez(r / 1e9) + " Mrd.";
-  return vz + ganz(r / 1e9) + " Mrd.";
+  if (r < 1e7) return vz + dez(r / 1e6) + "\u00a0Mio.";
+  if (r < 1e9) return vz + ganz(r / 1e6) + "\u00a0Mio.";
+  if (r < 1e10) return vz + dez(r / 1e9) + "\u00a0Mrd.";
+  return vz + ganz(r / 1e9) + "\u00a0Mrd.";
 }
 ```
 
@@ -183,39 +201,30 @@ function fmtKurz(n: number | null | undefined): string {
 | −0,4 | 0 | null ohne Vorzeichen |
 | kein Wert | – | Halbgeviertstrich |
 
-## 9. Bekannte Abweichungen im Bestand
+## 9. Stand der Umsetzung
 
-Gezählt am 4. Okt. 2026 auf Commit `e017d28` in `apps/web/src/app/kiosk/` und `apps/web/src/components/Kiosk*.tsx`. Die Zahlen sind Zeilentreffer aus `grep` und als Größenordnung zu lesen. Die Stellen bleiben vorerst unverändert und sind die Aufgabenliste für eine spätere Migration.
+Umgesetzt am 4. Okt. 2026 sind die Regeln für Zahlen, Prozent, Vorzeichen und Einheiten:
 
-**Zahlenformat**
+- `fmtShort` rundet nach Abschnitt 2.1, „Tsd.“ gibt es nicht mehr. Die eigenen Kompaktformate in `StockGame.tsx` und `VideoChanges.tsx` sind entfernt. Der Vorher/Nachher-Vergleich in `VideoChanges.tsx` zeigt exakte Werte.
+- Alle Prozentwerte laufen über `fmtPct`.
+- Negative Zahlen tragen das echte Minus, auch aus `fmtNum` und `fmtDec`.
+- Raten und Faktoren laufen über `fmtRate`, Kennzahlen über `fmtDec`. `toFixed` kommt im sichtbaren Text nicht mehr vor.
+- Einheiten: „T“, „h“, „s“, „min“, „/Wo“ und „Pkt.“ sind durch `Tage`, `Std.`, `Sek.`, `Min.`, `/Woche` und `Punkte` ersetzt. Vor abgekürzten Einheiten steht ein geschütztes Leerzeichen.
+- Relative Zeit im Kiosk läuft über `fmtAgo`, das Datum in Kacheln steht ohne führende Null.
+- Leerwerte sind einheitlich `–`.
+- Zähler, die vierstellig werden können, laufen über `fmtNum`.
 
-- `fmtShort` in `lib/fmt.ts:10` schreibt „1,2 Tsd.“, „12 Tsd.“ und „1,0 Mio.“ und rundet nicht vor der Klassenwahl. Der Kiosk nutzt die Funktion an rund 115 Stellen.
-- `shortViews` in `StockGame.tsx:60` schreibt immer eine Nachkommastelle („12,3 Tsd.“, „12,0 Mio.“).
-- `fmtViews` in `VideoChanges.tsx:41` schreibt zwei Nachkommastellen („37,42 Tsd.“), damit sich Start- und Endwert im Chart unterscheiden. Nach Abschnitt 3 gehört dort der exakte Wert hin.
-- Ein „k“ als Tausender-Suffix kommt im sichtbaren Text nicht vor, nur in Bezeichnern (`likesPer1k`) und Kommentaren.
-- Drei eigene `Intl.NumberFormat`-Instanzen für exakte Zahlen (`StockGame.tsx:51`, `ViewDuel.tsx:22`, `CommentQuiz.tsx:21`) statt `fmtNum`.
+Die Umstellung schließt die geteilten Komponenten ein, die der Kiosk einbindet (`ChannelContent`, `ReplayCurveCard`, `SponsorReplayCard`, `ViewTimeline`, `ThumbnailStats`).
 
-**Prozent, Minus, Leerzeichen**
+`lib/fmt.ts` wird auch außerhalb des Kiosks benutzt. Die Admin-Oberfläche zeigt damit dieselben gerundeten Werte, das echte Minus und den Halbgeviertstrich als Leerwert.
 
-- Prozent ohne Leerzeichen auf rund 67 Zeilen (meist `toFixed(0)}%`), mit normalem Leerzeichen auf 15 Zeilen, mit U+202F nirgends.
-- `fmtShort` setzt den Bindestrich als Minus (`lib/fmt.ts:14`), `fmtNum` und `fmtDec` übernehmen ihn aus `toLocaleString`. Das echte Minus steht bisher auf 17 Zeilen, teils von Hand ersetzt (`c/[id]/page.tsx:340`).
-- Geschützte Leerzeichen zwischen Zahl und Einheit fehlen durchgehend; es gibt drei `&nbsp;`.
+Geprüft wird am gerenderten Kiosk: Der sichtbare Text jeder Seite darf kein `%` direkt an einer Ziffer, kein „Tsd.“, keinen Dezimalpunkt und keine Kurzeinheit („T“, „h“, „s“, „min“) enthalten. Treffer in Videotiteln und Kommentaren zählen nicht, das sind fremde Texte.
 
-**Einheiten und Zeit**
+Noch offen sind Typografie und Begriffe:
 
-- `fmtRelative` in `lib/fmt.ts:42` schreibt „vor 3T“, „vor 5m“ und „vor 2Mo“ (fünf Aufrufstellen im Kiosk). `formatAge` in `StockGame.tsx`, `ViewDuel.tsx` und `StatusQuiz.tsx` schreibt bereits aus, liegt aber dreifach vor.
-- „T“ für Tage in `ChannelRhythm.tsx:187`, `page.tsx:763` und `rezept/page.tsx:266`, `:836`, `:971`.
-- Datum mit führender Null („04. Okt. 2026“) in `c/[id]/page.tsx:181`, `ChannelBarcode.tsx:41`, `ChannelRhythm.tsx:160` und `:225`, `v/[id]/page.tsx:350`. `VideoChanges.tsx:19` ist bereits richtig.
-- `fmtHl` in `HalfLifePanel.tsx:23` zeigt auch ab 10 eine Nachkommastelle („12,5 Std.“).
-
-**Typografie**
-
-- Der Geviertstrich `—` steht als Gedankenstrich auf rund 240 Zeilen mit sichtbarem Text (allein 60 in `rezept/page.tsx`), der Halbgeviertstrich mit Leerzeichen auf 12.
-- Leerwert: `"—"` auf 33 Zeilen, `"–"` auf 10; alle Formatierer in `lib/fmt.ts` geben `"-"` zurück.
-- Drei Punkte kommen im sichtbaren Text nicht vor: Von 121 Treffern für `...` sind 119 Spread-Operatoren und 2 Kommentare. Das Zeichen `…` steht bereits auf 21 Zeilen.
-- Ein Bindestrich als Gedankenstrich wurde im sichtbaren Text nicht gefunden.
-- `tabular-nums` ist in den Kiosk-Stylesheets schon verbreitet (83 Treffer). Ob alle Kacheln und Tabellen abgedeckt sind, ist nicht geprüft.
-
-**Begriffe**
-
-- „Views“ steht einmal im sichtbaren Text: `page.tsx:265` („auf 1.000 Views“).
+- Der Geviertstrich `—` steht als Gedankenstrich auf rund 240 Zeilen mit sichtbarem Text, allein 60 davon in `rezept/page.tsx`.
+- Zwischen Zahl und ausgeschriebenem Substantiv („3 Tage“, „12 Aufrufe“) steht im Fließtext noch ein normales Leerzeichen.
+- `fmtRelative` schreibt weiter „vor 3T“ und bleibt für die dichten Tabellen der Admin-Oberfläche bestehen. `formatAge` liegt in `StockGame.tsx`, `ViewDuel.tsx` und `StatusQuiz.tsx` dreifach vor.
+- „Komm.“ steht als Abkürzung in `c/[id]/page.tsx`.
+- Die nachgestellten Protokollzeilen in `KioskSettingsSections.tsx` sind als Logtext unverändert.
+- Gerade Anführungszeichen im sichtbaren Text und die Abdeckung von `tabular-nums` sind nicht geprüft.
