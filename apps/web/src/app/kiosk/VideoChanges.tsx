@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { VideoChange, VideoChangesResp } from "@/lib/api";
-import { fmtNum, fmtDec } from "@/lib/fmt";
+import { fmtNum, fmtRate, fmtPct, NBSP } from "@/lib/fmt";
 
 // Renders the "nachträglich geändert" block (videos whose title/thumbnail was
 // swapped after publishing). Extracted from the old /kiosk/aenderungen route so it
@@ -26,22 +26,8 @@ function fmtDate(isoStr: string): string {
 }
 
 function fmtAge(days: number): string {
-  if (days < 1) return `${Math.round(days * 24)} Std.`;
+  if (days < 1) return `${Math.round(days * 24)}${NBSP}Std.`;
   return `${Math.round(days)} ${Math.round(days) === 1 ? "Tag" : "Tagen"}`;
-}
-
-// Warm-tier videos crawl at <10 views/h; show a decimal there so the before/after
-// comparison doesn't round to the same number.
-function fmtVph(v: number): string {
-  return v < 10 ? v.toFixed(1).replace(".", ",") : fmtNum(Math.round(v));
-}
-
-// View counts on the chart need enough precision that the start and end labels
-// visibly differ — 37.42K, not 37K.
-function fmtViews(v: number): string {
-  if (v < 1000) return String(v);
-  if (v < 1_000_000) return fmtDec(v / 1000, 2) + " Tsd.";
-  return fmtDec(v / 1_000_000, 2) + " Mio.";
 }
 
 const KIND_LABEL: Record<VideoChange["kind"], string> = {
@@ -108,8 +94,8 @@ function Spark({ change }: { change: VideoChange }) {
         />
       </svg>
       <div className="k-abtest-spark-l">
-        <span>{fmtViews(spark[0]!.views)} Aufrufe</span>
-        <span>{fmtViews(spark[spark.length - 1]!.views)} Aufrufe</span>
+        <span>{fmtNum(spark[0]!.views)} Aufrufe</span>
+        <span>{fmtNum(spark[spark.length - 1]!.views)} Aufrufe</span>
       </div>
     </div>
   );
@@ -164,10 +150,9 @@ function ChangeCard({ change }: { change: VideoChange }) {
       )}
       {vel && (
         <p className="k-card-note" style={{ margin: "14px 0 0" }}>
-          Hat es was gebracht? {fmtVph(vel.beforeVph)} Aufrufe/h vor der Änderung →{" "}
-          {fmtVph(vel.afterVph)} Aufrufe/h danach ({vel.changePct >= 0 ? "+" : ""}
-          {vel.changePct.toFixed(0)} %). Achtung: Videos verlieren auch ohne Änderung mit dem Alter
-          an Tempo.
+          Hat es was gebracht? {fmtRate(vel.beforeVph)} Aufrufe pro Stunde vor der Änderung →{" "}
+          {fmtRate(vel.afterVph)} Aufrufe pro Stunde danach ({fmtPct(vel.changePct, { signed: true })}).
+          Achtung: Videos verlieren auch ohne Änderung mit dem Alter an Tempo.
         </p>
       )}
       <Spark change={change} />
@@ -205,7 +190,7 @@ export function VideoChanges({ data }: { data: VideoChangesResp }) {
             <div className="l">Thumbnails getauscht</div>
           </div>
           <div className="k-tile">
-            <div className="v">{summary.medianAgeDays != null ? fmtAge(summary.medianAgeDays) : "—"}</div>
+            <div className="v">{summary.medianAgeDays != null ? fmtAge(summary.medianAgeDays) : "–"}</div>
             <div className="l">typisches Videoalter dabei</div>
           </div>
         </div>

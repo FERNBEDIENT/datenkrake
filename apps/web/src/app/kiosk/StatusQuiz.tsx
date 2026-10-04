@@ -21,6 +21,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { fmtPct, fmtNum } from "@/lib/fmt";
 const ROUND_LEN = 8; // rounds per play-through
 const ROUND_SECONDS = 16; // a five-way call with a product to read needs a beat
 
@@ -127,7 +128,7 @@ function CountUp({ value }: { value: number }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [value]);
-  return <>{Math.round(disp)}</>;
+  return <>{fmtNum(Math.round(disp))}</>;
 }
 
 export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
@@ -261,9 +262,9 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
         <div className="k-card-h"><span>Durchgespielt</span></div>
         <div className="k-quiz-final-body">
           <div className="k-quiz-final-score">
-            {points}<span className="k-quiz-final-of"> / {max} Punkte</span>
+            {fmtNum(points)}<span className="k-quiz-final-of"> / {fmtNum(max)} Punkte</span>
           </div>
-          <div className="k-quiz-final-pct">{pct}% Treffsicherheit</div>
+          <div className="k-quiz-final-pct">{fmtPct(pct, { digits: 0 })} Treffsicherheit</div>
           <p className="k-quiz-final-msg">{verdict}</p>
           {showResults ? (
             <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
@@ -301,8 +302,8 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
       <div className="k-card-h">
         <span>Hype-Friedhof · Runde {pos + 1} / {windowRounds.length}</span>
         <span className="k-quiz-score">
-          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}s</span>}{" "}
-          {points} Punkte
+          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>}{" "}
+          {fmtNum(points)} Punkte
         </span>
       </div>
       <p className="k-card-note k-quiz-intro">

@@ -1,5 +1,5 @@
 import type { VideoRow, PublishingDetail, UploadRhythmChannel } from "@/lib/api";
-import { fmtNum, fmtDec } from "@/lib/fmt";
+import { fmtNum, fmtRate, NBSP } from "@/lib/fmt";
 import { DOW_FULL, fmtClock } from "./uploads/rhythm";
 import { TapReadout } from "@/components/ChartTap";
 
@@ -157,7 +157,7 @@ export function ChannelRhythm({
     const year = d.getUTCFullYear();
     const tick = year !== prevYear ? String(year) : null;
     prevYear = year;
-    const label = d.toLocaleDateString("de-DE", { day: "2-digit", month: "short", year: "numeric" });
+    const label = d.toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
     return { value: b.count, tick, title: `Woche ab ${label}: ${b.count} Upload${b.count === 1 ? "" : "s"}` };
   });
 
@@ -167,7 +167,7 @@ export function ChannelRhythm({
     const year = m.month.slice(0, 4);
     const tick = year !== prevMonthYear ? year : null;
     prevMonthYear = year;
-    return { value: m.count, tick, title: `${m.month}: ${m.count} Uploads` };
+    return { value: m.count, tick, title: `${m.month}: ${fmtNum(m.count)} Uploads` };
   });
 
   const yearMax = Math.max(1, ...detail.byYear.map((b) => b.n));
@@ -176,7 +176,7 @@ export function ChannelRhythm({
     <>
       <div className="k-tiles">
         <div className="k-tile">
-          <div className="v">{fmtDec(uploadsPerWeek, 1)}</div>
+          <div className="v">{fmtRate(uploadsPerWeek)}</div>
           <div className="l">Uploads/Woche (Ø)</div>
         </div>
         <div className="k-tile">
@@ -184,7 +184,7 @@ export function ChannelRhythm({
           <div className="l">datierte Uploads</div>
         </div>
         <div className="k-tile">
-          <div className="v">{medianGapDays != null ? `${fmtDec(medianGapDays, 1)} T` : "–"}</div>
+          <div className="v">{medianGapDays != null ? `${fmtRate(medianGapDays)}${NBSP}Tage` : "–"}</div>
           <div className="l">Median-Abstand</div>
         </div>
         <div className="k-tile">
@@ -221,9 +221,9 @@ export function ChannelRhythm({
         </p>
         <SvgBars bars={weeklyBars} />
         <p className="k-card-note" style={{ marginTop: 12, marginBottom: 0 }}>
-          {fmtNum(buckets.length)} Wochen erfasst · Ø {fmtDec(uploadsPerWeek, 1)} Uploads/Woche · stärkste Woche{" "}
-          {new Date(peakWeek.start).toLocaleDateString("de-DE", { day: "2-digit", month: "short", year: "numeric" })}{" "}
-          mit {peakWeek.count} Uploads
+          {fmtNum(buckets.length)} Wochen erfasst · Ø {fmtRate(uploadsPerWeek)} Uploads/Woche · stärkste Woche{" "}
+          {new Date(peakWeek.start).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" })}{" "}
+          mit {fmtNum(peakWeek.count)} Uploads
         </p>
       </section>
 

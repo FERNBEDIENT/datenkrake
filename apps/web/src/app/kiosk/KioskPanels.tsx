@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Activity, ChannelRow } from "@/lib/api";
-import { fmtRelative } from "@/lib/fmt";
+import { fmtAgo } from "@/lib/fmt";
 import { SettingsSection } from "./KioskSettingsSections";
 
 // MDI paths (same icon set as the rest of the kiosk chrome).
@@ -58,7 +58,7 @@ function ActivityItem({ a }: { a: Activity }) {
           <span className="k-note-detail">{a.kind === "title" ? `„${a.detail}"` : a.detail}</span>
         )}
         <span className="k-note-meta">
-          {a.channel_title ?? a.channel_id} · {fmtRelative(a.first_seen_at)}
+          {a.channel_title ?? a.channel_id} · {fmtAgo(a.first_seen_at)}
         </span>
       </span>
     </Link>
@@ -423,7 +423,7 @@ const UPDATES: UpdateItem[] = [
     d: SI.devices, color: "#2196F3", title: "Samba Share",
     sub: "Samba 12.3.0 – teilt nichts, tanzt nur", installed: "12.2.1", latest: "12.3.0",
     summary:
-      "**12.3.0** teilt weiterhin keine Dateien, tanzt dafür aber besser.\n\n- Neue Choreografie beim Mounten\n- Hüftschwung-Performance um 12 % verbessert",
+      "**12.3.0** teilt weiterhin keine Dateien, tanzt dafür aber besser.\n\n- Neue Choreografie beim Mounten\n- Hüftschwung-Performance um 12\u202f% verbessert",
   },
   {
     d: SI.info, color: "#F5A623", title: "DuckDNS",
@@ -446,7 +446,7 @@ const UPDATES: UpdateItem[] = [
   },
   {
     d: SI.dashboard, color: "#607D8B", title: "Demo-Modus für die Messe",
-    sub: "Demo-Modus 1.0.0 – läuft seit 9 h ohne Pause", installed: "0.9.0", latest: "1.0.0",
+    sub: "Demo-Modus 1.0.0 – läuft seit 9\u00a0Std. ohne Pause", installed: "0.9.0", latest: "1.0.0",
     summary:
       "**1.0.0** – läuft seit 9 Stunden ohne Pause und ohne Mittag.\n\n- Keine neuen Funktionen, nur Durchhaltevermögen\n- Bildschirmschoner aus Prinzip deaktiviert",
   },

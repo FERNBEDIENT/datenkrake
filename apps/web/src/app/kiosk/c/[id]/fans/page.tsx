@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDec, fmtPct } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { HBars, LorenzCurve } from "@/components/KioskCharts";
@@ -45,8 +45,8 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
         <h1>Superfans</h1>
         <p>
           {fmtNum(fans.superfanCount)} Zuschauer haben unter mindestens {fmtNum(fans.minVideos)} der{" "}
-          {fmtNum(fans.capturedVideos)} erfassten Videos kommentiert (≥{(fans.minShare * 100).toFixed(0)}% des Katalogs).
-          Sie schreiben {fmtNum(fans.totalComments)} Kommentare — {(fans.commentShare * 100).toFixed(0)}% aller{" "}
+          {fmtNum(fans.capturedVideos)} erfassten Videos kommentiert (≥{fmtPct(fans.minShare * 100, { digits: 0 })} des Katalogs).
+          Sie schreiben {fmtNum(fans.totalComments)} Kommentare — {fmtPct(fans.commentShare * 100)} aller{" "}
           {fmtNum(fans.channelTotalComments)} erfassten Kommentare.
         </p>
       </div>
@@ -61,7 +61,7 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
           <div className="l">ihre Kommentare</div>
         </div>
         <div className="k-tile">
-          <div className="v">{(fans.commentShare * 100).toFixed(0)}%</div>
+          <div className="v">{fmtPct(fans.commentShare * 100)}</div>
           <div className="l">aller Kommentare</div>
         </div>
         <div className="k-tile">
@@ -69,7 +69,7 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
           <div className="l">Likes gesammelt</div>
         </div>
         <div className="k-tile">
-          <div className="v">{fans.gini.toFixed(2)}</div>
+          <div className="v">{fmtDec(fans.gini, 2)}</div>
           <div className="l">Gini (Aktivität)</div>
         </div>
       </div>
@@ -112,14 +112,14 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
                 <span className="k-ft-num">♥ Creator</span>
               </div>
               {superfans.map((f, i) => {
-                const share = fans.capturedVideos > 0 ? Math.round((f.videos / fans.capturedVideos) * 100) : 0;
+                const share = fans.capturedVideos > 0 ? (f.videos / fans.capturedVideos) * 100 : 0;
                 return (
                   <Link className="k-ftrow" key={f.authorChannelId} href={`/kiosk/c/${id}/fans/${f.authorChannelId}`}>
                     <span className="k-ft-rank">{i + 1}</span>
                     <span className="k-ft-name">{f.authorName ?? "(anonym)"}</span>
                     <span className="k-ft-num">
                       {fmtNum(f.videos)}
-                      <i className="k-ft-sub">{share}%</i>
+                      <i className="k-ft-sub">{fmtPct(share)}</i>
                     </span>
                     <span className="k-ft-num">{fmtNum(f.comments)}</span>
                     <span className="k-ft-num">{fmtShort(f.totalLikes)}</span>

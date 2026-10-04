@@ -1,4 +1,4 @@
-import { fmtNum, fmtShort } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDec, fmtPct } from "@/lib/fmt";
 import { TapReadout } from "./ChartTap";
 
 // Plain SVG charts for the kiosk. Server components; the one interactive part is
@@ -123,7 +123,7 @@ export function LorenzCurve({
         <path d={curve} fill="none" stroke={ACCENT} strokeWidth={1.5} />
       </svg>
       <div className="k-lorenz-meta">
-        <div className="v">{gini.toFixed(2)}</div>
+        <div className="v">{fmtDec(gini, 2)}</div>
         <div className="l">Gini-Koeffizient</div>
         {caption ? <p className="k-card-note" style={{ margin: "8px 0 0" }}>{caption}</p> : null}
       </div>
@@ -149,9 +149,9 @@ export function SentimentBar({
         <span style={{ width: `${negativePct}%`, background: "var(--bad)" }} />
       </div>
       <div className="k-sentlegend">
-        <span><i style={{ background: "var(--good)" }} /> positiv {positivePct.toFixed(0)}%</span>
-        <span><i style={{ background: "var(--fg-mute)" }} /> neutral {neutralPct.toFixed(0)}%</span>
-        <span><i style={{ background: "var(--bad)" }} /> negativ {negativePct.toFixed(0)}%</span>
+        <span><i style={{ background: "var(--good)" }} /> positiv {fmtPct(positivePct)}</span>
+        <span><i style={{ background: "var(--fg-mute)" }} /> neutral {fmtPct(neutralPct)}</span>
+        <span><i style={{ background: "var(--bad)" }} /> negativ {fmtPct(negativePct)}</span>
       </div>
     </div>
   );

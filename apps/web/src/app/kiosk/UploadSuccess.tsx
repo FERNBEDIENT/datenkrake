@@ -1,5 +1,6 @@
 import type { UploadSuccess as UploadSuccessData, UploadSuccessBucket } from "@/lib/api";
 import { BigStat, StatGrid } from "@/components/KioskStats";
+import { fmtNum, NBSP } from "@/lib/fmt";
 
 // "Erfolg vs. Upload-Zeit" card for the Aktivität tab. Presentation only — the
 // caller fetches api.uploadSuccess() and passes the response. Success is a
@@ -66,7 +67,7 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
     <section className="k-card">
       <div className="k-card-h">
         <span>Erfolg vs. Upload-Zeit</span>
-        <span className="k-card-note" style={{ margin: 0 }}>{data.n} Videos · {data.channels} Kanäle</span>
+        <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(data.n)} Videos · {fmtNum(data.channels)} Kanäle</span>
       </div>
       <p className="k-card-note">
         Zählt nicht die rohen Aufrufe (die hängen an Kanalgröße und Alter), sondern das
@@ -93,7 +94,7 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
         )}
         {spread != null && (
           <BigStat
-            value={`${Math.round(spread)} Pkt.`}
+            value={`${Math.round(spread)}${NBSP}Punkte`}
             label="Spanne zwischen den Tagen"
             context={spread >= 10
               ? "Der Upload-Tag macht messbar einen Unterschied."
@@ -130,12 +131,12 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
                         <div
                           className="k-success-box"
                           style={cellStyle(score, n)}
-                          title={n >= MIN_CELL ? `${DOW_FULL[di]} ${BLOCKS[b]}: Perzentil ${Math.round(score)} (${n} Videos)` : `${DOW_FULL[di]} ${BLOCKS[b]}: zu wenige Videos`}
+                          title={n >= MIN_CELL ? `${DOW_FULL[di]} ${BLOCKS[b]}: Perzentil ${Math.round(score)} (${fmtNum(n)} Videos)` : `${DOW_FULL[di]} ${BLOCKS[b]}: zu wenige Videos`}
                         >
                           <span className="k-success-val">
                             {n >= MIN_CELL ? Math.round(score) : ""}
                             {/* what the hover title says, for a screen without hover */}
-                            {n >= MIN_CELL && <span className="k-tap-only"> · {n} Videos</span>}
+                            {n >= MIN_CELL && <span className="k-tap-only"> · {fmtNum(n)} Videos</span>}
                           </span>
                         </div>
                       </td>

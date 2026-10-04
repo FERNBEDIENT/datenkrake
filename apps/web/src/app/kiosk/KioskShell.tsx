@@ -103,7 +103,7 @@ function Clock() {
       <span className="k-clock-sep">|</span>
       <span className="k-clock-time">
         {time}
-        {sec && <span className="k-clock-sec">:{sec}</span>} Uhr
+        {sec && <span className="k-clock-sec">:{sec}</span>}&nbsp;Uhr
       </span>
     </span>
   );

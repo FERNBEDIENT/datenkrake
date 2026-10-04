@@ -20,6 +20,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGamePlayer, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { fmtShort, fmtRate, fmtPct, NBSP } from "@/lib/fmt";
 const ROUND_LEN = 8; // trades per play-through
 const ROUND_SECONDS = 14; // reading a chart needs a touch longer than a tap
 const START_CAPITAL = 1000; // opening depot, in €
@@ -37,7 +38,8 @@ const PY1 = 418; // baseline (x-axis)
 
 // x-axis ticks (hours since publish), placed on the sqrt time scale.
 const X_TICKS_H = [6, 24, 72, 168, 336];
-const xTickLabel = (h: number) => (h < 24 ? `${h} h` : `${Math.round(h / 24)} T`);
+const xTickLabel = (h: number) =>
+  h < 24 ? `${h}${NBSP}Std.` : `${Math.round(h / 24)}${NBSP}${h < 36 ? "Tag" : "Tage"}`;
 
 // A "nice" round step (1/2/5 × 10ⁿ) near `rough`, for y-axis gridlines.
 function niceStep(rough: number): number {
@@ -50,18 +52,10 @@ function niceStep(rough: number): number {
 
 const fmtViews = new Intl.NumberFormat("de-DE");
 const eur = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-const pct1 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
 const easeInOutCubic = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-
-// Compact views for chart labels: 12.300 → "12,3 Tsd.", 1.240.000 → "1,2 Mio."
-function shortViews(n: number): string {
-  if (n >= 1_000_000) return `${pct1.format(n / 1_000_000)} Mio.`;
-  if (n >= 1_000) return `${pct1.format(n / 1_000)} Tsd.`;
-  return fmtViews.format(Math.round(n));
-}
 
 // Relative upload age. `now` is null during SSR and the first client render (we
 // can't read the clock without a hydration mismatch), so fall back to the publish
@@ -280,7 +274,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
       reportComplete({
         score: Math.round(bankroll),
         max: null,
-        label: `${eur.format(Math.round(bankroll))} · ${retPct >= 0 ? "+" : ""}${retPct}%`,
+        label: `${eur.format(Math.round(bankroll))} · ${fmtPct(retPct, { signed: true, digits: 0 })}`,
       });
     }
   }, [done, bankroll, reportComplete]);
@@ -378,7 +372,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
             {eur.format(Math.round(bankroll))}
           </div>
           <div className={`k-quiz-final-pct ${ret >= 0 ? "k-stock-up" : "k-stock-down"}`}>
-            {retPct >= 0 ? "+" : ""}{retPct}% · aus {eur.format(Math.round(opening))} in {answered} Trades
+            {fmtPct(retPct, { signed: true, digits: 0 })} · aus {eur.format(Math.round(opening))} in {answered} Trades
           </div>
           <EquityCurve equity={equity} base={opening} />
           <p className="k-quiz-final-msg">{verdict}</p>
@@ -469,7 +463,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
       <div className="k-card-h">
         <span>Video-Börse · Runde {pos + 1} / {windowRounds.length}</span>
         <span className="k-quiz-score">
-          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}s</span>}{" "}
+          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>}{" "}
           <span className="k-stock-depot">
             Depot <b><CountUp value={shownBankroll} format={(n) => eur.format(Math.round(n))} /></b>
           </span>
@@ -504,7 +498,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
         </div>
         <div className="k-stock-quote">
           <span className="k-stock-quote-num">{fmtViews.format(round.decisionViews)}</span>
-          <span className="k-stock-quote-lbl">Aufrufe nach {round.decisionAgeH} h</span>
+          <span className="k-stock-quote-lbl">Aufrufe nach {round.decisionAgeH}&nbsp;Std.</span>
         </div>
       </div>
 
@@ -515,7 +509,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
             <g key={`y${val}`}>
               <line className="k-stock-grid" x1={PX0} y1={Y(val).toFixed(1)} x2={PX1} y2={Y(val).toFixed(1)} />
               <text className="k-stock-axis-lbl" x={PX0 - 12} y={(Y(val) + 6).toFixed(1)} textAnchor="end">
-                {shortViews(val)}
+                {fmtShort(val)}
               </text>
             </g>
           ))}
@@ -524,7 +518,12 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
           {xTicks.map((h) => (
             <g key={`x${h}`}>
               <line className="k-stock-grid" x1={geo.X(h).toFixed(1)} y1={PY0} x2={geo.X(h).toFixed(1)} y2={PY1} />
-              <text className="k-stock-axis-lbl" x={geo.X(h).toFixed(1)} y={PY1 + 30} textAnchor="middle">
+              <text
+                className="k-stock-axis-lbl"
+                x={geo.X(h).toFixed(1)}
+                y={PY1 + 30}
+                textAnchor={geo.X(h) > PX1 - 40 ? "end" : "middle"}
+              >
                 {xTickLabel(h)}
               </text>
             </g>
@@ -539,7 +538,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
           {/* market expectation — the line the bet is against (× multiple + absolute) */}
           <line className="k-stock-exp" x1={PX0} y1={yExp.toFixed(1)} x2={PX1} y2={yExp.toFixed(1)} />
           <text className="k-stock-exp-lbl" x={PX1 - 6} y={yExp - 10} textAnchor="end">
-            Erwartung ×{pct1.format(round.expectedRemaining)} · {shortViews(geo.expectedTarget)}
+            Erwartung {fmtRate(round.expectedRemaining)}× · {fmtShort(geo.expectedTarget)}
           </text>
 
           {/* history (always) + future (on reveal), each with a faint area fill */}
@@ -574,14 +573,14 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
                 y={Y(round.horizonViews) - 14}
                 textAnchor="end"
               >
-                {shortViews(round.horizonViews)}
+                {fmtShort(round.horizonViews)}
               </text>
             </>
           )}
 
           {/* entry marker label on the time axis */}
           <text className="k-stock-axis-cap" x={xDec.toFixed(1)} y={PY1 + 46} textAnchor="middle">
-            Einstieg ({round.decisionAgeH} h)
+            Einstieg ({round.decisionAgeH}&nbsp;Std.)
           </text>
         </svg>
       </div>
@@ -592,8 +591,8 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
         {phase === "deciding" ? (
           <>
             <p className="k-stock-prompt">
-              Nach {round.decisionAgeH} h hat das Video {fmtViews.format(round.decisionViews)} Aufrufe. Die
-              Börse erwartet daraus das <b>×{pct1.format(round.expectedRemaining)}</b>-fache bis Tag{" "}
+              Nach {round.decisionAgeH}&nbsp;Std. hat das Video {fmtViews.format(round.decisionViews)} Aufrufe. Die
+              Börse erwartet daraus das <b>{fmtRate(round.expectedRemaining)}</b>-fache bis Tag{" "}
               {round.horizonDays} (gestrichelt). Schlägt es die Erwartung?
             </p>
             <div className="k-stock-actions">
@@ -633,7 +632,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
                     <>{pick === "buy" ? "Strohfeuer — zu teuer gekauft." : "Dauerbrenner verpasst."} </>
                   )}
                   <span className="k-quiz-chan">
-                    ×{pct1.format(realMultiple)} statt erwartet ×{pct1.format(round.expectedRemaining)} ·{" "}
+                    {fmtRate(realMultiple)}× statt erwartet {fmtRate(round.expectedRemaining)}× ·{" "}
                     {fmtViews.format(round.horizonViews)} Aufrufe nach {round.horizonDays} Tagen
                   </span>
                 </>
@@ -643,7 +642,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
               {colorRevealed && (
                 <>
                   <span className={`k-stock-pnl-pct ${won ? "k-stock-up" : timedOut ? "" : "k-stock-down"}`}>
-                    {pnlPct >= 0 ? "+" : "−"}{pct1.format(Math.abs(pnlPct) * 100)}%
+                    {fmtPct(pnlPct * 100, { signed: true, digits: 1 })}
                   </span>
                   <span className="k-stock-pnl-eur">
                     {pnlPct >= 0 ? "+" : "−"}{eur.format(Math.abs(Math.round(bankroll - bankroll / (1 + pnlPct))))}

@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtRelative, fmtDec } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDec, fmtAgo, fmtRate, fmtPct, NBSP } from "@/lib/fmt";
 import { PublishHeatmap } from "@/components/PublishHeatmap";
 import { NetworkGraph } from "@/app/netzwerk/NetworkGraph";
 import { BarsV, LorenzCurve, SentimentBar, HBars } from "@/components/KioskCharts";
@@ -157,7 +157,7 @@ export default async function KioskHome({
 
   const durationBins =
     stats?.durations.histogram.map((b) => ({
-      label: `${Math.round(b.binStart / 60)}m`,
+      label: String(Math.round(b.binStart / 60)),
       value: b.count,
     })) ?? [];
   const monthly =
@@ -252,8 +252,8 @@ export default async function KioskHome({
               )}
               {top1 && (
                 <BigStat
-                  value={`${Math.round(top1.shareOfTotal * 100)}%`}
-                  label="der Aufrufe vom Top-1%"
+                  value={fmtPct(top1.shareOfTotal * 100)}
+                  label={"der Aufrufe vom Top\u00a01\u202f%"}
                   context={`Nur ${fmtNum(top1.count)} Videos sammeln so viel wie der ganze Rest zusammen.`}
                   tone="accent"
                 />
@@ -262,7 +262,7 @@ export default async function KioskHome({
                 <BigStat
                   value={fmtNum(likesPer1k)}
                   label="Likes je 1.000 Aufrufe"
-                  context="Mittlere Resonanz: so viele drücken auf 1.000 Views den Daumen."
+                  context="Mittlere Resonanz: so viele drücken auf 1.000 Aufrufe den Daumen."
                 />
               )}
               {comments && (
@@ -287,7 +287,7 @@ export default async function KioskHome({
             <section className="k-card">
               <div className="k-card-h">
                 <span>Welche Produkte die Szene bewegt</span>
-                <span className="k-card-note" style={{ margin: 0 }}>{llm.analyzedVideos} Videos KI-analysiert</span>
+                <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(llm.analyzedVideos)} Videos KI-analysiert</span>
               </div>
               <p className="k-card-note">
                 Von Claude aus Transkripten und Kommentaren extrahierte Produkte, Marken und Integrationen.
@@ -295,7 +295,7 @@ export default async function KioskHome({
               </p>
               <div className="k-chips">
                 {llm.products.slice(0, 40).map((p, i) => (
-                  <span key={i} className="k-chip" style={{ fontSize: `${Math.min(30, 14 + p.videos * 3)}px` }} title={`${p.videos}× Video · ${p.mentions} Nennungen`}>
+                  <span key={i} className="k-chip" style={{ fontSize: `${Math.min(30, 14 + p.videos * 3)}px` }} title={`${fmtNum(p.videos)}× Video · ${fmtNum(p.mentions)} Nennungen`}>
                     {p.name}
                     {/* the hover title's figure, for a screen without hover */}
                     <span className="k-chip-count k-tap-only">{p.videos}</span>
@@ -358,9 +358,9 @@ export default async function KioskHome({
               <div className="k-card-h"><span>Wie konzentriert ist die Szene?</span></div>
               <StatGrid>
                 <BigStat
-                  value={`${Math.round(stats.channels.entropyNormalized * 100)}%`}
+                  value={fmtPct(stats.channels.entropyNormalized * 100)}
                   label="Gleichverteilung der Uploads"
-                  context={`100% hieße: jeder Kanal lädt gleich viel. Bei ${channels.length} Kanälen liegt die Vielfalt hier.`}
+                  context={`100\u202f% hieße: jeder Kanal lädt gleich viel. Bei ${channels.length} Kanälen liegt die Vielfalt hier.`}
                 />
                 <BigStat
                   value={fmtDec(stats.channels.entropy, 2)}
@@ -371,7 +371,7 @@ export default async function KioskHome({
                   const lead = stats.channels.distribution[0];
                   return lead ? (
                     <BigStat
-                      value={`${Math.round(lead.share * 100)}%`}
+                      value={fmtPct(lead.share * 100)}
                       label="aller Videos vom aktivsten Kanal"
                       context={lead.title ?? lead.channelId}
                       tone="accent"
@@ -555,7 +555,7 @@ export default async function KioskHome({
                 <section className="k-card">
                   <div className="k-card-h"><span>Wer bekommt die Likes?</span></div>
                   <p className="k-card-note">Durchschnittliche Likes pro Kommentar nach Autor-Typ.</p>
-                  <CompareBars data={tiers} fmt={(n) => fmtDec(n, 1)} />
+                  <CompareBars data={tiers} fmt={fmtRate} />
                 </section>
               ) : null;
             })()}
@@ -572,7 +572,6 @@ export default async function KioskHome({
             const lift = (a: number, p: number) => (p > 0 ? (a / p - 1) * 100 : null);
             const heartLift = lift(ce.hearted.active.medianCommentsPer1k, ce.hearted.passive.medianCommentsPer1k);
             const replyReady = ce.replied.active.nVideos >= 5 && ce.replied.passive.nVideos >= 5;
-            const fmtRate = (n: number) => fmtDec(n, 1);
             return (
               <section className="k-card">
                 <div className="k-card-h"><span>Herzt der Creator, wird mehr geredet?</span></div>
@@ -585,7 +584,7 @@ export default async function KioskHome({
                 {heartLift != null && (
                   <StatGrid>
                     <BigStat
-                      value={`${heartLift >= 0 ? "+" : ""}${Math.round(heartLift)}%`}
+                      value={fmtPct(heartLift, { signed: true })}
                       label="mehr Kommentare je 1.000 Aufrufe"
                       context="wenn der Creator mindestens einen Kommentar geherzt hat (Median-Vergleich)."
                       tone={heartLift >= 0 ? "good" : "bad"}
@@ -743,7 +742,7 @@ export default async function KioskHome({
                 />
                 <BigStat
                   value={fmtShort(stats.views.p90)}
-                  label="Aufrufe ab dem Top-10%"
+                  label={"Aufrufe ab dem Top\u00a010\u202f%"}
                   context="Ab hier beginnen die Hits."
                 />
                 <BigStat
@@ -752,7 +751,7 @@ export default async function KioskHome({
                   tone="accent"
                 />
                 <BigStat
-                  value={`${Math.round((stats.durations.medianS / 60))} min`}
+                  value={`${Math.round(stats.durations.medianS / 60)}${NBSP}Min.`}
                   label="Median-Videolänge"
                   context={stats.durations.bimodalityCoefficient > 0.555
                     ? "Die Längen sind zweigipflig — kurze Shorts und lange Erklärvideos, wenig dazwischen."
@@ -760,16 +759,16 @@ export default async function KioskHome({
                 />
                 {stats.publishingDetail && stats.publishingDetail.medianGapDays != null && (
                   <BigStat
-                    value={`${fmtDec(stats.publishingDetail.medianGapDays, 1)} T`}
+                    value={`${fmtRate(stats.publishingDetail.medianGapDays)}${NBSP}Tage`}
                     label="zwischen zwei Uploads (Median)"
                     context="Typischer Abstand zwischen zwei Videos eines Kanals."
                   />
                 )}
                 {stats.publishingDetail && (
                   <BigStat
-                    value={`${Math.round(stats.publishingDetail.weekdayPct)}%`}
+                    value={fmtPct(stats.publishingDetail.weekdayPct)}
                     label="der Uploads werktags"
-                    context={`nur ${Math.round(stats.publishingDetail.weekendPct)}% am Wochenende — YouTube ist hier ein Bürojob.`}
+                    context={`nur ${fmtPct(stats.publishingDetail.weekendPct)} am Wochenende — YouTube ist hier ein Bürojob.`}
                   />
                 )}
               </StatGrid>
@@ -782,7 +781,7 @@ export default async function KioskHome({
                 <div className="k-card-h"><span>Video-Längen</span></div>
                 <BarsV data={durationBins} height={180} fmt={fmtNum} />
                 <p className="k-card-note">
-                  Verteilung der Videodauer (Minuten). Median {Math.round((stats?.durations.medianS ?? 0) / 60)} min.
+                  Verteilung der Videodauer (Minuten). Median {Math.round((stats?.durations.medianS ?? 0) / 60)}&nbsp;Min.
                 </p>
               </section>
             )}
@@ -836,7 +835,7 @@ export default async function KioskHome({
                     </div>
                     <div className="k-vid-title">{v.detail}</div>
                     <div className="k-vid-meta">
-                      {v.channel_title ?? "—"} · {fmtRelative(v.first_seen_at)}
+                      {v.channel_title ?? "–"} · {fmtAgo(v.first_seen_at)}
                     </div>
                   </Link>
                 ))}
@@ -849,7 +848,7 @@ export default async function KioskHome({
       {tab === "aktivitaet" && (() => {
         const DOW = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
         const peakLabel = (p: { dow: number; hour: number } | null) =>
-          p ? `${DOW[p.dow]} ${String(p.hour).padStart(2, "0")}:00` : "—";
+          p ? `${DOW[p.dow]} ${String(p.hour).padStart(2, "0")}:00` : "–";
         // dowBase shifts a cell's dow into the 0-based DOW label index.
         const peakOf = (
           cells: { dow: number; hour: number; count: number }[],
@@ -892,7 +891,7 @@ export default async function KioskHome({
               <h1>Wann ist was los?</h1>
               <p>
                 Der Tagesrhythmus der Szene (Wochentag × Stunde, Europe/Berlin). Aufrufe und Likes stammen
-                aus dem Zuwachs zwischen zwei Messungen — nur kurze Intervalle (≤ {engagement?.maxGapMinutes ?? 90} Min.)
+                aus dem Zuwachs zwischen zwei Messungen — nur kurze Intervalle (≤ {engagement?.maxGapMinutes ?? 90}&nbsp;Min.)
                 zählen, daher prägen vor allem die heiß verfolgten Videos das Bild. Kommentare nach ihrem
                 (von YouTube gerundeten) Veröffentlichungszeitpunkt.
               </p>
@@ -908,7 +907,7 @@ export default async function KioskHome({
                   tone="accent"
                 />
                 <BigStat
-                  value={likesReady ? fmtShort(engagement!.totalLikes) : "—"}
+                  value={likesReady ? fmtShort(engagement!.totalLikes) : "–"}
                   label="Likes dazugewonnen"
                   context={likesReady ? `Stärkste Phase: ${peakLabel(peakOf(likeCells, 1))}.` : "Wird ab jetzt erfasst."}
                   tone="good"

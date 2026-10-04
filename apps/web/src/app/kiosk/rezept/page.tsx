@@ -1,6 +1,6 @@
 import { api } from "@/lib/api";
 import type { KeywordTrendsResult } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDec } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDec, fmtRate, fmtPct } from "@/lib/fmt";
 import { BigStat, StatGrid, CorrelationBars, ActivityGrid } from "@/components/KioskStats";
 import { RecipeStep, RecipeCheck } from "../RecipeStep";
 import { hiddenChannelIds } from "@/lib/kioskChannels";
@@ -34,12 +34,11 @@ function median(xs: number[]): number {
 function rho(r: number): string {
   return `${r >= 0 ? "+" : "−"}${fmtDec(Math.abs(r), 2)}`;
 }
-function pct(f: number, digits = 0): string {
-  return `${(f * 100).toLocaleString("de-DE", { maximumFractionDigits: digits })}%`;
+function pct(f: number): string {
+  return fmtPct(f * 100);
 }
 function signedPct(f: number): string {
-  const v = f * 100;
-  return `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("de-DE", { maximumFractionDigits: 0 })}%`;
+  return fmtPct(f * 100, { signed: true });
 }
 
 const DOW = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -59,14 +58,14 @@ const ALL_TREND_TERMS = [...TREND_BASKET_A, ...TREND_BASKET_B];
 // Duration bands (seconds) for the exact "optimal length" computation — which band
 // of video length actually carries the highest median views in our own data.
 const DUR_BANDS: Array<{ lo: number; hi: number; label: string; short: string }> = [
-  { lo: 0, hi: 60, label: "unter 1 min", short: "unter 1 Minute" },
-  { lo: 60, hi: 180, label: "1–3 min", short: "1–3 Minuten" },
-  { lo: 180, hi: 300, label: "3–5 min", short: "3–5 Minuten" },
-  { lo: 300, hi: 480, label: "5–8 min", short: "5–8 Minuten" },
-  { lo: 480, hi: 720, label: "8–12 min", short: "8–12 Minuten" },
-  { lo: 720, hi: 1200, label: "12–20 min", short: "12–20 Minuten" },
-  { lo: 1200, hi: 1800, label: "20–30 min", short: "20–30 Minuten" },
-  { lo: 1800, hi: Infinity, label: "über 30 min", short: "über 30 Minuten" },
+  { lo: 0, hi: 60, label: "unter 1\u00a0Min.", short: "unter 1 Minute" },
+  { lo: 60, hi: 180, label: "1–3\u00a0Min.", short: "1–3 Minuten" },
+  { lo: 180, hi: 300, label: "3–5\u00a0Min.", short: "3–5 Minuten" },
+  { lo: 300, hi: 480, label: "5–8\u00a0Min.", short: "5–8 Minuten" },
+  { lo: 480, hi: 720, label: "8–12\u00a0Min.", short: "8–12 Minuten" },
+  { lo: 720, hi: 1200, label: "12–20\u00a0Min.", short: "12–20 Minuten" },
+  { lo: 1200, hi: 1800, label: "20–30\u00a0Min.", short: "20–30 Minuten" },
+  { lo: 1800, hi: Infinity, label: "über 30\u00a0Min.", short: "über 30 Minuten" },
 ];
 
 type Riser = { keyword: string; display: string; shareRecent: number; sharePrior: number; growth: number; recentVideos: number };
@@ -201,7 +200,7 @@ export default async function KioskRezeptPage() {
         ? `Halte dich kurz — knappe Videos laufen hier tendenziell besser.`
         : `Wähle die Länge nach Inhalt — sie entscheidet hier kaum über die Reichweite.`;
   if (durPair && medMin != null)
-    add(durInstr, `ρ ${rho(durPair.rho)} · Median ${medMin} min`, durPair.n);
+    add(durInstr, `ρ ${rho(durPair.rho)} · Median ${medMin}\u00a0Min.`, durPair.n);
 
   // =================== 4. Thumbnail ===================
   const faceLift = thumb?.faceLift ?? null;
@@ -235,10 +234,10 @@ export default async function KioskRezeptPage() {
       : `Lass dir Zeit beim Reden — Tempo bringt hier keinen Reichweiten-Vorteil.`
     : "";
   if (speed && speedN && trans?.overall)
-    add(wpmInstr, speedGain != null ? signedPct(speedGain) : "—", speedN);
+    add(wpmInstr, speedGain != null ? signedPct(speedGain) : "–", speedN);
   if (fillCorr && trans?.overall)
     add(
-      `Halte Füllwörter niedrig (Median ${fmtDec(trans.overall.medianFillerPer100, 1)}/100 Wörter).`,
+      `Halte Füllwörter niedrig (Median ${fmtRate(trans.overall.medianFillerPer100)}/100 Wörter).`,
       `ρ ${rho(fillCorr.spearman)}`,
       fillCorr.n,
     );
@@ -261,9 +260,9 @@ export default async function KioskRezeptPage() {
       engage.sampledIntervals,
     );
   if (weekdayPct != null && stats)
-    add("Veröffentliche werktags.", `${Math.round(weekdayPct)}%`, stats.publishingDetail.n);
+    add("Veröffentliche werktags.", fmtPct(weekdayPct), stats.publishingDetail.n);
   if (gapDays != null && stats)
-    add(`Bleib im Takt — etwa alle ${fmtDec(gapDays, 1)} Tage ein Video.`, `${fmtDec(gapDays, 1)} T`, stats.publishingDetail.n);
+    add(`Bleib im Takt — etwa alle ${fmtRate(gapDays)} Tage ein Video.`, `${fmtRate(gapDays)}\u00a0Tage`, stats.publishingDetail.n);
 
   // Upload-Zeit → Erfolg: statt roher Zuschauer-Aktivität das Aufruf-Perzentil im
   // eigenen Kanal und Upload-Jahr (50 = Kanal-Median), gebuckelt nach Wochentag ×
@@ -293,7 +292,7 @@ export default async function KioskRezeptPage() {
   const usTimingMatters = usSpread != null && usSpread >= 10;
   if (usuc && bestUsDow && bestUsBlock && usTimingMatters)
     add(
-      `Lade ${DOW[bestUsDow.key - 1]} ${BLOCKS[bestUsBlock.key]} hoch (${BLOCK_HOURS[bestUsBlock.key]} Uhr).`,
+      `Lade ${DOW[bestUsDow.key - 1]} ${BLOCKS[bestUsBlock.key]} hoch (${BLOCK_HOURS[bestUsBlock.key]}\u00a0Uhr).`,
       `Ø ${Math.round(bestUsDow.score)}. Perzentil`,
       usuc.n,
     );
@@ -323,7 +322,7 @@ export default async function KioskRezeptPage() {
   const totalComments = comments?.totals.comments ?? null;
   const topIntents = (comments?.intents ?? []).slice().sort((a, b) => b.count - a.count).slice(0, 4);
   if (positivePct != null && sentN)
-    add("Pfleg eine positive Community.", `${Math.round(positivePct)}% positiv`, sentN);
+    add("Pfleg eine positive Community.", `${fmtPct(positivePct)} positiv`, sentN);
   if (creatorReplies != null && totalComments)
     add("Beantworte Fragen und greif Wünsche auf.", `${fmtShort(creatorReplies)} Creator-Antworten`, totalComments);
 
@@ -385,7 +384,7 @@ export default async function KioskRezeptPage() {
   const productInqN = intentBy("productInquiry");
   const contentReqN = intentBy("contentRequest");
   const riserTxt = (r: typeof topRiser) =>
-    r ? `${r.display} steigt gerade (${signedPct(r.growth)} Erwähnungen, jetzt in ${pct(r.shareRecent, 1)} der Videos, ${fmtNum(r.recentVideos)} Videos)` : "";
+    r ? `${r.display} steigt gerade (${signedPct(r.growth)} Erwähnungen, jetzt in ${pct(r.shareRecent)} der Videos, ${fmtNum(r.recentVideos)} Videos)` : "";
 
   // Best "short" length: the strongest sub-3-min band, for grounding Shorts/kurz.
   const shortBand = bandStats.filter((b) => b.hi <= 180 && b.n >= 15).sort((a, b) => b.median - a.median)[0] ?? null;
@@ -556,14 +555,14 @@ export default async function KioskRezeptPage() {
   if (faceGain != null && faceN && faceN >= 30 && faceGain > 0)
     spec.push({ label: "Thumbnail", value: "Gesicht zeigen", sub: `${signedPct(faceGain)} Median-Aufrufe` });
   if (trans?.overall) spec.push({ label: "Sprechtempo", value: `${fmtNum(trans.overall.medianWpm)} W/Min.`, sub: "Median der Szene" });
-  if (bestCell) spec.push({ label: "Upload-Fenster", value: `${DOW[bestCell.dow - 1]}, ${String(bestCell.hour).padStart(2, "0")} Uhr`, sub: "stärkster Aufruf-Zuwachs" });
+  if (bestCell) spec.push({ label: "Upload-Fenster", value: `${DOW[bestCell.dow - 1]}, ${String(bestCell.hour).padStart(2, "0")}\u00a0Uhr`, sub: "stärkster Aufruf-Zuwachs" });
   if (usuc && bestUsDow && bestUsBlock && usTimingMatters)
     spec.push({
       label: "Upload-Tag (Erfolg)",
       value: `${DOW[bestUsDow.key - 1]}, ${BLOCKS[bestUsBlock.key]}`,
       sub: `Ø ${Math.round(bestUsDow.score)}. Kanal-Perzentil (n = ${fmtNum(usuc.n)})`,
     });
-  if (gapDays != null) spec.push({ label: "Takt", value: `alle ${fmtDec(gapDays, 1)} Tage`, sub: "typischer Upload-Abstand" });
+  if (gapDays != null) spec.push({ label: "Takt", value: `alle ${fmtRate(gapDays)} Tage`, sub: "typischer Upload-Abstand" });
 
   const NOTE =
     "Korrelation über 14 Kanäle, keine Garantie: die Zahl zeigt, was mit mehr Aufrufen einhergeht — nicht, dass das eine das andere verursacht.";
@@ -601,20 +600,20 @@ export default async function KioskRezeptPage() {
               return top1 ? (
                 <BigStat
                   value={pct(top1.shareOfTotal)}
-                  label="der Aufrufe vom Top-1%"
+                  label={"der Aufrufe vom Top\u00a01\u202f%"}
                   context={`Nur ${fmtNum(top1.count)} Videos sammeln so viel wie der ganze Rest.`}
                 />
               ) : null;
             })()}
             <BigStat value={fmtShort(stats.views.median)} label="Aufrufe im Median" context="Die Hälfte aller Videos bleibt darunter." />
-            <BigStat value={fmtShort(stats.views.p90)} label="Aufrufe ab dem Top-10%" context="Ab hier beginnen die Hits." />
+            <BigStat value={fmtShort(stats.views.p90)} label={"Aufrufe ab dem Top\u00a010\u202f%"} context="Ab hier beginnen die Hits." />
             {growth && (() => {
               const grown = growth.channels.filter((c) => (c.subsDelta ?? 0) > 0);
               const best = grown[0];
               return best ? (
                 <BigStat
-                  value={best.subsPctPer30d != null ? signedPct(best.subsPctPer30d) : "—"}
-                  label="schnellstes Abo-Wachstum / 30 T"
+                  value={best.subsPctPer30d != null ? signedPct(best.subsPctPer30d) : "–"}
+                  label="schnellstes Abo-Wachstum in 30 Tagen"
                   tone="good"
                   context={`${best.title ?? best.id} — von den ${grown.length} Kanälen mit messbarem Zuwachs im Zeitraum.`}
                 />
@@ -639,7 +638,7 @@ export default async function KioskRezeptPage() {
               evidence={
                 <>
                   Aufrufe und Videolänge: Spearman ρ = {rho(durPair.rho)}
-                  {medMin != null ? `. Median-Länge ${medMin} min` : ""}
+                  {medMin != null ? `. Median-Länge ${medMin} Minuten` : ""}
                   {stats && stats.durations.bimodalityCoefficient > 0.555
                     ? " — die Längen sind zweigipflig (kurze Clips und lange Erklärvideos)."
                     : "."}
@@ -707,7 +706,7 @@ export default async function KioskRezeptPage() {
               <div className="k-sub-h">Produkte, die die Szene bewegen</div>
               <div className="k-chips">
                 {llm.products.slice(0, 24).map((p, i) => (
-                  <span key={i} className="k-chip" title={`${p.videos}× Video`}>
+                  <span key={i} className="k-chip" title={`${fmtNum(p.videos)}× Video`}>
                     {p.name}
                     <span className="k-chip-count k-tap-only">{p.videos}</span>
                   </span>
@@ -739,7 +738,7 @@ export default async function KioskRezeptPage() {
                 <div className="k-recipe-main">
                   <div className="k-recipe-instruction">{r.display}</div>
                   <div className="k-recipe-evidence">
-                    jetzt in {pct(r.shareRecent, 1)} der Videos (zuvor {pct(r.sharePrior, 1)})
+                    jetzt in {pct(r.shareRecent)} der Videos (zuvor {pct(r.sharePrior)})
                     <span className="k-recipe-n"> · n = {fmtNum(r.recentVideos)} Videos</span>
                   </div>
                 </div>
@@ -823,7 +822,7 @@ export default async function KioskRezeptPage() {
                     {fmtNum(ab.summary.decided)} von {fmtNum(ab.summary.totalTests)} beobachteten A/B-Tests
                     endeten mit einer klaren Variante — gewählt von den Zuschauern per Klick
                     {ab.summary.medianDurationHours != null
-                      ? `, im Median nach ${Math.round(ab.summary.medianDurationHours)} Std.`
+                      ? `, im Median nach ${Math.round(ab.summary.medianDurationHours)}\u00a0Std.`
                       : "."}
                   </>
                 }
@@ -833,7 +832,7 @@ export default async function KioskRezeptPage() {
               <RecipeStep
                 n={changes.summary.titleChanges}
                 instruction="Ändere den Titel früh, wenn ein Video nicht zündet."
-                stat={changes.summary.medianAgeDays != null ? `${Math.round(changes.summary.medianAgeDays)} T` : undefined}
+                stat={changes.summary.medianAgeDays != null ? `${Math.round(changes.summary.medianAgeDays)}\u00a0Tage` : undefined}
                 statSub="Median-Alter"
                 evidence={
                   <>
@@ -876,13 +875,13 @@ export default async function KioskRezeptPage() {
             {fillCorr && (
               <RecipeStep
                 n={fillCorr.n}
-                instruction={`Halte Füllwörter niedrig — unter etwa ${fmtDec(trans.overall.medianFillerPer100, 1)} je 100 Wörter.`}
+                instruction={`Halte Füllwörter niedrig — unter etwa ${fmtRate(trans.overall.medianFillerPer100)} je 100 Wörter.`}
                 stat={`ρ ${rho(fillCorr.spearman)}`}
                 tone={fillCorr.spearman <= 0 ? "good" : "bad"}
                 evidence={
                   <>
                     „äh“, „halt“, „quasi“ &amp; Co. ↔ Aufrufe: Spearman ρ = {rho(fillCorr.spearman)}.
-                    Median {fmtDec(trans.overall.medianFillerPer100, 1)} Füllwörter je 100 Wörter.
+                    Median {fmtRate(trans.overall.medianFillerPer100)} Füllwörter je 100 Wörter.
                   </>
                 }
               />
@@ -914,13 +913,13 @@ export default async function KioskRezeptPage() {
               <RecipeStep
                 n={engage.sampledIntervals}
                 instruction={`Triff das aktivste Fenster: ${DOW[bestCell.dow - 1]} gegen ${String(bestCell.hour).padStart(2, "0")} Uhr.`}
-                stat={`${String(bestCell.hour).padStart(2, "0")} Uhr`}
+                stat={`${String(bestCell.hour).padStart(2, "0")}\u00a0Uhr`}
                 statSub={DOW[bestCell.dow - 1]}
                 tone="accent"
                 evidence={
                   <>
                     Der größte Aufruf-Zuwachs zwischen zwei Messungen fiel auf {DOW[bestCell.dow - 1]} um
-                    {" "}{String(bestCell.hour).padStart(2, "0")} Uhr (Europe/Berlin), über
+                    {" "}{String(bestCell.hour).padStart(2, "0")}&nbsp;Uhr (Europe/Berlin), über
                     {" "}{fmtShort(engage.totalViews)} gemessene Aufrufe.
                   </>
                 }
@@ -941,7 +940,7 @@ export default async function KioskRezeptPage() {
                   <>
                     Erfolg = Aufruf-Perzentil im eigenen Kanal und Upload-Jahr (50 = Kanal-Median).
                     Bester Tag: {DOW[bestUsDow.key - 1]} (Ø {Math.round(bestUsDow.score)}., {fmtNum(bestUsDow.n)} Videos) ·
-                    beste Tageszeit: {BLOCKS[bestUsBlock.key]} {BLOCK_HOURS[bestUsBlock.key]} Uhr
+                    beste Tageszeit: {BLOCKS[bestUsBlock.key]} {BLOCK_HOURS[bestUsBlock.key]}&nbsp;Uhr
                     (Ø {Math.round(bestUsBlock.score)}.)
                     {usSpread != null
                       ? ` — Spanne zwischen bestem und schwächstem Tag: ${Math.round(usSpread)} Punkte.`
@@ -954,12 +953,12 @@ export default async function KioskRezeptPage() {
               <RecipeStep
                 n={stats.publishingDetail.n}
                 instruction="Veröffentliche werktags, nicht am Wochenende."
-                stat={`${Math.round(weekdayPct)}%`}
+                stat={fmtPct(weekdayPct)}
                 statSub="werktags"
                 evidence={
                   <>
-                    {Math.round(weekdayPct)}% aller Uploads liegen werktags, nur
-                    {" "}{Math.round(stats.publishingDetail.weekendPct)}% am Wochenende.
+                    {fmtPct(weekdayPct)} aller Uploads liegen werktags, nur
+                    {" "}{fmtPct(stats.publishingDetail.weekendPct)} am Wochenende.
                   </>
                 }
               />
@@ -967,10 +966,10 @@ export default async function KioskRezeptPage() {
             {gapDays != null && stats && (
               <RecipeStep
                 n={stats.publishingDetail.n}
-                instruction={`Bleib im Takt — etwa alle ${fmtDec(gapDays, 1)} Tage ein Video.`}
-                stat={`${fmtDec(gapDays, 1)} T`}
+                instruction={`Bleib im Takt — etwa alle ${fmtRate(gapDays)} Tage ein Video.`}
+                stat={`${fmtRate(gapDays)}\u00a0Tage`}
                 statSub="Median-Abstand"
-                evidence={<>Typischer Abstand zwischen zwei Uploads eines Kanals: {fmtDec(gapDays, 1)} Tage (Median).</>}
+                evidence={<>Typischer Abstand zwischen zwei Uploads eines Kanals: {fmtRate(gapDays)} Tage (Median).</>}
               />
             )}
           </div>
@@ -1001,17 +1000,17 @@ export default async function KioskRezeptPage() {
               tone="accent"
               evidence={
                 <>
-                  Im Median holt ein Video {day1 != null ? pct(day1) : "—"} seiner Woche-1-Aufrufe schon am
-                  ersten Tag; nach einer Woche sind {week1 != null ? pct(week1) : "—"} erreicht.
+                  Im Median holt ein Video {day1 != null ? pct(day1) : "–"} seiner Woche-1-Aufrufe schon am
+                  ersten Tag; nach einer Woche sind {week1 != null ? pct(week1) : "–"} erreicht.
                 </>
               }
             />
           </div>
           <StatGrid>
-            <BigStat value={day1 != null ? pct(day1) : "—"} label="der Woche-1-Aufrufe an Tag 1" tone="accent" />
-            <BigStat value={week1 != null ? pct(week1) : "—"} label="der Aufrufe in Woche 1" />
+            <BigStat value={day1 != null ? pct(day1) : "–"} label="der Woche-1-Aufrufe an Tag 1" tone="accent" />
+            <BigStat value={week1 != null ? pct(week1) : "–"} label="der Aufrufe in Woche 1" />
             <BigStat
-              value={`${Math.round(half.overall.medianHalfLifeH)} Std.`}
+              value={`${Math.round(half.overall.medianHalfLifeH)}\u00a0Std.`}
               label="Halbwertszeit (Median)"
               context="Bis ein Video die Hälfte seines Tempos verliert."
             />
@@ -1040,7 +1039,7 @@ export default async function KioskRezeptPage() {
                   <>
                     Gesponserte Videos: Median {fmtShort(lift.sponsoredMedianViews)} Aufrufe
                     ({fmtNum(lift.sponsoredN)} Videos) · ohne Sponsor: {fmtShort(lift.nonSponsoredMedianViews)}
-                    ({fmtNum(lift.nonSponsoredN)}). {Math.round(sponsors.totals.sponsoredPct)}% aller
+                    ({fmtNum(lift.nonSponsoredN)}). {fmtPct(sponsors.totals.sponsoredPct)} aller
                     ausgewerteten Videos sind gesponsert.
                   </>
                 }
@@ -1055,7 +1054,7 @@ export default async function KioskRezeptPage() {
                 evidence={
                   <>
                     Häufigste Platzierung: {PLACEMENT_DE[topPlacement.placement] ?? topPlacement.placement}
-                    {" "}({fmtNum(topPlacement.count)} Ad-Reads, Ø {topPlacement.avgSeconds}s).
+                    {" "}({fmtNum(topPlacement.count)} Ad-Reads, Ø {topPlacement.avgSeconds}&nbsp;Sek.).
                   </>
                 }
               />
@@ -1074,13 +1073,13 @@ export default async function KioskRezeptPage() {
               <RecipeStep
                 n={sentN}
                 instruction="Pfleg eine positive Community — sie ist hier die Norm."
-                stat={`${Math.round(positivePct)}%`}
+                stat={fmtPct(positivePct)}
                 statSub="positiv"
                 tone="good"
                 evidence={
                   <>
-                    Automatische Tonanalyse über {fmtShort(sentN)} Kommentare: {Math.round(positivePct)}% positiv,
-                    {" "}{Math.round(comments.corpusSentiment.negativePct)}% negativ.
+                    Automatische Tonanalyse über {fmtShort(sentN)} Kommentare: {fmtPct(positivePct)} positiv,
+                    {" "}{fmtPct(comments.corpusSentiment.negativePct)} negativ.
                   </>
                 }
               />
@@ -1095,7 +1094,7 @@ export default async function KioskRezeptPage() {
                   <>
                     {fmtShort(creatorReplies)} direkte Creator-Antworten unter {fmtShort(totalComments)} erfassten
                     Kommentaren. Häufigste Anliegen:{" "}
-                    {topIntents.map((i) => i.label).join(", ") || "—"}.
+                    {topIntents.map((i) => i.label).join(", ") || "–"}.
                   </>
                 }
               />
@@ -1114,9 +1113,9 @@ export default async function KioskRezeptPage() {
                 evidence={
                   <>
                     Videos mit mindestens einem Creator-Herz: Median{" "}
-                    {fmtDec(ce.hearted.active.medianCommentsPer1k, 1)} Kommentare je 1.000 Aufrufe
+                    {fmtRate(ce.hearted.active.medianCommentsPer1k)} Kommentare je 1.000 Aufrufe
                     ({fmtNum(ce.hearted.active.nVideos)} Videos) · ohne Herz:{" "}
-                    {fmtDec(ce.hearted.passive.medianCommentsPer1k, 1)} ({fmtNum(ce.hearted.passive.nVideos)}).
+                    {fmtRate(ce.hearted.passive.medianCommentsPer1k)} ({fmtNum(ce.hearted.passive.nVideos)}).
                     {replyLift != null
                       ? ` Antwortet der Creator selbst: ${signedPct(replyLift)}.`
                       : ""}{" "}

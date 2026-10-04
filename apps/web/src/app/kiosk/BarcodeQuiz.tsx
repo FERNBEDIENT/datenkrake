@@ -13,6 +13,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { BarcodeQuizChannel } from "@/lib/api";
 import { thumbHref } from "@/lib/thumbs";
+import { fmtNum } from "@/lib/fmt";
 
 const OPTIONS_PER_ROUND = 4;
 const MIN_COLORED = 24;
@@ -155,7 +156,7 @@ export function BarcodeQuiz({ channels }: { channels: BarcodeQuizChannel[] }) {
                 <Avatar path={c.avatarPath} />
                 <span className="k-quiz-sel-name">
                   {c.title}
-                  <span className="k-quiz-sel-meta">{c.videos} Videos</span>
+                  <span className="k-quiz-sel-meta">{fmtNum(c.videos)} Videos</span>
                 </span>
                 <span className="k-quiz-sel-check" aria-hidden="true">
                   {on && (
@@ -240,7 +241,7 @@ export function BarcodeQuiz({ channels }: { channels: BarcodeQuizChannel[] }) {
               </div>
               {revealed && isWinner ? (
                 <div className="k-quiz-opt-meta">
-                  {c.videos} Videos
+                  {fmtNum(c.videos)} Videos
                   {c.firstYear != null && c.lastYear != null
                     ? c.firstYear === c.lastYear
                       ? ` · ${c.firstYear}`

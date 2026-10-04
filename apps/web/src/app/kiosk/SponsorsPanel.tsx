@@ -5,7 +5,7 @@
 // we're already looking at a single channel.
 
 import Link from "next/link";
-import { fmtNum, fmtShort, fmtDec } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDec, fmtPct } from "@/lib/fmt";
 import { BigStat, StatGrid, CompareBars } from "@/components/KioskStats";
 import { CommercialIntentChart } from "./CommercialIntentChart";
 import { SponsorBars } from "./SponsorBars";
@@ -47,7 +47,7 @@ function CodeChip({ code: c }: { code: SponsorDiscountCode }) {
     <Link href={`/kiosk/v/${c.videoId}`} className="k-code">
       <span className="k-code-code">{c.code}</span>
       <span className="k-code-meta">
-        {c.brand ?? c.channelTitle ?? "—"}
+        {c.brand ?? c.channelTitle ?? "–"}
         {DISCOUNT_LABEL[c.type] ? ` · ${DISCOUNT_LABEL[c.type]}` : ""}
       </span>
     </Link>
@@ -120,7 +120,7 @@ export function SponsorsPanel({
       <>
       <div className="k-tiles">
         <div className="k-tile">
-          <div className="v">{Math.round(sponsors.totals.sponsoredPct)}%</div>
+          <div className="v">{fmtPct(sponsors.totals.sponsoredPct)}</div>
           <div className="l">Videos mit Sponsor</div>
         </div>
         <div className="k-tile">
@@ -145,7 +145,7 @@ export function SponsorsPanel({
         <div className="k-card-h"><span>Werbung in Zahlen</span></div>
         <StatGrid>
           <BigStat
-            value={`${Math.round(sponsors.totals.sponsoredPct)}%`}
+            value={fmtPct(sponsors.totals.sponsoredPct)}
             label="der Videos sind gesponsert"
             context={`${fmtNum(sponsors.totals.videosWithSponsor)} von ${fmtNum(sponsors.analyzedVideos)} analysierten Videos enthalten mindestens eine bezahlte Platzierung.`}
             tone="accent"
@@ -254,7 +254,7 @@ export function SponsorsPanel({
                   <span className="k-bar-fill" style={{ width: `${(c.sponsoredPct / maxPct) * 100}%` }} />
                 </span>
                 <span className="k-bar-val">
-                  {Math.round(c.sponsoredPct)}% · {c.sponsored}/{c.analyzed}
+                  {fmtPct(c.sponsoredPct)} · {fmtNum(c.sponsored)}/{fmtNum(c.analyzed)}
                 </span>
               </Link>
             ))}

@@ -355,7 +355,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
       <div className="k-card-h">
         <span>Höher oder Tiefer</span>
         <span className="k-quiz-score">
-          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}s</span>} Serie:{" "}
+          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>} Serie:{" "}
           {streak} · Rekord: {best}
         </span>
       </div>

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { KeywordTrendsResult, KeywordTrendSeries, TrendSource } from "@/lib/api";
-import { fmtNum } from "@/lib/fmt";
+import { fmtNum, fmtPct } from "@/lib/fmt";
 import { useChartScrub, useDismissOutside } from "@/components/ChartTap";
 
 // "Google Trends" für die Szene: Anteil der Videos pro Monat, in denen ein Begriff
@@ -62,10 +62,6 @@ const MONTHS_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep
 function fmtMonth(m: string): string {
   const [y, mo] = m.split("-");
   return `${MONTHS_DE[Number(mo) - 1] ?? mo} ${y!.slice(2)}`;
-}
-
-function fmtPct(v: number): string {
-  return `${v >= 10 ? Math.round(v) : v.toFixed(1).replace(".", ",")} %`;
 }
 
 /** Denominator for a baseline cell, per source. Every video has a title. */
@@ -368,7 +364,7 @@ export function KeywordTrends() {
                   const maxAvg = Math.max(1e-9, ...chart.lines.map((x) => x.avg ?? 0));
                   return (
                     <div className="k-trend-avg-col" key={l.keyword} title={l.keyword}>
-                      <span className="k-trend-avg-val">{l.avg != null ? fmtPct(l.avg) : "—"}</span>
+                      <span className="k-trend-avg-val">{l.avg != null ? fmtPct(l.avg) : "–"}</span>
                       <span className="k-trend-avg-track">
                         <span
                           className="k-trend-avg-bar"
@@ -591,7 +587,7 @@ function TrendChart({
                 <span className="k-trend-dot" style={{ background: l.color }} />
                 <span className="k-trend-tip-kw">{l.keyword}</span>
                 <span className="k-trend-tip-val">
-                  {base[cur]! > 0 ? fmtPct((l.rawVideos[cur]! / base[cur]!) * 100) : "—"}
+                  {base[cur]! > 0 ? fmtPct((l.rawVideos[cur]! / base[cur]!) * 100) : "–"}
                   <span className="k-trend-tip-n"> · {fmtNum(l.rawVideos[cur]!)}</span>
                 </span>
               </div>

@@ -118,11 +118,11 @@ function SponsorCard({ s, full }: { s: SponsorInsight; full: boolean }) {
     <details className="k-sp-insight">
       <summary>
         <span className="k-sp-score" style={{ color: scoreTone(score), borderColor: scoreTone(score) }}>
-          {score > 0 ? "+" : ""}{score}<small> / 10</small>
+          {score > 0 ? "+" : ""}{fmtNum(score)}<small> / 10</small>
         </span>
         <span className="k-sp-brand">{s.brand}</span>
         <span className="k-sp-reception" style={{ color: receptionTone(c.overallReception ?? "") }}>
-          {RECEPTION_LABEL[c.overallReception] ?? c.overallReception ?? "—"}
+          {RECEPTION_LABEL[c.overallReception] ?? c.overallReception ?? "–"}
         </span>
         <span className="k-sp-summary-meta">
           {fmtNum(s.commentsAnalyzed)} Kommentare · {fmtNum(s.videosAnalyzed)} Videos
@@ -134,7 +134,7 @@ function SponsorCard({ s, full }: { s: SponsorInsight; full: boolean }) {
       <div className="k-sp-tiles">
         <div className="k-sp-tile">
           <div className="v" style={{ color: netRec > 0 ? "var(--good)" : netRec < 0 ? "var(--bad)" : undefined }}>
-            {netRec > 0 ? "+" : ""}{(netRec * 5).toFixed(0)} / 10
+            {netRec > 0 ? "+" : ""}{fmtNum(Math.round(netRec * 5))} / 10
           </div>
           <div className="l">Weiterempfehlung</div>
         </div>
@@ -147,7 +147,7 @@ function SponsorCard({ s, full }: { s: SponsorInsight; full: boolean }) {
           <div className="l">Skepsis</div>
         </div>
         <div className="k-sp-tile">
-          <div className="v">{PRICE_LABEL[c.priceSentiment] ?? c.priceSentiment ?? "—"}</div>
+          <div className="v">{PRICE_LABEL[c.priceSentiment] ?? c.priceSentiment ?? "–"}</div>
           <div className="l">Preis-Urteil</div>
         </div>
       </div>

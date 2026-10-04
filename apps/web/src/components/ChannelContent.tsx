@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ChannelContentResp, ChannelContentVideo } from "@/lib/api";
-import { fmtDec, fmtShort } from "@/lib/fmt";
+import { fmtShort, fmtNum, fmtRate } from "@/lib/fmt";
 import { BarsV, HBars } from "@/components/KioskCharts";
 import { ReplayCurveCard } from "@/components/ReplayCurveCard";
 import { SponsorReplayCard } from "@/components/SponsorReplayCard";
@@ -114,13 +114,13 @@ export function ChannelContent({
             </div>
             {heatmap.avgHookScore != null && (
               <div className="k-tile">
-                <div className="v">×{fmtDec(heatmap.avgHookScore, 2)}</div>
+                <div className="v">{fmtRate(heatmap.avgHookScore)}×</div>
                 <div className="l">Einstiegs-Stärke (Ø)</div>
               </div>
             )}
             {heatmap.avgEndScore != null && (
               <div className="k-tile">
-                <div className="v">×{fmtDec(heatmap.avgEndScore, 2)}</div>
+                <div className="v">{fmtRate(heatmap.avgEndScore)}×</div>
                 <div className="l">End-Stärke (Ø)</div>
               </div>
             )}
@@ -160,7 +160,7 @@ export function ChannelContent({
                       <ReplayCurve values={v.spark} height={32} peakPos={v.peakPos} />
                     </span>
                     <span className="k-titlerow-m" style={{ flex: "0 0 auto", whiteSpace: "nowrap" }}>
-                      ×{fmtDec(v.hookScore, 1)} · {mmss(v.peakMs)}
+                      {fmtRate(v.hookScore)}× · {mmss(v.peakMs)}
                     </span>
                   </Link>
                 ))}
@@ -196,7 +196,7 @@ export function ChannelContent({
                     <div className="k-titlerow" key={i}>
                       <span className="k-titlerow-t">{t.title}</span>
                       <span className="k-titlerow-m">
-                        {[t.artist, `${t.videos}×`].filter(Boolean).join(" · ")}
+                        {[t.artist, `${fmtNum(t.videos)}×`].filter(Boolean).join(" · ")}
                       </span>
                     </div>
                   ))}

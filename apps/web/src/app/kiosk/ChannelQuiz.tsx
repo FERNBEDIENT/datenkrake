@@ -17,6 +17,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { fmtPct } from "@/lib/fmt";
 
 function thumbHref(storagePath: string | null): string {
   if (!storagePath) return "";
@@ -210,7 +211,7 @@ export function ChannelQuiz({
           <div className="k-quiz-final-score">
             {score}<span className="k-quiz-final-of"> / {answered}</span>
           </div>
-          <div className="k-quiz-final-pct">{pct}% richtig geraten</div>
+          <div className="k-quiz-final-pct">{fmtPct(pct, { digits: 0 })} richtig geraten</div>
           <p className="k-quiz-final-msg">{verdict}</p>
           {showResults ? (
             <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
@@ -239,7 +240,7 @@ export function ChannelQuiz({
         <div className="k-card-h">
           <span>Wessen Kanal? · Runde {pos + 1} / {windowRounds.length}</span>
           <span className="k-quiz-score">
-            {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}s</span>}{" "}
+            {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>}{" "}
             {score} / {windowRounds.length} richtig
           </span>
         </div>

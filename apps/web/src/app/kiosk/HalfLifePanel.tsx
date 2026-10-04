@@ -2,7 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { fmtNum, fmtShort } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtRate, fmtPct, NBSP } from "@/lib/fmt";
 import { channelColor } from "@/components/PublishingPerChannel";
 import type { HalfLifeCurve, HalfLifeOk, HalfLifeVideo } from "@/lib/api";
 import { useChartScrub, useDismissOutside } from "@/components/ChartTap";
@@ -21,12 +21,12 @@ const AVERAGE = "#e3e7ea";
 
 // Half-life durations as a human-readable German string.
 function fmtHl(h: number): string {
-  if (h < 1) return `${Math.round(h * 60)} Min.`;
-  if (h < 48) return `${h.toLocaleString("de-DE", { maximumFractionDigits: 1 })} Std.`;
-  return `${(h / 24).toLocaleString("de-DE", { maximumFractionDigits: 1 })} Tage`;
+  if (h < 1) return `${Math.round(h * 60)}${NBSP}Min.`;
+  if (h < 48) return `${fmtRate(h)}${NBSP}Std.`;
+  return `${fmtRate(h / 24)}${NBSP}Tage`;
 }
 
-const pct = (f: number) => `${Math.round(f * 100)}%`;
+const pct = (f: number) => fmtPct(f * 100);
 
 type XY = [number, number];
 const toPoints = (pts: XY[]) => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
@@ -165,25 +165,25 @@ function AllVideosChart({
   const xTicks: Array<{ h: number; label: string }> =
     scale === "log"
       ? [
-          { h: 1, label: "1 Std." },
+          { h: 1, label: "1\u00a0Std." },
           { h: 3, label: "3" },
           { h: 6, label: "6" },
           { h: 12, label: "12" },
-          { h: 24, label: "1 Tag" },
+          { h: 24, label: "1\u00a0Tag" },
           { h: 48, label: "2" },
           { h: 96, label: "4" },
           { h: 168, label: "7" },
           { h: 240, label: "10" },
-          { h: 336, label: "14 Tage" },
+          { h: 336, label: "14\u00a0Tage" },
         ]
       : [
           { h: 0, label: "0" },
-          { h: 24, label: "1 Tag" },
+          { h: 24, label: "1\u00a0Tag" },
           { h: 48, label: "2" },
           { h: 96, label: "4" },
           { h: 168, label: "7" },
           { h: 240, label: "10" },
-          { h: 336, label: "14 Tage" },
+          { h: 336, label: "14\u00a0Tage" },
         ];
 
   const pointsOf = (c: HalfLifeCurve): XY[] =>
@@ -229,7 +229,7 @@ function AllVideosChart({
       baseOpacity={0.9}
       active={hover === c.videoId}
       dimmed={hover != null && hover !== c.videoId}
-      title={`${c.title ?? c.videoId} · ${c.channelTitle ?? "—"} · Halbwertszeit ${fmtHl(c.halfLifeH)}`}
+      title={`${c.title ?? c.videoId} · ${c.channelTitle ?? "–"} · Halbwertszeit ${fmtHl(c.halfLifeH)}`}
       onHover={(on) => setHover(on ? c.videoId : null)}
     />
   );
@@ -282,12 +282,12 @@ function AllVideosChart({
               strokeOpacity={f === 0.5 ? 0.8 : 1}
             />
             <text x={left - 6} y={yOf(f) + 3} fontSize="9" fill="var(--fg-dim)" textAnchor="end">
-              {Math.round(f * 100)}%
+              {fmtPct(f * 100, { digits: 0 })}
             </text>
           </g>
         ))}
         <text x={W - right} y={yOf(0.5) - 5} fontSize="9" fill="var(--accent)" textAnchor="end">
-          50 % — Halbwertszeit
+          50&#8239;% — Halbwertszeit
         </text>
         {xTicks.map((t) => (
           <g key={t.h}>
@@ -323,7 +323,7 @@ function AllVideosChart({
               <span style={{ color: hovered.kind === "fast" ? STROHFEUER : DAUERBRENNER }}>●</span>{" "}
               {hovered.title ?? hovered.videoId}
               <span style={{ color: "var(--fg-dim)" }}>
-                {" "}· {hovered.channelTitle ?? "—"} · Halbwertszeit {fmtHl(hovered.halfLifeH)} ·{" "}
+                {" "}· {hovered.channelTitle ?? "–"} · Halbwertszeit {fmtHl(hovered.halfLifeH)} ·{" "}
                 {fmtShort(hovered.refViews)} Aufrufe
               </span>
             </span>
@@ -439,16 +439,16 @@ function DecayChart({
   const yOf = (f: number) => top + (1 - Math.min(1, f)) * plotH;
 
   const xTicks: Array<{ h: number; label: string }> = [
-    { h: 1, label: "1 Std." },
+    { h: 1, label: "1\u00a0Std." },
     { h: 3, label: "3" },
     { h: 6, label: "6" },
     { h: 12, label: "12" },
-    { h: 24, label: "1 Tag" },
+    { h: 24, label: "1\u00a0Tag" },
     { h: 48, label: "2" },
     { h: 96, label: "4" },
     { h: 168, label: "7" },
     { h: 336, label: "14" },
-    { h: 672, label: "28 Tage" },
+    { h: 672, label: "28\u00a0Tage" },
   ];
 
   const ptsOf = (curve: (number | null)[]): XY[] =>
@@ -491,12 +491,12 @@ function DecayChart({
               strokeOpacity={f === 0.5 ? 0.8 : 1}
             />
             <text x={left - 6} y={yOf(f) + 3} fontSize="9" fill="var(--fg-dim)" textAnchor="end">
-              {Math.round(f * 100)}%
+              {fmtPct(f * 100, { digits: 0 })}
             </text>
           </g>
         ))}
         <text x={W - right} y={yOf(0.5) - 5} fontSize="9" fill="var(--accent)" textAnchor="end">
-          50 % — Halbwertszeit
+          50&#8239;% — Halbwertszeit
         </text>
         {xTicks.map((t) => (
           <g key={t.h}>
@@ -515,7 +515,7 @@ function DecayChart({
             baseOpacity={0.85}
             active={hover === c.channelId}
             dimmed={hover != null && hover !== c.channelId}
-            title={`${c.title ?? c.channelId} · Halbwertszeit ${fmtHl(c.medianHalfLifeH)} · ${c.n} Videos`}
+            title={`${c.title ?? c.channelId} · Halbwertszeit ${fmtHl(c.medianHalfLifeH)} · ${fmtNum(c.n)} Videos`}
             onHover={(on) => setHover(on ? c.channelId : null)}
           />
         ))}
@@ -537,7 +537,7 @@ function DecayChart({
             <span className="k-hl-hover-t">
               <span style={{ color: hoveredColor }}>●</span> {hovered.title ?? hovered.channelId}
               <span style={{ color: "var(--fg-dim)" }}>
-                {" "}· Halbwertszeit {fmtHl(hovered.medianHalfLifeH)} · {hovered.n} Videos
+                {" "}· Halbwertszeit {fmtHl(hovered.medianHalfLifeH)} · {fmtNum(hovered.n)} Videos
               </span>
             </span>
           </Link>
@@ -595,7 +595,7 @@ function VideoList({ videos }: { videos: HalfLifeVideo[] }) {
         <Link className="k-titlerow" key={v.videoId} href={`/kiosk/v/${v.videoId}`}>
           <span className="k-titlerow-t">{v.title ?? v.videoId}</span>
           <span className="k-titlerow-m">
-            {v.channelTitle ?? "—"} · {fmtHl(v.halfLifeH)} · {fmtShort(v.refViews)} Aufrufe
+            {v.channelTitle ?? "–"} · {fmtHl(v.halfLifeH)} · {fmtShort(v.refViews)} Aufrufe
           </span>
         </Link>
       ))}
@@ -657,7 +657,7 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
           <p className="k-card-note">
             Jede Linie ist ein einzelnes Video: Anteil seiner {data.params.refDays}-Tage-Aufrufe (y) über das
             Alter (x), normalisiert — so liegen winzige und riesige Videos in derselben Kurve. Wo eine Linie die
-            gestrichelte 50%-Marke kreuzt, ist ihre Halbwertszeit erreicht. Gezeigt sind nur die Extreme: orange
+            gestrichelte 50-%-Marke kreuzt, ist ihre Halbwertszeit erreicht. Gezeigt sind nur die Extreme: orange
             die steilsten <strong>Strohfeuer</strong> (kreuzen schon nach Stunden), grün die flachsten{" "}
             <strong>Dauerbrenner</strong>, die nach zwei Wochen noch klettern. Die weiße gestrichelte Linie ist
             der Durchschnitt aller Videos. Achse und Anzahl je Gruppe lassen sich oben umschalten.
@@ -676,7 +676,7 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
           <div className="k-card-h"><span>Der Fingerabdruck jedes Kanals</span></div>
           <p className="k-card-note">
             Jede Linie ist die typische (Median-)Kurve eines Kanals: Anteil der {data.params.refDays}-Tage-Aufrufe
-            über das Videoalter, Zeitachse logarithmisch. Wo eine Linie die gestrichelte 50%-Marke kreuzt, liegt
+            über das Videoalter, Zeitachse logarithmisch. Wo eine Linie die gestrichelte 50-%-Marke kreuzt, liegt
             die Halbwertszeit. Steile Kurven = Strohfeuer, flache = Dauerbrenner, die noch Wochen später gefunden
             werden. Die weiße gestrichelte Linie ist der Durchschnitt aller Videos.
           </p>
@@ -700,7 +700,7 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
                 <span className="k-bar-track">
                   <span className="k-bar-fill" style={{ width: `${(c.medianHalfLifeH / maxHl) * 100}%` }} />
                 </span>
-                <span className="k-bar-val">{fmtHl(c.medianHalfLifeH)} · {c.n} Videos</span>
+                <span className="k-bar-val">{fmtHl(c.medianHalfLifeH)} · {fmtNum(c.n)} Videos</span>
               </Link>
             ))}
           </div>

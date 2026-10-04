@@ -48,7 +48,7 @@ function SponsorDetail({ s }: { s: SponsorAgg }) {
             <p className="k-card-note" style={{ margin: "6px 0 0" }}>
               KI-Sponsor-Score:{" "}
               <strong style={{ color: scoreColor(llm.score) }}>
-                {llm.score > 0 ? "+" : ""}{llm.score} / 10
+                {llm.score > 0 ? "+" : ""}{fmtNum(llm.score)} / 10
               </strong>{" "}
               <span style={{ opacity: 0.7 }}>
                 ({llm.reception ? RECEPTION_DE[llm.reception] ?? llm.reception : "Skala −10…+10"})
@@ -64,7 +64,7 @@ function SponsorDetail({ s }: { s: SponsorAgg }) {
               >
                 {llm.netRecommendation == null
                   ? "–"
-                  : `${llm.netRecommendation > 0 ? "+" : ""}${(llm.netRecommendation * 5).toFixed(0)} / 10`}
+                  : `${llm.netRecommendation > 0 ? "+" : ""}${fmtNum(Math.round(llm.netRecommendation * 5))} / 10`}
               </div>
               <div className="l">Weiterempfehlung</div>
             </div>
@@ -77,7 +77,7 @@ function SponsorDetail({ s }: { s: SponsorAgg }) {
               <div className="l">Skepsis</div>
             </div>
             <div className="k-sp-tile">
-              <div className="v">{llm.priceSentiment ? PRICE_DE[llm.priceSentiment] ?? llm.priceSentiment : "—"}</div>
+              <div className="v">{llm.priceSentiment ? PRICE_DE[llm.priceSentiment] ?? llm.priceSentiment : "–"}</div>
               <div className="l">Preis-Urteil</div>
             </div>
           </div>

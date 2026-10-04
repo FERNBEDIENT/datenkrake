@@ -38,7 +38,7 @@ export function ChannelBarcode({ barcode }: { barcode: ChannelBarcodeData | null
   });
 
   const dateOf = (iso: string) =>
-    new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "short", year: "numeric" });
+    new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <section className="k-card">

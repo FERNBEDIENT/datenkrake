@@ -16,6 +16,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { fmtNum, fmtPct } from "@/lib/fmt";
 
 // storage_path → browser URL under /thumbs/ (nginx serves that prefix). Mirrors the
 // thumbHref helper on the video page: paths are stored Windows- or POSIX-style.
@@ -173,7 +174,7 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
           <div className="k-quiz-final-score">
             {score}<span className="k-quiz-final-of"> / {answered}</span>
           </div>
-          <div className="k-quiz-final-pct">{pct}% richtig geraten</div>
+          <div className="k-quiz-final-pct">{fmtPct(pct, { digits: 0 })} richtig geraten</div>
           <p className="k-quiz-final-msg">{verdict}</p>
           {showResults ? (
             <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
@@ -202,7 +203,7 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
         <div className="k-card-h">
           <span>Welche Variante hat gewonnen? · Runde {pos + 1} / {windowRounds.length}</span>
           <span className="k-quiz-score">
-            {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}s</span>}{" "}
+            {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>}{" "}
             {score} / {windowRounds.length} richtig
           </span>
         </div>
@@ -251,7 +252,7 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
                   <div className="k-quiz-result">
                     <div className="k-bar-track"><span className="k-bar-fill" style={{ width: `${share}%` }} /></div>
                     <div className="k-quiz-opt-meta">
-                      {share.toFixed(0)}% Ausspielung · {v.observationN}× gesehen
+                      {fmtPct(share)} Ausspielung · {fmtNum(v.observationN)}× gesehen
                       {isWinner ? " · Sieger" : ""}
                     </div>
                   </div>

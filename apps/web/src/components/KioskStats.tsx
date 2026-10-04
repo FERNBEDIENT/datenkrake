@@ -1,4 +1,4 @@
-import { fmtNum, fmtShort } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDec, fmtPct } from "@/lib/fmt";
 import { TapReadout } from "./ChartTap";
 
 // Extra kiosk charts — the "mind-blowing" panels: relations (correlations,
@@ -75,7 +75,7 @@ export function CorrelationBars({
             </span>
             <span className="k-corr-val" style={{ color: pos ? GOOD : BAD }}>
               {pos ? "+" : "−"}
-              {Math.abs(d.rho).toFixed(2)}
+              {fmtDec(Math.abs(d.rho), 2)}
             </span>
           </div>
         );
@@ -148,7 +148,7 @@ export function Scatter({
         {log ? <span className="k-scatter-log">log·log-Skala</span> : null}
         {fit && fit.r2 > 0 ? (
           <span className="k-scatter-fit">
-            Steigung {fit.slope.toFixed(2)} · R²&nbsp;{fit.r2.toFixed(2)}
+            Steigung {fmtDec(fit.slope, 2)} · R²&nbsp;{fmtDec(fit.r2, 2)}
           </span>
         ) : null}
       </div>
@@ -253,7 +253,7 @@ export function ZipfChart({
       </svg>
       <div className="k-chart-legend">
         <span>Häufigkeit ↓ über Rang → (log·log)</span>
-        <span>Exponent ≈ {exponent.toFixed(2)} · R² {r2.toFixed(2)}</span>
+        <span>Exponent ≈ {fmtDec(exponent, 2)} · R²&nbsp;{fmtDec(r2, 2)}</span>
       </div>
     </div>
   );
@@ -278,12 +278,12 @@ export function ParetoBars({
       {slices.map((s, i) => (
         <div className="k-pareto-row" key={i}>
           <span className="k-pareto-head">
-            Top&nbsp;{s.topPct < 1 ? s.topPct.toFixed(1) : Math.round(s.topPct)}% {unit}
+            Top&nbsp;{fmtPct(s.topPct, { digits: s.topPct < 1 ? 1 : 0 })} {unit}
           </span>
           <span className="k-pareto-track">
             <span className="k-pareto-fill" style={{ width: `${Math.min(100, s.shareOfTotal * 100)}%` }} />
           </span>
-          <span className="k-pareto-val">{Math.round(s.shareOfTotal * 100)}% der {metric}</span>
+          <span className="k-pareto-val">{fmtPct(s.shareOfTotal * 100)} der {metric}</span>
         </div>
       ))}
     </div>

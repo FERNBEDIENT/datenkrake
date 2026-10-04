@@ -19,7 +19,7 @@ export function ExampleVideoGrid({ videos }: { videos: ExampleVideo[] }) {
           </div>
           <div className="k-vid-title">{v.title ?? v.videoId}</div>
           <div className="k-vid-meta">
-            {v.channelTitle ?? "—"} · {fmtShort(v.views)} Aufrufe
+            {v.channelTitle ?? "–"} · {fmtShort(v.views)} Aufrufe
           </div>
         </Link>
       ))}

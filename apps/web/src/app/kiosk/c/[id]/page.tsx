@@ -1,5 +1,5 @@
 import { api, type GraphResp, type VideoRow } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDuration, fmtRelative } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDuration, fmtAgo, fmtDec, fmtRate, fmtPct } from "@/lib/fmt";
 import { thumbHref } from "@/lib/thumbs";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -82,7 +82,7 @@ function VideoCard({ v }: { v: VideoRow }) {
       <div className="k-vid-title">{v.title ?? v.id}</div>
       <div className="k-vid-meta">
         {fmtShort(v.views)} Aufrufe · {fmtDuration(v.duration_s)}
-        {v.published_at ? ` · ${fmtRelative(v.published_at)}` : ""}
+        {v.published_at ? ` · ${fmtAgo(v.published_at)}` : ""}
         {v.variant_count > 1 ? ` · ${v.variant_count} Titel-Tests` : ""}
       </div>
     </Link>
@@ -178,7 +178,7 @@ export default async function KioskChannelPage({
       const previews = g.items.map((it) => it.thumbUrl).filter((u): u is string => !!u);
       return {
         t: g.t,
-        dateLabel: new Date(g.t).toLocaleDateString("de-DE", { day: "2-digit", month: "short", year: "numeric" }),
+        dateLabel: new Date(g.t).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" }),
         thumbUrl: previews[0] ?? null,
         thumbUrls: previews,
         count: g.items.length,
@@ -199,16 +199,13 @@ export default async function KioskChannelPage({
   const subsPerLike = subGain != null && likesGained > 0 ? subGain / likesGained : null;
   const subsPerView = subGain != null && viewsGained > 0 ? subGain / viewsGained : null;
   // A bare ratio like 0.014 is unreadable on a tile; show enough precision when small.
-  const fmtRatio = (r: number | null): string | null =>
-    r == null
-      ? null
-      : Math.abs(r) >= 10
-        ? fmtNum(Math.round(r))
-        : Math.abs(r) >= 1
-          ? r.toFixed(2)
-          : Math.abs(r) >= 0.001
-            ? r.toFixed(3)
-            : r.toExponential(1);
+  // Formats the magnitude; the call sites add the sign.
+  const fmtRatio = (r: number | null): string | null => {
+    if (r == null) return null;
+    const a = Math.abs(r);
+    if (a >= 1 || a === 0) return fmtRate(a);
+    return a >= 0.001 ? fmtDec(a, 3) : a.toExponential(1).replace(".", ",");
+  };
   const subsPerLikeLabel = fmtRatio(subsPerLike);
   const subsPerViewLabel = fmtRatio(subsPerView);
 
@@ -254,8 +251,8 @@ export default async function KioskChannelPage({
     .filter((b) => b.videos > 0 && b.views > 0)
     .map((b) => ({
       label:
-        `${b.label} · ${b.videos} Video${b.videos === 1 ? "" : "s"}` +
-        (datedViews > 0 ? ` · ${Math.round((b.views / datedViews) * 100)}%` : ""),
+        `${b.label} · ${fmtNum(b.videos)} Video${b.videos === 1 ? "" : "s"}` +
+        (datedViews > 0 ? ` · ${fmtPct((b.views / datedViews) * 100)}` : ""),
       value: b.views,
     }));
 
@@ -337,13 +334,13 @@ export default async function KioskChannelPage({
             </div>
             {subsPerLikeLabel != null && (
               <div className="k-tile" title={`Netto ${subGain! >= 0 ? "+" : "−"}${fmtNum(Math.abs(subGain!))} Abonnenten gegen ${fmtNum(likesGained)} im Zeitraum neu gewonnene Likes (≈ ${fmtNum(Math.round(likesGained / Math.max(1, subGain!)))} Likes pro Abo)`}>
-                <div className="v">{subsPerLike! >= 0 ? "" : "−"}{subsPerLikeLabel.replace("-", "")}</div>
+                <div className="v">{subsPerLike! >= 0 ? "" : "−"}{subsPerLikeLabel}</div>
                 <div className="l">Abos pro Like (Zeitraum)</div>
               </div>
             )}
             {subsPerViewLabel != null && (
               <div className="k-tile" title={`Netto ${subGain! >= 0 ? "+" : "−"}${fmtNum(Math.abs(subGain!))} Abonnenten gegen ${fmtNum(viewsGained)} im Zeitraum neu gezählte Aufrufe (≈ ${fmtNum(Math.round(viewsGained / Math.max(1, subGain!)))} Aufrufe pro Abo)`}>
-                <div className="v">{subsPerView! >= 0 ? "" : "−"}{subsPerViewLabel.replace("-", "")}</div>
+                <div className="v">{subsPerView! >= 0 ? "" : "−"}{subsPerViewLabel}</div>
                 <div className="l">Abos pro Aufruf (Zeitraum)</div>
               </div>
             )}
@@ -358,7 +355,7 @@ export default async function KioskChannelPage({
                   <div className="l">Kommentierende</div>
                 </div>
                 <div className="k-tile">
-                  <div className="v">{c.positivePct.toFixed(0)}%</div>
+                  <div className="v">{fmtPct(c.positivePct)}</div>
                   <div className="l">positiv</div>
                 </div>
                 <Link className="k-tile k-tile-link" href={`/kiosk/c/${id}/fans`}>
@@ -374,14 +371,14 @@ export default async function KioskChannelPage({
               <div className="k-card-h"><span>Abonnenten-Verlauf</span></div>
               <ViewTimeline points={subPoints} markers={subMarkers} height={200} valueLabel="Abonnenten" markerLabel="Video-Releases" />
               <p className="k-card-note">
-                {subPoints.length} Messpunkte · aktuell {fmtShort(latestSubs)}
+                {fmtNum(subPoints.length)} Messpunkte · aktuell {fmtShort(latestSubs)}
                 {subMarkers.length > 0 ? " · Marker = Video-Releases (tippen für Details)" : ""}
                 {subsPerLikeLabel != null
-                  ? ` · +${fmtShort(Math.abs(subGain!))} Abonnenten gegen ${fmtShort(likesGained)} neue Likes ≈ ${subsPerLikeLabel.replace("-", "")} Abos pro Like`
+                  ? ` · ${subGain! >= 0 ? "+" : "−"}${fmtShort(Math.abs(subGain!))} Abonnenten gegen ${fmtShort(likesGained)} neue Likes ≈ ${subsPerLikeLabel} Abos pro Like`
                   : ""}
                 {/* the tiles explain this in a hover title only; a touchscreen has none */}
                 {subsPerViewLabel != null
-                  ? ` und gegen ${fmtShort(viewsGained)} neue Aufrufe ≈ ${subsPerViewLabel.replace("-", "")} Abos pro Aufruf`
+                  ? ` und gegen ${fmtShort(viewsGained)} neue Aufrufe ≈ ${subsPerViewLabel} Abos pro Aufruf`
                   : ""}
               </p>
             </section>
@@ -420,7 +417,7 @@ export default async function KioskChannelPage({
                     gini={gini}
                     caption={
                       topShare != null
-                        ? `Die Top ${Math.min(TOP_N, videos.length)} Videos machen ${(topShare * 100).toFixed(0)}% aller erfassten Aufrufe aus. Je tiefer die Kurve unter der Diagonale, desto stärker dominieren wenige Hits.`
+                        ? `Die Top ${Math.min(TOP_N, videos.length)} Videos machen ${fmtPct(topShare * 100)} aller erfassten Aufrufe aus. Je tiefer die Kurve unter der Diagonale, desto stärker dominieren wenige Hits.`
                         : "Je tiefer die Kurve unter der Diagonale, desto stärker dominieren wenige Hits."
                     }
                   />
@@ -444,7 +441,7 @@ export default async function KioskChannelPage({
             <section className="k-card">
               <div className="k-card-h">
                 <span>KI-Analyse: Produkte &amp; Fragen</span>
-                <span className="k-card-note" style={{ margin: 0 }}>{llm.analyzedVideos} Videos analysiert</span>
+                <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(llm.analyzedVideos)} Videos analysiert</span>
               </div>
               <div className="k-grid-2">
                 {llm.products.length > 0 && (
@@ -455,7 +452,7 @@ export default async function KioskChannelPage({
                         <div className="k-titlerow" key={i}>
                           <span className="k-titlerow-t">{p.name}</span>
                           <span className="k-titlerow-m">
-                            {[p.brand, p.category].filter(Boolean).join(" · ")} · {p.videos}×&nbsp;Video
+                            {[p.brand, p.category].filter(Boolean).join(" · ")} · {fmtNum(p.videos)}×&nbsp;Video
                           </span>
                         </div>
                       ))}
@@ -531,12 +528,12 @@ export default async function KioskChannelPage({
                           f.channelId ? (
                             <Link className="k-fan k-fan-link" key={i} href={`/kiosk/c/${id}/fans/${f.channelId}`}>
                               <span className="k-fan-name">{f.author}</span>
-                              <span className="k-fan-meta">{f.videos} Videos · {f.comments} Komm.</span>
+                              <span className="k-fan-meta">{fmtNum(f.videos)} Videos · {fmtNum(f.comments)} Komm.</span>
                             </Link>
                           ) : (
                             <div className="k-fan" key={i}>
                               <span className="k-fan-name">{f.author}</span>
-                              <span className="k-fan-meta">{f.videos} Videos · {f.comments} Komm.</span>
+                              <span className="k-fan-meta">{fmtNum(f.videos)} Videos · {fmtNum(f.comments)} Komm.</span>
                             </div>
                           ),
                         )}

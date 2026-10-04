@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDec, fmtTs } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtTs, fmtRate } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BarsV, HBars, SentimentBar } from "@/components/KioskCharts";
@@ -49,7 +49,7 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
         <Link href={`/kiosk/c/${id}/fans`} className="k-back">← Superfans · {channelTitle}</Link>
         <h1>{name}</h1>
         <p>
-          {fmtNum(a.comments)} Kommentare unter {a.videos} Videos · von {fmtTs(a.firstSeen)} bis {fmtTs(a.lastSeen)}
+          {fmtNum(a.comments)} Kommentare unter {fmtNum(a.videos)} Videos · von {fmtTs(a.firstSeen)} bis {fmtTs(a.lastSeen)}
           {a.authorChannelId.startsWith("UC") ? (
             <>
               {" · "}
@@ -75,7 +75,7 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
           <div className="l">Likes gesamt</div>
         </div>
         <div className="k-tile">
-          <div className="v">{fmtDec(a.avgLikes, 1)}</div>
+          <div className="v">{fmtRate(a.avgLikes)}</div>
           <div className="l">ø Likes/Komm.</div>
         </div>
         <div className="k-tile">

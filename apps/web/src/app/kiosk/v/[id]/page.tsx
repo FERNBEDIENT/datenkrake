@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDuration, fmtRelative, fmtTs, fmtDec } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDuration, fmtTs, fmtDec, fmtAgo, fmtRate, fmtPct } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SentimentBar } from "@/components/KioskCharts";
@@ -103,7 +103,7 @@ function AnredeProfil({
                 <span className="k-bar-track" style={{ flex: "0 0 160px", maxWidth: 160 }}>
                   <span className="k-bar-fill" style={{ width: `${(r.value / max) * 100}%` }} />
                 </span>
-                <span className="k-titlerow-m">{Math.round((r.value / total) * 100)}%</span>
+                <span className="k-titlerow-m">{fmtPct((r.value / total) * 100)}</span>
               </div>
             ))}
           </div>
@@ -146,15 +146,15 @@ function CtaProfil({ ctas, scope, perVideo }: { ctas: CtaStats; scope: string; p
               <span className="k-bar-track" style={{ flex: "0 0 160px", maxWidth: 160 }}>
                 <span className="k-bar-fill" style={{ width: `${(r.value / max) * 100}%` }} />
               </span>
-              <span className="k-titlerow-m">{r.value}×</span>
+              <span className="k-titlerow-m">{fmtNum(r.value)}×</span>
             </div>
           ))}
         </div>
       )}
       <p className="k-card-note" style={{ margin: "12px 0 0" }}>
         {perVideo != null
-          ? `Ø ${fmtDec(perVideo, 1)} Aufrufe pro Video · ${ctas.total} insgesamt erkannt`
-          : `${ctas.total} Aufrufe im Transkript erkannt`}
+          ? `Ø ${fmtRate(perVideo)} Aufrufe pro Video · ${fmtNum(ctas.total)} insgesamt erkannt`
+          : `${fmtNum(ctas.total)} Aufrufe im Transkript erkannt`}
       </p>
     </section>
   );
@@ -314,7 +314,7 @@ export default async function KioskVideoPage({
     groupFor(v.firstSeenAt).variants.push({
       title: titlesById.get(v.titleId)?.title ?? "(unbekannt)",
       thumbUrl: thumbUrlOf(v.thumbnailId),
-      meta: `${Math.round((v.observationN / variantTotal) * 100)}% Ausspielung · ${v.observationN}× · Slot ${v.customSlot ?? "—"}`,
+      meta: `${fmtPct((v.observationN / variantTotal) * 100)} Ausspielung · ${fmtNum(v.observationN)}× · Slot ${v.customSlot ?? "–"}`,
     });
   }
   // Only worth marking when something actually changed (>1 event or real A/B tests).
@@ -347,7 +347,7 @@ export default async function KioskVideoPage({
           const count = g.variants.length || Math.max(g.titles.length, previews.length, 1);
           return {
             t: g.t,
-            dateLabel: new Date(g.t).toLocaleDateString("de-DE", { day: "2-digit", month: "short", year: "numeric" }),
+            dateLabel: new Date(g.t).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" }),
             thumbUrl: previews[0] ?? defaultThumb,
             thumbUrls: previews,
             count,
@@ -406,7 +406,7 @@ export default async function KioskVideoPage({
             <div className="k-tile"><div className="v">{fmtShort(latest?.views ?? null)}</div><div className="l">Aufrufe</div></div>
             {latest?.likes != null && <div className="k-tile"><div className="v">{fmtShort(latest.likes)}</div><div className="l">Likes</div></div>}
             {latest?.comments != null && <div className="k-tile"><div className="v">{fmtShort(latest.comments)}</div><div className="l">Kommentare</div></div>}
-            {likeRate != null && <div className="k-tile"><div className="v">{fmtDec(likeRate, 1)}%</div><div className="l">Like-Quote</div></div>}
+            {likeRate != null && <div className="k-tile"><div className="v">{fmtPct(likeRate)}</div><div className="l">Like-Quote</div></div>}
             <div className="k-tile"><div className="v">{fmtDuration(video.durationS)}</div><div className="l">{video.isShort ? "Short" : "Dauer"}</div></div>
             <div className="k-tile">
               <div
@@ -414,7 +414,7 @@ export default async function KioskVideoPage({
                 style={isSponsored ? { color: "var(--warn)" } : undefined}
                 title={sponsorNames.length > 1 ? sponsorNames.join(", ") : undefined}
               >
-                {!hasSponsorData ? "—" : isSponsored ? (sponsorBy ?? "Ja") : "Nein"}
+                {!hasSponsorData ? "–" : isSponsored ? (sponsorBy ?? "Ja") : "Nein"}
               </div>
               <div className="l">
                 {!hasSponsorData ? "Sponsoring (keine Daten)" : isSponsored && sponsorBy ? "Gesponsert von" : "Gesponsert"}
@@ -424,7 +424,7 @@ export default async function KioskVideoPage({
             <div className="k-tile"><div className="v">{variants.length}</div><div className="l">A/B-Varianten</div></div>
             <div className="k-tile"><div className="v">{thumbnails.length}</div><div className="l">Thumbnails</div></div>
             <div className="k-tile"><div className="v">{titles.length}</div><div className="l">Titel-Versionen</div></div>
-            <div className="k-tile"><div className="v">{video.tier}</div><div className="l">Tier · {fmtRelative(video.lastPolledAt)}</div></div>
+            <div className="k-tile"><div className="v">{video.tier}</div><div className="l">Tier · {fmtAgo(video.lastPolledAt)}</div></div>
           </div>
         </div>
       </div>
@@ -478,7 +478,7 @@ export default async function KioskVideoPage({
             )}
           </div>
           <p className="k-card-note" style={{ margin: "10px 0 0" }}>
-            {viewSeries.length} Messpunkte im Messzeitraum
+            {fmtNum(viewSeries.length)} Messpunkte im Messzeitraum
             {tlMarkers.length > 0 ? " · Marker = neue Titel/Thumbnails (tippen für Varianten)" : ""}
           </p>
         </section>
@@ -514,7 +514,7 @@ export default async function KioskVideoPage({
                     <div className="k-variant-title">{t?.title ?? "(unbekannt)"}</div>
                     <div className="k-bar-track"><span className="k-bar-fill" style={{ width: `${share}%` }} /></div>
                     <div className="k-variant-meta">
-                      {share.toFixed(0)}% Ausspielung · {vv.observationN}× gesehen · Slot {vv.customSlot ?? "—"}
+                      {fmtPct(share)} Ausspielung · {fmtNum(vv.observationN)}× gesehen · Slot {vv.customSlot ?? "–"}
                     </div>
                   </div>
                 );
@@ -631,7 +631,7 @@ export default async function KioskVideoPage({
             <div className="k-tiles" style={{ marginBottom: 16 }}>
               <div className="k-tile"><div className="v">{fmtShort(ca.commentCount)}</div><div className="l">Kommentare</div></div>
               <div className="k-tile"><div className="v">{fmtShort(ca.uniqueAuthors)}</div><div className="l">Personen</div></div>
-              <div className="k-tile"><div className="v">{ca.questionRate.toFixed(0)}%</div><div className="l">Fragen</div></div>
+              <div className="k-tile"><div className="v">{fmtPct(ca.questionRate)}</div><div className="l">Fragen</div></div>
               <div className="k-tile"><div className="v">{fmtShort(ca.totalLikes)}</div><div className="l">Likes</div></div>
             </div>
             <SentimentBar
@@ -808,7 +808,7 @@ export default async function KioskVideoPage({
             <div className="k-card-h"><span>Transkript-Analyse</span></div>
             <div className="k-tiles" style={{ marginBottom: va.catchphrases.length > 0 || va.topFillers.length > 0 ? 16 : 0 }}>
               {va.wordsPerMinute != null && (
-                <div className="k-tile"><div className="v">{Math.round(va.wordsPerMinute)}</div><div className="l">Wörter/Min</div></div>
+                <div className="k-tile"><div className="v">{Math.round(va.wordsPerMinute)}</div><div className="l">Wörter/Min.</div></div>
               )}
               {va.fleschGerman != null && (
                 <div className="k-tile"><div className="v">{Math.round(va.fleschGerman)}</div><div className="l">Lesbarkeit (Flesch)</div></div>
@@ -816,7 +816,7 @@ export default async function KioskVideoPage({
               <div className="k-tile"><div className="v">{Math.round(va.fillerRate)}</div><div className="l">Füllwörter/1000</div></div>
               <div className="k-tile"><div className="v">{Math.round(va.mtld)}</div><div className="l">Wortvielfalt (MTLD)</div></div>
               <div className="k-tile"><div className="v">{fmtDec(va.sentiment.normalizedScore, 2)}</div><div className="l">Stimmung (−1…1)</div></div>
-              <div className="k-tile"><div className="v">{Math.round(va.lexicalDensity * 100)}%</div><div className="l">Inhaltswörter</div></div>
+              <div className="k-tile"><div className="v">{fmtPct(va.lexicalDensity * 100)}</div><div className="l">Inhaltswörter</div></div>
               {va.sponsorMentionCount > 0 && (
                 <div className="k-tile"><div className="v">{va.sponsorMentionCount}</div><div className="l">Sponsor-Hinweise</div></div>
               )}
@@ -880,7 +880,7 @@ export default async function KioskVideoPage({
               {titles.map((t) => (
                 <div className="k-titlerow" key={t.id}>
                   <span className="k-titlerow-t">{t.isCanonical ? "★ " : ""}{t.title}</span>
-                  <span className="k-titlerow-m">{fmtRelative(t.firstSeenAt)} · {t.observationN}×</span>
+                  <span className="k-titlerow-m">{fmtAgo(t.firstSeenAt)} · {fmtNum(t.observationN)}×</span>
                 </div>
               ))}
             </div>

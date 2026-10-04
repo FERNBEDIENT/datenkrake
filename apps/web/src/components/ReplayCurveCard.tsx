@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { ChannelContentResp } from "@/lib/api";
+import { fmtPct } from "@/lib/fmt";
 
 type Heatmap = NonNullable<Extract<ChannelContentResp, { status: "ok" }>["heatmap"]>;
 type AdSegments = Heatmap["adSegments"];
@@ -107,7 +108,7 @@ export function ReplayCurveCard({
             <i className="k-tl-leg-line" style={{ background: "var(--bad)", height: 8, opacity: 0.6 }} /> Werbung / Sponsor
           </span>
           <span className="k-card-note" style={{ margin: 0 }}>
-            am häufigsten bei {Math.round(ad.peakPos * 100)} % der Laufzeit ({Math.round(ad.peakShare * 100)} % der Videos)
+            am häufigsten bei {fmtPct(ad.peakPos * 100)} der Laufzeit ({fmtPct(ad.peakShare * 100)} der Videos)
             · Quellen: SponsorBlock ({ad.sponsorblockVideos}) + Transkript ({ad.transcriptVideos}), {ad.videos} Videos
           </span>
         </div>

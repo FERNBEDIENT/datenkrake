@@ -17,6 +17,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { fmtPct } from "@/lib/fmt";
 
 const fmtLikes = new Intl.NumberFormat("de-DE");
 
@@ -159,7 +160,7 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
           <div className="k-quiz-final-score">
             {score}<span className="k-quiz-final-of"> / {answered}</span>
           </div>
-          <div className="k-quiz-final-pct">{pct}% richtig geraten</div>
+          <div className="k-quiz-final-pct">{fmtPct(pct, { digits: 0 })} richtig geraten</div>
           <p className="k-quiz-final-msg">{verdict}</p>
           {showResults ? (
             <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
@@ -187,7 +188,7 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
       <div className="k-card-h">
         <span>Top-Kommentar · Runde {pos + 1} / {windowRounds.length}</span>
         <span className="k-quiz-score">
-          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}s</span>}{" "}
+          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>}{" "}
           {score} / {windowRounds.length} richtig
         </span>
       </div>
@@ -233,7 +234,7 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
               disabled={revealed}
             >
               <div className="k-comquiz-author">
-                {opt.author ?? "—"}
+                {opt.author ?? "–"}
                 {opt.isCreator && <span className="k-comquiz-badge">Creator</span>}
               </div>
               <div className="k-comquiz-text">{opt.text}</div>

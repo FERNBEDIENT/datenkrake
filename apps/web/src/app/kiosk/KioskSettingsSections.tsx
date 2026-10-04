@@ -353,12 +353,12 @@ function SystemSection({ onOpen }: Ctx) {
 
   const rows: SetItem[] = [
     // the one real setting in here
-    { d: SI.monitor, color: "#546E7A", title: "Anzeige", sub: `Skalierung ${pct(scale)} %, Uhr, Seitenleiste, Tastatur – nur auf diesem Gerät, mit PIN`, section: "sys-display" },
+    { d: SI.monitor, color: "#546E7A", title: "Anzeige", sub: `Skalierung ${pct(scale)}\u202f%, Uhr, Seitenleiste, Tastatur – nur auf diesem Gerät, mit PIN`, section: "sys-display" },
     { d: SI.update, color: "#4A5963", title: "Updates", sub: "31 ausstehende Updates", section: "sys-updates" },
     { d: SI.console, color: "#4A5963", title: "Protokolle", sub: "Die Protokolle des Systems anzeigen", section: "sys-logs" },
     { d: SI.cloudLock, color: "#0288D1", title: "Backups", sub: "Letztes Backup: noch nie (Trust-Based Backup glaubt an dich)", section: "sys-backups" },
     { d: SI.network, color: "#3263C3", title: "Netzwerk", sub: "Externer Zugriff: aktiviert", section: "sys-network" },
-    { d: SI.harddisk, color: "#4CAF50", title: "Speicher", sub: "78 % belegt · 41 GB frei", section: "sys-storage" },
+    { d: SI.harddisk, color: "#4CAF50", title: "Speicher", sub: "78\u202f% belegt · 41\u00a0GB frei", section: "sys-storage" },
     { d: SI.chip, color: "#E48629", title: "Hardware", sub: "Generic x86-64 · 8 GB RAM (OOM-gefährdet)", section: "sys-hardware" },
     { d: SI.cog, color: "#301ABE", title: "Analysen", sub: "Nutzungsdaten an niemanden senden", section: "sys-analytics" },
   ];
@@ -548,7 +548,7 @@ function DisplaySettings({ onLock }: { onLock: () => void }) {
           >
             <Glyph d={SI.minus} />
           </button>
-          <span className="k-scale-val">{pct(scale)} %</span>
+          <span className="k-scale-val">{pct(scale)}&#8239;%</span>
           <button
             type="button"
             className="k-scale-step"
@@ -568,7 +568,7 @@ function DisplaySettings({ onLock }: { onLock: () => void }) {
               aria-pressed={scale === p}
               onClick={() => setScale(p)}
             >
-              {pct(p)} %
+              {pct(p)}&#8239;%
             </button>
           ))}
         </div>
@@ -709,7 +709,7 @@ function SysStorage() {
         <div className="k-kv-h">
           <span className="k-set-ico" style={{ background: "#4CAF50" }}><Glyph d={SI.harddisk} /></span>
           <span className="k-set-text">
-            <span className="k-set-title">78 % belegt</span>
+            <span className="k-set-title">78&#8239;% belegt</span>
             <span className="k-set-sub">41 GB frei von 187 GB</span>
           </span>
         </div>
@@ -720,7 +720,7 @@ function SysStorage() {
           {parts.map((p) => (
             <div className="k-kv-row" key={p.label}>
               <dt><span className="k-bar-dot" style={{ background: p.color }} /> {p.label}</dt>
-              <dd>{p.val} %</dd>
+              <dd>{p.val}&#8239;%</dd>
             </div>
           ))}
         </dl>
@@ -814,7 +814,7 @@ function DevicesSection({ channels, tab }: Ctx) {
       { d: SI.shape, color: "#2D338F", title: "binary_sensor.worker", sub: "Status: an" },
     ],
     helpers: [
-      { d: SI.cog, color: "#4D2EA4", title: "Eingabe: Poll-Intervall", sub: "input_number · 5 min" },
+      { d: SI.cog, color: "#4D2EA4", title: "Eingabe: Poll-Intervall", sub: "input_number · 5\u00a0Min." },
       { d: SI.cog, color: "#4D2EA4", title: "Schalter: Maps aktiviert", sub: "input_boolean · aus" },
     ],
   };
@@ -884,8 +884,8 @@ function AutomationsSection({ tab }: Ctx) {
       { key: "act", kind: "actions" },
     ];
     rows = [
-      { id: "1", icon: SI.scriptText, name: "Backfill LLM-Analyse", area: "—", last: "vor 2 Tagen" },
-      { id: "2", icon: SI.scriptText, name: "Thumbnails neu prüfen", area: "—", last: "vor 5 Stunden" },
+      { id: "1", icon: SI.scriptText, name: "Backfill LLM-Analyse", area: "–", last: "vor 2 Tagen" },
+      { id: "2", icon: SI.scriptText, name: "Thumbnails neu prüfen", area: "–", last: "vor 5 Stunden" },
       { id: "3", icon: SI.scriptText, name: "Ratte aus Gulli entfernen", area: "Gulli", last: "noch nie" },
     ];
   } else {
@@ -1057,7 +1057,7 @@ function PeopleSection({ tab }: Ctx) {
   ];
   const persons: DTRow[] = [
     { id: "1", icon: SI.account, name: "Zuhause", user: "Zuhause", state: "Zuhause" },
-    { id: "2", icon: SI.account, name: "Standdienst", user: "—", state: "Abwesend" },
+    { id: "2", icon: SI.account, name: "Standdienst", user: "–", state: "Abwesend" },
   ];
   const userCols: DTCol[] = [
     { key: "icon", kind: "icon" },

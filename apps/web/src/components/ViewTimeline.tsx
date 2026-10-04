@@ -223,7 +223,7 @@ export function ViewTimeline({
                     />
                   ))
                 )}
-                {multiple && <span className="k-tl-flag-badge">×{m.count}</span>}
+                {multiple && <span className="k-tl-flag-badge">{m.count}×</span>}
               </button>
               <span className="k-tl-stem" />
             </div>

@@ -2,7 +2,7 @@ import type { UploadRhythm, UploadRhythmChannel } from "@/lib/api";
 import { UploadCompare } from "./uploads/UploadCompare";
 import { RegularityTable } from "./uploads/RegularityTable";
 import { chanColor, fmtClock, DOW_FULL } from "./uploads/rhythm";
-import { fmtDec } from "@/lib/fmt";
+import { fmtRate, fmtPct, NBSP } from "@/lib/fmt";
 
 // Cross-channel upload-rhythm leaderboard, extracted from the old /kiosk/uploads
 // route so it can fold into the Overview "Aktivität" tab. Presentation only — the
@@ -78,7 +78,7 @@ export function RhythmLeaderboard({ rhythm }: { rhythm: UploadRhythm }) {
             metric={mostRegular ? `${mostRegular.regularityScore}/100` : ""}
             context={
               mostRegular?.medianGapDays != null
-                ? `alle ${fmtDec(mostRegular.medianGapDays, 1)} Tage ein Video`
+                ? `alle ${fmtRate(mostRegular.medianGapDays)} Tage ein Video`
                 : "gleichmäßigste Abstände"
             }
           />
@@ -88,20 +88,20 @@ export function RhythmLeaderboard({ rhythm }: { rhythm: UploadRhythm }) {
             metric={mostScheduled ? `${mostScheduled.scheduleScore}/100` : ""}
             context={
               mostScheduled
-                ? `meist um ${fmtClock(mostScheduled.typicalHour)} ± ${fmtDec(mostScheduled.hourSpreadHours, 1)} h`
+                ? `meist um ${fmtClock(mostScheduled.typicalHour)} ± ${fmtRate(mostScheduled.hourSpreadHours)}${NBSP}Std.`
                 : "engste Uhrzeit"
             }
           />
           <Winner
             category="Pünktlich getaktet"
             channel={mostPunctual}
-            metric={mostPunctual ? `${Math.round(mostPunctual.onQuarterPct)}%` : ""}
+            metric={mostPunctual ? fmtPct(mostPunctual.onQuarterPct) : ""}
             context="landen exakt auf :00 / :15 / :30 / :45"
           />
           <Winner
             category="Fleißigster Kanal"
             channel={mostFrequent}
-            metric={mostFrequent ? `${fmtDec(mostFrequent.uploadsPerWeek, 1)}/Wo` : ""}
+            metric={mostFrequent ? `${fmtRate(mostFrequent.uploadsPerWeek)}/Woche` : ""}
             context={mostFrequent ? `meist ${DOW_FULL[mostFrequent.topDow - 1]}s` : "höchste Frequenz"}
           />
         </div>

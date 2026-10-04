@@ -1,4 +1,5 @@
 import type { ChannelContentResp } from "@/lib/api";
+import { fmtPct, NBSP } from "@/lib/fmt";
 
 type Heatmap = NonNullable<Extract<ChannelContentResp, { status: "ok" }>["heatmap"]>;
 type SponsorReplay = NonNullable<Heatmap["sponsorReplay"]>;
@@ -102,9 +103,9 @@ export function SponsorReplayCard({ data }: { data: SponsorReplay }) {
         </span>
         <span className="k-card-note" style={{ margin: 0 }}>
           {dipPct !== 0
-            ? `während der Lesung ${Math.abs(dipPct)} % ${dipDir} Wiederholungen als im Schnitt`
+            ? `während der Lesung ${fmtPct(Math.abs(dipPct), { digits: 0 })} ${dipDir} Wiederholungen als im Schnitt`
             : "kaum Unterschied zum Videoschnitt"}
-          {medianDurS != null && ` · typische Länge ≈ ${medianDurS} s`}
+          {medianDurS != null && ` · typische Länge ≈ ${medianDurS}${NBSP}Sek.`}
           {" · "}Quelle: SponsorBlock
         </span>
       </div>

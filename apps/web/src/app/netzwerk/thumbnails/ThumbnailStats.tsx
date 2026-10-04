@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum } from "@/lib/fmt";
+import { fmtNum, fmtDec, fmtRate, fmtPct } from "@/lib/fmt";
 import { Section } from "@/components/Section";
 
 // Correlations of thumbnail features with views + per-channel colour signatures.
@@ -17,7 +17,7 @@ export async function ThumbnailStats({ channelId }: { channelId?: string } = {})
   const faceLift = stats.faceLift;
   const liftPct =
     faceLift && faceLift.noFaceMedianViews > 0
-      ? Math.round((faceLift.withFaceMedianViews / faceLift.noFaceMedianViews - 1) * 100)
+      ? (faceLift.withFaceMedianViews / faceLift.noFaceMedianViews - 1) * 100
       : null;
 
   return (
@@ -30,7 +30,7 @@ export async function ThumbnailStats({ channelId }: { channelId?: string } = {})
           <div className="m">
             <div className="l">Gesicht → Aufrufe</div>
             <div className="v small" style={{ color: liftPct >= 0 ? "var(--accent)" : "var(--bad)" }}>
-              {liftPct >= 0 ? "+" : ""}{liftPct}%
+              {fmtPct(liftPct, { signed: true })}
             </div>
           </div>
         ) : null}
@@ -45,7 +45,7 @@ export async function ThumbnailStats({ channelId }: { channelId?: string } = {})
             {corr.map((c) => (
               <tr key={c.key}>
                 <td>{c.label}</td>
-                <td className="n" style={{ color: c.spearman >= 0 ? "var(--accent)" : "var(--warn)" }}>{c.spearman.toFixed(3)}</td>
+                <td className="n" style={{ color: c.spearman >= 0 ? "var(--accent)" : "var(--warn)" }}>{fmtDec(c.spearman, 2)}</td>
                 <td className="n dim">{fmtNum(c.n)}</td>
                 <td>
                   <span style={{ display: "inline-block", width: `${Math.min(100, Math.abs(c.spearman) * 250)}px`, height: 8, background: c.spearman >= 0 ? "var(--accent)" : "var(--warn)" }} />
@@ -76,10 +76,10 @@ export async function ThumbnailStats({ channelId }: { channelId?: string } = {})
               <tr key={c.channel ?? "?"}>
                 <td>{c.channel ?? "?"}</td>
                 <td><span className="dot" style={{ background: c.avgHex, width: 14, height: 14 }} /> <span className="dim mono">{c.avgHex}</span></td>
-                <td className="n">{c.brightness.toFixed(2)}</td>
-                <td className="n">{c.colorfulness.toFixed(2)}</td>
-                <td className="n">{Math.round(c.faceRate * 100)}%</td>
-                <td className="n">{c.avgTextWords ?? "-"}</td>
+                <td className="n">{fmtDec(c.brightness, 2)}</td>
+                <td className="n">{fmtDec(c.colorfulness, 2)}</td>
+                <td className="n">{fmtPct(c.faceRate * 100)}</td>
+                <td className="n">{fmtRate(c.avgTextWords)}</td>
                 <td className="n dim">{fmtNum(c.n)}</td>
               </tr>
             ))}

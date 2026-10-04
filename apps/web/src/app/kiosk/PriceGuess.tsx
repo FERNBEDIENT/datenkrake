@@ -15,6 +15,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { fmtPct, fmtNum } from "@/lib/fmt";
 const ROUND_LEN = 8; // rounds per play-through
 const ROUND_SECONDS = 20; // per-round time limit (a slider needs more than a tap)
 
@@ -231,9 +232,9 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
         <div className="k-card-h"><span>Durchgespielt</span></div>
         <div className="k-quiz-final-body">
           <div className="k-quiz-final-score">
-            {points}<span className="k-quiz-final-of"> / {max} Punkte</span>
+            {fmtNum(points)}<span className="k-quiz-final-of"> / {fmtNum(max)} Punkte</span>
           </div>
-          <div className="k-quiz-final-pct">{pct}% Treffsicherheit</div>
+          <div className="k-quiz-final-pct">{fmtPct(pct, { digits: 0 })} Treffsicherheit</div>
           <p className="k-quiz-final-msg">{verdict}</p>
           {showResults ? (
             <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
@@ -261,8 +262,8 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
       <div className="k-card-h">
         <span>Was kostet das? · Runde {pos + 1} / {windowRounds.length}</span>
         <span className="k-quiz-score">
-          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}s</span>}{" "}
-          {points} Punkte
+          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>}{" "}
+          {fmtNum(points)} Punkte
         </span>
       </div>
       <p className="k-card-note k-quiz-intro">
@@ -344,10 +345,10 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
       {locked && band && (
         <div className="k-quiz-foot">
           <div className={`k-quiz-verdict ${band.tone}`}>
-            {band.label} · {band.points} Punkte
+            {band.label} · {fmtNum(band.points)} Punkte
             <span className="k-quiz-chan">
               {" "}· dein Tipp {fmtEur(guess)}
-              {offPct === 0 ? "" : offPct > 0 ? ` (${offPct}% zu hoch)` : ` (${-offPct}% zu niedrig)`}
+              {offPct === 0 ? "" : offPct > 0 ? ` (${fmtPct(offPct, { digits: 0 })} zu hoch)` : ` (${fmtPct(-offPct, { digits: 0 })} zu niedrig)`}
             </span>
           </div>
           <div className="k-quiz-actions">

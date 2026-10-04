@@ -21,6 +21,7 @@ import Link from "next/link";
 import { GameCompleteProvider, type GameResult } from "./gameComplete";
 import { usePlayGate, type Leaderboard, type Player, type SubmitResult } from "./playGate";
 import { MORE_GAMES, MORE_TAB_KEY, QUIZ_TABS, quizTabHref } from "./quizTabs";
+import { fmtPct, fmtNum } from "@/lib/fmt";
 
 const ICON_LOCK =
   "M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z";
@@ -215,7 +216,7 @@ export function GameGate({
                 ? "Ergebnis wird gespeichert…"
                 : submitState === "failed"
                   ? "Ergebnis konnte nicht gespeichert werden."
-                  : `Gespeichert als ${runPlayer?.name ?? "—"} · Platz ${submitState.rank} von ${submitState.entries}`}
+                  : `Gespeichert als ${runPlayer?.name ?? "–"} · Platz ${submitState.rank} von ${submitState.entries}`}
             </span>
             <button type="button" className="k-gate-savedbar-btn" onClick={showResults}>
               Ergebnis &amp; Bestenliste →
@@ -279,7 +280,7 @@ export function GameGate({
 
 function fmtScore(r: GameResult): string {
   if (r.label) return r.label;
-  return r.max != null ? `${r.score} / ${r.max}` : `${r.score}`;
+  return r.max != null ? `${fmtNum(r.score)} / ${fmtNum(r.max)}` : fmtNum(r.score);
 }
 
 const fmtTime = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" });
@@ -315,8 +316,8 @@ function DoneBody({
   return (
     <div className="k-gate-done">
       <div className="k-gate-result">
-        <div className="k-gate-result-score">{result ? fmtScore(result) : "—"}</div>
-        {pct != null && <div className="k-gate-pct">{pct}% erreicht</div>}
+        <div className="k-gate-result-score">{result ? fmtScore(result) : "–"}</div>
+        {pct != null && <div className="k-gate-pct">{fmtPct(pct, { digits: 0 })} erreicht</div>}
         {runPlayer && (
           <div className="k-gate-saved">Gespeichert als {runPlayer.name}</div>
         )}
@@ -333,7 +334,7 @@ function DoneBody({
         )}
         {board?.me && board.me.plays > 1 && (
           <div className="k-gate-saved">
-            {board.me.plays} Runden gespielt · Bestwert {bestLabel(board)}
+            {fmtNum(board.me.plays)} Runden gespielt · Bestwert {bestLabel(board)}
           </div>
         )}
       </div>
@@ -348,14 +349,14 @@ function DoneBody({
                 className={`k-gate-board-row${runPlayer && e.code === runPlayer.code ? " me" : ""}`}
               >
                 <span className="k-gate-board-pos">{i + 1}</span>
-                <span className="k-gate-board-name">{e.name ?? "—"}</span>
+                <span className="k-gate-board-name">{e.name ?? "–"}</span>
                 <span className="k-gate-board-score">{e.label || e.score}</span>
               </li>
             ))}
             {meBelowTop && (
               <li className="k-gate-board-row me">
                 <span className="k-gate-board-pos">{meBelowTop.rank}</span>
-                <span className="k-gate-board-name">{meBelowTop.name ?? "—"}</span>
+                <span className="k-gate-board-name">{meBelowTop.name ?? "–"}</span>
                 <span className="k-gate-board-score">{meBelowTop.best}</span>
               </li>
             )}

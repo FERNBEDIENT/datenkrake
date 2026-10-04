@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fmtShort } from "@/lib/fmt";
+import { fmtShort, fmtPct } from "@/lib/fmt";
 import { channelColor } from "@/components/PublishingPerChannel";
 import type { ChannelGrowthOk, GrowthChannel } from "@/lib/api";
 
@@ -12,16 +12,14 @@ const LINE = "var(--line)";
 const DIM = "var(--fg-dim)";
 
 // Signed percent for growth rates (small fractions, e.g. 0.012 → "+1,2 %").
-function fmtPct(f: number | null): string {
-  if (f == null || !isFinite(f)) return "–";
-  const v = f * 100;
-  const s = v.toLocaleString("de-DE", { maximumFractionDigits: 1 });
-  return `${v > 0 ? "+" : ""}${s} %`;
+function fmtGrowth(f: number | null): string {
+  return f == null ? "–" : fmtPct(f * 100, { signed: true });
 }
 
 function fmtDelta(n: number | null): string {
   if (n == null) return "–";
-  return `${n > 0 ? "+" : ""}${fmtShort(n)}`;
+  const s = fmtShort(n);
+  return s === "0" ? "±0" : n > 0 ? `+${s}` : s;
 }
 
 // Indexed multi-line "race": every line starts at 100 (its own first observation)
@@ -183,7 +181,7 @@ export function ChannelGrowth({ data }: { data: ChannelGrowthOk }) {
       id: c.id,
       label: name(c),
       value: c.subsPctPer30d!,
-      valueLabel: `${fmtPct(c.subsPctPer30d)} · ${fmtDelta(c.subsDelta)}`,
+      valueLabel: `${fmtGrowth(c.subsPctPer30d)} ·${fmtDelta(c.subsDelta)}`,
     }));
 
   const viewRows = [...data.channels]

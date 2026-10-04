@@ -1,7 +1,7 @@
 import { api } from "@/lib/api";
 import { hiddenChannelIds } from "@/lib/kioskChannels";
 import { filterTranscriptStats } from "@/lib/kioskFilters";
-import { fmtNum, fmtShort, fmtDec } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtRate, fmtPct } from "@/lib/fmt";
 import { BigStat, StatGrid, CorrelationBars } from "@/components/KioskStats";
 import { HBars } from "@/components/KioskCharts";
 
@@ -40,7 +40,7 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
   const lift = stats.speedLift;
   const liftPct =
     lift && lift.slowMedianViews > 0
-      ? Math.round((lift.fastMedianViews / lift.slowMedianViews - 1) * 100)
+      ? (lift.fastMedianViews / lift.slowMedianViews - 1) * 100
       : null;
 
   // API already returns channels sorted by wpm desc.
@@ -93,14 +93,14 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
           )}
           {stats.overall && (
             <BigStat
-              value={fmtDec(stats.overall.medianFillerPer100, 1)}
+              value={fmtRate(stats.overall.medianFillerPer100)}
               label="Füllwörter je 100 Wörter"
               context="„äh“, „halt“, „quasi“ & Co. im Median-Video."
             />
           )}
           {liftPct !== null && (
             <BigStat
-              value={`${liftPct >= 0 ? "+" : ""}${liftPct}%`}
+              value={fmtPct(liftPct, { signed: true })}
               label="schneller reden → Aufrufe"
               tone={liftPct >= 0 ? "good" : "bad"}
               context={`Median-Aufrufe der schneller redenden Hälfte (ab ${fmtNum(lift!.thresholdWpm)} W/Min.) gegenüber der langsameren.`}
@@ -160,9 +160,9 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
                   <td>{c.channel ?? "?"}</td>
                   <td className="n">{fmtNum(c.wpm)}</td>
                   <td className="n">{fmtNum(c.wordsPerVideo)}</td>
-                  <td className="n">{c.talkDensity !== null ? `${Math.round(c.talkDensity * 100)}%` : "—"}</td>
-                  <td className="n">{fmtDec(c.fillerPer100, 1)}</td>
-                  <td className="n">{fmtDec(c.richness, 1)}</td>
+                  <td className="n">{c.talkDensity !== null ? fmtPct(c.talkDensity * 100) : "–"}</td>
+                  <td className="n">{fmtRate(c.fillerPer100)}</td>
+                  <td className="n">{fmtRate(c.richness)}</td>
                   <td className="n dim">{fmtNum(c.n)}</td>
                 </tr>
               ))}

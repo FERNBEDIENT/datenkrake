@@ -5,7 +5,7 @@ import type { UploadRhythm, UploadRhythmChannel, UploadRhythmPeriodKey } from "@
 import { CompareBars, ActivityGrid } from "@/components/KioskStats";
 import { TapReadout } from "@/components/ChartTap";
 import { chanColor, fmtClock, DOW_SHORT, DOW_FULL } from "./rhythm";
-import { fmtDec } from "@/lib/fmt";
+import { fmtRate, fmtPct, NBSP } from "@/lib/fmt";
 
 const ACCENT2 = "var(--accent-color)";
 
@@ -96,7 +96,7 @@ function GroupedDow({ selected }: { selected: UploadRhythmChannel[] }) {
   // touch: a tap on a weekday prints every channel's share for it
   const labels = DOW_FULL.map(
     (day, d) =>
-      `${day}: ` + selected.map((c, ci) => `${c.title ?? c.id} ${(shares[ci]![d]! * 100).toFixed(0)} %`).join(" · "),
+      `${day}: ` + selected.map((c, ci) => `${c.title ?? c.id} ${fmtPct(shares[ci]![d]! * 100)}`).join(" · "),
   );
   return (
     <TapReadout labels={labels} x0={padL / W} hint="Wochentag antippen zeigt die Anteile">
@@ -122,7 +122,7 @@ function GroupedDow({ selected }: { selected: UploadRhythmChannel[] }) {
                   height={bh}
                   fill={chanColor(c.id)}
                 >
-                  <title>{`${c.title ?? c.id} · ${lbl}: ${(v * 100).toFixed(0)}%`}</title>
+                  <title>{`${c.title ?? c.id} · ${lbl}: ${fmtPct(v * 100)}`}</title>
                 </rect>
               );
             })}
@@ -166,12 +166,12 @@ export function UploadCompare({ periods }: { periods: UploadRhythm["periods"] })
     value: (c: UploadRhythmChannel) => number;
     fmt: (n: number) => string;
   }[] = [
-    { title: "Uploads pro Woche", note: "Frequenz über die getrackte Zeitspanne.", value: (c) => c.uploadsPerWeek, fmt: (n) => fmtDec(n, 1) },
-    { title: "Median-Abstand", note: "Typische Tage zwischen zwei Uploads.", value: (c) => c.medianGapDays ?? 0, fmt: (n) => `${fmtDec(n, 1)} T` },
+    { title: "Uploads pro Woche", note: "Frequenz über die getrackte Zeitspanne.", value: (c) => c.uploadsPerWeek, fmt: (n) => fmtRate(n) },
+    { title: "Median-Abstand", note: "Typische Tage zwischen zwei Uploads.", value: (c) => c.medianGapDays ?? 0, fmt: (n) => `${fmtRate(n)}${NBSP}Tage` },
     { title: "Regelmäßigkeit", note: "Wie gleichmäßig die Abstände sind (0–100).", value: (c) => c.regularityScore, fmt: (n) => `${Math.round(n)}` },
     { title: "Feste Sendezeit", note: "Wie eng die Uhrzeit gebündelt ist (0–100).", value: (c) => c.scheduleScore, fmt: (n) => `${Math.round(n)}` },
-    { title: "Auf die Viertelstunde", note: "Anteil exakt auf :00/:15/:30/:45.", value: (c) => c.onQuarterPct, fmt: (n) => `${Math.round(n)}%` },
-    { title: "Werktags", note: "Anteil der Uploads von Mo–Fr.", value: (c) => c.weekdayPct, fmt: (n) => `${Math.round(n)}%` },
+    { title: "Auf die Viertelstunde", note: "Anteil exakt auf :00/:15/:30/:45.", value: (c) => c.onQuarterPct, fmt: (n) => fmtPct(n) },
+    { title: "Werktags", note: "Anteil der Uploads von Mo–Fr.", value: (c) => c.weekdayPct, fmt: (n) => fmtPct(n) },
   ];
 
   return (
@@ -257,7 +257,7 @@ export function UploadCompare({ periods }: { periods: UploadRhythm["periods"] })
           </div>
 
           <section className="k-card">
-            <div className="k-card-h"><span>Wann am Tag? (24h-Uhr)</span></div>
+            <div className="k-card-h"><span>Wann am Tag? (24-Stunden-Uhr)</span></div>
             <p className="k-card-note">
               Jeder Keil ist eine Stunde, seine Länge die Zahl der Uploads. Der orangene Zeiger markiert
               die typische Uhrzeit. Ein scharfer Ausschlag = getaktet, ein gleichmäßiger Ring = über den
@@ -271,7 +271,7 @@ export function UploadCompare({ periods }: { periods: UploadRhythm["periods"] })
                     <span className="k-winner-dot" style={{ background: chanColor(c.id) }} />
                     {c.title ?? c.id}
                   </div>
-                  <div className="k-dial-sub">{fmtClock(c.typicalHour)} · ±{fmtDec(c.hourSpreadHours, 1)} h</div>
+                  <div className="k-dial-sub">{fmtClock(c.typicalHour)} · ±{fmtRate(c.hourSpreadHours)}&nbsp;Std.</div>
                 </div>
               ))}
             </div>
@@ -279,7 +279,7 @@ export function UploadCompare({ periods }: { periods: UploadRhythm["periods"] })
 
           <section className="k-card">
             <div className="k-card-h"><span>Welcher Wochentag?</span></div>
-            <p className="k-card-note">Anteil der Uploads je Wochentag, pro Kanal auf 100 % normiert.</p>
+            <p className="k-card-note">Anteil der Uploads je Wochentag, pro Kanal auf 100&#8239;% normiert.</p>
             <GroupedDow selected={selected} />
           </section>
 
