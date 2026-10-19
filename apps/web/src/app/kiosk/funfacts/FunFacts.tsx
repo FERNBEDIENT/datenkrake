@@ -3,11 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fmtNum, fmtDec, fmtPct } from "@/lib/fmt";
 
-// One random fun fact at a time. Each fact is shown the way it lands best: as
-// a chart the kiosk draws from the fact's data when it has that, else as the
-// finished chart image, else as the sentence alone. The facts come from the
-// verified fun-facts run (analysis/funfacts-2026-10-18/, kiosk edition); the
-// numbers were recomputed without the channels the kiosk hides.
+// One random fun fact at a time, always with a chart the kiosk draws itself
+// from the fact's data. The facts come from the verified fun-facts run
+// (analysis/funfacts-2026-10-18/, kiosk edition); the numbers were recomputed
+// without the channels the kiosk hides, the time series per quarter.
 
 export type FunFactChart = {
   kind: "bars" | "line";
@@ -18,6 +17,7 @@ export type FunFactChart = {
   limit: number;
   labels: string[];
   series: { label: string; values: (number | null)[] }[];
+  colors?: string[];
 };
 
 export type FunFact = {
@@ -26,16 +26,13 @@ export type FunFact = {
   themeDe: string;
   title: string;
   de: string;
-  numberKiosk: string;
-  numberAll: string;
   holds: "ok" | "warn" | "bad";
-  note: string;
   score: number | null;
   verdict: string | null;
-  img: string;
-  imgPlain: string;
-  chart: FunFactChart | null;
+  chart: FunFactChart;
 };
+
+const SERIES_COLORS = ["var(--primary-color)", "var(--secondary-text-color)", "#e0a033"];
 
 function fmtValue(v: number, fmt: FunFactChart["fmt"]): string {
   if (fmt === "pct") return fmtPct(v, { digits: Math.abs(v) < 10 ? 1 : 0 });
@@ -46,7 +43,7 @@ function fmtValue(v: number, fmt: FunFactChart["fmt"]): string {
 
 // The channel the sentence is about gets the accent colour among the bars.
 function mentioned(de: string, label: string): boolean {
-  const l = label.trim();
+  const l = label.split(" · ")[0]!.trim();
   if (l.length < 3) return false;
   return de.toLowerCase().includes(l.toLowerCase());
 }
@@ -61,66 +58,126 @@ function shuffle<T>(xs: T[]): T[] {
 }
 
 function Bars({ chart, de }: { chart: FunFactChart; de: string }) {
-  const values = chart.series[0]!.values;
-  let rows = chart.labels
-    .map((label, i) => ({ label, value: values[i] == null ? null : values[i]! * chart.scale }))
-    .filter((r): r is { label: string; value: number } => r.value != null);
-  if (chart.sort) rows.sort((a, b) => b.value - a.value);
+  const nS = chart.series.length;
+  let rows = chart.labels.map((label, i) => ({
+    label,
+    color: chart.colors?.[i],
+    values: chart.series.map((s) => (s.values[i] == null ? null : s.values[i]! * chart.scale)),
+  }));
+  rows = rows.filter((r) => r.values.some((v) => v != null));
+  if (chart.sort) rows.sort((a, b) => (b.values[0] ?? 0) - (a.values[0] ?? 0));
   if (chart.limit && rows.length > chart.limit) {
-    // keep the top rows and every row the sentence names
     const keep = rows.slice(0, chart.limit);
     for (const r of rows.slice(chart.limit)) if (mentioned(de, r.label)) keep.push(r);
     rows = keep;
   }
-  const max = Math.max(1e-9, ...rows.map((r) => Math.abs(r.value)));
-  const anyNeg = rows.some((r) => r.value < 0);
+  const max = Math.max(1e-9, ...rows.flatMap((r) => r.values.map((v) => Math.abs(v ?? 0))));
+  const anyNeg = rows.some((r) => r.values.some((v) => (v ?? 0) < 0));
   return (
-    <div className="k-ff-bars" role="img" aria-label={chart.ylabel}>
+    <div className={`k-ff-bars${nS > 1 ? " grouped" : ""}`} role="img" aria-label={chart.ylabel}>
       <div className="k-ff-ylabel">{chart.ylabel}</div>
       {rows.map((r) => {
         const hit = mentioned(de, r.label);
-        const w = (Math.abs(r.value) / max) * 100;
         return (
           <div key={r.label} className={`k-ff-bar-row${hit ? " hit" : ""}`}>
             <span className="k-ff-bar-label">{r.label}</span>
-            <span className={`k-ff-bar-track${anyNeg ? " signed" : ""}`}>
-              <span
-                className={`k-ff-bar-fill${r.value < 0 ? " neg" : ""}`}
-                style={anyNeg ? { width: `${w / 2}%`, [r.value < 0 ? "right" : "left"]: "50%" } : { width: `${w}%` }}
-              />
+            <span className="k-ff-bar-cell">
+              {r.values.map((v, si) => {
+                const w = (Math.abs(v ?? 0) / max) * 100;
+                const neg = (v ?? 0) < 0;
+                const fill = r.color ? { background: r.color } : nS > 1 && !hit ? { background: SERIES_COLORS[si] } : undefined;
+                return (
+                  <span key={si} className={`k-ff-bar-track${anyNeg ? " signed" : ""}`}>
+                    <span
+                      className={`k-ff-bar-fill${neg ? " neg" : ""}`}
+                      style={{ ...(anyNeg ? { width: `${w / 2}%`, [neg ? "right" : "left"]: "50%" } : { width: `${w}%` }), ...fill }}
+                    />
+                  </span>
+                );
+              })}
             </span>
-            <span className="k-ff-bar-val">{fmtValue(r.value, chart.fmt)}</span>
+            <span className="k-ff-bar-val">{r.values.map((v) => (v == null ? "–" : fmtValue(v, chart.fmt))).join(" / ")}</span>
           </div>
         );
       })}
+      {nS > 1 && (
+        <div className="k-ff-legend">
+          {chart.series.map((s, si) => (
+            <span key={si}>
+              <i style={{ background: SERIES_COLORS[si] }} /> {s.label}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
+// Time positions for the x axis: labels like 2015, 2015-Q3, 2015-H2, 2015-07-01,
+// 2026-07-24 become fractional years so gaps keep their width; anything else is
+// evenly spaced.
+function timePos(label: string): number | null {
+  let m = /^(\d{4})$/.exec(label);
+  if (m) return +m[1]!;
+  m = /^(\d{4})-Q([1-4])$/.exec(label);
+  if (m) return +m[1]! + (+m[2]! - 0.5) / 4;
+  m = /^(\d{4})-H([12])$/.exec(label);
+  if (m) return +m[1]! + (+m[2]! - 0.5) / 2;
+  m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(label);
+  if (m) return +m[1]! + (+m[2]! - 1) / 12 + (+m[3]! - 1) / 365;
+  return null;
+}
+
 function Line({ chart }: { chart: FunFactChart }) {
   const W = 1000;
-  const H = 420;
+  const H = 400;
   const padL = 70;
-  const padR = 20;
-  const padT = 16;
-  const padB = 48;
+  const padR = 24;
+  const padT = 14;
+  const padB = 44;
   const n = chart.labels.length;
   const all = chart.series.flatMap((s) => s.values.filter((v): v is number => v != null).map((v) => v * chart.scale));
   if (n < 2 || all.length === 0) return <p className="k-empty">zu wenige Datenpunkte</p>;
-  const min = Math.min(0, ...all);
+  const tp = chart.labels.map(timePos);
+  const timed = tp.every((p) => p != null);
+  const xs = timed ? (tp as number[]) : chart.labels.map((_, i) => i);
+  const x0 = Math.min(...xs);
+  const x1 = Math.max(...xs);
+  // baseline at zero, unless the data sits far above it (subscriber counts):
+  // then the axis starts just under the lowest value so the movement is visible
+  const minData = Math.min(...all);
   const max = Math.max(...all);
+  const min = minData < 0 ? minData : minData > 0.5 * max ? minData - (max - minData) * 0.08 : 0;
   const span = max - min || 1;
-  const x = (i: number) => padL + (i / (n - 1)) * (W - padL - padR);
+  const x = (i: number) => padL + ((xs[i]! - x0) / (x1 - x0 || 1)) * (W - padL - padR);
   const y = (v: number) => padT + (1 - (v - min) / span) * (H - padT - padB);
-  // axis ticks are read, not compared, so whole numbers unless the data is small
-  const tick = (v: number) => (chart.fmt === "num" || max - min > 20 ? Math.round(v) : v);
-  const ticks = [max, min + span / 2, min].map(tick);
-  // x labels: at most 8, evenly spaced, shortened dates
-  const step = Math.max(1, Math.ceil(n / 8));
-  const xl = chart.labels
-    .map((l, i) => ({ l: l.replace(/^(\d{4})-(\d{2})-01$/, "$2.$1").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2."), i }))
-    .filter((t) => t.i % step === 0 || t.i === n - 1);
-  const colors = ["var(--primary-color)", "var(--secondary-text-color)"];
+  // gridlines on round numbers: a step of 1, 2, 2.5 or 5 times a power of ten
+  const raw = span / 4;
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((s) => s >= raw) ?? raw;
+  const ticks: number[] = [];
+  for (let t = Math.ceil(min / step) * step; t <= max + 1e-9; t += step) ticks.push(+t.toFixed(6));
+  // x labels: for a time axis one per year (every k-th year when crowded), else at most 8
+  let xl: { label: string; px: number }[];
+  if (timed) {
+    const years: number[] = [];
+    for (let yv = Math.ceil(x0); yv <= Math.floor(x1); yv++) years.push(yv);
+    const every = Math.max(1, Math.ceil(years.length / 9));
+    xl = years.filter((yv, i) => i % every === 0).map((yv) => ({ label: String(yv), px: padL + ((yv - x0) / (x1 - x0 || 1)) * (W - padL - padR) }));
+    if (x1 - x0 < 1.2) {
+      // within one year: month labels
+      const months = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
+      xl = [];
+      for (let m = Math.ceil(x0 * 12); m <= Math.floor(x1 * 12); m++) {
+        const yv = m / 12;
+        xl.push({ label: months[((m % 12) + 12) % 12]!, px: padL + ((yv - x0) / (x1 - x0 || 1)) * (W - padL - padR) });
+      }
+    }
+  } else {
+    const step = Math.max(1, Math.ceil(n / 8));
+    xl = chart.labels.map((l, i) => ({ label: l, px: x(i), i })).filter((t) => t.i % step === 0 || t.i === n - 1);
+  }
+  const dots = n <= 60;
   return (
     <div className="k-ff-line" role="img" aria-label={chart.ylabel}>
       <div className="k-ff-ylabel">{chart.ylabel}</div>
@@ -133,13 +190,16 @@ function Line({ chart }: { chart: FunFactChart }) {
             </text>
           </g>
         ))}
-        {xl.map((t) => (
-          <text key={t.i} x={x(t.i)} y={H - padB + 24} textAnchor="middle" fontSize={15} fill="var(--secondary-text-color)">
-            {t.l}
-          </text>
+        {xl.map((t, i) => (
+          <g key={i}>
+            {timed && <line x1={t.px} x2={t.px} y1={padT} y2={H - padB} stroke="var(--divider-color)" strokeWidth={1} strokeDasharray="2 4" />}
+            <text x={t.px} y={H - padB + 24} textAnchor="middle" fontSize={15} fill="var(--secondary-text-color)">
+              {t.label}
+            </text>
+          </g>
         ))}
         {chart.series.map((s, si) => {
-          const pts = s.values.map((v, i) => (v == null ? null : `${x(i).toFixed(1)},${y(v * chart.scale).toFixed(1)}`));
+          const pts = s.values.map((v, i) => (v == null ? null : [x(i), y(v * chart.scale)] as const));
           let d = "";
           let pen = false;
           for (const p of pts) {
@@ -147,11 +207,15 @@ function Line({ chart }: { chart: FunFactChart }) {
               pen = false;
               continue;
             }
-            d += (pen ? " L" : " M") + p;
+            d += (pen ? " L" : " M") + `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
             pen = true;
           }
+          const col = SERIES_COLORS[si % SERIES_COLORS.length];
           return (
-            <path key={si} d={d} fill="none" stroke={colors[si % colors.length]} strokeWidth={si === 0 ? 3 : 2} strokeLinejoin="round" />
+            <g key={si}>
+              <path d={d} fill="none" stroke={col} strokeWidth={si === 0 ? 3 : 2} strokeLinejoin="round" />
+              {dots && pts.map((p, i) => p && <circle key={i} cx={p[0]} cy={p[1]} r={si === 0 ? 4.5 : 3.5} fill={col} />)}
+            </g>
           );
         })}
       </svg>
@@ -159,7 +223,7 @@ function Line({ chart }: { chart: FunFactChart }) {
         <div className="k-ff-legend">
           {chart.series.map((s, si) => (
             <span key={si}>
-              <i style={{ background: colors[si % colors.length] }} /> {s.label}
+              <i style={{ background: SERIES_COLORS[si % SERIES_COLORS.length] }} /> {s.label}
             </span>
           ))}
         </div>
@@ -174,7 +238,7 @@ export function FunFacts({ facts, hiddenTitles }: { facts: FunFact[]; hiddenTitl
   const pool = useMemo(() => {
     const hidden = hiddenTitles.map((t) => t.toLowerCase()).filter((t) => t.length > 2);
     return facts.filter((f) => {
-      const text = `${f.de} ${f.numberKiosk} ${(f.chart?.labels ?? []).join(" ")}`.toLowerCase();
+      const text = `${f.de} ${f.chart.labels.join(" ")}`.toLowerCase();
       return !hidden.some((h) => text.includes(h));
     });
   }, [facts, hiddenTitles]);
@@ -208,7 +272,6 @@ export function FunFacts({ facts, hiddenTitles }: { facts: FunFact[]; hiddenTitl
   }, []);
 
   const f = current;
-  const form = f ? (f.chart ? "diagramm" : f.img ? "bild" : "text") : "text";
 
   return (
     <div className="k-page k-ff-page">
@@ -229,17 +292,13 @@ export function FunFacts({ facts, hiddenTitles }: { facts: FunFact[]; hiddenTitl
       {!f ? (
         <p className="k-empty">Gerade kein Fakt verfügbar.</p>
       ) : (
-        <article className={`k-card k-ff-card form-${form}`} key={f.id}>
+        <article className="k-card k-ff-card" key={f.id}>
           <div className="k-card-h">
             <span>{f.themeDe}</span>
             <span className="k-card-note">{f.id}</span>
           </div>
-          <p className={`k-ff-sentence${form === "text" ? " big" : ""}`}>{f.de}</p>
-          {form === "diagramm" && f.chart && (f.chart.kind === "bars" ? <Bars chart={f.chart} de={f.de} /> : <Line chart={f.chart} />)}
-          {form === "bild" && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="k-ff-img" src={f.img} alt={f.title} />
-          )}
+          <p className="k-ff-sentence">{f.de}</p>
+          {f.chart.kind === "bars" ? <Bars chart={f.chart} de={f.de} /> : <Line chart={f.chart} />}
         </article>
       )}
     </div>

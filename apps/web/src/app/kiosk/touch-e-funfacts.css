@@ -25,8 +25,6 @@
 
 .k-ff-card { display: flex; flex-direction: column; gap: 18px; }
 .k-ff-sentence { margin: 0; font-size: 24px; line-height: 1.45; max-width: 1100px; text-wrap: pretty; }
-.k-ff-sentence.big { font-size: 44px; line-height: 1.3; font-weight: 300; padding: 24px 0 12px; }
-.k-ff-img { display: block; width: 100%; max-width: 1280px; height: auto; border-radius: 6px; background: #111; }
 
 /* live charts */
 .k-ff-ylabel { font-size: 15px; color: var(--secondary-text-color); margin-bottom: 8px; }
@@ -35,18 +33,21 @@
 .k-ff-bar-row.hit { background: rgba(var(--rgb-primary-color), 0.12); }
 .k-ff-bar-label { flex: 0 0 230px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .k-ff-bar-row.hit .k-ff-bar-label { color: var(--primary-color); font-weight: 500; }
-.k-ff-bar-track { position: relative; flex: 1; height: 16px; background: var(--divider-color); border-radius: 4px; overflow: hidden; }
+.k-ff-bar-cell { display: flex; flex-direction: column; flex: 1; gap: 3px; }
+.k-ff-bar-track { position: relative; display: block; height: 16px; background: var(--divider-color); border-radius: 4px; overflow: hidden; }
+.k-ff-bars.grouped .k-ff-bar-track { height: 9px; }
+.k-ff-bars.grouped .k-ff-bar-row { min-height: 36px; }
 .k-ff-bar-track.signed::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--secondary-text-color); }
 .k-ff-bar-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--secondary-text-color); border-radius: 4px; }
 .k-ff-bar-row.hit .k-ff-bar-fill { background: var(--primary-color); }
 .k-ff-bar-fill.neg { background: var(--bad, #d9534f); }
-.k-ff-bar-val { flex: 0 0 96px; text-align: right; font-size: 16px; font-variant-numeric: tabular-nums; }
+.k-ff-bar-val { flex: 0 0 110px; text-align: right; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-ff-bars.grouped .k-ff-bar-val { flex-basis: 150px; }
 
 .k-ff-line svg { display: block; width: 100%; max-width: 1100px; height: auto; }
-.k-ff-legend { display: flex; gap: 20px; font-size: 15px; color: var(--secondary-text-color); margin-top: 6px; }
+.k-ff-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: var(--secondary-text-color); margin-top: 8px; }
 .k-ff-legend i { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; }
 
 @media (max-width: 869px) {
-  .k-ff-sentence.big { font-size: 30px; }
   .k-ff-bar-label { flex-basis: 140px; }
 }

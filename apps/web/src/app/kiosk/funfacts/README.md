@@ -2,10 +2,10 @@
 
 `/kiosk/funfacts` shows one verified fact at a time. A tap on the button picks the next one
 from a shuffled deck, so nothing repeats until every fact was shown. Each fact is shown the
-way it lands best: as a chart the page draws from the fact's data (`chart` in `facts.json`),
-else as the finished chart image, else as the sentence alone. `?id=G013` opens one fact.
+way it lands best: as a chart the page draws from the fact's data (`chart` in `facts.json`,
+time series per quarter straight from the snapshot). `?id=G013` opens one fact.
 
-`facts.json` and `public/kiosk/funfacts/img/*.webp` (under `/kiosk/` because the kiosk nginx vhost proxies only that prefix, `/_next/` and `/thumbs/`) are build artefacts of the fun-facts mining in
+`facts.json` is a build artefact of the fun-facts mining in
 `analysis/funfacts-2026-10-18/` (gitignored, see its README):
 
 ```sh
