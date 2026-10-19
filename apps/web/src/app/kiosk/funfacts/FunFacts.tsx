@@ -128,6 +128,57 @@ function timePos(label: string): number | null {
   return null;
 }
 
+// Centered rolling mean over `win` points; nulls stay null and are skipped in the window.
+function rollingMean(values: (number | null)[], win: number): (number | null)[] {
+  const h = Math.floor(win / 2);
+  return values.map((v, i) => {
+    if (v == null) return null;
+    let sum = 0;
+    let n = 0;
+    for (let j = Math.max(0, i - h); j <= Math.min(values.length - 1, i + h); j++) {
+      const u = values[j];
+      if (u != null) {
+        sum += u;
+        n++;
+      }
+    }
+    return n ? sum / n : null;
+  });
+}
+
+// Monotone cubic (Fritsch-Carlson) through the points: smooth, but never
+// overshoots a value, so a plateau stays a plateau.
+function monotonePath(pts: [number, number][]): string {
+  const n = pts.length;
+  if (n < 2) return n ? `M${pts[0]![0]},${pts[0]![1]}` : "";
+  const dx: number[] = [];
+  const dy: number[] = [];
+  const m: number[] = [];
+  for (let i = 0; i < n - 1; i++) {
+    dx.push(pts[i + 1]![0] - pts[i]![0]);
+    dy.push(pts[i + 1]![1] - pts[i]![1]);
+    m.push(dx[i]! === 0 ? 0 : dy[i]! / dx[i]!);
+  }
+  const t: number[] = [m[0]!];
+  for (let i = 1; i < n - 1; i++) {
+    if (m[i - 1]! * m[i]! <= 0) t.push(0);
+    else {
+      const w1 = 2 * dx[i]! + dx[i - 1]!;
+      const w2 = dx[i]! + 2 * dx[i - 1]!;
+      t.push((w1 + w2) / (w1 / m[i - 1]! + w2 / m[i]!));
+    }
+  }
+  t.push(m[n - 2]!);
+  let d = `M${pts[0]![0].toFixed(1)},${pts[0]![1].toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const [x0, y0] = pts[i]!;
+    const [x1, y1] = pts[i + 1]!;
+    const h = dx[i]! / 3;
+    d += ` C${(x0 + h).toFixed(1)},${(y0 + t[i]! * h).toFixed(1)} ${(x1 - h).toFixed(1)},${(y1 - t[i + 1]! * h).toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+  }
+  return d;
+}
+
 function Line({ chart }: { chart: FunFactChart }) {
   const W = 1000;
   const H = 400;
@@ -136,7 +187,28 @@ function Line({ chart }: { chart: FunFactChart }) {
   const padT = 14;
   const padB = 44;
   const n = chart.labels.length;
-  const all = chart.series.flatMap((s) => s.values.filter((v): v is number => v != null).map((v) => v * chart.scale));
+  // daily series (more than 40 points) get a 7-point rolling mean, so the line
+  // shows the trend and not the poll-by-poll noise; the dots mark raw points only
+  const dense = n > 40;
+  // a running total (views, subscribers) is left alone; only series that go up
+  // and down from point to point are smoothed
+  const noisy = (vs: (number | null)[]) => {
+    let flips = 0;
+    let prev = 0;
+    let steps = 0;
+    for (let i = 1; i < vs.length; i++) {
+      const a = vs[i - 1];
+      const b = vs[i];
+      if (a == null || b == null || a === b) continue;
+      const dir = b > a ? 1 : -1;
+      if (prev && dir !== prev) flips++;
+      prev = dir;
+      steps++;
+    }
+    return steps > 0 && flips / steps > 0.2;
+  };
+  const series = chart.series.map((s) => ({ ...s, values: dense && noisy(s.values) ? rollingMean(s.values, 7) : s.values }));
+  const all = series.flatMap((s) => s.values.filter((v): v is number => v != null).map((v) => v * chart.scale));
   if (n < 2 || all.length === 0) return <p className="k-empty">zu wenige Datenpunkte</p>;
   const tp = chart.labels.map(timePos);
   const timed = tp.every((p) => p != null);
@@ -146,17 +218,20 @@ function Line({ chart }: { chart: FunFactChart }) {
   // baseline at zero, unless the data sits far above it (subscriber counts):
   // then the axis starts just under the lowest value so the movement is visible
   const minData = Math.min(...all);
-  const max = Math.max(...all);
-  const min = minData < 0 ? minData : minData > 0.5 * max ? minData - (max - minData) * 0.08 : 0;
-  const span = max - min || 1;
-  const x = (i: number) => padL + ((xs[i]! - x0) / (x1 - x0 || 1)) * (W - padL - padR);
-  const y = (v: number) => padT + (1 - (v - min) / span) * (H - padT - padB);
-  // gridlines on round numbers: a step of 1, 2, 2.5 or 5 times a power of ten
-  const raw = span / 4;
+  const maxData = Math.max(...all);
+  const min0 = minData < 0 ? minData : minData > 0.5 * maxData ? minData - (maxData - minData) * 0.08 : 0;
+  // gridlines on round numbers (1, 2, 2.5 or 5 times a power of ten), and the
+  // axis itself ends on the round number just above the data
+  const raw = (maxData - min0 || 1) / 5;
   const pow = Math.pow(10, Math.floor(Math.log10(raw)));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((s) => s >= raw) ?? raw;
+  const min = min0 === 0 ? 0 : Math.floor(min0 / step) * step;
+  const max = Math.ceil((maxData - 1e-9) / step) * step;
+  const span = max - min || 1;
   const ticks: number[] = [];
-  for (let t = Math.ceil(min / step) * step; t <= max + 1e-9; t += step) ticks.push(+t.toFixed(6));
+  for (let t = min; t <= max + 1e-9; t += step) ticks.push(+t.toFixed(6));
+  const x = (i: number) => padL + ((xs[i]! - x0) / (x1 - x0 || 1)) * (W - padL - padR);
+  const y = (v: number) => padT + (1 - (v - min) / span) * (H - padT - padB);
   // x labels: for a time axis one per year (every k-th year when crowded), else at most 8
   let xl: { label: string; px: number }[];
   if (timed) {
@@ -177,7 +252,7 @@ function Line({ chart }: { chart: FunFactChart }) {
     const step = Math.max(1, Math.ceil(n / 8));
     xl = chart.labels.map((l, i) => ({ label: l, px: x(i), i })).filter((t) => t.i % step === 0 || t.i === n - 1);
   }
-  const dots = n <= 60;
+  const dots = !dense;
   return (
     <div className="k-ff-line" role="img" aria-label={chart.ylabel}>
       <div className="k-ff-ylabel">{chart.ylabel}</div>
@@ -198,17 +273,16 @@ function Line({ chart }: { chart: FunFactChart }) {
             </text>
           </g>
         ))}
-        {chart.series.map((s, si) => {
-          const pts = s.values.map((v, i) => (v == null ? null : [x(i), y(v * chart.scale)] as const));
+        {series.map((s, si) => {
+          const pts = s.values.map((v, i) => (v == null ? null : ([x(i), y(v * chart.scale)] as [number, number])));
+          // one smooth run per stretch without gaps
           let d = "";
-          let pen = false;
-          for (const p of pts) {
+          let run: [number, number][] = [];
+          for (const p of [...pts, null]) {
             if (p == null) {
-              pen = false;
-              continue;
-            }
-            d += (pen ? " L" : " M") + `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
-            pen = true;
+              if (run.length) d += " " + monotonePath(run);
+              run = [];
+            } else run.push(p);
           }
           const col = SERIES_COLORS[si % SERIES_COLORS.length];
           return (
@@ -219,9 +293,9 @@ function Line({ chart }: { chart: FunFactChart }) {
           );
         })}
       </svg>
-      {chart.series.length > 1 && (
+      {series.length > 1 && (
         <div className="k-ff-legend">
-          {chart.series.map((s, si) => (
+          {series.map((s, si) => (
             <span key={si}>
               <i style={{ background: SERIES_COLORS[si % SERIES_COLORS.length] }} /> {s.label}
             </span>
