@@ -52,6 +52,9 @@ const ICONS: Record<string, string> = {
   // mdiBullhorn
   bullhorn:
     "M12,8H4A2,2 0 0,0 2,10V14A2,2 0 0,0 4,16H5V20A1,1 0 0,0 6,21H8A1,1 0 0,0 9,20V16H12L17,20V4L12,8M21.5,12C21.5,13.71 20.54,15.26 19,16V8C20.53,8.75 21.5,10.3 21.5,12Z",
+  // mdiLightbulb — the fun-facts page
+  lightbulb:
+    "M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z",
   // mdiFormatListChecks — the data-driven recipe / checklist
   recipe:
     "M3,5H9V11H3V5M5,7V9H7V7H5M11,7H21V9H11V7M11,15H21V17H11V15M5,20L1.5,16.5L2.91,15.09L5,17.17L9.59,12.58L11,14L5,20Z",
@@ -230,6 +233,7 @@ export function KioskShell({
   const inSettings = panel === "settings";
   const isHome = path === "/kiosk";
   const isMe = path === "/kiosk/me";
+  const isFunfacts = path === "/kiosk/funfacts";
   const isWords = path === "/kiosk/woerter";
   const isRezept = path === "/kiosk/rezept";
   const isQuiz = path === "/kiosk/quiz";
@@ -286,6 +290,10 @@ export function KioskShell({
           <Link href="/kiosk/me" className={`k-nav-item ${isMe ? "active" : ""}`}>
             <span className="k-ico"><Icon name="accountSearch" /></span>
             <span className="k-item-text">Finde dich selbst</span>
+          </Link>
+          <Link href="/kiosk/funfacts" className={`k-nav-item ${isFunfacts ? "active" : ""}`}>
+            <span className="k-ico"><Icon name="lightbulb" /></span>
+            <span className="k-item-text">Fun Facts</span>
           </Link>
         </nav>
 
