@@ -11,8 +11,8 @@
 "note": "Two stacked panels instead of a dual axis; 24 Aug marked, series shown on both sides. Last poll 24 Sept (cool tier).",
 "score": 10,
 "verdict": "SURVIVES",
-"img": "/funfacts/aufrufe-ohne-likes.webp",
-"imgPlain": "/funfacts/aufrufe-ohne-likes-plain.webp",
+"img": "/kiosk/funfacts/img/aufrufe-ohne-likes.webp",
+"imgPlain": "/kiosk/funfacts/img/aufrufe-ohne-likes-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Aufrufe",
@@ -153,8 +153,8 @@
 "note": "SmartHomeFox 52.800 (29 %) second.",
 "score": 10,
 "verdict": "SURVIVES",
-"img": "/funfacts/wer-die-abonnenten-bekommt.webp",
-"imgPlain": "/funfacts/wer-die-abonnenten-bekommt-plain.webp",
+"img": "/kiosk/funfacts/img/wer-die-abonnenten-bekommt.webp",
+"imgPlain": "/kiosk/funfacts/img/wer-die-abonnenten-bekommt-plain.webp",
 "chart": null
 },
 {
@@ -169,8 +169,8 @@
 "note": "Premieres kept (Streams-tab entries under one hour), long streams dropped; both sides of 24 Aug drawn.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/staerkste-stunde.webp",
-"imgPlain": "/funfacts/staerkste-stunde-plain.webp",
+"img": "/kiosk/funfacts/img/staerkste-stunde.webp",
+"imgPlain": "/kiosk/funfacts/img/staerkste-stunde-plain.webp",
 "chart": null
 },
 {
@@ -185,8 +185,8 @@
 "note": "Pre 24 Aug 4 of 4 (ratio 2,8); post only one channel qualifies, so \"jeder\" rests mostly on the pre side.",
 "score": 7,
 "verdict": "WEAKENED",
-"img": "/funfacts/shorts-schneller-durch.webp",
-"imgPlain": "/funfacts/shorts-schneller-durch-plain.webp",
+"img": "/kiosk/funfacts/img/shorts-schneller-durch.webp",
+"imgPlain": "/kiosk/funfacts/img/shorts-schneller-durch-plain.webp",
 "chart": null
 },
 {
@@ -201,8 +201,8 @@
 "note": "simon42 still grew 208.000 → 269.000 (+29 %).",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/smarthomefox-platz-drei.webp",
-"imgPlain": "/funfacts/smarthomefox-platz-drei-plain.webp",
+"img": "/kiosk/funfacts/img/smarthomefox-platz-drei.webp",
+"imgPlain": "/kiosk/funfacts/img/smarthomefox-platz-drei-plain.webp",
 "chart": null
 },
 {
@@ -217,8 +217,8 @@
 "note": "Sides pooled (half-life is a ratio within a video); SmarthomeAssistent slowest pre (115 h) and among the slowest post (65 h); per-side medians in the CSV.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/halbwertszeit-kanaele.webp",
-"imgPlain": "/funfacts/halbwertszeit-kanaele-plain.webp",
+"img": "/kiosk/funfacts/img/halbwertszeit-kanaele.webp",
+"imgPlain": "/kiosk/funfacts/img/halbwertszeit-kanaele-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Halbwertszeit in Stunden (Median)",
@@ -283,8 +283,8 @@
 "note": "Spiel und Zeug 19,1 min pre, 19,6 min post.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/erste-tausend-aufrufe.webp",
-"imgPlain": "/funfacts/erste-tausend-aufrufe-plain.webp",
+"img": "/kiosk/funfacts/img/erste-tausend-aufrufe.webp",
+"imgPlain": "/kiosk/funfacts/img/erste-tausend-aufrufe-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Minuten bis 1.000 Aufrufe (Median)",
@@ -337,8 +337,8 @@
 "note": "Contrast is the visible channel with the most uploads; lowest positive value is Smart Dome (6), but that rests on one rounding step.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/abonnenten-pro-upload.webp",
-"imgPlain": "/funfacts/abonnenten-pro-upload-plain.webp",
+"img": "/kiosk/funfacts/img/abonnenten-pro-upload.webp",
+"imgPlain": "/kiosk/funfacts/img/abonnenten-pro-upload-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "neue Abonnenten je Upload",
@@ -429,8 +429,8 @@
 "note": "Biggest relative gain of the 26 visible channels with at least 10.000 subscribers on 20 Jun.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/relativer-zuwachs.webp",
-"imgPlain": "/funfacts/relativer-zuwachs-plain.webp",
+"img": "/kiosk/funfacts/img/relativer-zuwachs.webp",
+"imgPlain": "/kiosk/funfacts/img/relativer-zuwachs-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Abonnenten-Zuwachs seit Juni",
@@ -513,8 +513,8 @@
 "note": "Four silent surges before 24 Aug, three after; window start dates are on the axis.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/stille-spaetzuender.webp",
-"imgPlain": "/funfacts/stille-spaetzuender-plain.webp",
+"img": "/kiosk/funfacts/img/stille-spaetzuender.webp",
+"imgPlain": "/kiosk/funfacts/img/stille-spaetzuender-plain.webp",
 "chart": null
 },
 {
@@ -529,8 +529,8 @@
 "note": "Bars limited to channels with at least 1.000 subscribers on 20 Jun.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/steuer-dein-leben-schrumpft.webp",
-"imgPlain": "/funfacts/steuer-dein-leben-schrumpft-plain.webp",
+"img": "/kiosk/funfacts/img/steuer-dein-leben-schrumpft.webp",
+"imgPlain": "/kiosk/funfacts/img/steuer-dein-leben-schrumpft-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Abonnenten-Zuwachs seit Juni",
@@ -617,8 +617,8 @@
 "note": "79 of the 229 are smartrev; without smartrev 100 drops to 150 and 67 leads. Titles with \"@\" left out",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/hundert-zeichen-wand.webp",
-"imgPlain": "/funfacts/hundert-zeichen-wand-plain.webp",
+"img": "/kiosk/funfacts/img/hundert-zeichen-wand.webp",
+"imgPlain": "/kiosk/funfacts/img/hundert-zeichen-wand-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Videos je Titellänge in Zeichen",
@@ -849,8 +849,8 @@
 "note": "29 of the 38 Alexa titles in 2017 are SmarthomeAssistent; balanced lines cross in 2024 (pooled 2023)",
 "score": 8,
 "verdict": "WEAKENED",
-"img": "/funfacts/ki-statt-alexa.webp",
-"imgPlain": "/funfacts/ki-statt-alexa-plain.webp",
+"img": "/kiosk/funfacts/img/ki-statt-alexa.webp",
+"imgPlain": "/kiosk/funfacts/img/ki-statt-alexa-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Anteil der Titel",
@@ -922,8 +922,8 @@
 "note": "52:39 for exclamation marks is not significant either (p about 0,2)",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/kein-titelrezept.webp",
-"imgPlain": "/funfacts/kein-titelrezept-plain.webp",
+"img": "/kiosk/funfacts/img/kein-titelrezept.webp",
+"imgPlain": "/kiosk/funfacts/img/kein-titelrezept-plain.webp",
 "chart": null
 },
 {
@@ -938,8 +938,8 @@
 "note": "long-form published 1.6. to 2.10.2026; chart shows channels with at least 5 uploads",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/titeltests-je-kanal.webp",
-"imgPlain": "/funfacts/titeltests-je-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/titeltests-je-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/titeltests-je-kanal-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Anteil neuer Videos mit Titeltest",
@@ -1030,8 +1030,8 @@
 "note": "before 2015 the kiosk corpus has one or two channels, so the line starts in 2015",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/titelwachstum-gestoppt.webp",
-"imgPlain": "/funfacts/titelwachstum-gestoppt-plain.webp",
+"img": "/kiosk/funfacts/img/titelwachstum-gestoppt.webp",
+"imgPlain": "/kiosk/funfacts/img/titelwachstum-gestoppt-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Titellänge in Zeichen (Kanalmittel)",
@@ -1086,8 +1086,8 @@
 "note": "question marks 2,7 % to 24,3 % (2026)",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/ausrufezeichen.webp",
-"imgPlain": "/funfacts/ausrufezeichen-plain.webp",
+"img": "/kiosk/funfacts/img/ausrufezeichen.webp",
+"imgPlain": "/kiosk/funfacts/img/ausrufezeichen-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Anteil der Titel",
@@ -1159,8 +1159,8 @@
 "note": "all six are on kiosk channels",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/ich-habe-getestet.webp",
-"imgPlain": "/funfacts/ich-habe-getestet-plain.webp",
+"img": "/kiosk/funfacts/img/ich-habe-getestet.webp",
+"imgPlain": "/kiosk/funfacts/img/ich-habe-getestet-plain.webp",
 "chart": null
 },
 {
@@ -1175,8 +1175,8 @@
 "note": "The face-switch scan rerun on visible channels puts SmartHome yourself first (jump 0,12 → 1,00 over 60 uploads). The line also shows the share falling back to about 50 % in 2025–2026. The detector does not know whose face it is.",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/gesicht-ab-maerz-2020.webp",
-"imgPlain": "/funfacts/gesicht-ab-maerz-2020-plain.webp",
+"img": "/kiosk/funfacts/img/gesicht-ab-maerz-2020.webp",
+"imgPlain": "/kiosk/funfacts/img/gesicht-ab-maerz-2020-plain.webp",
 "chart": null
 },
 {
@@ -1191,8 +1191,8 @@
 "note": "Formats assigned by title (showcase) and channel pair; the two leftovers checked by hand. The verifier's 149 used a looser filter, so the sentence keeps \"mehr als neun von zehn\".",
 "score": 7,
 "verdict": "WEAKENED",
-"img": "/funfacts/gleiches-thumbnail-gemeinsame-show.webp",
-"imgPlain": "/funfacts/gleiches-thumbnail-gemeinsame-show-plain.webp",
+"img": "/kiosk/funfacts/img/gleiches-thumbnail-gemeinsame-show.webp",
+"imgPlain": "/kiosk/funfacts/img/gleiches-thumbnail-gemeinsame-show-plain.webp",
 "chart": null
 },
 {
@@ -1207,8 +1207,8 @@
 "note": "",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/thumbnail-tests-je-kanal.webp",
-"imgPlain": "/funfacts/thumbnail-tests-je-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/thumbnail-tests-je-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/thumbnail-tests-je-kanal-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Anteil neuer Videos mit Thumbnail-Test",
@@ -1293,8 +1293,8 @@
 "note": "Duplicates counted among visible videos only.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/doppelte-thumbnails-sind-shorts.webp",
-"imgPlain": "/funfacts/doppelte-thumbnails-sind-shorts-plain.webp",
+"img": "/kiosk/funfacts/img/doppelte-thumbnails-sind-shorts.webp",
+"imgPlain": "/kiosk/funfacts/img/doppelte-thumbnails-sind-shorts-plain.webp",
 "chart": null
 },
 {
@@ -1309,8 +1309,8 @@
 "note": "Bars are long-form, the reference line is all thumbnails incl. Shorts, labelled so.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/gesicht-je-kanal.webp",
-"imgPlain": "/funfacts/gesicht-je-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/gesicht-je-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/gesicht-je-kanal-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Anteil Thumbnails mit Gesicht",
@@ -1409,8 +1409,8 @@
 "note": "2026 has a few 1280 px thumbnails; at 360 px only it is 20,6 → 4,2.",
 "score": 7,
 "verdict": "WEAKENED",
-"img": "/funfacts/smartzeug-weniger-text.webp",
-"imgPlain": "/funfacts/smartzeug-weniger-text-plain.webp",
+"img": "/kiosk/funfacts/img/smartzeug-weniger-text.webp",
+"imgPlain": "/kiosk/funfacts/img/smartzeug-weniger-text-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Wörter je Thumbnail (Smartzeug)",
@@ -1451,8 +1451,8 @@
 "note": "Redrawn as a swatch grid (mean colour per channel, dark to bright), not the old channel × year strip. The warmest-channel clause named a hidden channel and is dropped; the Smart-Live drift is not drawn.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/thumbnail-farben.webp",
-"imgPlain": "/funfacts/thumbnail-farben-plain.webp",
+"img": "/kiosk/funfacts/img/thumbnail-farben.webp",
+"imgPlain": "/kiosk/funfacts/img/thumbnail-farben-plain.webp",
 "chart": null
 },
 {
@@ -1467,8 +1467,8 @@
 "note": "",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/woerter-je-kanal.webp",
-"imgPlain": "/funfacts/woerter-je-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/woerter-je-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/woerter-je-kanal-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Wörter je Thumbnail",
@@ -1567,8 +1567,8 @@
 "note": "Face clause dropped (verifier: pooled face shares are channel mix).",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/shorts-ohne-text.webp",
-"imgPlain": "/funfacts/shorts-ohne-text-plain.webp",
+"img": "/kiosk/funfacts/img/shorts-ohne-text.webp",
+"imgPlain": "/kiosk/funfacts/img/shorts-ohne-text-plain.webp",
 "chart": null
 },
 {
@@ -1583,8 +1583,8 @@
 "note": "The old record image belongs to a hidden channel; the visible record is a Meine smarte Welt thumbnail at 89 %.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/eine-farbe-dominiert.webp",
-"imgPlain": "/funfacts/eine-farbe-dominiert-plain.webp",
+"img": "/kiosk/funfacts/img/eine-farbe-dominiert.webp",
+"imgPlain": "/kiosk/funfacts/img/eine-farbe-dominiert-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Thumbnails, auf denen eine Farbe dominiert",
@@ -1683,8 +1683,8 @@
 "note": "schlussendlich (Tristans Smartes Heim, 53 %) left out of the chart",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/ein-wort-ein-besitzer.webp",
-"imgPlain": "/funfacts/ein-wort-ein-besitzer-plain.webp",
+"img": "/kiosk/funfacts/img/ein-wort-ein-besitzer.webp",
+"imgPlain": "/kiosk/funfacts/img/ein-wort-ein-besitzer-plain.webp",
 "chart": null
 },
 {
@@ -1699,8 +1699,8 @@
 "note": "38 channels with at least 20.000 words; technik inside has only 211.000 words, Tech_Sweety (5,1 %) is close behind",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/du-oder-ihr.webp",
-"imgPlain": "/funfacts/du-oder-ihr-plain.webp",
+"img": "/kiosk/funfacts/img/du-oder-ihr.webp",
+"imgPlain": "/kiosk/funfacts/img/du-oder-ihr-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Anteil „du“ an allen Du- und Ihr-Formen",
@@ -1807,8 +1807,8 @@
 "note": "37 channels with at least 20 long videos",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/doppelt-so-schnell.webp",
-"imgPlain": "/funfacts/doppelt-so-schnell-plain.webp",
+"img": "/kiosk/funfacts/img/doppelt-so-schnell.webp",
+"imgPlain": "/kiosk/funfacts/img/doppelt-so-schnell-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Wörter pro Minute (Median)",
@@ -1913,8 +1913,8 @@
 "note": "chart per year 2017–2026",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/hallo-und-herzlich-willkommen-weg.webp",
-"imgPlain": "/funfacts/hallo-und-herzlich-willkommen-weg-plain.webp",
+"img": "/kiosk/funfacts/img/hallo-und-herzlich-willkommen-weg.webp",
+"imgPlain": "/kiosk/funfacts/img/hallo-und-herzlich-willkommen-weg-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Videos mit „Hallo und herzlich willkommen“",
@@ -1965,8 +1965,8 @@
 "note": "example channel replaced; auto captions only",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/alle-reden-schneller.webp",
-"imgPlain": "/funfacts/alle-reden-schneller-plain.webp",
+"img": "/kiosk/funfacts/img/alle-reden-schneller.webp",
+"imgPlain": "/kiosk/funfacts/img/alle-reden-schneller-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Sprechtempo, letztes Jahr gegen erstes Jahr",
@@ -2039,8 +2039,8 @@
 "note": "two panels, top 12 channels each, dotted line = all other channels",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/halt-und-natuerlich.webp",
-"imgPlain": "/funfacts/halt-und-natuerlich-plain.webp",
+"img": "/kiosk/funfacts/img/halt-und-natuerlich.webp",
+"imgPlain": "/kiosk/funfacts/img/halt-und-natuerlich-plain.webp",
 "chart": null
 },
 {
@@ -2055,8 +2055,8 @@
 "note": "the biggest Tschüss camp was hidden; camps still visible (Marc testet... 116 of 125 Tschüss, Techpool 264 of 382 Ciao)",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/ciao-statt-tschuess.webp",
-"imgPlain": "/funfacts/ciao-statt-tschuess-plain.webp",
+"img": "/kiosk/funfacts/img/ciao-statt-tschuess.webp",
+"imgPlain": "/kiosk/funfacts/img/ciao-statt-tschuess-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Videos, die mit „Ciao“ enden",
@@ -2145,8 +2145,8 @@
 "note": "top 12 channels",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/lachen-in-der-smarthuette.webp",
-"imgPlain": "/funfacts/lachen-in-der-smarthuette-plain.webp",
+"img": "/kiosk/funfacts/img/lachen-in-der-smarthuette.webp",
+"imgPlain": "/kiosk/funfacts/img/lachen-in-der-smarthuette-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "„[Gelächter]“-Markierungen in den Untertiteln",
@@ -2255,8 +2255,8 @@
 "note": "zero \"äh\" is not unique (Meine smarte Welt and one tiny channel also 0)",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/schriftdeutsch.webp",
-"imgPlain": "/funfacts/schriftdeutsch-plain.webp",
+"img": "/kiosk/funfacts/img/schriftdeutsch.webp",
+"imgPlain": "/kiosk/funfacts/img/schriftdeutsch-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "„jedoch“ je 1.000 Wörter",
@@ -2363,8 +2363,8 @@
 "note": "the repeated-line half of the fact is dropped",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/hallo-zum-anfang.webp",
-"imgPlain": "/funfacts/hallo-zum-anfang-plain.webp",
+"img": "/kiosk/funfacts/img/hallo-zum-anfang.webp",
+"imgPlain": "/kiosk/funfacts/img/hallo-zum-anfang-plain.webp",
 "chart": null
 },
 {
@@ -2379,8 +2379,8 @@
 "note": "29 channels with at least 100.000 words",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/aehm-meister.webp",
-"imgPlain": "/funfacts/aehm-meister-plain.webp",
+"img": "/kiosk/funfacts/img/aehm-meister.webp",
+"imgPlain": "/kiosk/funfacts/img/aehm-meister-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "„äh“ und „ähm“ je 1.000 Wörter",
@@ -2469,8 +2469,8 @@
 "note": "9 of the 11 hand-checked channels remain",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/eigener-kanalname.webp",
-"imgPlain": "/funfacts/eigener-kanalname-plain.webp",
+"img": "/kiosk/funfacts/img/eigener-kanalname.webp",
+"imgPlain": "/kiosk/funfacts/img/eigener-kanalname-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Videos, in denen der Kanalname fällt",
@@ -2519,8 +2519,8 @@
 "note": "Settled definition (end marker or the next). Spiel und Zeug is 46 of 109; the other visible channels add 2 of 18. Curve redrawn from visible segments only.",
 "score": 9,
 "verdict": "WEAKENED",
-"img": "/funfacts/werbeende-replay.webp",
-"imgPlain": "/funfacts/werbeende-replay-plain.webp",
+"img": "/kiosk/funfacts/img/werbeende-replay.webp",
+"imgPlain": "/kiosk/funfacts/img/werbeende-replay-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Score relativ zum Werbe-Ende (Marker)",
@@ -2593,8 +2593,8 @@
 "note": "Mostly Spiel und Zeug; small bump of reads in the last 5 %.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/werbung-mitten-im-video.webp",
-"imgPlain": "/funfacts/werbung-mitten-im-video-plain.webp",
+"img": "/kiosk/funfacts/img/werbung-mitten-im-video.webp",
+"imgPlain": "/kiosk/funfacts/img/werbung-mitten-im-video-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Werbeblöcke nach Startposition im Video (%)",
@@ -2665,8 +2665,8 @@
 "note": "Six from the LLM subset, haus:automation from the raw description. No hidden channel involved.",
 "score": 8,
 "verdict": "WEAKENED",
-"img": "/funfacts/aqara-welle.webp",
-"imgPlain": "/funfacts/aqara-welle-plain.webp",
+"img": "/kiosk/funfacts/img/aqara-welle.webp",
+"imgPlain": "/kiosk/funfacts/img/aqara-welle-plain.webp",
 "chart": null
 },
 {
@@ -2681,8 +2681,8 @@
 "note": "Only entries that name a code, coupon or Gutschein; \"über 90 %\" on a Refoss trial device is not a code.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/hoechster-rabattcode.webp",
-"imgPlain": "/funfacts/hoechster-rabattcode-plain.webp",
+"img": "/kiosk/funfacts/img/hoechster-rabattcode.webp",
+"imgPlain": "/kiosk/funfacts/img/hoechster-rabattcode-plain.webp",
 "chart": null
 },
 {
@@ -2697,8 +2697,8 @@
 "note": "Overall median rises from 6 to 10 because hidden channels had short descriptions.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/links-pro-beschreibung.webp",
-"imgPlain": "/funfacts/links-pro-beschreibung-plain.webp",
+"img": "/kiosk/funfacts/img/links-pro-beschreibung.webp",
+"imgPlain": "/kiosk/funfacts/img/links-pro-beschreibung-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Links je Beschreibung (Median)",
@@ -2799,8 +2799,8 @@
 "note": "Descriptions: LLM subset only.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/zehn-prozent-rabatt.webp",
-"imgPlain": "/funfacts/zehn-prozent-rabatt-plain.webp",
+"img": "/kiosk/funfacts/img/zehn-prozent-rabatt.webp",
+"imgPlain": "/kiosk/funfacts/img/zehn-prozent-rabatt-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Videos je Rabatt-Prozentsatz",
@@ -2863,8 +2863,8 @@
 "note": "Amazon (affiliate store) left out. LLM subset, 1.284 visible videos with a sponsor.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/sponsoren-ein-kanal.webp",
-"imgPlain": "/funfacts/sponsoren-ein-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/sponsoren-ein-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/sponsoren-ein-kanal-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Sponsoren je Zahl der Kanäle",
@@ -2925,8 +2925,8 @@
 "note": "Verifier had n 1.833 with a slightly different long-form filter; same values.",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/durchschnittskurve.webp",
-"imgPlain": "/funfacts/durchschnittskurve-plain.webp",
+"img": "/kiosk/funfacts/img/durchschnittskurve.webp",
+"imgPlain": "/kiosk/funfacts/img/durchschnittskurve-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Mittlerer Score nach Position im Video (%)",
@@ -2997,8 +2997,8 @@
 "note": "achNina sits at 0,005 (n 15) because 73 % of its peaks are the very first marker; labelled in the chart, not used in the sentence.",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/spitze-je-kanal.webp",
-"imgPlain": "/funfacts/spitze-je-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/spitze-je-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/spitze-je-kanal-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Position der meistgesehenen Stelle (Median)",
@@ -3061,8 +3061,8 @@
 "note": "Chart shows the within-channel comparison (channels with at least 5 videos in each group).",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/anleitungen-gleichmaessiger.webp",
-"imgPlain": "/funfacts/anleitungen-gleichmaessiger-plain.webp",
+"img": "/kiosk/funfacts/img/anleitungen-gleichmaessiger.webp",
+"imgPlain": "/kiosk/funfacts/img/anleitungen-gleichmaessiger-plain.webp",
 "chart": null
 },
 {
@@ -3077,8 +3077,8 @@
 "note": "achNina is higher (12 of 15) but small.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/anfang-als-spitze.webp",
-"imgPlain": "/funfacts/anfang-als-spitze-plain.webp",
+"img": "/kiosk/funfacts/img/anfang-als-spitze.webp",
+"imgPlain": "/kiosk/funfacts/img/anfang-als-spitze-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Videos mit Spitze in den ersten 30 Sekunden",
@@ -3141,8 +3141,8 @@
 "note": "",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/zweite-spitze.webp",
-"imgPlain": "/funfacts/zweite-spitze-plain.webp",
+"img": "/kiosk/funfacts/img/zweite-spitze.webp",
+"imgPlain": "/kiosk/funfacts/img/zweite-spitze-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Abstand der zweiten Spitze (Anteil der Laufzeit)",
@@ -3213,8 +3213,8 @@
 "note": "channels with ≥ 50 long videos, zero-filled weekday grid",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/montag-ist-tot.webp",
-"imgPlain": "/funfacts/montag-ist-tot-plain.webp",
+"img": "/kiosk/funfacts/img/montag-ist-tot.webp",
+"imgPlain": "/kiosk/funfacts/img/montag-ist-tot-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Anteil der langen Videos je Wochentag",
@@ -3259,8 +3259,8 @@
 "note": "Shorts first above half in Sep. 2025 (54 %), 72 % in Sep. 2026; the Sep. 2026 spike is the IFA (G091)",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/shorts-statt-lange-videos.webp",
-"imgPlain": "/funfacts/shorts-statt-lange-videos-plain.webp",
+"img": "/kiosk/funfacts/img/shorts-statt-lange-videos.webp",
+"imgPlain": "/kiosk/funfacts/img/shorts-statt-lange-videos-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Uploads je Monat",
@@ -3467,8 +3467,8 @@
 "note": "visible channels have only 4 long videos in 2011; chart shows years with ≥ 100 long videos; channel mean 2024: 50,7 % (24 channels)",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/volle-stunde.webp",
-"imgPlain": "/funfacts/volle-stunde-plain.webp",
+"img": "/kiosk/funfacts/img/volle-stunde.webp",
+"imgPlain": "/kiosk/funfacts/img/volle-stunde-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Anteil der Uploads um :00",
@@ -3523,8 +3523,8 @@
 "note": "the 11th channel in that minute was a hidden channel's unrelated Short; 2023 edition not drawn",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/zehn-kanaele-eine-minute.webp",
-"imgPlain": "/funfacts/zehn-kanaele-eine-minute-plain.webp",
+"img": "/kiosk/funfacts/img/zehn-kanaele-eine-minute.webp",
+"imgPlain": "/kiosk/funfacts/img/zehn-kanaele-eine-minute-plain.webp",
 "chart": null
 },
 {
@@ -3539,8 +3539,8 @@
 "note": "verifier: \"on Wednesdays\" dropped",
 "score": 7,
 "verdict": "WEAKENED",
-"img": "/funfacts/ctech-sonntag-zehn-uhr.webp",
-"imgPlain": "/funfacts/ctech-sonntag-zehn-uhr-plain.webp",
+"img": "/kiosk/funfacts/img/ctech-sonntag-zehn-uhr.webp",
+"imgPlain": "/kiosk/funfacts/img/ctech-sonntag-zehn-uhr-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Anteil der Uploads zur Uhrzeit",
@@ -3618,8 +3618,8 @@
 "note": "channels with ≥ 100 videos",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/sonntagskanaele.webp",
-"imgPlain": "/funfacts/sonntagskanaele-plain.webp",
+"img": "/kiosk/funfacts/img/sonntagskanaele.webp",
+"imgPlain": "/kiosk/funfacts/img/sonntagskanaele-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Anteil der Uploads an Sonntagen",
@@ -3710,8 +3710,8 @@
 "note": "",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/powerhausai-14-tage.webp",
-"imgPlain": "/funfacts/powerhausai-14-tage-plain.webp",
+"img": "/kiosk/funfacts/img/powerhausai-14-tage.webp",
+"imgPlain": "/kiosk/funfacts/img/powerhausai-14-tage-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Abstände zwischen PowerHausAI-Videos in Tagen",
@@ -3796,8 +3796,8 @@
 "note": "chart: the ten longest streaks still running on 18.10.2026",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/wochen-am-stueck.webp",
-"imgPlain": "/funfacts/wochen-am-stueck-plain.webp",
+"img": "/kiosk/funfacts/img/wochen-am-stueck.webp",
+"imgPlain": "/kiosk/funfacts/img/wochen-am-stueck-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Wochen am Stück mit Upload",
@@ -3848,8 +3848,8 @@
 "note": "chart: each channel's best day, top ten",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/ifa-63-shorts.webp",
-"imgPlain": "/funfacts/ifa-63-shorts-plain.webp",
+"img": "/kiosk/funfacts/img/ifa-63-shorts.webp",
+"imgPlain": "/kiosk/funfacts/img/ifa-63-shorts-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Uploads am stärksten Tag des Kanals",
@@ -3900,8 +3900,8 @@
 "note": "\"meistens zur Mittagszeit\" left out, not rechecked",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/heiligabend.webp",
-"imgPlain": "/funfacts/heiligabend-plain.webp",
+"img": "/kiosk/funfacts/img/heiligabend.webp",
+"imgPlain": "/kiosk/funfacts/img/heiligabend-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Jahre mit einem Upload an Heiligabend",
@@ -3944,8 +3944,8 @@
 "note": "achNina is 1.475 by UTC date difference (1.476 in the verifier note)",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/dreizehn-jahre-pause.webp",
-"imgPlain": "/funfacts/dreizehn-jahre-pause-plain.webp",
+"img": "/kiosk/funfacts/img/dreizehn-jahre-pause.webp",
+"imgPlain": "/kiosk/funfacts/img/dreizehn-jahre-pause-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Längste Pause zwischen zwei Videos in Tagen",
@@ -3996,8 +3996,8 @@
 "note": "premieres kept; channel count uses channels with ≥ 4 videos in 7:30–8:29 since 2022 (all 47 on that rule: 20 of 31 vs 4)",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/acht-minuten-grenze.webp",
-"imgPlain": "/funfacts/acht-minuten-grenze-plain.webp",
+"img": "/kiosk/funfacts/img/acht-minuten-grenze.webp",
+"imgPlain": "/kiosk/funfacts/img/acht-minuten-grenze-plain.webp",
 "chart": null
 },
 {
@@ -4012,8 +4012,8 @@
 "note": "upper bound: 60 s per Short before 15.10.2024, 180 s after",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/shorts-sendezeit.webp",
-"imgPlain": "/funfacts/shorts-sendezeit-plain.webp",
+"img": "/kiosk/funfacts/img/shorts-sendezeit.webp",
+"imgPlain": "/kiosk/funfacts/img/shorts-sendezeit-plain.webp",
 "chart": null
 },
 {
@@ -4028,8 +4028,8 @@
 "note": "chart: yearly median, years with ≥ 10 videos; SmartHomeFox grew 11,7× but only since 2022, so \"ten-year history\" stays the qualifier",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/smarthomeassistent-elfmal-laenger.webp",
-"imgPlain": "/funfacts/smarthomeassistent-elfmal-laenger-plain.webp",
+"img": "/kiosk/funfacts/img/smarthomeassistent-elfmal-laenger.webp",
+"imgPlain": "/kiosk/funfacts/img/smarthomeassistent-elfmal-laenger-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Videolänge in Minuten (Median)",
@@ -4080,8 +4080,8 @@
 "note": "",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/techpool-vom-podcast-zum-video.webp",
-"imgPlain": "/funfacts/techpool-vom-podcast-zum-video-plain.webp",
+"img": "/kiosk/funfacts/img/techpool-vom-podcast-zum-video.webp",
+"imgPlain": "/kiosk/funfacts/img/techpool-vom-podcast-zum-video-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Videolänge in Minuten (Median)",
@@ -4126,8 +4126,8 @@
 "note": "premieres kept",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/acht-null-eins.webp",
-"imgPlain": "/funfacts/acht-null-eins-plain.webp",
+"img": "/kiosk/funfacts/img/acht-null-eins.webp",
+"imgPlain": "/kiosk/funfacts/img/acht-null-eins-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Videos je exakter Länge",
@@ -4200,8 +4200,8 @@
 "note": "views 15.–22.6.2026, long videos 2023 to März 2026, channels with ≥ 30 videos",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/laenger-mehr-aufrufe.webp",
-"imgPlain": "/funfacts/laenger-mehr-aufrufe-plain.webp",
+"img": "/kiosk/funfacts/img/laenger-mehr-aufrufe.webp",
+"imgPlain": "/kiosk/funfacts/img/laenger-mehr-aufrufe-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Rangkorrelation Länge zu Aufrufen",
@@ -4288,8 +4288,8 @@
 "note": "",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/steuer-dein-leben-acht-minuten.webp",
-"imgPlain": "/funfacts/steuer-dein-leben-acht-minuten-plain.webp",
+"img": "/kiosk/funfacts/img/steuer-dein-leben-acht-minuten.webp",
+"imgPlain": "/kiosk/funfacts/img/steuer-dein-leben-acht-minuten-plain.webp",
 "chart": null
 },
 {
@@ -4304,8 +4304,8 @@
 "note": "",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/smarthuette-stunden.webp",
-"imgPlain": "/funfacts/smarthuette-stunden-plain.webp",
+"img": "/kiosk/funfacts/img/smarthuette-stunden.webp",
+"imgPlain": "/kiosk/funfacts/img/smarthuette-stunden-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Stunden Video 2026",
@@ -4360,8 +4360,8 @@
 "note": "visible channels have fewer than 100 long videos per year before 2015; premieres kept, streams ≥ 1 h out (all 47 on that rule: 3,1 → 14,3 min)",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/videos-werden-laenger.webp",
-"imgPlain": "/funfacts/videos-werden-laenger-plain.webp",
+"img": "/kiosk/funfacts/img/videos-werden-laenger.webp",
+"imgPlain": "/kiosk/funfacts/img/videos-werden-laenger-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Länge langer Videos in Minuten (Median)",
@@ -4416,8 +4416,8 @@
 "note": "2025 and 2026 are higher than 2020 because the Streams tab now holds many premieres and SmartHütte streams; the sentence only compares 2019 to 2021",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/corona-livestreams.webp",
-"imgPlain": "/funfacts/corona-livestreams-plain.webp",
+"img": "/kiosk/funfacts/img/corona-livestreams.webp",
+"imgPlain": "/kiosk/funfacts/img/corona-livestreams-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Livestream-Stunden je Jahr",
@@ -4468,8 +4468,8 @@
 "note": "long videos 2:00–60:00, no livestreams; the 8:00 overshoot is told by H095",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/keine-volle-minute.webp",
-"imgPlain": "/funfacts/keine-volle-minute-plain.webp",
+"img": "/kiosk/funfacts/img/keine-volle-minute.webp",
+"imgPlain": "/kiosk/funfacts/img/keine-volle-minute-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Videos je Sekunde innerhalb der Minute",
@@ -4620,8 +4620,8 @@
 "note": "chart shows the per-channel 2024 vs 2026 part; channels with ≥ 20.000 words in both years",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/ki-in-jedem-kanal.webp",
-"imgPlain": "/funfacts/ki-in-jedem-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/ki-in-jedem-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/ki-in-jedem-kanal-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "„KI“ je Million Wörter, 2026",
@@ -4696,8 +4696,8 @@
 "note": "2026 to 18.10.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/home-assistant-gipfel.webp",
-"imgPlain": "/funfacts/home-assistant-gipfel-plain.webp",
+"img": "/kiosk/funfacts/img/home-assistant-gipfel.webp",
+"imgPlain": "/kiosk/funfacts/img/home-assistant-gipfel-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Anteil der Titel mit Home Assistant",
@@ -4744,8 +4744,8 @@
 "note": "top 12 channels drawn",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/laengste-funkstille.webp",
-"imgPlain": "/funfacts/laengste-funkstille-plain.webp",
+"img": "/kiosk/funfacts/img/laengste-funkstille.webp",
+"imgPlain": "/kiosk/funfacts/img/laengste-funkstille-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Längste Pause in Tagen",
@@ -4800,8 +4800,8 @@
 "note": "log scale",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/abonnenten-pro-video.webp",
-"imgPlain": "/funfacts/abonnenten-pro-video-plain.webp",
+"img": "/kiosk/funfacts/img/abonnenten-pro-video.webp",
+"imgPlain": "/kiosk/funfacts/img/abonnenten-pro-video-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Abonnenten je Video",
@@ -4910,8 +4910,8 @@
 "note": "rests on Shorts: long-form only 1.366 (2026) vs 2.269 (2008–2020)",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/junger-datensatz.webp",
-"imgPlain": "/funfacts/junger-datensatz-plain.webp",
+"img": "/kiosk/funfacts/img/junger-datensatz.webp",
+"imgPlain": "/kiosk/funfacts/img/junger-datensatz-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Uploads je Jahr",
@@ -4998,8 +4998,8 @@
 "note": "24.12.2019 hit (\"neue Allianz\") was checked by hand; the rest by name regex on transcripts",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/matter-vor-matter.webp",
-"imgPlain": "/funfacts/matter-vor-matter-plain.webp",
+"img": "/kiosk/funfacts/img/matter-vor-matter.webp",
+"imgPlain": "/kiosk/funfacts/img/matter-vor-matter-plain.webp",
 "chart": null
 },
 {
@@ -5014,8 +5014,8 @@
 "note": "CTech&Media had more uploads before (249) but over six years",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/erst-andere-themen.webp",
-"imgPlain": "/funfacts/erst-andere-themen-plain.webp",
+"img": "/kiosk/funfacts/img/erst-andere-themen.webp",
+"imgPlain": "/kiosk/funfacts/img/erst-andere-themen-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Uploads vor dem ersten Smart-Home-Titel",
@@ -5086,8 +5086,8 @@
 "note": "Recomputed ranking: Smartzeug, Tech_Sweety (117,8), Alex Kly (107,8) lead; simon42 (93,2) and smart home & more (91,0) are 12th and 14th, not among the leaders.",
 "score": 10,
 "verdict": "SURVIVES",
-"img": "/funfacts/kanal-antwortet-selbst.webp",
-"imgPlain": "/funfacts/kanal-antwortet-selbst-plain.webp",
+"img": "/kiosk/funfacts/img/kanal-antwortet-selbst.webp",
+"imgPlain": "/kiosk/funfacts/img/kanal-antwortet-selbst-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Antworten des Kanals je 100 Zuschauer-Kommentare",
@@ -5180,8 +5180,8 @@
 "note": "Chart shows the density part; the chart font cannot draw emojis, so the 👍/💙 tally stays in the text. simon42's own replies are 40 % of its comments, the 💙 is probably his.",
 "score": 7,
 "verdict": "WEAKENED",
-"img": "/funfacts/emojis-je-kommentar.webp",
-"imgPlain": "/funfacts/emojis-je-kommentar-plain.webp",
+"img": "/kiosk/funfacts/img/emojis-je-kommentar.webp",
+"imgPlain": "/kiosk/funfacts/img/emojis-je-kommentar-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Emojis je 100 Kommentare",
@@ -5274,8 +5274,8 @@
 "note": "Flotomation has only 1.349 collected comments; both are accented.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/herz-vom-creator.webp",
-"imgPlain": "/funfacts/herz-vom-creator-plain.webp",
+"img": "/kiosk/funfacts/img/herz-vom-creator.webp",
+"imgPlain": "/kiosk/funfacts/img/herz-vom-creator-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Kommentare mit Herz vom Creator",
@@ -5368,8 +5368,8 @@
 "note": "Question share holds at the same size; the how-to gap shrinks from 3,2x to 1,8x, so the sentence drops it. Creator replies sit in every denominator.",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/fragen-anteil.webp",
-"imgPlain": "/funfacts/fragen-anteil-plain.webp",
+"img": "/kiosk/funfacts/img/fragen-anteil.webp",
+"imgPlain": "/kiosk/funfacts/img/fragen-anteil-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Kommentare mit Fragezeichen",
@@ -5462,8 +5462,8 @@
 "note": "analysis_comments_video is the stale May/June subset. Chart shows the 9 channels with at least 10 videos of 50+ comments.",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/like-konzentration.webp",
-"imgPlain": "/funfacts/like-konzentration-plain.webp",
+"img": "/kiosk/funfacts/img/like-konzentration.webp",
+"imgPlain": "/kiosk/funfacts/img/like-konzentration-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Anteil der Likes bei den besten 10 % der Kommentare",
@@ -5512,8 +5512,8 @@
 "note": "Same spread as before; Smart Home Nerd has only 1.080 collected comments.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/kommentierende-je-kommentar.webp",
-"imgPlain": "/funfacts/kommentierende-je-kommentar-plain.webp",
+"img": "/kiosk/funfacts/img/kommentierende-je-kommentar.webp",
+"imgPlain": "/kiosk/funfacts/img/kommentierende-je-kommentar-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Kommentierende je 100 Kommentare",
@@ -5606,8 +5606,8 @@
 "note": "",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/kommentare-aus.webp",
-"imgPlain": "/funfacts/kommentare-aus-plain.webp",
+"img": "/kiosk/funfacts/img/kommentare-aus.webp",
+"imgPlain": "/kiosk/funfacts/img/kommentare-aus-plain.webp",
 "chart": null
 },
 {
@@ -5622,8 +5622,8 @@
 "note": "",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/korrekturen-selten.webp",
-"imgPlain": "/funfacts/korrekturen-selten-plain.webp",
+"img": "/kiosk/funfacts/img/korrekturen-selten.webp",
+"imgPlain": "/kiosk/funfacts/img/korrekturen-selten-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "„Danke“ je 100 Kommentare",
@@ -5716,8 +5716,8 @@
 "note": "Chart shows channels with at least 100 commenters (37). The share is for the best single partner, not any other channel.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/publikum-ueberschneidung.webp",
-"imgPlain": "/funfacts/publikum-ueberschneidung-plain.webp",
+"img": "/kiosk/funfacts/img/publikum-ueberschneidung.webp",
+"imgPlain": "/kiosk/funfacts/img/publikum-ueberschneidung-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Kommentierende, die auch beim nächsten Kanal schreiben",
@@ -5822,8 +5822,8 @@
 "note": "The three biggest kiosk channels have 3,6 to 10,8 times its subscribers.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/naechster-nachbar.webp",
-"imgPlain": "/funfacts/naechster-nachbar-plain.webp",
+"img": "/kiosk/funfacts/img/naechster-nachbar.webp",
+"imgPlain": "/kiosk/funfacts/img/naechster-nachbar-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Kanäle, für die dieser Kanal der nächste Nachbar ist",
@@ -5892,8 +5892,8 @@
 "note": "Lower-triangle matrix, empty pairs framed in red; 564 pairs share 10 or more.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/kanalpaare-verbunden.webp",
-"imgPlain": "/funfacts/kanalpaare-verbunden-plain.webp",
+"img": "/kiosk/funfacts/img/kanalpaare-verbunden.webp",
+"imgPlain": "/kiosk/funfacts/img/kanalpaare-verbunden-plain.webp",
 "chart": null
 },
 {
@@ -5908,8 +5908,8 @@
 "note": "Per-channel maps are recomputable by dropping the hidden channels' maps. Two maps have a tie for first place and are not counted; the original query broke ties arbitrarily.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/marken-zentrum.webp",
-"imgPlain": "/funfacts/marken-zentrum-plain.webp",
+"img": "/kiosk/funfacts/img/marken-zentrum.webp",
+"imgPlain": "/kiosk/funfacts/img/marken-zentrum-plain.webp",
 "chart": null
 },
 {
@@ -5924,8 +5924,8 @@
 "note": "Subscriber counts are rounded by YouTube.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/kommentierende-je-abonnent.webp",
-"imgPlain": "/funfacts/kommentierende-je-abonnent-plain.webp",
+"img": "/kiosk/funfacts/img/kommentierende-je-abonnent.webp",
+"imgPlain": "/kiosk/funfacts/img/kommentierende-je-abonnent-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Kommentierende je 100 Abonnenten",
@@ -6034,8 +6034,8 @@
 "note": "Covered subset = polled since 25.06.2026.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/charm-meistgenutzter-song.webp",
-"imgPlain": "/funfacts/charm-meistgenutzter-song-plain.webp",
+"img": "/kiosk/funfacts/img/charm-meistgenutzter-song.webp",
+"imgPlain": "/kiosk/funfacts/img/charm-meistgenutzter-song-plain.webp",
 "chart": null
 },
 {
@@ -6050,8 +6050,8 @@
 "note": "Dot plot of median likes vs median votes per channel, 18 channels with ≥ 2 polls with likes, log axis.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/umfragen-stimmen-gegen-likes.webp",
-"imgPlain": "/funfacts/umfragen-stimmen-gegen-likes-plain.webp",
+"img": "/kiosk/funfacts/img/umfragen-stimmen-gegen-likes.webp",
+"imgPlain": "/kiosk/funfacts/img/umfragen-stimmen-gegen-likes-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Stimmen je Umfrage (Median)",
@@ -6118,8 +6118,8 @@
 "note": "Per-channel dot plot, uploads vs posts, 91 days to 18.10.2026.",
 "score": 6,
 "verdict": "WEAKENED",
-"img": "/funfacts/posts-gegen-uploads.webp",
-"imgPlain": "/funfacts/posts-gegen-uploads-plain.webp",
+"img": "/kiosk/funfacts/img/posts-gegen-uploads.webp",
+"imgPlain": "/kiosk/funfacts/img/posts-gegen-uploads-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Community-Posts in 91 Tagen",
@@ -6224,8 +6224,8 @@
 "note": "Top 10 polls by votes; emoji stripped from the poll texts in the labels.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/schuhgroessen-umfrage.webp",
-"imgPlain": "/funfacts/schuhgroessen-umfrage-plain.webp",
+"img": "/kiosk/funfacts/img/schuhgroessen-umfrage.webp",
+"imgPlain": "/kiosk/funfacts/img/schuhgroessen-umfrage-plain.webp",
 "chart": null
 },
 {
@@ -6240,8 +6240,8 @@
 "note": "Without the hidden channels the 5 s / 10 s boundary is exactly 15 minutes, no overlap zone.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/vorschaubilder-takt.webp",
-"imgPlain": "/funfacts/vorschaubilder-takt-plain.webp",
+"img": "/kiosk/funfacts/img/vorschaubilder-takt.webp",
+"imgPlain": "/kiosk/funfacts/img/vorschaubilder-takt-plain.webp",
 "chart": null
 },
 {
@@ -6256,8 +6256,8 @@
 "note": "Share of checked videos with a credit, channels with ≥ 40 checked videos.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/kanaele-ohne-musik.webp",
-"imgPlain": "/funfacts/kanaele-ohne-musik-plain.webp",
+"img": "/kiosk/funfacts/img/kanaele-ohne-musik.webp",
+"imgPlain": "/kiosk/funfacts/img/kanaele-ohne-musik-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Geprüfte Videos mit Musik-Angabe",
@@ -6346,8 +6346,8 @@
 "note": "",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/friendships-geteilter-song.webp",
-"imgPlain": "/funfacts/friendships-geteilter-song-plain.webp",
+"img": "/kiosk/funfacts/img/friendships-geteilter-song.webp",
+"imgPlain": "/kiosk/funfacts/img/friendships-geteilter-song-plain.webp",
 "chart": null
 },
 {
@@ -6362,8 +6362,8 @@
 "note": "Without Alles Automatisch 26,8 % (155 of 578).",
 "score": 7,
 "verdict": "WEAKENED",
-"img": "/funfacts/beschreibung-nachgebessert.webp",
-"imgPlain": "/funfacts/beschreibung-nachgebessert-plain.webp",
+"img": "/kiosk/funfacts/img/beschreibung-nachgebessert.webp",
+"imgPlain": "/kiosk/funfacts/img/beschreibung-nachgebessert-plain.webp",
 "chart": null
 },
 {
@@ -6378,8 +6378,8 @@
 "note": "Line without the dual axis of the old figure; ramp-up before 09.06. and the blackout left out.",
 "score": 8,
 "verdict": "SURVIVES",
-"img": "/funfacts/abfragen-pro-video.webp",
-"imgPlain": "/funfacts/abfragen-pro-video-plain.webp",
+"img": "/kiosk/funfacts/img/abfragen-pro-video.webp",
+"imgPlain": "/kiosk/funfacts/img/abfragen-pro-video-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Abfragen je Video und Tag",
@@ -6654,8 +6654,8 @@
 "note": "Median lead 1,5 days; the record is the far tail.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/vor-dem-erscheinen-abgefragt.webp",
-"imgPlain": "/funfacts/vor-dem-erscheinen-abgefragt-plain.webp",
+"img": "/kiosk/funfacts/img/vor-dem-erscheinen-abgefragt.webp",
+"imgPlain": "/kiosk/funfacts/img/vor-dem-erscheinen-abgefragt-plain.webp",
 "chart": null
 },
 {
@@ -6670,8 +6670,8 @@
 "note": "Log-log scatter, diagonal = as many polls as views.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/oefter-abgefragt-als-angesehen.webp",
-"imgPlain": "/funfacts/oefter-abgefragt-als-angesehen-plain.webp",
+"img": "/kiosk/funfacts/img/oefter-abgefragt-als-angesehen.webp",
+"imgPlain": "/kiosk/funfacts/img/oefter-abgefragt-als-angesehen-plain.webp",
 "chart": null
 },
 {
@@ -6686,8 +6686,8 @@
 "note": "Monthly lines, June to October.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/erster-tag-lang-gegen-short.webp",
-"imgPlain": "/funfacts/erster-tag-lang-gegen-short-plain.webp",
+"img": "/kiosk/funfacts/img/erster-tag-lang-gegen-short.webp",
+"imgPlain": "/kiosk/funfacts/img/erster-tag-lang-gegen-short-plain.webp",
 "chart": null
 },
 {
@@ -6702,8 +6702,8 @@
 "note": "Top six tables plus the other 17.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/zeilen-gegen-bytes.webp",
-"imgPlain": "/funfacts/zeilen-gegen-bytes-plain.webp",
+"img": "/kiosk/funfacts/img/zeilen-gegen-bytes.webp",
+"imgPlain": "/kiosk/funfacts/img/zeilen-gegen-bytes-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Anteil an den Bytes des Exports",
@@ -6780,8 +6780,8 @@
 "note": "Flagged only_hidden for its oldest video; the archive share is general, so it is drawn with the new oldest video.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/aelter-als-das-projekt.webp",
-"imgPlain": "/funfacts/aelter-als-das-projekt-plain.webp",
+"img": "/kiosk/funfacts/img/aelter-als-das-projekt.webp",
+"imgPlain": "/kiosk/funfacts/img/aelter-als-das-projekt-plain.webp",
 "chart": {
 "kind": "line",
 "ylabel": "Videos je Veröffentlichungsjahr",
@@ -6868,8 +6868,8 @@
 "note": "Flagged only_hidden for its example video; the coverage fact is general, the example is dropped.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/abdeckung-je-tabelle.webp",
-"imgPlain": "/funfacts/abdeckung-je-tabelle-plain.webp",
+"img": "/kiosk/funfacts/img/abdeckung-je-tabelle.webp",
+"imgPlain": "/kiosk/funfacts/img/abdeckung-je-tabelle-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Videos mit dieser Tabelle",
@@ -6930,8 +6930,8 @@
 "note": "Step histogram with the cap line; the hidden channel that held five of seven is gone.",
 "score": 7,
 "verdict": "SURVIVES",
-"img": "/funfacts/beschreibungslaenge.webp",
-"imgPlain": "/funfacts/beschreibungslaenge-plain.webp",
+"img": "/kiosk/funfacts/img/beschreibungslaenge.webp",
+"imgPlain": "/kiosk/funfacts/img/beschreibungslaenge-plain.webp",
 "chart": null
 },
 {
@@ -6946,8 +6946,8 @@
 "note": "Dot plot of held minus listed per channel.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/fast-jedes-video.webp",
-"imgPlain": "/funfacts/fast-jedes-video-plain.webp",
+"img": "/kiosk/funfacts/img/fast-jedes-video.webp",
+"imgPlain": "/kiosk/funfacts/img/fast-jedes-video-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Videos bei uns minus Videos laut YouTube",
@@ -7056,8 +7056,8 @@
 "note": "title length 7+/1− of 8, pooled +0,15 (p 0,03); exclamation mark 6+/2−, pooled +0,12 (p 0,04); question mark 2+/4−, pooled 0,00; brightness 4+/4−, pooled +0,04",
 "score": 9,
 "verdict": "SURVIVES",
-"img": "/funfacts/merkmale-im-eigenen-kanal.webp",
-"imgPlain": "/funfacts/merkmale-im-eigenen-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/merkmale-im-eigenen-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/merkmale-im-eigenen-kanal-plain.webp",
 "chart": null
 },
 {
@@ -7072,8 +7072,8 @@
 "note": "Carried by uploads before 24.08. (8 of 8, median +19 points); after 24.08. only 2 of 5 channels, median −1,5 points. Also a row in the dot plot.",
 "score": 7,
 "verdict": "WEAKENED",
-"img": "/funfacts/wochenende-im-eigenen-kanal.webp",
-"imgPlain": "/funfacts/wochenende-im-eigenen-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/wochenende-im-eigenen-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/wochenende-im-eigenen-kanal-plain.webp",
 "chart": {
 "kind": "bars",
 "ylabel": "Vorteil Freitag bis Sonntag in Perzentilpunkten",
@@ -7120,8 +7120,8 @@
 "note": "No own chart; the null is visible as the hour row in the dot plot.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/merkmale-im-eigenen-kanal.webp",
-"imgPlain": "/funfacts/merkmale-im-eigenen-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/merkmale-im-eigenen-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/merkmale-im-eigenen-kanal-plain.webp",
 "chart": null
 },
 {
@@ -7136,8 +7136,8 @@
 "note": "The \"a longer break does not help\" half is gone in the kiosk sample (with 16 channels: 9+/7−, pooled +0,09), so the sentence keeps only the second half.",
 "score": 6,
 "verdict": "SURVIVES",
-"img": "/funfacts/merkmale-im-eigenen-kanal.webp",
-"imgPlain": "/funfacts/merkmale-im-eigenen-kanal-plain.webp",
+"img": "/kiosk/funfacts/img/merkmale-im-eigenen-kanal.webp",
+"imgPlain": "/kiosk/funfacts/img/merkmale-im-eigenen-kanal-plain.webp",
 "chart": null
 }
 ]

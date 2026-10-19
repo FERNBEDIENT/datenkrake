@@ -5,7 +5,7 @@ from a shuffled deck, so nothing repeats until every fact was shown. Each fact i
 way it lands best: as a chart the page draws from the fact's data (`chart` in `facts.json`),
 else as the finished chart image, else as the sentence alone. `?id=G013` opens one fact.
 
-`facts.json` and `public/funfacts/*.webp` are build artefacts of the fun-facts mining in
+`facts.json` and `public/kiosk/funfacts/img/*.webp` (under `/kiosk/` because the kiosk nginx vhost proxies only that prefix, `/_next/` and `/thumbs/`) are build artefacts of the fun-facts mining in
 `analysis/funfacts-2026-10-18/` (gitignored, see its README):
 
 ```sh
