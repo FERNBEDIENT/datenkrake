@@ -296,8 +296,8 @@ export default async function KioskHome({
               {top1 && (
                 <BigStat
                   value={fmtPct(top1.shareOfTotal * 100)}
-                  label={"der Aufrufe vom Top\u00a01\u202f%"}
-                  context={`Nur ${fmtNum(top1.count)} Videos sammeln so viel wie der ganze Rest zusammen.`}
+                  label={"aller Aufrufe gehen an 1\u202f% der Videos"}
+                  context={`Das sind die ${fmtNum(top1.count)} meistgesehenen${totalVideos ? ` von ${fmtShort(totalVideos)}` : ""}.`}
                   tone="accent"
                 />
               )}
