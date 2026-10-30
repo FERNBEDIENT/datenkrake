@@ -1,4 +1,4 @@
--- method: Alle Uploads (lange Videos und Shorts) des laufenden Jahres in Berliner Zeit, je Kanal ab 10 Uploads: zirkulärer Mittelwert der Uhrzeit (23:50 und 00:10 mitteln zu Mitternacht), Anteil zur vollen Stunde (Minute null, ein Hinweis auf geplante Veröffentlichung) und Anteil am Wochenende. Upload-Tag: wie im Kiosk der Rang jedes langen Videos nach Aufrufen innerhalb von Kanal und Jahr (Perzentil, ohne Livestreams), gemittelt je Wochentag; Spanne zwischen bestem und schlechtestem Wochentag. Die Aufrufzahlen älterer Videos sind zuletzt im Sommer gemessen, der Rang bleibt innerhalb eines Jahres trotzdem vergleichbar.
+-- method: Alle Uploads (lange Videos und Shorts) des laufenden Jahres in Berliner Zeit, je Kanal ab 10 Uploads im Jahr (Kanäle darunter fehlen): zirkulärer Mittelwert der Uhrzeit (23:50 und 00:10 mitteln zu Mitternacht), Anteil zur vollen Stunde (on_hour_share: Minute null, beliebige Sekunde, ein Hinweis auf geplante Veröffentlichung; on_hour_exact_share: genau :00:00) und Anteil am Wochenende. Upload-Tag: wie im Kiosk der Rang jedes langen Videos nach Aufrufen innerhalb von Kanal und Jahr (Perzentil, ohne Livestreams), gemittelt je Wochentag; Spanne zwischen bestem und schlechtestem Wochentag. Die Aufrufzahlen älterer Videos sind zuletzt im Sommer gemessen, der Rang bleibt innerhalb eines Jahres trotzdem vergleichbar.
 CREATE TEMP TABLE _u AS
 SELECT key, pub_local, (hour(pub_local) * 3600 + minute(pub_local) * 60 + second(pub_local)) / 86400.0 AS frac
 FROM v WHERE year(pub_local) = year(berlin((SELECT ts FROM snap)));
@@ -6,12 +6,13 @@ FROM v WHERE year(pub_local) = year(berlin((SELECT ts FROM snap)));
 WITH c AS (
   SELECT key, count(*) AS n, avg(sin(2 * pi() * frac)) AS s, avg(cos(2 * pi() * frac)) AS c,
          avg((minute(pub_local) = 0)::INT) AS on_hour_share,
+         avg((minute(pub_local) = 0 AND second(pub_local) = 0)::INT) AS on_hour_exact_share,
          avg((isodow(pub_local) >= 6)::INT) AS weekend_share
   FROM _u GROUP BY 1 HAVING count(*) >= 10)
 SELECT key AS ch, n AS uploads,
        ((atan2(s, c) / (2 * pi()) * 24) + 24) % 24 AS mean_hour,
        sqrt(s * s + c * c) AS concentration,
-       on_hour_share, weekend_share
+       on_hour_share, on_hour_exact_share, weekend_share
 FROM c ORDER BY mean_hour, ch;
 CREATE TEMP TABLE _r AS
 SELECT v.key, year(v.pub_local) AS yr, isodow(v.pub_local) AS dow,

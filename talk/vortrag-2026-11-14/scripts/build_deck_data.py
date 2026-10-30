@@ -9,12 +9,14 @@ what goes where with marker comments in front of a statement:
     -- method: one German sentence for the [Methode] line (header, required)
     -- @values            single row -> fact.values (columns n, window_from, window_to go to the fact itself)
     -- @values name       single row -> fact.values.name
+    -- @object name       single row -> fact.name (an object of its own)
     -- @value             single scalar -> fact.value
     -- @rows              rows -> fact.rows (list of objects)
     -- @rows name         rows -> fact.name
     -- @series            rows -> fact.series
     -- @matrix name       rows -> fact.name as a list of lists (compact point clouds)
     -- @list name         first column -> fact.name as a flat list
+A dotted name nests: "-- @rows simon42_video.titles" -> fact.simon42_video.titles.
 Statements without a marker just run (temporary tables, helpers).
 
 sql/_prelude.sql runs once before everything and defines the temporary tables every fact
@@ -53,7 +55,7 @@ PROD = {
     "fernbedient": ["fernbedient_willkommen.csv"],
     "raum": ["publikum_muster.csv"],
 }
-MARK = re.compile(r"^--\s*@(values|value|rows|series|matrix|list)\b\s*([\w-]*)\s*$")
+MARK = re.compile(r"^--\s*@(values|value|object|rows|series|matrix|list)\b\s*([\w.-]*)\s*$")
 
 
 def snapshot_ts(snap):
@@ -126,6 +128,17 @@ def clean(x):
     return x
 
 
+def put(fact, name, value):
+    """fact[name] = value; a dotted name nests ("simon42_video.titles")."""
+    *parents, last = name.split(".")
+    for p in parents:
+        fact = fact.setdefault(p, {})
+    if isinstance(value, dict) and isinstance(fact.get(last), dict):
+        fact[last].update(value)
+    else:
+        fact[last] = value
+
+
 def run_file(con, path, fact):
     text = path.read_text(encoding="utf-8")
     for mark, sql in statements(text):
@@ -148,12 +161,16 @@ def run_file(con, path, fact):
                 fact.setdefault("values", {}).update(d)
         elif kind == "value":
             fact["value"] = clean(rows[0][0])
+        elif kind == "object":
+            if len(rows) != 1:
+                raise ValueError(f"{path.name}: @object needs exactly one row, got {len(rows)}")
+            put(fact, name, {c: clean(v) for c, v in zip(cols, rows[0])})
         elif kind in ("rows", "series"):
-            fact[name or kind] = [{c: clean(v) for c, v in zip(cols, r)} for r in rows]
+            put(fact, name or kind, [{c: clean(v) for c, v in zip(cols, r)} for r in rows])
         elif kind == "matrix":
-            fact[name] = [clean(list(r)) for r in rows]
+            put(fact, name, [clean(list(r)) for r in rows])
         elif kind == "list":
-            fact[name] = [clean(r[0]) for r in rows]
+            put(fact, name, [clean(r[0]) for r in rows])
     # helper tables of a fact start with "_" and are dropped so the next fact starts clean
     for (t,) in con.execute("SELECT table_name FROM duckdb_tables() WHERE temporary AND starts_with(table_name, '_')").fetchall():
         con.execute(f'DROP TABLE "{t}"')

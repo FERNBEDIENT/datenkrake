@@ -1,4 +1,4 @@
--- method: Wie im Kiosk („Marken-Wortschatz“ der Kanalseiten, analysis_channel.brandTokens): je Kanal die 40 Wörter, die in den meisten Videos fallen (ohne Füll- und Stoppwörter); Videos mit dem Wort über die 39 Kanäle summiert, geteilt durch alle Videos mit Transkript (Shorts und Livestreams eingeschlossen). Gegenprobe direkt aus den Transkripten in direct_share.
+-- method: Wie im Kiosk („Marken-Wortschatz“ der Kanalseiten, analysis_channel.brandTokens): je Kanal die 40 Wörter, die in den meisten Videos fallen (ohne Füll- und Stoppwörter); Videos mit dem Wort über die 39 Kanäle summiert, geteilt durch alle Videos mit Transkript (Shorts und Livestreams eingeschlossen). Gegenprobe direkt aus den Transkripten in direct_share; rows_direct zählt die Wörter der Kiosk-Listen direkt in allen Transkripten (Platz 2 und 3 von dort).
 -- needs: words
 CREATE TEMP TABLE _b AS
 SELECT ch.key, (a.data->>'videoCount')::BIGINT AS video_count, t.token, t.videos, t.total
@@ -23,3 +23,12 @@ SELECT (SELECT sum(videos) FROM _b WHERE token = 'einfach') AS videos_with_einfa
        (SELECT count(DISTINCT key) FROM _b WHERE token = 'einfach') AS channels_with_einfach_in_list,
        (SELECT count(DISTINCT key) FROM _b) AS channels,
        (SELECT count(DISTINCT video_id) FILTER (WHERE w = 'einfach') / count(DISTINCT video_id) FROM words) AS direct_share;
+-- @rows rows_direct
+-- direct count over the transcripts: every word that is on at least one channel's kiosk list (so stop and filler
+-- words stay out the same way), counted in how many transcribed videos it falls
+WITH cand AS (SELECT DISTINCT token AS w FROM _b),
+tot AS (SELECT count(DISTINCT video_id) AS n FROM words)
+SELECT w.w AS word, count(DISTINCT w.video_id) AS videos, count(DISTINCT w.video_id) / (SELECT n FROM tot) AS share,
+       count(DISTINCT w.key) AS channels
+FROM words w JOIN cand c ON c.w = w.w
+GROUP BY 1 ORDER BY videos DESC, word LIMIT 10;
