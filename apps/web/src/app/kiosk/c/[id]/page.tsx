@@ -8,6 +8,7 @@ import { PublishHeatmap } from "@/components/PublishHeatmap";
 import { HBars, SentimentBar } from "@/components/KioskCharts";
 import { Section } from "@/components/Section";
 import { CommentBadges } from "@/components/CommentBadges";
+import { COMMENT_BADGES } from "@/lib/commentBadges";
 import { ThumbnailMap } from "@/app/netzwerk/thumbnails/ThumbnailMap";
 import { ThumbnailStats } from "@/app/netzwerk/thumbnails/ThumbnailStats";
 import { EmbeddedGraph } from "@/app/netzwerk/EmbeddedGraph";
@@ -28,9 +29,6 @@ export const dynamic = "force-dynamic";
 // MDI glyphs for the video badges (same icon set as the rest of the kiosk).
 const ICON_EURO =
   "M6.9,5.5C8.16,5.5 9.3,6.27 9.76,7.45L11.62,6.66C10.84,4.79 9.04,3.5 6.9,3.5C4.07,3.5 1.74,5.71 1.5,8.5H0V10H1.41C1.4,10.16 1.4,10.33 1.4,10.5C1.4,10.67 1.4,10.84 1.41,11H0V12.5H1.5C1.74,15.29 4.07,17.5 6.9,17.5C9.04,17.5 10.84,16.21 11.62,14.34L9.76,13.55C9.3,14.73 8.16,15.5 6.9,15.5C5.18,15.5 3.74,14.27 3.42,12.5H7V11H3.31C3.3,10.84 3.3,10.67 3.3,10.5C3.3,10.33 3.3,10.16 3.31,10H7V8.5H3.42C3.74,6.73 5.18,5.5 6.9,5.5Z";
-// mdiRobotOutline
-const ICON_AI =
-  "M17.5,15.5A1,1 0 0,1 16.5,16.5A1,1 0 0,1 15.5,15.5A1,1 0 0,1 16.5,14.5A1,1 0 0,1 17.5,15.5M8.5,14.5A1,1 0 0,0 7.5,15.5A1,1 0 0,0 8.5,16.5A1,1 0 0,0 9.5,15.5A1,1 0 0,0 8.5,14.5M23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3C3,10.13 6.13,7 10,7H11V5.73A2,2 0 0,1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4A2,2 0 0,1 13,5.73V7H14C17.87,7 21,10.13 21,14H22A1,1 0 0,1 23,15M21,16H19V14A5,5 0 0,0 14,9H10A5,5 0 0,0 5,14V16H3V17H5V20H19V17H21V16Z";
 
 async function safe<T>(p: Promise<T>): Promise<T | null> {
   try {
@@ -40,6 +38,33 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
   }
 }
 
+// What the comment badges on the thumbnails mean, once above a grid: a
+// touchscreen has no hover to explain them one by one, and unlike the sponsor
+// badge they carry no text. Only the badges that occur in the grid.
+function BadgeLegend({ videos }: { videos: VideoRow[] }) {
+  const keys = Object.keys(COMMENT_BADGES).filter((k) => videos.some((v) => v.comment_badges?.some((b) => b.key === k)));
+  const strong = videos.some((v) => v.comment_badges?.some((b) => b.level >= 2 && COMMENT_BADGES[b.key]));
+  if (keys.length === 0) return null;
+  return (
+    <div className="k-cbadge-legend k-vid-legend">
+      {keys.map((k) => (
+        <span className="k-cbadge-item" key={k}>
+          <span className="k-cbadge" style={{ background: COMMENT_BADGES[k]!.color }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={COMMENT_BADGES[k]!.icon} /></svg>
+          </span>
+          {COMMENT_BADGES[k]!.label}
+        </span>
+      ))}
+      {strong && (
+        <span className="k-cbadge-item">
+          <span className="k-cbadge strong" />
+          {"besonders ausgeprägt (Top 5 %)"}
+        </span>
+      )}
+    </div>
+  );
+}
+
 // A single video card, reused by the "Übersicht" preview row and the "Alle Videos" grid.
 function VideoCard({ v }: { v: VideoRow }) {
   return (
@@ -47,22 +72,13 @@ function VideoCard({ v }: { v: VideoRow }) {
       <div className="k-vid-thumb">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" />
-        {(v.is_sponsored || v.has_ai) && (
+        {v.is_sponsored && (
           <div className="k-vid-badges">
-            {v.is_sponsored && (
-              <span
-                className="k-vid-badge k-vid-badge-sponsor"
-                title={v.sponsor_name ? `Gesponsert von ${v.sponsor_name}` : "Gesponsert"}
-              >
-                <svg viewBox="-1.2 3.5 14 14" aria-hidden="true"><path d={ICON_EURO} /></svg>
-                <span className="k-vid-badge-label">{v.sponsor_name ?? "Gesponsert"}</span>
-              </span>
-            )}
-            {v.has_ai && (
-              <span className="k-vid-badge" title="KI-Analyse vorhanden">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON_AI} /></svg>
-              </span>
-            )}
+            <span className="k-vid-badge k-vid-badge-sponsor">
+              <svg viewBox="-1.2 3.5 14 14" aria-hidden="true"><path d={ICON_EURO} /></svg>
+              {/* the brand only: "UGREEN (Werbung für …)" was cut off mid-word */}
+              <span className="k-vid-badge-label">{v.sponsor_name?.split(" (")[0] || "Gesponsert"}</span>
+            </span>
           </div>
         )}
         <CommentBadges badges={v.comment_badges} />
@@ -71,7 +87,7 @@ function VideoCard({ v }: { v: VideoRow }) {
       <div className="k-vid-meta">
         {fmtShort(v.views)} Aufrufe · {fmtDuration(v.duration_s)}
         {v.published_at ? ` · ${fmtAgo(v.published_at)}` : ""}
-        {v.variant_count > 1 ? ` · ${v.variant_count} Titel-Tests` : ""}
+        {v.variant_count > 1 ? ` · ${fmtNum(v.variant_count)} Titel-Tests` : ""}
       </div>
     </Link>
   );
@@ -338,6 +354,7 @@ export default async function KioskChannelPage({
                 <span>Neueste Videos</span>
                 <Link href={`/kiosk/c/${id}?tab=videos`} className="k-card-cta">Alle Videos →</Link>
               </div>
+              <BadgeLegend videos={recent} />
               <div className="k-vid-grid">
                 {recent.map((v) => (
                   <VideoCard key={v.id} v={v} />
@@ -518,6 +535,7 @@ export default async function KioskChannelPage({
             <span>Alle Videos</span>
             <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(regularVideos.length)} erfasst</span>
           </div>
+          <BadgeLegend videos={regularVideos} />
           {regularVideos.length === 0 ? (
             <p className="k-empty">Noch keine Videos entdeckt.</p>
           ) : (
@@ -536,6 +554,7 @@ export default async function KioskChannelPage({
             <span>Shorts</span>
             <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(shortVideos.length)} erfasst</span>
           </div>
+          <BadgeLegend videos={shortVideos} />
           {shortVideos.length === 0 ? (
             <p className="k-empty">Noch keine Shorts gefunden. Der nächste Durchlauf über den Kanal sucht wieder.</p>
           ) : (
