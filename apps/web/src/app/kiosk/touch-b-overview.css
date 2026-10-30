@@ -487,6 +487,9 @@
   cursor: pointer;
 }
 .k-more:active { border-color: var(--primary-color); }
+/* "N weitere zeigen" next to "Weniger zeigen" under a long list */
+.k-more-row { display: flex; gap: 12px; }
+.k-more-row > .k-more { flex: 1 1 0; }
 
 /* Channel names that open the channel (the Aktivität winner cards and ranking,
    the change cards on Videos) and the before/after thumbnails that open the
