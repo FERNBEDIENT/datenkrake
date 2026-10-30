@@ -102,8 +102,10 @@ type ChartLine = {
   avg: number | null; // mean raw share over months with data
 };
 
-export function KeywordTrends() {
-  const [keywords, setKeywords] = useState<string[]>(["Matter", "Zigbee", "Alexa"]);
+// Links elsewhere in the kiosk open a term here (trendsHref in overviewTabs.ts);
+// the page passes it in as `initial`.
+export function KeywordTrends({ initial }: { initial?: string[] }) {
+  const [keywords, setKeywords] = useState<string[]>(initial?.length ? initial : ["Matter", "Zigbee", "Alexa"]);
   const [input, setInput] = useState("");
   const [range, setRange] = useState("6j");
   const [source, setSource] = useState<TrendSource>("any");

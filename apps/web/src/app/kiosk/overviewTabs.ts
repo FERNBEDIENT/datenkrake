@@ -75,3 +75,9 @@ export function resolveTab(key?: string | null): string {
 export function tabHref(key: string): string {
   return key === DEFAULT_TAB ? "/kiosk" : `/kiosk?tab=${key}`;
 }
+
+// The Wörter tab opened on the keyword trends for a term, for chips that name a
+// product or brand elsewhere in the kiosk.
+export function trendsHref(term: string): string {
+  return `/kiosk?tab=woerter&kw=${encodeURIComponent(term)}`;
+}

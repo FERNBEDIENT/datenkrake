@@ -91,6 +91,17 @@
      button is sized by its owner. */
   :where(.k-page:not(.k-quiz-page)) .k-chips { gap: 10px; }
   :where(.k-page:not(.k-quiz-page)) .k-chip { font-size: 16px; padding: 6px 14px; border-radius: 18px; }
+  /* a chip that links somewhere is a finger-sized target that answers a press */
+  :where(.k-page:not(.k-quiz-page)) a.k-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 24px;
+    touch-action: manipulation;
+  }
+  .kiosk a.k-chip { color: var(--primary-color); }
+  .kiosk a.k-chip:active { background: rgba(var(--rgb-primary-color), 0.26); }
 
   /* label / value rows */
   :where(.k-page:not(.k-quiz-page)) .k-titlerow { padding: 13px 0; align-items: baseline; }

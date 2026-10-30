@@ -26,7 +26,7 @@ import {
   filterStats,
   filterVideoChanges,
 } from "@/lib/kioskFilters";
-import { resolveTab } from "./overviewTabs";
+import { resolveTab, trendsHref } from "./overviewTabs";
 import { HalfLifePanel, HalfLifeEmpty } from "./HalfLifePanel";
 import { KeywordTrends } from "./KeywordTrends";
 import { SponsorsPanel, SponsorsEmpty } from "./SponsorsPanel";
@@ -63,9 +63,16 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
 export default async function KioskHome({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; kw?: string }>;
 }) {
-  const tab = resolveTab((await searchParams).tab);
+  const sp = await searchParams;
+  const tab = resolveTab(sp.tab);
+  // terms opened from a chip elsewhere (trendsHref), same limits as typing them in
+  const trendTerms = (sp.kw ?? "")
+    .split(",")
+    .map((t) => t.trim().replace(/\s+/g, " "))
+    .filter((t) => t.length >= 2 && t.length <= 40)
+    .slice(0, 5);
 
   // Fetch only what the active tab needs. The channel list is essential and lets
   // the page 500 (which nginx serves stale-good for) if the API is down; the rest
@@ -317,15 +324,15 @@ export default async function KioskHome({
               </div>
               <p className="k-card-note">
                 Produkte, Marken und Integrationen, die Claude aus Transkripten und Kommentaren herausgelesen hat.
-                Je größer, desto mehr Videos nennen sie.
+                Je größer, desto mehr Videos nennen sie. Antippen zeigt den Verlauf.
               </p>
               <div className="k-chips">
                 {llm.products.slice(0, 40).map((p, i) => (
-                  <span key={i} className="k-chip" style={{ fontSize: `${Math.min(30, 14 + p.videos * 3)}px` }} title={`${fmtNum(p.videos)}× Video · ${fmtNum(p.mentions)} Nennungen`}>
+                  <Link key={i} href={trendsHref(p.name)} className="k-chip" style={{ fontSize: `${Math.min(30, 14 + p.videos * 3)}px` }}>
                     {p.name}
-                    {/* the hover title's figure, for a screen without hover */}
-                    <span className="k-chip-count k-tap-only">{p.videos}</span>
-                  </span>
+                    {/* the video count a mouse got from a hover title */}
+                    <span className="k-chip-count k-tap-only">{fmtNum(p.videos)}</span>
+                  </Link>
                 ))}
               </div>
               {llm.categories.length > 0 && (
@@ -712,6 +719,9 @@ export default async function KioskHome({
 
       {tab === "woerter" && (
         <>
+          {/* a term opened from a chip elsewhere: its trend first, where the visitor lands */}
+          {trendTerms.length > 0 && <KeywordTrends key={trendTerms.join(",")} initial={trendTerms} />}
+
           <section className="k-card">
             <div className="k-card-h">
               <span>Häufigste Wörter</span>
@@ -765,7 +775,7 @@ export default async function KioskHome({
           </div>
 
           {/* "Trends" merged in: term-share-over-time, the old standalone tab. */}
-          <KeywordTrends />
+          {trendTerms.length === 0 && <KeywordTrends />}
         </>
       )}
 
