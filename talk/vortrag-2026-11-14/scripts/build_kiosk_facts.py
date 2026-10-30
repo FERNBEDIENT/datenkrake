@@ -23,6 +23,7 @@ ROOT = TALK.parents[1]
 DATA = json.loads((TALK / "deck/data/deck-data.json").read_text(encoding="utf-8"))
 OUT_FACTS = ROOT / "apps/web/src/app/kiosk/funfacts/vortrag.json"
 OUT_STECKBRIEF = ROOT / "apps/web/src/lib/kioskSteckbrief.json"
+OUT_CHARTS = ROOT / "apps/web/src/lib/kioskTalkCharts.json"
 
 F = DATA["facts"]
 CH = DATA["channels"]
@@ -437,5 +438,21 @@ for key, c in CH.items():
 OUT_STECKBRIEF.write_text(json.dumps({"stand": STAND, "channels": steckbrief}, ensure_ascii=False, indent=1) + "\n",
                           encoding="utf-8")
 print(f"{OUT_STECKBRIEF.relative_to(ROOT)}: {len(steckbrief)} channels")
+
+# ---------- charts for kiosk tabs ----------
+f = F["acht-minuten"]
+v = f["values"]
+eight = {
+    "headline": f"Knapp über 8 Minuten gibt es {times_word(v['ratio'])} so viele Videos wie knapp darunter",
+    "note": (f"Lange Videos seit 2022 zwischen 6:00 und 10:00 Minuten in 10-Sekunden-Schritten, Premieren und "
+             f"Livestreams eingeschlossen; n = {num(f['n'])}. 8:00 bis 8:29: {num(v['from_8_00_to_8_29'])} Videos, "
+             f"7:30 bis 7:59: {num(v['from_7_30_to_7_59'])}. Ab 8 Minuten erlaubt YouTube Werbung mitten im Video. "
+             f"Bis 2019 gab es die Kante nicht ({rate(v['ratio_bis_2019'])}-mal so viele). Stand {STAND}."),
+    "threshold_s": v["midroll_threshold_s"],
+    "bins": [{"s": r["bin_s"], "n": r["ab_2022"]} for r in f["series"]],
+}
+OUT_CHARTS.write_text(json.dumps({"stand": STAND, "eightMinutes": eight}, ensure_ascii=False, indent=1) + "\n",
+                      encoding="utf-8")
+print(f"{OUT_CHARTS.relative_to(ROOT)}: eightMinutes {len(eight['bins'])} bins")
 for fct in facts:
     print(fct["id"], fct["de"])

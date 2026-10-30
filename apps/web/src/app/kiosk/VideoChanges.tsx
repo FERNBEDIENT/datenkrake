@@ -172,8 +172,8 @@ export function VideoChanges({ data }: { data: VideoChangesResp }) {
       <section className="k-card">
         <div className="k-card-h"><span>Nachträglich geändert</span></div>
         <p className="k-card-note">
-          Wenn ein Video nicht läuft, wird nachgebessert: neuer Titel, neues Thumbnail — oft Tage nach
-          der Veröffentlichung. Der Poller merkt sich jeden Titel und jedes Thumbnail, das ein Video je
+          Wenn ein Video nicht läuft, wird nachgebessert: neuer Titel, neues Thumbnail, oft Tage nach
+          der Veröffentlichung. Die Datenkrake merkt sich jeden Titel und jedes Thumbnail, das ein Video je
           hatte. Die gestrichelte Linie im Verlauf markiert die letzte Beobachtung vor der Änderung.
         </p>
         <div className="k-tiles">

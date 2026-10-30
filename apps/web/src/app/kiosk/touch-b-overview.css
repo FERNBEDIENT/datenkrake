@@ -433,3 +433,6 @@
 .k-find:active { border-color: var(--primary-color); }
 .k-find-v { font-size: 34px; line-height: 1.1; color: var(--accent-color); font-variant-numeric: tabular-nums; }
 .k-find-t { font-size: 16px; line-height: 1.5; color: var(--primary-text-color); text-wrap: pretty; }
+
+/* the 8-minute histogram on the Videos tab (EightMinutes.tsx) */
+.k-eight { display: block; width: 100%; height: auto; }

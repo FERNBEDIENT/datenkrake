@@ -1,0 +1,106 @@
+{
+ "stand": "30. Okt. 2026",
+ "eightMinutes": {
+  "headline": "Knapp über 8 Minuten gibt es fast doppelt so viele Videos wie knapp darunter",
+  "note": "Lange Videos seit 2022 zwischen 6:00 und 10:00 Minuten in 10-Sekunden-Schritten, Premieren und Livestreams eingeschlossen; n = 1.130. 8:00 bis 8:29: 183 Videos, 7:30 bis 7:59: 104. Ab 8 Minuten erlaubt YouTube Werbung mitten im Video. Bis 2019 gab es die Kante nicht (0,8-mal so viele). Stand 30. Okt. 2026.",
+  "threshold_s": 480,
+  "bins": [
+   {
+    "s": 360,
+    "n": 29
+   },
+   {
+    "s": 370,
+    "n": 32
+   },
+   {
+    "s": 380,
+    "n": 32
+   },
+   {
+    "s": 390,
+    "n": 36
+   },
+   {
+    "s": 400,
+    "n": 31
+   },
+   {
+    "s": 410,
+    "n": 36
+   },
+   {
+    "s": 420,
+    "n": 37
+   },
+   {
+    "s": 430,
+    "n": 50
+   },
+   {
+    "s": 440,
+    "n": 39
+   },
+   {
+    "s": 450,
+    "n": 42
+   },
+   {
+    "s": 460,
+    "n": 32
+   },
+   {
+    "s": 470,
+    "n": 30
+   },
+   {
+    "s": 480,
+    "n": 72
+   },
+   {
+    "s": 490,
+    "n": 48
+   },
+   {
+    "s": 500,
+    "n": 63
+   },
+   {
+    "s": 510,
+    "n": 59
+   },
+   {
+    "s": 520,
+    "n": 60
+   },
+   {
+    "s": 530,
+    "n": 69
+   },
+   {
+    "s": 540,
+    "n": 49
+   },
+   {
+    "s": 550,
+    "n": 58
+   },
+   {
+    "s": 560,
+    "n": 61
+   },
+   {
+    "s": 570,
+    "n": 44
+   },
+   {
+    "s": 580,
+    "n": 54
+   },
+   {
+    "s": 590,
+    "n": 67
+   }
+  ]
+ }
+}

@@ -1,8 +1,8 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDec, fmtAgo, fmtRate, fmtPct, NBSP } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtAgo, fmtRate, fmtPct, NBSP } from "@/lib/fmt";
 import { PublishHeatmap } from "@/components/PublishHeatmap";
 import { NetworkGraph } from "@/app/netzwerk/NetworkGraph";
-import { BarsV, LorenzCurve, SentimentBar, HBars } from "@/components/KioskCharts";
+import { BarsV, SentimentBar, HBars } from "@/components/KioskCharts";
 import {
   BigStat,
   StatGrid,
@@ -37,27 +37,33 @@ import { VideoChanges } from "./VideoChanges";
 import { ChannelGrowth, ChannelGrowthEmpty } from "./ChannelGrowth";
 import { TranscriptPanel } from "./TranscriptPanel";
 import talkFacts from "./funfacts/vortrag.json";
+import { EightMinutes } from "./EightMinutes";
+import { categoryDe } from "@/lib/kioskCategories";
 
 export const dynamic = "force-dynamic";
 
-// The product categories come from the LLM analysis as English keys.
-const CATEGORY_DE: Record<string, string> = {
-  software: "Software",
-  vacuum: "Saugroboter",
-  sensor: "Sensoren",
-  energy: "Energie",
-  hub: "Zentralen und Bridges",
-  network: "Netzwerk",
-  light: "Licht",
-  camera: "Kameras",
-  robot: "Roboter",
-  "display-tv": "Displays und TV",
-  audio: "Audio",
-  lock: "Schlösser",
-  wearable: "Wearables",
-  "voice-assistant": "Sprachassistenten",
-  charger: "Ladegeräte",
-};
+// Share of the total that the top `t` (0..1) of items hold, read off a Lorenz curve
+// (points ascending: p = share of items, q = share of the total they hold).
+function topShare(points: { p: number; q: number }[], t: number): number | null {
+  if (points.length < 2) return null;
+  const at = 1 - t;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1]!;
+    const b = points[i]!;
+    if (b.p >= at) {
+      const q = b.p === a.p ? b.q : a.q + ((at - a.p) / (b.p - a.p)) * (b.q - a.q);
+      return Math.max(0, Math.min(1, 1 - q));
+    }
+  }
+  return null;
+}
+
+// Lengths of the log-scaled histogram bins, readable: 30 Sek., 12 Min., 1,4 Std.
+function binLabel(s: number): string {
+  if (s < 60) return `${Math.round(s)}${NBSP}Sek.`;
+  if (s < 3600) return `${Math.round(s / 60)}${NBSP}Min.`;
+  return `${fmtRate(s / 3600)}${NBSP}Std.`;
+}
 
 type TalkFact = { id: string; de: string; big?: string; highlight?: number; stand?: string; chart: { labels: string[] } };
 
@@ -187,7 +193,7 @@ export default async function KioskHome({
 
   const durationBins =
     stats?.durations.histogram.map((b) => ({
-      label: String(Math.round(b.binStart / 60)),
+      label: binLabel(b.binStart),
       value: b.count,
     })) ?? [];
   const monthly =
@@ -342,11 +348,11 @@ export default async function KioskHome({
                   <div className="k-sub-h">Kategorien</div>
                   <div className="k-chips">
                     {llm.categories
-                      .filter((c) => c.category !== "other")
+                      .filter((c) => categoryDe(c.category))
                       .slice(0, 12)
                       .map((c, i) => (
                         <span key={i} className="k-chip">
-                          {CATEGORY_DE[c.category] ?? c.category} · {fmtNum(c.mentions)}
+                          {categoryDe(c.category)} · {fmtNum(c.mentions)}
                         </span>
                       ))}
                   </div>
@@ -499,22 +505,22 @@ export default async function KioskHome({
                   label="verschiedene Stimmen"
                   context={`schrieben zusammen ${fmtShort(comments.totals.comments)} Kommentare.`}
                 />
-                <BigStat
-                  value={fmtShort(comments.totals.totalLikes)}
-                  label="Likes auf Kommentare"
-                  context="Die Community bewertet auch sich selbst."
-                />
+                <BigStat value={fmtShort(comments.totals.totalLikes)} label="Likes auf Kommentare" />
                 <BigStat
                   value={fmtShort(comments.totals.hearted)}
                   label="vom Creator geherzt ♥"
                   context="Kommentare, die einen Creator zum Herz-Antippen brachten."
                   tone="bad"
                 />
-                <BigStat
-                  value={fmtDec(comments.likes.gini, 2)}
-                  label="Gini der Kommentar-Likes"
-                  context="Auch unter Kommentaren gilt: wenige ernten fast alle Likes."
-                />
+                {(() => {
+                  const s1 = topShare(comments.likes.lorenz, 0.01);
+                  return s1 != null ? (
+                    <BigStat
+                      value={fmtPct(s1 * 100)}
+                      label="aller Kommentar-Likes gehen an 1\u202f% der Kommentare"
+                    />
+                  ) : null;
+                })()}
                 <BigStat
                   value={fmtNum(Math.round(comments.length.median))}
                   label="Wörter im Median-Kommentar"
@@ -524,7 +530,7 @@ export default async function KioskHome({
                   value={fmtShort(comments.authors.superfanCount)}
                   label="Mehr-Kanal-Superfans"
                   tone="good"
-                  context="kommentieren quer durch die Szene."
+                  context="kommentieren bei mehreren Kanälen."
                 />
               </StatGrid>
             </section>
@@ -589,16 +595,21 @@ export default async function KioskHome({
           </div>
 
           <div className="k-grid-2">
-            {comments && comments.likes.lorenz.length > 1 && (
-              <section className="k-card">
-                <div className="k-card-h"><span>Ungleichheit der Kommentar-Likes</span></div>
-                <LorenzCurve
-                  points={comments.likes.lorenz}
-                  gini={comments.likes.gini}
-                  caption="Ein kleiner Teil der Kommentare zieht fast alle Likes. Je tiefer die Kurve, desto ungleicher."
-                />
-              </section>
-            )}
+            {comments && comments.likes.lorenz.length > 1 && (() => {
+              const n = comments.totals.comments;
+              const slices = [1, 5, 10, 20, 50]
+                .map((t) => ({ topPct: t, shareOfTotal: topShare(comments.likes.lorenz, t / 100), count: Math.round((n * t) / 100) }))
+                .filter((s): s is { topPct: number; shareOfTotal: number; count: number } => s.shareOfTotal != null);
+              const s1 = slices[0];
+              return slices.length > 0 ? (
+                <section className="k-card">
+                  <div className="k-card-h">
+                    <span>{s1 ? `1\u202f% der Kommentare hat ${fmtPct(s1.shareOfTotal * 100)} aller Likes` : "Wer bekommt die Likes?"}</span>
+                  </div>
+                  <ParetoBars slices={slices} unit="Kommentare" metric="Likes" />
+                </section>
+              ) : null;
+            })()}
             {(() => {
               const tiers = comments
                 ? [
@@ -794,7 +805,7 @@ export default async function KioskHome({
                 <BigStat
                   value={fmtShort(stats.views.median)}
                   label="Aufrufe im Median"
-                  context={`Die Hälfte aller Videos liegt darunter — der Schnitt (${fmtShort(avgViews)}) liegt weit höher.`}
+                  context={`Die Hälfte aller Videos liegt darunter. Der Durchschnitt liegt bei ${fmtShort(avgViews)}, weil wenige Hits ihn hochziehen.`}
                 />
                 <BigStat
                   value={fmtShort(stats.views.p90)}
@@ -806,25 +817,17 @@ export default async function KioskHome({
                   label="Aufrufe des Spitzenreiters"
                   tone="accent"
                 />
-                <BigStat
-                  value={`${Math.round(stats.durations.medianS / 60)}${NBSP}Min.`}
-                  label="Median-Videolänge"
-                  context={stats.durations.bimodalityCoefficient > 0.555
-                    ? "Die Längen sind zweigipflig — kurze Shorts und lange Erklärvideos, wenig dazwischen."
-                    : "Verteilung der Videolängen."}
-                />
                 {stats.publishingDetail && stats.publishingDetail.medianGapDays != null && (
                   <BigStat
                     value={`${fmtRate(stats.publishingDetail.medianGapDays)}${NBSP}Tage`}
-                    label="zwischen zwei Uploads (Median)"
-                    context="Typischer Abstand zwischen zwei Videos eines Kanals."
+                    label="zwischen zwei Uploads eines Kanals (Median)"
                   />
                 )}
                 {stats.publishingDetail && (
                   <BigStat
                     value={fmtPct(stats.publishingDetail.weekdayPct)}
                     label="der Uploads werktags"
-                    context={`nur ${fmtPct(stats.publishingDetail.weekendPct)} am Wochenende — YouTube ist hier ein Bürojob.`}
+                    context={`${fmtPct(stats.publishingDetail.weekendPct)} am Wochenende. Bei langen Videos ist trotzdem der Sonntag der stärkste Tag.`}
                   />
                 )}
               </StatGrid>
@@ -834,31 +837,30 @@ export default async function KioskHome({
           <div className="k-grid-2">
             {durationBins.length > 0 && (
               <section className="k-card">
-                <div className="k-card-h"><span>Video-Längen</span></div>
+                <div className="k-card-h">
+                  <span>Ein typisches Video dauert {Math.round((stats?.durations.medianS ?? 0) / 60)}&nbsp;Minuten</span>
+                </div>
                 <BarsV data={durationBins} height={180} fmt={fmtNum} />
-                <p className="k-card-note">
-                  Verteilung der Videodauer (Minuten). Median {Math.round((stats?.durations.medianS ?? 0) / 60)}&nbsp;Min.
-                </p>
-              </section>
-            )}
-            {stats && stats.views.lorenz.length > 1 && (
-              <section className="k-card">
-                <div className="k-card-h"><span>Aufruf-Ungleichheit</span></div>
-                <LorenzCurve
-                  points={stats.views.lorenz}
-                  gini={stats.views.gini}
-                  caption="Wenige Videos sammeln die meisten Aufrufe. Je weiter die Kurve durchhängt, desto ungleicher."
-                />
+                <p className="k-card-note">Videos nach Länge, die Stufen werden nach rechts immer breiter.</p>
               </section>
             )}
           </div>
 
+          <EightMinutes />
+
           {stats && stats.views.pareto.length > 0 && (
             <section className="k-card">
-              <div className="k-card-h"><span>Wenige Videos, fast alle Aufrufe</span></div>
-              <p className="k-card-note">
-                So viel Prozent aller Aufrufe entfallen auf die meistgesehenen Videos — die 80/20-Regel in echt.
-              </p>
+              <div className="k-card-h">
+                <span>
+                  {(() => {
+                    const s20 = stats.views.pareto.find((p) => p.topPct === 20);
+                    return s20
+                      ? `Ein Fünftel der Videos holt ${fmtPct(s20.shareOfTotal * 100)} aller Aufrufe`
+                      : "Wenige Videos holen die meisten Aufrufe";
+                  })()}
+                </span>
+              </div>
+              <p className="k-card-note">So viel aller Aufrufe geht an die meistgesehenen Videos.</p>
               <ParetoBars slices={stats.views.pareto} unit="Videos" metric="Aufrufe" />
             </section>
           )}
@@ -866,7 +868,7 @@ export default async function KioskHome({
           {stats && stats.publishing.n > 0 && (
             <section className="k-card">
               <div className="k-card-h"><span>Wann wird veröffentlicht?</span></div>
-              <p className="k-card-note">Nach Veröffentlichungszeit — wann das Video für alle sichtbar wurde.</p>
+              <p className="k-card-note">Nach dem Zeitpunkt, ab dem ein Video öffentlich war.</p>
               <PublishHeatmap
                 cells={stats.publishing.heatmap}
                 n={stats.publishing.n}

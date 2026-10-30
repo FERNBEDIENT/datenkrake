@@ -1,11 +1,11 @@
 import { api, type GraphResp, type VideoRow } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDuration, fmtAgo, fmtDec, fmtRate, fmtPct } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDuration, fmtAgo, fmtPct } from "@/lib/fmt";
 import { thumbHref } from "@/lib/thumbs";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ViewTimeline, type TLMarker, type TLItem } from "@/components/ViewTimeline";
 import { PublishHeatmap } from "@/components/PublishHeatmap";
-import { HBars, SentimentBar, LorenzCurve } from "@/components/KioskCharts";
+import { HBars, SentimentBar } from "@/components/KioskCharts";
 import { Section } from "@/components/Section";
 import { ThumbnailMap } from "@/app/netzwerk/thumbnails/ThumbnailMap";
 import { ThumbnailStats } from "@/app/netzwerk/thumbnails/ThumbnailStats";
@@ -20,6 +20,7 @@ import { ChannelContent } from "@/components/ChannelContent";
 import { resolveChannelTab } from "../../channelTabs";
 import { assertChannelVisible } from "@/lib/kioskChannels";
 import { ChannelSteckbrief } from "../../ChannelSteckbrief";
+import { categoryDe } from "@/lib/kioskCategories";
 
 export const dynamic = "force-dynamic";
 
@@ -36,22 +37,6 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
   } catch {
     return null;
   }
-}
-
-// Gini coefficient (0 = every video draws equal views, →1 = a few hits dominate).
-// Standard formula over ascending-sorted values: G = (2·Σ i·xᵢ)/(n·Σ xᵢ) − (n+1)/n.
-function giniCoefficient(values: number[]): number | null {
-  const xs = values.filter((v) => v > 0).sort((a, b) => a - b);
-  const n = xs.length;
-  if (n < 2) return null;
-  let sum = 0;
-  let weighted = 0;
-  for (let i = 0; i < n; i++) {
-    sum += xs[i];
-    weighted += (i + 1) * xs[i];
-  }
-  if (sum === 0) return null;
-  return (2 * weighted) / (n * sum) - (n + 1) / n;
 }
 
 // A single video card, reused by the "Übersicht" preview row and the "Alle Videos" grid.
@@ -188,27 +173,11 @@ export default async function KioskChannelPage({
       };
     });
 
-  // Subscribers gained per like / per view gained over the tracked period: net
-  // subscriber change across the window against the likes and views the catalogue
-  // accumulated in the same time (sum of per-video deltas since tracking began). All
-  // three are "gained while tracking", so the ratios read as new subscribers per new
-  // like / view.
+  // Net subscriber change since tracking began, and the views the catalogue gained in the
+  // same time (sum of per-video deltas), for "neue Aufrufe je neues Abo".
   const subGain =
     subPoints.length >= 2 ? subPoints[subPoints.length - 1].v - subPoints[0].v : null;
-  const likesGained = videos.reduce((a, v) => a + Math.max(0, Number(v.likes_gained ?? 0)), 0);
   const viewsGained = videos.reduce((a, v) => a + Math.max(0, Number(v.views_gained ?? 0)), 0);
-  const subsPerLike = subGain != null && likesGained > 0 ? subGain / likesGained : null;
-  const subsPerView = subGain != null && viewsGained > 0 ? subGain / viewsGained : null;
-  // A bare ratio like 0.014 is unreadable on a tile; show enough precision when small.
-  // Formats the magnitude; the call sites add the sign.
-  const fmtRatio = (r: number | null): string | null => {
-    if (r == null) return null;
-    const a = Math.abs(r);
-    if (a >= 1 || a === 0) return fmtRate(a);
-    return a >= 0.001 ? fmtDec(a, 3) : a.toExponential(1).replace(".", ",");
-  };
-  const subsPerLikeLabel = fmtRatio(subsPerLike);
-  const subsPerViewLabel = fmtRatio(subsPerView);
 
   const c = commentsAnalysis?.status === "ok" ? commentsAnalysis.data : null;
   const llm = llmSummary?.status === "ok" ? llmSummary : null;
@@ -219,9 +188,7 @@ export default async function KioskChannelPage({
     .sort((a, b) => Number(b.views ?? 0) - Number(a.views ?? 0))
     .slice(0, TOP_N)
     .map((v) => ({ id: v.id, label: v.title ?? v.id, value: Number(v.views ?? 0) }));
-  // View concentration: how unevenly views spread across the catalogue, and how
-  // much of the total the strongest TOP_N videos pull.
-  const gini = giniCoefficient(viewsDesc);
+  // How much of all views the TOP_N strongest videos pull.
   const topShare =
     totalViews > 0 ? viewsDesc.slice(0, TOP_N).reduce((a, v) => a + v, 0) / totalViews : null;
   // Newly counted views by video age: of the views the tracker recorded in (roughly)
@@ -257,21 +224,6 @@ export default async function KioskChannelPage({
       value: b.views,
     }));
 
-  // Lorenz curve: cumulative share of videos (p) vs. cumulative share of views (q),
-  // ascending — the diagonal is perfect equality, the sag below it is the Gini area.
-  const viewsAsc = viewsDesc.filter((v) => v > 0).slice().reverse();
-  const lorenzPoints =
-    viewsAsc.length > 1 && totalViews > 0
-      ? (() => {
-          const pts = [{ p: 0, q: 0 }];
-          let cum = 0;
-          for (let i = 0; i < viewsAsc.length; i++) {
-            cum += viewsAsc[i];
-            pts.push({ p: (i + 1) / viewsAsc.length, q: cum / totalViews });
-          }
-          return pts;
-        })()
-      : [];
   // Newest-first, for the "Alle Videos" grid. Shorts get their own tab (mirroring
   // YouTube's own Videos/Shorts split), so keep them out of the regular grid.
   const allVideos = [...videos].sort(
@@ -333,16 +285,10 @@ export default async function KioskChannelPage({
               <div className="v">{fmtNum(abTests)}</div>
               <div className="l">Videos mit A/B-Tests</div>
             </div>
-            {subsPerLikeLabel != null && (
-              <div className="k-tile" title={`Netto ${subGain! >= 0 ? "+" : "−"}${fmtNum(Math.abs(subGain!))} Abonnenten gegen ${fmtNum(likesGained)} im Zeitraum neu gewonnene Likes (≈ ${fmtNum(Math.round(likesGained / Math.max(1, subGain!)))} Likes pro Abo)`}>
-                <div className="v">{subsPerLike! >= 0 ? "" : "−"}{subsPerLikeLabel}</div>
-                <div className="l">Abos pro Like (Zeitraum)</div>
-              </div>
-            )}
-            {subsPerViewLabel != null && (
-              <div className="k-tile" title={`Netto ${subGain! >= 0 ? "+" : "−"}${fmtNum(Math.abs(subGain!))} Abonnenten gegen ${fmtNum(viewsGained)} im Zeitraum neu gezählte Aufrufe (≈ ${fmtNum(Math.round(viewsGained / Math.max(1, subGain!)))} Aufrufe pro Abo)`}>
-                <div className="v">{subsPerView! >= 0 ? "" : "−"}{subsPerViewLabel}</div>
-                <div className="l">Abos pro Aufruf (Zeitraum)</div>
+            {subGain != null && subGain > 0 && viewsGained > 0 && (
+              <div className="k-tile">
+                <div className="v">{fmtShort(Math.round(viewsGained / subGain))}</div>
+                <div className="l">neue Aufrufe je neues Abo</div>
               </div>
             )}
             {c && (
@@ -374,14 +320,11 @@ export default async function KioskChannelPage({
               <div className="k-card-h"><span>Abonnenten-Verlauf</span></div>
               <ViewTimeline points={subPoints} markers={subMarkers} height={200} valueLabel="Abonnenten" markerLabel="Video-Releases" />
               <p className="k-card-note">
-                {fmtNum(subPoints.length)} Messpunkte · aktuell {fmtShort(latestSubs)}
-                {subMarkers.length > 0 ? " · Marker = Video-Releases (tippen für Details)" : ""}
-                {subsPerLikeLabel != null
-                  ? ` · ${subGain! >= 0 ? "+" : "−"}${fmtShort(Math.abs(subGain!))} Abonnenten gegen ${fmtShort(likesGained)} neue Likes ≈ ${subsPerLikeLabel} Abos pro Like`
-                  : ""}
-                {/* the tiles explain this in a hover title only; a touchscreen has none */}
-                {subsPerViewLabel != null
-                  ? ` und gegen ${fmtShort(viewsGained)} neue Aufrufe ≈ ${subsPerViewLabel} Abos pro Aufruf`
+                {fmtNum(subPoints.length)} Messpunkte, aktuell {fmtShort(latestSubs)} Abos
+                {subGain != null ? ` (${subGain >= 0 ? "+" : "−"}${fmtShort(Math.abs(subGain))} seit Messbeginn)` : ""}.
+                {subMarkers.length > 0 ? " Die Bilder oben sind Videos, ein Tipp zeigt sie." : ""}
+                {subGain != null && subGain > 0 && viewsGained > 0
+                  ? ` Im selben Zeitraum kamen ${fmtShort(viewsGained)} Aufrufe dazu, ${fmtShort(Math.round(viewsGained / subGain))} je neues Abo.`
                   : ""}
               </p>
             </section>
@@ -405,26 +348,13 @@ export default async function KioskChannelPage({
             <section className="k-card">
               <div className="k-card-h">
                 <span>Erfolgreichste Videos</span>
-                {gini != null && (
-                  <span className="k-card-note" style={{ margin: 0 }}>
-                    {gini < 0.3 ? "gleichmäßig" : gini < 0.5 ? "moderat" : gini < 0.7 ? "konzentriert" : "stark konzentriert"}
-                  </span>
-                )}
               </div>
               <HBars data={topByViews} href={(vid) => `/kiosk/v/${vid}`} />
-              {lorenzPoints.length > 1 && gini != null && (
-                <>
-                  <div className="k-sub-h" style={{ marginTop: 16 }}>Ungleichheit der Aufrufe</div>
-                  <LorenzCurve
-                    points={lorenzPoints}
-                    gini={gini}
-                    caption={
-                      topShare != null
-                        ? `Die Top ${Math.min(TOP_N, videos.length)} Videos machen ${fmtPct(topShare * 100)} aller erfassten Aufrufe aus. Je tiefer die Kurve unter der Diagonale, desto stärker dominieren wenige Hits.`
-                        : "Je tiefer die Kurve unter der Diagonale, desto stärker dominieren wenige Hits."
-                    }
-                  />
-                </>
+              {topShare != null && (
+                <p className="k-card-note" style={{ margin: "12px 0 0" }}>
+                  Diese {fmtNum(Math.min(TOP_N, videos.length))} Videos haben {fmtPct(topShare * 100)} aller Aufrufe der{" "}
+                  {fmtNum(videos.length)} erfassten Videos.
+                </p>
               )}
             </section>
           )}
@@ -434,8 +364,8 @@ export default async function KioskChannelPage({
               <div className="k-card-h"><span>Neue Aufrufe nach Video-Alter</span></div>
               <HBars data={ageBars} />
               <p className="k-card-note">
-                Nur die in den letzten ~30 Tagen neu gezählten Aufrufe (Zuwachs, nicht Gesamtsumme) — aufgeteilt nach
-                Alter des Videos. Zeigt, wie viel Reichweite aus frischen Uploads gegenüber dem Back-Katalog kommt.
+                Nur die Aufrufe, die in den letzten 30 Tagen dazukamen, nach dem Alter des Videos. So sieht man,
+                wie viel noch aus alten Videos kommt.
               </p>
             </section>
           )}
@@ -455,7 +385,10 @@ export default async function KioskChannelPage({
                         <div className="k-titlerow" key={i}>
                           <span className="k-titlerow-t">{p.name}</span>
                           <span className="k-titlerow-m">
-                            {[p.brand, p.category].filter(Boolean).join(" · ")} · {fmtNum(p.videos)}×&nbsp;Video
+                            {[p.brand && p.brand !== p.name ? p.brand : null, categoryDe(p.category)]
+                              .filter(Boolean)
+                              .concat(`${fmtNum(p.videos)}\u00a0${p.videos === 1 ? "Video" : "Videos"}`)
+                              .join(" · ")}
                           </span>
                         </div>
                       ))}
