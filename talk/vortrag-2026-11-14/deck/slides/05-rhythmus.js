@@ -426,12 +426,11 @@
       } else if (rec && rec.running_weeks > 0 && rec.running_weeks === rec.longest_weeks) {
         headline = ctx.title(rec.ch) + " hat seit " + F.num(rec.running_weeks) + " Wochen keine Woche ohne Upload, länger als alle anderen " + where;
       } else if (rec && run && rec.longest_weeks - run.running_weeks <= 26 && run.running_since) {
-        // The week in which the running streak passes the record, if it holds.
-        var pass = new Date(Date.parse(run.running_since + "T00:00:00Z") + rec.longest_weeks * 7 * 86400000);
-        var month = F.MONTHS_LONG[pass.getUTCMonth()];
+        // A running streak close to the record. The headline states both; when it would pass
+        // the record is a projection and belongs in the notes, not on the slide.
         point = run;
-        headline = ctx.title(run.ch) + " hat seit " + F.num(run.running_weeks) + " Wochen keine Woche ohne Upload und knackt im " +
-          month + " den Rekord von " + ctx.title(rec.ch);
+        headline = ctx.title(run.ch) + " lädt seit " + F.num(run.running_weeks) + " Wochen jede Woche hoch, den Rekord " +
+          where + " hält " + ctx.title(rec.ch) + " mit " + F.num(rec.longest_weeks);
       } else if (rec) {
         headline = ctx.title(rec.ch) + " hält den Rekord " + where + ": " + F.num(rec.longest_weeks) + " Wochen am Stück mit Upload";
       }
