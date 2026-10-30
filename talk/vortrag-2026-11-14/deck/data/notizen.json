@@ -9,27 +9,5 @@
       "Schön, dass ihr nach dem langen Tag auf dem Hof noch Energie für Statistik habt."
     ],
     "methode": "Die Datenkrake misst seit {{titel.values.start_date|date}}, Stand der Daten {{meta.snapshot_label}}."
-  },
-  "beispiel-zahl": {
-    "sprecher": "jan",
-    "typ": "Zusammenhang",
-    "minuten": 1,
-    "regie": ["[Raum raten lassen, 10 s]"],
-    "absaetze": [
-      "Beispiel-Notiz. Heute sind {{room.count}} von {{room.total}} Kanälen hier, zusammen {{room.share.views|pct}} aller Aufrufe.",
-      { "nurWennDa": "spiel_und_zeug", "text": "Andreas, danke fürs Gastgeben.", "sonst": "Danke an Andreas fürs Gastgeben, auch wenn er gerade draußen ist." },
-      { "nurWennDa": "techpool", "text": "Und Techpool ist auch da.", "sonst": "Techpool fehlt heute, der schnellste Sprecher der Szene." }
-    ],
-    "uebergabe": "[Übergabe an Linus]",
-    "methode": "Anteil = Aufrufe der anwesenden Kanäle / Aufrufe aller {{meta.channels_visible}} Kanäle, aus den Schaltern berechnet."
-  },
-  "beispiel-diagramm": {
-    "sprecher": "linus",
-    "typ": "Zusammenhang",
-    "minuten": 1,
-    "absaetze": [
-      "Beispiel-Notiz für die Diagramm-Karte. Ein fehlender Wert sieht so aus: {{gibt-es-nicht.value|num}}."
-    ],
-    "methode": "{{shorts.method}}"
   }
 }
