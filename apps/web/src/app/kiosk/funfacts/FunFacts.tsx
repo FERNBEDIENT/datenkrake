@@ -30,7 +30,14 @@ export type FunFact = {
   score: number | null;
   verdict: string | null;
   chart: FunFactChart;
+  // the context line under the chart and the snapshot it was computed from (talk facts)
+  note?: string;
+  stand?: string;
 };
+
+// The facts from the talk (vortrag.json) carry this theme; they also have a topic in themeDe.
+const TALK_THEME = "V-talk";
+const TALK_TOPIC = "Aus dem Vortrag";
 
 const SERIES_COLORS = ["var(--primary-color)", "var(--secondary-text-color)", "#e0a033"];
 
@@ -309,7 +316,7 @@ function Line({ chart }: { chart: FunFactChart }) {
 export function FunFacts({ facts, hiddenTitles }: { facts: FunFact[]; hiddenTitles: string[] }) {
   // Drop facts that name a channel the kiosk hides today (the build already
   // removed the hidden set of its day).
-  const pool = useMemo(() => {
+  const all = useMemo(() => {
     const hidden = hiddenTitles.map((t) => t.toLowerCase()).filter((t) => t.length > 2);
     return facts.filter((f) => {
       const text = `${f.de} ${f.chart.labels.join(" ")}`.toLowerCase();
@@ -317,50 +324,116 @@ export function FunFacts({ facts, hiddenTitles }: { facts: FunFact[]; hiddenTitl
     });
   }, [facts, hiddenTitles]);
 
-  const [current, setCurrent] = useState<FunFact | null>(null);
-  // a shuffled deck, so nothing repeats until every fact was shown once
+  // Topics for the chips: the talk's facts first, then the themes by size.
+  const topics = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const f of all) n.set(f.themeDe, (n.get(f.themeDe) ?? 0) + 1);
+    const talk = all.filter((f) => f.theme === TALK_THEME).length;
+    return [
+      ...(talk ? [{ key: TALK_TOPIC, n: talk }] : []),
+      ...[...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de")).map(([key, v]) => ({ key, n: v })),
+    ];
+  }, [all]);
+  const inTopic = useCallback(
+    (topic: string | null) =>
+      topic == null ? all : all.filter((f) => (topic === TALK_TOPIC ? f.theme === TALK_THEME : f.themeDe === topic)),
+    [all],
+  );
+
+  const [topic, setTopic] = useState<string | null>(null);
+  const pool = useMemo(() => inTopic(topic), [inTopic, topic]);
+  // What was shown, in order, so "Zurück" can step back; pos points into it.
+  const [hist, setHist] = useState<FunFact[]>([]);
+  const [pos, setPos] = useState(-1);
+  // a shuffled deck, so nothing repeats until every fact of the topic was shown once
   const deck = useRef<FunFact[]>([]);
 
-  const next = useCallback(() => {
-    if (pool.length === 0) {
-      setCurrent(null);
-      return;
-    }
-    if (deck.current.length === 0) deck.current = shuffle(pool);
+  const draw = useCallback((from: FunFact[], avoid: FunFact | null): FunFact | null => {
+    if (from.length === 0) return null;
+    if (deck.current.length === 0) deck.current = shuffle(from);
     let pick = deck.current.pop()!;
-    if (current && pick.id === current.id && deck.current.length > 0) {
+    if (avoid && pick.id === avoid.id && deck.current.length > 0) {
       const other = deck.current.pop()!;
       deck.current.unshift(pick);
       pick = other;
     }
-    setCurrent(pick);
-  }, [pool, current]);
+    return pick;
+  }, []);
 
-  // First fact: a deep link (?id=A001) wins, else a random one.
+  const current = pos >= 0 ? (hist[pos] ?? null) : null;
+
+  const next = () => {
+    if (pos < hist.length - 1) {
+      setPos(pos + 1);
+      return;
+    }
+    const pick = draw(pool, current);
+    if (!pick) return;
+    setHist((h) => [...h.slice(0, pos + 1), pick]);
+    setPos(pos + 1);
+  };
+
+  const back = () => setPos((p) => Math.max(0, p - 1));
+
+  const chooseTopic = (t: string | null) => {
+    setTopic(t);
+    deck.current = [];
+    const pick = draw(inTopic(t), current);
+    setHist(pick ? [pick] : []);
+    setPos(pick ? 0 : -1);
+  };
+
+  // First fact: a deep link (?id=V09) wins, else a random one.
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("id");
-    const hit = wanted ? pool.find((f) => f.id === wanted.toUpperCase()) : undefined;
-    if (hit) setCurrent(hit);
-    else next();
+    const hit = wanted ? all.find((f) => f.id === wanted.toUpperCase()) : undefined;
+    const pick = hit ?? draw(all, null);
+    if (pick) {
+      setHist([pick]);
+      setPos(0);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // how many different facts of this topic were shown so far
+  const seen = new Set(hist.filter((h) => pool.includes(h)).map((h) => h.id)).size;
   const f = current;
 
   return (
     <div className="k-page k-ff-page">
       <div className="k-hero">
         <h1>Fun Facts</h1>
-        <p>
-          {fmtNum(pool.length)} geprüfte Fakten aus den Daten der Kanäle, die der Kiosk zeigt: Zahlen, die jemand
-          nachgerechnet hat, mit dem Satz dazu. Ein Tipp auf den Knopf holt den nächsten.
-        </p>
+        <p>{fmtNum(all.length)} Fakten über die Kanäle im Kiosk, jeder mit dem Diagramm, aus dem er stammt.</p>
+      </div>
+
+      <div className="k-ff-topics" role="group" aria-label="Thema">
+        <button type="button" className={`k-ff-topic${topic == null ? " on" : ""}`} onClick={() => chooseTopic(null)}>
+          Alle <span className="k-ff-topic-n">{fmtNum(all.length)}</span>
+        </button>
+        {topics.map((t) => (
+          <button
+            type="button"
+            key={t.key}
+            className={`k-ff-topic${topic === t.key ? " on" : ""}`}
+            onClick={() => chooseTopic(t.key)}
+          >
+            {t.key} <span className="k-ff-topic-n">{fmtNum(t.n)}</span>
+          </button>
+        ))}
       </div>
 
       <div className="k-ff-controls">
+        <button type="button" className="k-ff-back" onClick={back} disabled={pos <= 0}>
+          Zurück
+        </button>
         <button type="button" className="k-ff-next" onClick={next}>
           Nächster Fakt
         </button>
+        {pool.length > 0 && (
+          <span className="k-ff-count">
+            {fmtNum(Math.min(seen, pool.length))} von {fmtNum(pool.length)}
+          </span>
+        )}
       </div>
 
       {!f ? (
@@ -369,10 +442,15 @@ export function FunFacts({ facts, hiddenTitles }: { facts: FunFact[]; hiddenTitl
         <article className="k-card k-ff-card" key={f.id}>
           <div className="k-card-h">
             <span>{f.themeDe}</span>
-            <span className="k-card-note">{f.id}</span>
+            <span className="k-card-note">{f.theme === TALK_THEME ? `${TALK_TOPIC} · ${f.id}` : f.id}</span>
           </div>
           <p className="k-ff-sentence">{f.de}</p>
           {f.chart.kind === "bars" ? <Bars chart={f.chart} de={f.de} /> : <Line chart={f.chart} />}
+          {(f.note || f.stand) && (
+            <p className="k-card-note k-ff-note">
+              {[f.note, f.stand ? `Stand ${f.stand}.` : null].filter(Boolean).join(" ")}
+            </p>
+          )}
         </article>
       )}
     </div>

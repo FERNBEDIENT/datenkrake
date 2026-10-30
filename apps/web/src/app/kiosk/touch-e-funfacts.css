@@ -22,6 +22,37 @@
   cursor: pointer;
 }
 .k-ff-next:active { filter: brightness(1.12); }
+.k-ff-back {
+  min-height: 64px;
+  padding: 0 24px;
+  border: 1px solid var(--divider-color);
+  border-radius: 10px;
+  background: none;
+  color: var(--primary-text-color);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+.k-ff-back:disabled { color: var(--disabled-text-color, rgba(255, 255, 255, 0.38)); cursor: default; }
+.k-ff-count { font-size: 18px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+
+/* topic chips: one tap filters the deck */
+.k-ff-topics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.k-ff-topic {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--divider-color);
+  border-radius: 24px;
+  background: none;
+  color: var(--primary-text-color);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+.k-ff-topic.on { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color), 0.16); color: var(--primary-color); }
+.k-ff-topic-n { margin-left: 4px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+.k-ff-topic.on .k-ff-topic-n { color: var(--primary-color); }
+.k-card-note.k-ff-note { margin: 0; max-width: 1100px; }
 
 .k-ff-card { display: flex; flex-direction: column; gap: 18px; }
 .k-ff-sentence { margin: 0; font-size: 24px; line-height: 1.45; max-width: 1100px; text-wrap: pretty; }

@@ -210,9 +210,9 @@ best = max((r for r in sig if r["count"] > r["others_upper"]), key=lambda r: r["
 fact("Kommentare",
      f"Unter den Videos von {title(best['ch'])} steht {best['emoji']} {num(best['count'])}-mal in den Kommentaren, "
      f"öfter als bei allen anderen Kanälen zusammen.",
-     chart("bars", "Das Emoji, das in der Kommentarspalte am stärksten über dem Schnitt liegt: so oft steht es dort",
-           [f"{title(r['ch'])} · {r['emoji']}" for r in sig], [("Anzahl", [r["count"] for r in sig])],
-           sort=True, limit=12))
+     chart("bars", f"So oft steht {best['emoji']} in den Kommentaren",
+           [title(best["ch"]), "alle anderen Kanäle zusammen, höchstens"],
+           [("Anzahl", [best["count"], best["others_upper"]])]))
 
 # 10 longest word
 f = F["laengste-woerter"]
@@ -281,7 +281,7 @@ fact("Meistgesehene Stellen",
      f"{pct(v['ciao_or_tschuess_share'])} der Videos enden mit „Ciao“ oder „Tschüss“, aber am Ende liegt YouTubes "
      f"„Meistgesehen“-Kurve im Schnitt nur noch bei {pct(end)} ihrer höchsten Stelle.",
      chart("line", "„Meistgesehen“-Kurve, relativ zur höchsten Stelle des Videos, gemittelt",
-           [f"{round(r['segment'])}" for r in curve], [("Kurve", [r["mean_rel_peak"] * 100 for r in curve])],
+           [f"{round(r['segment'])}{NNBSP}%" for r in curve], [("Kurve", [r["mean_rel_peak"] * 100 for r in curve])],
            fmt="pct"))
 
 # 17 thanks against disappointment
@@ -293,6 +293,31 @@ fact("Kommentare",
      f"{num(v['gratitude'])} zu {num(v['disappointment'])} Treffer.",
      chart("bars", "Treffer je 100 Kommentare", [r["label"] for r in rows],
            [("je 100 Kommentare", [r["per_100_comments"] for r in rows])], fmt="dec1"))
+
+# The context line under each chart: what was counted, filters, n. The page adds "Stand …".
+NOTES = {
+    "V01": f"Anteil der {num(F['einfach']['n'])} Videos mit Transkript, in denen das Wort fällt; ohne die Füll- und Stoppwörter der Kiosk-Liste.",
+    "V02": "Alle Transkripte, meist automatische Untertitel. Lutherbibel von 1912 mit 66 Büchern, mit derselben Regel gezählt.",
+    "V03": f"Mittel je Kanal über {num(F['tempo']['n'])} Videos mit Transkript.",
+    "V04": "„KI“ auch in Wörtern wie „KI-Assistent“, dazu „künstliche Intelligenz“, ohne Fehltreffer wie „KiKa“; nach Upload-Jahr.",
+    "V05": "Titel mit „Weihnacht“, „Christmas“, „Advent“ oder „Nikolaus“; Saisons mit Videos von mindestens drei Kanälen; der Satz nimmt die mittlere Saison.",
+    "V06": f"Erstes Video mit der Versionsnummer im Titel, Shorts und Beta zählen mit; nur Releases mit Videos von mindestens zwei Kanälen, Dez. 2021 bis Okt. 2026.",
+    "V07": "Jede Abfrage der angezeigten Abozahl seit Ende Mai 2026. Unter 1.000 Abos zeigt YouTube die genaue Zahl, darüber springt sie in großen Schritten.",
+    "V08": "Aktuelle Titel aller Kanäle im Kiosk, Groß- und Kleinschreibung egal.",
+    "V09": "Aus den 15 häufigsten Emoji je Kommentarspalte, Hauttöne zusammengefasst, Antworten der Creator zählen mit. „Öfter als alle anderen zusammen“ gilt auch gegen die höchste Zahl, die deren Listen zulassen.",
+    "V10": "Je Kanal das längste Wort ohne Bindestrich und Ziffern, so wie es im automatischen Transkript steht, Hörfehler inklusive.",
+    "V11": f"Titel, Beschreibung oder gesprochener Text, ohne Kommentare, seit {date_short(F['hof']['values']['gastspiel_first_mention'])}.",
+    "V12": "Wochen von Montag bis Sonntag in Berliner Zeit mit mindestens einem heute öffentlichen Upload, Shorts zählen mit.",
+    "V13": f"Lange Videos ohne Shorts, Wochentag der Veröffentlichung in Berliner Zeit, alle Jahre; n = {num(F['sonntag']['n'])}.",
+    "V14": "Nur Videos, die heute noch öffentlich sind.",
+    "V15": "Gesprochene Wörter in allen Transkripten der Kanäle im Kiosk.",
+    "V16": f"Je Video relativ zu seiner meistgesehenen Stelle, gemittelt über {num(F['ciao']['values']['heatmap_videos'])} lange Videos; das ist keine Zuschauerzahl. Waagrecht: Position im Video.",
+    "V17": "Schlagwortsuche in allen gesammelten Kommentaren, ein Kommentar kann mehrere Treffer haben; Antworten der Creator zählen mit.",
+}
+assert set(NOTES) == {f["id"] for f in facts}, sorted(set(NOTES) ^ {f["id"] for f in facts})
+for fct in facts:
+    fct["note"] = NOTES[fct["id"]]
+    fct["stand"] = STAND
 
 OUT_FACTS.write_text(json.dumps(facts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"{OUT_FACTS.relative_to(ROOT)}: {len(facts)} facts")
