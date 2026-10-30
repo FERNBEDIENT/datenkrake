@@ -7,9 +7,6 @@
   "use strict";
 
   var SELF = "fernbedient";
-  // The Wörter-Karte is a finished render of the keyword graph from the 12.09.2026 snapshot
-  // (analysis/woerter-karte). Its date belongs to the image, deck-data.json has no field for it.
-  var MAP_DATE = "2026-09-12";
   // „YAML“ per word only for channels with enough text (same rule as the pipeline's
   // yaml_top_per_word_min100k_words), so a short channel cannot win by chance.
   var YAML_MIN_WORDS = 100000;
@@ -312,7 +309,7 @@
         : "Jeder hat sein Füllwort";
       var view = K.view(el, { headline: headline, fill: true, layout: "12" });
 
-      var year = String(rr.regime || "").replace(/\D/g, "");
+      var year = v.regime_split_year;
       var capsFactor = rr.aeh_rate_to_2024 ? rr.aeh_rate_from_2025 / rr.aeh_rate_to_2024 : null;
       var caps = year && capsFactor
         ? ", nur innerhalb gleicher Untertitel verglichen (YouTube schreibt „äh“ und „ähm“ für Uploads ab " + year + " " + F.rate(capsFactor) + "-mal so oft aus)"
@@ -481,7 +478,8 @@
       var fact = ctx.fact();
       var v = fact.values || {};
       var series = fact.series || [];
-      var gptYear = v.chatgpt_release ? Number(String(v.chatgpt_release).slice(0, 4)) : null;
+      var gptDate = v.chatgpt_release_date || v.chatgpt_release;
+      var gptYear = gptDate ? Number(String(gptDate).slice(0, 4)) : null;
       var before = series.find(function (s) { return s.year === gptYear - 1; }) || {};
       var last = series[series.length - 1] || {};
       var headline = before.words_per_ki && last.words_per_ki
@@ -498,7 +496,7 @@
         x: { type: "category", data: series.map(function (s) { return String(s.year); }),
           partial: "bis " + F.dayMonth(ctx.value("meta.snapshot_utc", null)) },
         y: { unit: "Nennungen " + per100k(F) + " Wörter", format: F.short },
-        marks: gptYear ? [{ x: String(gptYear), label: "ChatGPT, " + F.monthShort(v.chatgpt_release) }] : [],
+        marks: gptYear ? [{ x: String(gptYear), label: "ChatGPT, " + F.monthShort(gptDate) }] : [],
         series: [{ name: "„KI“", color: "point", markers: true,
           data: series.map(function (s) {
             // the year before ChatGPT carries the first number of the headline
@@ -532,7 +530,9 @@
         { src: "assets/karten/woerter-saugroboter.jpg", alt: "Wörter-Karte, Ausschnitt Saugroboter" },
       ]);
       view.add(pic, { fill: true });
-      var context = "Wörter-Karte vom " + F.date(MAP_DATE) + " aus allen damals erfassten Kanälen; Wörter aus Titeln, Untertiteln und Kommentaren.";
+      var mapDate = ctx.value("woerterkarte.values.map_date", null);
+      var context = "Wörter-Karte" + (mapDate ? " vom " + F.date(mapDate) : "") +
+        " aus allen damals erfassten Kanälen; Wörter aus Titeln, Untertiteln und Kommentaren.";
       var legend = K.markdownCard({
         content: [
           K.h("h2", null, "So liest man die Karte"),
@@ -590,7 +590,11 @@
       var view = K.view(el, { headline: first + " – " + second, fill: true, layout: "8+4" });
 
       var g = K.graphCard({ header: "YouTubes „Meistgesehen“-Kurve",
-        context: "Je Video relativ zu seiner meistgesehenen Stelle nach dem Videostart, gemittelt über " + F.num(v.heatmap_videos_peak || v.heatmap_videos) +
+        context: "Je Video relativ zu seiner meistgesehenen Stelle " +
+          (v.peak_from_segment_index != null && series.length
+            ? "ab " + F.pct(v.peak_from_segment_index * 100 / series.length, { digits: 0 }) + " der Laufzeit"
+            : "nach dem Videostart") +
+          ", gemittelt über " + F.num(v.heatmap_videos_peak || v.heatmap_videos) +
           " lange Videos ohne lange Livestreams; keine Zuschauerzahl. " + stand(ctx) });
       view.add(g, { fill: true });
       var z = parseFloat(getComputedStyle(g.chartEl).getPropertyValue("--deck-zoom")) || 2;
