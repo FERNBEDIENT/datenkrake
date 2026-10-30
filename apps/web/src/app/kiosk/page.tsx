@@ -535,14 +535,17 @@ export default async function KioskHome({
                 <p className="k-empty">noch keine Daten</p>
               ) : (
                 topLiked.map((cm) => (
-                  <div className="k-comment" key={cm.id}>
+                  <Link className="k-comment k-comment-link" key={cm.id} href={`/kiosk/v/${cm.videoId}?tab=community`}>
                     <div className="k-comment-top">
                       <span className="k-comment-author">{cm.authorName ?? "(anonym)"}</span>
                       <span className="k-comment-likes">{fmtShort(cm.likes)} ♥</span>
                     </div>
                     <div className="k-comment-text">{cm.text}</div>
-                    <div className="k-comment-meta">{cm.channelTitle ?? ""}</div>
-                  </div>
+                    <div className="k-comment-meta">
+                      {cm.channelTitle ?? ""}
+                      {cm.videoTitle ? ` · ${cm.videoTitle}` : ""}
+                    </div>
+                  </Link>
                 ))
               )}
             </div>

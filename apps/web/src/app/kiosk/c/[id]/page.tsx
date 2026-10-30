@@ -512,14 +512,14 @@ export default async function KioskChannelPage({
                     <p className="k-empty">noch keine Daten</p>
                   ) : (
                     (c.topLikedComments ?? []).slice(0, 8).map((cm, i) => (
-                      <div className="k-comment" key={i}>
+                      <Link className="k-comment k-comment-link" key={i} href={`/kiosk/v/${cm.videoId}?tab=community`}>
                         <div className="k-comment-top">
                           <span className="k-comment-author">{cm.author ?? "(anonym)"}</span>
                           <span className="k-comment-likes">{fmtShort(cm.likes)} ♥</span>
                         </div>
                         <div className="k-comment-text">{cm.text}</div>
                         <div className="k-comment-meta">{cm.videoTitle ?? ""}</div>
-                      </div>
+                      </Link>
                     ))
                   )}
                 </div>
