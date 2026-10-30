@@ -509,7 +509,7 @@ export default async function KioskHome({
                   return s1 != null ? (
                     <BigStat
                       value={fmtPct(s1 * 100)}
-                      label="aller Kommentar-Likes gehen an 1\u202f% der Kommentare"
+                      label={"aller Kommentar-Likes gehen an 1\u202f% der Kommentare"}
                     />
                   ) : null;
                 })()}
