@@ -135,8 +135,6 @@
       var videos = ctx.value("was.values.videos", null);
       var shorts = ctx.value("was.values.shorts", null);
       var hours = ctx.value("was.values.hours", null);
-      var channels = ctx.value("meta.channels_visible", null);
-      var snap = ctx.value("meta.snapshot_utc", null);
       var title = ((Deck.PART_TITLES && Deck.PART_TITLES.videos) || "Videos & Shorts").replace(/^\d+\s*/, "");
       var badges = [K.personBadge({ name: SPEAKERS[ctx.slide.speaker] || ctx.slide.speaker, stateText: "spricht", size: "l", showState: true })];
       if (videos != null) badges.push(K.badge({ icon: "video-outline", label: "Videos", content: F.short(videos), size: "l" }));
@@ -144,7 +142,6 @@
       if (hours != null) badges.push(K.badge({ icon: "timer-outline", label: "Stunden Material", content: F.short(hours), size: "l" }));
       K.view(el, {
         headline: title,
-        subtitle: channels != null && snap ? "Alles, was die " + F.num(channels) + " Kanäle bis zum " + F.date(snap) + " hochgeladen haben." : null,
         badges: badges,
       });
     },
@@ -371,7 +368,7 @@
       var monthUploads = days.reduce(function (s, d) { return s + d.uploads; }, 0);
       var monthShorts = days.reduce(function (s, d) { return s + d.shorts; }, 0);
       var g = K.graphCard({
-        header: name + " · Uploads je Tag",
+        header: "Uploads je Tag",
         context: "Uploads je Kalendertag in Berliner Zeit, " + F.monthLong(days[0].day) + ": " + nEq(F, monthUploads, "Uploads") + ", " +
           F.num(monthShorts) + " davon Shorts. Gestrichelt: der zweitgrößte Upload-Tag unter den " +
           F.num(ctx.value("meta.channels_visible", null)) + " Kanälen. " + stand(ctx),
@@ -506,7 +503,6 @@
       var v = K.view(el, { headline: question, fill: true, layout: "8+4" });
       var hl = guessHeadline(K, v.headline, question, answer);
       var g = K.graphCard({
-        header: "Videolänge",
         context: "Lange Videos" + (since ? " seit " + since : "") + " zwischen " + F.dur(lo) + " und " + F.dur(hi) + " in " + F.num(w) +
           "-Sekunden-Schritten, mit Premieren und Livestreams; " + nEq(F, fact.n, "Videos") + ". " + stand(ctx),
       });
@@ -637,7 +633,6 @@
       if (lastViews) badges.push(K.badge({ icon: "eye-outline", label: "Aufrufe bis " + F.dayMonth(lastViews.day), content: F.short(lastViews.views), size: "l" }));
       var v = K.view(el, { headline: headline, badges: badges, fill: true, layout: "12" });
       var g = K.graphCard({
-        header: name + " · Abonnenten",
         context: "Angezeigte Abozahl, höchster Wert je Tag, " + F.date(val.first_day) + " bis " + F.date(val.last_day) +
           "; unter 1.000 zeigt YouTube die genaue Zahl.",
       });

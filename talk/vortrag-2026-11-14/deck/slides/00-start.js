@@ -110,7 +110,6 @@
     render: function (el, ctx) {
       var K = ctx.kit;
       var v = K.view(el, { headline: "Wer?", layout: "4+4+4" });
-      v.add(K.heading({ text: "Personen", icon: "account-group" }), { span: 12 });
       v.add(K.personTile({ name: "Linus", state: "home", stateText: "Zuhause · @linusrath", vertical: true }));
       // Jan is in a zone, not at home: HA shows the zone's name as the state and a map marker as badge.
       v.add(K.tile({ person: "Jan", name: "Jan", state: "Im Discord von Andreas · @Subnet_Zero", vertical: true,
@@ -268,7 +267,7 @@
       var K = ctx.kit;
       var v = K.view(el, {
         headline: "Warum? Fortwährende, nicht aufhaltbare Eskalation",
-        subtitle: "Das Logbuch der Datenkrake, die neuesten Einträge oben",
+        subtitle: "Oder: Wir verbringen einfach zu viel Zeit miteinander",
         layout: "12",
         fill: true,
       });
@@ -285,7 +284,7 @@
       el._step = n;
       el._timers.forEach(clearTimeout);
       el._timers = [];
-      if (el._sub) el._sub.textContent = n >= PILE_STEP + 1 ? "Oder: Wir verbringen einfach zu viel Zeit miteinander" : "Das Logbuch der Datenkrake, die neuesten Einträge oben";
+      ctx.kit.reveal(el._sub, n >= PILE_STEP + 1, { gone: true });
       var want = n >= PILE_STEP ? all.length : Math.min(n + 1, SINGLE, all.length);
       function add(i, ms) {
         var node = log.addEntry(all[i], true);
@@ -402,7 +401,7 @@
       });
       // the step the display makes, from the data (136.000 → 137.000)
       var jump = segs.length > 1 ? Math.abs(segs[segs.length - 1].subscribers - segs[segs.length - 2].subscribers) : null;
-      var g = v.add(K.graphCard({ header: name + " · Abonnenten",
+      var g = v.add(K.graphCard({
         context: "Jede Abfrage der angezeigten Abozahl, " + F.date(row.since) + " bis " + F.date(ctx.value("meta.snapshot_utc", null)) +
           ", n = " + F.num(val.haus_automation_polls) + ". YouTube zeigt große Abozahlen gerundet" +
           (jump ? ", hier springt die Anzeige erst nach " + F.num(jump) + " neuen Abos." : ".") }), { fill: true });

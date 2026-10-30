@@ -487,7 +487,7 @@
         ? before.year + " fiel „KI“ alle " + F.short(before.words_per_ki) + " Wörter, " + last.year + " schon alle " + F.short(last.words_per_ki)
         : "„KI“ fällt jedes Jahr öfter";
       var view = K.view(el, { headline: headline, fill: true, layout: "12" });
-      var g = K.graphCard({ header: "„KI“ in den Transkripten",
+      var g = K.graphCard({
         context: "„KI“ (auch in Wörtern wie „KI-Assistent“) und „künstliche Intelligenz“, gesprochen, " + per100k(F) +
           " Wörter nach Upload-Jahr, ohne Fehltreffer wie „KiKa“; " + F.short(fact.n) + " Wörter. " + stand(ctx) });
       view.add(g, { fill: true });
@@ -551,7 +551,6 @@
         " aus allen damals erfassten Kanälen; Wörter aus Titeln, Untertiteln und Kommentaren.";
       var legend = K.markdownCard({
         content: [
-          K.h("h2", null, "So liest man die Karte"),
           K.h("p", null, "Jeder Punkt ist ein Wort."),
           K.h("p", null, "Je größer, desto öfter fällt es."),
           K.h("p", null, "Die Farbe zeigt die Gruppe."),

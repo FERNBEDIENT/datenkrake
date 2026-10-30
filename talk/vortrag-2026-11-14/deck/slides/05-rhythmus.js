@@ -102,7 +102,7 @@
       if (videos != null) badges.push(K.badge({ icon: "play-box-multiple", label: "Videos", content: F.short(videos), size: "l" }));
       if (releaseVideos != null) badges.push(K.badge({ icon: "home-assistant", label: "Videos zum HA-Update", content: F.short(releaseVideos), size: "l" }));
       if (christmas != null) badges.push(K.badge({ icon: "gift-outline", label: "Weihnachtstitel", content: F.short(christmas), size: "l" }));
-      K.view(el, { headline: name, subtitle: "Wann die Szene hochlädt, jedes Video mit Zeitstempel auf die Sekunde.", badges: badges });
+      K.view(el, { headline: name, subtitle: "Jedes Video mit Zeitstempel auf die Sekunde.", badges: badges });
     },
   });
 
@@ -137,7 +137,6 @@
       var win = windowOf(f);
       var n39 = channelsVisible(ctx);
       var g = K.graphCard({
-        header: "Lange Videos je Wochentag",
         context: "Lange Videos ohne Shorts" + (n39 != null ? " der " + F.num(n39) + " Kanäle" : "") +
           " nach Wochentag der Veröffentlichung (Berliner Zeit), n = " + F.num(f.n) +
           (win ? ", " + F.monthShort(win[0]) + " bis " + F.date(win[1]) : "") + ".",

@@ -91,8 +91,8 @@
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
       var x = ctx.value("elf-titel.values", null) || {};
-      var subtitle = x.videos_multi_title == null ? "Das Schaufenster jedes Videos."
-        : "Das Schaufenster jedes Videos, und es wird umgeräumt: " + F.short(x.videos_multi_title) + F.NBSP + "Videos hatten mehr als einen Titel, " +
+      var subtitle = x.videos_multi_title == null ? null
+        : F.short(x.videos_multi_title) + F.NBSP + "Videos hatten mehr als einen Titel, " +
           F.short(x.videos_multi_thumb) + F.NBSP + "mehr als ein Thumbnail.";
       var badges = [K.personBadge({ name: "Linus", stateText: "spricht", size: "l", showState: true })];
       if (x.titles_total != null) badges.push(K.badge({ icon: "format-title", label: "Titel", content: F.short(x.titles_total), size: "l" }));

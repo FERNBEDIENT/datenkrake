@@ -321,7 +321,6 @@
       });
       var mixed = rows.some(function (r) { return ctx.room.has(r.key); }) && rows.some(function (r) { return !ctx.room.has(r.key); });
       var bars = K.graphCard({
-        header: "Videos mit „Gastspiel“",
         context: "Titel, Beschreibung oder gesprochener Text, ohne Kommentare, " + F.num(channels) + " Kanäle, "
           + (firstMention ? F.date(firstMention) + " bis " : "") + ctx.value("meta.snapshot_label", F.EMPTY) + "." + (mixed ? " Blau: heute hier." : ""),
       });
@@ -341,7 +340,7 @@
         context: rest.length ? "sonst " + joinAnd(rest) : null });
       if (talk) entries.push({ icon: "play-circle-outline", name: "Talks", message: "nach " + F.plural(talk.days_after_event, "Tag", "Tagen") + " online",
         context: "Gastspiel " + eventDay.slice(0, 4), time: F.date(talkDay) });
-      var log = K.logbookCard({ header: "Logbuch vom Hof", entries: entries });
+      var log = K.logbookCard({ entries: entries });
       // Step 1: the same delay, applied to tonight (on stage the real date, in print the snapshot).
       // Added in step() so that step 0 has no empty slot in the list.
       var expected = talk ? { icon: "timer-sand", color: "point", name: "Dieser Vortrag", message: "ab " + F.monthLong(addDays(berlinDay(ctx.now()), talk.days_after_event)) } : null;
@@ -389,10 +388,10 @@
 
       // Texts are set by showRoomSnapshot / showRoomLive; the placeholders only create the elements.
       var v = K.view(el, { headline: "Seit Beginn des Vortrags", layout: "8+4" });
-      var hero = K.sensorCard({ name: "Aufrufe", icon: "eye", value: F.EMPTY, unit: "Aufrufe", secondary: "", size: "hero", tone: "point" });
+      var hero = K.sensorCard({ icon: "eye", value: F.EMPTY, unit: "Aufrufe", secondary: "", size: "hero", tone: "point" });
       // Andreas' newest video is one video, so it is a tile of its own, not a row among channel totals.
       var video = suz ? K.tile({ icon: "youtube", color: "sensor", name: suz.title || F.EMPTY, state: "" }) : null;
-      var list = K.entitiesCard({ header: "Je Kanal", headerIcon: "youtube", rows: [] });
+      var list = K.entitiesCard({ rows: [] });
       v.add(video ? K.stack([hero, video], { gap: "l" }) : hero);
       v.add(list);
 
@@ -445,7 +444,6 @@
     var K = ctx.kit, F = ctx.fmt, p = el._parts;
     var span = p.winDays != null ? F.plural(p.winDays, "Tag", "Tage") : F.EMPTY;
     p.v.headline.textContent = "Eure Videos der letzten " + span + " stehen zusammen bei " + F.short(p.snapSum) + " Aufrufen";
-    p.hero.querySelector(".sensor-name").textContent = "Aufrufe eurer Videos der letzten " + span;
     p.hero.setValue(F.num(p.snapSum));            // a counter: exact
     p.hero.setSecondary(p.snapAt ? F.stand(p.snapAt) : "");
     if (p.video) p.video.setState(videoState(ctx, utc(p.suz.published_utc), F.short(p.suz.views) + " Aufrufe"));
@@ -491,7 +489,6 @@
     p.max = Math.max(p.max || 0, total);
     var shown = p.max;
     p.v.headline.textContent = "Seit Beginn des Vortrags haben eure Videos " + F.num(shown) + " Aufrufe bekommen";
-    p.hero.querySelector(".sensor-name").textContent = "Aufrufe seit Vortragsbeginn";
     p.hero.setValue(F.signed(shown, true));
     p.hero.setSecondary(at ? F.stand(at) : "");
     if (p.video && suzVid) {
