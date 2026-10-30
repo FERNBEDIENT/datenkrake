@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import type { NetworkNode, NetworkEdge } from "@/lib/api";
 
 const W = 860;
@@ -17,10 +18,14 @@ export function NetworkGraph({
   nodes,
   edges,
   palette,
+  nodeHrefBase,
 }: {
   nodes: NetworkNode[];
   edges: NetworkEdge[];
   palette: string[];
+  // where a tapped channel leads, as a path the id is appended to (the kiosk
+  // passes "/kiosk/c/"); without it a tap only highlights the connections
+  nodeHrefBase?: string;
 }) {
   const colorOf = (community: number) => palette[community % palette.length] ?? "#cfb88c";
   const maxWeight = useMemo(() => Math.max(1, ...edges.map((e) => e.weight)), [edges]);
@@ -41,7 +46,9 @@ export function NetworkGraph({
   const posRef = useRef<Map<string, P>>(new Map());
   const [, setTick] = useState(0);
   const alphaRef = useRef(1);
-  const dragRef = useRef<{ id: string } | null>(null);
+  // A press on a node drags it once it has moved a few pixels; released before
+  // that, it was a tap, which selects the node (there's no hover on a touchscreen).
+  const dragRef = useRef<{ id: string; x: number; y: number; moved: boolean } | null>(null);
 
   // (Re)seed positions from the server-computed layout (scaled into the viewBox),
   // then let the live sim settle/let the user drag from there.
@@ -148,12 +155,16 @@ export function NetworkGraph({
   function onPointerDown(id: string, e: React.PointerEvent) {
     e.preventDefault();
     (e.target as Element).setPointerCapture?.(e.pointerId);
-    dragRef.current = { id };
-    alphaRef.current = Math.max(alphaRef.current, 0.4);
+    dragRef.current = { id, x: e.clientX, y: e.clientY, moved: false };
   }
   function onPointerMove(e: React.PointerEvent) {
     const drag = dragRef.current;
     if (!drag) return;
+    if (!drag.moved) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 10) return;
+      drag.moved = true;
+      alphaRef.current = Math.max(alphaRef.current, 0.4);
+    }
     const p = posRef.current.get(drag.id);
     if (!p) return;
     const { x, y } = toLocal(e.clientX, e.clientY);
@@ -163,7 +174,9 @@ export function NetworkGraph({
     p.vy = 0;
   }
   function onPointerUp() {
+    const drag = dragRef.current;
     dragRef.current = null;
+    if (drag && !drag.moved) setHover((h) => (h === drag.id ? null : drag.id));
   }
 
   const pos = posRef.current;
@@ -202,7 +215,8 @@ export function NetworkGraph({
         aria-label="Kanal-Netzwerk"
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerLeave={onPointerUp}
+        onPointerLeave={() => (dragRef.current = null)}
+        onClick={(e) => e.target === svgRef.current && setHover(null)}
       >
         {shownEdges.map((e, i) => {
           const a = pos.get(e.source);
@@ -228,6 +242,8 @@ export function NetworkGraph({
               onMouseEnter={() => setHover(n.id)}
               onMouseLeave={() => setHover((h) => (h === n.id ? null : h))}
             >
+              {/* invisible, finger-sized hit area around small nodes */}
+              <circle cx={p.x} cy={p.y} r={Math.max(r, 19)} fill="transparent" />
               <circle cx={p.x} cy={p.y} r={r} fill={colorOf(n.community)} fillOpacity={0.9} stroke="#0e0e0e" strokeWidth={1} />
               <text x={p.x + r + 3} y={p.y + 3.5} fontSize={11} fill="#d8d8d8" style={{ pointerEvents: "none" }}>
                 {label(n)}
@@ -236,6 +252,17 @@ export function NetworkGraph({
           );
         })}
       </svg>
+      {nodeHrefBase && hover && (() => {
+        const n = nodes.find((x) => x.id === hover);
+        return n ? (
+          <div className="k-tap-read">
+            <Link className="k-tap-read-link" href={`${nodeHrefBase}${n.id}`}>
+              <span>{label(n)}</span>
+              <span className="k-tap-read-go" aria-hidden="true">→</span>
+            </Link>
+          </div>
+        ) : null;
+      })()}
     </div>
   );
 }
