@@ -164,6 +164,18 @@ export function KioskShell({
   const contentRef = useRef<HTMLDivElement>(null);
   const pageScroll = useRef<{ url: string | null; top: number } | null>(null);
   const settingsOpen = panel === "settings";
+  // A link inside the settings (the Dashboards list) closes them, also when it
+  // points at the page already open under them.
+  useEffect(() => {
+    const c = contentRef.current;
+    if (!settingsOpen || !c) return;
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.closest?.("a[href]")) setPanel("none");
+    };
+    c.addEventListener("click", onClick);
+    return () => c.removeEventListener("click", onClick);
+  }, [settingsOpen]);
+
   // read before the page is hidden: afterwards the pane has clamped its scroll
   const toggleSettings = () => {
     if (!settingsOpen) pageScroll.current = { url, top: contentRef.current?.scrollTop ?? 0 };

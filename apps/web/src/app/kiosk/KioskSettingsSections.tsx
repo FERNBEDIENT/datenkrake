@@ -19,6 +19,8 @@ import {
   type DisplayPrefs,
 } from "./kioskDisplay";
 import { useQuizTimer } from "./quizTimer";
+import { OVERVIEW_TABS } from "./overviewTabs";
+import { QUIZ_TABS } from "./quizTabs";
 
 // ---------------------------------------------------------------------------
 // Full Home-Assistant settings sub-pages. Each nav row on the settings screen
@@ -992,10 +994,10 @@ function AppsSection() {
 
 function DashboardsSection({ onOpen }: Ctx) {
   const rows: SetItem[] = [
-    { d: SI.dashboard, color: "#B1345C", title: "Übersicht", sub: "Standard · /kiosk · 6 Ansichten" },
-    { d: SI.puzzle, color: "#B1345C", title: "Quiz", sub: "/kiosk/quiz · 4 Ansichten" },
-    { d: SI.console, color: "#B1345C", title: "Finde ein Wort", sub: "/kiosk/woerter · 1 Ansicht" },
-    { d: SI.account, color: "#B1345C", title: "Finde dich selbst", sub: "/kiosk/me · 1 Ansicht" },
+    { d: SI.dashboard, color: "#B1345C", title: "Übersicht", sub: `Standard · /kiosk · ${OVERVIEW_TABS.length} Ansichten`, href: "/kiosk" },
+    { d: SI.puzzle, color: "#B1345C", title: "Quiz", sub: `/kiosk/quiz · ${QUIZ_TABS.length} Ansichten`, href: "/kiosk/quiz" },
+    { d: SI.console, color: "#B1345C", title: "Finde ein Wort", sub: "/kiosk/woerter · 1 Ansicht", href: "/kiosk/woerter" },
+    { d: SI.account, color: "#B1345C", title: "Finde dich selbst", sub: "/kiosk/me · 1 Ansicht", href: "/kiosk/me" },
   ];
   return <NavCard items={rows} onOpen={onOpen} />;
 }
