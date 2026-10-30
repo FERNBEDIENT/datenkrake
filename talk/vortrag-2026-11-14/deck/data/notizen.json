@@ -474,17 +474,16 @@
   "woerterkarte": {
     "sprecher": "jan",
     "typ": "Schaufenster",
-    "minuten": 1.75,
+    "minuten": 1.5,
     "regie": [
       "[ruhig reden, die Karte wirken lassen]",
-      "[Klick 1 bis 4: Saugroboter, Schloss, Gaming, Lob, also einmal von unten nach oben über die Karte]"
+      "[Klick 1 bis 3: Saugroboter, Schloss, Lob, also einmal von unten nach oben über die Karte]"
     ],
     "absaetze": [
       "Und jetzt kommt etwas fürs Auge, nämlich die ganze Szene als Karte. Jeder Punkt ist ein Wort, und je größer er ist, desto öfter fällt es. Wörter, die oft im selben Video vorkommen, ziehen sich an, und die Farben sind Gruppen, die der Algorithmus selbst gefunden hat.",
-      "Man kann sich darauf stundenlang verlaufen. Wir zoomen in die vier Ecken, die orange umrandet sind, und zwar von unten nach oben.",
+      "Man kann sich darauf stundenlang verlaufen. Wir zoomen in die drei Ecken, die orange umrandet sind, und zwar von unten nach oben.",
       "[Klick] Ganz unten liegt eine Insel mit eigenem Wortschatz, die Saugroboter. Da stehen Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station. Wer einmal einen Saugroboter getestet hat, landet offenbar automatisch in dieser Gegend.",
       "[Klick] Mitten auf der Karte liegt die Schloss-Insel mit Nuki, SwitchBot, Schlüssel und Haustür. Bei uns entscheidet über das Schloss ehrlich gesagt sowieso der Vermieter.",
-      "[Klick] Oben links wohnt Steam, mitten zwischen Linux, Proxmox und Docker. Ich will niemandem was unterstellen, aber die Grafikkarte im Homeserver ist vermutlich nicht nur für Home Assistant da.",
       "[Klick] Und ganz oben am Rand liegt die Lob-Ecke mit informativ, unterhaltsam, sympathisch und hilfreich. Wegen dieser Ecke machen wir eigentlich alle Videos, und falls ihr uns nachher Feedback geben wollt, die Wörter liegen ja schon bereit."
     ],
     "methode": "Fertiges Bild aus dem Wortnetz der Datenkrake vom {{woerterkarte.values.map_date|dateLong}}: Wörter aus Titeln, Untertiteln und Kommentaren aller damals beobachteten Kanäle, auch der im Kiosk ausgeblendeten. Lage = gemeinsames Vorkommen, Größe = Häufigkeit, Farbe = Gruppe. Deshalb nennen wir zur Karte keine Zahlen."

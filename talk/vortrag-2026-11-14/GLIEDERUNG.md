@@ -17,7 +17,7 @@ Rate-Folien ist der erste Zustand die Frage.
 | Start: falscher Titel, wer, was, warum, wie | Jan, dann Linus | 5,5 |
 | Ein Blick in den Raum | Jan | 2 |
 | 01 Videos & Shorts | Linus | 6,25 |
-| 02 Wie die Szene spricht | Jan | 8 |
+| 02 Wie die Szene spricht | Jan | 7,75 |
 | 03 Kommentare | Linus | 5 (3,25, solange `besuch` und `top-kommentar` auf die Prod-Daten warten) |
 | 04 Rhythmus | Jan | 4 |
 | 05 Thumbnails & Titel | Linus | 5 |
@@ -58,7 +58,7 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 22 | `laengste-woerter` | sprache | jan | 0,75 | S | 1 | Den Rekord hält Spiel und Zeug mit 40 Buchstaben |  |
 | 23 | `besitzer` | sprache | jan | 0,75 | S | 1 | Manche Wörter gehören einer einzigen Person |  |
 | 24 | `ki` | sprache | jan | 0,75 | Z | 0 | 2021 fiel „KI“ alle 122.000 Wörter, 2026 schon alle 2.700 |  |
-| 25 | `woerterkarte` | sprache | jan | 1,75 | S | 4 | Wörter, die oft zusammen fallen, liegen nah beieinander |  |
+| 25 | `woerterkarte` | sprache | jan | 1,5 | S | 3 | Wörter, die oft zusammen fallen, liegen nah beieinander |  |
 | 26 | `ciao` | sprache | jan | 0,75 | Z | 0 | Jedes zweite Video endet mit Ciao oder Tschüss, aber gehört wird es kaum |  |
 | 27 | `kapitel-kommentare` | kommentare | linus | 0,25 | K | 0 | Kommentare |  |
 | 28 | `stimmung` | kommentare | linus | 1 | Z | 0 | In euren Kommentarspalten steht gut doppelt so oft Dank wie Enttäuschung |  |
@@ -85,7 +85,7 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 49 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 506.000 Aufrufen |  |
 | 50 | `danke` | danke | beide | 0,75 | T | 1 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
 
-50 Folien, davon 48 mit der Standard-Anwesenheit sichtbar; geplant 40,75 Min., ohne übersprungene 39 Min.
+50 Folien, davon 48 mit der Standard-Anwesenheit sichtbar; geplant 40,5 Min., ohne übersprungene 38,75 Min.
 
 ## Was sich seit der zweiten Fassung geändert hat
 
@@ -128,7 +128,7 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 - `laengste-woerter`: je Kanal das längste Wort ohne Bindestrich.
 - `besitzer`: „offenbar“, „Däumchen“ je Kanal; „YAML“ je 100.000 Wörter je Kanal mit Schreibvarianten („Jammel“) (raum 02, 12).
 - `ki`: „KI“ je 100.000 Wörter je Jahr.
-- `woerterkarte`: nur Assets (Übersicht mit vier Rahmen und vier Ausschnitte, `scripts/crop_woerterkarte_inseln.py`).
+- `woerterkarte`: nur Assets (Übersicht mit drei Rahmen und drei Ausschnitte, `scripts/crop_woerterkarte_inseln.py`).
 - `ciao`: Abschiedswörter-Anteile; gemittelte Heatmap-Kurve, Wert am Ende relativ zum Maximum.
 - `kapitel-kommentare`: Kommentare gesamt, Creator-Antworten.
 - `stimmung` (Fakt `danke`): Absichten summiert, Korrektur-Quote.

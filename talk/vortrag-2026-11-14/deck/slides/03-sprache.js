@@ -524,9 +524,6 @@
     ["woerter-schloss.jpg", "Die Schloss-Insel",
       "Nuki und SwitchBot, dazu Schloss, Schlüssel, Haustür und Fenster.",
       "Sie liegt mitten auf der Karte, direkt unter Zigbee und Apple, und ist eine eigene Gruppe."],
-    ["woerter-gaming.jpg", "Gaming im Linux-Viertel",
-      "Steam, Gaming, Zocken, Nvidia und Konsole liegen mitten zwischen Linux, Windows, Proxmox und Docker.",
-      "Sie gehören zur selben Gruppe, und Gaming hängt direkt an Steam und Linux."],
     ["woerter-lob.jpg", "Die Lob-Ecke",
       "Informativ, unterhaltsam, sympathisch, lustig, hilfreich und Humor.",
       "Sie liegt ganz oben am Rand der Home-Assistant-Gruppe, und am engsten hängen informativ und unterhaltsam zusammen."],
@@ -537,7 +534,7 @@
     part: "sprache",
     speaker: "jan",
     type: "schaufenster",
-    minutes: 1.75,
+    minutes: 1.5,
     steps: ISLANDS.length,
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
@@ -545,7 +542,7 @@
       // the overview carries one orange frame per island; blocked labels are blurred in it
       // the overview is shown whole (its frames touch the top and bottom edge), on the map's own
       // background (#101010) so the strips left and right blend in
-      var pic = pictureCard(K, [{ src: "assets/karten/woerter-gesamt-breit-inseln.jpg", alt: "Wörter-Karte, ganze Szene, vier Ausschnitte orange umrandet", fit: "contain" }]
+      var pic = pictureCard(K, [{ src: "assets/karten/woerter-gesamt-breit-inseln.jpg", alt: "Wörter-Karte, ganze Szene, drei Ausschnitte orange umrandet", fit: "contain" }]
         .concat(ISLANDS.map(function (i) { return { src: "assets/karten/" + i[0], alt: "Wörter-Karte, Ausschnitt: " + i[1] }; })));
       pic.style.background = "#101010";
       view.add(pic, { fill: true });

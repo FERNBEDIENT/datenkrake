@@ -1,6 +1,6 @@
 # Skript gesamt
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus & Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 12:10 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus & Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 12:14 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -304,7 +304,7 @@ Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu 
 
 *Methode:* Angezeigte Abozahl von Richard Polzer, höchster Wert je Tag seit dem ersten Messtag (unter 1.000 zeigt YouTube die genaue Zahl); das Video mit „Serverschrank“ im Titel mit seinen Aufrufen je Tag (nach der Zählumstellung vom 24.08.2026, also nicht mit seinen älteren Videos vergleichbar). Vergleich: Aufrufe je Abo bei allen Videos der 39 Kanäle aus derselben Zeit (ab zwei Tagen vor dem Upload bis zum Snapshot, Abozahl am Tag vor dem Upload). 2026-06-04 – 2026-10-30, Stand 30. Okt. 2026. Mit Richards älteren Videos vergleichen wir die Aufrufe nicht, weil YouTube seit dem 24. August anders zählt.
 
-## 02 Wie die Szene spricht · Jan · 8 Min.
+## 02 Wie die Szene spricht · Jan · 7,75 Min.
 
 ### 18. Kapitel 02: Wie die Szene spricht
 
@@ -454,21 +454,19 @@ Ein Wort hat in den letzten Jahren eine steile Karriere gemacht. 2021 fiel „KI
 
 ### 25. Wörter-Karte
 
-*Jan · Schaufenster · 1,75 Min.*
+*Jan · Schaufenster · 1,5 Min.*
 
 _[ruhig reden, die Karte wirken lassen]_
 
-_[Klick 1 bis 4: Saugroboter, Schloss, Gaming, Lob, also einmal von unten nach oben über die Karte]_
+_[Klick 1 bis 3: Saugroboter, Schloss, Lob, also einmal von unten nach oben über die Karte]_
 
 Und jetzt kommt etwas fürs Auge, nämlich die ganze Szene als Karte. Jeder Punkt ist ein Wort, und je größer er ist, desto öfter fällt es. Wörter, die oft im selben Video vorkommen, ziehen sich an, und die Farben sind Gruppen, die der Algorithmus selbst gefunden hat.
 
-Man kann sich darauf stundenlang verlaufen. Wir zoomen in die vier Ecken, die orange umrandet sind, und zwar von unten nach oben.
+Man kann sich darauf stundenlang verlaufen. Wir zoomen in die drei Ecken, die orange umrandet sind, und zwar von unten nach oben.
 
 [Klick] Ganz unten liegt eine Insel mit eigenem Wortschatz, die Saugroboter. Da stehen Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station. Wer einmal einen Saugroboter getestet hat, landet offenbar automatisch in dieser Gegend.
 
 [Klick] Mitten auf der Karte liegt die Schloss-Insel mit Nuki, SwitchBot, Schlüssel und Haustür. Bei uns entscheidet über das Schloss ehrlich gesagt sowieso der Vermieter.
-
-[Klick] Oben links wohnt Steam, mitten zwischen Linux, Proxmox und Docker. Ich will niemandem was unterstellen, aber die Grafikkarte im Homeserver ist vermutlich nicht nur für Home Assistant da.
 
 [Klick] Und ganz oben am Rand liegt die Lob-Ecke mit informativ, unterhaltsam, sympathisch und hilfreich. Wegen dieser Ecke machen wir eigentlich alle Videos, und falls ihr uns nachher Feedback geben wollt, die Wörter liegen ja schon bereit.
 

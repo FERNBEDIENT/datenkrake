@@ -4,7 +4,7 @@ Builds on crop_woerterkarte.py (tile pyramid, card aspect, frame colour) and lea
 Each cut is the union of the measured label boxes of its core words plus a margin, widened to
 the card aspect and to at least OUT_W / SCALE layout px, so the 27000 px tiles are never upscaled.
 
-    python crop_woerterkarte_inseln.py                   the three islands and the overview with all frames
+    python crop_woerterkarte_inseln.py                   the two islands and the overview with all frames
     python crop_woerterkarte_inseln.py schloss lob       only the named cuts
     python crop_woerterkarte_inseln.py --out DIR daumen  write somewhere else (the spare islands)
 
@@ -28,14 +28,15 @@ ISLANDS = {
                 "öffnen", "offen", "geschlossen", "geöffnet", "außen", "innen"],
     "lob": ["informativ", "unterhaltsam", "sympathisch", "lustig", "witzig", "hilfreich", "humor", "genial",
             "verständlich", "rüber", "gebracht"],
+    # spares, not in the default run (laender: left out of the talk, a country next to "schrott" reads as a jab;
+    # gaming: cut for time, it is part of the Linux group rather than an island of its own)
     "gaming": ["gaming", "steam", "zocken", "nvidia", "konsole", "spiele", "games", "spielen", "linux",
                "windows", "docker", "proxmox"],
-    # spares, not in the default run (laender: left out of the talk, a country next to "schrott" reads as a jab)
     "laender": ["deutschland", "china", "USA", "EU", "absoluter", "schrott", "müll"],
     "daumen": ["hoch", "daumen", "runter", "drücke"],
     "englisch": ["very", "good", "time", "only", "more", "thanks", "what", "nice", "informative", "information"],
 }
-DEFAULT = ["schloss", "gaming", "lob"]
+DEFAULT = ["schloss", "lob"]
 
 # Labels that must never be readable: hidden channels (kiosk_channel_config.csv, visible = f),
 # their hosts, and first names we can't tie to a visible channel.
