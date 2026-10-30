@@ -8,7 +8,7 @@ import { Heatmap } from "@/components/Heatmap";
 import { Storyboard } from "@/components/Storyboard";
 import { Music } from "@/components/Music";
 import type { CtaStats, PronounStats } from "@/lib/api";
-import { resolveVideoTab } from "../../videoTabs";
+import { resolveVideoTab, videoTabHref } from "../../videoTabs";
 import { isChannelHidden, visibleChannels } from "@/lib/kioskChannels";
 import { categoryDe } from "@/lib/kioskCategories";
 import { trendsHref } from "../../overviewTabs";
@@ -55,6 +55,21 @@ function splitContradiction(s: string): { video: string; community: string } | n
   const m = s.match(/^\s*(?:Video|Aussage)\s*:?\s*(.+?)\s+(?:Kommentar(?:e)?|Feedback[^:]*|Community)\s*:\s*(.+)$/is);
   if (!m) return null;
   return { video: m[1]!.trim().replace(/[.;,\s]+$/, ""), community: m[2]!.trim() };
+}
+
+// A figure tile that opens the tab holding its detail; on that tab it stays plain.
+function TabTile({ id, tab, to, v, l }: { id: string; tab: string; to: string; v: string; l: string }) {
+  const body = (
+    <>
+      <div className="v">{v}</div>
+      <div className="l">{l}</div>
+    </>
+  );
+  return tab === to ? (
+    <div className="k-tile">{body}</div>
+  ) : (
+    <Link className="k-tile k-tile-link" href={videoTabHref(id, to)}>{body}</Link>
+  );
 }
 
 // Products: video-confirmed and cross-confirmed first, then comment-only mentions.
@@ -259,9 +274,10 @@ export default async function KioskVideoPage({
   // an analysed "no sponsor" so the tile doesn't claim a false negative.
   const hasSponsorData = llm != null || va != null;
   const isSponsored = sponsorNames.length > 0 || sponsorMentions > 0;
+  // every name, not "Nuki +1" with the rest in a hover title the touchscreen never shows
   const sponsorBy =
     sponsorNames.length > 0
-      ? sponsorNames[0] + (sponsorNames.length > 1 ? ` +${sponsorNames.length - 1}` : "")
+      ? sponsorNames.join(", ")
       : null;
 
   // Like-Quote: likes per view, the engagement signal that's comparable across videos.
@@ -419,7 +435,7 @@ export default async function KioskVideoPage({
           <div className="k-tiles k-vid-tiles">
             <div className="k-tile"><div className="v">{fmtShort(latest?.views ?? null)}</div><div className="l">Aufrufe</div></div>
             {latest?.likes != null && <div className="k-tile"><div className="v">{fmtShort(latest.likes)}</div><div className="l">Likes</div></div>}
-            {latest?.comments != null && <div className="k-tile"><div className="v">{fmtShort(latest.comments)}</div><div className="l">Kommentare</div></div>}
+            {latest?.comments != null && <TabTile id={video.id} tab={tab} to="community" v={fmtShort(latest.comments)} l="Kommentare" />}
             {likeRate != null && <div className="k-tile"><div className="v">{fmtPct(likeRate)}</div><div className="l">Like-Quote</div></div>}
             <div className="k-tile"><div className="v">{fmtDuration(video.durationS)}</div><div className="l">{video.isShort ? "Short" : "Dauer"}</div></div>
             {hasSponsorData && (
@@ -427,17 +443,16 @@ export default async function KioskVideoPage({
               <div
                 className={`v${isSponsored && sponsorBy ? " k-tile-text" : ""}`}
                 style={isSponsored ? { color: "var(--warn)" } : undefined}
-                title={sponsorNames.length > 1 ? sponsorNames.join(", ") : undefined}
               >
                 {isSponsored ? (sponsorBy ?? "Ja") : "Nein"}
               </div>
               <div className="l">{isSponsored && sponsorBy ? "Gesponsert von" : "Gesponsert"}</div>
             </div>
             )}
-            {productCount > 0 && <div className="k-tile"><div className="v">{productCount}</div><div className="l">Produkte</div></div>}
-            <div className="k-tile"><div className="v">{variants.length}</div><div className="l">A/B-Varianten</div></div>
-            <div className="k-tile"><div className="v">{thumbnails.length}</div><div className="l">Thumbnails</div></div>
-            <div className="k-tile"><div className="v">{titles.length}</div><div className="l">Titel-Versionen</div></div>
+            {productCount > 0 && <TabTile id={video.id} tab={tab} to="inhalt" v={fmtNum(productCount)} l="Produkte" />}
+            <TabTile id={video.id} tab={tab} to="verlauf" v={fmtNum(variants.length)} l="A/B-Varianten" />
+            <TabTile id={video.id} tab={tab} to="verlauf" v={fmtNum(thumbnails.length)} l="Thumbnails" />
+            <TabTile id={video.id} tab={tab} to="verlauf" v={fmtNum(titles.length)} l="Titel-Versionen" />
             {video.lastPolledAt && (
               <div className="k-tile"><div className="v k-tile-text">{fmtAgo(video.lastPolledAt)}</div><div className="l">zuletzt gemessen</div></div>
             )}
