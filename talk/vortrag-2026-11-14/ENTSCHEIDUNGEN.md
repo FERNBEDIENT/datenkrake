@@ -60,3 +60,16 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 - „Zur vollen Stunde“ = Minute 0 (nicht Sekunde 0), sonst fallen fast alle geplanten Uploads heraus.
 - „Krieg und Frieden“ mit 587.287 Wörtern der englischen Übersetzung, weil für die deutsche keine geprüfte Zahl zu finden war.
 - Die Traktor-Treffer sind von Hand eingeordnet (`hof.sql`); neue Treffer am 12.11. erscheinen als `traktor_unlabelled`.
+
+## Aus dem Bau der Folien
+
+- Wo eine Überschrift aus den Daten nicht trägt, steht die Datenaussage: `wie` sagt „alle 3,4 Sekunden ein neuer Messwert“ statt „alle fünf Minuten nachgucken“ (die fünf Minuten sind Konfiguration, nicht Daten), `raum` sagt „sechs von zehn Aufrufen“ statt „zwei Drittel“, `saison` sagt „um den 8. Dezember“ statt „10. Dezember“.
+- `serie` nennt beide Serien und keine Prognose; dass simon42 den Rekord im Dezember knacken könnte, darf in die Notiz.
+- Rate-Folien halten die Überschriftenhöhe zwischen Frage und Antwort fest, damit beim Auflösen nichts springt.
+- Dichte Balkendiagramme mit 15 bis 18 Zeilen nutzen 24 px statt 28 px für die Kanalnamen und keine Kartenüberschrift.
+- Die Thumbnail-Karte ist auf Canvas gezeichnet (12.582 Punkte), alles andere als SVG.
+- Die Wörter-Karte enthält das Wort „ct3003“ (ein ausgeblendeter Kanal) als winzigen Knoten; im verwendeten Gesamtbild ist es ein unlesbarer Punkt, der Ausschnitt zeigt eine andere Gegend.
+- „1 Gerät“ in der FERNBEDIENT-Integrationskarte ist bewusst fest geschrieben; es ist der HA-Ausdruck, keine Messung.
+- Live-Werte werden ignoriert, wenn die Vortragsuhr älter als zwölf Stunden ist, damit ein Probedurchlauf am Vortag keine Unsinnszahlen zeigt.
+- `live-raum` fällt weg, wenn niemand aus dem Raum markiert ist, statt „0 Aufrufe“ zu zeigen.
+- Sieben Easter Eggs statt höchstens sechs: zwei davon (die Zone und das Upload-Badge) sind kaum mehr als ein Augenzwinkern.
