@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { fmtPct } from "@/lib/fmt";
 import type { NetworkNode, NetworkEdge } from "@/lib/api";
 
 const W = 860;
@@ -19,6 +20,7 @@ export function NetworkGraph({
   edges,
   palette,
   nodeHrefBase,
+  touch = false,
 }: {
   nodes: NetworkNode[];
   edges: NetworkEdge[];
@@ -26,6 +28,9 @@ export function NetworkGraph({
   // where a tapped channel leads, as a path the id is appended to (the kiosk
   // passes "/kiosk/c/"); without it a tap only highlights the connections
   nodeHrefBase?: string;
+  // the kiosk touchscreen: the edge filter is a row of buttons, because a slider
+  // jumps to wherever a scrolling finger first lands on it
+  touch?: boolean;
 }) {
   const colorOf = (community: number) => palette[community % palette.length] ?? "#cfb88c";
   const maxWeight = useMemo(() => Math.max(1, ...edges.map((e) => e.weight)), [edges]);
@@ -33,10 +38,11 @@ export function NetworkGraph({
 
   // Edge filter: with a near-complete graph, hide the weakest links to declutter.
   // Default keeps roughly the strongest third.
-  const [minWeight, setMinWeight] = useState(() => {
-    const sorted = [...edges].map((e) => e.weight).sort((a, b) => b - a);
-    return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length / 3))] ?? 1;
-  });
+  const sortedWeights = useMemo(() => [...edges].map((e) => e.weight).sort((a, b) => b - a), [edges]);
+  // weight threshold that keeps the strongest share of the edges
+  const keepShare = (f: number) =>
+    f >= 1 ? 1 : (sortedWeights[Math.min(sortedWeights.length - 1, Math.floor(sortedWeights.length * f))] ?? 1);
+  const [minWeight, setMinWeight] = useState(() => keepShare(1 / 3));
   const shownEdges = useMemo(() => edges.filter((e) => e.weight >= minWeight), [edges, minWeight]);
 
   const [hover, setHover] = useState<string | null>(null);
@@ -192,21 +198,60 @@ export function NetworkGraph({
 
   return (
     <div>
-      <div className="net-controls">
-        <label>
-          min. gemeinsame Kommentatoren: <strong>{minWeight}</strong>
-        </label>
-        <input
-          type="range"
-          min={1}
-          max={maxWeight}
-          value={minWeight}
-          onChange={(ev) => setMinWeight(Number(ev.target.value))}
-        />
-        <span className="dim">
-          {shownEdges.length} / {edges.length} Kanten
-        </span>
-      </div>
+      {touch ? (
+        <div className="net-controls">
+          <span>Stärkste Verbindungen</span>
+          <div className="k-seg" role="group" aria-label="Stärkste Verbindungen">
+            {[0.1, 1 / 3, 0.5, 1].map((f) => {
+              const w = keepShare(f);
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  className={`k-seg-btn${minWeight === w ? " on" : ""}`}
+                  aria-pressed={minWeight === w}
+                  onClick={() => setMinWeight(w)}
+                >
+                  {f >= 1 ? "Alle" : fmtPct(f * 100)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        <div className="net-controls">
+          <label>
+            min. gemeinsame Kommentatoren: <strong>{minWeight}</strong>
+          </label>
+          <input
+            type="range"
+            min={1}
+            max={maxWeight}
+            value={minWeight}
+            onChange={(ev) => setMinWeight(Number(ev.target.value))}
+          />
+          <span className="dim">
+            {shownEdges.length} / {edges.length} Kanten
+          </span>
+        </div>
+      )}
+      {/* Above the graph (below it, the link fell off the screen when the graph sat
+          low), and always there, so the graph doesn't move when a tap fills it. */}
+      {nodeHrefBase && (() => {
+        const n = hover ? nodes.find((x) => x.id === hover) : null;
+        return (
+          <div className="k-tap-read">
+            {n ? (
+              <Link className="k-tap-read-link" href={`${nodeHrefBase}${n.id}`}>
+                <span>{label(n)}</span>
+                <span className="k-tap-read-go" aria-hidden="true">→</span>
+              </Link>
+            ) : (
+              <span className="k-tap-hint">Ein Kanal antippen zeigt seine Verbindungen.</span>
+            )}
+          </div>
+        );
+      })()}
       <svg
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
@@ -216,6 +261,7 @@ export function NetworkGraph({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerLeave={() => (dragRef.current = null)}
+        onPointerCancel={() => (dragRef.current = null)}
         onClick={(e) => e.target === svgRef.current && setHover(null)}
       >
         {shownEdges.map((e, i) => {
@@ -245,24 +291,13 @@ export function NetworkGraph({
               {/* invisible, finger-sized hit area around small nodes */}
               <circle cx={p.x} cy={p.y} r={Math.max(r, 19)} fill="transparent" />
               <circle cx={p.x} cy={p.y} r={r} fill={colorOf(n.community)} fillOpacity={0.9} stroke="#0e0e0e" strokeWidth={1} />
-              <text x={p.x + r + 3} y={p.y + 3.5} fontSize={11} fill="#d8d8d8" style={{ pointerEvents: "none" }}>
+              <text x={p.x + r + 3} y={p.y + 3.5} fontSize={11} fill="#d8d8d8">
                 {label(n)}
               </text>
             </g>
           );
         })}
       </svg>
-      {nodeHrefBase && hover && (() => {
-        const n = nodes.find((x) => x.id === hover);
-        return n ? (
-          <div className="k-tap-read">
-            <Link className="k-tap-read-link" href={`${nodeHrefBase}${n.id}`}>
-              <span>{label(n)}</span>
-              <span className="k-tap-read-go" aria-hidden="true">→</span>
-            </Link>
-          </div>
-        ) : null;
-      })()}
     </div>
   );
 }

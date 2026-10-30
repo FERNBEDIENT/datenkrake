@@ -362,13 +362,14 @@ export default async function KioskHome({
               </div>
               <p className="k-card-note">
                 Zwei Kanäle sind verbunden, wenn dieselbe Person bei beiden kommentiert. Gleiche Farbe heißt: oft
-                dieselben Leute. Ein Kanal antippen zeigt seine Verbindungen.
+                dieselben Leute.
               </p>
               <NetworkGraph
                 nodes={netOk.nodes}
                 edges={netOk.edges}
                 palette={netOk.palette}
                 nodeHrefBase="/kiosk/c/"
+                touch
               />
             </section>
           )}

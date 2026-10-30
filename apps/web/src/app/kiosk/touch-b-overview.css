@@ -272,11 +272,10 @@
     border: 3px solid var(--card-background-color);
   }
   .k-page[data-ov] .net-svg { max-height: none; }
-  /* the graph took every touch, so a third of the screen would not scroll; only
-     a node needs that (it is dragged), the space between them scrolls, as on
-     the channel maps */
+  /* the graph took every touch, so a third of the screen would not scroll. Now
+     a vertical swipe scrolls wherever it starts, also on a channel (which a
+     sideways drag still moves) */
   .k-page[data-ov] .net-svg { touch-action: pan-y; }
-  .k-page[data-ov] .net-svg g[style*="grab"] { touch-action: none; }
   .k-page[data-ov] .net-svg text { font-size: 13px; }
 
   /* ---- Videos ---- */
