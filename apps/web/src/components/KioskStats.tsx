@@ -27,8 +27,10 @@ export function BigStat({
   context?: string;
   tone?: "good" | "bad" | "accent";
 }) {
+  // the highlight is HA's orange accent, not the primary blue: blue marks what a
+  // tap opens on the touchscreen, and a figure doesn't open anything
   const color =
-    tone === "good" ? GOOD : tone === "bad" ? BAD : tone === "accent" ? ACCENT : undefined;
+    tone === "good" ? GOOD : tone === "bad" ? BAD : tone === "accent" ? ACCENT2 : undefined;
   return (
     <div className="k-bigstat">
       <div className="k-bigstat-v" style={color ? { color } : undefined}>{value}</div>

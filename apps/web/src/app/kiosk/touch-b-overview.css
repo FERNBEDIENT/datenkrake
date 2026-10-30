@@ -498,6 +498,8 @@
 @media (orientation: portrait) and (min-width: 871px) {
   .kiosk a.k-winner-link { color: inherit; touch-action: manipulation; }
   .kiosk a.k-winner-link .k-winner-name { color: var(--primary-color); }
+  /* the figure is a figure, not the link: HA's orange accent, as on the BigStats */
+  .k-winner-metric { color: var(--accent-color); }
   .kiosk a.k-winner-link:active { border-color: var(--primary-color); }
   .kiosk a.k-rt-chan { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--primary-color); touch-action: manipulation; }
   .kiosk a.k-rt-chan:active { text-decoration: underline; }
