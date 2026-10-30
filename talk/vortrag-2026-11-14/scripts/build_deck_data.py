@@ -151,6 +151,22 @@ def run_file(con, path, fact):
     return text
 
 
+def collector_intervals():
+    """Poll intervals per tier in minutes, read from the collector's defaults in
+    packages/shared/src/env.ts (e.g. HOT_INTERVAL_MS: () => int("HOT_INTERVAL_MS", 5 * 60 * 1000))."""
+    env = pathlib.Path(__file__).resolve().parents[3] / "packages/shared/src/env.ts"
+    out = {"source": "packages/shared/src/env.ts (Standardwerte des Sammlers)"}
+    text = env.read_text(encoding="utf-8") if env.exists() else ""
+    for tier in ("HOT", "WARM", "COOL", "COLD"):
+        m = re.search(tier + r'_INTERVAL_MS",\s*([0-9*\s]+)\)', text)
+        if m:
+            ms = 1
+            for f in m.group(1).split("*"):
+                ms *= int(f.strip())
+            out[tier.lower() + "_minutes"] = ms // 60000
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("snapshot", help="snapshot folder, e.g. data/csv-2026-10-30")
@@ -200,6 +216,7 @@ def main():
             "channel_order": order,
             "source": "open schema replica (snapshot " + snap.name + ")"
                       + (" + prod read-only comment aggregates (" + ", ".join(sorted(prod_loaded)) + ")" if prod_loaded else ""),
+            "collector": collector_intervals(),
         },
         "channels": {},
         "facts": {},
