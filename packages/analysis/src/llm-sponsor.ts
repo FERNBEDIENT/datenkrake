@@ -248,7 +248,9 @@ export function buildLlmSponsorPrompt(opts: {
   const videoBlock = videos
     .map((v) => {
       const head = `- [${v.channelTitle ?? "?"}] ${v.title}${v.product ? ` (Produkt: ${v.product})` : ""}`;
-      const desc = (v.description ?? "").replace(/\s+/g, " ").trim().slice(0, 400);
+      // A cut inside an emoji leaves half a surrogate pair, which the Anthropic API
+      // rejects as invalid JSON; drop it.
+      const desc = (v.description ?? "").replace(/\s+/g, " ").trim().slice(0, 400).replace(/[\uD800-\uDBFF]$/, "");
       return desc ? `${head}\n  ${desc}` : head;
     })
     .join("\n");
