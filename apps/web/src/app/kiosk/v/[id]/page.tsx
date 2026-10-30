@@ -11,6 +11,7 @@ import type { CtaStats, PronounStats } from "@/lib/api";
 import { resolveVideoTab } from "../../videoTabs";
 import { isChannelHidden, visibleChannels } from "@/lib/kioskChannels";
 import { categoryDe } from "@/lib/kioskCategories";
+import { trendsHref } from "../../overviewTabs";
 import { CommentSignalsPanel } from "../../CommentSignalsPanel";
 
 export const dynamic = "force-dynamic";
@@ -615,18 +616,23 @@ export default async function KioskVideoPage({
             <span className="k-card-note" style={{ margin: 0 }}>{products.length} erkannt</span>
           </div>
           <div className="k-prodgrid">
-            {shownProducts.map((p, i) => (
-              <div className="k-prod" key={i}>
-                <div className="k-prod-name">{p.name}</div>
-                <div className="k-prod-tags">
-                  {p.brand && <span className="k-prod-tag">{p.brand}</span>}
-                  {categoryDe(p.category) && <span className="k-prod-tag">{categoryDe(p.category)}</span>}
-                  {p.source === "comments" && <span className="k-prod-tag src">aus Kommentaren</span>}
-                  {p.source === "both" && <span className="k-prod-tag src">Video + Kommentare</span>}
-                </div>
-                {p.context && <div className="k-prod-ctx">{p.context}</div>}
-              </div>
-            ))}
+            {shownProducts.map((p, i) => {
+              // the brand says more over time than a model name like "Opener"
+              const term = p.brand || p.name;
+              return (
+                <Link className="k-prod" key={i} href={trendsHref(term)}>
+                  <div className="k-prod-name">{p.name}</div>
+                  <div className="k-prod-tags">
+                    {p.brand && <span className="k-prod-tag">{p.brand}</span>}
+                    {categoryDe(p.category) && <span className="k-prod-tag">{categoryDe(p.category)}</span>}
+                    {p.source === "comments" && <span className="k-prod-tag src">aus Kommentaren</span>}
+                    {p.source === "both" && <span className="k-prod-tag src">Video + Kommentare</span>}
+                  </div>
+                  {p.context && <div className="k-prod-ctx">{p.context}</div>}
+                  <span className="k-prod-go">{term} im Verlauf →</span>
+                </Link>
+              );
+            })}
           </div>
           {products.length > shownProducts.length && (
             <p className="k-card-note" style={{ margin: "14px 0 0" }}>

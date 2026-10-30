@@ -179,6 +179,12 @@
   .k-page[data-kpage="video"] .k-prod-tags { gap: 8px; }
   .k-page[data-kpage="video"] .k-prod-tag { font-size: 14px; padding: 2px 9px; }
   .k-page[data-kpage="video"] .k-prod-ctx { font-size: 15px; }
+  /* each product card opens its brand's trend: the last line says so, the card
+     answers a press, and the source tag no longer wears the link colour */
+  .k-page[data-kpage="video"] a.k-prod { color: inherit; touch-action: manipulation; }
+  .k-page[data-kpage="video"] a.k-prod:active { border-color: var(--primary-color); }
+  .k-page[data-kpage="video"] .k-prod-go { margin-top: auto; padding-top: 4px; font-size: 15px; color: var(--primary-color); }
+  .k-page[data-kpage="video"] .k-prod-tag.src { color: var(--secondary-text-color); border-style: dashed; border-color: var(--divider-color); }
 
   .k-page[data-kpage="video"] .k-diff { gap: 14px; }
   .k-page[data-kpage="video"] .k-diff-side { padding: 16px 18px; font-size: 16px; }
