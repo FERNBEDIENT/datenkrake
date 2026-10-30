@@ -653,7 +653,8 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
               )}
             </div>
             <div className="k-quiz-actions">
-              <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>
+              {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+              {!showResults && <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>}
               {/* held until the reveal has played, for the same double-tap reason */}
               {isLast ? (
                 <button type="button" className="k-quiz-btn" onClick={() => setDone(true)} disabled={revProg < 1}>

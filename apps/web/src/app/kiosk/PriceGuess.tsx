@@ -352,7 +352,8 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
             </span>
           </div>
           <div className="k-quiz-actions">
-            <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>
+            {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+            {!showResults && <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>}
             {isLast ? (
               <button type="button" className="k-quiz-btn" onClick={() => setDone(true)}>Ergebnis ansehen →</button>
             ) : (

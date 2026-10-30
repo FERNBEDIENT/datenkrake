@@ -17,10 +17,10 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { useTapGuard } from "./quizTapGuard";
+import { fmtNum } from "@/lib/fmt";
 
 const TURN_SECONDS = 10;
 
-const fmtViews = new Intl.NumberFormat("de-DE");
 const MIN_RATIO = 1.15;
 
 // Shuffle, then float videos this player hasn't seen in this game to the front, so a
@@ -70,7 +70,7 @@ function CountUp({ value, animate }: { value: number; animate: boolean }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [value, animate]);
-  return <>{fmtViews.format(display)}</>;
+  return <>{fmtNum(display)}</>;
 }
 
 function shuffled<T>(xs: T[]): T[] {
@@ -228,7 +228,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   useEffect(() => {
     if ((lost || exhausted) && !reportedRef.current) {
       reportedRef.current = true;
-      reportComplete({ score: streak, max: null, label: `${streak} Treffer in Folge` });
+      reportComplete({ score: streak, max: null, label: `${fmtNum(streak)} Treffer in Folge` });
     }
   }, [lost, exhausted, streak, reportComplete]);
 
@@ -304,23 +304,24 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
         <div className="k-quiz-final-body">
           <div className="k-quiz-final-score">
             {bigStreak ? (
-              <>{streak}<span className="k-quiz-final-of"> Treffer in Folge</span></>
+              <>{fmtNum(streak)}<span className="k-quiz-final-of"> Treffer in Folge</span></>
             ) : (
-              <>{best}<span className="k-quiz-final-of"> bester Lauf</span></>
+              <>{fmtNum(best)}<span className="k-quiz-final-of"> bester Lauf</span></>
             )}
           </div>
           <div className="k-quiz-final-pct">
             {bigStreak
-              ? streak >= best ? "Neuer Rekord!" : `Rekord: ${best}`
-              : `nach ${losses} Läufen`}
+              ? streak >= best ? "Neuer Rekord!" : `Rekord: ${fmtNum(best)}`
+              : `nach ${fmtNum(losses)} Läufen`}
           </div>
           <p className="k-quiz-final-msg">{verdict}</p>
           <p className="k-card-note k-quiz-final-note">
             {timedOut ? "Zeit abgelaufen: " : "Serie gerissen: "}„{right.title}“ hatte{" "}
-            {fmtViews.format(right.views)} Aufrufe, „{left.title}“ {fmtViews.format(left.views)}.
+            {fmtNum(right.views)} Aufrufe, „{left.title}“ {fmtNum(left.views)}.
           </p>
           <div className="k-quiz-actions" style={{ justifyContent: "center", marginTop: 4 }}>
-            <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>
+            {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+            {!showResults && <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>}
             {showResults ? (
               <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
                 Ergebnis &amp; Bestenliste →
@@ -341,8 +342,8 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
       <div className="k-card-h">
         <span>Höher oder Tiefer</span>
         <span className="k-quiz-score">
-          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>} Serie:{" "}
-          {streak} · Rekord: {best}
+          {timerActive && <span className="k-quiz-timer">⏱ {fmtNum(Math.ceil(remaining))}&nbsp;Sek.</span>} Serie:{" "}
+          {fmtNum(streak)} · Rekord: {fmtNum(best)}
         </span>
       </div>
       <p className="k-card-note">
@@ -386,18 +387,19 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
         <div className="k-quiz-foot">
           <div className={`k-quiz-verdict ${correct ? "good" : "bad"}`}>
             {exhausted
-              ? `Stapel durchgespielt, Serie ${streak}.`
+              ? `Stapel durchgespielt, Serie ${fmtNum(streak)}.`
               : correct
                 ? "Richtig, die Kette geht weiter."
                 : timedOut
-                  ? `Zeit abgelaufen, Serie gerissen bei ${streak}.`
-                  : `Daneben, Serie gerissen bei ${streak}.`}
+                  ? `Zeit abgelaufen, Serie gerissen bei ${fmtNum(streak)}.`
+                  : `Daneben, Serie gerissen bei ${fmtNum(streak)}.`}
             <span className="k-quiz-chan">
-              {" "}· {fmtViews.format(right.views)} vs. {fmtViews.format(left.views)} Aufrufe
+              {fmtNum(right.views)} vs. {fmtNum(left.views)} Aufrufe
             </span>
           </div>
           <div className="k-quiz-actions">
-            <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>
+            {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+            {!showResults && <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>}
             {lost || exhausted ? (
               showResults ? (
                 <button type="button" className="k-quiz-btn" onClick={showResults}>
