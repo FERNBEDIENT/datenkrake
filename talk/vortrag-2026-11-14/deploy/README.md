@@ -4,7 +4,7 @@ Ziel: `https://vortrag.datenkrake.gastspiel.rath.li`, statisch aus `/var/www/vor
 geschützt durch den gemeinsamen oauth2-proxy (wer im Dashboard angemeldet ist, kommt rein).
 DNS stimmt schon (Wildcard auf VM 102).
 
-Einmalig (Zertifikat und vhost):
+Einmalig (Zertifikat und vhost; erledigt am 30.10.2026, Zertifikat erneuert certbot selbst):
 
 ```sh
 ssh ubuntu@62.176.249.205 'sudo certbot certonly --nginx --non-interactive --keep-until-expiring -d vortrag.datenkrake.gastspiel.rath.li'
