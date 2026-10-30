@@ -487,3 +487,17 @@
   cursor: pointer;
 }
 .k-more:active { border-color: var(--primary-color); }
+
+/* Channel names that open the channel (the Aktivität winner cards and ranking,
+   the change cards on Videos) and the before/after thumbnails that open the
+   video: the link colour says they can be tapped, a press answers. */
+@media (orientation: portrait) and (min-width: 871px) {
+  .kiosk a.k-winner-link { color: inherit; touch-action: manipulation; }
+  .kiosk a.k-winner-link .k-winner-name { color: var(--primary-color); }
+  .kiosk a.k-winner-link:active { border-color: var(--primary-color); }
+  .kiosk a.k-rt-chan { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--primary-color); touch-action: manipulation; }
+  .kiosk a.k-rt-chan:active { text-decoration: underline; }
+  .kiosk a.k-vchange-chan { color: var(--primary-color); }
+  .kiosk a.k-vchange-thumbs { color: inherit; touch-action: manipulation; }
+  .kiosk a.k-vchange-thumbs:active img { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+}

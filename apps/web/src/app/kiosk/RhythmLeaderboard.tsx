@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { UploadRhythm, UploadRhythmChannel } from "@/lib/api";
 import { UploadCompare } from "./uploads/UploadCompare";
 import { RegularityTable } from "./uploads/RegularityTable";
@@ -38,8 +39,9 @@ function Winner({
   context: string;
 }) {
   if (!channel) return null;
+  // the card names a channel, so a tap opens it
   return (
-    <div className="k-winner">
+    <Link className="k-winner k-winner-link" href={`/kiosk/c/${channel.id}`}>
       <span className="k-winner-cat">{category}</span>
       <span className="k-winner-name">
         <span className="k-winner-dot" style={{ background: chanColor(channel.id) }} />
@@ -47,7 +49,7 @@ function Winner({
       </span>
       <span className="k-winner-metric">{metric}</span>
       <span className="k-winner-ctx">{context}</span>
-    </div>
+    </Link>
   );
 }
 

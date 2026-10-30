@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import type { UploadRhythmChannel } from "@/lib/api";
 import { chanColor, fmtClock } from "./rhythm";
 import { fmtRate, fmtPct, NBSP } from "@/lib/fmt";
@@ -97,8 +98,10 @@ export function RegularityTable({ channels }: { channels: UploadRhythmChannel[] 
           {ranked.map((c) => (
             <tr key={c.id}>
               <th scope="row">
-                <span className="k-winner-dot" style={{ background: chanColor(c.id) }} />
-                {c.title ?? c.id}
+                <Link className="k-rt-chan" href={`/kiosk/c/${c.id}`}>
+                  <span className="k-winner-dot" style={{ background: chanColor(c.id) }} />
+                  {c.title ?? c.id}
+                </Link>
               </th>
               <td className="num">{fmtRate(c.uploadsPerWeek)}</td>
               <td className="num">
