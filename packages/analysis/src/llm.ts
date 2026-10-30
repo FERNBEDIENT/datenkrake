@@ -377,6 +377,27 @@ export const LLM_VIDEO_SCHEMA = {
   ],
 } as const;
 
+type LlmVideoKey = keyof typeof LLM_VIDEO_SCHEMA.properties;
+
+/**
+ * Claude rejects the full LLM_VIDEO_SCHEMA as a structured output ("The compiled
+ * grammar is too large"), so Claude models get two calls with the same prompt, each
+ * constrained to one part, and the caller merges the two objects. products, tags and
+ * brandSignals share a part so their brand names agree.
+ */
+export const LLM_VIDEO_SCHEMA_SPLIT: readonly (readonly LlmVideoKey[])[] = [
+  ["summary", "topics", "keyTakeaways", "notableClaims", "targetAudience", "videoTone",
+    "products", "tags", "videoStats", "brandSignals", "adSegments"],
+  ["description", "comments", "crossSource", "discounts", "selfPromo", "creatorStyle"],
+];
+
+export const LLM_VIDEO_SCHEMA_PARTS = LLM_VIDEO_SCHEMA_SPLIT.map((keys) => ({
+  type: "object",
+  additionalProperties: false,
+  properties: Object.fromEntries(keys.map((k) => [k, LLM_VIDEO_SCHEMA.properties[k]])),
+  required: [...keys],
+}));
+
 export const LLM_VIDEO_SYSTEM = [
   "You are a media analyst specialising in German-language smart-home / home-automation YouTube content.",
   "You receive a video's transcript, its description, and its top comments.",
