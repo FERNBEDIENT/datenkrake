@@ -195,8 +195,25 @@
     dom.stage = stage;
     dom.app = app;
     dom.black = document.body.appendChild(K.h("div", { class: "deck-black", "aria-hidden": "true" }));
+    // Easter egg: one open repair, like every real HA install has. Key n opens it.
+    if (!STATIC && app.sidebar.setCount) app.sidebar.setCount("Benachrichtigungen", 1);
     fit();
     root.addEventListener("resize", fit);
+  }
+  function toggleRepairs() {
+    if (!dom.app) return;
+    if (dom.repairs) { dom.repairs.remove(); dom.repairs = null; return; }
+    dom.repairs = K.dialog({
+      title: "Reparaturen",
+      top: true,
+      content: K.entityRow({
+        icon: "alert-circle-outline",
+        color: "var(--warning-color)",
+        name: "Datenkrake: Ältere Videos werden seit Juni nicht mehr abgefragt",
+        secondary: "Bekannt. Steht auf der Liste. Die Liste ist lang.",
+      }),
+    });
+    dom.app.root.appendChild(dom.repairs);
   }
   function fit() {
     if (!dom.stage) return;
@@ -459,6 +476,8 @@
       case "p": case "P": setSettings(true); break;
       case "s": case "S": if (role === "stage") Deck.openPresenter(); else handled = false; break;
       case "t": case "T": Deck.resetTimer(); break;
+      case "n": case "N": if (role === "stage") toggleRepairs(); else handled = false; break;
+      case "Escape": if (dom.repairs) toggleRepairs(); else handled = false; break;
       default: handled = false;
     }
     if (handled) e.preventDefault();
@@ -477,7 +496,12 @@
     Deck.ready = Deck.load().then(function () {
       if (opts.slidesFrom) return Deck.loadSlidesFrom(opts.slidesFrom);
     }).then(function () {
-      return document.fonts && document.fonts.ready ? document.fonts.ready : null;
+      // fonts.ready only waits for weights some element already asked for; load all four
+      // up front so the first chart with bold text does not measure before Roboto Bold arrives.
+      if (!document.fonts || !document.fonts.load) return null;
+      return Promise.all(["300", "400", "500", "700"].map(function (w) {
+        return document.fonts.load(w + " 16px Roboto").catch(function () {});
+      })).then(function () { return document.fonts.ready; });
     }).then(function () {
       if (role !== "presenter") buildStage();
       if (role !== "preview" && role !== "print" && typeof BroadcastChannel !== "undefined") {
