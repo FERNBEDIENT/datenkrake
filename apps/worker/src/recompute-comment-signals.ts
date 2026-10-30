@@ -59,8 +59,9 @@ async function main(): Promise<void> {
       count(*) FILTER (WHERE sentiment > 0)::int AS positive,
       count(*) FILTER (WHERE sentiment < 0)::int AS negative,
       avg(sentiment)::float AS sentiment_mean,
-      count(*) FILTER (WHERE toxicity = 1)::int AS rude,
-      count(*) FILTER (WHERE toxicity = 2)::int AS hate,
+      -- Scam spam often reads as aggressive; it is spam, not a rude or hateful viewer.
+      count(*) FILTER (WHERE toxicity = 1 AND NOT 'spam' = ANY(kinds))::int AS rude,
+      count(*) FILTER (WHERE toxicity = 2 AND NOT 'spam' = ANY(kinds))::int AS hate,
       count(*) FILTER (WHERE about_ad)::int AS ad_comments,
       (avg(sentiment) FILTER (WHERE about_ad))::float AS ad_sentiment
     FROM comment_labels
