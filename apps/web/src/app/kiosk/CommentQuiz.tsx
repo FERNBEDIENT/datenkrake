@@ -17,6 +17,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { useTapGuard } from "./quizTapGuard";
 import { fmtPct } from "@/lib/fmt";
 
 const fmtLikes = new Intl.NumberFormat("de-DE");
@@ -79,6 +80,8 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
     markPlayed();
   });
   const urgent = timerActive && remaining <= 4;
+  // Comment lengths vary, so the next round's cards can sit under "Nächste Runde".
+  const tapLive = useTapGuard(`${start}-${pos}`);
 
   // Report the play-through's tally to the gate once the final screen appears.
   const reportComplete = useGameComplete();
@@ -114,7 +117,7 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
   }
 
   function choose(commentId: string) {
-    if (revealed) return;
+    if (revealed || !tapLive()) return;
     setStarted(true); // first pick arms the clock for every round after this one
     setPicked(commentId);
     setAnswered((n) => n + 1);

@@ -47,11 +47,24 @@ type Board = {
   tiles: string[]; // remaining (unsolved) words, in display order
   selected: string[]; // currently tapped words (≤4)
   mistakes: number;
+  misses: string[]; // setKey of every wrong set, so a repeat doesn't cost a try
   msg: string | null; // transient feedback under the grid
   status: "playing" | "won" | "lost";
 };
 
-const EMPTY_BOARD: Board = { solved: [], tiles: [], selected: [], mistakes: 0, msg: null, status: "playing" };
+const EMPTY_BOARD: Board = {
+  solved: [],
+  tiles: [],
+  selected: [],
+  mistakes: 0,
+  misses: [],
+  msg: null,
+  status: "playing",
+};
+
+// Order-independent identity of a selection.
+const setKey = (words: string[]) => words.map(norm).sort().join("|");
+const REPEAT_MSG = "Schon probiert.";
 
 // Fresh board for a puzzle. `reshuffle` is false only for the SSR/first-render board,
 // so the server and client markup agree before the post-mount deal kicks in.
@@ -130,6 +143,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   function submit() {
     setBoard((b) => {
       if (b.status !== "playing" || b.selected.length !== groupSize || !puzzle) return b;
+      // A missed set stays selected, so a double tap on Prüfen would submit it twice.
+      const key = setKey(b.selected);
+      if (b.misses.includes(key)) return { ...b, msg: REPEAT_MSG };
       const sel = new Set(b.selected.map(norm));
       const unsolved = puzzle.groups.filter((g) => !b.solved.some((s) => s.label === g.label));
 
@@ -163,6 +179,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
       return {
         ...b,
         mistakes,
+        misses: [...b.misses, key],
         msg: oneAway ? "Eins daneben." : "Diese vier gehören nicht zusammen.",
       };
     });
@@ -183,6 +200,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   // A game is "fresh" until the player commits to it — nothing solved, no mistakes.
   // Only then may they swap the whole puzzle out for new words without penalty.
   const fresh = board.solved.length === 0 && board.mistakes === 0;
+  // The selection is a set that already missed: Prüfen stays off and the line says so.
+  const repeat = board.selected.length === groupSize && board.misses.includes(setKey(board.selected));
+  const footMsg = board.msg ?? (repeat ? REPEAT_MSG : null);
 
   // Report the puzzle's outcome to the gate once it's won or lost, so the score
   // (groups cracked) is stored under the scanned badge.
@@ -287,8 +307,12 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
           </div>
 
           <div className="k-quiz-foot">
-            <div className={`k-quiz-verdict ${board.msg && board.msg.startsWith("Treffer") ? "good" : "bad"}`}>
-              {board.msg ?? " "}
+            <div
+              className={`k-quiz-verdict ${
+                footMsg?.startsWith("Treffer") ? "good" : footMsg === REPEAT_MSG ? "" : "bad"
+              }`}
+            >
+              {footMsg ?? " "}
             </div>
             <div className="k-quiz-actions">
               <button type="button" className="k-conn-ghost" onClick={mix}>Mischen</button>
@@ -307,7 +331,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
                 type="button"
                 className="k-quiz-btn"
                 onClick={submit}
-                disabled={board.selected.length !== groupSize}
+                disabled={board.selected.length !== groupSize || repeat}
               >
                 Prüfen
               </button>

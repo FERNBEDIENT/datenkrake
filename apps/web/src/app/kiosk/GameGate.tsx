@@ -20,6 +20,7 @@ import {
 import Link from "next/link";
 import { GameCompleteProvider, type GameResult } from "./gameComplete";
 import { usePlayGate, type Leaderboard, type Player, type SubmitResult } from "./playGate";
+import { useTapGuard } from "./quizTapGuard";
 import { MORE_GAMES, MORE_TAB_KEY, QUIZ_TABS, quizTabHref } from "./quizTabs";
 import { fmtPct, fmtNum } from "@/lib/fmt";
 
@@ -41,7 +42,7 @@ const ALL_GAMES = [...QUIZ_TABS.filter((t) => t.key !== MORE_TAB_KEY), ...MORE_G
 // Every game as a tile, under the lock and result screens. Only shown on the
 // portrait touchscreen (globals.css): there the top app bar's tabs sit above head
 // height, so switching games has to be possible from the middle of the screen.
-function GamePicker({ current }: { current: string }) {
+function GamePicker({ current, tapLive }: { current: string; tapLive: () => boolean }) {
   return (
     <nav className="k-card k-game-picker" aria-label="Spiel wechseln">
       <div className="k-game-picker-h">Anderes Spiel</div>
@@ -58,7 +59,16 @@ function GamePicker({ current }: { current: string }) {
           return g.key === current ? (
             <span key={g.key} className="k-game-pick active" aria-current="page">{body}</span>
           ) : (
-            <Link key={g.key} href={quizTabHref(g.key)} className="k-game-pick">{body}</Link>
+            <Link
+              key={g.key}
+              href={quizTabHref(g.key)}
+              className="k-game-pick"
+              onClick={(e) => {
+                if (!tapLive()) e.preventDefault();
+              }}
+            >
+              {body}
+            </Link>
           );
         })}
       </div>
@@ -197,6 +207,13 @@ export function GameGate({
     setPhase("done");
   }, []);
 
+  // The second tap of a double tap on "Ergebnis & Bestenliste" lands on the result
+  // screen's picker tile or guest button; drop taps there for a moment.
+  const tapLive = useTapGuard(phase, 500);
+  const guestAgain = useCallback(() => {
+    if (tapLive()) playAsGuest();
+  }, [tapLive, playAsGuest]);
+
   if (phase === "playing") {
     return (
       <GameCompleteProvider
@@ -244,7 +261,7 @@ export function GameGate({
           submitState={submitState}
           board={board}
           runPlayer={runPlayer}
-          onGuest={playAsGuest}
+          onGuest={guestAgain}
         />
       ) : loading ? (
         <div className="k-gate-lock">
@@ -273,7 +290,7 @@ export function GameGate({
         </div>
       )}
     </section>
-    {!loading && <GamePicker current={game} />}
+    {!loading && <GamePicker current={game} tapLive={tapLive} />}
     </>
   );
 }

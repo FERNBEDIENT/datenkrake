@@ -16,6 +16,7 @@ import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
+import { useTapGuard } from "./quizTapGuard";
 
 const TURN_SECONDS = 10;
 
@@ -233,6 +234,9 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
     setLosses((n) => n + 1);
   });
   const urgent = timerActive && remaining <= 3;
+  // Titles of different length resize the cards, so the next pair's buttons can sit
+  // under "Weiter". `revealed` is in the key because a restart can deal the same pair.
+  const tapLive = useTapGuard(`${pair.left}-${pair.right}-${revealed}`);
 
   // The run ends when a guess misses (or the deck is exhausted). Report the streak
   // reached to the gate once, so it's stored under the scanned badge.
@@ -259,7 +263,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   }
 
   function guess(dir: "higher" | "lower") {
-    if (revealed) return;
+    if (revealed || !tapLive()) return;
     setStarted(true); // first guess arms the clock for every turn after this one
     const ok = (right!.views > left!.views) === (dir === "higher");
     setRevealed(true);

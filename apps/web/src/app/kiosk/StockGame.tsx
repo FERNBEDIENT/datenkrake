@@ -595,12 +595,14 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
               Börse erwartet daraus das <b>{fmtRate(round.expectedRemaining)}</b>-fache bis Tag{" "}
               {round.horizonDays} (gestrichelt). Schlägt es die Erwartung?
             </p>
+            {/* held until the history has drawn: "Nächster Trade" sat in this spot, so a
+                double tap would otherwise place the next order blind */}
             <div className="k-stock-actions">
               <button
                 type="button"
                 className="k-quiz-btn k-stock-sell"
                 onClick={() => settle("sell")}
-                disabled={!balanceLoaded}
+                disabled={!balanceLoaded || histProg < 1}
               >
                 <span className="k-stock-btn-main">▼ Verkaufen</span>
                 <span className="k-stock-btn-sub">Strohfeuer, die Luft ist raus</span>
@@ -609,7 +611,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
                 type="button"
                 className="k-quiz-btn k-stock-buy"
                 onClick={() => settle("buy")}
-                disabled={!balanceLoaded}
+                disabled={!balanceLoaded || histProg < 1}
               >
                 <span className="k-stock-btn-main">▲ Kaufen</span>
                 <span className="k-stock-btn-sub">Dauerbrenner, läuft weiter</span>
@@ -652,10 +654,15 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
             </div>
             <div className="k-quiz-actions">
               <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>
+              {/* held until the reveal has played, for the same double-tap reason */}
               {isLast ? (
-                <button type="button" className="k-quiz-btn" onClick={() => setDone(true)}>Bilanz ansehen →</button>
+                <button type="button" className="k-quiz-btn" onClick={() => setDone(true)} disabled={revProg < 1}>
+                  Bilanz ansehen →
+                </button>
               ) : (
-                <button type="button" className="k-quiz-btn" onClick={nextRound}>Nächster Trade →</button>
+                <button type="button" className="k-quiz-btn" onClick={nextRound} disabled={revProg < 1}>
+                  Nächster Trade →
+                </button>
               )}
             </div>
           </div>
