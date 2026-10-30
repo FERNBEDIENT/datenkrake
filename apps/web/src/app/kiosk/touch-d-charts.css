@@ -378,6 +378,10 @@ button.k-hl-leg {
   /* a link inside running text: the padding makes its box a 48 px target without
      moving the lines around it */
   .k-trend-vid { padding: 15px 0; }
+  /* .kiosk a (inherit colour, no underline) outranked the link look, so the
+     record video read as plain grey text */
+  .kiosk a.k-trend-vid { color: var(--primary-color); text-decoration: underline; text-underline-offset: 3px; }
+  .kiosk a.k-trend-vid:active { background: rgba(var(--rgb-primary-color), 0.16); border-radius: 4px; }
 
   /* ---- Upload-Rhythmus: channel picker, clock dials, small heatmaps ---- */
   .k-chan-select-btn { min-height: 48px; padding: 0 18px; gap: 12px; font-size: 16px; touch-action: manipulation; }

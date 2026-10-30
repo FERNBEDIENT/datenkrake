@@ -423,13 +423,16 @@ export function KeywordTrends({ initial }: { initial?: string[] }) {
                     im Titel von {fmtNum(t.title.videos)}, in {fmtNum(t.description.videos)} Beschreibungen
                     · {fmtNum(t.comments.mentions)} Kommentare
                     {s.debut && (
-                      <> · zuerst {fmtMonth(s.debut.month)} bei {channelTitle(s.debut.channelId)}</>
+                      <>
+                        {" · zuerst "}{fmtMonth(s.debut.month)} bei{" "}
+                        <Link href={`/kiosk/c/${s.debut.channelId}`} className="k-trend-vid">{channelTitle(s.debut.channelId)}</Link>
+                      </>
                     )}
                     {" · am häufigsten bei "}
                     {top.map(([cid, n], j) => (
                       <span key={cid}>
                         {j > 0 && ", "}
-                        {channelTitle(cid)} ({fmtNum(n)})
+                        <Link href={`/kiosk/c/${cid}`} className="k-trend-vid">{channelTitle(cid)}</Link> ({fmtNum(n)})
                       </span>
                     ))}
                     {topVideo && topVideo.title && (
