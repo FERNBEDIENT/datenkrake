@@ -253,6 +253,10 @@
     var layer = K.h("div", { class: "deck-slide", dataset: { id: def.id } });
     var overlay = K.h("div", { class: "deck-overlay", dataset: { id: def.id } });
     if (fade) { layer.style.opacity = "0"; overlay.style.opacity = "0"; }
+    // Once the talk runs the sidebar is hidden (like HA's „Seitenleiste immer ausblenden“) and
+    // its width goes to the cards; only slides with `sidebar: true` (the title slides) keep it.
+    // Set before render so charts measure the final width.
+    dom.app.root.classList.toggle("sidebar-hidden", !def.sidebar);
     dom.app.viewport.appendChild(layer);
     dom.app.root.appendChild(overlay);
     var ctx = makeCtx(def, layer, overlay, step);

@@ -136,7 +136,9 @@
       tabs.appendChild(h("div", { class: "ha-tab", role: "tab", dataset: { id: t.id } },
         t.icon ? icon(t.icon) : null, t.label || null));
     });
+    // With the sidebar hidden HA puts the menu button into the toolbar (ha-menu-button).
     var el = h("header", { class: "ha-topbar" },
+      h("span", { class: "ha-icon-button menu-button" }, icon("menu")),
       opts.title ? h("div", { class: "main-title" }, opts.title) : tabs,
       h("div", { class: "actions" }, (opts.actions || []).map(function (a) {
         return h("span", { class: "ha-icon-button" }, icon(a));
@@ -459,6 +461,15 @@
     return el;
   }
 
+  // ---------- toast (ha-toast: snackbar at the bottom with an optional action) ----------
+  // Kit.toast({ text: "…", action: "Wechseln" }) → element; add .open to show it (calm fade)
+  function toast(opts) {
+    opts = opts || {};
+    return h("div", { class: "ha-toast", role: "status" },
+      h("span", { class: "text" }, opts.text || ""),
+      opts.action ? h("span", { class: "action" }, opts.action) : null);
+  }
+
   // ---------- dialogs ----------
   // Kit.dialog({ title, subtitle, content, action: "chart-box-outline", wide, top }) → layer (append to ctx.overlay)
   function dialog(opts) {
@@ -578,7 +589,7 @@
 
   root.Kit = {
     h: h, icon: icon, color: color, initials: initials, userBadge: userBadge,
-    sidebar: sidebar, topBar: topBar, view: view, stack: stack,
+    sidebar: sidebar, topBar: topBar, toast: toast, view: view, stack: stack,
     card: card, tile: tile, controlBar: controlBar, toggle: toggle,
     entityRow: entityRow, entitiesCard: entitiesCard, sensorCard: sensorCard, graphCard: graphCard,
     markdownCard: markdownCard, heading: heading, badge: badge, button: button,

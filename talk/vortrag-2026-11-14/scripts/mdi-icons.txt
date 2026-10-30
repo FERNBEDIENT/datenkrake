@@ -193,3 +193,12 @@ trending-neutral
 # Phone mode (js/mobile.js)
 chevron-left
 format-list-bulleted
+
+# Fake title (regentage)
+weather-pouring
+weather-rainy
+fireplace
+tea
+lamp
+umbrella
+cards-outline

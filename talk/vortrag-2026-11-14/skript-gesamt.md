@@ -1,24 +1,44 @@
 # Skript gesamt
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus & Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 07:32 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus & Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 08:55 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
-## Start · Jan, Linus · 4,75 Min.
+## Start · Jan, Linus · 5,25 Min.
 
-### 1. Titel
+### 1. Jans Top 100
 
 *Jan · Titel · 0,5 Min.*
 
 _[Licht im Saal noch an, warten, bis es ruhig ist]_
 
-Guten Abend! Wow, ganz schön voll hier. Wir begrüßen euch ganz herzlich zu unserem Talk „YouTube Mining – Die deutschsprachige Smart-Home-YouTube-Landschaft im Detail“.
+_[ganz ernst anfangen]_
 
-Schön, dass ihr nach dem langen Tag auf dem Hof noch Energie für Statistik habt. Bei einigen Folien dürft ihr mitraten, und für ein paar von euch wird es heute persönlich.
+_[auf Klick: Hinweis „Falsches Dashboard geladen“, Linus meldet sich]_
+
+Guten Abend! Wow, ganz schön voll hier. Schön, dass ihr nach dem langen Tag auf dem Hof noch geblieben seid. Ich freue mich sehr auf meinen Vortrag heute Abend: Jans Top 100 Home-Assistant-Karten für Regentage. Wir haben ja Zeit, und Regentage gibt es im November genug.
+
+Wir fangen an mit Karte eins, der Wetterkarte. Die sagt euch auf einen Blick, dass ihr heute nicht mehr rausmüsst.
+
+[Klick] [Linus] Jan. Das ist das falsche Dashboard.
+
+[Jan] Oh. Ja, dann machen wir das nächstes Jahr. Heute gibt es etwas anderes.
+
+*Methode:* Keine Daten auf dieser Folie, das ist der Witz vor dem echten Titel.
+
+### 2. Titel
+
+*Jan · Titel · 0,5 Min.*
+
+_[direkt nach dem falschen Dashboard, ohne Pause]_
+
+Also, noch mal richtig: Wir begrüßen euch ganz herzlich zu unserem Talk „YouTube Mining – Die deutschsprachige Smart-Home-YouTube-Landschaft im Detail“.
+
+Bei einigen Folien dürft ihr mitraten, und für ein paar von euch wird es heute persönlich.
 
 *Methode:* Erster gespeicherter Messwert (video_stats und channel_stats) bis zum Stand des Snapshots; die Tage bis zum Vortrag rechnet die Folie selbst aus dem Startdatum. Erster Messwert am 25. Mai 2026, Stand der Daten 30. Okt. 2026.
 
-### 2. Wer?
+### 3. Wer?
 
 *Jan · Titel · 0,5 Min.*
 
@@ -28,7 +48,7 @@ Unser Status auf der Folie ist übrigens ehrlich: Linus ist zu Hause, ich bin im
 
 *Methode:* Keine Zahlen auf dieser Folie. Alle Zahlen im Vortrag: 39 Kiosk-Kanäle, Stand 30. Okt. 2026.
 
-### 3. Was?
+### 4. Was?
 
 *Jan · Schaufenster · 1 Min.*
 
@@ -40,7 +60,7 @@ Diese Daten haben wir uns angesehen, gegeneinander gehalten, Charts erstellt, ve
 
 *Methode:* 39 Kiosk-Kanäle. Abos: Summe der angezeigten Abozahlen am letzten Messtag (nicht bereinigt, dieselbe Person zählt mehrfach, von YouTube gerundet). Videos: alle Videos der Videolisten. Aufrufe: Summe der höchsten gemessenen Aufrufzahl je Video, eine Untergrenze: ältere Videos (kaltes Tier) wurden zuletzt im Juni oder Juli gemessen; views_share_measured_since_august = Anteil der Aufrufe von Videos, deren letzte Messung ab dem 01.08.2026 liegt. Kommentare: alle gesammelten Kommentare samt Antworten. Stunden: Summe der Videolängen (Shorts meist ohne Länge). n = 39 Kanäle, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 4. Warum?
+### 5. Warum?
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -56,7 +76,7 @@ Aber für diesen Talk muss reichen: Es ist das Zwischenergebnis fortwährender E
 
 *Methode:* Projektgeschichte aus den Zeitstempeln der Tabellen: erster Messwert je Tabelle (Berliner Datum) und die Tage, an denen Kanäle zum ersten Mal gemessen wurden (nur die 39 Kiosk-Kanäle). Stand 30. Okt. 2026.
 
-### 5. Wie?
+### 6. Wie?
 
 *Linus · Zusammenhang · 1,25 Min.*
 
@@ -76,7 +96,7 @@ Dahinter stecken Node, TypeScript und PostgreSQL, vorne die Kioske am Stand. Und
 
 *Methode:* Messwerte = Zeilen in video_stats und channel_stats der 39 Kanäle seit dem ersten Messwert. Tempo zweimal, je als Sekunden pro Messwert und Messwerte pro Minute: im Schnitt seit dem Start (seconds_per_measurement, per_minute_since_start) und in den sieben Tagen vor dem Snapshot (…_last_week). Transkripte = Videos mit ausgewerteten Untertiteln (analysis_video), Wörter = Wortzahl dieser Auswertung. Videos, die nach dem Start der Erfassung erschienen sind: erste Messung höchstens zehn Minuten nach der Veröffentlichung (from_first_ten_minutes, früher from_first_minutes) bzw. höchstens eine Minute danach (from_first_minute), davon schon vor der Veröffentlichung abgefragt (geplante Premieren und Streams). n = 3.996.955 Messwerte, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Von den 121 Videos aus der ersten Minute hatten wir 114 schon vor der Veröffentlichung abgefragt.
 
-### 6. Abfragen
+### 7. Abfragen
 
 *Linus · Schaufenster · 0,75 Min. · nur wenn haus:automation da*
 
@@ -92,7 +112,7 @@ Wir fragen also sehr oft nach, um sehr selten etwas Neues zu erfahren. Bei 528 V
 
 ## Ein Blick in den Raum · Jan · 2 Min.
 
-### 7. Raum
+### 8. Raum
 
 *Jan · Zusammenhang · 1,5 Min.*
 
@@ -116,7 +136,7 @@ Die Liste haben wir bis kurz vor dem Vortrag gepflegt. Falls wir jemanden übers
 
 *Methode:* Anteile im Raum rechnet der Browser aus den Werten je Kanal: Aufrufe = Summe der höchsten gemessenen Aufrufzahl je Video, Kommentare = alle gesammelten Kommentare samt Antworten, beides über die 39 Kiosk-Kanäle; FERNBEDIENT zählt nie als anwesend. n = 39 Kanäle, Stand 30. Okt. 2026. Der Anteil am Publikum (Kommentierende) braucht ein Aggregat aus den privaten Kommentaren und fehlt noch; sobald er da ist, erscheint er als dritte Karte.
 
-### 8. Festland
+### 9. Festland
 
 *Jan · Schaufenster · 0,5 Min.*
 
@@ -136,7 +156,7 @@ Und ihr hängt alle zusammen: Jede Linie heißt, mindestens eine Person hat bei 
 
 ## 01 Videos & Shorts · Linus · 6,25 Min.
 
-### 9. Kapitel: Videos & Shorts
+### 10. Kapitel: Videos & Shorts
 
 *Linus · Kapitel · 0,25 Min.*
 
@@ -144,7 +164,7 @@ Kommen wir zur ersten, nicht ganz unlogischen Kategorie: Videos und Shorts. Davo
 
 *Methode:* Alle Videos der Videolisten der 39 Kanäle, n = 13.896, davon 4.237 Shorts, Stand 30. Okt. 2026.
 
-### 10. Erste Videos
+### 11. Erste Videos
 
 *Linus · Schaufenster · 1,25 Min.*
 
@@ -170,7 +190,7 @@ Unter allen 39 Kiosk-Kanälen ist übrigens CTech&Media am längsten durchgehend
 
 *Methode:* Ältestes noch öffentliches Video je Kanal in der Videoliste (Veröffentlichung in Berliner Zeit); „durchgehend dabei seit“ = erstes Video nach der letzten Pause von mehr als einem Jahr. n = 39 Kanäle, Stand 30. Okt. 2026.
 
-### 11. Shorts
+### 12. Shorts
 
 *Linus · Zusammenhang · 1 Min.*
 
@@ -190,7 +210,7 @@ Die paar Shorts vor der Linie sind ältere Kurzclips, die YouTube nachträglich 
 
 *Methode:* Shorts-Kennung je Video (is_short) aus den Videolisten der 39 Kanäle, Jahr der Veröffentlichung in Berliner Zeit; nur Videos, die heute noch öffentlich sind, frühe Jahre sind dadurch unterschätzt; das laufende Jahr bis zum Snapshot. Shorts vor dem Start in Deutschland sind ältere Kurzclips, die YouTube nachträglich als Shorts führt. Startdatum 14.07.2021: Ankündigung im offiziellen YouTube-Blog zum Start von YouTube Shorts in Deutschland (blog.youtube, deutsche Ausgabe), übernommen aus Jans v2; offline nicht nachgeprüft. n = 13.896 Videos, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026. Von den 45 Shorts vor dem Start stammen 30 von SmarthomeAssistent.
 
-### 12. IFA
+### 13. IFA
 
 *Linus · Schaufenster · 0,5 Min. · nur wenn Jan Pörtner da*
 
@@ -200,7 +220,7 @@ Zum Vergleich: Wir haben für unseren eigenen Kanal einen ganzen Sommer gebrauch
 
 *Methode:* Uploads (lange Videos und Shorts) je Kalendertag in Berliner Zeit; Jan Pörtner im September 2026 und der Tag mit den meisten Uploads eines Kanals überhaupt (39 Kanäle). 2026-09-01 – 2026-09-30, Stand 30. Okt. 2026.
 
-### 13. Länger
+### 14. Länger
 
 *Linus · Zusammenhang · 0,75 Min.*
 
@@ -220,7 +240,7 @@ Bei 9 von 9 sind die Videos heute länger, im Median 1,6-mal so lang. Lange Live
 
 *Methode:* Median der Länge (duration_s) langer Videos je Veröffentlichungsjahr, 39 Kanäle; Premieren mitgezählt (YouTube markiert sie wie Livestreams), Livestreams über einer Stunde nicht; Jahre mit mindestens 40 Videos, das laufende Jahr bis zum Snapshot. Je Kanal Median ab 20 Videos. Vergleichsjahr nach Regel (base): das erste Jahr mit mindestens 10 Kanälen und 200 langen Videos; dazu derselbe Vergleich nur innerhalb derselben Kanäle (same_channel: Median der Faktoren je Kanal, Kanäle mit je mindestens 10 langen Videos in beiden Jahren). factor_vs_2014 vergleicht mit 2014 (72 Videos von 2 Kanälen) und zeigt vor allem, dass neue Kanäle dazukamen. Vergleich: Kanäle mit mindestens 10 langen Videos 2019 und 2026. Über alle Kanäle: 11,8 Minuten 2019, 15,6 heute. n = 9.481 Videos, 2013-01-01 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 14. Acht Minuten
+### 15. Acht Minuten
 
 *Linus · Zusammenhang · 1 Min.*
 
@@ -238,7 +258,7 @@ Bei den älteren Videos, als die Grenze noch woanders lag, gibt es den Sprung ni
 
 *Methode:* Lange Videos (ohne Shorts, Premieren und Livestreams mitgezählt) je 10-Sekunden-Klasse zwischen 6:00 und 10:00 Minuten, ab 2022 gegen bis 2019; Verhältnis = Videos mit 8:00 bis 8:29 zu Videos mit 7:30 bis 7:59, ab 2022. Ab acht Minuten erlaubt YouTube Werbung mitten im Video. n = 1.130 Videos, 2022-01-01 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 15. Abos
+### 16. Abos
 
 *Linus · Zusammenhang · 0,75 Min.*
 
@@ -260,7 +280,7 @@ Bei den älteren Videos, als die Grenze noch woanders lag, gibt es den Sprung ni
 
 *Methode:* Abo-Zuwachs je Kanal = höchster angezeigter Wert am letzten Messtag minus höchster Wert am 20.06.2026, dem ersten Tag, an dem alle Kanäle außer FERNBEDIENT schon gemessen wurden (Tagesmaxima, damit Fehlmessungen der ersten Abfrage nicht zählen; FERNBEDIENT ab seinem ersten Messtag). YouTube rundet große Abozahlen auf drei Stellen, kleine Zuwächse großer Kanäle sind deshalb ungenau. Anteil = Zuwachs des Kanals / Netto-Zuwachs aller 39 Kanäle; relativ = Zuwachs / Startwert (wegen der Rundung bei großen Kanälen etwa ±0,5 Prozentpunkte). n = 39 Kanäle, 2026-06-20 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 16. Serverschrank
+### 17. Serverschrank
 
 *Linus · Zusammenhang · 0,75 Min. · nur wenn Richard Polzer da*
 
@@ -276,7 +296,7 @@ Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu 
 
 ## 02 Wie die Szene spricht · Jan · 7 Min.
 
-### 17. Kapitel 02: Wie die Szene spricht
+### 18. Kapitel 02: Wie die Szene spricht
 
 *Jan · Kapitel · 0,25 Min.*
 
@@ -284,7 +304,7 @@ Kapitel zwei: Wir haben zugehört. In euren Transkripten stecken 17 Mio. Wörte
 
 *Methode:* Transkripte = Videos der 39 Kanäle mit ausgewerteten Untertiteln (analysis_video, meist automatische Untertitel); Wörter = Wortzahl dieser Auswertung; „Krieg und Frieden“ mit der oft zitierten Wortzahl von 587.287 Wörtern (englische Übersetzung, die deutsche ist ähnlich lang). n = 8.097 Transkripte, Stand 30. Okt. 2026.
 
-### 18. „einfach“
+### 19. „einfach“
 
 *Jan · Zusammenhang · 0,75 Min.*
 
@@ -300,7 +320,7 @@ Dahinter liegt „natürlich“ mit 5.970 Videos, ganz knapp vor „mir“ mit 5
 
 *Methode:* Wie im Kiosk („Marken-Wortschatz“ der Kanalseiten, analysis_channel.brandTokens): je Kanal die 40 Wörter, die in den meisten Videos fallen (ohne Füll- und Stoppwörter); Videos mit dem Wort über die 39 Kanäle summiert, geteilt durch alle Videos mit Transkript (Shorts und Livestreams eingeschlossen). Gegenprobe direkt aus den Transkripten in direct_share; rows_direct zählt die Wörter der Kiosk-Listen direkt in allen Transkripten (Platz 2 und 3 von dort). n = 8.097 Videos mit Transkript, Stand 30. Okt. 2026.
 
-### 19. Tempo
+### 20. Tempo
 
 *Jan · Zusammenhang · 1,25 Min.*
 
@@ -322,7 +342,7 @@ Nächste Frage: Wie schnell wird geredet? Wer von euch redet am schnellsten, und
 
 *Methode:* Wie im Kiosk („Sprech-Signatur“): je Video Wörter (Buchstabenfolgen, Bindestrich-Wörter zählen einfach) geteilt durch die gesprochene Spanne vom Beginn des ersten bis zum Ende des letzten Untertitels; Videos mit mindestens 50 Wörtern, 30 Sekunden und 40 bis 400 Wörtern pro Minute; je Kanal der Mittelwert über alle Videos mit Transkript (Shorts und Livestreams eingeschlossen). Meist automatische Untertitel. n = 7.644 Videos, Stand 30. Okt. 2026. Der ruhigste Kanal der Szene ist Aber Einfach mit 108 Wörtern pro Minute.
 
-### 20. Füllwörter
+### 21. Füllwörter
 
 *Jan · Schaufenster · 1 Min.*
 
@@ -350,7 +370,7 @@ Liebevoll gemeint: Füllwörter sind das, was frei gesprochene Videos von vorgel
 
 *Methode:* Zwölf Füllwörter (ja, so, mal, also, eben, halt, ähm, äh, quasi, wirklich, eigentlich, irgendwie) in allen Transkripten der 39 Kanäle (meist automatische Untertitel): Rate je 1.000 Wörter des Kanals geteilt durch die Rate aller 39 Kanäle; je Kanal das Wort mit dem höchsten Verhältnis bei mindestens 50 Nennungen. Weil YouTubes Untertitel für Uploads ab 2025 „äh“ und „ähm“ viel öfter ausschreiben, gibt es dieselbe Rechnung getrennt für Uploads bis 2024 und ab 2025 (by_regime); robust = das Wort im Zeitraum, in dem der Kanal mehr Wörter hat, holds_both = es ist auch im anderen Zeitraum vorn. Dazu „letztendlich“ und „letztlich“: Anteil des Kanals, der sie am häufigsten sagt. n = 17 Mio. Wörter, Stand 30. Okt. 2026. Rekord der Szene unter gleichen Untertiteln: Tech:Things mit „äh“, 6,6-mal so oft wie der Schnitt.
 
-### 21. Längste Wörter
+### 22. Längste Wörter
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -380,7 +400,7 @@ Jetzt kommen die längsten Wörter, die ihr je gesagt habt, so wie YouTubes auto
 
 *Methode:* Aus der Transkript-Auswertung je Video die zwölf längsten Wörter (analysis_video.longestWords, ab 12 Zeichen); je Kanal das längste ohne Bindestrich und ohne Ziffern, Schreibweise wie im automatischen Transkript (Hörfehler inklusive). Bei gleicher Länge alphabetisch. n = 7.934 Videos, Stand 30. Okt. 2026.
 
-### 22. Wörter mit Besitzer
+### 23. Wörter mit Besitzer
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -410,7 +430,7 @@ YouTube schreibt es übrigens meistens „Jammel“, 807-mal von 1.246.
 
 *Methode:* Gesprochene Wörter aller Transkripte der 39 Kanäle (meist automatische Untertitel), je Kanal gezählt: „offenbar“, „Däumchen“ (dazu „Daumen“) und „YAML“ in allen Schreibweisen der automatischen Untertitel (yaml, yml, jammel, yammel, jamel, yamel, yumel, yummel, yamle, jaml; meist „Jammel“), je 100.000 Wörter des Kanals. Der Browser wählt den Besitzer unter den Anwesenden. Dazu weitere Wörter, die zur Hälfte oder mehr einem Kanal gehören. n = 17 Mio. Wörter, Stand 30. Okt. 2026.
 
-### 23. KI
+### 24. KI
 
 *Jan · Zusammenhang · 0,75 Min.*
 
@@ -422,7 +442,7 @@ Ein Wort hat in den letzten Jahren eine steile Karriere gemacht. 2021 fiel „KI
 
 *Methode:* Gesprochenes „KI“ (frei stehend oder als Wortteil mit Bindestrich wie „KI-Assistent“) oder „künstliche Intelligenz“ in den Transkripten der 39 Kanäle (meist automatische Untertitel), je Veröffentlichungsjahr: Wörter je Nennung und Nennungen je 100.000 Wörter. Nicht gezählt: „ki.ka“ und andere „ki.“ mit Buchstaben dahinter (KiKa, Kurz-Links) und die Stellen, an denen die Untertitel das englische „key“ als „ki“ schreiben (nach create, cloud, api, secret, public, private, access, network, security, transport, product, pairing, master, admin, Lizenz, Unterstrich und vor keypad, moon, value, id). Kanalvergleich 2024 gegen das laufende Jahr für Kanäle mit mindestens 20.000 Wörtern in beiden Jahren. ChatGPT erschien am 30.11.2022. n = 17 Mio. Wörter, Stand 30. Okt. 2026. simon42s Video vom 26. Dezember 2022: „ChatGPT für Home Assistant nutzen - Ist mein Kanal bald überflüssig? 🙊“.
 
-### 24. Wörter-Karte
+### 25. Wörter-Karte
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -438,7 +458,7 @@ Man kann sich darauf stundenlang verlaufen. Unten im orangen Rahmen liegt der Au
 
 *Methode:* Fertiges Bild aus dem Wortnetz der Datenkrake vom 12. September 2026: Wörter aus Titeln, Untertiteln und Kommentaren aller damals beobachteten Kanäle, auch der im Kiosk ausgeblendeten. Lage = gemeinsames Vorkommen, Größe = Häufigkeit, Farbe = Gruppe. Deshalb nennen wir zur Karte keine Zahlen.
 
-### 25. Ciao
+### 26. Ciao
 
 *Jan · Zusammenhang · 0,75 Min.*
 
@@ -456,7 +476,7 @@ Nur: Gehört wird das Ciao kaum. YouTube zeigt unter dem Player, welche Stellen 
 
 ## 03 Kommentare · Linus · 5 Min.
 
-### 26. Kapitel: Kommentare
+### 27. Kapitel: Kommentare
 
 *Linus · Kapitel · 0,25 Min.*
 
@@ -464,7 +484,7 @@ Kapitel drei: die Kommentarspalten, also der Ort, an dem eure Videos weitergehen
 
 *Methode:* Kommentar-Auswertung je Kanal (analysis_comments_channel) über die 39 Kanäle summiert: alle gesammelten Kommentare samt Antworten (bis zu 500 Kommentare der obersten Ebene je Video und ihre Antworten); Antworten = alle gesammelten Antworten, davon vom Creator selbst = Antworten des Kanal-Accounts unter eigenen Videos. Je Kanal in rows, damit der Browser die Anwesenden summieren kann. n = 39 Kanäle, Stand 30. Okt. 2026.
 
-### 27. Stimmung
+### 28. Stimmung
 
 *Linus · Zusammenhang · 1 Min.*
 
@@ -478,7 +498,7 @@ Und mein Lieblingswert steht gar nicht auf der Folie: Nur etwa jeder 354. Kommen
 
 *Methode:* Absichten laut Kommentar-Auswertung der Kanäle (analysis_comments_channel.intentsTotal, Schlagwortsuche: gezählt werden Treffer, ein Kommentar kann mehrere haben), über die 39 Kanäle summiert; Antworten der Creator zählen mit. Korrektur = Formulierungen wie „stimmt nicht“, „kleiner Fehler“, „kleine Korrektur“. n = 614.027 Kommentare, Stand 30. Okt. 2026.
 
-### 28. Herzen
+### 29. Herzen
 
 *Linus · Zusammenhang · 1 Min.*
 
@@ -504,7 +524,7 @@ Gezählt haben wir nur Kommentare von anderen, eure eigenen Antworten nicht. Ins
 
 *Methode:* Herz-Quote = Kommentare mit Herz vom Creator geteilt durch die gesammelten Kommentare des Kanals. heart_share_others (neu, die bessere Zahl) teilt nur durch die Kommentare anderer, also ohne die Antworten des Kanal-Accounts selbst (analysis_comments_channel: totalComments − creatorReplies); heart_share (alt) teilt durch alle Kommentare samt eigenen Antworten. Ob ein Creator auch eigene Antworten herzt, steht nicht in den offenen Daten. Kanäle ab 200 Kommentaren. Bei sehr großen Kommentarspalten ist eine hohe Quote kaum zu schaffen. n = 37 Kanäle, Stand 30. Okt. 2026. Antworten: Antworten des Kanal-Accounts unter eigenen Videos (analysis_comments_channel.creatorReplies), Kanäle ab 200 Kommentaren. replies_per_100 (alt) = je 100 gesammelte Kommentare der obersten Ebene (totalComments − fetchedReplies), über 100 heißt: mehr Antworten als neue Kommentare. replies_per_100_others (neu) = je 100 Kommentare anderer, also alle gesammelten Kommentare samt Antworten anderer, ohne die eigenen Antworten (totalComments − creatorReplies); share_of_others ist dieselbe Zahl als Anteil.
 
-### 29. Emoji
+### 30. Emoji
 
 *Linus · Schaufenster · 1 Min.*
 
@@ -572,7 +592,7 @@ Damit sind wir durch die Kommentarspalten. Jan erzählt euch jetzt, wann die Sze
 
 ## 04 Rhythmus · Jan · 4 Min.
 
-### 30. Kapitel: Rhythmus
+### 31. Kapitel: Rhythmus
 
 *Jan · Kapitel · 0,25 Min.*
 
@@ -580,7 +600,7 @@ Kapitel vier: Rhythmus. Jedes der 13.900 Videos hat einen Zeitstempel auf die Se
 
 *Methode:* Veröffentlichungszeitpunkt (published_at) aller Videos der 39 Kanäle in Berliner Zeit, n = 13.896, Stand 30. Okt. 2026.
 
-### 31. Sonntag
+### 32. Sonntag
 
 *Jan · Zusammenhang · 0,5 Min.*
 
@@ -594,7 +614,7 @@ Der vollste Termin seit letztem Jahr ist übrigens Samstag um 9 Uhr, da drängel
 
 *Methode:* Lange Videos (ohne Shorts) der 39 Kanäle nach Wochentag der Veröffentlichung in Berliner Zeit, alle Jahre. Je Kanal der häufigste Wochentag seit 01.01.2025 (ab 15 langen Videos, bei Gleichstand der frühere Wochentag). Vollster Termin = Wochentag und volle Stunde seit 01.01.2025 mit den meisten langen Videos. n = 9.659 lange Videos, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 32. Uhrzeit
+### 33. Uhrzeit
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -618,7 +638,7 @@ Und um welche Uhrzeit? Jeder Punkt ist die mittlere Upload-Uhrzeit eines Kanals 
 
 *Methode:* Alle Uploads (lange Videos und Shorts) des laufenden Jahres in Berliner Zeit, je Kanal ab 10 Uploads im Jahr (Kanäle darunter fehlen): zirkulärer Mittelwert der Uhrzeit (23:50 und 00:10 mitteln zu Mitternacht), Anteil zur vollen Stunde (on_hour_share: Minute null, beliebige Sekunde, ein Hinweis auf geplante Veröffentlichung; on_hour_exact_share: genau :00:00) und Anteil am Wochenende. Upload-Tag: wie im Kiosk der Rang jedes langen Videos nach Aufrufen innerhalb von Kanal und Jahr (Perzentil, ohne Livestreams), gemittelt je Wochentag; Spanne zwischen bestem und schlechtestem Wochentag. Die Aufrufzahlen älterer Videos sind zuletzt im Sommer gemessen, der Rang bleibt innerhalb eines Jahres trotzdem vergleichbar. n = 2.927 Uploads, 2026-01-01 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 33. Update-Rennen
+### 34. Update-Rennen
 
 *Jan · Zusammenhang · 1 Min.*
 
@@ -640,7 +660,7 @@ Selbst gegen alle 39 Kanäle gewinnt Smartzeug übrigens noch 31-mal. Gezählt h
 
 *Methode:* Release-Video = Titel mit einer Home-Assistant-Versionsnummer 20JJ.M (2018 bis 2026) und „Home Assistant“, „HA“ oder „#homeassistant“, Shorts eingeschlossen, 39 Kanäle. Je Version und Kanal das erste solche Video mit Zeitpunkt (UTC); der Browser kürt den Ersten unter den Anwesenden. Gezählt werden nur Versionen, bei denen mindestens zwei der verglichenen Kanäle ein Video haben. Videos mehr als zehn Tage vor dem Ersten des Release-Monats zählen nicht (sie meinen eine ältere Version). Ein Release-Video ohne Versionsnummer im Titel ist unsichtbar. n = 281 Release-Videos zu 55 Versionen, 2021-12-10 – 2026-10-29, Stand 30. Okt. 2026. Zählt man erst ab dem offiziellen Release-Tag, gewinnt smartrev öfter als Smartzeug.
 
-### 34. Wochenserie
+### 35. Wochenserie
 
 *Jan · Schaufenster · 0,5 Min.*
 
@@ -656,7 +676,7 @@ _[nur wenn Spiel und Zeug da: zu Andreas schauen]_
 
 *Methode:* Wochen am Stück mit mindestens einem Upload (Shorts zählen mit, Wochen ab Montag in Berliner Zeit, nur heute öffentliche Videos), je Kanal die längste Serie (bei zwei gleich langen die jüngere) und die laufende (bis zur Woche des Snapshots); dazu nur lange Videos. Spiel und Zeug: Samstage ab 04.01.2025 bis zum letzten Samstag vor dem Snapshot mit einem langen Video, davon zwischen 9:00 und 9:04 Uhr. n = 39 Kanäle, Stand 30. Okt. 2026.
 
-### 35. Gleichzeitig
+### 36. Gleichzeitig
 
 *Jan · Schaufenster · 0,5 Min.*
 
@@ -666,7 +686,7 @@ Einige von euch waren dabei und haben die Uhrzeit fast auf die Sekunde gehalten.
 
 *Methode:* Lange Videos der 39 Kanäle, die am 09.09.2024 zwischen 17:00:00 und 17:01:59 Uhr Berliner Zeit erschienen sind, auf die Sekunde (published_at). n = 10 Kanäle, 2024-09-09 – 2024-09-09, Stand 30. Okt. 2026.
 
-### 36. Weihnachten
+### 37. Weihnachten
 
 *Jan · Schaufenster · 0,5 Min.*
 
@@ -684,7 +704,7 @@ Für diese Saison zählt die Datenkrake bisher 0 Weihnachtstitel, ihr habt also 
 
 ## 05 Thumbnails & Titel · Linus · 5 Min.
 
-### 37. Kapitel Thumbnails & Titel
+### 38. Kapitel Thumbnails & Titel
 
 *Linus · Kapitel · 0,25 Min.*
 
@@ -692,7 +712,7 @@ Letztes Kapitel: das Schaufenster, also Thumbnails und Titel. Und das Schaufenst
 
 *Methode:* Alle Titel und Thumbnails, die die Datenkrake je Video gesehen hat (video_titles, thumbnails, A/B-Varianten eingeschlossen), seit Beginn der Erfassung, 39 Kanäle. Titel werden vor dem Zählen vereinheitlicht (Unicode NFC, sonst zählt ein „ü“ aus zwei Zeichen als eigener Titel). Nicht gezählt werden YouTubes automatische Übersetzungen: ein Titel, der genau einmal gesehen wurde, kein deutsches Merkmal hat (Umlaut, ß oder eines von gut 50 häufigen deutschen Wörtern) und zu einem Video gehört, das einen Titel mit deutschem Merkmal hat. observation_n = in wie vielen unserer Abfragen der Titel auftauchte (keine Aufrufe). Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 13.896 Videos, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 38. Farbe der Szene
+### 39. Farbe der Szene
 
 *Linus · Schaufenster · 1,25 Min.*
 
@@ -712,7 +732,7 @@ Die häufigste einzelne Farbe ist übrigens Braun mit 15 %, und 41 % der auf
 
 *Methode:* Thumbnail-Karte aus analysis_network (scope thumbnails): Lage x/y aus dem gespeicherten Layout (PCA der Bildmerkmale, 2000 × 2000), Farbe = auffälligste Farbe des Thumbnails (meta.color, die Farbfläche mit dem größten Produkt aus Anteil und Sättigung); nur Thumbnails der 39 Kanäle, Shorts eingeschlossen. Feine Farbnamen (bucket_fine): Helligkeit unter 25 % = dunkel, Sättigung unter 25 % = grau; sonst nach Farbton: rot 345° bis 15° (nur kräftig: Sättigung ab 50 %, Helligkeit ab 40 %, sonst braun), orange 15° bis 45° (nur kräftig: Sättigung und Helligkeit ab 60 %, sonst braun, das fängt Haut- und Holztöne), gelb bis 70°, grün bis 170°, türkis bis 200°, blau bis 260°, violett bis 300°, pink bis 345°. Warm (warm_*, die frühere „rot“-Zahl) = Farbton 330° bis 30° mit Sättigung ab 25 %, also Rot, Orange, Braun und Haut zusammen. „Häufigste Farbe“ eines Kanals = der häufigste Farbname ohne grau und dunkel, Kanäle ab 30 Thumbnails; bei Gleichstand zweier Farben zählt der Kanal für keine (top_tie, top_fine_tie). Für die Karte sind die Farben auf 4 Bit je Kanal gerundet; points = [x, y, Index in palette, Index in channel_keys, warm 0/1], warm aus der echten Farbe nach derselben Regel wie warm_share. n = 12.582 Thumbnails, Stand 30. Okt. 2026.
 
-### 39. Gesichter
+### 40. Gesichter
 
 *Linus · Zusammenhang · 0,5 Min.*
 
@@ -736,7 +756,7 @@ Die häufigste einzelne Farbe ist übrigens Braun mit 15 %, und 41 % der auf
 
 *Methode:* Gesichtserkennung auf dem aktuellen Thumbnail (thumbnail_features.data.faces > 0), lange Videos der 39 Kanäle, Kanäle ab 30 Thumbnails; Szene gesamt über alle Thumbnails einschließlich Shorts. n = 12.582 Thumbnails, Stand 30. Okt. 2026.
 
-### 40. Zehn Titel
+### 41. Zehn Titel
 
 *Linus · Schaufenster · 1,25 Min. · nur wenn simon42 da*
 
@@ -756,7 +776,7 @@ In der ganzen Szene hatten 395 Videos mehr als einen Titel und 3.100 mehr als ei
 
 *Methode:* Alle Titel und Thumbnails, die die Datenkrake je Video gesehen hat (video_titles, thumbnails, A/B-Varianten eingeschlossen), seit Beginn der Erfassung, 39 Kanäle. Titel werden vor dem Zählen vereinheitlicht (Unicode NFC, sonst zählt ein „ü“ aus zwei Zeichen als eigener Titel). Nicht gezählt werden YouTubes automatische Übersetzungen: ein Titel, der genau einmal gesehen wurde, kein deutsches Merkmal hat (Umlaut, ß oder eines von gut 50 häufigen deutschen Wörtern) und zu einem Video gehört, das einen Titel mit deutschem Merkmal hat. observation_n = in wie vielen unserer Abfragen der Titel auftauchte (keine Aufrufe). Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 13.896 Videos, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Das Rekordvideo stand am 29. Oktober 2026 bei 125.000 Aufrufen.
 
-### 41. Kein Rezept
+### 42. Kein Rezept
 
 *Linus · Zusammenhang · 0,75 Min.*
 
@@ -768,7 +788,7 @@ Und noch einmal, weil es wichtig ist: Welcher Titel bleibt, entscheidet nicht Yo
 
 *Methode:* Entschiedene Titel-A/B-Tests der 39 Kanäle: Videos mit mindestens zwei verschiedenen Titeln in den gezeigten Titel-Thumbnail-Paaren (video_variants), veröffentlicht mindestens 16 Tage vor dem Snapshot (YouTube testet höchstens 14 Tage), deren heutiger Titel einer der getesteten ist. Jedes Paar aus heutigem und unterlegenem Titel, bei dem nur einer das Merkmal hat, zählt einmal. Gewählt hat das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 472, 2026-01-15 – 2026-10-13, Stand 30. Okt. 2026. Für Nachfragen: Bei einer Zahl im Titel steht es 44 zu 50, beim Ausrufezeichen 62 zu 44; das Ausrufezeichen liegt vorn, für ein sicheres Rezept sind das aber zu wenige Duelle.
 
-### 42. Titelwörter mit Besitzer
+### 43. Titelwörter mit Besitzer
 
 *Linus · Schaufenster · 1 Min.*
 
@@ -806,7 +826,7 @@ Damit sind wir durch mit den Daten der anderen. Jetzt kommen unsere eigenen.
 
 ## Selbstexperiment FERNBEDIENT · Linus & Jan · 3 Min.
 
-### 43. Selbstexperiment
+### 44. Selbstexperiment
 
 *Linus & Jan · Schaufenster · 1,5 Min.*
 
@@ -828,7 +848,7 @@ _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist
 
 *Methode:* Unser eigener Kanal FERNBEDIENT: Videoliste, Aufrufe = höchste gemessene Zahl je Video mit dem Tag dieser Messung (views_measured; die langen Videos werden seltener abgefragt, die Summe ist eine Untergrenze), summiert; A/B-Tests des ersten langen Videos = gesehene Titel (video_titles) und Thumbnails (thumbnails); Abos wie bei allen Kanälen (Tagesmaximum). „Weg“ (gone) = ein Video, das die Datenkrake seit mehr als 30 Tagen vor dem Snapshot nirgends mehr gesehen hat (keine Messung, kein Titel, kein Thumbnail), vermutlich gelöscht oder privat. Die Tage seit dem letzten Upload rechnet die Folie aus dem Datum. Willkommens-Kommentare von Creator-Accounts der 39 Kanäle kommen aus der privaten Kommentartabelle (Prod-Aggregat). n = 12 Videos, Aufrufe gemessen 24. September 2026 bis 30. Oktober 2026, Stand 30. Okt. 2026.
 
-### 44. Wachstums-Champion
+### 45. Wachstums-Champion
 
 *Linus & Jan · Zusammenhang · 1,5 Min.*
 
@@ -854,7 +874,7 @@ _[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempe
 
 ## Danke + Fragen · Jan, Linus, Linus & Jan · 2 Min.
 
-### 45. Hof
+### 46. Hof
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -882,7 +902,7 @@ Und weil wir auf einem Hof sind: Hühner kommen in 29 Videos vor. Das Wort Trakt
 
 *Methode:* „Gastspiel“ in einer Titelversion, einer Beschreibung oder im Transkript (automatische Untertitel) der 39 Kanäle, ein Video zählt einmal; ein Treffer von 2021 ohne Bezug zum Event („halte das Gastspiel an“) ist ausgenommen. Kommentare zählen nicht (die Begriffs-Trends im Kiosk zählen sie mit). „Traktor“ im Transkript mit Handbewertung jedes Treffers (echt, verhörter „Aktor“, „Extraktor“, unklar); neue, unbewertete Treffer stehen in traktor_unlabelled. Hühner = „Hühner…“ (auch Hühnerstall, Hühnerklappe) in Titel, Beschreibung oder Transkript. n = 26 Videos, Stand 30. Okt. 2026.
 
-### 46. Live: Aufrufe im Raum
+### 47. Live: Aufrufe im Raum
 
 *Linus · Zusammenhang · 0,5 Min.*
 
@@ -890,7 +910,7 @@ _[Die Zahl ist live; ohne Netz zeigt die Folie die Aufrufe eurer Videos der letz
 
 Und während wir hier geredet haben, ist da draußen einiges passiert. Die große Zahl zählt, wie viele Aufrufe eure Videos der letzten Tage seit Beginn dieses Vortrags bekommen haben, live aus der offenen Schnittstelle der Datenkrake. Rechts steht das je Kanal.
 
-[Ohne Netz:] Die Zahl hier ist der letzte Stand vor dem Vortrag, live nachschauen könnt ihr nachher am Stand.
+[Ohne Netz:] Die Zahl hier ist der letzte Stand vor dem Vortrag. Wer live nachschauen will: Die offenen Daten liegen unter open.datenkrake.gastspiel.rath.li.
 
 **[nur wenn Spiel und Zeug da]** Darunter steht das neueste Video von Andreas. Es ist Samstag, ihr wisst inzwischen, was das heißt.
 
@@ -902,7 +922,7 @@ Und damit kommen wir zum Schluss.
 
 *Methode:* Basis für den Live-Zähler: je Kanal die Videos der sieben Tage vor dem Snapshot mit ihrer letzten Aufrufzahl und deren Messzeit (genau das, was die offene API liefert); der Browser summiert die Anwesenden und zieht beim ersten Abruf nach Vortragsbeginn diese Werte ab. Dazu das neueste lange Video von Spiel und Zeug. Aufrufe seit dem 24.08.2026 zählen ab dem ersten Bild. n = 75 Videos, 2026-10-23T03:09:50 – 2026-10-30T03:09:50, Stand 30. Okt. 2026.
 
-### 47. Danke
+### 48. Danke
 
 *Linus & Jan · Titel · 0,75 Min.*
 
@@ -916,6 +936,6 @@ _[auf Klick: Assist-Dialog „Datenkrake“, dann Fragen]_
 
 **Sonst:** [Jan] Und ganz besonders an Spiel und Zeug fürs Gastgeben.
 
-[Linus] [Klick] Fragen gern jetzt, oder nachher am Stand, da könnt ihr selbst in den Daten stöbern.
+[Linus] [Klick] Fragen gern jetzt, oder nachher bei einem Getränk. Und wer selbst in den Daten stöbern will, findet die offenen Daten unter open.datenkrake.gastspiel.rath.li.
 
 *Methode:* Absichten laut Kommentar-Auswertung der Kanäle (analysis_comments_channel.intentsTotal, Schlagwortsuche: gezählt werden Treffer, ein Kommentar kann mehrere haben), über die 39 Kanäle summiert; Antworten der Creator zählen mit. Korrektur = Formulierungen wie „stimmt nicht“, „kleiner Fehler“, „kleine Korrektur“. n = 614.027 Kommentare, Stand 30. Okt. 2026. Die offenen Daten der Datenkrake (ohne Kommentare) liegen unter open.datenkrake.gastspiel.rath.li.

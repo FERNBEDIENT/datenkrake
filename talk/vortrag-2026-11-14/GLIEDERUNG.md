@@ -14,7 +14,7 @@ Rate-Folien ist der erste Zustand die Frage.
 
 | Teil | Wer | Minuten |
 |---|---|---|
-| Start: wer, was, warum, wie | Jan, dann Linus | 4,75 |
+| Start: falscher Titel, wer, was, warum, wie | Jan, dann Linus | 5,25 |
 | Ein Blick in den Raum | Jan | 2 |
 | 01 Videos & Shorts | Linus | 6,25 |
 | 02 Wie die Szene spricht | Jan | 7 |
@@ -34,60 +34,62 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 
 | # | ID | Teil | Wer | Min. | Typ | Reveals | Überschrift (Ende, Standard-Anwesenheit) | Bedingung |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `titel` | start | jan | 0,5 | T | 0 | YouTube Mining |  |
-| 2 | `wer` | start | jan | 0,5 | T | 0 | Wer? |  |
-| 3 | `was` | start | jan | 1 | S | 0 | 39 Kanäle, alles Öffentliche, seit Mai gespeichert |  |
-| 4 | `warum` | start | jan | 0,75 | S | 1 | Warum? Fortwährende, nicht aufhaltbare Eskalation |  |
-| 5 | `wie` | start | linus | 1,25 | Z | 0 | Seit Mai kam im Schnitt alle 3,4 Sekunden ein neuer Messwert dazu |  |
-| 6 | `abfragen` | start | linus | 0,75 | S | 0 | Wir haben die Abozahl von haus:automation 26.625-mal abgefragt, sie hat sich einmal geändert | requires haus_automation |
-| 7 | `raum` | raum | jan | 1,5 | Z | 2 | 15 von 39 Kanälen, aber sechs von zehn Aufrufen sitzen hier |  |
-| 8 | `festland` | raum | jan | 0,5 | S | 0 | 693 von 741 Kanalpaaren teilen sich Kommentierende: kein Archipel, sondern ein Festland |  |
-| 9 | `kapitel-videos` | videos | linus | 0,25 | K | 0 | Videos & Shorts |  |
-| 10 | `erste-videos` | videos | linus | 1,25 | S | 1 | Am Anfang war „EEE Pc Touchscreen Kalibrierung & Tests“ |  |
-| 11 | `shorts` | videos | linus | 1 | Z | 0 | 2026 wird zum ersten Mal mehr hochkant gefilmt |  |
-| 12 | `ifa` | videos | linus | 0,5 | S | 0 | Jan Pörtner hat an einem einzigen IFA-Tag 63 Shorts hochgeladen | requires jan_poertner |
-| 13 | `laenger` | videos | linus | 0,75 | Z | 0 | Wer 2019 schon dabei war, macht heute 1,6-mal so lange Videos |  |
-| 14 | `acht-minuten` | videos | linus | 1 | Z | 1 | Knapp über 8 Minuten gibt es fast doppelt so viele Videos wie knapp darunter |  |
-| 15 | `abos` | videos | linus | 0,75 | Z | 0 | Seit dem 20. Juni ging ein Drittel aller neuen Abos an simon42 |  |
-| 16 | `serverschrank` | videos | linus | 0,75 | Z | 0 | Richard Polzer gewann von Juni bis Oktober 7 Abos – dann kam der Serverschrank | requires richard_polzer |
-| 17 | `kapitel-sprache` | sprache | jan | 0,25 | K | 0 | Wie die Szene spricht |  |
-| 18 | `einfach` | sprache | jan | 0,75 | Z | 1 | In 77 % aller Videos fällt das Wort „einfach“ |  |
-| 19 | `tempo` | sprache | jan | 1,25 | Z | 1 | Jan Pörtner auf 0,75× ist immer noch schneller als smartrev |  |
-| 20 | `fuellwoerter` | sprache | jan | 1 | S | 0 | verdrahtet sagt „halt“ 4,7-mal so oft wie die Szene |  |
-| 21 | `laengste-woerter` | sprache | jan | 0,75 | S | 1 | Den Rekord hält Spiel und Zeug mit 40 Buchstaben |  |
-| 22 | `besitzer` | sprache | jan | 0,75 | S | 1 | Manche Wörter gehören einer einzigen Person |  |
-| 23 | `ki` | sprache | jan | 0,75 | Z | 0 | 2021 fiel „KI“ alle 122.000 Wörter, 2026 schon alle 2.700 |  |
-| 24 | `woerterkarte` | sprache | jan | 0,75 | S | 1 | Wörter, die oft zusammen fallen, liegen nah beieinander |  |
-| 25 | `ciao` | sprache | jan | 0,75 | Z | 0 | Jedes zweite Video endet mit Ciao oder Tschüss – gehört wird es kaum |  |
-| 26 | `kapitel-kommentare` | kommentare | linus | 0,25 | K | 0 | Kommentare |  |
-| 27 | `stimmung` | kommentare | linus | 1 | Z | 0 | In euren Kommentarspalten steht gut doppelt so oft Dank wie Enttäuschung |  |
-| 28 | `herzen` | kommentare | linus | 1 | Z | 1 | Smartzeug herzt neun von zehn Zuschauerkommentaren |  |
-| 29 | `emoji` | kommentare | linus | 1 | S | 1 | Bei simon42 schlägt 💙 den Daumen |  |
-| 30 | `besuch` | kommentare | linus | 1 | Z | 0 |  | übersprungen (skip) |
-| 31 | `top-kommentar` | kommentare | linus | 0,75 | S | 1 |  | übersprungen (skip) |
-| 32 | `kapitel-rhythmus` | rhythmus | jan | 0,25 | K | 0 | Rhythmus |  |
-| 33 | `sonntag` | rhythmus | jan | 0,5 | Z | 0 | Sonntag ist Smart-Home-Tag: 3,5× so viele lange Videos wie am Montag |  |
-| 34 | `uhrzeit` | rhythmus | jan | 0,75 | S | 0 | smarterkram lädt im Schnitt um 08:00 Uhr hoch |  |
-| 35 | `rennen` | rhythmus | jan | 1 | Z | 1 | Smartzeug ist beim Update in 36 von 50 Monaten zuerst online, meist schon vor dem Release |  |
-| 36 | `serie` | rhythmus | jan | 0,5 | S | 0 | simon42 lädt seit 158 Wochen jede Woche hoch, den Rekord im Raum hält Spiel und Zeug mit 164 |  |
-| 37 | `gleichzeitig` | rhythmus | jan | 0,5 | S | 0 | Am 9. September 2024 gingen 10 Kanäle in 44 Sekunden online, 8 davon sind heute hier |  |
-| 38 | `saison` | rhythmus | jan | 0,5 | S | 0 | Das typische Weihnachtsvideo der Szene kommt um den 8. Dezember |  |
-| 39 | `kapitel-thumbnails` | thumbnails | linus | 0,25 | K | 0 | Thumbnails & Titel |  |
-| 40 | `farbe` | thumbnails | linus | 1,25 | S | 2 | Die Szene ist warm, aber kaum rot |  |
-| 41 | `gesichter` | thumbnails | linus | 0,5 | Z | 0 | Bei T-Flow Smart Home ist auf 98 % der Thumbnails ein Gesicht, bei Jan Pörtner auf 13 % |  |
-| 42 | `elf-titel` | thumbnails | linus | 1,25 | S | 1 | simon42 hat für dieses Video 10 Titel ausprobiert | requires simon42 |
-| 43 | `kein-rezept` | thumbnails | linus | 0,75 | Z | 0 | Fragezeichen im Titel? Dem Publikum egal: 61 zu 64 |  |
-| 44 | `sowie` | thumbnails | linus | 1 | S | 0 | Von 88 Titeln mit „sowie“ sind 83 von smartrev |  |
-| 45 | `fernbedient` | experiment | beide | 1,5 | S | 0 | Unser Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille |  |
-| 46 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene. Relativ. |  |
-| 47 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
-| 48 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 506.000 Aufrufen |  |
-| 49 | `danke` | danke | beide | 0,75 | T | 1 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
+| 1 | `regentage` | start | jan | 0,5 | T | 1 | Jans Top 100 Home-Assistant-Karten für Regentage |  |
+| 2 | `titel` | start | jan | 0,5 | T | 0 | YouTube Mining |  |
+| 3 | `wer` | start | jan | 0,5 | T | 0 | Wer? |  |
+| 4 | `was` | start | jan | 1 | S | 0 | 39 Kanäle, alles Öffentliche, seit Mai gespeichert |  |
+| 5 | `warum` | start | jan | 0,75 | S | 1 | Warum? Fortwährende, nicht aufhaltbare Eskalation |  |
+| 6 | `wie` | start | linus | 1,25 | Z | 0 | Seit Mai kam im Schnitt alle 3,4 Sekunden ein neuer Messwert dazu |  |
+| 7 | `abfragen` | start | linus | 0,75 | S | 0 | Wir haben die Abozahl von haus:automation 26.625-mal abgefragt, sie hat sich einmal geändert | requires haus_automation |
+| 8 | `raum` | raum | jan | 1,5 | Z | 2 | 15 von 39 Kanälen, aber sechs von zehn Aufrufen sitzen hier |  |
+| 9 | `festland` | raum | jan | 0,5 | S | 0 | 693 von 741 Kanalpaaren teilen sich Kommentierende: kein Archipel, sondern ein Festland |  |
+| 10 | `kapitel-videos` | videos | linus | 0,25 | K | 0 | Videos & Shorts |  |
+| 11 | `erste-videos` | videos | linus | 1,25 | S | 1 | Am Anfang war „EEE Pc Touchscreen Kalibrierung & Tests“ |  |
+| 12 | `shorts` | videos | linus | 1 | Z | 0 | 2026 wird zum ersten Mal mehr hochkant gefilmt |  |
+| 13 | `ifa` | videos | linus | 0,5 | S | 0 | Jan Pörtner hat an einem einzigen IFA-Tag 63 Shorts hochgeladen | requires jan_poertner |
+| 14 | `laenger` | videos | linus | 0,75 | Z | 0 | Wer 2019 schon dabei war, macht heute 1,6-mal so lange Videos |  |
+| 15 | `acht-minuten` | videos | linus | 1 | Z | 1 | Knapp über 8 Minuten gibt es fast doppelt so viele Videos wie knapp darunter |  |
+| 16 | `abos` | videos | linus | 0,75 | Z | 0 | Seit dem 20. Juni ging ein Drittel aller neuen Abos an simon42 |  |
+| 17 | `serverschrank` | videos | linus | 0,75 | Z | 0 | Richard Polzer gewann von Juni bis Oktober 7 Abos – dann kam der Serverschrank | requires richard_polzer |
+| 18 | `kapitel-sprache` | sprache | jan | 0,25 | K | 0 | Wie die Szene spricht |  |
+| 19 | `einfach` | sprache | jan | 0,75 | Z | 1 | In 77 % aller Videos fällt das Wort „einfach“ |  |
+| 20 | `tempo` | sprache | jan | 1,25 | Z | 1 | Jan Pörtner auf 0,75× ist immer noch schneller als smartrev |  |
+| 21 | `fuellwoerter` | sprache | jan | 1 | S | 0 | verdrahtet sagt „halt“ 4,7-mal so oft wie die Szene |  |
+| 22 | `laengste-woerter` | sprache | jan | 0,75 | S | 1 | Den Rekord hält Spiel und Zeug mit 40 Buchstaben |  |
+| 23 | `besitzer` | sprache | jan | 0,75 | S | 1 | Manche Wörter gehören einer einzigen Person |  |
+| 24 | `ki` | sprache | jan | 0,75 | Z | 0 | 2021 fiel „KI“ alle 122.000 Wörter, 2026 schon alle 2.700 |  |
+| 25 | `woerterkarte` | sprache | jan | 0,75 | S | 1 | Wörter, die oft zusammen fallen, liegen nah beieinander |  |
+| 26 | `ciao` | sprache | jan | 0,75 | Z | 0 | Jedes zweite Video endet mit Ciao oder Tschüss – gehört wird es kaum |  |
+| 27 | `kapitel-kommentare` | kommentare | linus | 0,25 | K | 0 | Kommentare |  |
+| 28 | `stimmung` | kommentare | linus | 1 | Z | 0 | In euren Kommentarspalten steht gut doppelt so oft Dank wie Enttäuschung |  |
+| 29 | `herzen` | kommentare | linus | 1 | Z | 1 | Smartzeug herzt neun von zehn Zuschauerkommentaren |  |
+| 30 | `emoji` | kommentare | linus | 1 | S | 1 | Bei simon42 schlägt 💙 den Daumen |  |
+| 31 | `besuch` | kommentare | linus | 1 | Z | 0 |  | übersprungen (skip) |
+| 32 | `top-kommentar` | kommentare | linus | 0,75 | S | 1 |  | übersprungen (skip) |
+| 33 | `kapitel-rhythmus` | rhythmus | jan | 0,25 | K | 0 | Rhythmus |  |
+| 34 | `sonntag` | rhythmus | jan | 0,5 | Z | 0 | Sonntag ist Smart-Home-Tag: 3,5× so viele lange Videos wie am Montag |  |
+| 35 | `uhrzeit` | rhythmus | jan | 0,75 | S | 0 | smarterkram lädt im Schnitt um 08:00 Uhr hoch |  |
+| 36 | `rennen` | rhythmus | jan | 1 | Z | 1 | Smartzeug ist beim Update in 36 von 50 Monaten zuerst online, meist schon vor dem Release |  |
+| 37 | `serie` | rhythmus | jan | 0,5 | S | 0 | simon42 lädt seit 158 Wochen jede Woche hoch, den Rekord im Raum hält Spiel und Zeug mit 164 |  |
+| 38 | `gleichzeitig` | rhythmus | jan | 0,5 | S | 0 | Am 9. September 2024 gingen 10 Kanäle in 44 Sekunden online, 8 davon sind heute hier |  |
+| 39 | `saison` | rhythmus | jan | 0,5 | S | 0 | Das typische Weihnachtsvideo der Szene kommt um den 8. Dezember |  |
+| 40 | `kapitel-thumbnails` | thumbnails | linus | 0,25 | K | 0 | Thumbnails & Titel |  |
+| 41 | `farbe` | thumbnails | linus | 1,25 | S | 2 | Die Szene ist warm, aber kaum rot |  |
+| 42 | `gesichter` | thumbnails | linus | 0,5 | Z | 0 | Bei T-Flow Smart Home ist auf 98 % der Thumbnails ein Gesicht, bei Jan Pörtner auf 13 % |  |
+| 43 | `elf-titel` | thumbnails | linus | 1,25 | S | 1 | simon42 hat für dieses Video 10 Titel ausprobiert | requires simon42 |
+| 44 | `kein-rezept` | thumbnails | linus | 0,75 | Z | 0 | Fragezeichen im Titel? Dem Publikum egal: 61 zu 64 |  |
+| 45 | `sowie` | thumbnails | linus | 1 | S | 0 | Von 88 Titeln mit „sowie“ sind 83 von smartrev |  |
+| 46 | `fernbedient` | experiment | beide | 1,5 | S | 0 | Unser Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille |  |
+| 47 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene. Relativ. |  |
+| 48 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
+| 49 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 506.000 Aufrufen |  |
+| 50 | `danke` | danke | beide | 0,75 | T | 1 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
 
-49 Folien, davon 47 mit der Standard-Anwesenheit sichtbar; geplant 39 Min., ohne übersprungene 37,25 Min.
+50 Folien, davon 48 mit der Standard-Anwesenheit sichtbar; geplant 39,5 Min., ohne übersprungene 37,75 Min.
 
 ## Was sich seit der zweiten Fassung geändert hat
 
+- Neue erste Folie `regentage` (falsches Dashboard „Jans Top 100 Home-Assistant-Karten für Regentage“), danach ist die HA-Seitenleiste ausgeblendet.
 - `antworten` ist in `herzen` aufgegangen (beide erzählten dasselbe über denselben Creator).
 - Die Kapitelfolien sind HA-Ansichtsköpfe mit Sprecher-Badge statt nummerierter Karten.
 - Überschriften, die die Zahlenprüfung nicht hielten, sind ersetzt: `farbe` (warm statt rot),

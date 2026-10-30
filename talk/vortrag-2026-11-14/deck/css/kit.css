@@ -149,6 +149,58 @@
   font-size: var(--ha-font-size-s);
 }
 
+/* ---------- sidebar hidden once the talk runs (HA profile „Seitenleiste immer ausblenden“):
+   the rail goes, the toolbar shows the menu button instead ---------- */
+.ha-app.sidebar-hidden > .ha-sidebar {
+  display: none;
+}
+.ha-topbar .menu-button {
+  display: none;
+  align-self: center;
+  margin-inline-end: var(--ha-space-1);
+  color: var(--app-header-text-color);
+}
+.ha-app.sidebar-hidden .ha-topbar .menu-button {
+  display: inline-flex;
+}
+
+/* ---------- toast (ha-toast) ---------- */
+.ha-toast {
+  position: absolute;
+  left: 50%;
+  bottom: var(--ha-space-4);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-6);
+  min-width: calc(344px * var(--deck-zoom));
+  max-width: calc(720px * var(--deck-zoom));
+  padding: var(--ha-space-3) var(--ha-space-4) var(--ha-space-3) var(--ha-space-5);
+  border-radius: var(--ha-border-radius-md);
+  background: #323232;
+  color: #f1f1f1;
+  font-size: var(--ha-font-size-m);
+  box-shadow: 0 calc(3px * var(--deck-zoom)) calc(5px * var(--deck-zoom)) rgba(0, 0, 0, 0.2),
+    0 calc(6px * var(--deck-zoom)) calc(10px * var(--deck-zoom)) rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transform: translate(-50%, calc(8px * var(--deck-zoom)));
+  transition: opacity 250ms ease, transform 250ms ease;
+  pointer-events: none;
+}
+.ha-toast.open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.ha-toast .text {
+  flex: 1;
+}
+.ha-toast .action {
+  flex: none;
+  font-weight: var(--ha-font-weight-medium);
+  color: var(--primary-color);
+  text-transform: none;
+}
+
 /* ---------- top bar with view tabs (src/panels/lovelace/hui-root.ts, ha-tab-group) ---------- */
 .ha-topbar {
   flex: none;

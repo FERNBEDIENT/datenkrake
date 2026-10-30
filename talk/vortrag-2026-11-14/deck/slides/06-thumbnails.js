@@ -432,7 +432,7 @@
       var x = f.values || {};
       var duels = x.question_duels != null ? x.question_duels : x.question_won + x.no_question_won;
       var headline = "Fragezeichen im Titel? Dem Publikum egal: " + F.num(x.question_won) + " zu " + F.num(x.no_question_won);
-      var v = K.view(el, { headline: headline, layout: "12" });
+      var v = K.view(el, { headline: headline, layout: "12", fill: true });
       var a = windowStart(f.window), b = windowEnd(f.window);
       var since = ctx.value("titel.values.start_date", null);
       var g = K.graphCard({
@@ -442,7 +442,7 @@
           (a && b ? "Videos veröffentlicht " + monthRange(F, a, b) : "") +
           (since ? ", Tests beobachtet seit dem " + F.date(since) : "") + ".",
       });
-      v.add(g);
+      v.add(g, { fill: true });
       // Axis just past the longer bar, so the coin-flip line (half of all duels) sits between the bar ends.
       var sc = ctx.charts.scale(Math.max(x.question_won, x.no_question_won), 3);
       var inst = ctx.charts.bars(g.chartEl, {
@@ -455,6 +455,8 @@
         max: sc.max, interval: sc.step,
         ref: { value: duels / 2, label: "Münzwurf" },
       });
+      // Two bars in a card that fills the slide: let them be thick instead of the list default.
+      inst.setOption({ series: [{ barMaxWidth: 120, barCategoryGap: "40%" }] });
       var longer = Math.max(x.question_won, x.no_question_won);
       var data = (inst.getOption().series[0].data || []).map(function (d) {
         var dx = inst.convertToPixel({ xAxisIndex: 0 }, longer) - inst.convertToPixel({ xAxisIndex: 0 }, d.value);

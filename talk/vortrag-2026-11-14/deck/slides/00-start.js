@@ -16,6 +16,55 @@
   // "Mai" from "2026-05-25"
   function monthName(F, iso) { return iso ? F.MONTHS_LONG[Number(String(iso).slice(5, 7)) - 1] : F.EMPTY; }
 
+  // ---------- 0. regentage: the wrong dashboard (fake title), then a toast sends us to the right one ----------
+  // A joke opening: Jan starts "his" talk, the toast says this is the wrong dashboard. No data on
+  // this slide; "100" belongs to the made-up talk title.
+  Deck.slide({
+    id: "regentage",
+    title: "Jans Top 100",
+    part: "start",
+    speaker: "jan",
+    type: "titel",
+    minutes: 0.5,
+    steps: 1,
+    sidebar: true,
+    render: function (el, ctx) {
+      var K = ctx.kit, F = ctx.fmt, h = K.h;
+      var v = K.view(el, {
+        headline: "Jans Top 100 Home-Assistant-Karten für Regentage",
+        subtitle: "Gastspiel " + TALK_DAY.slice(0, 4) + ", Abendprogramm",
+        wide: true,
+        layout: "8+4",
+        badges: [
+          K.badge({ icon: "calendar", label: "Gastspiel " + TALK_DAY.slice(0, 4), content: F.date(TALK_DAY), size: "l" }),
+          K.badge({ icon: "account-voice", label: "Vortrag", content: "Jan", size: "l" }),
+          K.badge({ icon: "cards-outline", label: "Karte", content: "1 von 100", size: "l" }),
+        ],
+      });
+      // Karte 1: a weather forecast card, as HA draws it (state, then the hours as a row of icons)
+      var hours = ["18 Uhr", "19 Uhr", "20 Uhr", "21 Uhr", "22 Uhr", "23 Uhr"];
+      var forecast = h("div", { class: "deck-forecast" }, hours.map(function (t) {
+        return h("div", { class: "hour" }, h("span", { class: "time" }, t), K.icon("weather-rainy"));
+      }));
+      v.add(K.card({ class: "deck-weather", content: [
+        h("div", { class: "now" }, K.icon("weather-pouring", { class: "big" }),
+          h("div", null, h("div", { class: "state" }, "Regen"), h("div", { class: "where" }, "Auf dem Hof, den ganzen Abend"))),
+        forecast,
+      ] }));
+      v.add(K.entitiesCard({ header: "Regentag-Modus", icon: "sofa", rows: [
+        { icon: "fireplace", name: "Kamin", toggle: true },
+        { icon: "tea", name: "Tee", toggle: true },
+        { icon: "lamp", name: "Leselampe", toggle: true },
+        { icon: "umbrella", name: "Rausgehen", toggle: false },
+      ] }));
+      el._toast = K.toast({ text: "Falsches Dashboard geladen.", action: "Zur Datenkrake" });
+      ctx.overlay.appendChild(el._toast);
+    },
+    step: function (el, ctx, n) {
+      if (el._toast) el._toast.classList.toggle("open", n >= 1);
+    },
+  });
+
   // ---------- 1. titel: the dashboard "Datenkrake", view "Start" ----------
   Deck.slide({
     id: "titel",
@@ -24,6 +73,7 @@
     speaker: "jan",
     type: "titel",
     minutes: 0.5,
+    sidebar: true,
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
       var start = ctx.value("titel.values.start_date", null);
@@ -33,7 +83,7 @@
         wide: true,
         layout: "4+4+4",
         badges: [
-          K.badge({ icon: "calendar", label: "Gastspiel " + TALK_DAY.slice(0, 4), content: F.date(TALK_DAY), size: "l" }),
+          K.badge({ icon: "calendar", label: "Gastspiel " + TALK_DAY.slice(0, 4) + ", Abendprogramm", content: F.date(TALK_DAY), size: "l" }),
           K.badge({ icon: "account-voice", label: "Vortrag", content: "Linus & Jan", size: "l" }),
         ],
       });

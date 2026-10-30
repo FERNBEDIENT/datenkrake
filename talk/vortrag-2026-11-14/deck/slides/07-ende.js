@@ -545,7 +545,7 @@
         { from: "user", text: "Wann kommt das nächste Video von FERNBEDIENT?" },
         { from: "hass", text: "Dazu habe ich keine Daten. Das letzte kam vor " + F.plural(days, "Tag", "Tagen") + "." },
         { from: "user", text: "Und jetzt?" },
-        { from: "hass", text: "Jetzt seid ihr dran. Fragen gern hier oder nachher am Stand." },
+        { from: "hass", text: "Jetzt seid ihr dran. Fragen gern hier oder nachher bei einem Getränk." },
       ] });
       ctx.overlay.appendChild(assist);
       el._parts = { assist: assist };

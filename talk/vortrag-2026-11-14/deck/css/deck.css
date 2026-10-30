@@ -303,3 +303,45 @@ body.presenter {
 .presenter.is-black .p-black-flag {
   display: inline-flex;
 }
+
+/* ---------- fake title (slide regentage): HA weather forecast card ---------- */
+.deck-weather .now {
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-5);
+  padding: var(--ha-space-2) 0 var(--ha-space-5);
+}
+.deck-weather .now .ha-icon.big {
+  width: calc(72px * var(--deck-zoom));
+  height: calc(72px * var(--deck-zoom));
+  color: var(--state-icon-color);
+}
+.deck-weather .now .state {
+  font-size: var(--ha-font-size-3xl);
+  font-weight: var(--ha-font-weight-normal);
+  line-height: var(--ha-line-height-condensed);
+}
+.deck-weather .now .where {
+  font-size: var(--ha-font-size-m);
+  color: var(--secondary-text-color);
+}
+.deck-forecast {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--ha-space-2);
+  padding-top: var(--ha-space-3);
+  border-top: var(--deck-px) solid var(--divider-color);
+}
+.deck-forecast .hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ha-space-2);
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-s);
+}
+.deck-forecast .hour .ha-icon {
+  width: calc(32px * var(--deck-zoom));
+  height: calc(32px * var(--deck-zoom));
+  color: var(--state-icon-color);
+}
