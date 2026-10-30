@@ -172,6 +172,9 @@ async function main(): Promise<void> {
   );
 
   let budgetHit = false;
+  // Set when the API refuses a new batch (e.g. the account's spend limit). Batches already
+  // in flight are still collected; nothing new is submitted for the rest of the run.
+  let refused = "";
   const inFlightEstimate = () => state.pending.reduce((s, p) => s + p.estCost, 0);
 
   /** Build and submit one batch from the head of the queue; false when nothing was sent. */
@@ -212,7 +215,15 @@ async function main(): Promise<void> {
       bytes += LLM_VIDEO_SCHEMA_PARTS.length * (user.length + LLM_VIDEO_SYSTEM.length) * 2;
     }
     if (!requests.length) return false;
-    const batch = await client.messages.batches.create({ requests });
+    let batch: Anthropic.Messages.MessageBatch;
+    try {
+      batch = await client.messages.batches.create({ requests });
+    } catch (e) {
+      queue.unshift(...videoIds);
+      refused = String(e);
+      log.error(`batch not submitted, collecting the ${state.pending.length} in flight and stopping: ${refused}`);
+      return false;
+    }
     state.pending.push({ id: batch.id, videoIds, estCost, submittedAt: new Date().toISOString() });
     saveState(state);
     log.info(`batch ${batch.id} submitted: videos=${videoIds.length} estimate=$${estCost.toFixed(2)} queue left=${queue.length}`);
@@ -220,7 +231,7 @@ async function main(): Promise<void> {
   }
 
   for (;;) {
-    while (!budgetHit && state.pending.length < MAX_INFLIGHT && queue.length) {
+    while (!budgetHit && !refused && state.pending.length < MAX_INFLIGHT && queue.length) {
       if (!(await submitNext())) break;
     }
     if (!state.pending.length) break;
@@ -239,9 +250,9 @@ async function main(): Promise<void> {
   const failText = [...failures].map(([k, v]) => `${k}=${v}`).join(" ") || "none";
   log.info(
     `done: ok=${ok} noInput=${noInput} failed: ${failText} spent=$${spent.toFixed(2)} ` +
-      `left in queue=${queue.length}${budgetHit ? " (budget reached)" : ""}`,
+      `left in queue=${queue.length}${budgetHit ? " (budget reached)" : ""}${refused ? " (submit refused)" : ""}`,
   );
-  process.exit(0);
+  process.exit(refused ? 1 : 0);
 }
 
 main().catch((e) => {
