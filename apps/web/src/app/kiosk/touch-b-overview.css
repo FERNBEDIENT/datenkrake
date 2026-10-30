@@ -102,14 +102,16 @@
   }
   .kiosk a.k-chip { color: var(--primary-color); }
   .kiosk a.k-chip:active { background: rgba(var(--rgb-primary-color), 0.26); }
-  /* a chip that leads nowhere is a label: outlined, in text colour, so the
-     tinted pill always means a tap opens something (the cohort chips on the
-     word map keep their cohort colour as the outline) */
+  /* a chip that leads nowhere is a label: a flat grey tag in text colour, neither
+     the tinted pill that opens something nor the outlined pill of a button (the
+     cohort chips on the word map keep their cohort colour as a side stripe) */
   :where(.k-page:not(.k-quiz-page)) span.k-chip:not(.k-chip-sponsor) {
-    background: none;
-    border: 1px solid var(--divider-color);
+    background: rgba(255, 255, 255, 0.07);
+    border: 0;
+    border-radius: 6px;
     color: var(--primary-text-color);
   }
+  :where(.k-page:not(.k-quiz-page)) span.k-chip[style*="border-color"] { border-left-width: 4px; border-left-style: solid; }
   :where(.k-page:not(.k-quiz-page)) span.k-chip:not(.k-chip-sponsor) .k-chip-count { background: rgba(255, 255, 255, 0.08); }
 
   /* label / value rows */
