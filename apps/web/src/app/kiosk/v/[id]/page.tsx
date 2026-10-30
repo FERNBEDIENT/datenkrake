@@ -30,6 +30,15 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
   }
 }
 
+// "claude-haiku-5-5" -> "Haiku 5.5", "deepseek/deepseek-v4.1-flash" -> "DeepSeek".
+function modelLabel(model: string | null | undefined): string {
+  if (!model) return "KI";
+  const m = /claude-(haiku|sonnet|opus)-(\d+)-(\d+)/.exec(model);
+  if (m) return `${m[1]![0]!.toUpperCase()}${m[1]!.slice(1)} ${m[2]}.${m[3]}`;
+  if (model.includes("deepseek")) return "DeepSeek";
+  return model;
+}
+
 function thumbHref(storagePath: string): string {
   const norm = storagePath.replace(/\\/g, "/");
   const idx = norm.lastIndexOf("/thumbs/");
@@ -225,10 +234,7 @@ export default async function KioskVideoPage({
 
   const ca = commentsAnalysis?.status === "ok" ? commentsAnalysis.data : null;
   const llm = llmAnalysis?.status === "ok" ? llmAnalysis.data : null;
-  const llmModelLabel =
-    llmAnalysis?.status === "ok"
-      ? (llmAnalysis.model?.includes("haiku") ? "Haiku 4.5" : llmAnalysis.model?.includes("sonnet") ? "Sonnet 4.6" : llmAnalysis.model ?? "KI")
-      : "KI";
+  const llmModelLabel = llmAnalysis?.status === "ok" ? modelLabel(llmAnalysis.model) : "KI";
   const monetization = llm
     ? [...llm.description.sponsors, ...llm.description.affiliateOrDiscountCodes]
     : [];
