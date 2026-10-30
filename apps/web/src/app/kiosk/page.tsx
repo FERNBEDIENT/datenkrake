@@ -728,16 +728,17 @@ export default async function KioskHome({
               <Link href="/kiosk/woerter" className="k-card-cta">Wörter-Karte →</Link>
             </div>
             <p className="k-card-note">
-              Worüber über alle Kanäle hinweg am meisten gesprochen wird. Größe = Häufigkeit.
+              Worüber über alle Kanäle hinweg am meisten gesprochen wird. Größe = Häufigkeit. Antippen zeigt den
+              Verlauf.
             </p>
             {topWords.length === 0 ? (
               <p className="k-empty">noch keine Daten</p>
             ) : (
               <div className="k-chips">
                 {topWords.map((w, i) => (
-                  <span key={i} className="k-chip" style={{ fontSize: `${Math.min(34, 14 + w.total / 300)}px` }}>
+                  <Link key={i} href={trendsHref(w.word)} className="k-chip" style={{ fontSize: `${Math.min(34, 14 + w.total / 300)}px` }}>
                     {w.word}
-                  </span>
+                  </Link>
                 ))}
               </div>
             )}
@@ -747,13 +748,13 @@ export default async function KioskHome({
             {comments && comments.topBigrams && comments.topBigrams.length > 0 && (
               <section className="k-card">
                 <div className="k-card-h"><span>Häufigste Wortpaare</span></div>
-                <p className="k-card-note">Wörter, die in Kommentaren am häufigsten zusammen stehen.</p>
+                <p className="k-card-note">Wörter, die in Kommentaren am häufigsten zusammen stehen. Antippen zeigt den Verlauf.</p>
                 <div className="k-titlelist">
                   {comments.topBigrams.slice(0, 12).map((b, i) => (
-                    <div className="k-titlerow" key={i}>
+                    <Link className="k-titlerow" key={i} href={trendsHref(b.phrase)}>
                       <span className="k-titlerow-t">{b.phrase}</span>
                       <span className="k-titlerow-m">{fmtNum(b.total)}×</span>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </section>
