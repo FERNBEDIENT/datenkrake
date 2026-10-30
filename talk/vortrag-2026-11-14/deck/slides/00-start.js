@@ -12,7 +12,6 @@
     var b = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
     return Math.round((b - a) / 86400000);
   }
-  function sameDay(a, b) { return String(a || "").slice(0, 10) === String(b || "").slice(0, 10); }
   // "Mai" from "2026-05-25"
   function monthName(F, iso) { return iso ? F.MONTHS_LONG[Number(String(iso).slice(5, 7)) - 1] : F.EMPTY; }
 
@@ -152,16 +151,104 @@
     },
   });
 
-  // ---------- 4. warum: the project history as a logbook ----------
-  // What started on which day: the first row of each table (facts.warum.values.first_*), in plain words.
-  var FIRSTS = [
-    ["first_heatmap", "Meistgesehene Stellen"], ["first_ad_segments", "Werbeblöcke"], ["first_storyboard", "Vorschaubilder"],
-    ["first_post", "Community-Posts"], ["first_transcript", "Transkripte"], ["first_variant", "Titel-Varianten"],
+  // ---------- 4. warum: the project history as a logbook, piling up ----------
+  // Every entry is dated from the repo or the database (facts.warum.repo.at, facts.warum.rows);
+  // the texts are here. Steps 0–3 add one entry per click, step 4 lets the rest pile in by
+  // itself, faster and faster, up to the joke automation on top; step 5 swaps the subtitle.
+  var SINGLE = 4;          // entries shown one per click (steps 0–3)
+  var PILE_STEP = 4;       // the step that lets the rest pile in
+  // [repo key, icon, name, message]; "name" is the bold part of the logbook line
+  var MILESTONES = [
+    ["python_floto", "language-python", "Ein Python-Skript", "holt die Transkripte von {flotomation}"],
+    ["python_suz", "language-python", "Dasselbe Skript", "holt die von {spiel_und_zeug}"],
+    ["db", "database", "Datenkrake", "bekommt eine Datenbank"],
+    ["analysis", "chart-box-outline", "Auswertung", "je Video und je Kanal kommt dazu"],
+    ["comments", "comment-text-multiple-outline", "Kommentare", "werden mitgeschrieben"],
+    ["comment_analysis", "comment-search-outline", "Kommentare", "werden ausgewertet"],
+    ["upload_time", "clock-outline", "Upload-Zeit", "bekommt eine eigene Spalte"],
+    ["replies", "message-reply-text", "Antworten", "auf Kommentare kommen dazu"],
+    ["network", "graph-outline", "Netzwerk der Kanäle", "wird berechnet"],
+    ["thumb_colors", "palette", "Thumbnails", "werden nach Farben vermessen"],
+    ["repo", "source-branch", "Linus", "legt nach {days_repo} ein Git-Repo an"],
+    ["avatars", "account-box-outline", "Kanalbilder und Banner", "werden gespeichert"],
+    ["llm_sponsor", "robot-outline", "KI-Auswertung", "sucht jetzt auch Sponsoren"],
+    ["quiz", "gamepad-variant-outline", "Kiosk", "bekommt ein Sponsoren-Quiz"],
+    ["heatmap", "fire", "Meistgesehene Stellen", "kommen dazu"],
+    ["storyboard", "filmstrip", "Vorschaubilder", "kommen dazu"],
+    ["music", "music", "Musik in Videos", "kommt dazu"],
+    ["posts", "post-outline", "Community-Posts", "kommen dazu"],
+    ["ads", "advertisements", "Werbeblöcke", "kommen dazu"],
+    ["games", "trophy-outline", "Kiosk-Spiele", "bekommen eine Bestenliste"],
+    ["kiosk_app", "television", "Kiosk-App", "für den Fernseher, lässt sich nicht schließen"],
+    ["kiosk_app_104", "television", "Kiosk-App 1.0.4", "kommt {minutes_kiosk} nach der ersten Version"],
+    ["grafana", "chart-line", "Grafana", "merkt, wenn YouTube anders zählt"],
+    ["audit", "magnify", "Datenbank", "wird einmal komplett geprüft"],
+    ["woerter", "map-outline", "Wörter-Karte", "kommt dazu, zum Reinzoomen"],
+    ["prometheus", "archive-outline", "Prometheus", "hebt die Messwerte jetzt zehn Jahre auf"],
+    ["slides", "presentation", "Folien-Plugin", "holt Diagramme direkt aus der Datenkrake"],
+    ["jan", "source-commit", "Jan", "macht seinen ersten Commit{jan_rest}"],
+    ["kiosk_pin", "lock-outline", "Kiosk", "bekommt PIN-Sperre und Bildschirmtastatur"],
+    ["nako", "numeric", "Zahlen-Konvention", "regelt jedes Komma im Kiosk"],
+    ["funfacts", "lightbulb-on-outline", "Fun Facts", "laufen im Kiosk, alle nachgeprüft"],
+    ["open_data", "earth", "Offene Daten", "für alle, die selbst nachrechnen wollen"],
+    ["vortrag", "presentation-play", "Dieser Vortrag", "bekommt eine erste Gliederung"],
   ];
-  function listDe(list) {
-    if (list.length < 2) return list.join("");
-    if (list.length > 2) return list.slice(0, 2).join(", ") + " & Co.";
-    return list[0] + " und " + list[1];
+
+  function logEntries(ctx) {
+    var F = ctx.fmt;
+    var f = ctx.fact();
+    var at = (f.repo && f.repo.at) || {};
+    var rows = (f.rows || []).slice().sort(function (a, b) { return a.day < b.day ? -1 : 1; });
+    function z(iso) { return iso ? iso + "Z" : null; }
+    function stamp(iso) { return F.date(z(iso)) + ", " + F.time(z(iso)); }
+    function minutesBetween(a, b) { return Math.round((Date.parse(z(b)) - Date.parse(z(a))) / 60000); }
+    var fill = {
+      days_repo: at.python_floto && at.repo ? F.plural(daysBetween(at.python_floto, new Date(z(at.repo))), "Tag", "Tagen") : "",
+      minutes_kiosk: at.kiosk_app && at.kiosk_app_104 ? F.plural(minutesBetween(at.kiosk_app, at.kiosk_app_104), "Minute", "Minuten") : "",
+      jan_rest: f.repo && f.repo.jan_commits === 1 ? ", und bisher auch seinen einzigen" : "",
+    };
+    var out = [];
+    MILESTONES.forEach(function (m) {
+      if (!at[m[0]]) return;
+      // {name} is a computed text or a channel key; an entry whose channel is not in the deck is left out
+      var missing = false;
+      var msg = m[3].replace(/\{(\w+)\}/g, function (_, k) {
+        if (fill[k] != null) return fill[k];
+        if (!ctx.channel(k).id) missing = true;
+        return ctx.title(k);
+      });
+      if (missing) return;
+      out.push({ at: at[m[0]], icon: m[1], name: m[2], message: msg, time: stamp(at[m[0]]) });
+    });
+    // Channels, from the first measurement of each day: the first evening, the days more joined, and us.
+    var total = 0;
+    rows.forEach(function (r, i) {
+      total += r.channels_added;
+      if (!r.first_utc) return;
+      var e = { at: r.first_utc, icon: "youtube", time: stamp(r.first_utc) };
+      if (i === 0) {
+        e.icon = "database"; e.color = "primary"; e.name = "Datenkrake";
+        e.message = "hat zum ersten Mal nachgeschaut, bei " + F.plural(r.channels_added, "Kanal", "Kanälen");
+      } else if (r.channels_added === 1) {
+        e.name = ctx.title(r.keys[0]);
+        e.message = "kommt dazu, jetzt " + F.plural(total, "Kanal", "Kanäle");
+      } else {
+        e.icon = "account-multiple-plus";
+        e.name = F.plural(r.channels_added, "Kanal", "Kanäle");
+        e.message = "kommen dazu, jetzt " + F.num(total);
+      }
+      out.push(e);
+    });
+    if (f.values && f.values.first_llm_utc) {
+      out.push({ at: f.values.first_llm_utc, icon: "robot-happy-outline", name: "KI-Auswertung",
+        message: "hat das erste Video gelesen", time: stamp(f.values.first_llm_utc) });
+    }
+    out.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    // Easter egg: an automation with an inside-joke name, fired when this snapshot was taken (04:09 Uhr on 30.10.).
+    var snap = ctx.value("meta.snapshot_utc", null);
+    if (snap) out.push({ icon: "robot", color: "active", name: "Nur noch ein Feature",
+      message: "ausgelöst durch Zustand von Linus", time: F.date(snap) + ", " + F.time(snap) });
+    return out;
   }
 
   Deck.slide({
@@ -170,66 +257,57 @@
     part: "start",
     speaker: "jan",
     type: "schaufenster",
-    minutes: 0.75,
-    steps: 1,
+    minutes: 1,
+    steps: 5,
     render: function (el, ctx) {
-      var K = ctx.kit, F = ctx.fmt;
-      var f = ctx.fact();
-      var val = f.values || {};
-      var rows = (f.rows || []).slice().sort(function (a, b) { return a.day < b.day ? -1 : 1; });
-      var start = ctx.value("titel.values.start_utc", null);
-      var startDay = val.first_video_stats || (rows[0] && rows[0].day);
-      var total = 0;
-      rows.forEach(function (r) { total += r.channels_added; r.total = total; });
-      var entries = [];
-
-      // The first evening: when the Datenkrake looked for the first time, and at how many channels.
-      if (rows[0]) {
-        entries.push({ day: rows[0].day, icon: "database", color: "primary", name: "Datenkrake",
-          message: "hat zum ersten Mal nachgeschaut, bei " + F.num(rows[0].channels_added) + " Kanälen",
-          time: start ? F.date(rows[0].day) + ", " + F.time(start + "Z") : F.date(rows[0].day) });
-      }
-      // The first video read by the language model.
-      if (val.first_llm && !sameDay(val.first_llm, startDay)) {
-        entries.push({ day: val.first_llm, icon: "robot-happy-outline", name: "KI-Auswertung",
-          message: "hat das erste Video gelesen", time: F.date(val.first_llm) });
-      }
-      // New kinds of data that started on a later day, grouped by day, one line each.
-      var later = {};
-      FIRSTS.forEach(function (p) {
-        var d = val[p[0]];
-        if (d && !sameDay(d, startDay)) (later[d] = later[d] || []).push(p[1]);
-      });
-      Object.keys(later).forEach(function (d) {
-        entries.push({ day: d, icon: "puzzle-outline", name: listDe(later[d]),
-          message: later[d].length > 1 ? "kommen dazu" : "kommt dazu", time: F.date(d) });
-      });
-      // The last channel that joined: that is us.
-      var last = rows[rows.length - 1];
-      if (last && rows.length > 1) {
-        var who = last.keys && last.keys.length === 1 ? ctx.title(last.keys[0]) : F.plural(last.channels_added, "Kanal", "Kanäle");
-        entries.push({ day: last.day, icon: "youtube", name: who,
-          message: (last.channels_added === 1 ? "wurde" : "wurden") + " hinzugefügt, jetzt " + F.num(last.total) + " Kanäle", time: F.date(last.day) });
-      }
-      entries.sort(function (a, b) { return a.day < b.day ? 1 : -1; });
-      // Easter egg: an automation with an inside-joke name, fired when this snapshot was taken (04:09 Uhr on 30.10.).
-      var snap = ctx.value("meta.snapshot_utc", null);
-      if (snap) {
-        entries.unshift({ icon: "robot", color: "active", name: "Nur noch ein Feature",
-          message: "ausgelöst durch Zustand von Linus", time: F.date(snap) + ", " + F.time(snap) });
-      }
-
-      // Step 0 says how to read the logbook (newest on top), step 1 swaps in the joke.
+      var K = ctx.kit;
       var v = K.view(el, {
         headline: "Warum? Fortwährende, nicht aufhaltbare Eskalation",
         subtitle: "Das Logbuch der Datenkrake, die neuesten Einträge oben",
         layout: "12",
+        fill: true,
       });
-      v.add(K.logbookCard({ entries: entries }));
+      el._log = K.logbookCard({ entries: [], class: "deck-pile" });
+      v.add(el._log, { fill: true });
+      el._all = logEntries(ctx);
+      el._shown = 0;
+      el._timers = [];
       el._sub = v.header.querySelector(".ha-subheadline");
     },
     step: function (el, ctx, n) {
-      if (el._sub) el._sub.textContent = n >= 1 ? "– oder: Wir verbringen einfach zu viel Zeit miteinander" : "Das Logbuch der Datenkrake, die neuesten Einträge oben";
+      var all = el._all, log = el._log;
+      var prev = el._step;
+      el._step = n;
+      el._timers.forEach(clearTimeout);
+      el._timers = [];
+      if (el._sub) el._sub.textContent = n >= PILE_STEP + 1 ? "Oder: Wir verbringen einfach zu viel Zeit miteinander" : "Das Logbuch der Datenkrake, die neuesten Einträge oben";
+      var want = n >= PILE_STEP ? all.length : Math.min(n + 1, SINGLE, all.length);
+      function add(i, ms) {
+        var node = log.addEntry(all[i], true);
+        if (ms) { node.style.setProperty("--pile-ms", ms + "ms"); node.classList.add("in"); }
+        el._shown = i + 1;
+      }
+      // Going back, jumping, a fresh render, the PDF or a click during the pile: set the state without animation.
+      var animate = ctx.mode === "stage" && prev === n - 1 && n <= PILE_STEP && el._shown < want;
+      if (!animate || el._shown > want) {
+        log.entries.innerHTML = "";
+        el._shown = 0;
+        for (var i = 0; i < want; i++) add(i, 0);
+        return;
+      }
+      if (n < PILE_STEP) { add(el._shown, 360); return; }
+      // The pile: start at one entry every 700 ms, end at one every 110 ms; the joke waits a beat.
+      var t = 0, gap = 700, first = el._shown;
+      for (var j = first; j < want; j++) {
+        var last = j === want - 1;
+        t += last ? 900 : gap;
+        (function (i, at, ms) { el._timers.push(setTimeout(function () { add(i, ms); }, at)); })(j, t - (j === first ? gap : 0), Math.max(120, Math.min(360, gap)));
+        gap = Math.max(110, gap * 0.86);
+      }
+    },
+    leave: function (el) {
+      (el._timers || []).forEach(clearTimeout);
+      el._timers = [];
     },
   });
 

@@ -4,10 +4,10 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 
 ## Ablauf und Inhalt
 
-- Rhythmus (Jan) kommt vor Thumbnails & Titel (Linus), damit die Kapitel wirklich abwechseln und das A/B-Kapitel direkt ins eigene Experiment mit vier getesteten Titeln führt.
+- Rhythmus (Jan) kommt vor Thumbnails & Titel (Linus), damit Jan und Linus sich mit jedem Kapitel abwechseln und das A/B-Kapitel direkt ins eigene Experiment mit vier getesteten Titeln führt.
 - Kapitel neu nummeriert: 01 Videos & Shorts, 02 Sprache, 03 Kommentare, 04 Rhythmus, 05 Thumbnails & Titel.
 - 49 Folien für 40 Minuten, Kapitelfolien mitgezählt, Reveals nicht.
-- Folien, die Creator vergleichen (Tempo, Herzen, Titelwörter, erstes Video), werden bei Abwesenheit nicht übersprungen, sondern wählen Überschrift und Antwort aus den Anwesenden; nur Folien über genau einen Creator haben `requires` und fallen weg.
+- Folien, die Creator vergleichen (Tempo, Herzen, Titelwörter, erstes Video), wählen bei Abwesenheit Überschrift und Antwort aus den Anwesenden und werden nicht übersprungen; nur Folien über genau einen Creator haben `requires` und fallen weg.
 - FERNBEDIENT zählt nie zu „N von 39 Kanälen sind hier“; in den Personen-Einstellungen steht es als „Linus & Jan“.
 - Die zwei „?“ aus anwesend.xlsx (Smartzeug, smart home & more) stehen als anwesend, aber „unsicher“ in anwesend.json.
 - „Jan“ allein meint immer den Sprecher, der Creator heißt in Folien und Notizen immer „Jan Pörtner“.
@@ -58,7 +58,7 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 - Rot = Farbton 330° bis 30° bei mindestens 25 % Sättigung; reproduziert Jans 27 %.
 - Gemeinsamer Starttag für Abo-Vergleiche: 20.06.2026, Tagesmaxima.
 - „Zur vollen Stunde“ = Minute 0 (nicht Sekunde 0), sonst fallen fast alle geplanten Uploads heraus.
-- „Krieg und Frieden“ mit 587.287 Wörtern der englischen Übersetzung, weil für die deutsche keine geprüfte Zahl zu finden war.
+- Die Textmenge wird in Bibeln angegeben („Halbe Bibel? Nein, 25 Bibeln.“), nicht mehr in „Krieg und Frieden“. Eine geprüfte Wortzahl für eine deutsche Bibel war nicht zu finden, darum ist die Lutherbibel 1912 (gemeinfrei, eBible.org, 66 Bücher ohne Apokryphen) selbst gezählt, mit derselben Wortregel wie die Transkripte: 696.962 Wörter (`scripts/bibel_woerter.py`).
 - Die Traktor-Treffer sind von Hand eingeordnet (`hof.sql`); neue Treffer am 12.11. erscheinen als `traktor_unlabelled`.
 
 ## Aus dem Bau der Folien
@@ -97,3 +97,4 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 - `kein-rezept` füllt die Folie, die zwei Balken sind dicker als in den Ranglisten.
 - Badges ohne Überschrift, wenn Symbol und Inhalt schon alles sagen (Kalender + Datum, Sprecher, „1 von 100“). Bei Zahlen bleibt die kleine Zeile darüber, weil sie die Einheit ist („Videos“, „Stunden Material“).
 - Handy-Ansicht: hochkant die Folie oben, darunter Steuerung, Notiz, Folienliste und „Wer ist da?“; quer die Folie mit Menü-Knopf; Wischen und Tippen blättern. Nur auf Geräten ohne Maus mit kurzer Seite unter 900 px, `?mobil`/`?stage` erzwingen.
+- `warum` erzählt die Projektgeschichte ab dem 24.05., als ein Python-Skript die ersten Transkripte geholt hat. Die Daten kommen aus dem Repo (Drizzle-Journal, erste Commits, Dateizeiten der Python-Zips) und aus der Datenbank (Tage, an denen Kanäle dazukamen; erste KI-Auswertung). Die ersten drei Klicks bringen je einen Eintrag, beim vierten stapelt sich der Rest von selbst, immer schneller. Das ist die einzige Folie mit Bewegung über mehrere Sekunden; sie läuft nur am Beamer, Vorschau und PDF zeigen sofort den Endstand.

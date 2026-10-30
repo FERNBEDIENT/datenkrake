@@ -14,7 +14,7 @@ Rate-Folien ist der erste Zustand die Frage.
 
 | Teil | Wer | Minuten |
 |---|---|---|
-| Start: falscher Titel, wer, was, warum, wie | Jan, dann Linus | 5,25 |
+| Start: falscher Titel, wer, was, warum, wie | Jan, dann Linus | 5,5 |
 | Ein Blick in den Raum | Jan | 2 |
 | 01 Videos & Shorts | Linus | 6,25 |
 | 02 Wie die Szene spricht | Jan | 7 |
@@ -38,11 +38,11 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 2 | `titel` | start | jan | 0,5 | T | 0 | YouTube Mining |  |
 | 3 | `wer` | start | jan | 0,5 | T | 0 | Wer? |  |
 | 4 | `was` | start | jan | 1 | S | 0 | 39 Kanäle, alles Öffentliche, seit Mai gespeichert |  |
-| 5 | `warum` | start | jan | 0,75 | S | 1 | Warum? Fortwährende, nicht aufhaltbare Eskalation |  |
+| 5 | `warum` | start | jan | 1 | S | 5 | Warum? Fortwährende, nicht aufhaltbare Eskalation |  |
 | 6 | `wie` | start | linus | 1,25 | Z | 0 | Seit Mai kam im Schnitt alle 3,4 Sekunden ein neuer Messwert dazu |  |
 | 7 | `abfragen` | start | linus | 0,75 | S | 0 | Wir haben die Abozahl von haus:automation 26.625-mal abgefragt, sie hat sich einmal geändert | requires haus_automation |
 | 8 | `raum` | raum | jan | 1,5 | Z | 2 | 15 von 39 Kanälen, aber sechs von zehn Aufrufen sitzen hier |  |
-| 9 | `festland` | raum | jan | 0,5 | S | 0 | 693 von 741 Kanalpaaren teilen sich Kommentierende: kein Archipel, sondern ein Festland |  |
+| 9 | `festland` | raum | jan | 0,5 | S | 0 | 693 von 741 Kanalpaaren teilen sich Kommentierende, die Szene hängt also fast komplett zusammen |  |
 | 10 | `kapitel-videos` | videos | linus | 0,25 | K | 0 | Videos & Shorts |  |
 | 11 | `erste-videos` | videos | linus | 1,25 | S | 1 | Am Anfang war „EEE Pc Touchscreen Kalibrierung & Tests“ |  |
 | 12 | `shorts` | videos | linus | 1 | Z | 0 | 2026 wird zum ersten Mal mehr hochkant gefilmt |  |
@@ -50,7 +50,7 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 14 | `laenger` | videos | linus | 0,75 | Z | 0 | Wer 2019 schon dabei war, macht heute 1,6-mal so lange Videos |  |
 | 15 | `acht-minuten` | videos | linus | 1 | Z | 1 | Knapp über 8 Minuten gibt es fast doppelt so viele Videos wie knapp darunter |  |
 | 16 | `abos` | videos | linus | 0,75 | Z | 0 | Seit dem 20. Juni ging ein Drittel aller neuen Abos an simon42 |  |
-| 17 | `serverschrank` | videos | linus | 0,75 | Z | 0 | Richard Polzer gewann von Juni bis Oktober 7 Abos – dann kam der Serverschrank | requires richard_polzer |
+| 17 | `serverschrank` | videos | linus | 0,75 | Z | 0 | Richard Polzer gewann von Juni bis Oktober 7 Abos, dann kam der Serverschrank | requires richard_polzer |
 | 18 | `kapitel-sprache` | sprache | jan | 0,25 | K | 0 | Wie die Szene spricht |  |
 | 19 | `einfach` | sprache | jan | 0,75 | Z | 1 | In 77 % aller Videos fällt das Wort „einfach“ |  |
 | 20 | `tempo` | sprache | jan | 1,25 | Z | 1 | Jan Pörtner auf 0,75× ist immer noch schneller als smartrev |  |
@@ -59,7 +59,7 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 23 | `besitzer` | sprache | jan | 0,75 | S | 1 | Manche Wörter gehören einer einzigen Person |  |
 | 24 | `ki` | sprache | jan | 0,75 | Z | 0 | 2021 fiel „KI“ alle 122.000 Wörter, 2026 schon alle 2.700 |  |
 | 25 | `woerterkarte` | sprache | jan | 0,75 | S | 1 | Wörter, die oft zusammen fallen, liegen nah beieinander |  |
-| 26 | `ciao` | sprache | jan | 0,75 | Z | 0 | Jedes zweite Video endet mit Ciao oder Tschüss – gehört wird es kaum |  |
+| 26 | `ciao` | sprache | jan | 0,75 | Z | 0 | Jedes zweite Video endet mit Ciao oder Tschüss, aber gehört wird es kaum |  |
 | 27 | `kapitel-kommentare` | kommentare | linus | 0,25 | K | 0 | Kommentare |  |
 | 28 | `stimmung` | kommentare | linus | 1 | Z | 0 | In euren Kommentarspalten steht gut doppelt so oft Dank wie Enttäuschung |  |
 | 29 | `herzen` | kommentare | linus | 1 | Z | 1 | Smartzeug herzt neun von zehn Zuschauerkommentaren |  |
@@ -77,15 +77,15 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 41 | `farbe` | thumbnails | linus | 1,25 | S | 2 | Die Szene ist warm, aber kaum rot |  |
 | 42 | `gesichter` | thumbnails | linus | 0,5 | Z | 0 | Bei T-Flow Smart Home ist auf 98 % der Thumbnails ein Gesicht, bei Jan Pörtner auf 13 % |  |
 | 43 | `elf-titel` | thumbnails | linus | 1,25 | S | 1 | simon42 hat für dieses Video 10 Titel ausprobiert | requires simon42 |
-| 44 | `kein-rezept` | thumbnails | linus | 0,75 | Z | 0 | Fragezeichen im Titel? Dem Publikum egal: 61 zu 64 |  |
+| 44 | `kein-rezept` | thumbnails | linus | 0,75 | Z | 0 | Dem Publikum ist ein Fragezeichen im Titel egal: 61 zu 64 |  |
 | 45 | `sowie` | thumbnails | linus | 1 | S | 0 | Von 88 Titeln mit „sowie“ sind 83 von smartrev |  |
 | 46 | `fernbedient` | experiment | beide | 1,5 | S | 0 | Unser Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille |  |
-| 47 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene. Relativ. |  |
+| 47 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene, relativ |  |
 | 48 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
 | 49 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 506.000 Aufrufen |  |
 | 50 | `danke` | danke | beide | 0,75 | T | 1 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
 
-50 Folien, davon 48 mit der Standard-Anwesenheit sichtbar; geplant 39,5 Min., ohne übersprungene 37,75 Min.
+50 Folien, davon 48 mit der Standard-Anwesenheit sichtbar; geplant 39,75 Min., ohne übersprungene 38 Min.
 
 ## Was sich seit der zweiten Fassung geändert hat
 
@@ -109,7 +109,7 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 
 - `titel`: Tage seit Beginn der Erfassung.
 - `was`: Kanäle, Abos (Summe, nicht bereinigt), Videos, Aufrufe (channel_stats, aktuell), Kommentare (comment_counts.total_fetched), Stunden Material.
-- `warum`: Daten für das Logbuch: erster Messwert, Zahl der Kanäle damals und heute.
+- `warum`: Daten für das Logbuch: Meilensteine aus dem Repo (Migrationen, erste Commits, der Python-Versuch vom 24.05.), die Tage, an denen Kanäle dazukamen, Zahl der Kanäle damals und heute.
 - `wie`: Messwerte gesamt (video_stats + channel_stats), Sekunden je Messwert seit Beginn, Transkripte, Wörter; Basis für den Live-Zähler.
 - `abfragen`: Abfragen und Änderungen der Abozahl je Kanal (alle 39), Verlauf haus:automation (szene M01); dazu „Videos öfter abgefragt als angesehen“ für die Notiz.
 - `raum`: je Kanal Aufrufe gesamt, Kommentare gesamt; Kommentierenden-Muster für den Publikumsanteil (Prod-Aggregat).
@@ -121,7 +121,7 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 - `acht-minuten`: Histogramm der Dauer 6:00–10:00 in 10-s-Klassen seit 2022, Verhältnis.
 - `abos`: Abo-Zuwachs je Kanal seit gemeinsamem Starttag im Juni, absolut und relativ (raum 07).
 - `serverschrank`: Abo-Tagesmaxima Richard Polzer seit Juni, Aufrufe des Serverschrank-Videos (raum 10, szene R01).
-- `kapitel-sprache`: Wörter gesamt, Transkripte, Verhältnis zu „Krieg und Frieden“.
+- `kapitel-sprache`: Wörter gesamt, Transkripte, Verhältnis zur Bibel (Lutherbibel 1912, selbst gezählt).
 - `einfach`: Anteil Videos mit „einfach“, Platz 2 und 3.
 - `tempo`: Wörter/Min. je Kanal, Median der Szene.
 - `fuellwoerter`: je Kanal das Füllwort mit dem höchsten Verhältnis zur Szene; „letztendlich“/„letztlich“.

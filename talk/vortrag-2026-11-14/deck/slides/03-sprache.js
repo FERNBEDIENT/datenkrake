@@ -121,7 +121,8 @@
       badges.push(K.badge({ icon: "youtube", label: "Kanäle", content: F.num(nChannels(ctx)), size: "l" }));
       K.view(el, {
         headline: title,
-        subtitle: v.books != null ? "So viel gesprochener Text wie " + F.rate(v.books) + "-mal „Krieg und Frieden“." : null,
+        // "Halbe Bibel" is a meme; the Luther Bible 1912 counted with the transcript word rule
+        subtitle: v.bibles != null ? "Halbe Bibel? Nein, " + F.plural(v.bibles, "Bibel", "Bibeln", F.rate) + "." : null,
         badges: badges,
       });
     },
@@ -539,7 +540,7 @@
           K.h("p", null, "Jeder Punkt ist ein Wort."),
           K.h("p", null, "Je größer, desto öfter fällt es."),
           K.h("p", null, "Die Farbe zeigt die Gruppe."),
-          K.h("p", null, "Orange: der Ausschnitt gleich."),
+          K.h("p", null, "Orange umrandet ist der Ausschnitt, den wir gleich vergrößern."),
           K.h("p", { class: "muted" }, context),
         ],
       });
@@ -547,7 +548,7 @@
         content: [
           K.h("h2", null, "Die Saugroboter-Insel"),
           K.h("p", null, "Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station."),
-          K.h("p", null, "Ganz unten am Rand, mit eigenem Wortschatz."),
+          K.h("p", null, "Sie liegt ganz unten am Rand und hat ihren eigenen Wortschatz."),
           K.h("p", { class: "muted" }, context),
         ],
       });
@@ -587,7 +588,7 @@
         ? "Jedes zweite Video endet mit Ciao oder Tschüss"
         : F.share(both.share) + " der Videos enden mit Ciao oder Tschüss";
       var second = end != null && end < 0.2 ? "gehört wird es kaum" : "gehört wird es von " + F.share(end);
-      var view = K.view(el, { headline: first + " – " + second, fill: true, layout: "8+4" });
+      var view = K.view(el, { headline: first + ", aber " + second, fill: true, layout: "8+4" });
 
       var g = K.graphCard({ header: "YouTubes „Meistgesehen“-Kurve",
         context: "Je Video relativ zu seiner meistgesehenen Stelle " +

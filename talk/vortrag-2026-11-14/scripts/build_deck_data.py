@@ -196,6 +196,95 @@ def collector_intervals():
     return out
 
 
+# Milestones for the logbook on "warum", dated from the repository itself. The slide holds the
+# texts; a key without a date (not in the repo yet, or after the snapshot) is left out.
+#   zip        first file time in a committed zip (the Python experiment from before the repo, Berlin time)
+#   migration  drizzle's journal entry ("when" in ms) at HEAD
+#   path       first commit that added the path
+#   subject    first commit whose subject matches
+#   author     first commit by that author
+#   first      the first commit of the repo
+REPO_MILESTONES = [
+    ("python_floto", "zip", "legacy/archive/flotomation.zip"),
+    ("python_suz", "zip", "legacy/archive/spielundzeug.zip"),
+    ("db", "migration", "0000_milky_thunderbolt_ross"),
+    ("analysis", "migration", "0001_ambiguous_nextwave"),
+    ("comments", "migration", "0002_tranquil_major_mapleleaf"),
+    ("comment_analysis", "migration", "0003_sad_wasp"),
+    ("upload_time", "migration", "0004_salty_morg"),
+    ("replies", "migration", "0005_dapper_lifeguard"),
+    ("network", "migration", "0007_colossal_menace"),
+    ("thumb_colors", "migration", "0008_green_dragon_lord"),
+    ("repo", "first", None),
+    ("avatars", "migration", "0011_normal_shinko_yamashiro"),
+    ("llm_sponsor", "migration", "0012_yielding_nehzno"),
+    ("quiz", "migration", "0013_tense_vindicator"),
+    ("heatmap", "migration", "0014_noisy_chamber"),
+    ("storyboard", "migration", "0015_foamy_vermin"),
+    ("music", "migration", "0016_wealthy_sharon_ventura"),
+    ("posts", "migration", "0017_goofy_polaris"),
+    ("ads", "migration", "0018_broken_night_nurse"),
+    ("games", "migration", "0019_clumsy_diamondback"),
+    ("kiosk_app", "path", "kiosk-electron"),
+    ("kiosk_app_104", "subject", r"^kiosk-electron 1\.0\.4"),
+    ("grafana", "subject", r"^grafana: engagement-rate dashboard"),
+    ("audit", "path", "analysis/audit-2026-09-12"),
+    ("woerter", "path", "analysis/woerter-karte"),
+    ("prometheus", "subject", r"Prometheus retention"),
+    ("slides", "path", "talk/onlyoffice-chart-plugin"),
+    ("jan", "author", "Jan Marienfeldt"),
+    ("kiosk_pin", "subject", r"pin lock"),
+    ("nako", "path", "kiosk_nako.md"),
+    ("funfacts", "subject", r"random verified fun fact"),
+    ("open_data", "migration", "0024_open_schema"),
+    ("vortrag", "path", "talk/vortrag-2026-11-14"),
+]
+
+
+def repo_history(ts):
+    """{"at": {key: UTC time}, "jan_commits": n} for REPO_MILESTONES, up to the snapshot time ts."""
+    import io, subprocess, zipfile
+    from zoneinfo import ZoneInfo
+    repo = TALK.parents[1]
+    until = ts.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def git(*args, binary=False):
+        out = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, check=True).stdout
+        return out if binary else out.decode("utf-8")
+
+    def utc(d):
+        return d.astimezone(dt.timezone.utc).replace(tzinfo=None)
+
+    # oldest first: (author date, author, subject) of every commit up to the snapshot
+    log = []
+    for line in git("log", "--reverse", f"--until={until}", "--format=%aI%x09%an%x09%s").splitlines():
+        when, author, subject = line.split("\t", 2)
+        log.append((utc(dt.datetime.fromisoformat(when)), author, subject))
+    journal = {e["tag"]: e["when"] for e in json.loads(git("show", "HEAD:packages/db/drizzle/meta/_journal.json"))["entries"]}
+    berlin = ZoneInfo("Europe/Berlin")
+
+    at = {}
+    for key, kind, arg in REPO_MILESTONES:
+        when = None
+        if kind == "zip":
+            zf = zipfile.ZipFile(io.BytesIO(git("show", f"HEAD:{arg}", binary=True)))
+            when = utc(dt.datetime(*min(i.date_time for i in zf.infolist()), tzinfo=berlin))
+        elif kind == "migration" and arg in journal:
+            when = dt.datetime.fromtimestamp(journal[arg] / 1000, dt.timezone.utc).replace(tzinfo=None)
+        elif kind == "path":
+            first = git("log", "--reverse", "--diff-filter=A", f"--until={until}", "--format=%aI", "--", arg).split()
+            when = utc(dt.datetime.fromisoformat(first[0])) if first else None
+        elif kind == "subject":
+            when = next((w for w, _, s in log if re.search(arg, s)), None)
+        elif kind == "author":
+            when = next((w for w, a, _ in log if a == arg), None)
+        elif kind == "first":
+            when = log[0][0] if log else None
+        if when is not None and when <= ts.replace(tzinfo=None):
+            at[key] = when.isoformat(timespec="seconds")
+    return {"at": at, "jan_commits": sum(1 for _, a, _ in log if a == "Jan Marienfeldt")}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("snapshot", help="snapshot folder, e.g. data/csv-2026-10-30")
@@ -301,6 +390,10 @@ def main():
                 pm = header(prod_sql.read_text(encoding="utf-8"), "method")
                 if pm:
                     fact["method"] = f"{method} {pm}"
+        if fid == "warum":
+            fact["repo"] = repo_history(ts)
+            fact["method"] += (" Dazu die Meilensteine aus dem Repo: Datenbank-Migrationen (Drizzle-Journal),"
+                               " erste Commits und die Dateizeiten des Python-Versuchs vom Vorabend.")
         data["facts"][fid] = fact
         timings[fid] = time.time() - t1
 

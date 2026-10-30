@@ -164,7 +164,7 @@ so wie der Kiosk es tut), **ausgeblendet** (die acht versteckten Kanäle sind ra
 | Folie | Zahl | alt | neu | warum |
 |---|---|---|---|---|
 | kapitel-sprache | Wörter / Transkripte | 17 Mio. / knapp 8.000 (v2) | 17,1 Mio. / 8.097 | neue Daten |
-| kapitel-sprache | „Krieg und Frieden“ | 29-mal (FF D081) | 29-mal | gleich (587.287 Wörter, englische Übersetzung) |
+| kapitel-sprache | Vergleich in Büchern | 29-mal „Krieg und Frieden“ (FF D081) | 25 Bibeln | anderer Vergleich: „Halbe Bibel? Nein, 25 Bibeln.“ Lutherbibel 1912 mit 696.962 Wörtern, mit derselben Wortregel gezählt wie die Transkripte |
 | einfach | Anteil Videos mit „einfach“ | 77 %, 6.200 Videos (v2) | 77 %, 6.246 von 8.097 | gleich |
 | einfach | Platz 2 / 3 | „natürlich“ (v2) | „natürlich“ 5.970, „mir“ 5.960 Videos | Definition: direkt gezählt statt aus den gekürzten Listen |
 | tempo | Techpool / Aber Einfach | 207 / 108 (v2) | 207 / 108 | gleich |

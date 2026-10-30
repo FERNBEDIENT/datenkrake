@@ -345,3 +345,26 @@ body.presenter {
   height: calc(32px * var(--deck-zoom));
   color: var(--state-icon-color);
 }
+
+/* warum: the logbook fills the slide. New entries grow in at the top and push the oldest out
+ * of the bottom of the card; --pile-ms gets shorter while the pile speeds up. */
+.deck-pile .card-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.deck-pile .ha-logbook-entry.in {
+  overflow: hidden;
+  animation: deck-pile-in var(--pile-ms, 320ms) ease-out both;
+}
+@keyframes deck-pile-in {
+  from {
+    max-height: 0;
+    min-height: 0;
+    opacity: 0;
+  }
+  to {
+    max-height: calc(80px * var(--deck-zoom));
+    opacity: 1;
+  }
+}

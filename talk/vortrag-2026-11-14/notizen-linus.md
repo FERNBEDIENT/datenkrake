@@ -1,12 +1,12 @@
 # Notizen Linus
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 08:55 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 11:31 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
 ## Start · ab Folie 6
 
-**Stichwort davor** (Jan, Folie 5 Warum?): „[Klick] Oder: Wir verbringen einfach zu viel Zeit miteinander.“ [Übergabe an Linus]
+**Stichwort davor** (Jan, Folie 5 Warum?): „[Klick] Oder, ehrlich gesagt: Wir verbringen einfach zu viel Zeit miteinander.“ [Übergabe an Linus]
 
 ### 6. Wie?
 
@@ -34,15 +34,15 @@ Dahinter stecken Node, TypeScript und PostgreSQL, vorne die Kioske am Stand. Und
 
 Matthias, wir haben deine Abozahl seit Mai 26.625-mal abgefragt. Geändert hat sie sich genau 1-mal, zuletzt im Juli 2026, und seitdem steht sie bei 137.000.
 
-Das liegt nicht an dir, sondern an YouTube: Große Abozahlen zeigt YouTube so grob gerundet an, dass sich die Anzeige nur in großen Sprüngen bewegt. Über die ganze Szene hat nur 0,3 % aller 976.000 Abfragen eine andere Zahl gezeigt als die davor.
+Das liegt übrigens an YouTube und nicht an dir: Große Abozahlen zeigt YouTube so grob gerundet an, dass sich die Anzeige nur in großen Sprüngen bewegt. Über die ganze Szene hat nur 0,3 % aller 976.000 Abfragen eine andere Zahl gezeigt als die davor.
 
-Wir fragen also sehr oft nach, um sehr selten etwas Neues zu erfahren. Bei 528 Videos haben wir sogar öfter nachgeschaut, als sie Aufrufe hatten. Da waren wir wohl das treueste Publikum.
+Wir fragen also ziemlich oft nach und erfahren dabei ziemlich selten etwas Neues. Bei 528 Videos haben wir sogar öfter nachgeschaut, als sie Aufrufe hatten, da waren wir dann wohl das treueste Publikum.
 
 **[Übergabe an Jan]**
 
 *Methode:* Jede Abfrage der Abozahl (channel_stats) der 39 Kanäle seit Beginn der Erfassung; „Änderung“ = die angezeigte Zahl ist anders als bei der Abfrage davor. YouTube zeigt große Abozahlen auf drei Stellen gerundet, über 100.000 bewegt sich die Anzeige also erst nach 1.000 neuen Abos; die echte Zahl ändert sich öfter. Für die Notiz: Videos, die wir öfter abgefragt haben (Zeilen in video_stats), als sie Aufrufe hatten (höchste gemessene Zahl). n = 975.847 Abfragen, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Beim Spitzenreiter unter den öfter abgefragten als angesehenen Videos stehen 721 Abfragen gegen 110 Aufrufe.
 
-**Danach** übernimmt Jan mit Folie 8 Raum: „Bevor es richtig losgeht, ein Blick in den Raum.“
+**Danach** übernimmt Jan mit Folie 8 Raum: „Bevor es richtig losgeht, schauen wir kurz in den Raum.“
 
 ## 01 Videos & Shorts · ab Folie 10
 
@@ -64,7 +64,7 @@ _[Raum raten lassen, 10 s]_
 
 _[auf Klick: Namen zeigen, Auflösung]_
 
-Jeder hat mal klein angefangen. Jeder Punkt ist das erste Video von jemandem, der heute da ist, die Namen sind noch aus. Wessen erstes Video ist das älteste hier im Raum? Ruft ruhig rein.
+Klein angefangen haben wir alle mal. Jeder Punkt hier ist das erste Video von jemandem, der heute da ist, nur die Namen sind noch aus. Wessen erstes Video ist das älteste hier im Raum? Ruft ruhig rein.
 
 **[nur wenn Tristans Smartes Heim da]** [Klick] Es ist Tristan. Sein erstes Video ist vom 21. Februar 2008 und heißt „EEE Pc Touchscreen Kalibrierung & Tests“. Danach kamen 4.698 Tage Funkstille, und dann ging es weiter, als wäre nichts gewesen.
 
@@ -74,7 +74,7 @@ Jeder hat mal klein angefangen. Jeder Punkt ist das erste Video von jemandem, de
 
 **Sonst:** Daneben stehen die Anfänge der anderen, lest ruhig mit.
 
-**[nur wenn verdrahtet, haus:automation da]** Stefan startete mit „homematic Teil 1 - Einführung“, Matthias mit „FHEM mit Siri über iPhone steuern“. Da war früh klar, wohin die Reise geht.
+**[nur wenn verdrahtet, haus:automation da]** Stefan startete mit „homematic Teil 1 - Einführung“, Matthias mit „FHEM mit Siri über iPhone steuern“, da war also früh klar, wohin die Reise geht.
 
 **Sonst:** Bei vielen fing es mit dem an, was damals Smart Home hieß: Homematic, FHEM oder Siri.
 
@@ -88,7 +88,7 @@ Unter allen 39 Kiosk-Kanälen ist übrigens CTech&Media am längsten durchgehend
 
 Auf diesem Chart sieht man den Aufstieg der Shorts. Die gestrichelte Linie ist ihr offizieller Start in Deutschland, der 14. Juli 2021. Die Szene hat sich danach etwas Zeit gelassen: 2021 waren es 17 Shorts, 2022 schon 137.
 
-Und 2026 passiert es: Zum ersten Mal gibt es mehr Shorts als lange Videos, 1.515 gegen 1.412. Lange Videos gibt es dabei kaum weniger, 2025 waren es 1.802. YouTube wird also ein bisschen TikTok, oder vereinfacht gesagt: Es muss mehr hoch als breit sein.
+Und 2026 ist es dann so weit: Zum ersten Mal gibt es mehr Shorts als lange Videos, 1.515 gegen 1.412. Lange Videos gibt es dabei kaum weniger, 2025 waren es 1.802. YouTube wird also ein bisschen TikTok, oder vereinfacht gesagt: Es muss mehr hoch als breit sein.
 
 Die paar Shorts vor der Linie sind ältere Kurzclips, die YouTube nachträglich als Shorts führt.
 
@@ -108,7 +108,7 @@ Die paar Shorts vor der Linie sind ältere Kurzclips, die YouTube nachträglich 
 
 Jan Pörtner, am 7. September 2026 hast du 63 Shorts hochgeladen, an einem einzigen Tag, von der IFA. Auf der Folie seht ihr den September Tag für Tag, und dieser Tag ragt ziemlich heraus. Der nächstgrößte Upload-Tag unter allen 39 Kanälen kommt auf 27.
 
-Zum Vergleich: Wir haben für unseren eigenen Kanal einen ganzen Sommer gebraucht, um 10 Shorts hochzuladen. Dazu später mehr.
+Zum Vergleich: Wir haben für unseren eigenen Kanal einen ganzen Sommer gebraucht, um 10 Shorts hochzuladen, aber dazu kommen wir später noch.
 
 *Methode:* Uploads (lange Videos und Shorts) je Kalendertag in Berliner Zeit; Jan Pörtner im September 2026 und der Tag mit den meisten Uploads eines Kanals überhaupt (39 Kanäle). 2026-09-01 – 2026-09-30, Stand 30. Okt. 2026.
 
@@ -176,7 +176,7 @@ Bei den älteren Videos, als die Grenze noch woanders lag, gibt es den Sprung ni
 
 *Linus · Zusammenhang · 0,75 Min. · nur wenn Richard Polzer da*
 
-Und jetzt mein Lieblingsgraph. Richard, von Juni bis Mitte Oktober hast du 7 Abos dazugewonnen. Dann kam am 18. Oktober 2026 dein Video „Endlich Ordnung im Serverschrank - UniFi 10 Gbits/s Netz“, und bis Ende Oktober kamen 102 neue Abos dazu. Rechts an der Kurve steht, wie schnell das ging.
+Und jetzt kommt mein Lieblingsgraph. Richard, von Juni bis Mitte Oktober hast du 7 Abos dazugewonnen. Dann kam am 18. Oktober 2026 dein Video „Endlich Ordnung im Serverschrank - UniFi 10 Gbits/s Netz“, und bis Ende Oktober kamen 102 neue Abos dazu. Rechts an der Kurve steht, wie schnell das ging.
 
 Das Video steht bei 32.100 Aufrufen, das ist 55-mal so viel, wie der Kanal vorher Abonnenten hatte. Bei kleinen Kanälen zeigt YouTube die Abozahl übrigens genau an, das hier ist also echtes Wachstum und kein Rundungssprung.
 
@@ -190,7 +190,7 @@ Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu 
 
 ## 03 Kommentare · ab Folie 27
 
-**Stichwort davor** (Jan, Folie 26 Ciao): „Das Ciao ist also vor allem für euch selbst.“ [Übergabe an Linus]
+**Stichwort davor** (Jan, Folie 26 Ciao): „Gemessen an der meistgesehenen Stelle jedes Videos, gemittelt über 1.288 Videos, stehen ganz am Ende nur noch 5,6 % der Spitze, das Ciao ist also vor allem für euch selbst.“ [Übergabe an Linus]
 
 ### 27. Kapitel: Kommentare
 
@@ -282,7 +282,7 @@ Ihr besucht euch auch gegenseitig. Gezählt haben wir nur eure Kanal-Accounts, a
 
 Die Überschrift sagt, wer von euch schon bei allen anderen hier war. Die Linie im Diagramm heißt: bei allen anderen im Raum schon kommentiert.
 
-Und rechts steht die stille Verehrung: Wer dort steht, hat beim anderen oft kommentiert, und zurück kam bisher nichts. Heute Abend wäre eine Gelegenheit.
+Und rechts steht die stille Verehrung: Wer dort steht, hat beim anderen oft kommentiert, und zurück kam bisher nichts, heute Abend wäre also eine gute Gelegenheit.
 
 *Methode:* Kommentare, die ein Kanal-Account der 39 Kanäle unter Videos eines anderen der 39 Kanäle geschrieben hat (eigener Kanal ausgeschlossen), aus der privaten Kommentartabelle als Summe je Paar (Prod-Aggregat, ohne Texte, keine Privatpersonen). Der Browser zählt, bei wie vielen anderen Anwesenden ein Creator kommentiert hat. Offen verfügbar ist nur die Zahl der Kommentierenden je Kanal. n = 39 Kanäle, Stand 30. Okt. 2026.
 
@@ -358,7 +358,7 @@ Die häufigste einzelne Farbe ist übrigens Braun mit 15 %, und 41 % der auf
 
 **Sonst:** [weiter]
 
-**[nur wenn simon42 da]** Und jetzt zu einem Video mit sehr vielen Titeln.
+**[nur wenn simon42 da]** Und jetzt kommen wir zu einem Video mit sehr vielen Titeln.
 
 **Sonst:** Titel werden übrigens fleißig getestet: 395 Videos hatten mehr als einen Titel, und welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit.
 
@@ -390,7 +390,7 @@ In der ganzen Szene hatten 395 Videos mehr als einen Titel und 3.100 mehr als ei
 
 Gibt es ein Rezept für den Titel, der gewinnt? Wir haben alle entschiedenen Titel-Tests angeschaut, bei denen genau einer der Titel ein Fragezeichen hatte. Das sind 125 Duelle aus 248 Tests von 27 Kanälen.
 
-Das Publikum hat 61-mal den Titel mit Fragezeichen gewählt und 64-mal den ohne. Das ist ein Münzwurf. Ob ihr im Titel eine Frage stellt, ist eurem Publikum offenbar ziemlich egal.
+Das Publikum hat 61-mal den Titel mit Fragezeichen gewählt und 64-mal den ohne, das ist also praktisch ein Münzwurf. Ob ihr im Titel eine Frage stellt, ist eurem Publikum offenbar ziemlich egal.
 
 Und noch einmal, weil es wichtig ist: Welcher Titel bleibt, entscheidet nicht YouTube. YouTube verteilt nur, wie oft welche Version gezeigt wird, gewählt wird mit Klicks und Wiedergabezeit.
 
@@ -426,7 +426,7 @@ Zum Schluss kommen Titelwörter mit Besitzer. Manche Wörter stehen fast nur in 
 
 **Sonst:** Ein Ausrufezeichen steht beim mittleren Kanal in 25 % der Titel.
 
-Damit sind wir durch mit den Daten der anderen. Jetzt kommen unsere eigenen.
+Damit sind wir mit den Daten der anderen durch, und jetzt kommen unsere eigenen.
 
 **[Übergabe an beide]**
 
@@ -440,15 +440,15 @@ _[Wer spricht, steht am Absatzanfang]_
 
 _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist; sonst den letzten Absatz weglassen]_
 
-[Linus] Und jetzt das Selbstexperiment aus dem Titel. Aus der Datenkrake heraus haben wir einen eigenen Kanal gegründet: FERNBEDIENT, Smart Home auf eigener Hardware, ohne fremde Cloud.
+[Linus] Und jetzt kommt das Selbstexperiment aus dem Titel. Aus der Datenkrake heraus haben wir einen eigenen Kanal gegründet: FERNBEDIENT, Smart Home auf eigener Hardware, ohne fremde Cloud.
 
-[Jan] Das Ergebnis: 2 Videos und 10 Shorts, hochgeladen an genau 2 Freitagen, dem 24. Juli 2026 und dem 7. August 2026. Online sind davon noch 2 Videos und 7 Shorts. Zusammen hatten sie mindestens 8.900 Aufrufe, 89 % davon über die Shorts.
+[Jan] Rausgekommen sind dabei 2 Videos und 10 Shorts, hochgeladen an genau 2 Freitagen, dem 24. Juli 2026 und dem 7. August 2026. Online sind davon noch 2 Videos und 7 Shorts. Zusammen hatten sie mindestens 8.900 Aufrufe, 89 % davon über die Shorts.
 
 [Linus] Allein für das erste Video haben wir 4 Titel und 4 Thumbnails getestet, ganz wie die Großen. Das Video stand zuletzt bei 725 Aufrufen, über den Gewinnertitel hat also eine sehr kleine Jury entschieden.
 
-[Jan] Und dann war Funkstille. Die Zahl rechts zählt jeden Tag weiter, seit unserem letzten Upload am 7. August 2026.
+[Jan] Und dann war erst mal Funkstille. Die Zahl rechts zählt seit unserem letzten Upload am 7. August 2026 jeden Tag weiter.
 
-[Linus] Unser Learning: YouTube ist anstrengend. Wir haben eine Datenkrake gebaut, die frische Videos alle 5 Minuten anschaut, und selbst schaffen wir kein Video im Quartal. Großen Respekt an alle hier im Raum, die das Woche für Woche machen.
+[Linus] Gelernt haben wir vor allem, dass YouTube anstrengend ist. Wir haben eine Datenkrake gebaut, die frische Videos alle 5 Minuten anschaut, und selbst schaffen wir kein Video im Quartal. Deshalb großen Respekt an alle hier im Raum, die das Woche für Woche machen.
 
 [Jan] [Nur wenn rechts Willkommens-Kommentare stehen:] Gefreut haben uns eure Kommentare unter unseren Videos, ein paar von euch haben uns in der Szene begrüßt. [Zitate vorlesen] Danke dafür.
 
@@ -458,17 +458,17 @@ _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist
 
 *Linus & Jan · Zusammenhang · 1,5 Min.*
 
-_[auf Klick: „Relativ.“ und der Vergleich rechts]_
+_[auf Klick: „relativ“ am Ende der Überschrift und der Vergleich rechts]_
 
 _[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempel]_
 
-[Jan] Und das Wachstum? Laut Kiosk-Rangliste sind wir der am schnellsten wachsende Kanal der Szene, hochgerechnet plus 135 % im Monat. Das klingt gut, bis man sieht, dass wir bei 3 Abos angefangen haben.
+[Jan] Beim Wachstum liegen wir dafür ganz vorn: Laut Kiosk-Rangliste sind wir der am schnellsten wachsende Kanal der Szene, hochgerechnet plus 135 % im Monat. Das klingt gut, bis man sieht, dass wir bei 3 Abos angefangen haben.
 
 [Linus] Vor dem ersten Video hatten wir 24 Abos, kurz danach 86. Das nächste Video hat dann kaum noch etwas bewegt, heute stehen wir bei 103. Das letzte neue Abo kam am 18. Oktober 2026, danke an die Person, wer immer das war.
 
 **[nur wenn simon42, Spiel und Zeug da]** [Jan] [Klick] Wobei das natürlich nur relativ gilt. Unsere 100 neuen Abos holt simon42 im Schnitt in 4,8 Stunden und Spiel und Zeug in 25, also ungefähr an einem Tag.
 
-**Sonst:** [Jan] [Klick] Wobei das natürlich nur relativ gilt. Rechts steht, wie lange die Schnellsten hier im Raum für unsere 100 Abos brauchen, und das sind Stunden, keine Monate.
+**Sonst:** [Jan] [Klick] Wobei das natürlich nur relativ gilt. Rechts steht, wie lange die Schnellsten hier im Raum für unsere 100 Abos brauchen, und da geht es um Stunden und nicht um Monate.
 
 [Linus] Und die Kiosk-Rangliste hält uns sogar für den fleißigsten Kanal der Szene, mit 5,5 Uploads pro Woche. Gezählt hat sie eben nur die 2 Freitage, an denen wir hochgeladen haben.
 
@@ -510,9 +510,9 @@ Und damit kommen wir zum Schluss.
 
 _[auf Klick: Assist-Dialog „Datenkrake“, dann Fragen]_
 
-[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, 116.000-mal, eure eigenen Antworten eingerechnet. Und es ist auch unseres.
+[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, 116.000-mal, eure eigenen Antworten eingerechnet, und heute Abend ist es ehrlich gesagt auch unseres.
 
-[Linus] Also geben wir es zurück: an alle Creator hier im Raum, an alle, die erklären, antworten, herzen und hochladen, und an die Community, die das alles kommentiert.
+[Linus] Also geben wir es zurück, und zwar an alle Creator hier im Raum und überhaupt an alle, die erklären, antworten, herzen und hochladen, und natürlich an die Community, die das alles kommentiert.
 
 **[nur wenn Spiel und Zeug da]** [Jan] [zu Andreas schauen] Und ganz besonders an Andreas und Spiel und Zeug fürs Gastgeben.
 
