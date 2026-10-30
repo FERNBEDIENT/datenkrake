@@ -26,10 +26,17 @@ export function TabPicker({
               <span>{t.label}</span>
             </>
           );
-          return t.key === active ? (
-            <span key={t.key} className="k-game-pick active" aria-current="page">{body}</span>
-          ) : (
-            <Link key={t.key} href={href(t.key)} className="k-game-pick" data-nav="tab">
+          // the current tab links to itself, like the top tab row: a tap at the end of
+          // a long list goes back to its top
+          const on = t.key === active;
+          return (
+            <Link
+              key={t.key}
+              href={href(t.key)}
+              className={`k-game-pick${on ? " active" : ""}`}
+              aria-current={on ? "page" : undefined}
+              data-nav="tab"
+            >
               {body}
             </Link>
           );
