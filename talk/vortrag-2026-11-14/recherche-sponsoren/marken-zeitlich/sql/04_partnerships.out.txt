@@ -1,0 +1,149 @@
+=== channel-brand pairs with Werbezeilen in >= 3 calendar years
+           channel        brand  videos  years  span_years               first                last  lines                         kinds  with_transcript  spoken_videos
+SmarthomeAssistent         nuki      12      5         8.4 2017-11-28 17:08:39 2026-04-15 16:11:32      4                 testgeraet:12                9            0.0
+SmarthomeAssistent      vorwerk      17      5         7.7 2018-03-21 20:43:17 2025-11-25 15:20:10     10                 testgeraet:17                7            1.0
+SmarthomeAssistent      ecovacs      85      8         7.6 2019-04-03 16:57:42 2026-10-23 15:33:51     25                 testgeraet:85               54            0.0
+    technik inside         benq       6      4         7.5 2019-03-09 13:15:01 2026-09-06 15:44:41      6        testgeraet:5,werbung:1                4            2.0
+SmarthomeAssistent     roborock     146      8         7.4 2019-05-13 02:57:13 2026-10-17 09:04:17     45                testgeraet:146               81           12.0
+SmarthomeAssistent         eufy      16      7         7.2 2019-05-20 16:18:22 2026-08-08 09:55:36      6                 testgeraet:16                8            0.0
+SmarthomeAssistent        dyson      47      7         6.5 2020-03-22 15:50:42 2026-09-24 08:42:23     24                 testgeraet:47               21            7.0
+SmarthomeAssistent        bosch      17      7         6.4 2020-05-17 14:47:53 2026-09-25 17:27:03     10                 testgeraet:17               13            4.0
+SmarthomeAssistent       dreame     137      7         6.1 2020-09-12 15:18:13 2026-10-29 18:16:14     35                testgeraet:137               86            0.0
+SmarthomeAssistent       tineco      70      7         6.1 2020-08-30 19:06:56 2026-09-21 16:19:57     17                 testgeraet:70               37            1.0
+SmarthomeAssistent    switchbot      28      7         6.1 2020-08-25 18:54:38 2026-10-02 09:16:08      9          testgeraet:26,code:2               13            4.0
+SmarthomeAssistent         tado       3      3         6.1 2019-10-27 20:27:04 2025-12-07 10:36:07      3                  testgeraet:3                2            0.0
+          smartrev      reolink       4      3         6.0 2019-04-07 17:00:03 2025-04-13 12:39:34      4        testgeraet:3,werbung:1                2            3.0
+    Spiel und Zeug      sevdesk      30      7         5.8 2020-12-26 09:00:12 2026-10-13 20:21:28     25             code:29,werbung:1               14            0.0
+SmarthomeAssistent        aqara      22      6         5.5 2021-02-28 12:56:42 2026-09-05 22:12:21     12                 testgeraet:22                9            0.0
+    technik inside         nuki      11      5         5.3 2021-02-21 10:00:01 2026-06-01 18:00:38      7           testgeraet:9,code:2                8            5.0
+SmarthomeAssistent        tedee       4      4         5.2 2021-01-15 13:23:56 2026-03-24 15:07:01      4                  testgeraet:4                3            0.0
+SmarthomeAssistent      netatmo       3      3         5.2 2020-10-29 17:30:22 2026-01-23 15:43:14      3                  testgeraet:3                1            0.0
+SmarthomeAssistent        govee      24      6         5.1 2021-08-13 20:46:39 2026-09-05 23:14:53      3                 testgeraet:24                7            0.0
+SmarthomeAssistent        shark      29      6         5.0 2021-11-07 15:04:14 2026-10-27 09:47:35      8                 testgeraet:29               13            6.0
+SmarthomeAssistent      reolink       8      4         5.0 2021-02-19 21:03:54 2026-02-10 09:21:01      3                  testgeraet:8                4            0.0
+SmarthomeAssistent       xiaomi      12      4         4.7 2021-02-04 15:44:57 2025-10-30 08:32:32      7          testgeraet:11,code:1                5            3.0
+    technik inside    switchbot       9      4         4.7 2022-02-26 09:00:03 2026-10-26 18:00:17      8        testgeraet:7,werbung:2                4            1.0
+SmarthomeAssistent      netgear       3      3         4.3 2020-01-23 20:34:30 2024-05-07 11:00:26      2                  testgeraet:3                1            2.0
+SmarthomeAssistent      samsung      10      5         4.2 2021-04-21 19:14:35 2025-07-02 12:49:26      6                 testgeraet:10                6            3.0
+SmartHome yourself      reolink       4      3         4.2 2021-09-22 06:30:19 2025-11-27 10:01:34      4                     werbung:4                1            0.0
+          smartrev        aqara       5      3         4.1 2022-09-14 17:16:40 2026-10-06 12:05:07      5 werbung:2,code:2,testgeraet:1                3            4.0
+          smartrev       shelly       5      3         4.1 2022-06-15 16:30:10 2026-07-22 11:00:21      5        werbung:3,testgeraet:2                4            2.0
+    Spiel und Zeug   hellofresh      12      5         3.3 2022-09-29 12:00:11 2026-01-17 09:01:14     12                       code:12                9            9.0
+SmarthomeAssistent    mammotion       8      4         3.3 2023-05-26 18:09:03 2026-09-04 10:35:19      3                  testgeraet:8                6            0.0
+SmarthomeAssistent     synology       3      3         3.3 2021-01-27 18:10:01 2024-05-31 18:03:36      2                  testgeraet:3                0            0.0
+    technik inside        tedee       5      3         3.0 2023-05-28 10:00:15 2026-06-01 18:00:38      4                  testgeraet:5                5            2.0
+       Flotomation       sonoff       9      4         2.9 2023-02-23 09:47:58 2026-01-31 20:18:30      8                     werbung:9                7            0.0
+    Spiel und Zeug          eve       6      4         2.9 2022-12-17 09:00:56 2025-11-08 09:00:53      6                        code:6                4            0.0
+SmartHome yourself        aqara       5      4         2.9 2023-11-24 12:00:28 2026-10-06 07:30:26      5        werbung:4,testgeraet:1                3            1.0
+SmarthomeAssistent       segway       5      4         2.9 2023-08-22 10:19:19 2026-07-03 08:20:12      2                  testgeraet:5                2            0.0
+SmartHome yourself       pcbway      43      4         2.6 2020-10-08 12:25:18 2023-05-10 12:00:00     10                    werbung:43               20            0.0
+      SmartHomeFox        shark      26      3         2.6 2024-02-23 17:30:05 2026-10-15 19:00:08     10                       code:26               21            2.0
+SmarthomeAssistent        anker      15      3         2.6 2023-04-06 19:03:52 2025-11-20 08:44:16      8                 testgeraet:15                4            2.0
+          Alex Kly        anker       4      3         2.6 2024-04-06 10:37:54 2026-10-30 15:00:31      4                     werbung:4                4            3.0
+    Spiel und Zeug        anker       4      3         2.5 2024-03-09 09:00:35 2026-09-10 08:02:53      4                        code:4                3            2.0
+      Marc testet…       shelly       5      3         2.4 2024-02-03 18:00:08 2026-07-08 18:00:14      3           code:3,testgeraet:2                2            1.0
+SmarthomeAssistent       narwal       6      3         2.2 2023-06-26 20:07:28 2025-09-04 15:02:03      3                  testgeraet:6                1            0.0
+    technik inside        aqara       8      3         2.1 2024-08-10 09:00:37 2026-09-06 15:44:41      7 testgeraet:5,werbung:2,code:1                8            5.0
+           simon42    switchbot       7      3         2.0 2024-07-03 17:00:58 2026-07-08 17:00:36      7              werbung:6,code:1                5           10.0
+           simon42    mammotion       6      3         2.0 2024-06-10 13:30:07 2026-06-10 17:00:14      5                     werbung:6                2            1.0
+SmarthomeAssistent         mova      72      3         1.9 2024-12-09 12:54:10 2026-10-20 14:14:01     28                 testgeraet:72               50           10.0
+           simon42     remindme      19      3         1.9 2024-10-03 10:00:02 2026-08-30 08:30:03      7                    werbung:19               15           10.0
+           simon42      reolink      12      3         1.9 2024-11-17 08:00:23 2026-10-06 10:00:04     12              werbung:8,code:4                9            3.0
+SmarthomeAssistent homematic ip      10      3         1.7 2024-10-03 10:48:33 2026-06-01 17:41:17      5                 testgeraet:10                5            0.0
+SmarthomeAssistent         yale       5      3         1.7 2024-05-17 11:03:50 2026-01-26 16:13:29      3                  testgeraet:5                3            0.0
+SmartHome yourself         dreo       4      3         1.7 2024-09-11 18:00:48 2026-06-10 12:00:11      4 werbung:2,testgeraet:1,code:1                3            3.0
+       Flotomation    switchbot       4      3         1.4 2024-10-27 10:00:27 2026-04-03 15:00:00      4                     werbung:4                4            3.0
+
+=== same, without loans (code or werbung only)
+           channel      brand  videos  years  span_years               first                last
+    Spiel und Zeug    sevdesk      30      7         5.8 2020-12-26 09:00:12 2026-10-13 20:21:28
+SmartHome yourself    reolink       4      3         4.2 2021-09-22 06:30:19 2025-11-27 10:01:34
+    Spiel und Zeug hellofresh      12      5         3.3 2022-09-29 12:00:11 2026-01-17 09:01:14
+    Spiel und Zeug        eve       6      4         2.9 2022-12-17 09:00:56 2025-11-08 09:00:53
+       Flotomation     sonoff       9      4         2.9 2023-02-23 09:47:58 2026-01-31 20:18:30
+          Alex Kly      anker       4      3         2.6 2024-04-06 10:37:54 2026-10-30 15:00:31
+SmartHome yourself     pcbway      43      4         2.6 2020-10-08 12:25:18 2023-05-10 12:00:00
+      SmartHomeFox      shark      26      3         2.6 2024-02-23 17:30:05 2026-10-15 19:00:08
+    Spiel und Zeug      anker       4      3         2.5 2024-03-09 09:00:35 2026-09-10 08:02:53
+           simon42  mammotion       6      3         2.0 2024-06-10 13:30:07 2026-06-10 17:00:14
+           simon42  switchbot       7      3         2.0 2024-07-03 17:00:58 2026-07-08 17:00:36
+           simon42   remindme      19      3         1.9 2024-10-03 10:00:02 2026-08-30 08:30:03
+           simon42    reolink      12      3         1.9 2024-11-17 08:00:23 2026-10-06 10:00:04
+SmartHome yourself      aqara       4      3         1.9 2024-11-21 17:00:05 2026-10-06 07:30:26
+       Flotomation  switchbot       4      3         1.4 2024-10-27 10:00:27 2026-04-03 15:00:00
+
+=== Spiel und Zeug x sevdesk: videos with a Werbezeile per year (spoken read in transcript)
+  2020: 1 (0 spoken; 0 with transcript)  e.g. 08:03 Sponsor: sevDesk
+  2021: 4 (0 spoken; 2 with transcript)  e.g. 07:56 sevDesk Werbung (Code: SUZ2021)
+  2022: 6 (0 spoken; 3 with transcript)  e.g. 07:50 Sponsor sevDesk (Code: SUZ2022)
+  2023: 3 (0 spoken; 1 with transcript)  e.g. 07:42 sevDesk (Code: SUZ2023)
+  2024: 4 (0 spoken; 0 with transcript)  e.g. ⚠️ Spare jetzt 50% bei sevdesk mit dem Code SUZ2024 https://zeug.cool/sevdesk
+  2025: 6 (0 spoken; 3 with transcript)  e.g. ⚠️ Spare jetzt 50% bei sevdesk mit dem Code SUZ2025:
+  2026: 6 (0 spoken; 5 with transcript)  e.g. ⚠️ Spare jetzt 70% bei sevdesk mit dem Code SUZ2026: https://zeug.cool/sevdesk (bis 09.02.2026)
+
+=== SmartHome yourself x pcbway: videos with a Werbezeile per year (spoken read in transcript)
+  2020: 6 (0 spoken; 2 with transcript)  e.g. WERBUNG: KOSTENLOSE PCB durch 5$ Gutschein für Neuregistrierung bei PCBWay: https://www.pcbway.com/setinvite.a
+  2021: 29 (0 spoken; 12 with transcript)  e.g. WERBUNG: Erhalte jetzt deine ersten 2-lagigen Platinen bei PCBWay KOSTENLOS dank des 5$ Willkommens-Bonus für 
+  2022: 7 (0 spoken; 5 with transcript)  e.g. WERBUNG: Günstige und schnelle PCB, 3D Druck Fertigungs-Dienstleistungen https://www.pcbway.com/setinvite.aspx
+  2023: 1 (0 spoken; 1 with transcript)  e.g. Werbung:  $5 für 10 PCBs und 3D Drucke ab $4.98 + Express 24h Service unter: https://www.pcbway.com/setinvite.
+
+=== Spiel und Zeug x hellofresh: videos with a Werbezeile per year (spoken read in transcript)
+  2022: 3 (3 spoken; 3 with transcript)  e.g. Mit dem Gutscheincode SPIELUNDZEUG sparst Du in Deutschland und Österreich bis zu 90€ auf Deine ersten 4 Boxen
+  2023: 3 (1 spoken; 1 with transcript)  e.g. 🥗 HelloFresh jetzt mit Code HELLOSPIELUNDZEUG unverbindlich testen und 90€ sparen!
+  2024: 2 (1 spoken; 1 with transcript)  e.g. 🥗 Mit dem Code HELLOXSPIELUNDZEUG gibt es bis zu 120€ Rabatt + 1 Jahr lang ein Gratis-Dessert zu jeder Bestell
+  2025: 3 (3 spoken; 3 with transcript)  e.g. 🥗 Mit dem Code HELLOXSPIELUNDZEUG120 gibt es bis zu 120€ Rabatt + 1 Jahr lang ein Gratis-Dessert zu jeder Best
+  2026: 1 (1 spoken; 1 with transcript)  e.g. 🥗 Mit dem Code HFSPIELUNDZEUGX120 gibt es bis zu 120 € Rabatt für Neukunden + 3 Monate lang ein Gratis-Goodie 
+
+=== SmarthomeAssistent x roborock: videos with a Werbezeile per year (spoken read in transcript)
+  2019: 11 (1 spoken; 6 with transcript)  e.g. An dieser Stelle möchte ich mich auch bei Roborock für die Bereitstellung des Testgeräts bedanken!
+  2020: 9 (0 spoken; 4 with transcript)  e.g. An dieser Stelle möchte ich mich auch bei Roborock für die Bereitstellung des Testgeräts bedanken!
+  2021: 6 (0 spoken; 3 with transcript)  e.g. An dieser Stelle möchte ich mich auch bei Roborock für die Bereitstellung des Testgeräts bedanken!
+  2022: 12 (0 spoken; 4 with transcript)  e.g. An dieser Stelle möchte ich mich auch bei Roborock für die Bereitstellung der Testgeräte bedanken!
+  2023: 25 (1 spoken; 5 with transcript)  e.g. An dieser Stelle möchte ich mich auch bei Roborock für die Bereitstellung des Testgerätes bedanken!
+  2024: 13 (1 spoken; 7 with transcript)  e.g. An dieser Stelle möchte ich mich auch bei Roborock für das Testgerät bedanken!
+  2025: 26 (5 spoken; 19 with transcript)  e.g. An dieser Stelle möchte ich mich auch bei Roborock für das Testgerät bedanken!
+  2026: 44 (4 spoken; 33 with transcript)  e.g. An dieser Stelle möchte ich mich auch bei Roborock für das Testgerät bedanken!
+
+=== sevdesk codes at Spiel und Zeug
+pub_local  code_year
+2020       NaN          1
+2021       2021.0       4
+2022       2022.0       6
+2023       2023.0       3
+2024       2024.0       4
+2025       2025.0       6
+2026       2026.0       6
+discount per year: {2024: <ArrowStringArray>
+['50']
+Length: 1, dtype: str, 2025: <ArrowStringArray>
+['50', '60', '70']
+Length: 3, dtype: str, 2026: <ArrowStringArray>
+['70', '60']
+Length: 2, dtype: str}
+description versions with a SUZ code: 47, with a code year != publication year: 0 []
+
+=== SmarthomeAssistent: 758 videos thank a brand for a test device (758 of 1296 long videos), 47 brands, 2017-11-28 to 2026-10-29
+brand
+roborock     146
+dreame       137
+ecovacs       85
+mova          72
+tineco        70
+dyson         47
+shark         29
+switchbot     26
+roborock per year: {2019: 11, 2020: 9, 2021: 6, 2022: 12, 2023: 25, 2024: 13, 2025: 26, 2026: 44}
+=== HelloFresh at Spiel und Zeug: 12 videos, 12 different codes
+          pub_local    video_id                  code eur
+2022-09-29 12:00:11 v5QFTFtqD3w          SPIELUNDZEUG  90
+2022-10-22 09:00:08 MCayBntBlqk        SPIELUNDZEUG90  90
+2022-11-12 09:00:08 CxxSe2-m07Y        SPIELUNDZEUG22 100
+2023-02-18 09:00:00 a_yo-3t3Rg0     HELLOSPIELUNDZEUG  90
+2023-03-11 09:00:18 eXGHof6BRus           SPIELZEUG03 NaN
+2023-05-13 09:00:30 dnG6FKynaVU     FRESHSPIELUNDZEUG NaN
+2024-08-31 09:00:04 4MXDcqb0Aw4    HELLOXSPIELUNDZEUG 120
+2024-10-19 09:00:19 MblPSS6De54  HELLOSPIELUNDZEUG120 120
+2025-01-04 09:00:30 QK8csnIjqFw HELLOXSPIELUNDZEUG120 120
+2025-02-22 09:00:35 Zg7Kdq1kF50       HFXSPIELUNDZEUG 120
+2025-05-01 08:02:44 _agAmQqnzMI HELLOSPIELUNDZEUGX120 120
+2026-01-17 09:01:14 yUQ5BbHD_dI    HFSPIELUNDZEUGX120 120

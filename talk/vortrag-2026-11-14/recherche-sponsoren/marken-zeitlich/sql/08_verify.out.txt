@@ -1,0 +1,49 @@
+-- snapshot csv-2026-10-30b, export 2026-10-30 17:08:06 UTC, 39 kiosk channels
+
+Count
+155
+
+y | videos
+2020 | 8
+2022 | 4
+2023 | 2
+2024 | 5
+2025 | 4
+2026 | 9
+
+key | d | id | line
+smarthomeassistent | 2021-08-25 | hfd9whv4_Tc | Im Shop von SwitchBot bekommt ihr 10 % Rabatt mit dem Code "10Florian"!
+smart_live | 2021-08-27 | dRqN9O9jruE | Im Weiteren bekommst du mit dem Code 💰 10smartlivenet 💰 dauerhaft 10% im Switchbot Store!
+smart_live | 2021-09-03 | a1N8uY0ipYQ | Im Weiteren bekommst du mit dem Code 💰 10smartlivenet 💰 dauerhaft 10% im Switchbot Store!
+verdrahtet | 2021-09-07 | fS7YUmmEmA0 | Es gibt 10% auf alle Artikel im Switchbot Shop wenn Du den Code 10Verdrahtet nutzt! 
+smart_live | 2021-09-08 | OVfDZi5m8rU | Im Weiteren bekommst du mit dem Code 💰 10smartlivenet 💰 dauerhaft 10% im Switchbot Store!
+smart_live | 2021-09-10 | XX1-TpcgkDI | Im Weiteren bekommst du mit dem Code💰  10smartlivenet 💰 dauerhaft 10% im Switchbot Store!
+smart_live | 2021-10-10 | TP5LSHr-CdQ | Im Weiteren bekommst du mit dem Code 💰 10smartlivenet 💰 dauerhaft 10% im Switchbot Store!
+smart_live | 2021-11-20 | hRCgJGbUZMI | Im Weiteren bekommst du mit dem Code 💰 10smartlivenet💰  dauerhaft 10% im Switchbot Store!
+smartrev | 2021-11-21 | E-dticG55jc | SwitchBot Store Rabatt 35% mit Code 82021BFDE
+verdrahtet | 2021-11-22 | ifHCEaHLzJ8 | Sichere Dir 35% auf die Produkte! Den folgenden Code kannst Du im SwitchBot Store sowie bei Amazon nutzen: 82021BFDE
+smartrev | 2021-11-24 | rFmacobObq0 | SwitchBot Store Rabatt 35% mit Code 82021BFDE
+smartrev | 2021-11-28 | 2WlyM6KMcwU | SwitchBot Store Rabatt 35% mit Code 82021BFDE
+smart_live | 2022-02-02 | 2AfCkBY1O3M | ⚠️Im Weiteren bekommst du mit dem Code 💰 10smartlivenet 💰 dauerhaft 10% im Switchbot Store!
+smart_live | 2022-04-02 | l_UdFoO0p8c | ⚠️Dir gefällt der Meter Plus und du möchtest mich unterstützen. Bitte nutze dafür meinen persönlichen Store Link samt dem Discount Code 💰 10smartlivenet 💰 im SwitchBot Store. Die 10% bekommst du immer mit diesem Code!
+smart_live | 2022-04-15 | -XXtGWgAx2w | ⚠️Dir gefällt der Switchbot Curtain und du möchtest mich unterstützen. Bitte nutze dafür meinen persönlichen Store Link samt dem Discount Code💰10smartlivenet💰im SwitchBot Store. Die 10% bekommst du immer mit diesem Code!
+smart_live | 2022-07-01 | vPZrhTuy5CU | Dir gefällt Switchbot und du möchtest mich unterstützen? Bitte nutze dafür meinen persönlichen Store Link samt dem Discount Code 💰 10smartlivenet 💰 Die 10% bekommst du mit diesem Coupon dauerhaft!
+smart_live | 2022-12-17 | Mzh-j_YC124 | Bitte nutze dafür meinen persönlichen Store Link samt Rabatt Code 💰 10smartlivenet 💰 im SwitchBot Store. Die 10% bekommst du dauerhaft das ganze Jahr!
+smart_live | 2023-02-26 | T2TyaRobPzo | Bitte nutze dafür meinen persönlichen Store Link samt Rabatt Code 💰 10smartlivenet 💰 im SwitchBot Store. Die 10% bekommst du dauerhaft das ganze Jahr!
+smart_live | 2025-03-04 | 2uIaJuPt3WA | Erhalte 10% Rabatt zusätzlich mit dem Code: 10smartlivenet
+smart_live | 2025-05-27 | tHvgh-WIlgU | ‼️ Erhalte 10% Rabatt zusätzlich mit dem Code: 10smartlivenet ‼️
+smart_live | 2025-06-10 | XJRK8xBXI4A | ‼️ Erhalte 10% Rabatt zusätzlich mit dem Code: 10smartlivenet ‼️
+
+key | d | id | line
+flotomation | 2022-02-20 | sHIXFPxcczk | Im Briefkasten sind zwei Aqara Fensterkontakte verbaut, einer in der Klappe und einer in der Briefkastentüre. Die Automationslogik läuft in Home Assistant ab: Die Klappe setzt einen Boolean Wert auf On sobald die Klappe geöffnet wird. Die Briefkasten Türe resettet den Wert da nur wir den Schlüssel haben. Sabotiert wird dies nur durch ein „Oh schon wieder nur Werbung“ und dem sofortigen Schließen der Türe. Bis zum nächsten Einwurf. Homekit visualisiert den Briefkasten. Achja: Vibrationssensoren kamen nicht in Frage, da es sich um einen Gemeinschaftsbriefkasten handelt und die Briefkästen der Nachbarn diese Vibrationen auch auslösen würden.
+
+Count
+13
+
+d | id | ch | said_sponsor | said_buchhaltung
+2021-06-05 | vGJ1LYxzSBk | 07:56 sevDesk | False | True
+2022-02-12 | 1zOcvjCiGfA | 07:50 sevDesk | False | True
+2022-03-05 | sk7CE2LoVEg | 12:47 Sponsor sevDesk | True | True
+2022-06-18 | VMw8DnwDj_w | 05:58 sevDesk | False | True
+2023-07-15 | qoA5RfK7K1U | 07:00 sevDesk | True | True
+

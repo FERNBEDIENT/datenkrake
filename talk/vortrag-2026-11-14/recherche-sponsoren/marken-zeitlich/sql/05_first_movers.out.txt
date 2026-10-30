@@ -1,0 +1,138 @@
+channels per brand (code or werbung):
+brand
+aqara        12
+switchbot    11
+ugreen        8
+flexispot     7
+reolink       7
+ecoflow       7
+zendure       7
+sonoff        6
+shelly        6
+eufy          5
+dreo          5
+anker         5
+roborock      5
+nuki          5
+mova          5
+x-sense       5
+meross        4
+geekom        3
+logitech      3
+
+=== aqara: 12 channels; first 2024-03-20, second 2024-11-21, median channel start 2025-11-24
+  2024-03-20 | smartrev | bc8pB9zug2Q | werbung | Cooles neues Feature vom Radarsensor FP2 sowie sparen mit Aq | Dieses Video enthält viele Aqara Produkte die hauptsächlich selbst gekauft sind - trotzdem möchte ich darauf h
+  2024-11-21 | SmartHome yourself | 5A28A9EW944 | werbung | Home Assistant: Voll automatische Garagentoröffnung mit ESPH | Aqara Deals: (Werbung)
+  2024-12-04 | simon42 | 4iRxkzd70XY | werbung | 🏡 Rollos für nur 15 € SMART machen & mit Home Assistant ste | 👉 https://go.simon42.com/Aqara_Smoke_Sensor (Werbung)
+  2025-06-05 | T-Flow Smart Home | TXGIVi8_FVw | werbung | So viel Neues – aber das Beste: DER BUG IST WEG! 💥 Home Assi | 🛒 (Werbung) Aqara Deals zum „verlängerten Vatertag“!
+  2025-07-13 | Flotomation | u0hmjP2eyjY | werbung | Mit dem U200 von Aqara schlüssellos in Griechenland | Mit dem U200 von Aqara gehts jetzt auch in Griechenland schlüssellos in das Ferienhaus und das barrierefrei nu
+  2025-07-14 | verdrahtet | 1SVrrjjaITs | werbung | Alles, was ich mir wünsche - Aqara G410 im Langzeittest | ve | Danke an Aqara für die Unterstützung bei diesem Projekt!
+  2025-11-24 | technik inside | HlpVntE4K68 | code | Smart Heizen 2025: 4 Matter Thermostate im großen Vergleich! | Aqara W600 Thermostat (15% Rabatt: TECHW600DE) *: https://amzn.to/44trKnD
+  2026-04-20 | smattex | b-v5Ymr7Cd0 | werbung | Smarter Alltag: Haustierfütterung nie wieder vergessen! #sho | Nie mehr raten, ob dein Haustier gefüttert wurde! Der Aqara P100 Bewegungssensor erinnert dich zuverlässig. Da
+  2026-09-19 | Spiel und Zeug | 14g2yHNI17s | code | Dein Zuhause kann jetzt Gedanken lesen | Aqara FP400 https://link.amazon/B01OYHa6K (mit dem Code SPIEL10 sparst du 10% bis 30.09.2026)
+  2026-10-06 | Alles Automatisch | DCBCx-4F2E4 | code | Amazon Prime Deal Days + Gewinnspiel: 11 echte Smart-Home-De | - Aqara Pet Feeder C1, mit dem Code PETC1DEAL5 sparst du 5 %: https://www.amazon.de/dp/B0B9XZ96PH?maas=maas_ad
+  2026-10-06 | Tristans Smartes Heim | BYpbvB3DP7s | werbung | Zigbee2MQTT in Home Assistant einrichten – Schritt für Schri | 🛒 Aqara-Promo | Werbung
+  2026-10-06 | haus:automation | lbsV_LKzWaw | werbung | Zero to Hero: TC002 mit Awtrix NG ist der Wahnsinn! | (Werbung) Aqara Prime Deal Days
+  channels per year: {2024: 3, 2025: 5, 2026: 10}
+
+=== switchbot: 11 channels; first 2021-08-25, second 2021-08-27, median channel start 2024-07-03
+  2021-08-25 | SmarthomeAssistent | hfd9whv4_Tc | code | SwitchBot Kamera, Bewegungssensor & Kontaktsensor im Test -  | Im Shop von SwitchBot bekommt ihr 10 % Rabatt mit dem Code "10Florian"!
+  2021-08-27 | Smart-Live | dRqN9O9jruE | code | Switchbot Indoor Camera im Praxistest - Wie schlägt sich die | Im Weiteren bekommst du mit dem Code 💰 10smartlivenet 💰 dauerhaft 10% im Switchbot Store!
+  2021-09-07 | verdrahtet | fS7YUmmEmA0 | code | Switchbot - Was kann das System? Integration in den ioBroker | Es gibt 10% auf alle Artikel im Switchbot Shop wenn Du den Code 10Verdrahtet nutzt!
+  2021-11-21 | smartrev | E-dticG55jc | code | Die Switchbot Familie und für dich zu gewinnen! Überraschend | SwitchBot Store Rabatt 35% mit Code 82021BFDE
+  2024-06-21 | Meine smarte Welt | TPRkrpprffY | werbung | Unboxing SwitchBot Lock Pro | Die Firma SwitchBot hat mir ein Testgerät zur Verfügung gestellt. Aus diesem Grund habe ich das Video als Werb
+  2024-07-03 | simon42 | xMNgfTm5Nrg | code | So einen Wisch-Saugroboter habe ich noch nie gesehen 🤯 | → Vom 9. Juli bis zum 15. Juli gibt es bis zu 40% Rabatt auf alle Produkte im Amazon Store und auf der Website
+  2024-10-27 | Flotomation | 4XTPWBBBqlc | werbung | Smartlock vs Zimmertüre #switchbot | In diesem Video zeige ich dir endlich mein neues Smart Lock am Schlafzimmer! Ich wollte schon länger ein smart
+  2025-02-10 | Tristans Smartes Heim | p7TAKx_6UXk | code | SwitchBot K10 Plus Pro Combo im Test – Home Assistant Integr | Switchbot 10% Rabatt: 10UPCRE9NNOZCP
+  2025-11-01 | Spiel und Zeug | c3C56GbcnE8 | code | Was für eine Schnapsidee! | SwitchBot https://amzn.to/4oru7PV (mit dem Code RECAP10OFF sparst du 10 % auf alles bis 07.11.2025)
+  2026-06-23 | technik inside | 8MLoAbaBQIs | werbung | Die besten Prime Day Angebote für dein Smart Home! | Vielen Dank an SwitchBot, @NarwalDeutschland  , MOVA und Aqara für die Unterstützung bei diesem Video.
+  2026-06-23 | T-Flow Smart Home | 4-ipjIBMtog | werbung | Bei SwitchBot muss ALLES raus! | PRIME DAY DEAL CHECK 🤑 | (Werbung) Der Prime Day steht an und bei SwitchBot fallen die Preise. Vergiss unübersichtliche Listen – in die
+  channels per year: {2021: 4, 2022: 1, 2023: 2, 2024: 3, 2025: 5, 2026: 4}
+
+=== ugreen: 8 channels; first 2025-06-15, second 2025-07-05, median channel start 2025-11-06
+  2025-06-15 | Flotomation | pXrhqcRSnmw | werbung | Mein neues NAS das UGREEN DXP 4800 Plus #werbung | Mein neues NAS, das UGREEN DXP 4800 Plus ist mein neuer Netzwerkspeicher. Im zukünftigen YouTube Video gibt es
+  2025-07-05 | Spiel und Zeug | A52TxpIzt7c | code | Gartenbewässerung aus dem Baumarkt für den Urlaub | Spare bei der neuen UGREEN NAS Serie mit Code „SPIEL5OFF“ 5% auf reduzierte Preise*
+  2025-09-17 | simon42 | oPeevX3PiXg | werbung | Dieses Dashboard ist so krass, dass sogar meine Frau es lieb | (Werbung) Schluss mit Kabelsalat! Dank der neuen UGREEN Nexode Retractable Serie hatte ich auf der IFA und jet
+  2025-10-03 | smart home & more | 6Vo14l1Z_tM | werbung | UGREEN NAS DXP8800 Plus & DXP4800 Plus – Proxmox, Unraid & m | ⚖️ Hinweis / Werbung: Dieses Video ist in Zusammenarbeit mit UGREEN entstanden. Meine Meinung und Erfahrungen 
+  2025-11-06 | T-Flow Smart Home | iJITiTmSJvY | code | 🚀 Home Assistant 2025.11 – Die neuen Automation-Features sin | Hol dir die neue UGREEN NASync DH2300 mit bis zu 12 % Rabatt mit dem Code DHNAS2025:
+  2025-12-08 | technik inside | ejY1Gn3i8nE | werbung | Der ultimative Smart Lock Einsteiger-Guide: Alles was du wis | ▬▬▬🔗 #UGREEN Produkte(Anzeige) 🔗  ▬▬▬
+  2026-04-25 | smarterkram | ya0PC8MbeqM | werbung | Schluss mit teurer Smart Home Hardware: Dein perfekter Start | Dieses Video wird unterstützt von UGREEN, die mit der DXP4800 Pro ein super interessantes NAS im Angebot haben
+  2026-09-27 | CTech&Media | _JG88CBAz5w | werbung | So erfährst du SOFORT, wenn dein Smart Home offline geht! | 03:26 - Sponsor: UGREEN NAS / Home Server
+  channels per year: {2025: 6, 2026: 4}
+
+=== flexispot: 7 channels; first 2019-01-07, second 2022-09-24, median channel start 2024-11-22
+  2019-01-07 | verdrahtet | afM2Vug2Bws | werbung | Flexispot E2S im Kurztest | verdrahtet [4K] | #Werbung #Flexispot
+  2022-09-24 | Spiel und Zeug | PFlsEV5H8FU | code | Ich bin 6 Monate bei der Arbeit gegangen 🚶 | 🤑 10% Rabatt auf den Flexispot Stehschreibtisch Q8 mit Code: SPIELUNDZEUG
+  2024-08-09 | Stecker Checker | JlxIrv3_hgg | werbung | Ein höhenverstellbarer Schreibtisch mit 4 Beinen und 4 Motor | Vielen Dank an Flexispot, die als Sponsor dieses Videos den Schreibtisch, den Stuhl und die schwebende Glühbir
+  2024-11-22 | Marc testet… | 97Kc000hhi8 | code | Deutscher Wechselrichter für Balkonkraftwerke mit Mobilfunk  | Mein FlexiSpot Schreibtisch E2Q , mit 220 € Rabatt am Black Friday mit dem Code: BFE2Q
+  2026-01-19 | technik inside | 14eMdl5ugUg | werbung | Studio-Umbau eskaliert: 5 krasse Upgrades für mein Office! | ▬▬▬🔗 Meine FlexiSpot Ausstattung (Werbung) 🔗  ▬▬▬
+  2026-05-18 | Tristans Smartes Heim | oDUdchF1mww | werbung | Home Assistant aufräumen: So verbesserst du deinen Health Sc | 05:08 FlexiSpot Werbung
+  2026-10-11 | T-Flow Smart Home | UT_pwWst3VU | werbung | 🤯 Home Assistant 2026.10: Deine Dashboard-Karten können jetz | (Werbung) Hol dir deinen individuellen FlexiSpot Tisch! FlexiSpot E1 Pro: https://amznto.psce.pw/T-Flow
+  channels per year: {2019: 1, 2022: 1, 2024: 2, 2026: 4}
+
+=== reolink: 7 channels; first 2021-09-22, second 2024-11-17, median channel start 2025-07-21
+  2021-09-22 | SmartHome yourself | xOZ4UnTGqmo | werbung | REOLINK DUO - Die neue DUAL-OBJEKTIV IP-Kamera mit Personen- | WERBUNG: Im Heutigen Video stelle ich euch die neue dual-Objektiv Sicherheitskamera von Reolink vor. Die Reoli
+  2024-11-17 | simon42 | OpST-s8yofQ | werbung | #Reolink Batterie🔋 Kameras in Home Assistant & Altas PT Ultr | → https://go.simon42.com/Reolink_Altas_PT_Ultra - Reolink (Werbung)
+  2025-04-13 | smartrev | ETn6SO8wb0g | werbung | Günstig mit ColorX Reolink CX410C sowie die Akku Türklingel  | Transparenz: Die Geräte wurden von Reolink zur Verfügung gestellt ohne weitere Auflagen! Bezahlte Werbung.
+  2025-07-21 | Flotomation | 0kc9Ix2xarg | werbung | Smart Home unterwegs: Reolink Kameras im Griechenland Test | Dieses Video wurde unterstützt durch Reolink. Die gezeigten Produkte wurden mir zur Verfügung gestellt.
+  2025-07-25 | Alex Kly | yFMquhAxp04 | werbung | Reolink Floodlight vs. DIY Raspberry Pi 5 Kamera – der bruta | Danke Reolink für die Kooperation.
+  2025-12-25 | T-Flow Smart Home | Cy5pVY3BpRA | werbung | Wozu noch PTZ Cams? Reolink Fisheye im Test! | (Werbung) Hol dir hier die FishEye Cam direkt bei Reolink mit aktuell 15% Rabatt:
+  2026-04-16 | Meine smarte Welt | ZYX_EB5tUZs | werbung | Tschüss AOSU! Warum ich für Home Assistant zur Reolink Altas | Dieses Video entstand mit freundlicher Unterstützung von Reolink. Das Reolink Altas PT Ultra Kit sowie der Hom
+  channels per year: {2021: 1, 2024: 2, 2025: 6, 2026: 4}
+
+=== ecoflow: 7 channels; first 2024-06-01, second 2025-03-29, median channel start 2025-04-16
+  2024-06-01 | SmartHomeFox | VX0TaOY9DMs | code | Extra Hausnetz Power: Ecoflow Delta 2Max & LFP Batterie im T | Ecoflow LFP Batterie mit Rabattcode „EFEUAFF8":
+  2025-03-29 | Spiel und Zeug | noEMWfvNRc8 | code | TEDEE GO 2 im Vergleichstest | Mit dem Code SPIELUNDZEUG5 sparst du 5 % auf der EcoFlow Website: https://zeug.cool/river3-web
+  2025-03-30 | T-Flow Smart Home | b9FkNxJB7Rk | werbung | Dein Balkonkraftwerk: So holst du ALLES raus ⚡️🔋 – mit Home  | Das Ganze wird von EcoFlow gesponsert – aber wie immer bekommst du meine ehrliche Meinung und jede Menge Praxi
+  2025-04-16 | technik inside | m--tZY3lWUg | werbung | EcoFlow will deine Stromrechnung killen! 💸 | Vielen Dank an EcoFlow für die Kooperation und Einladung zum Event.
+  2025-06-08 | Jan Pörtner | KecK5nDjSVQ | werbung | EcoFlow Stream Pro 1/3 - All-in-One Batteriespeicher | Bis 2 | Anzeige | In diesem Video zeige ich euch den neuen EcoFlow Stream Pro Batteriespeicher. Wir schauen uns die ei
+  2025-08-07 | Smartzeug | Avukw0oaT9Y | code | Erfahrt wie wir an einem runden Balkon 🏡 ein EcoFlow Stream  | 5% Rabatt zusätzlich auch auf reduzierte Artikel mit dem Code "smartzeug5" im EcoFlow Shop!
+  2025-12-30 | Marc testet… | tor0ynr6mfs | code | Jahresrückblick 2025 Highlights und Ausblick auf 2026 | 10% bei Ecoflow nur bis 1.1. 2026 code: marctestet10
+  channels per year: {2024: 1, 2025: 6, 2026: 4}
+
+=== zendure: 7 channels; first 2024-09-24, second 2024-10-10, median channel start 2025-05-14
+  2024-09-24 | Techpool | VwGAmLxcV0o | code | Der Alleskönner! - Zendure Hyper 2000 für PV-Anlagen, Balkon | Solltet ihr Interesse haben den Hyper2000 zu kaufen, könnt ihr mit dem Code S05TGK2FB1SB nochmal 3% auf der Ze
+  2024-10-10 | Smartzeug | UbpGy1yJWRE | code | Zendure BKW Hyper 2000 + Speicher AB2000S Review | Mit dem Code 47RAYYA3GK9H bekommt ihr 5% auf die Geräte von Zendure unter dem folgenden Link: https://shrsl.co
+  2024-12-02 | Tristans Smartes Heim | tmJhFyL9w8A | code | ZENDURE Hyper 2000 mit Home Assistant als Photovoltaik-Nachr | Zendure Hyper 2000 vom Hersteller kaufen: https://zendure.de/products/solarflow-hyper-2000 mit 3% Rabatt und d
+  2025-05-14 | Jan Pörtner | iI6Qo4tEVkM | werbung | So einfach kann Energieunabhängigkeit sein! Mit Energielösun | ANZEIGE | Ich habe vor einiger Zeit ein Balkonkraftwerk installiert und meine Sicht auf Energie hat sich kompl
+  2025-12-20 | verdrahtet | ZwK3TIhVtSQ | code | Speicher mit eingebautem FEUERLÖSCHER? 🧯 SolarFlow 800 Plus  | 🛒 Zendure Online Shop: Nutze den Code für 5% Rabatt: 6T2G25 (Gültig bis 28.02.2026)
+  2026-09-25 | Alex Kly | QmvnRVjZxgE | code | 100% LOKAL? Zendure2400AC zur Nulleinspeisung? | Zendure 2400 Wechselrichter (AC Inverter): https://joybuy.pxf.io/rENd1d * Code: ZEND50  Endpreis mit Code: 949
+  2026-09-26 | smarterkram | vu0NEKi05xQ | werbung | Home Assistant in 5 Minuten startklar? Dieses Set behauptet  | Bezahlte Zusammenarbeit mit Zendure.
+  channels per year: {2024: 3, 2025: 3, 2026: 2}
+
+=== sonoff: 6 channels; first 2020-03-29, second 2023-02-23, median channel start 2025-07-04
+  2020-03-29 | smartrev | xJ_kX3j0UCs | werbung | Sonoff 5V Adapter + Sonoff Zigbee mit Conbee/CC2531 + Relais | Sonoff 5V Adapter + Sonoff Zigbee mit Conbee/CT2531 + Relais mit Dry Kontakt für sagenhafte 2.99$ - viel Spass
+  2023-02-23 | Flotomation | nqJ69pYfWXM | werbung | Sonoff NSPanel LoveLaceUI Tour | #werbung durch #produktplatzierung @SONOFF
+  2025-01-29 | simon42 | aAl7pK6F7Tw | werbung | ⚡️ Home Assistant 2025: So nutzt du Thread RICHTIG! (OHNE Mu | → https://go.simon42.com/Sonoff_ZBDongle_E_mediarath (Werbung)
+  2025-07-04 | Smart-Live | cMPgCmC8xhA | code | Pool Temperatur auslesen mit einer smarten Display Lösung vo | 🛒 Interesse am Sensor? Dann spare 10% auf den Pool Sensor direkt bei Sonoff mit dem Code: SMARTLIVENSONOFF
+  2025-12-20 | smarterkram | C58gpg5JRXw | werbung | Das muss mal gesagt werden! 😡 | - 10% Rabatt bei SONOFF mit dem Code "smarterkram": https://sonoff.tech/discount/smarterkram?ref=smarterkram (
+  2026-09-07 | Jan Pörtner | T1LdJt_tSqY | werbung | Sonoff CAM-S3W | Kompakte Indoorkamera für die Fensterscheib | Die neue Sonoff Cam S3W im Check: kompakte Überwachungskamera für dein Zuhause.Wir schauen uns auf der IFA 202
+  channels per year: {2020: 1, 2023: 1, 2024: 1, 2025: 4, 2026: 3}
+
+=== shelly: 6 channels; first 2022-06-15, second 2025-05-07, median channel start 2026-05-08
+  2022-06-15 | smartrev | S2by4x0NMFA | werbung | Vermisstenanzeige: Shelly / DeconZ Yama yama / Nanoleaf Line | Vermisstenanzeige: Shelly / DeconZ Yama Yama / Nanoleaf Line Skins / Nuki Sicherheit und vieles mehr - viel Sp
+  2025-05-07 | simon42 | ZTkl309J51M | werbung | Shelly Gen4 👉 Ist DAS die Zukunft für dein Smart Home? (ZigB | → https://go.simon42.com/Shelly_Gen4 (Werbung)
+  2026-03-27 | Alex Kly | 5B4vuGbS6AA | werbung | 100% LOKAL! Solakon One ohne Cloud steuern? + Die beste Null | Ich packe das System aus (inklusive PV-Modulen und Erweiterungsakku), zeige Hardware-Highlights wie 4 MPPT-Ein
+  2026-05-08 | Marc testet… | Trrok9QRhSE | code | Ecotracker endlich in Ecoflow integriert wird Powerstream un | * Rabattcode   MARCTESTET für alles andere bei Ecoflow                                                        
+  2026-07-11 | Flotomation | IJX-HmiV2r8 | werbung | Shelly Wall Display via USB? | Falls ihr das nachmachen wollt: Der Umbau erfolgt natürlich auf eigene Verantwortung. 😉 #werbung #shelly
+  2026-07-22 | technik inside | sChP-pHssRs | werbung | smarte Steckerleisten sind unnötig?! | Vielen Dank an Shelly für die Kooperation.
+  channels per year: {2022: 1, 2025: 1, 2026: 6}
+
+=== brands with codes on >= 2 channels: date the second channel's first code appeared
+  2021-08-27 | switchbot | 7 channels with a code
+  2024-01-18 | nuki | 2 channels with a code
+  2024-10-10 | zendure | 5 channels with a code
+  2024-11-22 | flexispot | 2 channels with a code
+  2025-03-29 | ecoflow | 5 channels with a code
+  2025-05-22 | roborock | 3 channels with a code
+  2025-09-04 | x-sense | 3 channels with a code
+  2025-09-07 | dreo | 5 channels with a code
+  2025-11-06 | ugreen | 2 channels with a code
+  2025-11-24 | aqara | 6 channels with a code
+  2025-12-07 | meross | 3 channels with a code
+  2026-04-15 | geekom | 2 channels with a code
+  2026-05-15 | eufy | 4 channels with a code
+  2026-06-03 | reolink | 2 channels with a code
+  2026-07-24 | tibber | 2 channels with a code
+  2026-08-30 | internxt | 2 channels with a code
+  2026-09-06 | emma | 2 channels with a code

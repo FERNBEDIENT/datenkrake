@@ -1,0 +1,68 @@
+=== widest 7-day wave per brand, all kinds
+aqara: 7 channels, 2026-10-04 23:10 to 2026-10-06 18:23, 7 videos
+shelly: 4 channels, 2026-07-05 08:30 to 2026-07-11 23:19, 4 videos
+ecoflow: 3 channels, 2026-03-29 07:00 to 2026-04-04 09:00, 3 videos
+mova: 3 channels, 2026-05-06 10:04 to 2026-05-12 08:15, 4 videos
+roborock: 3 channels, 2025-11-10 18:00 to 2025-11-15 09:00, 3 videos
+anker: 2 channels, 2024-04-06 09:42 to 2024-04-06 10:37, 2 videos
+bosch: 2 channels, 2025-11-20 18:18 to 2025-11-24 18:00, 2 videos
+dreame: 2 channels, 2025-12-21 18:57 to 2025-12-28 10:09, 2 videos
+dreo: 2 channels, 2025-09-07 20:52 to 2025-09-09 16:42, 2 videos
+eufy: 2 channels, 2026-05-15 17:56 to 2026-05-22 16:30, 2 videos
+govee: 2 channels, 2021-08-08 12:24 to 2021-08-13 20:46, 2 videos
+jackery: 2 channels, 2025-06-18 11:56 to 2025-06-19 08:14, 2 videos
+meross: 2 channels, 2025-12-02 08:28 to 2025-12-07 07:20, 2 videos
+nuki: 2 channels, 2026-03-24 10:00 to 2026-03-24 10:00, 2 videos
+reolink: 2 channels, 2025-07-21 15:30 to 2025-07-25 13:01, 2 videos
+
+=== widest 7-day wave per brand, without loans (code or werbung)
+aqara: 7 channels, 2026-10-04 23:10 to 2026-10-06 18:23, 7 videos
+ecoflow: 3 channels, 2026-03-29 07:00 to 2026-04-04 09:00, 3 videos
+shelly: 3 channels, 2026-07-05 08:30 to 2026-07-11 23:19, 3 videos
+dreo: 2 channels, 2025-09-07 20:52 to 2025-09-09 16:42, 2 videos
+eufy: 2 channels, 2026-05-15 17:56 to 2026-05-22 16:30, 2 videos
+meross: 2 channels, 2025-12-02 08:28 to 2025-12-07 07:20, 2 videos
+reolink: 2 channels, 2025-07-21 15:30 to 2025-07-25 13:01, 2 videos
+sonoff: 2 channels, 2026-01-17 07:00 to 2026-01-21 13:21, 2 videos
+switchbot: 2 channels, 2021-08-25 21:13 to 2021-08-27 12:00, 2 videos
+ugreen: 2 channels, 2025-09-27 09:00 to 2025-10-03 08:45, 2 videos
+zendure: 2 channels, 2026-09-25 15:44 to 2026-09-26 07:30, 2 videos
+anker: 1 channels, 2024-03-09 09:00 to 2024-03-09 09:00, 1 videos
+anthbot: 1 channels, 2025-09-10 15:46 to 2025-09-10 15:46, 1 videos
+avm: 1 channels, 2024-02-21 19:31 to 2024-02-21 19:31, 1 videos
+benq: 1 channels, 2026-09-06 15:44 to 2026-09-06 15:44, 1 videos
+
+=== every 7-day wave with >= 4 channels, without loans
+aqara | 2026-10-04 to 2026-10-06 | 7 channels | alles_automatisch, haus_automation, simon42, smarthome_yourself, smartrev, t_flow, tristan
+
+=== widest 7-day wave per brand, description (no loans) OR spoken
+aqara: 9 channels, 2026-10-04 17:16 to 2026-10-07 15:49: alex_kly, alles_automatisch, haus_automation, simon42, smarthome_yourself, smartrev, t_flow, techpool, tristan
+switchbot: 4 channels, 2024-10-23 16:30 to 2024-10-27 10:00: flotomation, smart_live, smarthome_yourself, verdrahtet
+ecoflow: 3 channels, 2025-06-08 18:00 to 2025-06-14 09:00: jan_poertner, spiel_und_zeug, technik_inside
+shelly: 3 channels, 2026-07-05 08:30 to 2026-07-11 23:19: flotomation, marc_testet, simon42
+anker: 2 channels, 2023-10-10 14:59 to 2023-10-14 18:00: marc_testet, verdrahtet
+dreame: 2 channels, 2026-05-08 18:15 to 2026-05-09 09:05: meine_smarte_welt, simon42
+dreo: 2 channels, 2024-09-11 17:03 to 2024-09-13 18:30: smarthome_yourself, verdrahtet
+dyson: 2 channels, 2025-10-26 17:45 to 2025-11-02 11:15: smarthomeassistent, smarthomefox
+eufy: 2 channels, 2026-05-15 17:56 to 2026-05-22 16:30: achnina, smarthome_yourself
+meross: 2 channels, 2025-12-02 08:28 to 2025-12-07 07:20: flotomation, t_flow
+
+=== aqara 2026-10-01 to 2026-10-09: Werbezeilen
+2026-10-04 23:10 | T-Flow Smart Home | hQy5U7Oicb0 | werbung | llm=True | (Werbung) 🤑 💸 PRIME DEAL DAYS bei Aqara am 6. und 7. Oktober! Satte Rabatte und zuätzlich noch 5% mit TFLOW5 für folgende Gadgets:
+2026-10-06 07:30 | SmartHome yourself | c974TdQQvMk | werbung | llm=True | Werbung | In diesem Video zeige ich dir die Aqara Geräte, die bei mir nicht nur zum Testen herumliegen, sondern tatsächlich im Alltag zum Ei
+2026-10-06 10:00 | simon42 | xK03dCCiF3U | code | llm=True | 🎟️ *Aqara-Gutscheincode SIMONPBDD* – extra Rabatt on top, u. a. auf FP300, FP400, Türklingel & Smart Lock U200 (gültig 06.–07.10.)
+2026-10-06 11:16 | Alles Automatisch | DCBCx-4F2E4 | code | llm=True | - Aqara Pet Feeder C1, mit dem Code PETC1DEAL5 sparst du 5 %: https://www.amazon.de/dp/B0B9XZ96PH?maas=maas_adg_2293051E0165B4FDC76BB125441B
+2026-10-06 12:05 | smartrev | dxtrWcGdD9s | werbung | llm=True | #########Aqara bei Amazon - Werbung###########
+2026-10-06 16:10 | Tristans Smartes Heim | BYpbvB3DP7s | werbung | llm=True | 🛒 Aqara-Promo | Werbung
+2026-10-06 18:23 | haus:automation | lbsV_LKzWaw | werbung | llm=True | (Werbung) Aqara Prime Deal Days
+channels: 7, videos: 7, LLM also flagged: 7
+=== aqara 2026-10-01 to 2026-10-09: other videos naming the brand in title or description, no Werbezeile
+2026-10-01 07:31 | smattex | ShYq3RDl8hk | title=False | Welcher Matter Controller passt zu dir? Einstieg schon unter 30 €
+2026-10-03 18:00 | Richard Polzer | A-L041xlUoE | title=False | Was blieb nach 2 Wochen noch im Kopf - IFA 26
+2026-10-04 09:30 | Smart Dome | ni5dNfIVgWA | title=False | SwitchBot in Home Assistant: Welche Integration ist die richtige?
+2026-10-04 17:16 | Techpool | uuCSsRalg0s | title=False | Ordnung für die Familie OHNE Abo! - Daely Calendar
+2026-10-04 20:12 | Jan Pörtner | Lm5snxBSCNA | title=True | Aqara FP 400 -  Matter over Thread Präsenzsensor mit Zonen und Personenerkennung
+2026-10-05 17:00 | Smart-Live | HcZ8vd8Cw30 | title=True | Eine Kamera, fünf Geräte? Die Aqara G5 Pro im Realitäts-Check
+2026-10-07 08:52 | T-Flow Smart Home | aL4zBwSvKW4 | title=True | Letzter Tag Prime Deal Days! Aqara Schnapper! #shorts
+2026-10-07 15:49 | Alex Kly | XorCsf2XLNo | title=True | Aqara FP400 im Test: Warum das Licht zu spät angeht
+

@@ -1,0 +1,39 @@
+=== long videos Jan-Oct with a paid Werbezeile
+      videos  paid  channels   pct
+y                                 
+2024    1136    46        30   4.0
+2025    1459    90        35   6.2
+2026    1405   141        39  10.0
+
+per channel (paid videos Jan-Oct):
+y                   2024  2025  2026                     ch
+key                                                        
+simon42               10    17    36                simon42
+spiel_und_zeug        11    14    18         Spiel und Zeug
+t_flow                 0    11    18      T-Flow Smart Home
+smarterkram            0     1    13            smarterkram
+marc_testet            0     2     8           Marc testet…
+technik_inside         1     5     8         technik inside
+alex_kly               1     5     6               Alex Kly
+smarthome_yourself     3     2     5     SmartHome yourself
+alles_automatisch      1     0     5      Alles Automatisch
+smartrev               3     3     4               smartrev
+achnina                0     1     3                achNina
+smart_home_more        0     1     2      smart home & more
+smarthomefox           5     5     2           SmartHomeFox
+tristan                0     2     2  Tristans Smartes Heim
+ctech_media            0     0     2            CTech&Media
+channels with >= 1 paid video: {2024: 14, 2025: 21, 2026: 23}
+
+without simon42:
+      videos  paid  pct
+y                      
+2024    1077    36  3.3
+2025    1401    73  5.2
+2026    1350   105  7.8
+
+LLM (claude-haiku-5-5 only), long videos Jan-Oct with a non-store sponsor brand:
+  2024: 148 of 415 analysed (35.7 %)
+  2025: 171 of 451 analysed (37.9 %)
+  2026: 279 of 689 analysed (40.5 %)
+all long videos Jan-Oct per year: {2024: 1136, 2025: 1459, 2026: 1405}

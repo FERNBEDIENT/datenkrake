@@ -1,0 +1,3 @@
+segments kept: (28161, 4142)
+videos with a transcript (39 channels): 8100
+video-brand pairs with a spoken sponsor word nearby: 428
