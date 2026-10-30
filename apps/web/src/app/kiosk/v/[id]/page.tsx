@@ -586,16 +586,6 @@ export default async function KioskVideoPage({
         </section>
       )}
 
-      {tab === "inhalt" && storyboard && (
-        <section className="k-card">
-          <div className="k-card-h">
-            <span>Vorschaubilder</span>
-            <span className="k-card-note" style={{ margin: 0 }}>Storyboard · {storyboard.totalFrames} Bilder</span>
-          </div>
-          <Storyboard data={storyboard} />
-        </section>
-      )}
-
       {tab === "inhalt" && llm && (llm.keyTakeaways.length > 0 || llm.notableClaims.length > 0) && (
         <div className="k-grid-2">
           {llm.keyTakeaways.length > 0 && (
@@ -654,6 +644,18 @@ export default async function KioskVideoPage({
               + {products.length - shownProducts.length} weitere genannt
             </p>
           )}
+        </section>
+      )}
+
+      {/* last on the tab: hundreds of frames, which would push the key points and
+          products screens down */}
+      {tab === "inhalt" && storyboard && (
+        <section className="k-card">
+          <div className="k-card-h">
+            <span>Vorschaubilder</span>
+            <span className="k-card-note" style={{ margin: 0 }}>Storyboard · {storyboard.totalFrames} Bilder</span>
+          </div>
+          <Storyboard data={storyboard} />
         </section>
       )}
 
