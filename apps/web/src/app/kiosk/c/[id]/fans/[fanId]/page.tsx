@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtTs, fmtRate } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDateTime, fmtRate } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BarsV, HBars, SentimentBar } from "@/components/KioskCharts";
@@ -49,7 +49,7 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
         <Link href={`/kiosk/c/${id}/fans`} className="k-back">← Superfans · {channelTitle}</Link>
         <h1>{name}</h1>
         <p>
-          {fmtNum(a.comments)} Kommentare unter {fmtNum(a.videos)} Videos · von {fmtTs(a.firstSeen)} bis {fmtTs(a.lastSeen)}
+          {fmtNum(a.comments)} Kommentare unter {fmtNum(a.videos)} Videos · vom {fmtDateTime(a.firstSeen, { time: false })} bis {fmtDateTime(a.lastSeen, { time: false })}
           {a.authorChannelId.startsWith("UC") ? (
             <>
               {" · "}
@@ -128,7 +128,7 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
               <div className="k-comment-meta">
                 {cm.replyLevel > 0 ? "Antwort" : "Kommentar"}
                 {cm.replies > 0 ? ` · ${fmtNum(cm.replies)} Antworten` : ""}
-                {cm.postedAt ? ` · ${fmtTs(cm.postedAt)}` : ""}
+                {cm.postedAt ? ` · ${fmtDateTime(cm.postedAt)}` : ""}
               </div>
             </Link>
           ))}

@@ -146,6 +146,30 @@ export function fmtAgo(iso: string | null | undefined): string {
   return unit(Math.floor(months / 12), "Jahr", "Jahren");
 }
 
+// Date and time for visitors, in Berlin time: "14. Dez. 2022, 17:00 Uhr" (kiosk_nako.md).
+// fmtTs below is the raw UTC form for the admin pages.
+const MONTHS_SHORT = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
+export function fmtDateTime(iso: string | null | undefined, opts: { time?: boolean } = {}): string {
+  if (!iso) return EMPTY;
+  const d = new Date(iso);
+  if (!isFinite(d.getTime())) return EMPTY;
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("de-DE", {
+      timeZone: "Europe/Berlin",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(d)
+      .map((p) => [p.type, p.value]),
+  );
+  const date = `${Number(parts.day)}.${NBSP}${MONTHS_SHORT[Number(parts.month) - 1]}${NBSP}${parts.year}`;
+  return opts.time === false ? date : `${date}, ${parts.hour}:${parts.minute}${NBSP}Uhr`;
+}
+
 export function fmtTs(iso: string | null | undefined): string {
   if (!iso) return EMPTY;
   return new Date(iso).toISOString().slice(0, 19).replace("T", " ");

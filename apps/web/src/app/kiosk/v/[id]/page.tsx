@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDuration, fmtTs, fmtDec, fmtAgo, fmtRate, fmtPct } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtDuration, fmtDateTime, fmtDec, fmtAgo, fmtRate, fmtPct } from "@/lib/fmt";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SentimentBar } from "@/components/KioskCharts";
@@ -394,7 +394,7 @@ export default async function KioskVideoPage({
         <h1>{canonical?.title ?? video.id}</h1>
         <p>
           {fmtShort(latest?.views ?? null)} Aufrufe · {fmtDuration(video.durationS)} ·{" "}
-          veröffentlicht {fmtTs(video.publishedAt)} ·{" "}
+          veröffentlicht am {fmtDateTime(video.publishedAt)} ·{" "}
           <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noreferrer">↗ auf YouTube</a>
         </p>
       </div>
@@ -409,23 +409,25 @@ export default async function KioskVideoPage({
             {latest?.comments != null && <div className="k-tile"><div className="v">{fmtShort(latest.comments)}</div><div className="l">Kommentare</div></div>}
             {likeRate != null && <div className="k-tile"><div className="v">{fmtPct(likeRate)}</div><div className="l">Like-Quote</div></div>}
             <div className="k-tile"><div className="v">{fmtDuration(video.durationS)}</div><div className="l">{video.isShort ? "Short" : "Dauer"}</div></div>
+            {hasSponsorData && (
             <div className="k-tile">
               <div
                 className={`v${isSponsored && sponsorBy ? " k-tile-text" : ""}`}
                 style={isSponsored ? { color: "var(--warn)" } : undefined}
                 title={sponsorNames.length > 1 ? sponsorNames.join(", ") : undefined}
               >
-                {!hasSponsorData ? "–" : isSponsored ? (sponsorBy ?? "Ja") : "Nein"}
+                {isSponsored ? (sponsorBy ?? "Ja") : "Nein"}
               </div>
-              <div className="l">
-                {!hasSponsorData ? "Sponsoring (keine Daten)" : isSponsored && sponsorBy ? "Gesponsert von" : "Gesponsert"}
-              </div>
+              <div className="l">{isSponsored && sponsorBy ? "Gesponsert von" : "Gesponsert"}</div>
             </div>
+            )}
             {productCount > 0 && <div className="k-tile"><div className="v">{productCount}</div><div className="l">Produkte</div></div>}
             <div className="k-tile"><div className="v">{variants.length}</div><div className="l">A/B-Varianten</div></div>
             <div className="k-tile"><div className="v">{thumbnails.length}</div><div className="l">Thumbnails</div></div>
             <div className="k-tile"><div className="v">{titles.length}</div><div className="l">Titel-Versionen</div></div>
-            <div className="k-tile"><div className="v">{video.tier}</div><div className="l">Tier · {fmtAgo(video.lastPolledAt)}</div></div>
+            {video.lastPolledAt && (
+              <div className="k-tile"><div className="v k-tile-text">{fmtAgo(video.lastPolledAt)}</div><div className="l">zuletzt gemessen</div></div>
+            )}
           </div>
         </div>
       </div>
