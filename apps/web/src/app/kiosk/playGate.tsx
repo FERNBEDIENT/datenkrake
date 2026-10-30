@@ -89,6 +89,8 @@ export function usePlayGate(): PlayCtx {
 // into a phantom code. Real codes are at least a couple of characters.
 const BURST_GAP_MS = 120;
 const MIN_CODE_LEN = 2;
+// A name dialog nobody types into closes itself, so it doesn't greet the next visitor.
+const NAME_IDLE_MS = 60_000;
 
 function isEditable(el: EventTarget | null): boolean {
   const node = el as HTMLElement | null;
@@ -186,6 +188,39 @@ export function PlayGateProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey, true);
   }, [onScan]);
 
+  // The name field has focus while the dialog is open, so the wedge listener above
+  // skips its keys, and a badge scanned now (the next visitor, the dialog left
+  // open) would be saved as the name. The field times its keystrokes the same way
+  // and treats a fast burst ending in Enter as a scan. The on-screen keyboard
+  // inserts text without keydowns and sends a lone Enter, so typing on it never
+  // looks like a burst.
+  const nameBurstRef = useRef({ buf: "", last: 0 });
+  function onNameKey(e: React.KeyboardEvent<HTMLInputElement>) {
+    const b = nameBurstRef.current;
+    const now = performance.now();
+    if (now - b.last > BURST_GAP_MS) b.buf = "";
+    b.last = now;
+    if (e.key === "Enter") {
+      const code = b.buf.trim();
+      b.buf = "";
+      if (code.length >= MIN_CODE_LEN) {
+        e.preventDefault();
+        setPendingCode(null);
+        void onScan(code);
+      } else {
+        void saveName();
+      }
+      return;
+    }
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) b.buf += e.key;
+  }
+
+  useEffect(() => {
+    if (pendingCode == null || saving) return;
+    const t = window.setTimeout(() => setPendingCode(null), NAME_IDLE_MS);
+    return () => clearTimeout(t);
+  }, [pendingCode, nameDraft, saving]);
+
   async function saveName() {
     const name = nameDraft.trim();
     if (!pendingCode || name.length < 1) return;
@@ -271,9 +306,7 @@ export function PlayGateProvider({ children }: { children: ReactNode }) {
               maxLength={40}
               placeholder="Name"
               onChange={(e) => setNameDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") void saveName();
-              }}
+              onKeyDown={onNameKey}
             />
             {nameError && <div className="k-scan-error">{nameError}</div>}
             <div className="k-scan-modal-actions">
