@@ -39,24 +39,9 @@ import { TranscriptPanel } from "./TranscriptPanel";
 import talkFacts from "./funfacts/vortrag.json";
 import { EightMinutes } from "./EightMinutes";
 import { categoryDe } from "@/lib/kioskCategories";
+import { topShare } from "@/lib/lorenz";
 
 export const dynamic = "force-dynamic";
-
-// Share of the total that the top `t` (0..1) of items hold, read off a Lorenz curve
-// (points ascending: p = share of items, q = share of the total they hold).
-function topShare(points: { p: number; q: number }[], t: number): number | null {
-  if (points.length < 2) return null;
-  const at = 1 - t;
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1]!;
-    const b = points[i]!;
-    if (b.p >= at) {
-      const q = b.p === a.p ? b.q : a.q + ((at - a.p) / (b.p - a.p)) * (b.q - a.q);
-      return Math.max(0, Math.min(1, 1 - q));
-    }
-  }
-  return null;
-}
 
 // Lengths of the log-scaled histogram bins, readable: 30 Sek., 12 Min., 1,4 Std.
 function binLabel(s: number): string {

@@ -1,8 +1,10 @@
 import { api } from "@/lib/api";
-import { fmtNum, fmtShort, fmtDec, fmtPct } from "@/lib/fmt";
+import { fmtNum, fmtShort, fmtPct } from "@/lib/fmt";
+import { topShare } from "@/lib/lorenz";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { HBars, LorenzCurve } from "@/components/KioskCharts";
+import { HBars } from "@/components/KioskCharts";
+import { ParetoBars } from "@/components/KioskStats";
 import { assertChannelVisible } from "@/lib/kioskChannels";
 
 export const dynamic = "force-dynamic";
@@ -68,10 +70,12 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
           <div className="v">{fmtShort(fans.totalLikes)}</div>
           <div className="l">Likes gesammelt</div>
         </div>
-        <div className="k-tile">
-          <div className="v">{fmtDec(fans.gini, 2)}</div>
-          <div className="l">Gini (Aktivität)</div>
-        </div>
+        {topShare(fans.lorenz, 0.1) != null && (
+          <div className="k-tile">
+            <div className="v">{fmtPct(topShare(fans.lorenz, 0.1)! * 100)}</div>
+            <div className="l">ihrer Kommentare von den aktivsten 10&#8239;%</div>
+          </div>
+        )}
       </div>
 
       {superfans.length === 0 ? (
@@ -87,14 +91,18 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
                 <HBars data={topBars} href={(fanId) => `/kiosk/c/${id}/fans/${fanId}`} />
               </section>
             )}
-            <section className="k-card">
-              <div className="k-card-h"><span>Ungleichheit der Aktivität</span></div>
-              <LorenzCurve
-                points={fans.lorenz}
-                gini={fans.gini}
-                caption="Verteilung der Kommentare über die Superfans. Je tiefer die Kurve unter der Diagonale, desto stärker tragen wenige Vielschreiber die Diskussion."
-              />
-            </section>
+            {(() => {
+              const slices = [10, 20, 50]
+                .map((t) => ({ topPct: t, shareOfTotal: topShare(fans.lorenz, t / 100), count: Math.round((superfans.length * t) / 100) }))
+                .filter((x): x is { topPct: number; shareOfTotal: number; count: number } => x.shareOfTotal != null);
+              return slices.length > 0 ? (
+                <section className="k-card">
+                  <div className="k-card-h"><span>Wenige schreiben das meiste</span></div>
+                  <p className="k-card-note">So viel der Kommentare aller Superfans kommt von den aktivsten.</p>
+                  <ParetoBars slices={slices} unit="Superfans" metric="Kommentare" />
+                </section>
+              ) : null;
+            })()}
           </div>
 
           <section className="k-card">

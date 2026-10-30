@@ -70,9 +70,9 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
         <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(data.n)} Videos · {fmtNum(data.channels)} Kanäle</span>
       </div>
       <p className="k-card-note">
-        Zählt nicht die rohen Aufrufe (die hängen an Kanalgröße und Alter), sondern das
-        Aufruf-Perzentil eines Videos im eigenen Kanal und Upload-Jahr: 50 = der typische Wert
-        des Kanals, darüber = besser als üblich. Eingefärbt nach Wochentag und Tageszeit des Uploads.
+        Nicht die rohen Aufrufe (die hängen an Kanalgröße und Alter), sondern wie ein Video im
+        eigenen Kanal und Upload-Jahr abschneidet: 50 heißt, es ist besser als die Hälfte der anderen
+        Videos des Kanals. Eingefärbt nach Wochentag und Tageszeit des Uploads.
       </p>
 
       <StatGrid>
@@ -80,7 +80,7 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
           <BigStat
             value={DOW_FULL[bestDow.key - 1]!}
             label="bester Upload-Tag"
-            context={`Videos von ${DOW_FULL[bestDow.key - 1]} landen im Schnitt im ${Math.round(bestDow.score)}. Perzentil ihres Kanals.`}
+            context={`Videos vom ${DOW_FULL[bestDow.key - 1]} sind im Schnitt besser als ${Math.round(bestDow.score)}\u202f% der Videos ihres Kanals.`}
             tone="good"
           />
         )}
@@ -88,7 +88,7 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
           <BigStat
             value={`${BLOCKS[bestBlock.key]} (${BLOCK_HOURS[bestBlock.key]})`}
             label="beste Tageszeit"
-            context={`Uploads ${BLOCKS[bestBlock.key]?.toLowerCase()}s erreichen das ${Math.round(bestBlock.score)}. Perzentil.`}
+            context={`Uploads ${BLOCKS[bestBlock.key]?.toLowerCase()}s sind im Schnitt besser als ${Math.round(bestBlock.score)}\u202f% der Videos ihres Kanals.`}
             tone="accent"
           />
         )}
@@ -98,7 +98,7 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
             label="Spanne zwischen den Tagen"
             context={spread >= 10
               ? "Der Upload-Tag macht messbar einen Unterschied."
-              : "Der Upload-Tag macht kaum einen Unterschied — Inhalt schlägt Timing."}
+              : "Der Upload-Tag macht kaum einen Unterschied."}
           />
         )}
       </StatGrid>

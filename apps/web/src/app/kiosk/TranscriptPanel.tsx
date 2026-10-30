@@ -111,10 +111,10 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
 
       {corr.length > 0 && (
         <section className="k-card">
-          <div className="k-card-h"><span>Sprechweise ↔ Aufrufe</span></div>
+          <div className="k-card-h"><span>Was mit mehr Aufrufen einhergeht</span></div>
           <p className="k-card-note">
-            Spearman-Korrelation je Merkmal mit den Aufrufen. Grün = mehr davon geht mit mehr Aufrufen
-            einher, rot = mit weniger. Werte um ±0,1 sind schwach, ab ±0,3 deutlich.
+            Grün: Videos mit mehr davon haben eher mehr Aufrufe, rot: eher weniger. Unter 0,1 ist das
+            kaum ein Zusammenhang, ab 0,3 ein deutlicher. Ein Zusammenhang ist noch keine Ursache.
           </p>
           <CorrelationBars data={corr} />
         </section>
