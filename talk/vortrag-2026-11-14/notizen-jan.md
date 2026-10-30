@@ -1,6 +1,6 @@
 # Notizen Jan
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 15:15 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 15:32 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -72,7 +72,7 @@ _[Klick 4: Der Rest stapelt sich von selbst, immer schneller, etwa acht Sekunden
 
 _[Klick 5: Unter der Überschrift erscheint „Oder: Wir verbringen einfach zu viel Zeit miteinander“.]_
 
-Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Dazu gibt es natürlich eine Geschichte, und das Logbuch erzählt sie von ganz unten. Angefangen hat alles am 8. Mai 2026 mit einem kleinen Python-Skript, das die Transkripte von Jan Pörtner geholt hat.
+Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Das Logbuch erzählt die Geschichte von ganz unten. Angefangen hat alles am 8. Mai 2026 mit einem kleinen Python-Skript, das die Transkripte von Jan Pörtner geholt hat.
 
 **[nur wenn Jan Pörtner da]** [zu Jan Pörtner] Du warst also, ohne es zu wissen, unser erstes Versuchskaninchen. Danke dafür.
 
@@ -82,17 +82,17 @@ Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas üb
 
 Heute sind es 39 Kanäle, und für heute muss die Kurzfassung reichen: Das alles ist das Zwischenergebnis fortwährender Eskalation.
 
-[Klick] Oder, ehrlich gesagt: Wir verbringen einfach zu viel Zeit miteinander.
+[Klick] Oder, ehrlich gesagt: Wir verbringen einfach zu viel Zeit miteinander. Die Technik dahinter erklärt euch Linus.
 
 **[Übergabe an Linus]**
 
 *Methode:* Projektgeschichte aus den Zeitstempeln der Tabellen: erster Messwert je Tabelle (Berliner Datum) und die Tage, an denen Kanäle zum ersten Mal gemessen wurden, mit der Uhrzeit des ersten Messwerts (nur die 39 Kiosk-Kanäle). Dazu die Meilensteine aus dem Repo: Datenbank-Migrationen (Drizzle-Journal), erste Commits und die Dateizeiten des Python-Versuchs ab dem 8. Mai (legacy/). Stand 30. Okt. 2026.
 
-**Danach** übernimmt Linus mit Folie 6 Wie?: „Kurz zur Technik, damit ihr wisst, woher die Zahlen kommen.“
+**Danach** übernimmt Linus mit Folie 6 Wie?: „Damit ihr wisst, woher die Zahlen kommen: Die Datenkrake fragt YouTube anonym ab, also genau die Daten, die jeder im Browser sieht.“
 
 ## Ein Blick in den Raum · ab Folie 8
 
-**Stichwort davor** (Linus, Folie 7 Abfragen): „Bei 528 Videos haben wir sogar öfter nachgeschaut, als sie Aufrufe hatten, da waren wir dann wohl das treueste Publikum.“ [Übergabe an Jan]
+**Stichwort davor** (Linus, Folie 7 Abfragen): „Welche Kanäle heute hier sind, zeigt euch Jan.“ [Übergabe an Jan]
 
 ### 8. Raum
 
@@ -106,7 +106,7 @@ _[auf Klick: Kommentare]_
 
 _[Die Anteile rechnet das Deck aus der Anwesenheitsliste (Taste p), sie stimmen also auch, wenn kurzfristig jemand fehlt]_
 
-Bevor es richtig losgeht, schauen wir kurz in den Raum. Von den 39 Kiosk-Kanälen sind heute 15 vertreten. Oben seht ihr sie als Personen, so wie Home Assistant sie zeigt, grün heißt Zuhause. Wer noch „Unterwegs?“ hat, war sich bei der Anmeldung nicht ganz sicher und darf sich gern mit einem Winken auf Zuhause schalten.
+Von den 39 Kiosk-Kanälen sind heute 15 vertreten. Oben seht ihr sie als Personen, so wie Home Assistant sie zeigt, grün heißt Zuhause. Wer noch „Unterwegs?“ hat, war sich bei der Anmeldung nicht ganz sicher und darf sich gern mit einem Winken auf Zuhause schalten.
 
 [Klick] Und das sind nicht irgendwelche Kanäle: 61 % aller Aufrufe der 39 Kanäle gehören euch.
 
@@ -132,15 +132,17 @@ Und ihr hängt alle zusammen: Jede Linie heißt, mindestens eine Person hat bei 
 
 **Sonst:** Je dicker die Linie, desto ähnlicher das Publikum, und manche Paare teilen es sich seit Jahren.
 
+Mit euren Videos geht es bei Linus weiter.
+
 **[Übergabe an Linus]**
 
 *Methode:* Kanalnetz aus analysis_network (scope channels): Kante = Zahl der Menschen, die bei beiden Kanälen kommentiert haben (alle gesammelten Kommentare samt Antworten, ohne Mindestzahl), Jaccard = gemeinsame geteilt durch alle Kommentierenden der beiden; Lage x/y aus dem gespeicherten Layout (1000 × 1000), nur die 39 Kiosk-Kanäle und ihre Kanten untereinander. Der Browser wählt das engste Paar unter den Anwesenden (höchster Jaccard). Podcast: Uploads von haus:automation und verdrahtet, die höchstens 60 Sekunden auseinanderliegen. n = 39 Kanäle, 693 von 741 Paaren verbunden, Stand 30. Okt. 2026.
 
-**Danach** übernimmt Linus mit Folie 10 Kapitel: Videos & Shorts: „Kommen wir zur ersten, nicht ganz unlogischen Kategorie: Videos und Shorts.“
+**Danach** übernimmt Linus mit Folie 10 Kapitel: Videos & Shorts: „Kapitel eins, nicht ganz unlogisch: Videos und Shorts.“
 
 ## 02 Wie die Szene spricht · ab Folie 18
 
-**Stichwort davor** (Linus, Folie 17 Serverschrank): „Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu ziehen.“ [Übergabe an Jan]
+**Stichwort davor** (Linus, Folie 17 Serverschrank): „Was ihr in euren Videos sagt, erzählt euch jetzt Jan.“ [Übergabe an Jan]
 
 ### 18. Kapitel 02: Wie die Szene spricht
 
@@ -318,7 +320,7 @@ Und wie geht die Szene wieder? Mit Ciao oder Tschüss, in 49 % aller Videos, n
 
 **Sonst:** Rechts steht, wer sich hier im Raum am zuverlässigsten mit Ciao verabschiedet.
 
-Gehört wird das Ciao allerdings kaum. YouTube zeigt unter dem Player, welche Stellen am häufigsten gesehen werden. Gemessen an der meistgesehenen Stelle jedes Videos, gemittelt über 1.288 Videos, stehen ganz am Ende nur noch 5,6 % der Spitze, das Ciao ist also vor allem für euch selbst.
+Gehört wird das Ciao allerdings kaum. YouTube zeigt unter dem Player, welche Stellen am häufigsten gesehen werden. Gemessen an der meistgesehenen Stelle jedes Videos, gemittelt über 1.288 Videos, stehen ganz am Ende nur noch 5,6 % der Spitze, das Ciao ist also vor allem für euch selbst. Was danach unter euren Videos passiert, zeigt euch Linus.
 
 **[Übergabe an Linus]**
 
@@ -434,13 +436,13 @@ Und zum Schluss des Kapitels ein Blick in den Kalender. Das typische Weihnachtsv
 
 **Sonst:** Die Ausreißer liegen weit draußen: Der früheste Weihnachtstitel kam schon im September, der späteste Weihnachtsgruß erst im Januar.
 
-Für diese Saison zählt die Datenkrake bisher 0 Weihnachtstitel, ihr habt also noch Zeit.
+Für diese Saison zählt die Datenkrake bisher 0 Weihnachtstitel, ihr habt also noch Zeit. Und damit das Weihnachtsvideo dann auch jemand anklickt, übernimmt jetzt Linus.
 
 **[Übergabe an Linus]**
 
 *Methode:* Weihnachtstitel = „Weihnacht“, „Christmas“, „Advent“ oder „Nikolaus“ in irgendeiner Titelversion, die wir gesehen haben (video_titles und heutiger Titel), 39 Kanäle, Berliner Datum; Saison = 1. August bis Ende Februar. Median = mittlerer Tag der Weihnachtstitel ab August je Saison. Black Friday = „Black Friday“, „Black Week“ oder „Cyber Monday“ im Titel, je Jahr. Die Überschrift nimmt den mittleren der Saison-Mediane. n = 140 Videos, 2019-08-01 – 2026-10-30, Stand 30. Okt. 2026. Für Nachfragen: „Black Friday“ stand 2023 in 0 Titeln, 2024 in 21 und 2025 in 12.
 
-**Danach** übernimmt Linus mit Folie 38 Kapitel Thumbnails & Titel: „Letztes Kapitel: das Schaufenster, also Thumbnails und Titel.“
+**Danach** übernimmt Linus mit Folie 38 Kapitel Thumbnails & Titel: „Kapitel fünf, das letzte: das Schaufenster, also Thumbnails und Titel.“
 
 ## Selbstexperiment FERNBEDIENT · ab Folie 44
 
@@ -454,7 +456,7 @@ _[Wer spricht, steht am Absatzanfang]_
 
 _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist; sonst den letzten Absatz weglassen]_
 
-[Linus] Und jetzt kommt das Selbstexperiment aus dem Titel. Aus der Datenkrake heraus haben wir einen eigenen Kanal gegründet: FERNBEDIENT, Smart Home auf eigener Hardware, ohne fremde Cloud.
+[Linus] Aus der Datenkrake heraus haben wir einen eigenen Kanal gegründet: FERNBEDIENT, Smart Home auf eigener Hardware, ohne fremde Cloud.
 
 [Jan] Rausgekommen sind dabei 2 Videos und 10 Shorts, hochgeladen an genau 2 Freitagen, dem 24. Juli 2026 und dem 7. August 2026. Online sind davon noch 2 Videos und 7 Shorts. Zusammen hatten sie mindestens 8.900 Aufrufe, 89 % davon über die Shorts.
 
@@ -502,7 +504,7 @@ _[auf Klick: neuer Logbuch-Eintrag „Dieser Vortrag“, Lacher abwarten]_
 
 _[Ist niemand aus der Liste da, wird die Live-Folie übersprungen: dann direkt zum Danke, beide]_
 
-Das Gastspiel ist in der Szene längst ein Begriff: Es kam schon in 26 Videos von 5 Kanälen vor. Im Podcast von smarterkram und T-Flow hieß es sogar, das sei neben der IFA so das größte Smart-Home-Event Deutschlands.
+Bleibt noch das Gastspiel, in der Szene längst ein Begriff: Es kam schon in 26 Videos von 5 Kanälen vor. Im Podcast von smarterkram und T-Flow hieß es sogar, das sei neben der IFA so das größte Smart-Home-Event Deutschlands.
 
 **[nur wenn Spiel und Zeug da]** 17 davon sind von dir, Andreas.
 
@@ -516,11 +518,13 @@ Und weil wir auf einem Hof sind: Hühner kommen in 29 Videos vor. Das Wort Trakt
 
 **Sonst:** Das ist liebevoll gemeint, wir warten gern.
 
+[Nur wenn die Live-Folie kommt:] Eine Live-Zahl hat Linus noch.
+
 **[Übergabe an Linus]**
 
 *Methode:* „Gastspiel“ in einer Titelversion, einer Beschreibung oder im Transkript (automatische Untertitel) der 39 Kanäle, ein Video zählt einmal; ein Treffer von 2021 ohne Bezug zum Event („halte das Gastspiel an“) ist ausgenommen. Kommentare zählen nicht (die Begriffs-Trends im Kiosk zählen sie mit). „Traktor“ im Transkript mit Handbewertung jedes Treffers (echt, verhörter „Aktor“, „Extraktor“, unklar); neue, unbewertete Treffer stehen in traktor_unlabelled. Hühner = „Hühner…“ (auch Hühnerstall, Hühnerklappe) in Titel, Beschreibung oder Transkript. n = 26 Videos, Stand 30. Okt. 2026.
 
-**Danach** übernimmt Linus mit Folie 47 Live: Aufrufe im Raum: „Und während wir hier geredet haben, ist da draußen einiges passiert.“
+**Danach** übernimmt Linus mit Folie 47 Live: Aufrufe im Raum: „Während wir hier geredet haben, ist da draußen einiges passiert.“
 
 ## Danke + Fragen · ab Folie 48
 

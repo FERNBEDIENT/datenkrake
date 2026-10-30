@@ -252,6 +252,9 @@
     var def = slides[index];
     var layer = K.h("div", { class: "deck-slide", dataset: { id: def.id } });
     var overlay = K.h("div", { class: "deck-overlay", dataset: { id: def.id } });
+    // When the sidebar comes or goes, the old slide reflows to the new width too and would jump
+    // sideways while it fades out; cut instead, as HA does when the sidebar toggles.
+    if (current && !!current.def.sidebar !== !!def.sidebar) fade = false;
     if (fade) { layer.style.opacity = "0"; overlay.style.opacity = "0"; }
     // Once the talk runs the sidebar is hidden (like HA's „Seitenleiste immer ausblenden“) and
     // its width goes to the cards; only slides with `sidebar: true` (the title slides) keep it.

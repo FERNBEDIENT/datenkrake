@@ -60,7 +60,7 @@
       "[Klick 5: Unter der Überschrift erscheint „Oder: Wir verbringen einfach zu viel Zeit miteinander“.]"
     ],
     "absaetze": [
-      "Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Dazu gibt es natürlich eine Geschichte, und das Logbuch erzählt sie von ganz unten. Angefangen hat alles am {{warum.repo.at.python_jp|dateLong}} mit einem kleinen Python-Skript, das die Transkripte von Jan Pörtner geholt hat.",
+      "Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Das Logbuch erzählt die Geschichte von ganz unten. Angefangen hat alles am {{warum.repo.at.python_jp|dateLong}} mit einem kleinen Python-Skript, das die Transkripte von Jan Pörtner geholt hat.",
       {
         "nurWennDa": "jan_poertner",
         "text": "[zu Jan Pörtner] Du warst also, ohne es zu wissen, unser erstes Versuchskaninchen. Danke dafür."
@@ -68,7 +68,7 @@
       "[Klick] Am nächsten Abend haben wir geschaut, welche Sätze immer wiederkommen, also Begrüßungen und Verabschiedungen. [Klick] Ein paar Tage später hat ein Skript nach Füllwörtern und verhaspelten Sätzen gesucht, [Klick] und dann kamen die Thumbnails dazu.",
       "[Klick] Und ab da wurde es, sagen wir mal, nicht weniger.",
       "Heute sind es {{warum.values.channels_now|num}} Kanäle, und für heute muss die Kurzfassung reichen: Das alles ist das Zwischenergebnis fortwährender Eskalation.",
-      "[Klick] Oder, ehrlich gesagt: Wir verbringen einfach zu viel Zeit miteinander."
+      "[Klick] Oder, ehrlich gesagt: Wir verbringen einfach zu viel Zeit miteinander. Die Technik dahinter erklärt euch Linus."
     ],
     "uebergabe": "[Übergabe an Linus]",
     "methode": "{{warum.method}} Stand {{meta.snapshot_label}}."
@@ -82,13 +82,13 @@
       "[Wirkt der Zähler träge, ist das normal: Die Datenkrake schreibt nicht jede Stunde gleich viel]"
     ],
     "absaetze": [
-      "Kurz zur Technik, damit ihr wisst, woher die Zahlen kommen. Die Datenkrake fragt YouTube anonym ab, also genau die Daten, die jeder im Browser sieht. Frische Videos schaut sie sich alle {{meta.collector.hot_minutes|num}} Minuten an, ältere seltener. Gespeichert wird alles Öffentliche: Titel, Thumbnails, Aufrufe, Kommentare, Transkripte, und jede nachträgliche Änderung.",
+      "Damit ihr wisst, woher die Zahlen kommen: Die Datenkrake fragt YouTube anonym ab, also genau die Daten, die jeder im Browser sieht. Frische Videos schaut sie sich alle {{meta.collector.hot_minutes|num}} Minuten an, ältere seltener. Gespeichert wird alles Öffentliche: Titel, Thumbnails, Aufrufe, Kommentare, Transkripte, und jede nachträgliche Änderung.",
       "Seit Mai sind rund {{wie.values.measurements|short}} Messwerte zusammengekommen, im Schnitt alle {{wie.values.seconds_per_measurement|rate}} Sekunden einer, in der letzten Woche eher alle {{wie.values.seconds_per_measurement_last_week|rate}}. {{wie.values.from_first_ten_minutes|num}} neue Videos haben wir in den ersten zehn Minuten nach dem Upload erwischt, {{wie.values.from_first_minute|num}} sogar in der ersten Minute, die meisten davon geplante Premieren, die wir schon vorher kannten. Dazu kommen {{wie.values.transcripts|num}} Transkripte mit {{wie.values.words|short}} gesprochenen Wörtern.",
       "Dahinter stecken Node, TypeScript und PostgreSQL, vorne die Kioske am Stand. Und weil die Datenkrake nicht pausiert, nur weil wir hier reden, zählt die Karte rechts mit, wie viele neue Messwerte seit Beginn dieses Vortrags reingekommen sind.",
       {
         "nurWennDa": "haus_automation",
         "text": "Wie geduldig sie dabei ist, sieht man am besten an einem Kanal hier im Raum.",
-        "sonst": "Geduldig ist sie auch: Von {{abfragen.values.polls_total|short}} Abfragen der Abozahl zeigte nur {{abfragen.values.change_share|share1}} eine andere Zahl als die davor, weil YouTube große Abozahlen grob rundet. [Übergabe an Jan]"
+        "sonst": "Geduldig ist sie auch: Von {{abfragen.values.polls_total|short}} Abfragen der Abozahl zeigte nur {{abfragen.values.change_share|share1}} eine andere Zahl als die davor, weil YouTube große Abozahlen grob rundet. Welche Kanäle heute hier sind, zeigt euch Jan. [Übergabe an Jan]"
       }
     ],
     "methode": "{{wie.method}} n = {{wie.n|num}} Messwerte, {{wie.window}}, Stand {{meta.snapshot_label}}. Von den {{wie.values.from_first_minute|num}} Videos aus der ersten Minute hatten wir {{wie.values.from_before_publication|num}} schon vor der Veröffentlichung abgefragt."
@@ -100,7 +100,7 @@
     "absaetze": [
       "Matthias, wir haben deine Abozahl seit Mai {{abfragen.values.haus_automation_polls|num}}-mal abgefragt. Geändert hat sie sich genau {{abfragen.values.haus_automation_changes|num}}-mal, zuletzt im {{abfragen.values.haus_automation_last_change_utc|monthLong}}, und seitdem steht sie bei {{channels.haus_automation.subs|num}}.",
       "Das liegt übrigens an YouTube und nicht an dir: Große Abozahlen zeigt YouTube so grob gerundet an, dass sich die Anzeige nur in großen Sprüngen bewegt. Über die ganze Szene hat nur {{abfragen.values.change_share|share1}} aller {{abfragen.values.polls_total|short}} Abfragen eine andere Zahl gezeigt als die davor.",
-      "Wir fragen also ziemlich oft nach und erfahren dabei ziemlich selten etwas Neues. Bei {{abfragen.values.more_polls_than_views.videos|num}} Videos haben wir sogar öfter nachgeschaut, als sie Aufrufe hatten, da waren wir dann wohl das treueste Publikum."
+      "Wir fragen also ziemlich oft nach und erfahren dabei ziemlich selten etwas Neues. Bei {{abfragen.values.more_polls_than_views.videos|num}} Videos haben wir sogar öfter nachgeschaut, als sie Aufrufe hatten, da waren wir dann wohl das treueste Publikum. Welche Kanäle heute hier sind, zeigt euch Jan."
     ],
     "uebergabe": "[Übergabe an Jan]",
     "methode": "{{abfragen.method}} n = {{abfragen.n|num}} Abfragen, {{abfragen.window}}, Stand {{meta.snapshot_label}}. Beim Spitzenreiter unter den öfter abgefragten als angesehenen Videos stehen {{abfragen.values.more_polls_than_views.example_polls|num}} Abfragen gegen {{abfragen.values.more_polls_than_views.example_views|num}} Aufrufe."
@@ -116,7 +116,7 @@
       "[Die Anteile rechnet das Deck aus der Anwesenheitsliste (Taste p), sie stimmen also auch, wenn kurzfristig jemand fehlt]"
     ],
     "absaetze": [
-      "Bevor es richtig losgeht, schauen wir kurz in den Raum. Von den {{room.total}} Kiosk-Kanälen sind heute {{room.count}} vertreten. Oben seht ihr sie als Personen, so wie Home Assistant sie zeigt, grün heißt Zuhause. Wer noch „Unterwegs?“ hat, war sich bei der Anmeldung nicht ganz sicher und darf sich gern mit einem Winken auf Zuhause schalten.",
+      "Von den {{room.total}} Kiosk-Kanälen sind heute {{room.count}} vertreten. Oben seht ihr sie als Personen, so wie Home Assistant sie zeigt, grün heißt Zuhause. Wer noch „Unterwegs?“ hat, war sich bei der Anmeldung nicht ganz sicher und darf sich gern mit einem Winken auf Zuhause schalten.",
       "[Klick] Und das sind nicht irgendwelche Kanäle: {{room.share.views|nodec}} aller Aufrufe der {{room.total}} Kanäle gehören euch.",
       "[Klick] Und {{room.share.comments|nodec}} aller Kommentare stehen unter euren Videos. Wenn wir gleich über die Szene reden, reden wir also zu einem guten Teil über euch.",
       "Wo eine Grafik euch mit anderen Kanälen mischt, seid ihr blau. Orange ist die Antwort oder der Rekord, um den es gerade geht, und alles andere ist grau.",
@@ -145,7 +145,8 @@
         ],
         "text": "Und Matthias und Stefan sind füreinander das ähnlichste Publikum der ganzen Szene. Kein Wunder, die beiden haben im {{festland.podcast[seconds_apart=0].haus_automation_local|monthLong}} zusammen einen Podcast gestartet, die ersten Folgen gingen auf beiden Kanälen in derselben Sekunde online.",
         "sonst": "Je dicker die Linie, desto ähnlicher das Publikum, und manche Paare teilen es sich seit Jahren."
-      }
+      },
+      "Mit euren Videos geht es bei Linus weiter."
     ],
     "uebergabe": "[Übergabe an Linus]",
     "methode": "{{festland.method}} n = {{festland.n|num}} Kanäle, {{festland.values.pairs_connected|num}} von {{festland.values.pairs_total|num}} Paaren verbunden, Stand {{meta.snapshot_label}}."
@@ -155,7 +156,7 @@
     "typ": "Kapitel",
     "minuten": 0.25,
     "absaetze": [
-      "Kommen wir zur ersten, nicht ganz unlogischen Kategorie: Videos und Shorts. Davon haben wir {{was.values.videos|num}} in den Daten."
+      "Kapitel eins, nicht ganz unlogisch: Videos und Shorts. Davon haben wir {{was.values.videos|num}} in den Daten."
     ],
     "methode": "Alle Videos der Videolisten der {{meta.channels_visible}} Kanäle, n = {{was.values.videos|num}}, davon {{was.values.shorts|num}} Shorts, Stand {{meta.snapshot_label}}."
   },
@@ -284,7 +285,7 @@
       {
         "nurWennDa": "richard_polzer",
         "text": "Aber auch kleine Kanäle können springen, und dafür gibt es ein schönes Beispiel hier im Raum.",
-        "sonst": "Kleine Kanäle können übrigens auch springen: Bei Richard Polzer hat ein einziges Video über seinen Serverschrank im Oktober {{serverschrank.values.gain_after|num}} neue Abos gebracht, nach {{serverschrank.values.gain_before|num}} in den Monaten davor. [Übergabe an Jan]"
+        "sonst": "Kleine Kanäle können übrigens auch springen: Bei Richard Polzer hat ein einziges Video über seinen Serverschrank im Oktober {{serverschrank.values.gain_after|num}} neue Abos gebracht, nach {{serverschrank.values.gain_before|num}} in den Monaten davor. Was ihr in euren Videos sagt, erzählt euch jetzt Jan. [Übergabe an Jan]"
       }
     ],
     "methode": "{{abos.method}} n = {{abos.n|num}} Kanäle, {{abos.window}}, Stand {{meta.snapshot_label}}."
@@ -296,7 +297,7 @@
     "absaetze": [
       "Und jetzt kommt mein Lieblingsgraph. Richard, von Juni bis Mitte Oktober hast du {{serverschrank.values.gain_before|num}} Abos dazugewonnen. Dann kam am {{serverschrank.values.published|dateLong}} dein Video „{{serverschrank.values.title}}“, und bis Ende Oktober kamen {{serverschrank.values.gain_after|num}} neue Abos dazu. Rechts an der Kurve steht, wie schnell das ging.",
       "Das Video steht bei {{serverschrank.values.views|short}} Aufrufen, das ist {{serverschrank.values.views_per_sub|int}}-mal so viel, wie der Kanal vorher Abonnenten hatte. Bei kleinen Kanälen zeigt YouTube die Abozahl übrigens genau an, das hier ist also echtes Wachstum und kein Rundungssprung.",
-      "Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu ziehen."
+      "Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu ziehen. Was ihr in euren Videos sagt, erzählt euch jetzt Jan."
     ],
     "uebergabe": "[Übergabe an Jan]",
     "methode": "{{serverschrank.method}} {{serverschrank.window}}, Stand {{meta.snapshot_label}}. Mit Richards älteren Videos vergleichen wir die Aufrufe nicht, weil YouTube seit dem 24. August anders zählt."
@@ -499,7 +500,7 @@
         "text": "Jan Pörtner ist da der Musterschüler: Er sagt in {{ciao.by_channel[ch=jan_poertner].ciao_only_share|share0}} seiner Videos Ciao und erinnert in {{ciao.by_channel[ch=jan_poertner].glocke_share|share0}} an die Glocke.",
         "sonst": "Rechts steht, wer sich hier im Raum am zuverlässigsten mit Ciao verabschiedet."
       },
-      "Gehört wird das Ciao allerdings kaum. YouTube zeigt unter dem Player, welche Stellen am häufigsten gesehen werden. Gemessen an der meistgesehenen Stelle jedes Videos, gemittelt über {{ciao.values.heatmap_videos_peak|num}} Videos, stehen ganz am Ende nur noch {{ciao.values.end_vs_peak|share1}} der Spitze, das Ciao ist also vor allem für euch selbst."
+      "Gehört wird das Ciao allerdings kaum. YouTube zeigt unter dem Player, welche Stellen am häufigsten gesehen werden. Gemessen an der meistgesehenen Stelle jedes Videos, gemittelt über {{ciao.values.heatmap_videos_peak|num}} Videos, stehen ganz am Ende nur noch {{ciao.values.end_vs_peak|share1}} der Spitze, das Ciao ist also vor allem für euch selbst. Was danach unter euren Videos passiert, zeigt euch Linus."
     ],
     "uebergabe": "[Übergabe an Linus]",
     "methode": "{{ciao.method}} n = {{ciao.n|num}} lange Videos, Kurve aus {{ciao.values.heatmap_videos_peak|num}} Videos, Stand {{meta.snapshot_label}}."
@@ -755,7 +756,7 @@
         "text": "Die Ausreißer sitzen hier im Raum: Bei T-Flow stand Weihnachten schon am {{saison.values.earliest.day|dateLong}} vor der Tür, und bei Flo war am {{saison.values.latest_greeting.day|dateLong}} noch frohe Weihnachten.",
         "sonst": "Die Ausreißer liegen weit draußen: Der früheste Weihnachtstitel kam schon im September, der späteste Weihnachtsgruß erst im Januar."
       },
-      "Für diese Saison zählt die Datenkrake bisher {{saison.values.this_season_so_far|num}} Weihnachtstitel, ihr habt also noch Zeit."
+      "Für diese Saison zählt die Datenkrake bisher {{saison.values.this_season_so_far|num}} Weihnachtstitel, ihr habt also noch Zeit. Und damit das Weihnachtsvideo dann auch jemand anklickt, übernimmt jetzt Linus."
     ],
     "uebergabe": "[Übergabe an Linus]",
     "methode": "{{saison.method}} Die Überschrift nimmt den mittleren der Saison-Mediane. n = {{saison.n|num}} Videos, {{saison.window}}, Stand {{meta.snapshot_label}}. Für Nachfragen: „Black Friday“ stand {{saison.black_friday[year=2023].year|raw}} in {{saison.black_friday[year=2023].titles|num}} Titeln, {{saison.black_friday[year=2024].year|raw}} in {{saison.black_friday[year=2024].titles|num}} und {{saison.black_friday[year=2025].year|raw}} in {{saison.black_friday[year=2025].titles|num}}."
@@ -765,7 +766,7 @@
     "typ": "Kapitel",
     "minuten": 0.25,
     "absaetze": [
-      "Letztes Kapitel: das Schaufenster, also Thumbnails und Titel. Und das Schaufenster wird ständig umgeräumt: {{elf-titel.values.videos_multi_title|num}} Videos hatten mehr als einen Titel, {{elf-titel.values.videos_multi_thumb|short}} mehr als ein Thumbnail."
+      "Kapitel fünf, das letzte: das Schaufenster, also Thumbnails und Titel. Und das Schaufenster wird ständig umgeräumt: {{elf-titel.values.videos_multi_title|num}} Videos hatten mehr als einen Titel, {{elf-titel.values.videos_multi_thumb|short}} mehr als ein Thumbnail."
     ],
     "methode": "{{elf-titel.method}} n = {{elf-titel.n|num}} Videos, {{elf-titel.window}}, Stand {{meta.snapshot_label}}."
   },
@@ -810,7 +811,7 @@
       {
         "nurWennDa": "simon42",
         "text": "Und jetzt kommen wir zu einem Video mit sehr vielen Titeln.",
-        "sonst": "Titel werden übrigens fleißig getestet: {{elf-titel.values.videos_multi_title|num}} Videos hatten mehr als einen Titel, und welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit."
+        "sonst": "Titel werden übrigens fleißig getestet, und welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit."
       }
     ],
     "methode": "{{gesichter.method}} n = {{gesichter.n|num}} Thumbnails, Stand {{meta.snapshot_label}}."
@@ -828,7 +829,7 @@
       "Bei YouTube kann man für ein Video mehrere Titel testen. YouTube verteilt, wie oft welcher Titel gezeigt wird, aber welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit. Simon, oben steht dein Video vom {{elf-titel.record.published|dateLong}}. Was meint ihr: Wie viele Titel hatte es?",
       "[Klick] Es waren {{elf-titel.record.n_titles|num}}, so viele wie bei keinem anderen Video, das wir gesehen haben. [Titel vorlesen] Gewählt hat das Publikum am Ende {{elf-titel.record.current_title|quote}}, und den seht ihr jetzt oben.",
       "Dein Video über das smarte Kinderzimmer aus dem Mai hatte übrigens {{elf-titel.simon42_video.n_titles|num}} Titel, bis hin zu „Die Boomer haben recht“.",
-      "In der ganzen Szene hatten {{elf-titel.values.videos_multi_title|num}} Videos mehr als einen Titel und {{elf-titel.values.videos_multi_thumb|short}} mehr als ein Thumbnail. Simon testet Titel bei {{elf-titel.by_channel[ch=simon42].multi_title_share|share0}} seiner Videos."
+      "Simon testet Titel bei {{elf-titel.by_channel[ch=simon42].multi_title_share|share0}} seiner Videos."
     ],
     "methode": "{{elf-titel.method}} n = {{elf-titel.n|num}} Videos, {{elf-titel.window}}, Stand {{meta.snapshot_label}}. Das Rekordvideo stand am {{elf-titel.record.views_measured|dateLong}} bei {{elf-titel.record.views|short}} Aufrufen."
   },
@@ -896,7 +897,7 @@
       "[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist; sonst den letzten Absatz weglassen]"
     ],
     "absaetze": [
-      "[Linus] Und jetzt kommt das Selbstexperiment aus dem Titel. Aus der Datenkrake heraus haben wir einen eigenen Kanal gegründet: FERNBEDIENT, Smart Home auf eigener Hardware, ohne fremde Cloud.",
+      "[Linus] Aus der Datenkrake heraus haben wir einen eigenen Kanal gegründet: FERNBEDIENT, Smart Home auf eigener Hardware, ohne fremde Cloud.",
       "[Jan] Rausgekommen sind dabei {{fernbedient.values.videos|num}} Videos und {{fernbedient.values.shorts|num}} Shorts, hochgeladen an genau {{fernbedient.values.upload_days|num}} Freitagen, dem {{fernbedient.values.first_upload|dateLong}} und dem {{fernbedient.values.last_upload|dateLong}}. Online sind davon noch {{fernbedient.values.videos|num}} Videos und {{fernbedient.values.shorts_online|num}} Shorts. Zusammen hatten sie mindestens {{fernbedient.values.views|short}} Aufrufe, {{fernbedient.values.shorts_view_share|share0}} davon über die Shorts.",
       "[Linus] Allein für das erste Video haben wir {{fernbedient.values.first_video_titles|num}} Titel und {{fernbedient.values.first_video_thumbnails|num}} Thumbnails getestet, ganz wie die Großen. Das Video stand zuletzt bei {{fernbedient.values.first_video_views|num}} Aufrufen, über den Gewinnertitel hat also eine sehr kleine Jury entschieden.",
       "[Jan] Und dann war erst mal Funkstille. Die Zahl rechts zählt seit unserem letzten Upload am {{fernbedient.values.last_upload|dateLong}} jeden Tag weiter.",
@@ -940,7 +941,7 @@
       "[Ist niemand aus der Liste da, wird die Live-Folie übersprungen: dann direkt zum Danke, beide]"
     ],
     "absaetze": [
-      "Das Gastspiel ist in der Szene längst ein Begriff: Es kam schon in {{hof.values.gastspiel_videos|num}} Videos von {{hof.values.gastspiel_channels|num}} Kanälen vor. Im Podcast von smarterkram und T-Flow hieß es sogar, das sei neben der IFA so das größte Smart-Home-Event Deutschlands.",
+      "Bleibt noch das Gastspiel, in der Szene längst ein Begriff: Es kam schon in {{hof.values.gastspiel_videos|num}} Videos von {{hof.values.gastspiel_channels|num}} Kanälen vor. Im Podcast von smarterkram und T-Flow hieß es sogar, das sei neben der IFA so das größte Smart-Home-Event Deutschlands.",
       {
         "nurWennDa": "spiel_und_zeug",
         "text": "{{hof.values.gastspiel_videos_spiel_und_zeug|num}} davon sind von dir, Andreas.",
@@ -952,7 +953,8 @@
         "nurWennDa": "spiel_und_zeug",
         "text": "Andreas, das ist liebevoll gemeint, wir warten gern.",
         "sonst": "Das ist liebevoll gemeint, wir warten gern."
-      }
+      },
+      "[Nur wenn die Live-Folie kommt:] Eine Live-Zahl hat Linus noch."
     ],
     "uebergabe": "[Übergabe an Linus]",
     "methode": "{{hof.method}} n = {{hof.n|num}} Videos, Stand {{meta.snapshot_label}}."
@@ -965,7 +967,7 @@
       "[Die Zahl ist live; ohne Netz zeigt die Folie die Aufrufe eurer Videos der letzten Tage mit Zeitstempel, dann den zweiten Absatz sagen]"
     ],
     "absaetze": [
-      "Und während wir hier geredet haben, ist da draußen einiges passiert. Die große Zahl zählt, wie viele Aufrufe eure Videos der letzten Tage seit Beginn dieses Vortrags bekommen haben, live aus der offenen Schnittstelle der Datenkrake. Rechts steht das je Kanal.",
+      "Während wir hier geredet haben, ist da draußen einiges passiert. Die große Zahl zählt, wie viele Aufrufe eure Videos der letzten Tage seit Beginn dieses Vortrags bekommen haben, live aus der offenen Schnittstelle der Datenkrake. Rechts steht das je Kanal.",
       "[Ohne Netz:] Die Zahl hier ist der letzte Stand vor dem Vortrag. Wer live nachschauen will: Die offenen Daten liegen unter open.datenkrake.gastspiel.rath.li.",
       {
         "nurWennDa": "spiel_und_zeug",
