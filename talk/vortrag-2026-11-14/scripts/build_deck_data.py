@@ -1,0 +1,285 @@
+"""Build deck/data/deck-data.json from a snapshot.
+
+    .venv-analysis/Scripts/python.exe -I talk/vortrag-2026-11-14/scripts/build_deck_data.py data/csv-2026-10-30
+    ... --only tempo,shorts --print      run some facts and print them, do not write the file
+
+Every fact is one file sql/<fact-id>.sql (DuckDB SQL, several statements). The file says
+what goes where with marker comments in front of a statement:
+
+    -- method: one German sentence for the [Methode] line (header, required)
+    -- @values            single row -> fact.values (columns n, window_from, window_to go to the fact itself)
+    -- @values name       single row -> fact.values.name
+    -- @value             single scalar -> fact.value
+    -- @rows              rows -> fact.rows (list of objects)
+    -- @rows name         rows -> fact.name
+    -- @series            rows -> fact.series
+    -- @matrix name       rows -> fact.name as a list of lists (compact point clouds)
+    -- @list name         first column -> fact.name as a flat list
+Statements without a marker just run (temporary tables, helpers).
+
+sql/_prelude.sql runs once before everything and defines the temporary tables every fact
+uses: snap (the snapshot timestamp), ch (the 39 visible kiosk channels with their deck keys)
+and v (the videos of those channels). sql/_channels.sql builds the per-channel block.
+
+Some facts need aggregates from the private comments table. Their SQL for the production
+database is in prod_sql/. If <snapshot>/prod/<name>.csv exists, it is loaded as the
+temporary table prod_<name> and sql/<fact-id>.prod.sql adds its results to the fact; if a
+file is missing, the fact gets "pending": "prod".
+"""
+import argparse, csv, datetime as dt, decimal, json, math, pathlib, re, sys, time
+
+import duckdb
+
+HERE = pathlib.Path(__file__).resolve().parent
+TALK = HERE.parent
+SQL = HERE / "sql"
+OUT = TALK / "deck" / "data" / "deck-data.json"
+MONTHS = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."]
+# prod CSVs and the facts that use them
+PROD = {
+    "besuch": ["besuch.csv"],
+    "top-kommentar": ["top_kommentar.csv"],
+    "fernbedient": ["fernbedient_willkommen.csv"],
+    "raum": ["publikum_muster.csv"],
+}
+MARK = re.compile(r"^--\s*@(values|value|rows|series|matrix|list)\b\s*([\w-]*)\s*$")
+
+
+def snapshot_ts(snap):
+    txt = (snap / "EXPORT.txt").read_text(encoding="utf-8")
+    m = re.search(r"export started \(DB clock, UTC\): (\S+)", txt)
+    if not m:
+        sys.exit("EXPORT.txt has no export timestamp")
+    return dt.datetime.fromisoformat(m.group(1)).astimezone(dt.timezone.utc)
+
+
+def statements(text):
+    """Split a SQL file into (marker, sql) pairs. A statement ends with ';' at the end of a
+    line outside a string literal."""
+    out, buf, mark, quote = [], [], None, False
+    for line in text.splitlines():
+        s = line.strip()
+        if not buf and not quote:
+            m = MARK.match(s)
+            if m:
+                mark = (m.group(1), m.group(2) or None)
+                continue
+            if s.startswith("--") or not s:
+                continue
+        buf.append(line)
+        last = None
+        i = 0
+        while i < len(line):
+            c = line[i]
+            if quote:
+                if c == "'":
+                    quote = False
+                last = c
+            elif c == "'":
+                quote, last = True, c
+            elif line.startswith("--", i):
+                break
+            elif not c.isspace():
+                last = c
+            i += 1
+        if not quote and last == ";":
+            out.append((mark, "\n".join(buf)))
+            buf, mark = [], None
+    if "".join(buf).strip():
+        out.append((mark, "\n".join(buf)))
+    return out
+
+
+def header(text, key):
+    vals = [m.group(1).strip() for m in re.finditer(rf"^--\s*{key}:\s*(.+)$", text, re.M)]
+    return " ".join(vals) if vals else None
+
+
+def clean(x):
+    if isinstance(x, decimal.Decimal):
+        x = float(x)
+    if isinstance(x, float):
+        if math.isnan(x) or math.isinf(x):
+            return None
+        if x == int(x) and abs(x) < 2**53:
+            return int(x)
+        return round(x, 4)
+    if isinstance(x, (dt.datetime,)):
+        return x.isoformat(timespec="seconds")
+    if isinstance(x, dt.date):
+        return x.isoformat()
+    if isinstance(x, (list, tuple)):
+        return [clean(e) for e in x]
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    return x
+
+
+def run_file(con, path, fact):
+    text = path.read_text(encoding="utf-8")
+    for mark, sql in statements(text):
+        cur = con.execute(sql)
+        if mark is None:
+            continue
+        kind, name = mark
+        cols = [d[0] for d in cur.description]
+        rows = cur.fetchall()
+        if kind == "values":
+            if len(rows) != 1:
+                raise ValueError(f"{path.name}: @values needs exactly one row, got {len(rows)}")
+            d = {c: clean(v) for c, v in zip(cols, rows[0])}
+            if name:
+                fact.setdefault("values", {})[name] = d
+            else:
+                for k in ("n", "window_from", "window_to"):
+                    if k in d:
+                        fact[k] = d.pop(k)
+                fact.setdefault("values", {}).update(d)
+        elif kind == "value":
+            fact["value"] = clean(rows[0][0])
+        elif kind in ("rows", "series"):
+            fact[name or kind] = [{c: clean(v) for c, v in zip(cols, r)} for r in rows]
+        elif kind == "matrix":
+            fact[name] = [clean(list(r)) for r in rows]
+        elif kind == "list":
+            fact[name] = [clean(r[0]) for r in rows]
+    # helper tables of a fact start with "_" and are dropped so the next fact starts clean
+    for (t,) in con.execute("SELECT table_name FROM duckdb_tables() WHERE temporary AND starts_with(table_name, '_')").fetchall():
+        con.execute(f'DROP TABLE "{t}"')
+    for (t,) in con.execute("SELECT view_name FROM duckdb_views() WHERE temporary AND starts_with(view_name, '_')").fetchall():
+        con.execute(f'DROP VIEW "{t}"')
+    return text
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("snapshot", help="snapshot folder, e.g. data/csv-2026-10-30")
+    ap.add_argument("--only", help="comma-separated fact ids")
+    ap.add_argument("--print", action="store_true", help="print the facts instead of writing the file")
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--rows", type=int, default=60, help="rows per list with --print")
+    ap.add_argument("--prod-dir", help="folder with the prod aggregate CSVs (default <snapshot>/prod)")
+    a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    t0 = time.time()
+    snap = pathlib.Path(a.snapshot).resolve()
+    ts = snapshot_ts(snap)
+    con = duckdb.connect(str(snap / "datenkrake.duckdb"), read_only=True)
+    con.execute("SET TimeZone='UTC'")
+    con.execute("SET memory_limit='6GB'")
+    prelude = (SQL / "_prelude.sql").read_text(encoding="utf-8")
+    prelude = prelude.replace("{SNAPSHOT_UTC}", ts.strftime("%Y-%m-%d %H:%M:%S")).replace(
+        "{KEYS_CSV}", (HERE / "channel_keys.csv").as_posix())
+    for _, sql in statements(prelude):
+        con.execute(sql)
+
+    # the 39 keys must be exactly the visible channels of kiosk_channel_config
+    keys = {r["channel_id"]: r for r in csv.DictReader(open(HERE / "channel_keys.csv", encoding="utf-8"))}
+    visible = {r[0] for r in con.execute("SELECT channel_id FROM kiosk_channel_config WHERE visible").fetchall()}
+    if visible != set(keys):
+        sys.exit(f"channel_keys.csv and kiosk_channel_config differ: "
+                 f"missing keys {sorted(visible - set(keys))}, not visible {sorted(set(keys) - visible)}")
+    order = [r[0] for r in con.execute("SELECT key FROM ch ORDER BY idx").fetchall()]
+
+    # prod aggregates, if present
+    prod_dir = pathlib.Path(a.prod_dir) if a.prod_dir else snap / "prod"
+    prod_loaded = set()
+    if prod_dir.is_dir():
+        for f in sorted(prod_dir.glob("*.csv")):
+            con.execute(f"CREATE TEMP TABLE prod_{f.stem} AS SELECT * FROM read_csv('{f.as_posix()}', header=true, all_varchar=true)")
+            prod_loaded.add(f.name)
+
+    only = set(a.only.split(",")) if a.only else None
+    data = {
+        "meta": {
+            "snapshot_utc": ts.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "snapshot_label": f"{ts.day}. {MONTHS[ts.month - 1]} {ts.year}",
+            "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "channels_visible": len(order),
+            "channel_order": order,
+            "source": "open schema replica (snapshot " + snap.name + ")"
+                      + (" + prod read-only comment aggregates (" + ", ".join(sorted(prod_loaded)) + ")" if prod_loaded else ""),
+        },
+        "channels": {},
+        "facts": {},
+    }
+
+    # per-channel block
+    if not only or "_channels" in only:
+        fact = {}
+        run_file(con, SQL / "_channels.sql", fact)
+        title = {r["key"]: r["title"] for r in keys.values()}
+        cid = {r["key"]: r["channel_id"] for r in keys.values()}
+        for r in fact["rows"]:
+            k = r.pop("key")
+            data["channels"][k] = {"id": cid[k], "title": title[k], **r}
+
+    timings = {}
+    built = set()
+    for path in sorted(SQL.glob("*.sql")):
+        fid = path.stem
+        if fid.startswith("_") or fid.endswith(".prod"):
+            continue
+        if only and fid not in only:
+            continue
+        t1 = time.time()
+        fact = {}
+        # shared helper tables, built once when a fact asks for them ("-- needs: words")
+        for need in (header(path.read_text(encoding="utf-8"), "needs") or "").split():
+            if need not in built:
+                for _, sql in statements((SQL / f"_{need}.sql").read_text(encoding="utf-8")):
+                    con.execute(sql)
+                built.add(need)
+        try:
+            text = run_file(con, path, fact)
+        except Exception as e:
+            raise SystemExit(f"{path.name}: {e}")
+        method = header(text, "method")
+        if not method:
+            raise SystemExit(f"{path.name}: no '-- method:' line")
+        if "window_from" in fact or "window_to" in fact:
+            fact["window"] = f"{fact.pop('window_from', '')} – {fact.pop('window_to', '')}"
+        fact["sql"] = f"scripts/sql/{path.name}"
+        fact["method"] = method
+        need = PROD.get(fid, [])
+        if need:
+            fact["prod_sql"] = [f"scripts/prod_sql/{n.replace('.csv', '.sql')}" for n in need]
+            missing = [n for n in need if n not in prod_loaded]
+            prod_sql = SQL / f"{fid}.prod.sql"
+            if missing:
+                fact["pending"] = "prod"
+                fact["pending_files"] = missing
+            elif prod_sql.exists():
+                run_file(con, prod_sql, fact)
+                pm = header(prod_sql.read_text(encoding="utf-8"), "method")
+                if pm:
+                    fact["method"] = f"{method} {pm}"
+        data["facts"][fid] = fact
+        timings[fid] = time.time() - t1
+
+    if a.print:
+        def show(o, ind=""):
+            for k, val in o.items():
+                if isinstance(val, list) and val and isinstance(val[0], (dict, list)):
+                    print(f"{ind}{k}: [{len(val)}]")
+                    for e in val[:a.rows]:
+                        print(f"{ind}   {json.dumps(e, ensure_ascii=False)}")
+                elif isinstance(val, dict) and k in ("values", "channels", "facts") or (isinstance(val, dict) and ind == "  "):
+                    print(f"{ind}{k}:")
+                    show(val, ind + "  ")
+                else:
+                    print(f"{ind}{k}: {json.dumps(val, ensure_ascii=False)}")
+        show({"channels": data["channels"], "facts": data["facts"]} if only else data)
+    else:
+        out = pathlib.Path(a.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(f"wrote {out} ({out.stat().st_size / 1e3:.0f} kB), {len(data['facts'])} facts, "
+              f"{sum('pending' in f for f in data['facts'].values())} pending prod")
+    slow = sorted(timings.items(), key=lambda x: -x[1])[:5]
+    print(f"total {time.time() - t0:.1f} s; slowest: " + ", ".join(f"{k} {v:.1f} s" for k, v in slow), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
