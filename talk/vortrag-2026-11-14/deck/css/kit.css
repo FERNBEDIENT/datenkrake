@@ -244,6 +244,14 @@
 .ha-headline.wide {
   max-width: none;
 }
+.ha-subheadline {
+  margin: calc(-1 * var(--ha-space-2)) 0 0;
+  max-width: calc(760px * var(--deck-zoom));
+  font-size: var(--ha-font-size-xl);
+  line-height: var(--ha-line-height-condensed);
+  color: var(--secondary-text-color);
+  text-wrap: balance;
+}
 .ha-view-badges {
   display: flex;
   flex-wrap: wrap;

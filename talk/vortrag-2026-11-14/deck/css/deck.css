@@ -1,0 +1,275 @@
+/* Stage, slide layers and the presenter view. The HA look itself lives in kit.css. */
+
+html,
+body.deck-body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+#deck-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 50% 50%;
+  overflow: hidden;
+  background: var(--primary-background-color);
+}
+.deck-slide {
+  position: absolute;
+  inset: 0;
+  transition: opacity 250ms ease;
+}
+.deck-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+.deck-overlay > * {
+  pointer-events: auto;
+}
+.deck-black {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.deck-black.on {
+  opacity: 1;
+}
+.deck-static .deck-black {
+  display: none;
+}
+.deck-settings-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+body.cursor-hidden,
+body.cursor-hidden * {
+  cursor: none !important;
+}
+
+/* ---------- presenter view (presenter.html), HA kit at zoom 1 ---------- */
+body.presenter {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--primary-background-color);
+  --deck-zoom: 1;
+}
+.presenter .p-app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.presenter .p-topbar {
+  padding: 0 var(--ha-space-3);
+}
+.presenter .p-topbar .ha-tab .p-tab-time {
+  margin-inline-start: var(--ha-space-1);
+  font-weight: var(--ha-font-weight-normal);
+  color: var(--secondary-text-color);
+  font-variant-numeric: tabular-nums;
+}
+.presenter .p-topbar .ha-tab.over .p-tab-time {
+  color: var(--warning-color);
+}
+.presenter .p-topbar .p-status {
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-2);
+  margin-inline-start: var(--ha-space-2);
+}
+.presenter .p-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(260px, 0.62fr);
+  gap: var(--ha-space-4);
+  padding: var(--ha-space-4);
+}
+.presenter .p-col {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ha-space-4);
+}
+.presenter .p-note {
+  flex: 1;
+  min-height: 0;
+}
+.presenter .p-note .p-note-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ha-space-1);
+  padding-bottom: var(--ha-space-3);
+}
+.presenter .p-note .p-note-header .p-meta {
+  font-size: var(--ha-font-size-l);
+  color: var(--secondary-text-color);
+}
+.presenter .p-note > .card-content {
+  flex: 1;
+  overflow: auto;
+  font-size: 26px;
+  line-height: 1.45;
+}
+.presenter .p-note > .card-content p {
+  margin: 0 0 0.7em;
+}
+.presenter .note-cue {
+  color: var(--ha-color-primary-60);
+  font-size: 0.85em;
+}
+.presenter .note-regie {
+  color: var(--ha-color-primary-60);
+  font-size: 0.85em;
+}
+.presenter .note-tag {
+  display: inline-block;
+  padding: 0 var(--ha-space-2);
+  margin-inline-end: var(--ha-space-1);
+  border-radius: var(--ha-border-radius-pill);
+  background: var(--secondary-background-color);
+  color: var(--secondary-text-color);
+  font-size: 0.6em;
+  vertical-align: 0.15em;
+}
+.presenter .note-cond.absent {
+  color: var(--disabled-text-color);
+}
+.presenter .note-sonst {
+  border-inline-start: 3px solid var(--deck-point);
+  padding-inline-start: var(--ha-space-3);
+}
+.presenter .note-uebergabe {
+  font-weight: var(--ha-font-weight-medium);
+  color: var(--deck-point);
+}
+.presenter .note-methode {
+  font-size: 0.7em;
+  color: var(--secondary-text-color);
+}
+.presenter .note-missing {
+  color: var(--error-color);
+}
+.presenter .note-empty {
+  color: var(--secondary-text-color);
+}
+.presenter .p-error {
+  color: var(--error-color);
+  font-size: var(--ha-font-size-m);
+}
+.presenter .p-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--ha-border-radius-md);
+  background: #000;
+}
+.presenter .p-preview iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.presenter .p-preview .p-preview-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-text-color);
+}
+.presenter .p-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--ha-space-3) var(--ha-space-4) var(--ha-space-2);
+  font-size: var(--ha-font-size-l);
+}
+.presenter .p-card-title .muted {
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-m);
+}
+.presenter .p-preview-card .card-content {
+  padding-top: 0;
+}
+.presenter .p-timer .p-big {
+  font-size: 44px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.presenter .p-timer .p-big .p-plan {
+  font-size: 22px;
+  color: var(--secondary-text-color);
+}
+.presenter .p-timer .over {
+  color: var(--warning-color);
+}
+.presenter .p-list {
+  flex: 1;
+  min-height: 0;
+}
+.presenter .p-list > .card-content {
+  flex: 1;
+  overflow: auto;
+  padding: var(--ha-space-1) 0;
+}
+.presenter .p-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ha-space-2);
+  padding: 3px var(--ha-space-4);
+  cursor: pointer;
+  font-size: var(--ha-font-size-m);
+}
+.presenter .p-row:hover {
+  background: rgba(var(--rgb-primary-text-color), 0.04);
+}
+.presenter .p-row .n {
+  color: var(--secondary-text-color);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.presenter .p-row .id {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.presenter .p-row .who {
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-s);
+}
+.presenter .p-row.part-start {
+  border-top: 1px solid var(--divider-color);
+}
+.presenter .p-row.active {
+  background: rgba(var(--rgb-primary-color), 0.18);
+}
+.presenter .p-row.skipped .id,
+.presenter .p-row.skipped .n {
+  color: var(--disabled-text-color);
+  text-decoration: line-through;
+}
+.presenter .p-black-flag {
+  display: none;
+}
+.presenter.is-black .p-black-flag {
+  display: inline-flex;
+}

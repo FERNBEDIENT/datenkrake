@@ -126,7 +126,7 @@
   A.onChange = function (fn) { listeners.push(fn); };
 
   // Another window changed the toggles.
-  if (typeof window !== "undefined") {
+  if (typeof window !== "undefined" && window.addEventListener) {
     window.addEventListener("storage", function (ev) {
       if (ev.key !== STORAGE_KEY && ev.key !== null) return;
       overrides = readOverrides();

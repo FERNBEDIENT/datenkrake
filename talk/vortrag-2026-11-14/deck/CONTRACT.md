@@ -21,11 +21,13 @@ talk/vortrag-2026-11-14/
   kandidaten/               the explorers' new candidates
   design/                   HA design research: tokens, reference screenshots, fidelity checks
   deck/                     the static site that runs on stage
-    index.html              projector view
+    index.html              projector view; lists the slide files (presenter and scripts read this list)
     presenter.html          presenter view (opened with key s)
     kit.html                one page showing every kit component
+    ENGINE.md               how to build a slide: API, ctx, kit, charts, reveals, live, pitfalls
+    serve.py, start.cmd, start.sh   local server on port 8714
     css/                    ha-theme.css (tokens), kit.css, deck.css
-    js/                     fmt.js, kit.js, charts.js, engine.js, attendees.js, notes.js, live.js
+    js/                     fmt.js, kit.js, charts.js, engine.js, attendees.js, notes.js, live.js, presenter.js
     slides/                 one file per chapter, see "Slide API"
     data/deck-data.json     every number on a slide (pipeline output, committed)
     data/anwesend.json      attendee defaults (committed)
@@ -34,7 +36,7 @@ talk/vortrag-2026-11-14/
     vendor/                 echarts, Roboto, MDI subset (all local, no CDN)
 ```
 
-Run from a local static server (`python -m http.server` in `deck/`), not from `file://`.
+Run from a local static server (`python serve.py` in `deck/`, or `start.cmd`), not from `file://`.
 No build step: plain HTML, CSS and classic `<script>` tags (no ES modules, no bundler),
 so that the deck works after editing a JSON file and reloading.
 
@@ -166,13 +168,17 @@ files are listed in `index.html` in chapter order.
 ```js
 Deck.slide({
   id: 'shorts',             // unique; URL hash #shorts; also the key in deck-data facts and notizen.json
-  part: 'videos',           // start | raum | videos | sprache | kommentare | thumbnails | rhythmus | experiment | danke
+  title: 'Shorts',          // optional short name for the presenter's slide list
+  part: 'videos',           // start | raum | videos | sprache | kommentare | rhythmus | thumbnails | experiment | danke
   speaker: 'linus',         // jan | linus | beide
   type: 'zusammenhang',     // zusammenhang | schaufenster | kapitel | titel
   minutes: 1,               // planned speaking time
   steps: 1,                 // reveal steps after the initial state (0 = none)
   requires: [],             // channel keys; the slide is skipped when any of them is absent
-  render(el, ctx) {},       // build the slide into el (the 1920×1080 view area below the top bar)
+  skip(ctx) {},             // optional: return true to skip the slide (e.g. ctx.fact().pending != null);
+                            // re-evaluated on every key press and attendee change, see ENGINE.md
+  render(el, ctx) {},       // build the slide into el: the view area below the top bar and right of the
+                            // sidebar, 1808×968 stage px (HA drawn at zoom 2), see ENGINE.md
   step(el, ctx, n) {},      // show reveal state n (0 … steps); must be idempotent, jumping to any n works
   enter(el, ctx) {},        // optional: start animations, live polling
   leave(el, ctx) {}         // optional: stop them
@@ -191,15 +197,19 @@ Deck.slide({
   or the point of the slide), `rest` (everything else, HA grey), plus `text`, `muted`
 - `ctx.live`: polling helper for the open API with snapshot fallback
 - `ctx.channel(key)`: `{ key, title, … }` from deck-data channels
+- also `ctx.fact(id)`, `ctx.value(path, fallback)`, `ctx.title(key)`, `ctx.tone(key)`,
+  `ctx.overlay` (layer for dialogs), `ctx.view`, `ctx.step`, `ctx.mode`, `ctx.now()`,
+  `ctx.talkStart()`; `ctx.room` also has `get`, `total`, `sum`, `sumAll`, `share`.
+  Details and examples in ENGINE.md.
 
 The engine re-renders the current slide when the attendee toggles change. Slides do not
 keep state outside `el`.
 
 ## Colour meaning (same on every slide)
 
-- `room`: a creator who is in the room. HA's primary blue.
-- `point`: the one record or answer the slide is about. One HA accent, used once per slide.
-- `rest`: everything else. HA grey.
+- `room`: a creator who is in the room. HA's primary blue `#009ac7`.
+- `point`: the one record or answer the slide is about. HA's accent orange `#ff9800`, used once per slide.
+- `rest`: everything else. HA grey `#7a7a7a` (neutral-50).
 
 No other colours in charts, except where colour is the data (thumbnail colours).
 
@@ -225,10 +235,14 @@ No other colours in charts, except where colour is the data (thumbnail colours).
 ```
 
 `{{path|formatter}}` is resolved against deck-data (`facts.` is implied for fact ids,
-`meta.` and `channels.` are explicit). The engine shows a `nurWennDa` paragraph normally
+`meta.` and `channels.` are explicit); `room.count`, `room.total`, `room.names`,
+`room.share.<field>` and `room.sum.<field>` come from the attendee toggles. The formatter
+names are listed in ENGINE.md; without one, numbers are rounded with `short`. `nurWennDa`
+takes one key or a list. The engine shows a `nurWennDa` paragraph normally
 when the creator is present, otherwise struck through with "[nur wenn da]" and the
 `sonst` text below it. `scripts/build_notes.mjs` renders the same file to
-`notizen-linus.md`, `notizen-jan.md`, `skript-gesamt.md` and their PDFs.
+`notizen-linus.md`, `notizen-jan.md`, `skript-gesamt.md` and their PDFs (next to them in
+`talk/vortrag-2026-11-14/`); printed notes show both variants of a `nurWennDa` paragraph.
 
 ## Rules for everyone
 

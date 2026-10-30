@@ -145,7 +145,7 @@
   }
 
   // ---------- view: headline, badges, 12-column grid ----------
-  // var v = Kit.view(el, { headline: "Satz.", badges: [Kit.badge(...)], fill: true });
+  // var v = Kit.view(el, { headline: "Satz.", subtitle: "optional, grau", badges: [Kit.badge(...)], fill: true });
   // v.add(card, { span: 8, fill: true });
   function view(container, opts) {
     opts = opts || {};
@@ -155,6 +155,7 @@
       headline = h("h1", { class: ["ha-headline", opts.wide ? "wide" : ""] }, opts.headline);
       header.appendChild(headline);
     }
+    if (opts.subtitle) header.appendChild(h("p", { class: "ha-subheadline" }, opts.subtitle));
     if (opts.badges && opts.badges.length) {
       header.appendChild(h("div", { class: "ha-view-badges" }, opts.badges.map(function (b) {
         return b instanceof Node ? b : badge(b);
@@ -496,8 +497,8 @@
     { id: "videos", label: "Videos" },
     { id: "sprache", label: "Sprache" },
     { id: "kommentare", label: "Kommentare" },
-    { id: "thumbnails", label: "Thumbnails" },
     { id: "rhythmus", label: "Rhythmus" },
+    { id: "thumbnails", label: "Thumbnails" },
     { id: "experiment", label: "Experiment" },
     { id: "danke", label: "Danke" },
   ];

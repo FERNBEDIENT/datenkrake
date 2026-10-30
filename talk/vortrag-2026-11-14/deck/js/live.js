@@ -15,6 +15,7 @@
     timeout: 8000,      // ms per request
     defaultEvery: 45,   // s between polls of one handle
     log: [],            // last results, for the presenter view and tests
+    onLog: null,        // callback(entry) after every request; the engine forwards it to the presenter
   };
 
   var queue = Promise.resolve();
@@ -32,15 +33,25 @@
   }
 
   // Live.fetch("channel_stats?channel_id=eq.UC…&order=observed_at.desc&limit=1") → Promise<rows>
-  Live.fetch = function (path, base) {
+  // With opts.count the request asks PostgREST for an exact count; rows.count holds it
+  // (use limit=1 or a Range so only the count travels).
+  Live.fetch = function (path, base, opts) {
+    opts = opts || {};
     return throttled(function () {
       if (typeof navigator !== "undefined" && navigator.onLine === false) throw new Error("offline");
       var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, Live.timeout);
-      return fetch((base || Live.base) + path, { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: "application/json" }, cache: "no-store" })
+      var headers = { Accept: "application/json" };
+      if (opts.count) { headers.Prefer = "count=exact"; headers["Range-Unit"] = "items"; headers.Range = "0-0"; }
+      return fetch((base || Live.base) + path, { signal: ctrl ? ctrl.signal : undefined, headers: headers, cache: "no-store" })
         .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
+          if (!res.ok && res.status !== 206) throw new Error("HTTP " + res.status);
+          var range = res.headers.get("Content-Range") || "";
+          return res.json().then(function (rows) {
+            var m = /\/(\d+)$/.exec(range);
+            if (Array.isArray(rows)) rows.count = m ? Number(m[1]) : null;
+            return rows;
+          });
         })
         .finally(function () { clearTimeout(timer); });
     });
@@ -61,18 +72,20 @@
     var tick = function () {
       if (self.stopped) return;
       if (typeof document !== "undefined" && document.hidden) { self.timer = setTimeout(tick, 5000); return; }
-      Live.fetch(typeof self.opts.path === "function" ? self.opts.path() : self.opts.path, self.opts.base)
+      Live.fetch(typeof self.opts.path === "function" ? self.opts.path() : self.opts.path, self.opts.base, { count: self.opts.count })
         .then(function (rows) {
           if (self.stopped) return;
           var r = self.opts.pick ? self.opts.pick(rows) : rows && rows[0] ? { value: rows[0].value, at: rows[0].observed_at } : null;
           if (r && r.value != null && isFinite(r.value)) {
             self.state = { value: r.value, at: r.at || new Date().toISOString(), live: true };
             Live.log.unshift({ path: self.opts.path, ok: true, at: new Date().toISOString(), value: r.value });
+            if (Live.onLog) Live.onLog(Live.log[0]);
             if (self.opts.onUpdate) self.opts.onUpdate(self.state);
           }
         })
         .catch(function (e) {
           Live.log.unshift({ path: self.opts.path, ok: false, at: new Date().toISOString(), error: String(e && e.message || e) });
+          if (Live.onLog) Live.onLog(Live.log[0]);
         })
         .finally(function () {
           Live.log.length = Math.min(Live.log.length, 20);
@@ -92,7 +105,8 @@
     var handles = [];
     var Kit = root.Kit, Fmt = root.Fmt;
     var scope = {
-      // scope.poll({ path, pick: rows => ({ value, at }), fallback: { value, at }, every: 45, onUpdate(state) })
+      // scope.poll({ path, pick: rows => ({ value, at }), fallback: { value, at }, every: 45, count: false, onUpdate(state) })
+      // path may be a function, so it can use ctx.talkStart() at request time.
       poll: function (opts) {
         var hd = new Handle(opts);
         handles.push(hd);
