@@ -73,6 +73,19 @@ zeigen sie den letzten guten Wert oder den Snapshot-Wert mit „Stand: …“. D
 jede dritte Stunde (0, 3, 6 … 21 Uhr UTC, also 19–20 und 22–23 Uhr in Berlin im November)
 nur halb so viele Werte; liegt der Vortrag dort, laufen die Zähler langsam.
 
+## Checkliste 12.11. (finaler Snapshot) und 13.11. (Freeze)
+
+1. Schritte 1 bis 4 oben laufen lassen, Vergleich lesen; jede mit `!!` markierte Änderung auf
+   der Folie ansehen (`export_slides_pdf.mjs --png`) und in `AENDERUNGEN.md` für Jan nachtragen.
+2. Falls die Prod-Aggregate jetzt da sind: die zwei Kommentar-Zitate auf `top-kommentar` und
+   die Willkommens-Kommentare auf `fernbedient` von Hand lesen, bevor sie auf den Beamer gehen.
+3. `elf-titel`: am 30.10. lief der Titeltest des Heizungsvideos gerade erst aus; prüfen, ob der
+   aktuelle Titel noch derselbe ist, sonst ist „vom Publikum gewählt“ zu früh.
+4. `scripts/check_notes.mjs`, dann `build_notes.mjs` und `export_slides_pdf.mjs` für die PDFs;
+   `scripts/outline_from_deck.mjs` gibt die Folienliste für `GLIEDERUNG.md` neu aus.
+5. Live-Folien einmal mit Netz und einmal ohne ansehen (WLAN aus): `wie`, `champion`, `live-raum`.
+6. Ab 13.11. ändert sich nur noch `anwesend.json` bzw. die Schalter auf Taste `p`.
+
 ## Notizen und Backup-PDF
 
 Playwright ist in diesem Repo nicht installiert; die Skripte nehmen es per `NODE_PATH` aus
