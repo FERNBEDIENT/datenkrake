@@ -77,7 +77,7 @@ Lacher und die Live-Zähler, sodass alle drei bis vier Minuten etwas für den Ra
 | 21 | `laengste-woerter` | Jan | 0,75 | S | Das längste Wort, das ihr je gesagt habt | Liste je Anwesendem; Reveal: der Rekord | vorlesen |
 | 22 | `besitzer` | Jan | 0,75 | S | Manche Wörter gehören einer einzigen Person (dynamisch) | drei Zeilen: „offenbar“ 508 von 530 (Andreas), „Däumchen“ 287 von 293 (Jörg), „YAML“ am häufigsten je Wort bei Olli, bei Andreas nie; je Zeile nurWennDa | „Wer sagt ‚offenbar‘?“ |
 | 23 | `ki` | Jan | 0,75 | Z | 2021 fiel „KI“ alle 110.000 Wörter, heute alle 2.800 | Linie „KI“ je 100.000 Wörter je Jahr; Notiz: simon42 fragte vier Wochen nach ChatGPT, ob sein Kanal überflüssig wird | – |
-| 24 | `woerterkarte` | Jan | 0,75 | S | Kontrolle gibt es in der Szene nur ganz oder gar nicht | Wörter-Karte, ruhiger Übergang von weit auf nah: „Kontrolle“ zwischen „volle“, „verloren“, „übernehmen“ (`assets/karten/`) | – |
+| 24 | `woerterkarte` | Jan | 0,75 | S | Die ganze Szene auf einer Karte: Wörter, die oft zusammen fallen, liegen nah beieinander | Wörter-Karte (`assets/karten/woerter-gesamt.jpg`), ruhiger Zoom in eine Gegend; keine Aussage über „Kontrolle“, weil sie für die 39 Kanäle nicht trägt (die Karte stammt vom 12.09. und enthält alle erfassten Kanäle) | – |
 | 25 | `ciao` | Jan | 0,75 | Z | Jedes zweite Video endet mit Ciao – gehört wird es kaum | gemittelte „Meistgesehen“-Kurve über die Laufzeit, am Ende markiert: „hier: Ciao“ | [Übergabe an Linus] |
 
 ### 03 Kommentare (Linus) · 5,75 Min.
@@ -85,7 +85,7 @@ Lacher und die Live-Zähler, sodass alle drei bis vier Minuten etwas für den Ra
 | # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
 |---|---|---|---|---|---|---|---|
 | 26 | `kapitel-kommentare` | Linus | 0,25 | K | 03 Kommentare | 610.000 Kommentare, 152.000 davon Antworten von euch | – |
-| 27 | `danke` | Linus | 1 | Z | Auf jede Enttäuschung kommen zwei Dankeschöns | Balken der Absichten (Dank, Enttäuschung, Lob, Frage …); Zusatz: nur jeder N. Kommentar korrigiert den Creator | – |
+| 27 | `stimmung` | Linus | 1 | Z | Auf jede Enttäuschung kommen zwei Dankeschöns | Balken der Absichten (Dank, Enttäuschung, Lob, Frage …); Zusatz: nur jeder N. Kommentar korrigiert den Creator | – |
 | 28 | `herzen` | Linus | 1 | Z | Flotomation herzt jeden zweiten Kommentar (dynamisch) | Frage „Wer verteilt die meisten Herzen?“; Reveal: sortierte Balken Herz-Quote, Anwesende blau | **Raten** 10 s |
 | 29 | `antworten` | Linus | 0,75 | Z | Smartzeug antwortet öfter, als kommentiert wird (dynamisch) | Antworten des Creators je 100 Zuschauer-Kommentare, Anwesende | – |
 | 30 | `emoji` | Linus | 1 | S | Bei simon42 schlägt 💙 den Daumen | je Anwesendem die drei häufigsten Emoji mit Anzahl (Emoji sind hier Daten) | „Wer erkennt sein Emoji?“ |
@@ -168,7 +168,7 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 - `woerterkarte`: nur Asset.
 - `ciao`: Abschiedswörter-Anteile; gemittelte Heatmap-Kurve, Wert am Ende relativ zum Maximum.
 - `kapitel-kommentare`: Kommentare gesamt, Creator-Antworten.
-- `danke`: Absichten summiert, Korrektur-Quote.
+- `stimmung` (Fakt `danke`): Absichten summiert, Korrektur-Quote.
 - `herzen`: Herz-Quote je Kanal, Herzen absolut.
 - `antworten`: Creator-Antworten je 100 Zuschauer-Kommentare je Kanal.
 - `emoji`: Top-3-Emoji je Kanal mit Anzahl.
@@ -189,7 +189,9 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 - `champion`: Abo-Verlauf FERNBEDIENT je Tag, letzte Änderung; Zeit, die simon42 und Spiel und Zeug für dieselbe Zahl Abos brauchen.
 - `hof`: Gastspiel-Erwähnungen (Videos, Kanäle), Zitat, Hühner, Traktoren, Abstand Gastspiel → Upload der Talks (szene G01, G02).
 - `live-raum`: je Kanal die Videos der letzten 7 Tage mit letztem Aufrufstand (Basis), das neueste lange Video von Spiel und Zeug (szene LIVE.md).
-- `danke`: Anzahl „Danke“-Absicht.
+- `danke` (Schlussfolie, Fakt `danke`): Anzahl „Danke“-Absicht.
+
+**Prod-Aggregate (`besuch`, `top-kommentar`, Willkommens-Zitate in `fernbedient`, Publikum in `raum`):** Stand 30.10. noch offen, weil Lesezugriffe auf Prod in dieser Sitzung gesperrt sind. Die Folien zeigen bis dahin, was die offenen Daten hergeben: `raum` als dritte Karte den Abo-Anteil statt des Publikums, `fernbedient` ohne Zitate, `besuch` und `top-kommentar` werden übersprungen, solange ihre Daten fehlen.
 
 **Publikumsanteil im Raum:** Anteil der kanalübergreifend Kommentierenden, die bei mindestens
 einem anwesenden Kanal kommentiert haben. Gespeichert wird nur eine Häufigkeitstabelle der

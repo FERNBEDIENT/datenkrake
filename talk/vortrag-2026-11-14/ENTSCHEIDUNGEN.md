@@ -11,11 +11,21 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 - FERNBEDIENT zählt nie zu „N von 39 Kanälen sind hier“; in den Personen-Einstellungen steht es als „Linus & Jan“.
 - Die zwei „?“ aus anwesend.xlsx (Smartzeug, smart home & more) stehen als anwesend, aber „unsicher“ in anwesend.json.
 - „Jan“ allein meint immer den Sprecher, der Creator heißt in Folien und Notizen immer „Jan Pörtner“.
+- Aus den neuen Kandidaten kommen sieben Folien dazu (Abfragen bei haus:automation, Serverschrank, Wörter mit Besitzer, Update-Rennen, Wochenserien, Weihnachtsvideo, neue Hof-Folie); dafür fallen „öfter nachgeschaut als angesehen“, „erste 1.000 Aufrufe“, „Hallo, hey, moin“ und „jedes zweite lange Video live“ heraus.
+- Die Hof-Folie wird umgebaut: „PURE Community Liebe!“ gehörte zum HA-Meetup in Hürth, nicht zum Gastspiel, und die meisten „Traktoren“ sind verhörte „Aktoren“.
+- Der Likes-Rekord am ersten Tag (simon42) bleibt draußen, weil das Video von Simons Kündigung handelt; „smart home & more lädt seit Juli nicht hoch“ ebenso.
+- Live-Folien: Messwerte seit Vortragsbeginn (`wie`), Aufrufe der Anwesenden seit Vortragsbeginn mit dem Video von Andreas vom Morgen (`live-raum`), Abo-Sensor FERNBEDIENT mit „zuletzt geändert“ (`champion`). Kein tickender Abo-Zähler, weil sich in 40 Minuten fast keine Abozahl ändert.
+- Die Thumbnail-Karte wird im Browser aus dem gespeicherten Layout (`analysis_network`, Scope `thumbnails`) gezeichnet, nicht neu berechnet; so kann sie beim Auflösen von Grau in Farbe wechseln.
+- Die Wörter-Karte kommt als Ausschnitt aus der vorhandenen Kachel-Pyramide (`scripts/crop_woerterkarte.py`); sie zeigt nur Wörter, keine Kanäle.
 
 ## Daten
 
 - Arbeits-Snapshot vom 30.10.2026, 03:09:50 UTC, aus dem öffentlichen Replikat; Kiosk-Sichtbarkeit am selben Tag aus Prod gelesen (39 sichtbar, dieselben 8 verborgen wie am 18.10.).
 - Die Datenpipeline arbeitet nur auf dem offenen Snapshot. Was die privaten Kommentare braucht (Creator kommentieren bei Creatorn, meistgelikte Kommentare, Willkommens-Kommentare, Publikumsanteil im Raum), kommt als reine Aggregat-CSV dazu und ist bis dahin als „pending“ markiert.
+- Lesezugriffe auf die Produktionsdatenbank sind in dieser Sitzung gesperrt. Die vier Prod-Aggregate (`scripts/prod_sql/*.sql`) sind geschrieben, aber nicht gelaufen; ihre Folien überspringen sich bzw. zeigen den Ersatz aus den offenen Daten, bis die CSVs in `data/csv-<datum>/prod/` liegen.
+- Die Wörter-Karte bleibt reines Schaufenster ohne die These „volle Kontrolle oder verloren“: Mit nur den 39 Kanälen steht „verloren“ in 3 Videos neben „Kontrolle“, das trägt keine Überschrift.
+- Die Kommentar-Stimmungsfolie heißt `stimmung`, damit `danke` eindeutig die Schlussfolie ist; beide lesen den Fakt `danke`.
+- Das engste Publikum im Raum wird live aus den Anwesenden gewählt; mit der Standardliste sind das smarterkram und T-Flow, die Podcast-Geschichte von haus:automation und verdrahtet kommt in die Notiz.
 - Publikumsanteil im Raum: gespeichert wird nur eine Tabelle „Kanal-Muster → Anzahl“ ohne IDs; der Browser summiert die Muster mit mindestens einem anwesenden Kanal.
 
 ## Technik
