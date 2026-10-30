@@ -21,6 +21,7 @@ import { ChannelPosts } from "@/components/ChannelPosts";
 import { ChannelContent } from "@/components/ChannelContent";
 import { CHANNEL_TABS, channelTabHref, resolveChannelTab } from "../../channelTabs";
 import { TabPicker } from "../../TabPicker";
+import { trendsHref } from "../../overviewTabs";
 import { assertChannelVisible } from "@/lib/kioskChannels";
 import { ChannelSteckbrief } from "../../ChannelSteckbrief";
 import { categoryDe } from "@/lib/kioskCategories";
@@ -402,7 +403,8 @@ export default async function KioskChannelPage({
                     <div className="k-sub-h">Meistgenannte Produkte &amp; Marken</div>
                     <div className="k-titlelist">
                       {llm.products.slice(0, 20).map((p, i) => (
-                        <div className="k-titlerow" key={i}>
+                        // opens the trend, like the product chips elsewhere
+                        <Link className="k-titlerow" key={i} href={trendsHref(p.name)}>
                           <span className="k-titlerow-t">{p.name}</span>
                           <span className="k-titlerow-m">
                             {[p.brand && p.brand !== p.name ? p.brand : null, categoryDe(p.category)]
@@ -410,7 +412,7 @@ export default async function KioskChannelPage({
                               .concat(`${fmtNum(p.videos)}\u00a0${p.videos === 1 ? "Video" : "Videos"}`)
                               .join(" · ")}
                           </span>
-                        </div>
+                        </Link>
                       ))}
                     </div>
                   </div>
