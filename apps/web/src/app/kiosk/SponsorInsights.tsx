@@ -215,8 +215,12 @@ function SponsorCard({ s, full }: { s: SponsorInsight; full: boolean }) {
 export function SponsorInsights({ sponsors }: { sponsors: SponsorInsight[] }) {
   const [sortKey, setSortKey] = useState<SortKey>("score");
   const [full, setFull] = useState(false);
+  const [all, setAll] = useState(false);
   if (sponsors.length === 0) return null;
   const sorted = sortSponsors(sponsors, sortKey);
+  // the first few by the chosen order; the full list on request (it runs for metres)
+  const FIRST = 24;
+  const shown = all ? sorted : sorted.slice(0, FIRST);
   return (
     <section className="k-card">
       <div className="k-card-h">
@@ -224,8 +228,8 @@ export function SponsorInsights({ sponsors }: { sponsors: SponsorInsight[] }) {
         <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(sponsors.length)} Marken</span>
       </div>
       <p className="k-card-note">
-        Eine eigene KI-Tiefenanalyse pro Marke: Wie die Community auf den Sponsor reagiert — aus allen
-        Kommentaren, die ihn namentlich nennen — und wie die Creator ihn bewerben. Marke antippen zum Aufklappen.
+        Für jede Marke eine eigene KI-Auswertung: wie die Community auf den Sponsor reagiert (aus allen
+        Kommentaren, die ihn beim Namen nennen) und wie die Creator ihn bewerben. Antippen klappt die Marke auf.
       </p>
       <div className="k-sortbar">
         <span className="k-sortbar-label">Sortieren:</span>
@@ -259,10 +263,15 @@ export function SponsorInsights({ sponsors }: { sponsors: SponsorInsight[] }) {
         </button>
       </div>
       <div className="k-sp-insights">
-        {sorted.map((s) => (
+        {shown.map((s) => (
           <SponsorCard key={s.brand} s={s} full={full} />
         ))}
       </div>
+      {sorted.length > FIRST && (
+        <button type="button" className="k-more" onClick={() => setAll((a) => !a)}>
+          {all ? `Nur die ersten ${fmtNum(FIRST)} zeigen` : `Alle ${fmtNum(sorted.length)} Marken zeigen`}
+        </button>
+      )}
     </section>
   );
 }

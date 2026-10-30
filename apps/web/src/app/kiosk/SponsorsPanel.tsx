@@ -176,8 +176,8 @@ export function SponsorsPanel({
           <div className="k-card-h"><span>Größte Sponsoren</span></div>
           <p className="k-card-note">
             {isChannel
-              ? "Welche Marken am häufigsten in diesem Kanal werben — gezählt nach Videos mit einem Werbeblock dieser Marke. Antippen zeigt Beispielvideos."
-              : "Wer kauft sich am häufigsten in die Smart-Home-Szene ein — gezählt nach Videos mit einem Werbeblock dieser Marke. Antippen zeigt Beispielvideos."}
+              ? "Welche Marken in diesem Kanal am häufigsten werben, gezählt nach Videos mit einem Werbeblock der Marke. Antippen zeigt Beispielvideos."
+              : "Welche Marken in der Szene am häufigsten werben, gezählt nach Videos mit einem Werbeblock der Marke. Antippen zeigt Beispielvideos."}
           </p>
           <SponsorBars sponsors={sponsors.topSponsors} />
         </section>

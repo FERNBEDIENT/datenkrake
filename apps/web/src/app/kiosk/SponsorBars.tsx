@@ -96,14 +96,23 @@ function SponsorDetail({ s }: { s: SponsorAgg }) {
   );
 }
 
+// The list starts with the biggest sponsors only; hundreds of rows make the page so long
+// that nobody at the screen reaches what comes after it. Search always looks at all.
+const FIRST = 20;
+
 export function SponsorBars({ sponsors }: { sponsors: SponsorAgg[] }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [all, setAll] = useState(false);
   // Bar widths stay absolute (scaled to the busiest sponsor overall), not to the
   // filtered subset, so a search doesn't rescale the bars.
   const max = Math.max(1, ...sponsors.map((s) => s.videos));
   const q = query.trim().toLowerCase();
-  const shown = q ? sponsors.filter((s) => s.sponsor.toLowerCase().includes(q)) : sponsors;
+  const shown = q
+    ? sponsors.filter((s) => s.sponsor.toLowerCase().includes(q))
+    : all
+      ? sponsors
+      : sponsors.slice(0, FIRST);
 
   return (
     <>
@@ -137,6 +146,11 @@ export function SponsorBars({ sponsors }: { sponsors: SponsorAgg[] }) {
           );
         })}
       </div>
+      {!q && sponsors.length > FIRST && (
+        <button type="button" className="k-more" onClick={() => setAll((a) => !a)}>
+          {all ? `Nur die ${fmtNum(FIRST)} größten zeigen` : `Alle ${fmtNum(sponsors.length)} Sponsoren zeigen`}
+        </button>
+      )}
 
       {shown.length === 0 && (
         <p className="k-empty">Keine Sponsoren gefunden für „{query}“.</p>
