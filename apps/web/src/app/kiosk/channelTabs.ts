@@ -9,9 +9,10 @@ export type ChannelTab = { key: string; label: string; icon: string };
 // noch analysiert". Hide it unless the build explicitly opts in. Inlined at build
 // time, so the server page and the client tab bar agree.
 const MAPS_ENABLED = process.env.NEXT_PUBLIC_MAPS_ENABLED === "1";
-// Ideen calls an LLM through the API's OpenRouter key. Without one, the tab's only
-// button ends in an error, so it stays hidden unless the build opts in the same way.
-const IDEAS_ENABLED = process.env.NEXT_PUBLIC_IDEAS_ENABLED === "1";
+// Ideen calls an LLM through the API's OpenRouter key. A build for an API without
+// one switches the tab off (NEXT_PUBLIC_IDEAS_ENABLED=0), or its only button ends in
+// an error; prod has a key, so it is on unless told otherwise.
+const IDEAS_ENABLED = process.env.NEXT_PUBLIC_IDEAS_ENABLED !== "0";
 
 const ALL_CHANNEL_TABS: ChannelTab[] = [
   {
