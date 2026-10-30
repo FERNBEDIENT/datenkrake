@@ -220,11 +220,16 @@ Die Umstellung schließt die geteilten Komponenten ein, die der Kiosk einbindet 
 
 Geprüft wird am gerenderten Kiosk: Der sichtbare Text jeder Seite darf kein `%` direkt an einer Ziffer, kein „Tsd.“, keinen Dezimalpunkt und keine Kurzeinheit („T“, „h“, „s“, „min“) enthalten. Treffer in Videotiteln und Kommentaren zählen nicht, das sind fremde Texte.
 
+Am 30. Okt. 2026 dazugekommen:
+
+- Der Geviertstrich `—` ist aus dem sichtbaren Kiosk-Text verschwunden (rund 200 Stellen). Er wurde nicht gegen den Halbgeviertstrich getauscht, sondern die Sätze sind umgebaut: Komma, Doppelpunkt, Punkt oder Klammer, je nach Sinn. In Code-Kommentaren steht er weiter.
+- Datum und Uhrzeit für Besucher laufen über `fmtDateTime` („14. Dez. 2022, 17:00 Uhr“, Berliner Zeit, `{ time: false }` für das Datum allein). `fmtTs` bleibt die rohe UTC-Form für die Admin-Seiten. Test: `apps/web/src/lib/kioskFormat.test.ts`.
+- „Komm.“ ist ausgeschrieben.
+- Statistikbegriffe (Gini, Shannon-Entropie, Spearman, Perzentil) stehen nicht mehr im Kiosk-Text außer auf der Rezept-Seite, die ihre Belege bewusst zeigt. Anteile liest `lib/lorenz.ts` aus der Lorenzkurve („1 % der Kommentare hat 40 % aller Likes“).
+
 Noch offen sind Typografie und Begriffe:
 
-- Der Geviertstrich `—` steht als Gedankenstrich auf rund 240 Zeilen mit sichtbarem Text, allein 60 davon in `rezept/page.tsx`.
 - Zwischen Zahl und ausgeschriebenem Substantiv („3 Tage“, „12 Aufrufe“) steht im Fließtext noch ein normales Leerzeichen.
 - `fmtRelative` schreibt weiter „vor 3T“ und bleibt für die dichten Tabellen der Admin-Oberfläche bestehen. `formatAge` liegt in `StockGame.tsx`, `ViewDuel.tsx` und `StatusQuiz.tsx` dreifach vor.
-- „Komm.“ steht als Abkürzung in `c/[id]/page.tsx`.
 - Die nachgestellten Protokollzeilen in `KioskSettingsSections.tsx` sind als Logtext unverändert.
 - Gerade Anführungszeichen im sichtbaren Text und die Abdeckung von `tabular-nums` sind nicht geprüft.
