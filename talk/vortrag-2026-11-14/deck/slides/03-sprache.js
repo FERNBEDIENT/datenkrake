@@ -1,33 +1,41 @@
 /* 03-sprache: chapter 02 „Wie die Szene spricht“ (Jan), see GLIEDERUNG.md.
  * Every number comes from deck-data.json (facts.<slide-id>); everything that names or
- * counts creators in the room is computed from ctx.room at render time. */
+ * counts creators in the room is computed from ctx.room at render time.
+ * Colour rule (CONTRACT.md): a chart of creators in the room only is grey with the answer in
+ * orange; a chart that mixes room and scene shows the room in blue and says so. */
 (function () {
   "use strict";
 
   var SELF = "fernbedient";
   // The Wörter-Karte is a finished render of the keyword graph from the 12.09.2026 snapshot
-  // (analysis/woerter-karte). Its date belongs to the asset, not to deck-data.json.
+  // (analysis/woerter-karte). Its date belongs to the image, deck-data.json has no field for it.
   var MAP_DATE = "2026-09-12";
   // „YAML“ per word only for channels with enough text (same rule as the pipeline's
   // yaml_top_per_word_min100k_words), so a short channel cannot win by chance.
   var YAML_MIN_WORDS = 100000;
-  // Category labels of the dense bar charts (15 to 17 creators): 12 HA px instead of 14, so a
-  // full room still fits one card. Value labels keep the kit size.
-  var DENSE_LABEL = 24;
   // Unit of the *_per_100k fields in deck-data.json.
   var PER_100K = 100000;
-  function per100k(F) { return "je " + F.num(PER_100K); }
+  // Rankings show at most this many rows (CONTRACT.md); more becomes a cut-out.
+  var MAX_ROWS = 12;
 
   // ---------- small helpers ----------
-  function stand(ctx) { return ctx.value("meta.snapshot_label", "–"); }
+  function stand(ctx) { return "Stand " + ctx.value("meta.snapshot_label", "–") + "."; }
+  function nChannels(ctx) { return ctx.value("meta.channels_visible", 39); } // DUMMY fallback
   function present(ctx, key) { return key !== SELF && ctx.room.has(key); }
   function cap(w) { return w ? w.charAt(0).toUpperCase() + w.slice(1) : w; }
+  function per100k(F) { return "je " + F.num(PER_100K); }
+  function nIs(F, n) { return "n" + F.NBSP + "=" + F.NBSP + F.num(n); }
   function byKey(rows) {
     var o = {};
     (rows || []).forEach(function (r) { o[r.ch] = r; });
     return o;
   }
-  // Two short lines inside a sensor card's secondary text.
+  // „blau: heute hier“ only when the chart mixes room and scene (CONTRACT.md)
+  function colourNote(ctx, keys) {
+    var mixed = keys.some(function (k) { return !present(ctx, k); }) && keys.some(function (k) { return present(ctx, k); });
+    return mixed ? " Blau: heute hier." : "";
+  }
+  // Short lines inside a sensor card's secondary text.
   function setLines(card, lines) {
     var sec = card.querySelector(".sensor-secondary");
     if (!sec) { card.setSecondary(""); sec = card.querySelector(".sensor-secondary"); }
@@ -46,9 +54,38 @@
     headline.textContent = text;
     ctx.charts.resizeIn(el);
   }
-  function setIconColor(card, c) {
-    if (c) card.style.setProperty("--sensor-color", c);
-    else card.style.removeProperty("--sensor-color");
+  // The automation row that flips on a reveal (the same idiom as `herzen`).
+  function revealRow(K, name) {
+    return K.entityRow({ icon: "robot", color: "active", name: name, secondary: "Automation", toggle: false });
+  }
+  function setRevealRow(row, on) {
+    row.toggle.set(on);
+    row.setSecondary(on ? "Gerade eben" : "Automation");
+  }
+  // Guess first: the same bars, all grey, without names, values or reference line (hide = true).
+  function greyChart(ctx, inst, hide) {
+    if (!inst || inst.isDisposed()) return;
+    if (!inst._full) {
+      var o = inst.getOption();
+      inst._full = { data: o.series[0].data, labelColor: o.yAxis[0].axisLabel.color };
+    }
+    var full = inst._full;
+    inst.setOption({
+      yAxis: { axisLabel: { color: hide ? "transparent" : full.labelColor } },
+      series: [{
+        data: full.data.map(function (d) {
+          return hide ? Object.assign({}, d, { itemStyle: Object.assign({}, d.itemStyle, { color: ctx.color.rest }),
+            label: Object.assign({}, d.label, { show: false }) }) : d;
+        }),
+        markLine: { lineStyle: { opacity: hide ? 0 : 1 }, label: { show: !hide } },
+      }],
+    });
+  }
+  // At most `max` rows: the rows in `must` stay, the rest are filled from the top of `ranked`.
+  function cutRows(ranked, must, max) {
+    var keep = ranked.filter(function (r) { return must.indexOf(r.ch) >= 0; });
+    ranked.forEach(function (r) { if (keep.length < max && keep.indexOf(r) < 0) keep.push(r); });
+    return ranked.filter(function (r) { return keep.indexOf(r) >= 0; });
   }
 
   // HA picture card (hui-picture-card): the image fills the card edge to edge. The kit has no
@@ -68,7 +105,7 @@
   }
 
   // =====================================================================
-  // 17 · Kapitel 02
+  // 17 · Kapitel 02: the view header, as HA shows it (no card)
   // =====================================================================
   Deck.slide({
     id: "kapitel-sprache",
@@ -80,24 +117,23 @@
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
       var v = ctx.fact().values || {};
-      var lines = [];
-      if (v.words != null && v.transcripts != null) {
-        lines.push(F.short(v.words) + " Wörter aus " + F.num(v.transcripts) + " Transkripten.");
-      }
-      if (v.books != null) lines.push("So viel wie " + F.rate(v.books) + "-mal „Krieg und Frieden“.");
-      var view = K.view(el, {});
-      view.add(K.markdownCard({
-        content: [
-          K.h("h1", null, (Deck.PART_TITLES && Deck.PART_TITLES.sprache) || "02 Wie die Szene spricht"),
-          lines.map(function (l) { return K.h("p", { class: "muted" }, l); }),
-        ],
-      }), { span: 7 });
+      var title = ((Deck.PART_TITLES && Deck.PART_TITLES.sprache) || "Wie die Szene spricht").replace(/^\d+\s+/, "");
+      var badges = [K.personBadge({ name: "Jan", stateText: "spricht", size: "l", showState: true })];
+      if (v.words != null) badges.push(K.badge({ icon: "text-long", label: "Wörter", content: F.short(v.words), size: "l" }));
+      if (v.transcripts != null) badges.push(K.badge({ icon: "text-box-outline", label: "Transkripte", content: F.short(v.transcripts), size: "l" }));
+      badges.push(K.badge({ icon: "youtube", label: "Kanäle", content: F.num(nChannels(ctx)), size: "l" }));
+      K.view(el, {
+        headline: title,
+        subtitle: v.books != null ? "So viel gesprochener Text wie " + F.rate(v.books) + "-mal „Krieg und Frieden“." : null,
+        badges: badges,
+      });
     },
   });
 
   // =====================================================================
   // 18 · „einfach“ (guess first)
   // =====================================================================
+  var EINFACH_Q = "Welches Wort fällt in den meisten Videos?";
   Deck.slide({
     id: "einfach",
     title: "„einfach“",
@@ -109,76 +145,75 @@
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
       var fact = ctx.fact();
-      var rows = (fact.rows || []).slice(0, 6);
+      // direct count in all transcripts (the kiosk lists cut each channel to 40 words)
+      var rows = (fact.rows_direct || fact.rows || []).slice(0, 6);
       var top = rows[0] || {};
       var n = fact.n;
-      var total = ctx.value("meta.channels_visible", 39) /* DUMMY fallback */;
-      var view = K.view(el, { headline: "Welches Wort fällt in den meisten Videos?", fill: true });
-
-      var sensor = K.sensorCard({ name: "Lieblingswort der Szene", icon: "format-quote-close", value: "Unbekannt", size: "hero",
-        secondary: F.num(n) + " Videos mit Transkript" });
-      view.add(sensor, { span: 5 });
-
-      var g = K.graphCard({ header: "Wörter in den meisten Videos", icon: "chart-bar",
-        context: "Anteil der Videos, in denen das Wort fällt (Füll- und Stoppwörter ausgenommen); n = " + F.num(n) +
-          " Videos mit Transkript, Stand " + stand(ctx) + "." });
-      view.add(g, { span: 7, fill: true });
-      ctx.charts.bars(g.chartEl, {
+      var total = nChannels(ctx);
+      var view = K.view(el, { headline: EINFACH_Q, fill: true, layout: "8+4" });
+      var g = K.graphCard({
+        context: "Anteil der Videos, in denen das Wort fällt, ohne die Füll- und Stoppwörter der Kiosk-Liste; " +
+          nIs(F, n) + " Videos mit Transkript. " + stand(ctx) });
+      view.add(g, { fill: true });
+      var row = revealRow(K, "Auflösen");
+      var sensor = K.sensorCard({ name: "Lieblingswort der Szene", icon: "format-quote-close", value: "Unbekannt", size: "xl", secondary: "" });
+      view.add(K.stack([K.entitiesCard({ rows: [row] }), sensor], { gap: "l" }));
+      el._chart = ctx.charts.bars(g.chartEl, {
         unit: "Anteil der Videos", sort: "none", max: 100, ticks: 4,
         format: function (x) { return F.pct(x); }, axisFormat: function (x) { return F.pct(x); },
         rows: rows.map(function (r, i) {
-          return { label: F.quote(r.word), value: r.share * 100, color: i === 0 ? "point" : "rest", showLabel: i === 1 || i === 2 };
+          return { label: F.quote(r.word), value: r.share * 100, color: i === 0 ? "point" : null };
         }),
       });
-
-      // second place: a tie when the two are less than half a percent of all videos apart
-      var second = [];
-      if (rows[1] && rows[2] && n && Math.abs(rows[1].videos - rows[2].videos) / n < 0.005) {
-        second = ["Dahinter gleichauf: " + F.quote(rows[1].word) + " und " + F.quote(rows[2].word),
-          F.num(rows[1].videos) + " und " + F.num(rows[2].videos) + " Videos"];
-      } else if (rows[1]) {
-        second = ["Dahinter: " + F.quote(rows[1].word) + ", " + F.share(rows[1].share)];
-      }
-      var allCh = top.channels === total ? "bei allen " + F.num(total) + " Kanälen" : "bei " + F.num(top.channels) + " von " + F.num(total) + " Kanälen";
       el._p = {
-        view: view, sensor: sensor, graph: g,
-        question: "Welches Wort fällt in den meisten Videos?",
+        view: view, sensor: sensor, row: row,
         answer: "In " + F.share(top.share) + " aller Videos fällt das Wort " + F.quote(top.word),
         word: F.quote(top.word),
         lines0: [F.num(n) + " Videos mit Transkript"],
-        lines1: [F.num(top.videos) + " von " + F.num(n) + " Videos, " + allCh].concat(second),
+        lines1: [top.channels === total ? "fällt bei allen " + F.num(total) + " Kanälen"
+          : "fällt bei " + F.num(top.channels) + " von " + F.num(total) + " Kanälen"],
       };
     },
     step: function (el, ctx, n) {
       var p = el._p;
-      setHeadline(el, ctx, p.view.headline, n >= 1 ? p.answer : p.question);
+      setHeadline(el, ctx, p.view.headline, n >= 1 ? p.answer : EINFACH_Q);
+      greyChart(ctx, el._chart, n < 1);
+      setRevealRow(p.row, n >= 1);
       p.sensor.setValue(n >= 1 ? p.word : "Unbekannt");
       setTone(p.sensor, n >= 1 ? "point" : null);
       setLines(p.sensor, n >= 1 ? p.lines1 : p.lines0);
-      ctx.kit.reveal(p.graph, n >= 1);
     },
   });
 
   // =====================================================================
   // 19 · Tempo (guess first, dynamic)
   // =====================================================================
+  var TEMPO_Q = "Wer von euch redet am schnellsten?";
+  // The headline and the one or two names it is about (both orange).
   function tempoStory(ctx) {
     var F = ctx.fmt;
     var fact = ctx.fact("tempo");
     var v = fact.values || {};
     var rows = fact.rows || [];
-    var by = byKey(rows);
     var jp = "jan_poertner", sr = "smartrev";
     var factor = v.jan_poertner_wpm ? v.jan_poertner_075 / v.jan_poertner_wpm : null;
-    if (present(ctx, jp) && present(ctx, sr) && factor && v.jan_poertner_075 > v.smartrev_wpm) {
-      return ctx.title(jp) + " auf " + F.dec(factor, 2) + "× ist immer noch schneller als " + ctx.title(sr);
-    }
     var here = rows.filter(function (r) { return present(ctx, r.ch); });
-    var a, b;
-    if (here.length >= 2) { a = here[0]; b = here[here.length - 1]; }
-    else { a = by[v.fastest]; b = by[v.slowest]; }
-    if (!a || !b || !b.wpm) return "So schnell redet die Szene";
-    return ctx.title(a.ch) + " redet " + F.rate(a.wpm / b.wpm) + "-mal so schnell wie " + ctx.title(b.ch);
+    if (present(ctx, jp) && present(ctx, sr) && factor && v.jan_poertner_075 > v.smartrev_wpm && here[0] && here[0].ch === jp) {
+      return { headline: ctx.title(jp) + " auf " + F.dec(factor, 2) + "× ist immer noch schneller als " + ctx.title(sr),
+        answer: jp, other: sr, pointe: true };
+    }
+    if (here.length >= 2) {
+      var a = here[0], b = here[here.length - 1];
+      return { headline: ctx.title(a.ch) + " redet " + F.rate(a.wpm / b.wpm) + "-mal so schnell wie " + ctx.title(b.ch),
+        answer: a.ch, other: b.ch };
+    }
+    if (here.length === 1) {
+      return { headline: "Von euch redet " + ctx.title(here[0].ch) + " am schnellsten", answer: here[0].ch, other: null };
+    }
+    var f = rows.find(function (r) { return r.ch === v.fastest; }), s = rows.find(function (r) { return r.ch === v.slowest; });
+    if (!f || !s || !s.wpm) return { headline: "So schnell redet die Szene", answer: v.fastest, other: null };
+    return { headline: ctx.title(f.ch) + " redet " + F.rate(f.wpm / s.wpm) + "-mal so schnell wie " + ctx.title(s.ch),
+      answer: f.ch, other: s.ch };
   }
 
   Deck.slide({
@@ -194,34 +229,63 @@
       var fact = ctx.fact();
       var v = fact.values || {};
       var rows = fact.rows || [];
-      var keep = rows.filter(function (r) {
-        return r.ch === v.fastest || r.ch === v.slowest || present(ctx, r.ch);
-      });
-      var view = K.view(el, { headline: "Wer redet am schnellsten?", fill: true });
+      var story = tempoStory(ctx);
+      var here = rows.filter(function (r) { return present(ctx, r.ch); });
+      var record = rows.find(function (r) { return r.ch === v.fastest; });
+      // the room, cut to the fastest plus the names from the headline; the scene's fastest channel as a grey bar
+      var ranked = here.length ? here.slice() : rows.filter(function (r) { return r.ch !== SELF; });
+      var withRecord = record && ranked.indexOf(record) < 0;
+      // a two-line headline (long names in the fallback) leaves room for two rows less
+      var maxRows = story.headline.length > 60 ? MAX_ROWS - 2 : MAX_ROWS;
+      var shown = cutRows(ranked, [story.answer, story.other], withRecord ? maxRows - 1 : maxRows);
+      if (withRecord) shown = [record].concat(shown);
+      var shownHere = shown.filter(function (r) { return present(ctx, r.ch); }).length;
+
+      var view = K.view(el, { headline: TEMPO_Q, fill: true, layout: "8+4" });
+      var what = here.length
+        ? (shownHere < here.length ? F.num(shownHere) + " von " + F.num(here.length) + " Kanälen im Raum" : "alle " + F.num(here.length) + " Kanäle im Raum")
+        : "eine Auswahl der Szene";
       var g = K.graphCard({
-        context: "Gesprochene Wörter je Minute, Mittel je Kanal über " + F.num(fact.n) + " Videos mit Transkript; Median der " +
-          F.num(ctx.value("meta.channels_visible", 39) /* DUMMY fallback */) + " Kanäle: " + F.short(v.median_channels) + ". Stand " + stand(ctx) + "." });
-      view.add(g, { span: 12, fill: true });
+        context: "Mittel je Kanal über " + F.num(fact.n) + " Videos mit Transkript; " + what +
+          (withRecord && here.length ? ", dazu " + ctx.title(record.ch) + ", der schnellste der Szene" : "") + ". " + stand(ctx) +
+          (here.length ? colourNote(ctx, shown.map(function (r) { return r.ch; })) || " Nur Kanäle im Raum." : "") });
+      view.add(g, { fill: true });
       var factor = v.jan_poertner_wpm ? v.jan_poertner_075 / v.jan_poertner_wpm : null;
-      ctx.charts.bars(g.chartEl, {
-        unit: "Wörter pro Minute", room: ctx.room, sort: "desc", format: F.short, categoryFontSize: DENSE_LABEL,
-        rows: keep.map(function (r) {
-          return { label: ctx.title(r.ch), key: r.ch, value: r.wpm,
-            color: r.ch === v.fastest ? "point" : null, showLabel: r.ch === v.slowest };
+      var jpHere = present(ctx, "jan_poertner") && factor;
+      el._chart = ctx.charts.bars(g.chartEl, {
+        unit: "Wörter pro Minute", room: ctx.room, sort: "desc", format: F.short, labels: "none",
+        rows: shown.map(function (r) {
+          var hi = r.ch === story.answer || r.ch === story.other;
+          return { label: ctx.title(r.ch), key: r.ch, value: r.wpm, color: hi ? "point" : null, showLabel: hi || r === record };
         }),
-        ref: present(ctx, "jan_poertner") && factor ? { value: v.jan_poertner_075, label: ctx.title("jan_poertner") + " × " + F.dec(factor, 2) } : undefined,
+        ref: jpHere ? { value: v.jan_poertner_075, label: ctx.title("jan_poertner") + " × " + F.dec(factor, 2) + " = " + F.short(v.jan_poertner_075) } : undefined,
       });
-      el._p = { view: view, graph: g, answer: tempoStory(ctx) };
+
+      var row = revealRow(K, "Rangliste zeigen");
+      var sensor;
+      if (story.pointe) {
+        sensor = K.sensorCard({ name: ctx.title("jan_poertner") + " auf " + F.dec(factor, 2) + "×", icon: "speedometer",
+          value: F.short(v.jan_poertner_075), unit: "Wörter pro Minute", size: "l",
+          secondary: ctx.title("smartrev") + ": " + F.short(v.smartrev_wpm) });
+      } else {
+        var a = rows.find(function (r) { return r.ch === story.answer; });
+        sensor = a ? K.sensorCard({ name: here.length ? "Am schnellsten im Raum" : "Am schnellsten", icon: "speedometer",
+          value: F.short(a.wpm), unit: "Wörter pro Minute", size: "l", secondary: ctx.title(a.ch) }) : null;
+      }
+      view.add(K.stack([K.entitiesCard({ rows: [row] }), sensor].filter(Boolean), { gap: "l" }));
+      el._p = { view: view, row: row, sensor: sensor, answer: story.headline };
     },
     step: function (el, ctx, n) {
       var p = el._p;
-      setHeadline(el, ctx, p.view.headline, n >= 1 ? p.answer : "Wer redet am schnellsten?");
-      ctx.kit.reveal(p.graph, n >= 1);
+      setHeadline(el, ctx, p.view.headline, n >= 1 ? p.answer : TEMPO_Q);
+      greyChart(ctx, el._chart, n < 1);
+      setRevealRow(p.row, n >= 1);
+      if (p.sensor) ctx.kit.reveal(p.sensor, n >= 1);
     },
   });
 
   // =====================================================================
-  // 20 · Füllwörter
+  // 20 · Füllwörter (signature words within one caption generation)
   // =====================================================================
   Deck.slide({
     id: "fuellwoerter",
@@ -234,52 +298,51 @@
       var K = ctx.kit, F = ctx.fmt;
       var fact = ctx.fact();
       var v = fact.values || {};
-      var all = (fact.rows || []).filter(function (r) { return r.word && r.ratio != null && r.ch !== SELF; });
-      var here = all.filter(function (r) { return present(ctx, r.ch); });
-      var rows = here.length >= 3 ? here : all.slice(0, 12);
-      rows = rows.slice().sort(function (a, b) { return b.ratio - a.ratio; });
-      var lead = here.length ? here.slice().sort(function (a, b) { return b.ratio - a.ratio; })[0]
-        : all.find(function (r) { return r.ch === v.record_ch; }) || all[0];
+      var rr = v.robust_record || {};
+      // `robust`: each channel's word in the caption generation where it has more words
+      var robust = (fact.robust || []).filter(function (r) { return r.word && r.ratio > 1 && r.ch !== SELF; })
+        .sort(function (a, b) { return b.ratio - a.ratio; });
+      var here = robust.filter(function (r) { return present(ctx, r.ch); });
+      var useRoom = here.length >= 3;
+      var ranked = useRoom ? here : robust;
+      var rows = ranked.slice(0, MAX_ROWS);
+      var lead = useRoom ? here[0] : robust.find(function (r) { return r.ch === rr.ch; }) || robust[0];
       var headline = lead
         ? ctx.title(lead.ch) + " sagt " + F.quote(lead.word) + " " + F.rate(lead.ratio) + "-mal so oft wie die Szene"
         : "Jeder hat sein Füllwort";
-      var view = K.view(el, { headline: headline, fill: true });
+      var view = K.view(el, { headline: headline, fill: true, layout: "12" });
 
+      var year = String(rr.regime || "").replace(/\D/g, "");
+      var capsFactor = rr.aeh_rate_to_2024 ? rr.aeh_rate_from_2025 / rr.aeh_rate_to_2024 : null;
+      var caps = year && capsFactor
+        ? ", nur innerhalb gleicher Untertitel verglichen (YouTube schreibt „äh“ und „ähm“ für Uploads ab " + year + " " + F.rate(capsFactor) + "-mal so oft aus)"
+        : "";
+      var inRoom = (fact.robust || []).filter(function (r) { return present(ctx, r.ch); }).length;
+      var what = useRoom
+        ? "nur Kanäle im Raum" + (rows.length < inRoom ? ", die " + F.num(rows.length) + " deutlichsten von " + F.num(inRoom) : "")
+        : "die " + F.num(rows.length) + " deutlichsten Kanäle der Szene";
       var g = K.graphCard({
-        context: "Je Kanal das Füllwort, das er im Vergleich zur Szene am häufigsten sagt (" + F.num((fact.scene || []).length) +
-          " Füllwörter); " + F.short(fact.n) + " Wörter, Stand " + stand(ctx) + "." });
-      view.add(g, { span: 8, fill: true });
+        context: "Je Kanal das Füllwort (aus " + F.num((fact.scene || []).length) + "), das er öfter sagt als die Szene" + caps +
+          "; " + what + ", " + F.short(fact.n) + " Wörter. " + stand(ctx) +
+          (useRoom ? "" : colourNote(ctx, rows.map(function (r) { return r.ch; }))) });
+      view.add(g, { fill: true });
       ctx.charts.bars(g.chartEl, {
-        unit: "so oft wie die Szene", room: ctx.room, sort: "none", categoryFontSize: DENSE_LABEL,
+        unit: "so oft wie die Szene", room: ctx.room, sort: "none",
         format: function (x) { return F.factor(x); }, axisFormat: function (x) { return F.num(x) + "×"; },
         ref: { value: 1, label: "Schnitt der Szene" },
         rows: rows.map(function (r) {
-          return { label: ctx.title(r.ch), key: r.ch, value: r.ratio, showLabel: true,
-            labelText: F.quote(r.word) + " " + F.factor(r.ratio) };
+          var hi = lead && r.ch === lead.ch;
+          return { label: ctx.title(r.ch), key: r.ch, value: r.ratio, color: hi ? "point" : null, showLabel: true,
+            labelText: F.quote(r.word) + (hi ? " " + F.factor(r.ratio) : "") };
         }),
       });
-
-      // the scene record and the two words that nearly belong to one channel
-      var rec = all.find(function (r) { return r.ch === v.record_ch; });
-      var side = [];
-      if (rec) {
-        side.push(K.sensorCard({ name: "Rekord der Szene", icon: "trophy-outline", value: F.factor(rec.ratio), unit: F.quote(rec.word),
-          tone: "point", secondary: ctx.title(rec.ch) + ", " + F.num(rec.count) + "-mal" }));
-      }
-      var owners = (fact.owners || []).slice().sort(function (a, b) { return b.share - a.share; });
-      if (owners.length) {
-        side.push(K.entitiesCard({ header: "Vor allem bei einem", rows: owners.map(function (o) {
-          return { icon: "format-quote-close", color: present(ctx, o.ch) ? "room" : "rest", name: F.quote(o.word),
-            secondary: ctx.title(o.ch), state: F.share(o.share) };
-        }) }));
-      }
-      if (side.length) view.add(K.stack(side, { gap: "l" }), { span: 4 });
     },
   });
 
   // =====================================================================
   // 21 · Längste Wörter (reveal: the record)
   // =====================================================================
+  var LAENGSTE_Q = "Das längste Wort, das ihr je gesagt habt";
   Deck.slide({
     id: "laengste-woerter",
     title: "Längste Wörter",
@@ -293,32 +356,42 @@
       var fact = ctx.fact();
       var v = fact.values || {};
       var recCh = v.record_ch;
-      var rows = (fact.rows || []).filter(function (r) { return r.ch === recCh || present(ctx, r.ch); });
-      if (rows.length < 4) rows = (fact.rows || []).filter(function (r) { return r.ch !== SELF; }).slice(0, 12); // nobody here: the scene's longest
-      rows = rows.slice().sort(function (a, b) { return b.len - a.len || ctx.title(a.ch).localeCompare(ctx.title(b.ch), "de"); });
-      var view = K.view(el, { headline: "Das längste Wort, das ihr je gesagt habt", fill: true });
+      var order = function (a, b) { return b.len - a.len || ctx.title(a.ch).localeCompare(ctx.title(b.ch), "de"); };
+      var all = (fact.rows || []).filter(function (r) { return r.ch !== SELF; }).sort(order);
+      var here = all.filter(function (r) { return present(ctx, r.ch); });
+      var useRoom = here.length >= 3;
+      var ranked = useRoom ? here : all;
+      var rec = all.find(function (r) { return r.ch === recCh; });
+      var withRecord = rec && ranked.indexOf(rec) < 0;
+      var rows = cutRows(ranked, [recCh], withRecord ? MAX_ROWS - 1 : MAX_ROWS);
+      if (withRecord) rows = [rec].concat(rows);
+      var keys = rows.map(function (r) { return r.ch; });
+      var shownHere = rows.filter(function (r) { return present(ctx, r.ch); }).length;
+      var what = useRoom
+        ? (shownHere < here.length ? "die " + F.num(shownHere) + " längsten von " + F.num(here.length) + " Kanälen im Raum" : "alle Kanäle im Raum") +
+          (withRecord ? " und der Rekord der Szene" : "")
+        : "die " + F.num(rows.length) + " längsten der Szene";
+      var view = K.view(el, { headline: LAENGSTE_Q, fill: true, layout: "12" });
       var g = K.graphCard({
         context: "Je Kanal das längste Wort ohne Bindestrich und Ziffern, wie im automatischen Transkript (Hörfehler inklusive); " +
-          F.num(fact.n) + " Videos, Stand " + stand(ctx) + "." });
-      view.add(g, { span: 12, fill: true });
+          what + ", " + F.num(fact.n) + " Videos. " + stand(ctx) + (colourNote(ctx, keys) || (useRoom ? " Nur Kanäle im Raum." : "")) });
+      view.add(g, { fill: true });
       var recIndex = -1;
       var chartRows = rows.map(function (r, i) {
         if (r.ch === recCh) recIndex = i;
-        return { label: ctx.title(r.ch), value: r.len, labelText: cap(r.word), showLabel: true,
-          color: r.ch === recCh ? "point" : present(ctx, r.ch) ? "room" : "rest" };
+        return { label: ctx.title(r.ch), key: r.ch, value: r.len, labelText: cap(r.word), showLabel: true,
+          color: r.ch === recCh ? "point" : null };
       });
-      el._chart = ctx.charts.bars(g.chartEl, { unit: "Buchstaben", sort: "none", rows: chartRows, ticks: 4, categoryFontSize: DENSE_LABEL });
+      el._chart = ctx.charts.bars(g.chartEl, { unit: "Buchstaben", sort: "none", rows: chartRows, ticks: 4, room: ctx.room });
       el._p = {
         view: view, recIndex: recIndex,
         recWord: v.record_word ? cap(v.record_word) : null,
-        answer: v.record_word
-          ? "Den Rekord hält " + ctx.title(recCh) + " mit " + F.num(v.record_len) + " Buchstaben"
-          : "Das längste Wort, das ihr je gesagt habt",
+        answer: v.record_word ? "Den Rekord hält " + ctx.title(recCh) + " mit " + F.num(v.record_len) + " Buchstaben" : LAENGSTE_Q,
       };
     },
     step: function (el, ctx, n) {
       var p = el._p;
-      setHeadline(el, ctx, p.view.headline, n >= 1 ? p.answer : "Das längste Wort, das ihr je gesagt habt");
+      setHeadline(el, ctx, p.view.headline, n >= 1 ? p.answer : LAENGSTE_Q);
       if (!el._chart || p.recIndex < 0) return;
       var data = el._chart.getOption().series[0].data;
       var d = data[p.recIndex];
@@ -329,7 +402,7 @@
   });
 
   // =====================================================================
-  // 22 · Wörter mit Besitzer (reveal: who says it)
+  // 22 · Wörter mit Besitzer (reveal: who says it, and who never says „YAML“)
   // =====================================================================
   Deck.slide({
     id: "besitzer",
@@ -344,14 +417,16 @@
       var fact = ctx.fact();
       var v = fact.values || {};
       var by = byKey(fact.rows);
-      var view = K.view(el, { headline: "Manche Wörter gehören einer einzigen Person" });
+      var view = K.view(el, { headline: "Manche Wörter gehören einer einzigen Person", layout: "4+4+4" });
       var cards = [];
 
+      // „offenbar“, 530-mal gesagt · 508 davon · von Spiel und Zeug
       function ownerCard(word, owner, count, total) {
         var o = by[owner] || {};
-        var c = K.sensorCard({ name: F.quote(word), icon: "format-quote-close", value: F.num(o[count]), unit: "von " + F.num(v[total]), size: "hero", secondary: "Wer?" });
-        cards.push({ card: c, owner: owner, here: present(ctx, owner), who: [ctx.title(owner)] });
-        view.add(c, { span: 4, fill: true });
+        var c = K.sensorCard({ name: F.quote(word) + ", " + F.short(v[total]) + "-mal gesagt", value: F.num(o[count]), unit: "davon",
+          size: "hero", secondary: "" });
+        cards.push({ card: c, ask: ["Wer?"], who: ["von " + ctx.title(owner)] });
+        view.add(c, { fill: true });
       }
       if (v.offenbar_owner) ownerCard("offenbar", v.offenbar_owner, "offenbar", "offenbar_total");
       if (v.daeumchen_owner) ownerCard("Däumchen", v.daeumchen_owner, "daeumchen", "daeumchen_total");
@@ -363,26 +438,31 @@
       var roomTop = rows.find(function (r) { return present(ctx, r.ch); });
       var topText = present(ctx, sceneTop) || !roomTop
         ? "am häufigsten: " + ctx.title(sceneTop)
-        : "im Raum am häufigsten: " + ctx.title(roomTop.ch);
+        : "am häufigsten im Raum: " + ctx.title(roomTop.ch);
       var never = by[v.offenbar_owner];
       if (never && never.yaml === 0) {
-        var y = K.sensorCard({ name: "„YAML“", icon: "format-quote-close", value: F.num(never.yaml), unit: "von " + F.num(v.yaml_total), size: "hero", secondary: "Wer?" });
-        cards.push({ card: y, owner: v.offenbar_owner, here: present(ctx, v.offenbar_owner), who: [ctx.title(v.offenbar_owner), topText] });
-        view.add(y, { span: 4, fill: true });
+        var y = K.sensorCard({ name: "„YAML“, " + F.short(v.yaml_total) + "-mal gesagt", value: F.num(never.yaml), unit: "davon", size: "hero", secondary: "" });
+        cards.push({ card: y, ask: ["Wer sagt es nie?"],
+          who: ["von " + ctx.title(v.offenbar_owner) + ", in " + F.short(never.words) + " Wörtern", topText] });
+        view.add(y, { fill: true });
       } else if (sceneTop && by[sceneTop]) {
         var t = by[sceneTop];
-        var y2 = K.sensorCard({ name: "„YAML“", icon: "format-quote-close", value: F.rate(t.yaml_per_100k), unit: per100k(F) + " Wörter", size: "hero", secondary: "Wer?" });
-        cards.push({ card: y2, owner: sceneTop, here: present(ctx, sceneTop), who: [ctx.title(sceneTop)] });
-        view.add(y2, { span: 4, fill: true });
+        var y2 = K.sensorCard({ name: "„YAML“, " + F.short(v.yaml_total) + "-mal gesagt", value: F.rate(t.yaml_per_100k),
+          unit: per100k(F) + " Wörter", size: "hero", secondary: "" });
+        cards.push({ card: y2, ask: ["Wer sagt es am häufigsten?"], who: ["bei " + ctx.title(sceneTop)] });
+        view.add(y2, { fill: true });
       }
+      // context line in a card of its own under the three numbers
+      var videos = (fact.rows || []).reduce(function (s, r) { return s + (r.videos || 0); }, 0);
+      var spelling = (fact.yaml_spellings || [])[0];
+      view.add(K.card({ class: "ha-graph", content: K.h("div", { class: "context", style: { marginTop: "0" } },
+        "Nennungen in den Transkripten der " + F.num(nChannels(ctx)) + " Kanäle (" + F.num(videos) +
+        " Videos, " + F.short(fact.n) + " Wörter, meist automatische Untertitel); „YAML“ in allen Schreibweisen der Untertitel" +
+        (spelling ? ", meist " + F.quote(cap(spelling.spelling)) : "") + ". " + stand(ctx)) }), { span: 12 });
       el._cards = cards;
     },
     step: function (el, ctx, n) {
-      (el._cards || []).forEach(function (c) {
-        setLines(c.card, n >= 1 ? c.who : ["Wer?"]);
-        setTone(c.card, n >= 1 && c.here ? "room" : null);
-        setIconColor(c.card, n >= 1 && c.here ? ctx.color.room : null);
-      });
+      (el._cards || []).forEach(function (c) { setLines(c.card, n >= 1 ? c.who : c.ask); });
     },
   });
 
@@ -402,38 +482,33 @@
       var v = fact.values || {};
       var series = fact.series || [];
       var gptYear = v.chatgpt_release ? Number(String(v.chatgpt_release).slice(0, 4)) : null;
-      var before = series.find(function (s) { return s.year === gptYear - 1; }) || series[0] || {};
+      var before = series.find(function (s) { return s.year === gptYear - 1; }) || {};
       var last = series[series.length - 1] || {};
-      var headline = before.year != null
+      var headline = before.words_per_ki && last.words_per_ki
         ? before.year + " fiel „KI“ alle " + F.short(before.words_per_ki) + " Wörter, " + last.year + " schon alle " + F.short(last.words_per_ki)
         : "„KI“ fällt jedes Jahr öfter";
-      var view = K.view(el, { headline: headline, fill: true });
-      var g = K.graphCard({ header: "„KI“ in den Transkripten", icon: "robot",
-        context: "„KI“ und „künstliche Intelligenz“ in den Transkripten, " + per100k(F) + " gesprochene Wörter nach Upload-Jahr; " +
-          F.short(fact.n) + " Wörter, Stand " + stand(ctx) + "." });
-      view.add(g, { span: 8, fill: true });
+      var view = K.view(el, { headline: headline, fill: true, layout: "12" });
+      var g = K.graphCard({ header: "„KI“ in den Transkripten",
+        context: "„KI“ (auch in Wörtern wie „KI-Assistent“) und „künstliche Intelligenz“, gesprochen, " + per100k(F) +
+          " Wörter nach Upload-Jahr, ohne Fehltreffer wie „KiKa“; " + F.short(fact.n) + " Wörter. " + stand(ctx) });
+      view.add(g, { fill: true });
+      var muted = ctx.color.muted;
+      var z = parseFloat(getComputedStyle(g.chartEl).getPropertyValue("--deck-zoom")) || 2;
       ctx.charts.line(g.chartEl, {
-        x: { type: "category", data: series.map(function (s) { return String(s.year); }), unit: "Upload-Jahr" },
+        x: { type: "category", data: series.map(function (s) { return String(s.year); }),
+          partial: "bis " + F.dayMonth(ctx.value("meta.snapshot_utc", null)) },
         y: { unit: "Nennungen " + per100k(F) + " Wörter", format: F.short },
         marks: gptYear ? [{ x: String(gptYear), label: "ChatGPT, " + F.monthShort(v.chatgpt_release) }] : [],
-        series: [{ name: "„KI“", color: "point", markers: true, data: series.map(function (s) { return s.ki_per_100k; }),
-          endLabelText: F.rate(last.ki_per_100k) }],
+        series: [{ name: "„KI“", color: "point", markers: true,
+          data: series.map(function (s) {
+            // the year before ChatGPT carries the first number of the headline
+            return s === before && s.words_per_ki
+              ? { value: s.ki_per_100k, label: { show: true, position: "top", distance: 10 * z, color: muted, fontSize: 14 * z,
+                  formatter: "alle " + F.short(s.words_per_ki) + " Wörter" } }
+              : s.ki_per_100k;
+          }),
+          endLabelText: last.words_per_ki ? F.rate(last.ki_per_100k) + ", also alle " + F.short(last.words_per_ki) + " Wörter" : null }],
       });
-
-      // simon42's question, four weeks after ChatGPT (title from the data, emoji dropped)
-      if (v.simon42_title) {
-        var t = String(v.simon42_title);
-        var q = t.indexOf(" - ") >= 0 ? t.slice(t.indexOf(" - ") + 3) : t;
-        q = q.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}️‍]/gu, "").trim();
-        var who = ctx.title("simon42");
-        view.add(K.markdownCard({
-          content: [
-            K.h("h2", null, F.quote(q)),
-            K.h("p", null, "fragte " + who + " am " + F.date(v.simon42_date) + ","),
-            K.h("p", { class: "muted" }, F.plural(v.simon42_days_after_chatgpt, "Tag", "Tage") + " nach dem Start von ChatGPT."),
-          ],
-        }), { span: 4 });
-      }
     },
   });
 
@@ -450,19 +525,22 @@
     steps: 1,
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
-      var view = K.view(el, { headline: "Die ganze Szene auf einer Karte: Wörter, die oft zusammen fallen, liegen nah beieinander", fill: true });
+      var view = K.view(el, { headline: "Wörter, die oft zusammen fallen, liegen nah beieinander", fill: true, layout: "8+4" });
+      // woerter-gesamt-breit.jpg carries an orange frame around the cut-out shown in step 1
       var pic = pictureCard(K, [
-        { src: "assets/karten/woerter-gesamt-breit.jpg", alt: "Wörter-Karte, ganze Szene" },
+        { src: "assets/karten/woerter-gesamt-breit.jpg", alt: "Wörter-Karte, ganze Szene, der Ausschnitt orange umrandet" },
         { src: "assets/karten/woerter-saugroboter.jpg", alt: "Wörter-Karte, Ausschnitt Saugroboter" },
       ]);
-      view.add(pic, { span: 8, fill: true });
+      view.add(pic, { fill: true });
+      var context = "Wörter-Karte vom " + F.date(MAP_DATE) + " aus allen damals erfassten Kanälen; Wörter aus Titeln, Untertiteln und Kommentaren.";
       var legend = K.markdownCard({
         content: [
           K.h("h2", null, "So liest man die Karte"),
           K.h("p", null, "Jeder Punkt ist ein Wort."),
           K.h("p", null, "Je größer, desto öfter fällt es."),
-          K.h("p", null, "Wörter, die oft im selben Video fallen, ziehen sich an."),
           K.h("p", null, "Die Farbe zeigt die Gruppe."),
+          K.h("p", null, "Orange: der Ausschnitt gleich."),
+          K.h("p", { class: "muted" }, context),
         ],
       });
       var island = K.markdownCard({
@@ -470,15 +548,13 @@
           K.h("h2", null, "Die Saugroboter-Insel"),
           K.h("p", null, "Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station."),
           K.h("p", null, "Ganz unten am Rand, mit eigenem Wortschatz."),
+          K.h("p", { class: "muted" }, context),
         ],
       });
-      var ctxLine = K.markdownCard({ textOnly: true, content: [
-        K.h("p", { class: "muted" }, "Wörter aus Titeln, Untertiteln und Kommentaren. Stand " + F.dateNum(MAP_DATE) + "."),
-      ] });
       var right = K.h("div", { style: { position: "relative" } }, legend, island);
       island.style.position = "absolute";
       island.style.inset = "0 0 auto 0";
-      view.add(K.stack([right, ctxLine], { gap: "l" }), { span: 4 });
+      view.add(right);
       el._p = { pic: pic, legend: legend, island: island };
     },
     step: function (el, ctx, n) {
@@ -503,46 +579,49 @@
       var K = ctx.kit, F = ctx.fmt;
       var fact = ctx.fact();
       var v = fact.values || {};
-      var ciao = (fact.rows || []).find(function (r) { return r.id === "ciao"; }) || {};
-      var series = fact.series || [];
-      var peak = Math.max.apply(null, series.map(function (s) { return s.mean_score; }).concat([0]));
-      var end = v.end_vs_max;
-      var first = ciao.share != null && ciao.share >= 0.45 && ciao.share < 0.55
-        ? "Jedes zweite Video endet mit Ciao"
-        : F.share(ciao.share) + " der Videos enden mit Ciao";
+      var rows = fact.rows || [];
+      var both = rows.find(function (r) { return r.id === "ciao"; }) || {};   // „Ciao“ oder „Tschüss“
+      var series = fact.series_peak || [];
+      var end = v.end_vs_peak;
+      var first = both.share != null && both.share >= 0.45 && both.share < 0.55
+        ? "Jedes zweite Video endet mit Ciao oder Tschüss"
+        : F.share(both.share) + " der Videos enden mit Ciao oder Tschüss";
       var second = end != null && end < 0.2 ? "gehört wird es kaum" : "gehört wird es von " + F.share(end);
-      var view = K.view(el, { headline: first + " – " + second, fill: true });
+      var view = K.view(el, { headline: first + " – " + second, fill: true, layout: "8+4" });
 
-      var g = K.graphCard({ header: "Aufmerksamkeit über die Laufzeit", icon: "eye-outline",
-        context: "YouTubes „Meistgesehen“-Kurve, je Video " + F.num(series.length) + " Abschnitte, gemittelt über " + F.num(v.heatmap_videos) +
-          " lange Videos (ohne lange Livestreams); höchster Wert = 100 %. Stand " + stand(ctx) + "." });
-      view.add(g, { span: 8, fill: true });
-      var data = series.map(function (s) { return [s.segment + 0.5, peak ? (s.mean_score / peak) * 100 : 0]; });
-      var lastPt = data[data.length - 1];
+      var g = K.graphCard({ header: "YouTubes „Meistgesehen“-Kurve",
+        context: "Je Video relativ zu seiner meistgesehenen Stelle nach dem Videostart, gemittelt über " + F.num(v.heatmap_videos_peak || v.heatmap_videos) +
+          " lange Videos ohne lange Livestreams; keine Zuschauerzahl. " + stand(ctx) });
+      view.add(g, { fill: true });
+      var z = parseFloat(getComputedStyle(g.chartEl).getPropertyValue("--deck-zoom")) || 2;
+      var data = series.map(function (s) { return [s.segment + 0.5, s.mean_rel_peak * 100]; });
+      var lastPt = series.length ? [series[series.length - 1].segment + 0.5, series[series.length - 1].mean_rel_peak * 100] : null;
       var inst = ctx.charts.line(g.chartEl, {
         x: { type: "value", min: 0, max: 100, interval: 25, unit: "Laufzeit des Videos", format: function (x) { return F.pct(x); } },
-        y: { unit: "Aufmerksamkeit", min: 0, max: 100, interval: 25, format: function (x) { return F.pct(x); } },
-        series: [{ name: "Aufmerksamkeit", color: "rest", data: data, endLabelText: "hier: Ciao, " + F.share(end, { digits: 0 }) }],
+        y: { unit: "meistgesehene Stelle = 100 %", min: 0, max: 100, interval: 25, format: function (x) { return F.pct(x); } },
+        series: [{ name: "Meistgesehen", color: "rest", data: data, endLabelText: "hier: Ciao, " + F.share(end) + " der Spitze" }],
       });
       if (inst && lastPt) {
-        var z = parseFloat(getComputedStyle(g.chartEl).getPropertyValue("--deck-zoom")) || 2;
         inst.setOption({ series: [{}, { type: "scatter", data: [lastPt], symbolSize: 12 * z, z: 4, silent: true,
-          itemStyle: { color: ctx.color.point, borderColor: ctx.charts.color("card"), borderWidth: 2 * z } }] });
+          itemStyle: { color: ctx.color.point, opacity: 1, borderColor: ctx.charts.color("card"), borderWidth: 2 * z } },
+        { type: "scatter", data: [data[0]], symbolSize: 0, z: 4, silent: true,
+          label: { show: true, opacity: 1, position: "right", distance: 8 * z, color: ctx.color.muted, fontSize: 12 * z, formatter: "Videostart" } }] });
       }
 
-      // share of videos that end with Ciao, and the Ciao record among the creators in the room
-      var side = [K.sensorCard({ name: "Enden mit Ciao", icon: "hand-wave", value: F.share(ciao.share), size: "xl",
-        secondary: F.num(ciao.videos) + " von " + F.num(fact.n) + " langen Videos" })];
-      var chans = (fact.by_channel || []).filter(function (r) { return r.ch !== SELF; })
-        .sort(function (a, b) { return b.ciao_share - a.ciao_share; });
+      // the headline's share, and the „Ciao“ record among the creators in the room („Ciao“ alone)
+      var only = rows.find(function (r) { return r.id === "ciao_allein"; }) || {};
+      var side = [K.sensorCard({ name: "Ciao oder Tschüss", icon: "hand-wave", value: F.share(both.share), size: "xl",
+        secondary: "am Ende der " + F.num(fact.n) + " langen Videos; nur „Ciao“: " + F.share(only.share != null ? only.share : v.ciao_only_share) })];
+      var chans = (fact.by_channel || []).filter(function (r) { return r.ch !== SELF && r.ciao_only_share != null; })
+        .sort(function (a, b) { return b.ciao_only_share - a.ciao_only_share; });
       var hereTop = chans.find(function (r) { return present(ctx, r.ch); });
       var rec = hereTop || chans[0];
       if (rec) {
-        side.push(K.sensorCard({ name: hereTop ? "Ciao-Rekord im Raum" : "Ciao-Rekord", icon: "trophy-outline", value: F.share(rec.ciao_share), size: "xl",
-          tone: hereTop ? "room" : null, color: hereTop ? "room" : null,
-          secondary: ctx.title(rec.ch) + ", " + F.num(rec.videos) + " lange Videos" }));
+        side.push(K.sensorCard({ name: hereTop ? "„Ciao“-Rekord im Raum" : "„Ciao“-Rekord", icon: "trophy-outline",
+          value: F.share(rec.ciao_only_share), size: "xl",
+          secondary: ctx.title(rec.ch) + ", nur „Ciao“, " + F.num(rec.videos) + " lange Videos" }));
       }
-      view.add(K.stack(side, { gap: "l" }), { span: 4 });
+      view.add(K.stack(side, { gap: "l" }));
     },
   });
 })();
