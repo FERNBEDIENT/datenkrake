@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { fmtNum, fmtShort, fmtDec, fmtPct } from "@/lib/fmt";
 import { TapReadout } from "./ChartTap";
 
@@ -179,7 +180,7 @@ export function HBars({
           </>
         );
         return href && d.id ? (
-          <a key={i} href={href(d.id)} className="k-bar-row">{inner}</a>
+          <Link key={i} href={href(d.id)} className="k-bar-row">{inner}</Link>
         ) : (
           <div key={i} className="k-bar-row">{inner}</div>
         );

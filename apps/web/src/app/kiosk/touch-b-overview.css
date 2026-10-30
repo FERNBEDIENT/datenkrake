@@ -121,6 +121,14 @@
   :where(.k-page:not(.k-quiz-page)) a.k-titlerow { min-height: 48px; align-items: center; }
   :where(.k-page:not(.k-quiz-page)) a.k-titlerow:active { background: rgba(255, 255, 255, 0.05); }
   :where(.k-page:not(.k-quiz-page)) a.k-titlerow:active .k-titlerow-t { color: var(--primary-color); }
+  :where(.k-page:not(.k-quiz-page)) a.k-titlerow::after {
+    content: "›";
+    flex: 0 0 auto;
+    margin-left: -6px;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--secondary-text-color);
+  }
 
   /* comment feed */
   :where(.k-page:not(.k-quiz-page)) .k-comment { padding: 14px 0; }
