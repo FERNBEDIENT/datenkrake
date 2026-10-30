@@ -52,7 +52,15 @@ done
 # 4. deck-data.json neu schreiben und mit dem alten Stand vergleichen
 cp talk/vortrag-2026-11-14/deck/data/deck-data.json /tmp/deck-data-vorher.json
 .venv-analysis/Scripts/python.exe -I talk/vortrag-2026-11-14/scripts/build_deck_data.py data/csv-2026-11-12
+.venv-analysis/Scripts/python.exe -I talk/vortrag-2026-11-14/scripts/diff_deck_data.py /tmp/deck-data-vorher.json talk/vortrag-2026-11-14/deck/data/deck-data.json > /tmp/deck-data-diff.txt
 ```
+
+Der Vergleich listet je Fakt jede geänderte Zahl (alt → neu, relative Änderung); Zeilen werden
+über ihren Schlüssel (Kanal, Jahr, Version …) zugeordnet, eine neue Sortierung ist also keine
+Änderung. Mit `!!` markiert sind Werte, die eine Überschrift liest; oben steht die Liste der
+betroffenen Folien. `--nur-ueberschriften` zeigt nur diese, `--schwelle 0.05` blendet kleinere
+Zahlenänderungen unter 5 % aus. Zwei Läufe auf demselben Snapshot ergeben dieselbe Datei bis auf
+`meta.generated_at`; jede andere Abweichung im Vergleich kommt also aus den Daten.
 
 Schritt 3 ist beim Bau am 30.10. nicht gelaufen (in der Sitzung waren Lesezugriffe auf Prod
 gesperrt). Bis die CSVs da sind, überspringen sich `besuch` und `top-kommentar`, `raum` zeigt
