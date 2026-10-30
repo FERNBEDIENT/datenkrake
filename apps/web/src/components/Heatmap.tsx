@@ -180,7 +180,7 @@ export function Heatmap({
         <a href={`https://youtu.be/${videoId}?t=${peakSec}`} target="_blank" rel="noreferrer" style={{ color: "var(--warn)" }}>
           {mmss(peakMs)}
         </a>{" "}
-        zurück — der meistwiederholte Moment des Videos.
+        zurück, die meistwiederholte Stelle des Videos.
         {hasAds && (
           <>
             {" "}

@@ -45,7 +45,7 @@ export function RecipeStep({
         <div className="k-recipe-instruction">{instruction}</div>
         {thin ? (
           <div className="k-recipe-thin">
-            zu wenig Daten{n != null ? ` (n = ${n})` : ""} — als Tipp ungesichert
+            zu wenig Daten{n != null ? ` (n = ${n})` : ""}, als Tipp nicht belastbar
           </div>
         ) : (
           <div className="k-recipe-evidence">

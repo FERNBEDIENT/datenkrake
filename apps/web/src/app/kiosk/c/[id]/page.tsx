@@ -528,7 +528,7 @@ export default async function KioskChannelPage({
             <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(shortVideos.length)} erfasst</span>
           </div>
           {shortVideos.length === 0 ? (
-            <p className="k-empty">Noch keine Shorts entdeckt — werden beim nächsten Kanal-Scan erfasst.</p>
+            <p className="k-empty">Noch keine Shorts gefunden. Der nächste Durchlauf über den Kanal sucht wieder.</p>
           ) : (
             <div className="k-vid-grid">
               {shortVideos.map((v) => (
@@ -555,7 +555,7 @@ export default async function KioskChannelPage({
       {tab === "maps" && (
         <>
           <p className="k-card-note" style={{ margin: "0 4px" }}>
-            Karten dieses Kanals — Knoten ziehen zum Umordnen, Farbe = Cluster. Dieselben Visualisierungen wie im
+            Karten dieses Kanals. Punkte lassen sich verschieben, gleiche Farbe heißt gleiche Gruppe. Dieselben Karten wie im
             Dashboard.
           </p>
 
@@ -568,7 +568,7 @@ export default async function KioskChannelPage({
             <Section
               id="thumbnails"
               title="Thumbnail-Karte & Bildmerkmale"
-              hint="Thumbnails dieses Kanals werden noch analysiert — in ein paar Minuten neu laden."
+              hint="Die Thumbnails dieses Kanals werden noch ausgewertet. In ein paar Minuten neu laden."
             >
               <span />
             </Section>

@@ -49,7 +49,7 @@ export function Storyboard({ data, videoId }: { data: Ok; videoId: string }) {
   return (
     <>
       <p className="k-card-note">
-        Jedes Vorschaubild aus dem YouTube-Player, im {everyS}-Sekunden-Takt — der ganze Film als Kontaktabzug.
+        Jedes Vorschaubild aus dem YouTube-Player, alle {everyS} Sekunden, der ganze Film als Kontaktabzug.
         {" "}{totalFrames} Bilder.
       </p>
       <div className="k-sb-grid">

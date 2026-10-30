@@ -85,7 +85,7 @@ export function FindYourself() {
         <h1>Finde dich selbst</h1>
         <p>
           Tippe deinen YouTube-Namen ein. Wir suchen dich in {fmtShort(map?.count ?? null)} Personen, die bei
-          mehreren dieser Kanäle kommentiert haben — und zeigen dich auf der Karte.
+          mehreren dieser Kanäle kommentiert haben, und zeigen dich auf der Karte.
         </p>
       </div>
 
@@ -122,7 +122,7 @@ export function FindYourself() {
                   <span className="hit">✦ Gefunden! Du bist auf der Karte hervorgehoben.</span>
                 ) : (
                   <span className="hit dim">
-                    Wir haben Kommentare gefunden — aber nur Personen mit Kommentaren bei mehreren Kanälen
+                    Wir haben Kommentare gefunden, aber nur Personen mit Kommentaren bei mehreren Kanälen
                     erscheinen auf der Karte.
                   </span>
                 )}
@@ -151,7 +151,7 @@ export function FindYourself() {
           <KioskCommenterMap data={map} highlight={highlight} />
         </section>
       ) : mapErr ? (
-        <p className="k-empty">Die Karte wird noch berechnet — in ein paar Minuten erneut versuchen.</p>
+        <p className="k-empty">Die Karte wird noch berechnet. In ein paar Minuten noch einmal versuchen.</p>
       ) : (
         <p className="k-empty">Lade Kommentar-Karte …</p>
       )}

@@ -102,7 +102,7 @@ export function BarcodeQuiz({ channels }: { channels: BarcodeQuizChannel[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Welcher Kanal ist das?</span></div>
         <p className="k-empty">
-          Noch nicht genug analysierte Thumbnails für das Barcode-Quiz — der Bildanalyse-Lauf füllt die
+          Noch nicht genug analysierte Thumbnails für das Barcode-Quiz. Die Bildanalyse füllt die
           Farben nach und nach auf.
         </p>
       </section>
@@ -138,7 +138,7 @@ export function BarcodeQuiz({ channels }: { channels: BarcodeQuizChannel[] }) {
         </div>
         <p className="k-card-note">
           Jeder Kanal hat eine Farbsignatur: sein Barcode zeigt alle Videos chronologisch, eingefärbt nach der
-          dominanten Thumbnail-Farbe. Wähle, welche Kanäle abgefragt werden — die falschen Antwortmöglichkeiten
+          dominanten Thumbnail-Farbe. Wähle, welche Kanäle abgefragt werden. Die falschen Antwortmöglichkeiten
           kommen weiterhin aus allen Kanälen.
         </p>
 
@@ -215,7 +215,7 @@ export function BarcodeQuiz({ channels }: { channels: BarcodeQuizChannel[] }) {
         <span className="k-quiz-score">{score} / {answered} richtig</span>
       </div>
       <p className="k-card-note">
-        Jeder Streifen ist ein Video — chronologisch von links nach rechts, eingefärbt nach der dominanten
+        Jeder Streifen ist ein Video, von links nach rechts nach Datum, eingefärbt nach der vorherrschenden
         Farbe seines Thumbnails. Graue Streifen sind noch nicht analysiert. Erkennst du den Kanal an seiner
         Farbsignatur?
       </p>

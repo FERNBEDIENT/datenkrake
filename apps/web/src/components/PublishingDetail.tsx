@@ -241,7 +241,7 @@ export function PublishingDetail({ data }: { data: PublishingDetailData }) {
         ticks={[0, 10, 15, 20, 30, 40, 45, 50].map((m) => ({ at: m, label: ":" + String(m).padStart(2, "0") }))}
         height={140}
       />
-      <div className="note">Auf welche Minute der Stunde Uploads fallen — Ausschläge bei :00/:15/:30/:45 zeigen geplante Veröffentlichungen.</div>
+      <div className="note">Auf welche Minute der Stunde Uploads fallen. Spitzen bei :00, :15, :30 und :45 sind geplante Veröffentlichungen.</div>
 
       <h3>Tag im Monat</h3>
       <BarChart
@@ -257,7 +257,7 @@ export function PublishingDetail({ data }: { data: PublishingDetailData }) {
         ticks={MONTH_LABELS.map((l, i) => ({ at: Math.round((MONTH_DOY[i]! - 1) / 7), label: l }))}
         height={140}
       />
-      <div className="note">ISO-Kalenderwochen 1–53 — zeigt Saisonalität übers Jahr.</div>
+      <div className="note">Kalenderwochen 1 bis 53, so sieht man die Jahreszeiten.</div>
 
       <h3>Tag im Jahr</h3>
       <BarChart

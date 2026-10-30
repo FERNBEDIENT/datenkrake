@@ -47,8 +47,8 @@ export function ChannelBarcode({ barcode }: { barcode: ChannelBarcodeData | null
         <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(n)} Videos</span>
       </div>
       <p className="k-card-note">
-        Jeder Streifen ist ein Video — chronologisch vom ältesten (links) zum neuesten (rechts), eingefärbt nach
-        der dominanten Farbe seines Thumbnails. Die visuelle Identität des Kanals über die Jahre auf einen Blick.
+        Jeder Streifen ist ein Video, vom ältesten (links) zum neuesten (rechts), eingefärbt nach
+        der vorherrschenden Farbe seines Thumbnails.
       </p>
       <TapReadout
         labels={stripes.map((s) => `${dateOf(s.published_at)} · ${s.title ?? s.id}`)}
@@ -78,7 +78,7 @@ export function ChannelBarcode({ barcode }: { barcode: ChannelBarcodeData | null
       </TapReadout>
       {barcode.colored < barcode.total && (
         <p className="k-card-note" style={{ marginTop: 8, marginBottom: 0 }}>
-          {fmtNum(barcode.colored)} von {fmtNum(barcode.total)} Thumbnails analysiert — graue Streifen sind noch
+          {fmtNum(barcode.colored)} von {fmtNum(barcode.total)} Thumbnails ausgewertet, graue Streifen sind noch
           nicht analysierte Videos.
         </p>
       )}

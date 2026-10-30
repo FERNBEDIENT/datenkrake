@@ -628,7 +628,7 @@ export default async function KioskHome({
               <section className="k-card">
                 <div className="k-card-h"><span>Herzt der Creator, wird mehr geredet?</span></div>
                 <p className="k-card-note">
-                  Pro Video: greift der Creator in die Kommentare (Herz vergeben, selbst antworten) — und
+                  Pro Video: Greift der Creator in die Kommentare ein (Herz vergeben, selbst antworten), und
                   bekommt das Video dann mehr Kommentare je 1.000 Aufrufe? Verglichen über{" "}
                   {fmtNum(ce.nVideos)} Videos mit erfassten Kommentaren. Henne-Ei: viele Kommentare laden
                   auch eher zum Herzen ein, also belegt das keine Ursache.
@@ -737,7 +737,7 @@ export default async function KioskHome({
             {comments && comments.topBigrams && comments.topBigrams.length > 0 && (
               <section className="k-card">
                 <div className="k-card-h"><span>Häufigste Wortpaare</span></div>
-                <p className="k-card-note">In Kommentaren am häufigsten zusammen — was die Community wirklich umtreibt.</p>
+                <p className="k-card-note">Wörter, die in Kommentaren am häufigsten zusammen stehen.</p>
                 <div className="k-titlelist">
                   {comments.topBigrams.slice(0, 12).map((b, i) => (
                     <div className="k-titlerow" key={i}>
@@ -921,7 +921,7 @@ export default async function KioskHome({
             <section className="k-card">
               <div className="k-card-h"><span>Wann ist was los?</span></div>
               <p className="k-empty">
-                Aktivitätsdaten noch nicht verfügbar — es braucht genug eng getaktete Messpunkte, um den
+                Noch zu wenige dicht liegende Messpunkte, um den
                 Tagesrhythmus abzuleiten.
               </p>
             </section>
@@ -934,7 +934,7 @@ export default async function KioskHome({
               <h1>Wann ist was los?</h1>
               <p>
                 Der Tagesrhythmus der Szene (Wochentag × Stunde, Europe/Berlin). Aufrufe und Likes stammen
-                aus dem Zuwachs zwischen zwei Messungen — nur kurze Intervalle (≤ {engagement?.maxGapMinutes ?? 90}&nbsp;Min.)
+                aus dem Zuwachs zwischen zwei Messungen. Nur kurze Abstände (≤ {engagement?.maxGapMinutes ?? 90}&nbsp;Min.)
                 zählen, daher prägen vor allem die heiß verfolgten Videos das Bild. Kommentare nach ihrem
                 (von YouTube gerundeten) Veröffentlichungszeitpunkt.
               </p>

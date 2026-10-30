@@ -36,7 +36,7 @@ export function TitleGuess({ rounds }: { rounds: TitleQuizRound[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Welcher Titel gehört dazu?</span></div>
         <p className="k-empty">
-          Noch nicht genug analysierte Thumbnails ohne Text-Overlay — der Bildanalyse-Lauf
+          Noch nicht genug ausgewertete Thumbnails ohne Text. Die Bildanalyse
           füllt den Vorrat nach und nach auf.
         </p>
       </section>
@@ -76,7 +76,7 @@ export function TitleGuess({ rounds }: { rounds: TitleQuizRound[] }) {
         <span className="k-quiz-score">{score} / {answered} richtig</span>
       </div>
       <p className="k-card-note">
-        Dieses Thumbnail enthält keinen Text — der Titel steht also nicht im Bild. Alle vier Titel
+        Dieses Thumbnail enthält keinen Text, der Titel steht also nicht im Bild. Alle vier Titel
         stammen vom selben Kanal und passen grob zum Thema. Lies das Bild und tippe den Titel an,
         der wirklich zu diesem Video gehört.
       </p>

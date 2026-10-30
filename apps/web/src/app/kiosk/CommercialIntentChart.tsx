@@ -49,7 +49,7 @@ export function CommercialIntentChart({ buckets }: { buckets: IntentBucket[] }) 
       {active ? (
         <div className="k-intent-examples">
           <p className="k-card-note" style={{ marginTop: 14 }}>
-            Verkaufsdruck {active.intent} — {INTENT_LABEL[active.intent]} · {fmtNum(active.videos)} Videos.
+            Verkaufsdruck {active.intent}: {INTENT_LABEL[active.intent]} · {fmtNum(active.videos)} Videos.
             {active.examples.length > 0 ? " Beispiele, meistgesehen zuerst:" : ""}
           </p>
           <ExampleVideoGrid videos={active.examples} />

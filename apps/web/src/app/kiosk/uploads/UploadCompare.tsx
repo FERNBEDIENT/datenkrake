@@ -285,7 +285,7 @@ export function UploadCompare({ periods }: { periods: UploadRhythm["periods"] })
 
           <section className="k-card">
             <div className="k-card-h"><span>Wochentag × Stunde</span></div>
-            <p className="k-card-note">Vollständiges Muster je Kanal — dunkler = mehr Uploads in diesem Slot.</p>
+            <p className="k-card-note">Das ganze Muster je Kanal. Je dunkler, desto mehr Uploads zu dieser Zeit.</p>
             <div className="k-dial-grid">
               {selected.map((c) => {
                 const cells = c.heatmap.map((count, i) => ({ dow: Math.floor(i / 24), hour: i % 24, count }));

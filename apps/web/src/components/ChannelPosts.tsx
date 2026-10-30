@@ -7,7 +7,7 @@ import Link from "next/link";
 // "community posts" block of the kiosk CSS (.k-posts ...).
 export function ChannelPosts({ posts }: { posts: ChannelPost[] }) {
   if (posts.length === 0) {
-    return <p className="k-empty">Noch keine Beiträge erfasst — werden beim nächsten Kanal-Scan geladen.</p>;
+    return <p className="k-empty">Noch keine Beiträge erfasst. Der nächste Durchlauf über den Kanal lädt sie.</p>;
   }
 
   return (

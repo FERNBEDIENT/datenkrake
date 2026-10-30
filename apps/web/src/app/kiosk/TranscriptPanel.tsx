@@ -25,7 +25,7 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
       <section className="k-card">
         <div className="k-card-h"><span>Wie die Szene spricht</span></div>
         <p className="k-empty">
-          Noch keine auswertbaren Transkripte — sobald genug Videos mit Untertiteln erfasst sind,
+          Noch keine auswertbaren Transkripte. Sobald genug Videos mit Untertiteln erfasst sind,
           erscheint hier das Sprechtempo der Kanäle.
         </p>
       </section>
@@ -62,7 +62,7 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
           <h1>Wie die Szene spricht</h1>
           <p>
             Aus den gespeicherten Transkripten: Wie schnell geredet wird, wie viel der Laufzeit
-            überhaupt Sprache ist, wie viele Füllwörter fallen — und ob das mit den Aufrufen zusammenhängt.
+            überhaupt Sprache ist, wie viele Füllwörter fallen und ob das mit den Aufrufen zusammenhängt.
             Tempo gemessen über die gesprochene Spanne (Wörter je Minute).
           </p>
         </div>
@@ -130,7 +130,7 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
           {talkers.some((t) => t.value > 0) && (
             <section className="k-card">
               <div className="k-card-h"><span>Meiste Füllwörter</span></div>
-              <p className="k-card-note">Füllwörter je 100 gesprochene Wörter — „äh“, „halt“, „quasi“ und Verwandte.</p>
+              <p className="k-card-note">Füllwörter wie „äh“, „halt“ und „quasi“ je 100 gesprochene Wörter.</p>
               <HBars data={talkers} />
             </section>
           )}

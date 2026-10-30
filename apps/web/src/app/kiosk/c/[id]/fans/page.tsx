@@ -48,7 +48,7 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
         <p>
           {fmtNum(fans.superfanCount)} Zuschauer haben unter mindestens {fmtNum(fans.minVideos)} der{" "}
           {fmtNum(fans.capturedVideos)} erfassten Videos kommentiert (≥{fmtPct(fans.minShare * 100, { digits: 0 })} des Katalogs).
-          Sie schreiben {fmtNum(fans.totalComments)} Kommentare — {fmtPct(fans.commentShare * 100)} aller{" "}
+          Sie schreiben {fmtNum(fans.totalComments)} Kommentare, {fmtPct(fans.commentShare * 100)} aller{" "}
           {fmtNum(fans.channelTotalComments)} erfassten Kommentare.
         </p>
       </div>

@@ -216,7 +216,7 @@ export function ChannelRhythm({
       <section className="k-card">
         <div className="k-card-h"><span>Uploads pro Woche über die gesamte Laufzeit</span></div>
         <p className="k-card-note">
-          Jede Säule ist eine Kalenderwoche von der ersten bis zur letzten erfassten Veröffentlichung — Lücken
+          Jede Säule ist eine Kalenderwoche von der ersten bis zur letzten erfassten Veröffentlichung. Lücken
           (Pausen) bleiben als leere Wochen sichtbar.
         </p>
         <SvgBars bars={weeklyBars} />
@@ -230,7 +230,7 @@ export function ChannelRhythm({
       {monthlyBars.length > 1 && (
         <section className="k-card">
           <div className="k-card-h"><span>Uploads pro Monat</span></div>
-          <p className="k-card-note">Dieselbe Historie monatlich zusammengefasst — der geglättete Trend.</p>
+          <p className="k-card-note">Dasselbe je Monat zusammengefasst.</p>
           <SvgBars bars={monthlyBars} height={180} />
         </section>
       )}

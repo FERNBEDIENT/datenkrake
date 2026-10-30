@@ -49,7 +49,7 @@ export function SelfPromoBars({
         <div className="k-intent-examples">
           <p className="k-card-note" style={{ marginTop: 14 }}>
             {label(active.type)} · {fmtNum(active.count)} Videos
-            {active.examples.length > 0 ? " — meistgesehene Beispiele:" : ""}
+            {active.examples.length > 0 ? ". Die meistgesehenen Beispiele:" : ""}
           </p>
           <ExampleVideoGrid videos={active.examples} />
         </div>

@@ -87,7 +87,7 @@ function SponsorDetail({ s }: { s: SponsorAgg }) {
       {s.examples.length > 0 && (
         <div className="k-intent-examples">
           <p className="k-card-note" style={{ margin: "14px 0 0" }}>
-            Videos mit {s.sponsor} als Sponsor — meistgesehene zuerst:
+            Videos mit {s.sponsor} als Sponsor, die meistgesehenen zuerst:
           </p>
           <ExampleVideoGrid videos={s.examples} />
         </div>

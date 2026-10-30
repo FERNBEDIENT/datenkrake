@@ -152,7 +152,7 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
       <p className="k-card-note" style={{ margin: "12px 0 0" }}>
         Zahl = mittleres Aufruf-Perzentil der zu dieser Zeit hochgeladenen Videos.
         Grün über 50 (überdurchschnittlich), rot darunter. Leere Felder: zu wenige Videos.
-        Achtung Korrelation, nicht Ursache — Upload-Gewohnheiten und Themen hängen zusammen.
+        Ein Zusammenhang, keine Ursache: Upload-Gewohnheiten und Themen hängen zusammen.
       </p>
     </section>
   );

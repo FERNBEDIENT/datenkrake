@@ -102,7 +102,7 @@ export function SponsorsPanel({
         <div className="k-hero">
           <h1>Wer zahlt?</h1>
           <p>
-            Die Geldspur der Szene — Sponsoren, Werbeblöcke und Rabattcodes, aus {fmtNum(sponsors.analyzedVideos)}{" "}
+            Die Geldspur der Szene: Sponsoren, Werbeblöcke und Rabattcodes aus {fmtNum(sponsors.analyzedVideos)}{" "}
             KI-analysierten Videos extrahiert. Wo sitzt die Werbung, wer wirbt am meisten, und welche Codes
             laufen gerade? Eigene Shop-Plugs der Creator zählen separat als Eigenwerbung.
           </p>
@@ -111,7 +111,7 @@ export function SponsorsPanel({
 
       {show("intro") && isChannel && (
         <p className="k-card-note" style={{ margin: "0 4px 4px" }}>
-          Die Geldspur dieses Kanals — Sponsoren, Werbeblöcke und Rabattcodes, aus {fmtNum(sponsors.analyzedVideos)}{" "}
+          Die Geldspur dieses Kanals: Sponsoren, Werbeblöcke und Rabattcodes aus {fmtNum(sponsors.analyzedVideos)}{" "}
           KI-analysierten Videos extrahiert. Eigene Shop-Plugs zählen separat als Eigenwerbung.
         </p>
       )}
@@ -158,12 +158,12 @@ export function SponsorsPanel({
           <BigStat
             value={fmtShort(Math.round(adMinutes))}
             label="Minuten Werbung am Stück"
-            context={`Summe aller ${fmtNum(sponsors.totals.adReads)} erkannten Werbeblöcke — externe Sponsoren, ohne Eigenwerbung.`}
+            context={`Summe aller ${fmtNum(sponsors.totals.adReads)} erkannten Werbeblöcke, nur externe Sponsoren, ohne Eigenwerbung.`}
           />
           <BigStat
             value={fmtNum(sponsors.totals.discountCodes)}
             label="Rabatt- & Gutscheincodes"
-            context="In Videos oder Beschreibungen verteilte Codes — die Wand unten zeigt sie."
+            context="In Videos oder Beschreibungen verteilte Codes, unten als Wand."
             tone="good"
           />
         </StatGrid>
@@ -190,7 +190,7 @@ export function SponsorsPanel({
             <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(sponsors.totals.discountCodes)} Codes erfasst</span>
           </div>
           <p className="k-card-note">
-            Promo- und Gutscheincodes aus Videos und Beschreibungen — zuletzt im vergangenen Monat
+            Promo- und Gutscheincodes aus Videos und Beschreibungen, zuletzt im vergangenen Monat
             gesehen. Ältere Codes stehen unten, gelten aber oft nicht mehr.
           </p>
           {recentCodes.length > 0 ? (
@@ -200,7 +200,7 @@ export function SponsorsPanel({
               ))}
             </div>
           ) : (
-            <p className="k-empty">Im letzten Monat keine neuen Codes — siehe ältere unten.</p>
+            <p className="k-empty">Im letzten Monat keine neuen Codes. Ältere stehen unten.</p>
           )}
 
           {oldCodes.length > 0 && (
@@ -281,7 +281,7 @@ export function SponsorsEmpty({ scope = "global" }: { scope?: "global" | "channe
     <section className="k-card">
       <div className="k-card-h"><span>Wer zahlt?</span></div>
       <p className="k-empty">
-        Noch keine KI-Analysen ausgewertet — die Werbe-Auswertung{" "}
+        Noch keine KI-Analysen ausgewertet. Die Werbe-Auswertung{" "}
         {scope === "channel" ? "dieses Kanals" : ""} füllt sich, sobald genug Videos durch die
         Inhaltsanalyse gelaufen sind.
       </p>

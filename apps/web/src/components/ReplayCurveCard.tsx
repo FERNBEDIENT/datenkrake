@@ -59,7 +59,7 @@ export function ReplayCurveCard({
       </div>
       <p className="k-card-note">
         Jedes Video auf seinen eigenen Höhepunkt normiert und über {videos} Videos gemittelt: wohin die Zuschauer:innen
-        im Schnitt zurückspulen — links der Anfang, rechts das Ende des Videos.
+        im Schnitt zurückspulen. Links der Anfang, rechts das Ende des Videos.
         {ad && " Die schattierten Spalten zeigen, wo typischerweise Werbung bzw. Sponsor-Segmente liegen."}
       </p>
       <div className="k-vtl">

@@ -81,7 +81,7 @@ function AnredeProfil({
   const note =
     registerLabel ??
     (pronouns.duToSieRatio == null
-      ? "Durchgängig „du“ — keine förmliche Anrede erkannt."
+      ? "Durchgängig „du“, keine förmliche Anrede erkannt."
       : pronouns.duToSieRatio >= 3
         ? "Überwiegend „du“."
         : pronouns.duToSieRatio <= 0.34
@@ -488,7 +488,7 @@ export default async function KioskVideoPage({
       ) : (
         <section className="k-card">
           <div className="k-card-h"><span>Aufrufe über Zeit</span></div>
-          <p className="k-empty">Noch zu wenige Messpunkte — dieses Video wird gerade erst verfolgt.</p>
+          <p className="k-empty">Noch zu wenige Messpunkte, dieses Video wird gerade erst verfolgt.</p>
         </section>
       ))}
 
@@ -499,8 +499,8 @@ export default async function KioskVideoPage({
             <span className="k-card-note" style={{ margin: 0 }}>{variants.length} Varianten</span>
           </div>
           <p className="k-card-note">
-            YouTube spielt verschiedene Titel-/Thumbnail-Bündel aus. Der Balken zeigt, wie oft jede Variante
-            beobachtet wurde — also wie stark YouTube sie bevorzugt.
+            YouTube zeigt verschiedene Titel-/Thumbnail-Bündel und verschiebt die Anteile danach, wie das Publikum klickt und schaut. Der Balken zeigt, wie oft die Datenkrake jede Variante
+            gesehen hat.
           </p>
           <div className="k-variants">
             {variants
@@ -859,7 +859,7 @@ export default async function KioskVideoPage({
             <>
               <div className="k-section-h">Kanal-Sprachprofil (gesamt)</div>
               <p className="k-card-note" style={{ margin: "0 4px 4px" }}>
-                Über alle erfassten Videos dieses Kanals zusammengefasst — als Vergleich zu diesem Video.
+                Alle erfassten Videos dieses Kanals zusammen, zum Vergleich mit diesem Video.
               </p>
               <div className="k-grid-2">
                 <AnredeProfil
