@@ -46,7 +46,9 @@
    ]
   },
   "note": "Anteil der 8.097 Videos mit Transkript, in denen das Wort fällt; ohne die Füll- und Stoppwörter der Kiosk-Liste.",
-  "stand": "30. Okt. 2026"
+  "stand": "30. Okt. 2026",
+  "big": "77 %",
+  "highlight": 3
  },
  {
   "id": "V02",
@@ -79,7 +81,9 @@
    ]
   },
   "note": "Alle Transkripte, meist automatische Untertitel. Lutherbibel von 1912 mit 66 Büchern, mit derselben Regel gezählt.",
-  "stand": "30. Okt. 2026"
+  "stand": "30. Okt. 2026",
+  "big": "25 Bibeln",
+  "highlight": 6
  },
  {
   "id": "V03",
@@ -274,7 +278,8 @@
    ]
   },
   "note": "Titel mit „Weihnacht“, „Christmas“, „Advent“ oder „Nikolaus“; Saisons mit Videos von mindestens drei Kanälen; der Satz nimmt die mittlere Saison.",
-  "stand": "30. Okt. 2026"
+  "stand": "30. Okt. 2026",
+  "big": "8. Dezember"
  },
  {
   "id": "V06",
@@ -317,7 +322,8 @@
    ]
   },
   "note": "Erstes Video mit der Versionsnummer im Titel, Shorts und Beta zählen mit; nur Releases mit Videos von mindestens zwei Kanälen, Dez. 2021 bis Okt. 2026.",
-  "stand": "30. Okt. 2026"
+  "stand": "30. Okt. 2026",
+  "big": "31 von 52"
  },
  {
   "id": "V07",
@@ -424,7 +430,9 @@
    ]
   },
   "note": "Jede Abfrage der angezeigten Abozahl seit Ende Mai 2026. Unter 1.000 Abos zeigt YouTube die genaue Zahl, darüber springt sie in großen Schritten.",
-  "stand": "30. Okt. 2026"
+  "stand": "30. Okt. 2026",
+  "big": "26.625-mal",
+  "highlight": 5
  },
  {
   "id": "V08",
@@ -506,7 +514,9 @@
    ]
   },
   "note": "Aus den 15 häufigsten Emoji je Kommentarspalte, Hauttöne zusammengefasst, Antworten der Creator zählen mit. „Öfter als alle anderen zusammen“ gilt auch gegen die höchste Zahl, die deren Listen zulassen.",
-  "stand": "30. Okt. 2026"
+  "stand": "30. Okt. 2026",
+  "big": "💙",
+  "highlight": 2
  },
  {
   "id": "V10",
@@ -652,7 +662,9 @@
    ]
   },
   "note": "Titel, Beschreibung oder gesprochener Text, ohne Kommentare, seit 8. Aug. 2025.",
-  "stand": "30. Okt. 2026"
+  "stand": "30. Okt. 2026",
+  "big": "26 Videos",
+  "highlight": 1
  },
  {
   "id": "V12",
@@ -802,7 +814,9 @@
    ]
   },
   "note": "Lange Videos ohne Shorts, Wochentag der Veröffentlichung in Berliner Zeit, alle Jahre; n = 9.659.",
-  "stand": "30. Okt. 2026"
+  "stand": "30. Okt. 2026",
+  "big": "3,5-mal",
+  "highlight": 4
  },
  {
   "id": "V14",

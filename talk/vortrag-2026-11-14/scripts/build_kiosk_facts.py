@@ -319,6 +319,24 @@ for fct in facts:
     fct["note"] = NOTES[fct["id"]]
     fct["stand"] = STAND
 
+# The big value on the overview tile, and which six facts the overview shows, in this order.
+BIG = {
+    "V01": pct(F["einfach"]["values"]["share"]),
+    "V02": f"{num(F['kapitel-sprache']['values']['bibles'])} Bibeln",
+    "V05": f"{md.day}. {MONTHS_LONG[md.month - 1]}",
+    "V06": f"{num(w[0]['wins'])} von {num(total)}",
+    "V07": f"{num(ha['polls'])}-mal",
+    "V09": best["emoji"],
+    "V11": f"{num(F['hof']['values']['gastspiel_videos'])} Videos",
+    "V13": f"{rate(F['sonntag']['values']['sunday_per_monday'])}-mal",
+}
+HIGHLIGHT = ["V11", "V09", "V01", "V13", "V07", "V02"]
+for fct in facts:
+    if fct["id"] in BIG:
+        fct["big"] = BIG[fct["id"]]
+    if fct["id"] in HIGHLIGHT:
+        fct["highlight"] = HIGHLIGHT.index(fct["id"]) + 1
+
 OUT_FACTS.write_text(json.dumps(facts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"{OUT_FACTS.relative_to(ROOT)}: {len(facts)} facts")
 

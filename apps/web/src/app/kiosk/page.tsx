@@ -36,8 +36,30 @@ import { UploadSuccess } from "./UploadSuccess";
 import { VideoChanges } from "./VideoChanges";
 import { ChannelGrowth, ChannelGrowthEmpty } from "./ChannelGrowth";
 import { TranscriptPanel } from "./TranscriptPanel";
+import talkFacts from "./funfacts/vortrag.json";
 
 export const dynamic = "force-dynamic";
+
+// The product categories come from the LLM analysis as English keys.
+const CATEGORY_DE: Record<string, string> = {
+  software: "Software",
+  vacuum: "Saugroboter",
+  sensor: "Sensoren",
+  energy: "Energie",
+  hub: "Zentralen und Bridges",
+  network: "Netzwerk",
+  light: "Licht",
+  camera: "Kameras",
+  robot: "Roboter",
+  "display-tv": "Displays und TV",
+  audio: "Audio",
+  lock: "Schlösser",
+  wearable: "Wearables",
+  "voice-assistant": "Sprachassistenten",
+  charger: "Ladegeräte",
+};
+
+type TalkFact = { id: string; de: string; big?: string; highlight?: number; stand?: string; chart: { labels: string[] } };
 
 async function safe<T>(p: Promise<T>): Promise<T | null> {
   try {
@@ -117,6 +139,14 @@ export default async function KioskHome({
   // but a hidden channel is never named. `hiddenIds` is empty in the normal case and
   // every filter short-circuits on that.
   const { hiddenIds, hiddenTitles } = await kioskChannels();
+
+  // The talk's six headline findings for the top of the overview; a fact that names a
+  // channel hidden since the talk is left out, like on the fun-facts page.
+  const hiddenLower = [...hiddenTitles].map((t) => t.toLowerCase()).filter((t) => t.length > 2);
+  const finds = (talkFacts as TalkFact[])
+    .filter((f) => f.highlight && f.big)
+    .filter((f) => !hiddenLower.some((h) => `${f.de} ${f.chart.labels.join(" ")}`.toLowerCase().includes(h)))
+    .sort((a, b) => a.highlight! - b.highlight!);
 
   // Newest published videos for the bottom of the Videos tab. The activity feed
   // mixes in post-upload title/thumbnail edits, so keep only genuine uploads.
@@ -201,8 +231,8 @@ export default async function KioskHome({
           <div className="k-hero">
             <h1>Smart-Home auf YouTube</h1>
             <p>
-              {channels.length} Kanäle live verfolgt — Videos, Titel- und Thumbnail-Tests, Kommentare und Communitys.
-              Tippe oben eine Ansicht an, links einen Kanal — oder finde dich selbst in der Kommentar-Karte.
+              {channels.length} Kanäle der deutschen Smart-Home-Szene, laufend abgefragt. Oben die Ansichten, links
+              die Kanäle, unter „Finde dich selbst“ deine eigenen Kommentare.
             </p>
           </div>
 
@@ -233,21 +263,34 @@ export default async function KioskHome({
             </div>
           </div>
 
+          {finds.length > 0 && (
+            <section className="k-card">
+              <div className="k-card-h">
+                <span>Aufgefallen</span>
+                <Link href="/kiosk/funfacts" className="k-card-cta">Alle Fun Facts →</Link>
+              </div>
+              <div className="k-finds">
+                {finds.map((f) => (
+                  <Link key={f.id} href={`/kiosk/funfacts?id=${f.id}`} className="k-find">
+                    <span className="k-find-v">{f.big}</span>
+                    <span className="k-find-t">{f.de}</span>
+                  </Link>
+                ))}
+              </div>
+              <p className="k-card-note" style={{ margin: "14px 0 0" }}>
+                Aus der Auswertung für den Gastspiel-Vortrag, Stand {finds[0]!.stand}. Ein Tipp zeigt das Diagramm dazu.
+              </p>
+            </section>
+          )}
+
           <section className="k-card">
-            <div className="k-card-h"><span>Zahlen, die überraschen</span></div>
+            <div className="k-card-h"><span>Die Szene in Zahlen</span></div>
             <StatGrid>
               {watchHours != null && (
                 <BigStat
                   value={fmtShort(Math.round(watchHours))}
                   label="Stunden Videomaterial"
                   context={`Am Stück abgespielt liefen die erfassten Videos rund ${fmtNum(Math.round(watchHours / 24))} Tage durch.`}
-                />
-              )}
-              {avgViews != null && (
-                <BigStat
-                  value={fmtShort(avgViews)}
-                  label="Aufrufe pro Video (Ø)"
-                  context="Der Schnitt täuscht — wenige Hits ziehen ihn nach oben."
                 />
               )}
               {top1 && (
@@ -262,15 +305,7 @@ export default async function KioskHome({
                 <BigStat
                   value={fmtNum(likesPer1k)}
                   label="Likes je 1.000 Aufrufe"
-                  context="Mittlere Resonanz: so viele drücken auf 1.000 Aufrufe den Daumen."
-                />
-              )}
-              {comments && (
-                <BigStat
-                  value={fmtShort(comments.authors.superfanCount)}
-                  label="Superfans"
-                  context="Personen, die bei mehreren Kanälen kommentieren — das Bindegewebe der Szene."
-                  tone="good"
+                  context="Im Median: so viele drücken auf 1.000 Aufrufe den Daumen."
                 />
               )}
               {comments && comments.totals.fromCreator > 0 && (
@@ -290,8 +325,8 @@ export default async function KioskHome({
                 <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(llm.analyzedVideos)} Videos KI-analysiert</span>
               </div>
               <p className="k-card-note">
-                Von Claude aus Transkripten und Kommentaren extrahierte Produkte, Marken und Integrationen.
-                Größe = in wie vielen Videos genannt.
+                Produkte, Marken und Integrationen, die Claude aus Transkripten und Kommentaren herausgelesen hat.
+                Je größer, desto mehr Videos nennen sie.
               </p>
               <div className="k-chips">
                 {llm.products.slice(0, 40).map((p, i) => (
@@ -306,9 +341,14 @@ export default async function KioskHome({
                 <>
                   <div className="k-sub-h">Kategorien</div>
                   <div className="k-chips">
-                    {llm.categories.slice(0, 12).map((c, i) => (
-                      <span key={i} className="k-chip">{c.category} · {c.mentions}</span>
-                    ))}
+                    {llm.categories
+                      .filter((c) => c.category !== "other")
+                      .slice(0, 12)
+                      .map((c, i) => (
+                        <span key={i} className="k-chip">
+                          {CATEGORY_DE[c.category] ?? c.category} · {fmtNum(c.mentions)}
+                        </span>
+                      ))}
                   </div>
                 </>
               )}
@@ -322,8 +362,8 @@ export default async function KioskHome({
                 <Link href="/kiosk/me" className="k-card-cta">Finde dich →</Link>
               </div>
               <p className="k-card-note">
-                Zwei Kanäle sind verbunden, wenn dieselbe Person bei beiden kommentiert. Knoten ziehen zum Umordnen ·
-                Farbe = Community.
+                Zwei Kanäle sind verbunden, wenn dieselbe Person bei beiden kommentiert. Gleiche Farbe heißt: oft
+                dieselben Leute. Punkte lassen sich verschieben.
               </p>
               <NetworkGraph nodes={netOk.nodes} edges={netOk.edges} palette={netOk.palette} />
             </section>
