@@ -6,6 +6,10 @@ poster scale 3). Writes talk/vortrag-2026-11-14/deck/assets/karten/.
 
     python crop_woerterkarte.py                 every cut
     python crop_woerterkarte.py saugroboter     only the named cuts (kontrolle, saugroboter, gesamt, gesamt-breit)
+
+The deck uses only saugroboter from here. The overview comes from crop_woerterkarte_inseln.py,
+which blurs hidden channels and unplaced names; gesamt, gesamt-breit and kontrolle don't, so
+they are not in the deck any more. Run this with "saugroboter" only.
 """
 import csv, math, pathlib, sys
 from PIL import Image, ImageDraw

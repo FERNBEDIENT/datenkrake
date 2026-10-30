@@ -94,7 +94,7 @@
     card.style.height = "100%";
     card.imgs = images.map(function (im) {
       var img = K.h("img", { src: im.src, alt: im.alt || "", draggable: "false",
-        style: { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: im.position || "50% 50%" } });
+        style: { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: im.fit || "cover", objectPosition: im.position || "50% 50%" } });
       card.appendChild(img);
       return img;
     });
@@ -512,24 +512,42 @@
   });
 
   // =====================================================================
-  // 24 · Wörter-Karte (Schaufenster, crossfade from the whole map to one island)
+  // 24 · Wörter-Karte (Schaufenster: the whole map, then one island per click, bottom to top)
   // =====================================================================
+  // The cut-outs come from scripts/crop_woerterkarte.py (vacuum robots) and
+  // scripts/crop_woerterkarte_inseln.py (the others and the overview with all frames; it also
+  // checks that no hidden channel or unknown name is readable). [image, title, line 1, line 2]
+  var ISLANDS = [
+    ["woerter-saugroboter.jpg", "Die Saugroboter-Insel",
+      "Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station.",
+      "Sie liegt ganz unten am Rand und hat ihren eigenen Wortschatz."],
+    ["woerter-schloss.jpg", "Die Schloss-Insel",
+      "Nuki und SwitchBot, dazu Schloss, Schlüssel, Haustür und Fenster.",
+      "Sie liegt mitten auf der Karte, direkt unter Zigbee und Apple, und ist eine eigene Gruppe."],
+    ["woerter-gaming.jpg", "Gaming im Linux-Viertel",
+      "Steam, Gaming, Zocken, Nvidia und Konsole liegen mitten zwischen Linux, Windows, Proxmox und Docker.",
+      "Sie gehören zur selben Gruppe, und Gaming hängt direkt an Steam und Linux."],
+    ["woerter-lob.jpg", "Die Lob-Ecke",
+      "Informativ, unterhaltsam, sympathisch, lustig, hilfreich und Humor.",
+      "Sie liegt ganz oben am Rand der Home-Assistant-Gruppe, und am engsten hängen informativ und unterhaltsam zusammen."],
+  ];
   Deck.slide({
     id: "woerterkarte",
     title: "Wörter-Karte",
     part: "sprache",
     speaker: "jan",
     type: "schaufenster",
-    minutes: 0.75,
-    steps: 1,
+    minutes: 1.75,
+    steps: ISLANDS.length,
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
       var view = K.view(el, { headline: "Wörter, die oft zusammen fallen, liegen nah beieinander", fill: true, layout: "8+4" });
-      // woerter-gesamt-breit.jpg carries an orange frame around the cut-out shown in step 1
-      var pic = pictureCard(K, [
-        { src: "assets/karten/woerter-gesamt-breit.jpg", alt: "Wörter-Karte, ganze Szene, der Ausschnitt orange umrandet" },
-        { src: "assets/karten/woerter-saugroboter.jpg", alt: "Wörter-Karte, Ausschnitt Saugroboter" },
-      ]);
+      // the overview carries one orange frame per island; blocked labels are blurred in it
+      // the overview is shown whole (its frames touch the top and bottom edge), on the map's own
+      // background (#101010) so the strips left and right blend in
+      var pic = pictureCard(K, [{ src: "assets/karten/woerter-gesamt-breit-inseln.jpg", alt: "Wörter-Karte, ganze Szene, vier Ausschnitte orange umrandet", fit: "contain" }]
+        .concat(ISLANDS.map(function (i) { return { src: "assets/karten/" + i[0], alt: "Wörter-Karte, Ausschnitt: " + i[1] }; })));
+      pic.style.background = "#101010";
       view.add(pic, { fill: true });
       var mapDate = ctx.value("woerterkarte.values.map_date", null);
       var context = "Wörter-Karte" + (mapDate ? " vom " + F.date(mapDate) : "") +
@@ -540,29 +558,24 @@
           K.h("p", null, "Jeder Punkt ist ein Wort."),
           K.h("p", null, "Je größer, desto öfter fällt es."),
           K.h("p", null, "Die Farbe zeigt die Gruppe."),
-          K.h("p", null, "Orange umrandet ist der Ausschnitt, den wir gleich vergrößern."),
+          K.h("p", null, "Orange umrandet sind die Ausschnitte, die wir gleich vergrößern."),
           K.h("p", { class: "muted" }, context),
         ],
       });
-      var island = K.markdownCard({
-        content: [
-          K.h("h2", null, "Die Saugroboter-Insel"),
-          K.h("p", null, "Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station."),
-          K.h("p", null, "Sie liegt ganz unten am Rand und hat ihren eigenen Wortschatz."),
-          K.h("p", { class: "muted" }, context),
-        ],
+      var islands = ISLANDS.map(function (i) {
+        var c = K.markdownCard({ content: [K.h("h2", null, i[1]), K.h("p", null, i[2]), K.h("p", null, i[3]), K.h("p", { class: "muted" }, context)] });
+        c.style.position = "absolute";
+        c.style.inset = "0 0 auto 0";
+        return c;
       });
-      var right = K.h("div", { style: { position: "relative" } }, legend, island);
-      island.style.position = "absolute";
-      island.style.inset = "0 0 auto 0";
-      view.add(right);
-      el._p = { pic: pic, legend: legend, island: island };
+      view.add(K.h("div", { style: { position: "relative" } }, [legend].concat(islands)));
+      el._p = { pic: pic, legend: legend, islands: islands };
     },
     step: function (el, ctx, n) {
       var p = el._p;
-      ctx.kit.reveal(p.pic.imgs[1], n >= 1);
-      ctx.kit.reveal(p.legend, n < 1);
-      ctx.kit.reveal(p.island, n >= 1);
+      p.pic.imgs.forEach(function (img, i) { if (i > 0) ctx.kit.reveal(img, n >= i); });
+      ctx.kit.reveal(p.legend, n === 0);
+      p.islands.forEach(function (c, i) { ctx.kit.reveal(c, n === i + 1); });
     },
   });
 
