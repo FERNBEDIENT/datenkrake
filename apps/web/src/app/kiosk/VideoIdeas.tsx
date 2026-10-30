@@ -121,7 +121,7 @@ export function VideoIdeas({ channelId, analyzedVideos }: { channelId: string; a
         json = null;
       }
       if (!json) {
-        setError(`Keine gültige Antwort vom Server (HTTP ${res.status}).`);
+        setError("Die Ideen lassen sich gerade nicht erzeugen. Bitte später noch einmal versuchen.");
         setState("error");
         return;
       }
@@ -132,11 +132,12 @@ export function VideoIdeas({ channelId, analyzedVideos }: { channelId: string; a
         setError("Für diesen Kanal liegen noch keine KI-Analysen vor, also gibt es keine Datenbasis für Ideen.");
         setState("error");
       } else {
-        setError(json.status === "error" ? json.reason : "Unbekannter Fehler.");
+        // the API's reason is meant for the operator (e.g. a missing key), not the visitor
+        setError("Die Ideen lassen sich gerade nicht erzeugen. Bitte später noch einmal versuchen.");
         setState("error");
       }
-    } catch (e) {
-      setError(String(e));
+    } catch {
+      setError("Die Ideen lassen sich gerade nicht erzeugen. Bitte später noch einmal versuchen.");
       setState("error");
     }
   }
@@ -150,7 +151,7 @@ export function VideoIdeas({ channelId, analyzedVideos }: { channelId: string; a
         <p className="k-card-note">
           Grundlage sind die KI-Analysen der neuesten Videos dieses Kanals: Zusammenfassungen, meistgenannte
           Produkte, bisherige Sponsoren, Zuschauerwünsche und offene Fragen. Daraus schlägt die KI neue
-          Videoideen und passende Sponsoren vor. Jeder Klick erzeugt einen frischen Satz.
+          Videoideen und passende Sponsoren vor. Jeder Tipp erzeugt einen frischen Satz.
         </p>
         <div className="k-idea-launch">
           <button
