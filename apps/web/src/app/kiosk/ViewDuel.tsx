@@ -251,7 +251,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Höher oder Tiefer</span></div>
         <p className="k-empty">
-          Noch nicht genug Videos mit Aufruf-Zahlen erfasst — sobald der Sammler Statistiken
+          Noch nicht genug Videos mit Aufruf-Zahlen erfasst. Sobald der Sammler Statistiken
           eingesammelt hat, gibt es hier etwas zu raten.
         </p>
       </section>
@@ -306,12 +306,12 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   const milestone = lost && losses > 0 && losses % 5 === 0;
   if (bigStreak || milestone) {
     const verdict = bigStreak
-      ? streak >= 20 ? "Wahnsinn — das ist echtes Szene-Wissen."
-        : streak >= 12 ? "Beeindruckend — du kennst die Zahlen."
+      ? streak >= 20 ? "Wahnsinn, das ist echtes Szene-Wissen."
+        : streak >= 12 ? "Beeindruckend, du kennst die Zahlen."
         : streak >= 8 ? "Starke Serie!"
-        : "Gut gespielt — über fünf am Stück."
-      : best >= 6 ? "Dein bester Lauf kann sich sehen lassen — schaffst du noch mehr?"
-        : "Noch Luft nach oben — der nächste Lauf wird länger.";
+        : "Gut gespielt, über fünf am Stück."
+      : best >= 6 ? "Dein bester Lauf kann sich sehen lassen. Schaffst du noch mehr?"
+        : "Noch Luft nach oben. Der nächste Lauf wird länger.";
     return (
       <section className="k-card k-quiz-card k-quiz-final">
         <div className="k-card-h"><span>{bigStreak ? "Lauf beendet" : "Zwischenstand"}</span></div>
@@ -330,7 +330,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
           </div>
           <p className="k-quiz-final-msg">{verdict}</p>
           <p className="k-card-note k-quiz-final-note">
-            {timedOut ? "Zeit abgelaufen — " : "Serie gerissen: "}„{right.title}“ hatte{" "}
+            {timedOut ? "Zeit abgelaufen: " : "Serie gerissen: "}„{right.title}“ hatte{" "}
             {fmtViews.format(right.views)} Aufrufe, „{left.title}“ {fmtViews.format(left.views)}.
           </p>
           <div className="k-quiz-actions" style={{ justifyContent: "center", marginTop: 4 }}>
@@ -360,7 +360,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
         </span>
       </div>
       <p className="k-card-note">
-        Links steht die Aufrufzahl fest — hat das rechte Video mehr oder weniger Aufrufe? Bei jedem
+        Links steht die Aufrufzahl fest. Hat das rechte Video mehr oder weniger Aufrufe? Bei jedem
         Treffer rückt es nach links und die Serie wächst; ein Fehler beendet den Lauf. Im Stapel:
         Videos aus der ganzen Szene, höchstens drei Jahre alt, alle über 5.000 Aufrufe.
       </p>
@@ -427,12 +427,12 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
         <div className="k-quiz-foot">
           <div className={`k-quiz-verdict ${correct ? "good" : "bad"}`}>
             {exhausted
-              ? `Stapel durchgespielt — Serie ${streak}.`
+              ? `Stapel durchgespielt, Serie ${streak}.`
               : correct
-                ? "Richtig — die Kette geht weiter."
+                ? "Richtig, die Kette geht weiter."
                 : timedOut
-                  ? `Zeit abgelaufen — Serie gerissen bei ${streak}.`
-                  : `Daneben — Serie gerissen bei ${streak}.`}
+                  ? `Zeit abgelaufen, Serie gerissen bei ${streak}.`
+                  : `Daneben, Serie gerissen bei ${streak}.`}
             <span className="k-quiz-chan">
               {" "}· {fmtViews.format(right.views)} vs. {fmtViews.format(left.views)} Aufrufe
             </span>

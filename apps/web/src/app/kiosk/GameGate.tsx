@@ -268,7 +268,7 @@ export function GameGate({
             Warte auf Scan…
           </div>
           <button type="button" className="k-gate-guest" onClick={playAsGuest}>
-            Ohne Badge spielen — als Gast
+            Als Gast ohne Badge spielen
           </button>
         </div>
       )}
@@ -325,7 +325,7 @@ function DoneBody({
           <div className="k-gate-rank k-gate-rank-pending">Ergebnis wird gespeichert…</div>
         ) : submitState === "failed" ? (
           <div className="k-gate-rank k-gate-rank-pending">
-            Konnte nicht gespeichert werden — die Runde zählt leider nicht.
+            Konnte nicht gespeichert werden. Die Runde zählt leider nicht.
           </div>
         ) : (
           <div className="k-gate-rank">
@@ -384,7 +384,7 @@ function DoneBody({
         Erneut scannen, um nochmal zu spielen
       </div>
       <button type="button" className="k-gate-guest" onClick={onGuest}>
-        {runPlayer?.code === "guest" ? "Nochmal als Gast spielen" : "Ohne Badge spielen — als Gast"}
+        {runPlayer?.code === "guest" ? "Nochmal als Gast spielen" : "Als Gast ohne Badge spielen"}
       </button>
     </div>
   );

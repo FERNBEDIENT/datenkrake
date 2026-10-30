@@ -262,7 +262,7 @@ export function PlayGateProvider({ children }: { children: ReactNode }) {
           <div className="k-scan-modal">
             <div className="k-scan-modal-h">Neuer Spieler</div>
             <p className="k-scan-modal-sub">
-              Dieser Badge ist neu. Gib einen Namen ein — er erscheint in der Bestenliste.
+              Dieser Badge ist neu. Gib einen Namen für die Bestenliste ein.
             </p>
             <input
               className="k-scan-input"

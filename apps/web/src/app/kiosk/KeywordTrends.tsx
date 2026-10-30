@@ -209,7 +209,7 @@ export function KeywordTrends() {
         <h1>Begriffs-Trends</h1>
         <p>
           Wann redet die Szene worüber? Gezeigt wird der Anteil der Videos pro Monat, in denen ein Begriff
-          auftaucht — gesprochen im Video, im Titel, in der Beschreibung oder in den Kommentaren darunter.
+          auftaucht: gesprochen im Video, im Titel, in der Beschreibung oder in den Kommentaren darunter.
           Wie Google Trends, nur für Smart Home.
         </p>
       </div>
@@ -344,14 +344,14 @@ export function KeywordTrends() {
         </div>
 
         {keywords.length === 0 ? (
-          <p className="k-empty big">Füge oben einen Begriff hinzu — oder tippe einen Vorschlag an.</p>
+          <p className="k-empty big">Füge oben einen Begriff hinzu oder tippe einen Vorschlag an.</p>
         ) : loading ? (
           <p className="k-empty">
             Suche Begriffe in Transkripten, Titeln, Beschreibungen und Kommentaren … neue Wörter brauchen
             einen Moment.
           </p>
         ) : error ? (
-          <p className="k-empty">Die Trends lassen sich gerade nicht laden — gleich noch einmal versuchen.</p>
+          <p className="k-empty">Die Trends lassen sich gerade nicht laden. Bitte gleich noch einmal versuchen.</p>
         ) : !chart ? (
           <p className="k-empty">Zu wenige Daten für diesen Filter.</p>
         ) : (
@@ -380,7 +380,7 @@ export function KeywordTrends() {
           </div>
         )}
         <p className="k-card-note" style={{ marginTop: 10 }}>
-          Anteil der Videos, in denen der Begriff vorkommt (ganzes Wort, Groß-/Kleinschreibung egal) —
+          Anteil der Videos, in denen der Begriff vorkommt (ganzes Wort, Groß-/Kleinschreibung egal),
           geglättet über 3 Monate; antippen zeigt die Monatswerte. Je Quelle zählen nur Videos, für die die
           Quelle vorliegt; Kommentare zählen zu dem Video, unter dem sie stehen.
         </p>

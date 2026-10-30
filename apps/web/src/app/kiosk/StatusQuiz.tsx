@@ -191,7 +191,7 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Hype-Friedhof</span></div>
         <p className="k-empty">
-          Noch nicht genug analysierte Videos mit Produkt-Status — sobald der LLM-Backfill Produkte
+          Noch nicht genug analysierte Videos mit Produkt-Status. Sobald der LLM-Backfill Produkte
           mit Lebenszyklus-Angaben (Gerücht, Konzept, Im Handel …) erfasst hat, öffnet der Friedhof.
         </p>
       </section>
@@ -252,9 +252,9 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
     const max = answered * 100;
     const pct = max ? Math.round((points / max) * 100) : 0;
     const verdict =
-      pct >= 85 ? "Friedhofswärter — du kennst jeden Hype und jede Leiche."
+      pct >= 85 ? "Friedhofswärter! Du kennst jeden Hype und jede Leiche."
       : pct >= 65 ? "Gutes Gespür für echte Produkte und Vaporware."
-      : pct >= 45 ? "Solide — die meisten Stadien erkannt."
+      : pct >= 45 ? "Solide, die meisten Stadien erkannt."
       : pct >= 25 ? "Hype und Realität verschwimmen."
       : "Der Friedhof hat dich überrascht.";
     return (
@@ -307,7 +307,7 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
         </span>
       </div>
       <p className="k-card-note k-quiz-intro">
-        Gibt's das schon? Ordne das Produkt seinem Stadium zu — von bloßem Gerücht bis längst
+        Gibt's das schon? Ordne das Produkt seinem Stadium zu, von bloßem Gerücht bis längst
         eingestellt. Je näher am Stand im Video, desto mehr Punkte.
       </p>
 
@@ -391,13 +391,13 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
               <p className="k-grave-evidence-text">„{round.context}"</p>
             ) : (
               <p className="k-grave-evidence-text k-grave-evidence-empty">
-                Vom Video so eingeordnet — ohne weitere Begründung in der Analyse.
+                Vom Video so eingeordnet, ohne weitere Begründung in der Analyse.
               </p>
             )}
           </div>
           <div className="k-quiz-foot">
             <div className={`k-quiz-verdict ${band.tone}`}>
-              {timedOut ? "Zeit abgelaufen — " : `${band.label} · `}
+              {timedOut ? "Zeit abgelaufen · " : `${band.label} · `}
               <span className="k-grave-pts">+<CountUp value={band.points} /> Punkte</span>
               <span className="k-quiz-chan">
                 {pick === null

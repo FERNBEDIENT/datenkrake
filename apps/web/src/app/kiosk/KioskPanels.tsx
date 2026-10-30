@@ -181,7 +181,7 @@ export function AccountDialog({
         </header>
         <p className="k-dialog-lead">
           Ein Data-Mining-Projekt, das öffentlich sichtbare YouTube-Daten der Smart-Home-Szene
-          sammelt und auswertet — Reichweite, Titel- und Thumbnail-Tests, Kommentare und die
+          sammelt und auswertet: Reichweite, Titel- und Thumbnail-Tests, Kommentare und die
           Sprache der Videos.
         </p>
         <dl className="k-dialog-dl">

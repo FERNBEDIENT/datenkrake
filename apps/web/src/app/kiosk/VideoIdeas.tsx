@@ -129,7 +129,7 @@ export function VideoIdeas({ channelId, analyzedVideos }: { channelId: string; a
         setData(json);
         setState("done");
       } else if (json.status === "not_ready") {
-        setError("Für diesen Kanal liegen noch keine KI-Analysen vor — es gibt keine Datenbasis für Ideen.");
+        setError("Für diesen Kanal liegen noch keine KI-Analysen vor, also gibt es keine Datenbasis für Ideen.");
         setState("error");
       } else {
         setError(json.status === "error" ? json.reason : "Unbekannter Fehler.");
@@ -148,9 +148,9 @@ export function VideoIdeas({ channelId, analyzedVideos }: { channelId: string; a
       <section className="k-card">
         <div className="k-card-h"><span>Ideen-Generator</span></div>
         <p className="k-card-note">
-          Aus den KI-Analysen der neuesten Videos dieses Kanals — Zusammenfassungen, meistgenannte Produkte,
-          bisherige Sponsoren, Zuschauerwünsche und offene Fragen — schlägt die KI neue Videoideen und passende
-          Sponsoren vor. Jeder Klick erzeugt einen frischen Satz.
+          Grundlage sind die KI-Analysen der neuesten Videos dieses Kanals: Zusammenfassungen, meistgenannte
+          Produkte, bisherige Sponsoren, Zuschauerwünsche und offene Fragen. Daraus schlägt die KI neue
+          Videoideen und passende Sponsoren vor. Jeder Klick erzeugt einen frischen Satz.
         </p>
         <div className="k-idea-launch">
           <button
@@ -173,7 +173,7 @@ export function VideoIdeas({ channelId, analyzedVideos }: { channelId: string; a
         </div>
         {state === "loading" && (
           <p className="k-card-note" style={{ margin: "14px 0 0" }}>
-            Die KI liest die letzten Analysen und denkt sich Formate aus — das dauert ein paar Sekunden.
+            Die KI liest die letzten Analysen und denkt sich Formate aus. Das dauert ein paar Sekunden.
           </p>
         )}
         {state === "error" && <p className="k-idea-error">{error}</p>}

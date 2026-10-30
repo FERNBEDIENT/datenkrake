@@ -88,19 +88,19 @@ export function PublishingPerChannel({ data }: { data: PublishingPerChannelData 
         ))}
       </div>
 
-      <h3>Tageszeit im 5-Minuten-Takt — pro Kanal</h3>
+      <h3>Tageszeit im 5-Minuten-Takt (pro Kanal)</h3>
       <MultiLineChart series={mk(data.fiveMinOfDay)} ticks={hourTicks} />
 
-      <h3>Minute innerhalb der Stunde — pro Kanal</h3>
+      <h3>Minute innerhalb der Stunde (pro Kanal)</h3>
       <MultiLineChart series={mk(data.minuteOfHour)} ticks={minTicks} height={140} />
 
-      <h3>Tag im Monat — pro Kanal</h3>
+      <h3>Tag im Monat (pro Kanal)</h3>
       <MultiLineChart series={mk(data.dayOfMonth)} ticks={domTicks} height={140} />
 
-      <h3>Woche im Jahr — pro Kanal</h3>
+      <h3>Woche im Jahr (pro Kanal)</h3>
       <MultiLineChart series={mk(data.weekOfYear)} ticks={weekTicks} height={140} />
 
-      <h3>Tag im Jahr — pro Kanal</h3>
+      <h3>Tag im Jahr (pro Kanal)</h3>
       <MultiLineChart series={mk(data.dayOfYear)} ticks={doyTicks} />
     </>
   );

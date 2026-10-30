@@ -164,7 +164,7 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Preis-Alarm</span></div>
         <p className="k-empty">
-          Noch nicht genug analysierte Videos mit konkreten Preis-Angaben — sobald der LLM-Backfill
+          Noch nicht genug analysierte Videos mit konkreten Preis-Angaben. Sobald der LLM-Backfill
           Produkte mit Preisen erfasst hat, gibt es hier etwas zu schätzen.
         </p>
       </section>
@@ -222,7 +222,7 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
     const max = answered * 100;
     const pct = max ? Math.round((points / max) * 100) : 0;
     const verdict =
-      pct >= 85 ? "Preis-Profi — du kennst den Markt."
+      pct >= 85 ? "Preis-Profi! Du kennst den Markt."
       : pct >= 65 ? "Starkes Gespür für Preise."
       : pct >= 45 ? "Solide geschätzt."
       : pct >= 25 ? "Die Preise sind tückisch."
@@ -267,7 +267,7 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
         </span>
       </div>
       <p className="k-card-note k-quiz-intro">
-        Schätze den Preis dieses Produkts. Schieb den Regler und tippe auf „Preis festlegen" — je
+        Schätze den Preis dieses Produkts. Schieb den Regler und tippe auf „Preis festlegen". Je
         näher am tatsächlich genannten Preis, desto mehr Punkte.
       </p>
 

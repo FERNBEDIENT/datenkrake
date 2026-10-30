@@ -108,7 +108,7 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Welche Variante hat gewonnen?</span></div>
         <p className="k-empty">
-          Noch keine A/B-Tests mit klarem Gewinner erfasst — sobald Kanäle Titel oder
+          Noch keine A/B-Tests mit klarem Gewinner erfasst. Sobald Kanäle Titel oder
           Thumbnails gegeneinander testen, gibt es hier etwas zu raten.
         </p>
       </section>
@@ -162,11 +162,11 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
   if (done) {
     const pct = answered ? Math.round((score / answered) * 100) : 0;
     const verdict =
-      pct === 100 ? "Perfekt — jede Variante erkannt."
+      pct === 100 ? "Perfekt, jede Variante erkannt."
       : pct >= 75 ? "Starkes Gespür fürs Publikum."
       : pct >= 50 ? "Mehr als die Hälfte sitzt."
       : pct >= 25 ? "Das Publikum hat dich öfter überrascht."
-      : "Knifflig — das Publikum tickt anders, als man denkt.";
+      : "Knifflig. Das Publikum tickt anders, als man denkt.";
     return (
       <section className="k-card k-quiz-card k-quiz-final">
         <div className="k-card-h"><span>Durchgespielt</span></div>
@@ -208,7 +208,7 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
           </span>
         </div>
         <p className="k-card-note k-quiz-intro">
-          Diese Videos haben Titel und Thumbnail gegeneinander getestet — entschieden hat das Publikum mit
+          Diese Videos haben Titel und Thumbnail gegeneinander getestet. Entschieden hat das Publikum mit
           Klicks und Watchtime. Tippe das Bündel an, das sich durchgesetzt hat.
         </p>
 
@@ -280,8 +280,8 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
               {pickedCorrect
                 ? "Richtig geraten."
                 : timedOut
-                  ? "Zeit abgelaufen — das Publikum hat entschieden."
-                  : "Daneben — das Publikum sah es anders."}
+                  ? "Zeit abgelaufen. Das Publikum hat entschieden."
+                  : "Daneben. Das Publikum sah es anders."}
             </div>
             <div className="k-quiz-actions">
               <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>

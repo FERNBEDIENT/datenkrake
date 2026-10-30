@@ -96,7 +96,7 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Welcher Kommentar hat die meisten Likes?</span></div>
         <p className="k-empty">
-          Noch nicht genug Videos mit gesammelten Kommentaren — sobald der Sammler genug Likes
+          Noch nicht genug Videos mit gesammelten Kommentaren. Sobald der Sammler genug Likes
           erfasst hat, gibt es hier etwas zu raten.
         </p>
       </section>
@@ -148,11 +148,11 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
   if (done) {
     const pct = answered ? Math.round((score / answered) * 100) : 0;
     const verdict =
-      pct === 100 ? "Perfekt — du liest den Raum."
-      : pct >= 75 ? "Sehr gut — du spürst, was ankommt."
+      pct === 100 ? "Perfekt, du liest den Raum."
+      : pct >= 75 ? "Sehr gut, du spürst, was ankommt."
       : pct >= 50 ? "Mehr als die Hälfte sitzt."
       : pct >= 25 ? "Die Menge tickt anders als gedacht."
-      : "Knifflig — Likes sind unberechenbar.";
+      : "Knifflig. Likes sind unberechenbar.";
     return (
       <section className="k-card k-quiz-card k-quiz-final">
         <div className="k-card-h"><span>Durchgespielt</span></div>
@@ -260,10 +260,10 @@ export function CommentQuiz({ rounds }: { rounds: CommentQuizRound[] }) {
             {pickedCorrect
               ? "Richtig erkannt."
               : timedOut
-                ? "Zeit abgelaufen — "
-                : "Daneben — "}
+                ? "Zeit abgelaufen. "
+                : "Daneben. "}
             {!pickedCorrect && winner && (
-              <>der Top-Kommentar hatte {fmtLikes.format(winner.likes)} Likes.</>
+              <>Der Top-Kommentar hatte {fmtLikes.format(winner.likes)} Likes.</>
             )}
           </div>
           <div className="k-quiz-actions">

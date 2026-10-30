@@ -287,7 +287,7 @@ function AllVideosChart({
           </g>
         ))}
         <text x={W - right} y={yOf(0.5) - 5} fontSize="9" fill="var(--accent)" textAnchor="end">
-          50&#8239;% — Halbwertszeit
+          Halbwertszeit (50&#8239;%)
         </text>
         {xTicks.map((t) => (
           <g key={t.h}>
@@ -393,8 +393,8 @@ function FloatingThumb({ videoId, x, y, zoom }: { videoId: string; x: number; y:
 
 function AllVideosLegend() {
   const items: Array<{ color: string; label: string }> = [
-    { color: STROHFEUER, label: "Strohfeuer — am schnellsten verglüht" },
-    { color: DAUERBRENNER, label: "Dauerbrenner — am längsten getragen" },
+    { color: STROHFEUER, label: "Strohfeuer: am schnellsten verglüht" },
+    { color: DAUERBRENNER, label: "Dauerbrenner: am längsten getragen" },
     { color: AVERAGE, label: "Durchschnitt aller Videos" },
   ];
   return (
@@ -496,7 +496,7 @@ function DecayChart({
           </g>
         ))}
         <text x={W - right} y={yOf(0.5) - 5} fontSize="9" fill="var(--accent)" textAnchor="end">
-          50&#8239;% — Halbwertszeit
+          Halbwertszeit (50&#8239;%)
         </text>
         {xTicks.map((t) => (
           <g key={t.h}>
@@ -621,7 +621,7 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
         <p>
           Wie schnell verglüht ein Video? Aus den 5-Minuten-Messungen der Aufrufzähler lässt sich für jedes
           von Geburt an verfolgte Video die komplette Startkurve rekonstruieren. Die Halbwertszeit ist der
-          Moment, in dem die Hälfte aller Aufrufe der ersten {data.params.refDays} Tage erreicht ist — jeder
+          Moment, in dem die Hälfte aller Aufrufe der ersten {data.params.refDays} Tage erreicht ist. Jeder
           Kanal hat dabei seine eigene, erstaunlich stabile Signatur.
         </p>
       </div>
@@ -656,7 +656,7 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
           <div className="k-card-h"><span>Strohfeuer und Dauerbrenner in den ersten zwei Wochen</span></div>
           <p className="k-card-note">
             Jede Linie ist ein einzelnes Video: Anteil seiner {data.params.refDays}-Tage-Aufrufe (y) über das
-            Alter (x), normalisiert — so liegen winzige und riesige Videos in derselben Kurve. Wo eine Linie die
+            Alter (x), normalisiert, damit winzige und riesige Videos in derselben Kurve liegen. Wo eine Linie die
             gestrichelte 50-%-Marke kreuzt, ist ihre Halbwertszeit erreicht. Gezeigt sind nur die Extreme: orange
             die steilsten <strong>Strohfeuer</strong> (kreuzen schon nach Stunden), grün die flachsten{" "}
             <strong>Dauerbrenner</strong>, die nach zwei Wochen noch klettern. Die weiße gestrichelte Linie ist
@@ -713,12 +713,12 @@ export function HalfLifePanel({ data }: { data: HalfLifeOk }) {
 
       <div className="k-grid-2">
         <section className="k-card">
-          <div className="k-card-h"><span>Strohfeuer — am schnellsten verglüht</span></div>
+          <div className="k-card-h"><span>Strohfeuer: am schnellsten verglüht</span></div>
           <p className="k-card-note">Videos, die die Hälfte ihrer Aufrufe am schnellsten eingesammelt haben.</p>
           <VideoList videos={data.fastest} />
         </section>
         <section className="k-card">
-          <div className="k-card-h"><span>Dauerbrenner — am längsten getragen</span></div>
+          <div className="k-card-h"><span>Dauerbrenner: am längsten getragen</span></div>
           <p className="k-card-note">Videos, deren Aufrufe am gleichmäßigsten über Wochen eintrudelten.</p>
           <VideoList videos={data.slowest} />
         </section>
@@ -744,7 +744,7 @@ export function HalfLifeEmpty() {
     <section className="k-card">
       <div className="k-card-h"><span>Halbwertszeit</span></div>
       <p className="k-empty">
-        Noch nicht genug Daten — es braucht Videos, die von der Veröffentlichung an mindestens zwei Wochen
+        Noch nicht genug Daten. Es braucht Videos, die von der Veröffentlichung an mindestens zwei Wochen
         lang eng getaktet gemessen wurden. Die Ansicht füllt sich, je länger der Tracker läuft.
       </p>
     </section>

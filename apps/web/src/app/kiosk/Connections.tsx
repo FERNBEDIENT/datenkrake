@@ -250,7 +250,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
 
       <p className="k-card-note">
         Sortiere die {groupSize * groupSize} Begriffe in {groupSize} Gruppen mit je {groupSize} passenden
-        Wörtern. Tippe {groupSize} an und prüfe — vier Fehlversuche, dann ist Schluss.
+        Wörtern. Tippe {groupSize} an und prüfe. Nach vier Fehlversuchen ist Schluss.
       </p>
 
       {/* Solved groups collapse to labelled rows above the remaining tiles. */}
@@ -321,9 +321,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
           <div className={`k-quiz-verdict ${board.status === "won" ? "good" : "bad"}`}>
             {board.status === "won"
               ? board.mistakes === 0
-                ? "Gelöst — ohne einen Fehler!"
-                : `Gelöst — mit ${board.mistakes} ${board.mistakes === 1 ? "Fehler" : "Fehlern"}.`
-              : "Vorbei — so hätten die vier Gruppen ausgesehen."}
+                ? "Ohne einen Fehler gelöst!"
+                : `Gelöst mit ${board.mistakes} ${board.mistakes === 1 ? "Fehler" : "Fehlern"}.`
+              : "Vorbei. So hätten die vier Gruppen ausgesehen."}
           </div>
           <div className="k-quiz-actions">
             {showResults ? (

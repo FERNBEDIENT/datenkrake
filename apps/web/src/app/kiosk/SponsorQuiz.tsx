@@ -94,7 +94,7 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Wer sponsert das Video?</span></div>
         <p className="k-empty">
-          Noch nicht genug analysierte Videos mit Sponsor-Daten — der LLM-Backfill füllt den Vorrat nach und nach auf.
+          Noch nicht genug analysierte Videos mit Sponsor-Daten. Der LLM-Backfill füllt den Vorrat nach und nach auf.
         </p>
       </section>
     );
@@ -145,11 +145,11 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
   if (done) {
     const pct = answered ? Math.round((score / answered) * 100) : 0;
     const verdict =
-      pct === 100 ? "Perfekt — jeden Sponsor erkannt."
-      : pct >= 75 ? "Sehr gut — du siehst die Anzeigen genau."
+      pct === 100 ? "Perfekt, jeden Sponsor erkannt."
+      : pct >= 75 ? "Sehr gut, du siehst die Anzeigen genau."
       : pct >= 50 ? "Mehr als die Hälfte sitzt."
       : pct >= 25 ? "Die Sponsoren verstecken sich gut."
-      : "Knifflig — der Fokus lag woanders.";
+      : "Knifflig, der Fokus lag woanders.";
     return (
       <section className="k-card k-quiz-card k-quiz-final">
         <div className="k-card-h"><span>Durchgespielt</span></div>
@@ -244,8 +244,8 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
               {pickedCorrect
                 ? "Richtig erkannt."
                 : timedOut
-                  ? "Zeit abgelaufen — das war " + winner?.name + "."
-                  : "Daneben — der Sponsor war " + winner?.name + "."}
+                  ? "Zeit abgelaufen. Das war " + winner?.name + "."
+                  : "Daneben. Der Sponsor war " + winner?.name + "."}
               {round.videoTitle && <span className="k-quiz-chan"> · {round.videoTitle}</span>}
             </div>
             <div className="k-quiz-actions">

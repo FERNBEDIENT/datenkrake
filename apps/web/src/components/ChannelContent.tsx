@@ -72,7 +72,7 @@ export function ChannelContent({
       <section className="k-card">
         <div className="k-card-h"><span>Inhalt</span></div>
         <p className="k-empty">
-          Noch keine „Most replayed“-Graphen oder Musik-Daten für diesen Kanal erfasst — werden bei den nächsten
+          Noch keine „Most replayed“-Graphen oder Musik-Daten für diesen Kanal erfasst. Sie werden bei den nächsten
           Abfragen der beliebtesten Videos ergänzt.
         </p>
       </section>
@@ -140,7 +140,7 @@ export function ChannelContent({
             <section className="k-card">
               <div className="k-card-h"><span>Wo der meistwiederholte Moment liegt</span></div>
               <p className="k-card-note">
-                Position des Höhepunkts jedes Videos auf der Zeitachse — verteilt über {heatmap.videos} Videos.
+                Position des Höhepunkts jedes Videos auf der Zeitachse, verteilt über {heatmap.videos} Videos.
               </p>
               <BarsV data={heatmap.peakDistribution} height={150} fmt={(n) => `${n}`} />
             </section>
@@ -148,7 +148,7 @@ export function ChannelContent({
             <section className="k-card">
               <div className="k-card-h"><span>Stärkste Einstiege</span></div>
               <p className="k-card-note">
-                Videos, deren Anfang im Verhältnis am häufigsten erneut angesehen wird — der „Hook“ sitzt.
+                Videos, deren Anfang im Verhältnis am häufigsten erneut angesehen wird. Hier sitzt der „Hook“.
               </p>
               <div className="k-titlelist">
                 {heatmap.topByHook.map((v) => (

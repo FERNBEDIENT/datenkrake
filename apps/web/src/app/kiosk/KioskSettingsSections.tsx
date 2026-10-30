@@ -670,7 +670,7 @@ function SysBackups() {
         rows={[
           ["Zeitplan", "Täglich, 04:45 Uhr"],
           ["Aufbewahrung", "3 Sicherungen"],
-          ["Speicherorte", "— keine konfiguriert"],
+          ["Speicherorte", "keine konfiguriert"],
           ["Letzte Sicherung", "noch nie"],
         ]}
       />
@@ -987,9 +987,9 @@ function VoiceSection() {
     ["Pipeline", "Assist (Standard)"],
     ["Sprache", "Deutsch (de-DE)"],
     ["Konversation", "Home Assistant"],
-    ["Spracherkennung", "— nicht konfiguriert"],
-    ["Sprachausgabe", "— nicht konfiguriert"],
-    ["Aufwachwort", "— nicht konfiguriert"],
+    ["Spracherkennung", "nicht konfiguriert"],
+    ["Sprachausgabe", "nicht konfiguriert"],
+    ["Aufwachwort", "nicht konfiguriert"],
   ];
   return (
     <section className="k-set-card k-kv-card">

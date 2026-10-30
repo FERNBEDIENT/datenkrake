@@ -196,10 +196,10 @@ export default async function KioskRezeptPage() {
   const durInstr = !durPair
     ? ""
     : durPair.rho > 0.05
-      ? `Plan eher längere Videos — ausführliche Tests und Tutorials.`
+      ? `Plan eher längere Videos wie ausführliche Tests und Tutorials.`
       : durPair.rho < -0.05
-        ? `Halte dich kurz — knappe Videos laufen hier tendenziell besser.`
-        : `Wähle die Länge nach Inhalt — sie entscheidet hier kaum über die Reichweite.`;
+        ? `Halte dich kurz. Knappe Videos laufen hier tendenziell besser.`
+        : `Wähle die Länge nach dem Inhalt. Sie entscheidet hier kaum über die Reichweite.`;
   if (durPair && medMin != null)
     add(durInstr, `ρ ${rho(durPair.rho)} · Median ${medMin}\u00a0Min.`, durPair.n);
 
@@ -231,8 +231,8 @@ export default async function KioskRezeptPage() {
   const fasterIsBetter = speedGain != null && speedGain > 0;
   const wpmInstr = trans?.overall
     ? fasterIsBetter
-      ? `Sprich zügig — rund ${fmtNum(trans.overall.medianWpm)} Wörter pro Minute.`
-      : `Lass dir Zeit beim Reden — Tempo bringt hier keinen Reichweiten-Vorteil.`
+      ? `Sprich zügig, rund ${fmtNum(trans.overall.medianWpm)} Wörter pro Minute.`
+      : `Lass dir Zeit beim Reden. Tempo bringt hier keinen Reichweiten-Vorteil.`
     : "";
   if (speed && speedN && trans?.overall)
     add(wpmInstr, speedGain != null ? signedPct(speedGain) : "–", speedN);
@@ -263,7 +263,7 @@ export default async function KioskRezeptPage() {
   if (weekdayPct != null && stats)
     add("Veröffentliche werktags.", fmtPct(weekdayPct), stats.publishingDetail.n);
   if (gapDays != null && stats)
-    add(`Bleib im Takt — etwa alle ${fmtRate(gapDays)} Tage ein Video.`, `${fmtRate(gapDays)}\u00a0Tage`, stats.publishingDetail.n);
+    add(`Bleib im Takt: etwa alle ${fmtRate(gapDays)} Tage ein Video.`,`${fmtRate(gapDays)}\u00a0Tage`, stats.publishingDetail.n);
 
   // Upload-Zeit → Erfolg: statt roher Zuschauer-Aktivität das Aufruf-Perzentil im
   // eigenen Kanal und Upload-Jahr (50 = Kanal-Median), gebuckelt nach Wochentag ×
@@ -302,7 +302,7 @@ export default async function KioskRezeptPage() {
   const day1 = half?.overall.medianDay1Share ?? null;
   const week1 = half?.overall.medianWeek1Share ?? null;
   if (day1 != null && half)
-    add(`Hol die ersten Aufrufe schnell — der erste Tag trägt am meisten.`, pct(day1), half.n);
+    add(`Hol die ersten Aufrufe schnell. Der erste Tag trägt am meisten.`,pct(day1), half.n);
 
   // =================== 9. Monetarisierung ===================
   const lift = sponsors?.viewLift ?? null;
@@ -314,7 +314,7 @@ export default async function KioskRezeptPage() {
   const topPlacement = (sponsors?.placements ?? []).filter((p) => p.placement !== "unknown")[0] ?? null;
   const placementN = (sponsors?.placements ?? []).reduce((a, p) => a + p.count, 0);
   if (lift && liftN && liftGain != null && liftGain > -0.1)
-    add("Sponsoring kostet kaum Reichweite — nimm Deals an.", signedPct(liftGain), liftN);
+    add("Sponsoring kostet kaum Reichweite, also nimm Deals an.",signedPct(liftGain), liftN);
 
   // =================== 10. Community ===================
   const positivePct = comments?.corpusSentiment.positivePct ?? null;
@@ -342,7 +342,7 @@ export default async function KioskRezeptPage() {
       ? ceLift(ce.replied.active.medianCommentsPer1k, ce.replied.passive.medianCommentsPer1k)
       : null;
   if (heartLift != null && heartLift > 0 && heartN != null)
-    add("Herz gute Kommentare — geherzte Videos haben lebhaftere Kommentarspalten.", signedPct(heartLift), heartN);
+    add("Herz gute Kommentare. Geherzte Videos haben lebhaftere Kommentarspalten.",signedPct(heartLift), heartN);
 
   // =================== exact optimal length band ===================
   // Bucket every (duration, views) point and find which length class actually
@@ -399,7 +399,7 @@ export default async function KioskRezeptPage() {
   const tutorials: Idea[] = [];
   if (topRiser && optimalBand)
     tutorials.push({
-      title: `„${topRiser.display} einrichten — Schritt für Schritt in ${optimalBand.short}“`,
+      title: `„${topRiser.display} einrichten: Schritt für Schritt in ${optimalBand.short}“`,
       stat: optimalBand.label,
       statSub: "Ziel-Länge",
       tone: "accent",
@@ -407,21 +407,21 @@ export default async function KioskRezeptPage() {
     });
   if (prod0)
     tutorials.push({
-      title: `„${prod0.name} ins Smart Home einbinden — komplette Anleitung samt Stolperfallen“`,
+      title: `„${prod0.name} ins Smart Home einbinden: komplette Anleitung samt Stolperfallen“`,
       stat: fmtNum(prod0.videos),
       statSub: "Szene-Videos",
       evidence: `${prod0.name} ist eines der meistbesprochenen Produkte der Szene (${fmtNum(prod0.videos)} Videos)${prod0.brand ? `, Marke ${prod0.brand}` : ""}. Eine saubere Einrichtungs-Anleitung bedient die wiederkehrenden How-to-Fragen${howtoN > 0 ? ` (${fmtNum(howtoN)} in den Kommentaren)` : ""}.`,
     });
   if (riser2 && cat0)
     tutorials.push({
-      title: `„${cat0.category} mit ${riser2.display} automatisieren — die 10-Minuten-Einrichtung“`,
+      title: `„${cat0.category} mit ${riser2.display} automatisieren: die 10-Minuten-Einrichtung“`,
       stat: signedPct(riser2.growth),
       statSub: "Trend",
       tone: "good",
       evidence: `${riserTxt(riser2)}, kombiniert mit der meistbehandelten Kategorie ${cat0.category} (${fmtNum(cat0.mentions)} Nennungen). Konkrete Automatisierung statt Theorie.`,
     });
   if (tutorials.length)
-    groups.push({ format: "Tutorials", blurb: "Anleitungen lösen die häufigsten Community-Fragen — und treffen die reichweitenstärkste Längenklasse.", ideas: tutorials });
+    groups.push({ format: "Tutorials", blurb: "Anleitungen lösen die häufigsten Community-Fragen und treffen die reichweitenstärkste Längenklasse.", ideas: tutorials });
 
   // ----- Shorts (<60 s, ein Gerät / ein Trick) -----
   const shorts: Idea[] = [];
@@ -437,21 +437,21 @@ export default async function KioskRezeptPage() {
     });
   if (cat0)
     shorts.push({
-      title: `„Der ${cat0.category}-Fehler, den fast jeder macht — in 45 Sekunden“`,
+      title: `„In 45 Sekunden: der ${cat0.category}-Fehler, den fast jeder macht“`,
       stat: shortStat,
       statSub: shortSub,
-      evidence: `${cat0.category} ist eine der meistbehandelten Kategorien (${fmtNum(cat0.mentions)} Nennungen). Ein einzelner, teilbarer Fehler-Clip — niedrige Produktion, hohe Reichweite pro Aufwand.`,
+      evidence: `${cat0.category} ist eine der meistbehandelten Kategorien (${fmtNum(cat0.mentions)} Nennungen). Ein einzelner, teilbarer Fehler-Clip: schnell produziert, hohe Reichweite pro Aufwand.`,
     });
   if (topRiser)
     shorts.push({
-      title: `„${topRiser.display} in 60 Sekunden erklärt — bevor der Kaffee durch ist“`,
+      title: `„${topRiser.display} in 60 Sekunden erklärt, bevor der Kaffee durch ist“`,
       stat: signedPct(topRiser.growth),
       statSub: "Trend",
       tone: "good",
       evidence: `${riserTxt(topRiser)}. Ein knapper Erklär-Short surft auf der steigenden Suchwelle, ohne ein ganzes Langvideo zu binden.`,
     });
   if (shorts.length)
-    groups.push({ format: "Shorts", blurb: "Ein Gerät, ein Trick, unter einer Minute — maximale Reichweite pro Aufwand.", ideas: shorts });
+    groups.push({ format: "Shorts", blurb: "Ein Gerät, ein Trick, unter einer Minute: die meiste Reichweite pro Aufwand.", ideas: shorts });
 
   // ----- Kurze Videos (1–5 min, schnelle Kaufentscheidung) -----
   const kurz: Idea[] = [];
@@ -471,11 +471,11 @@ export default async function KioskRezeptPage() {
     });
   if (riser2)
     kurz.push({
-      title: `„${riser2.display} — lohnt sich der Hype? In 4 Minuten“`,
+      title: `„${riser2.display}: Lohnt sich der Hype? In 4 Minuten“`,
       stat: signedPct(riser2.growth),
       statSub: "Trend",
       tone: "good",
-      evidence: `${riserTxt(riser2)}. Schnelle, ehrliche Einordnung eines steigenden Themas — bevor es jeder macht.`,
+      evidence: `${riserTxt(riser2)}. Schnelle, ehrliche Einordnung eines steigenden Themas, bevor es jeder macht.`,
     });
   if (kurz.length)
     groups.push({ format: "Kurze Videos", blurb: "Schnelle, kompakte Antworten auf konkrete Kaufentscheidungen.", ideas: kurz });
@@ -484,7 +484,7 @@ export default async function KioskRezeptPage() {
   const lang: Idea[] = [];
   if (prod0)
     lang.push({
-      title: `„${prod0.name} im Langzeit-Test — nach 6 Monaten ehrlich“`,
+      title: `„${prod0.name} im Langzeit-Test: ehrlich nach 6 Monaten“`,
       stat: faceGain != null && faceGain > 0 ? signedPct(faceGain) : fmtNum(prod0.videos),
       statSub: faceGain != null && faceGain > 0 ? "mit Gesicht" : "Szene-Videos",
       tone: faceGain != null && faceGain > 0 ? "good" : undefined,
@@ -499,35 +499,35 @@ export default async function KioskRezeptPage() {
     });
   if (cat0)
     lang.push({
-      title: `„Mein komplettes ${cat0.category}-Setup 2026 — jedes Gerät, jeder Euro“`,
+      title: `„Mein komplettes ${cat0.category}-Setup 2026: jedes Gerät, jeder Euro“`,
       stat: optimalBand ? optimalBand.label : fmtNum(cat0.mentions),
       statSub: optimalBand ? "Ziel-Länge" : "Nennungen",
       tone: "accent",
       evidence: `${cat0.category} ist eine der meistbehandelten Kategorien (${fmtNum(cat0.mentions)} Nennungen). Ein vollständiges, nachbaubares Setup-Video mit Kostenaufstellung.${lenTxt}`,
     });
   if (lang.length)
-    groups.push({ format: "Lange Videos", blurb: "Ausführliche Tests und Setups — sie bauen das Vertrauen auf, das kurze Clips nicht können.", ideas: lang });
+    groups.push({ format: "Lange Videos", blurb: "Ausführliche Tests und Setups schaffen Vertrauen, das kurze Clips nicht aufbauen können.", ideas: lang });
 
   // ----- Unterhaltung (Experiment / Challenge, wird geteilt) -----
   const fun: Idea[] = [];
   if (topRiser)
     fun.push({
-      title: `„30 Tage nur ${topRiser.display} — mein ehrliches Fazit“`,
+      title: `„30 Tage nur ${topRiser.display}: mein ehrliches Fazit“`,
       stat: signedPct(topRiser.growth),
       statSub: "Trend-Thema",
       tone: "good",
-      evidence: `${riserTxt(topRiser)}. Selbstversuch-Format mit klarer Geschichte über den Zeitraum — gut zum Mitfiebern und Teilen.${faceTxt}`,
+      evidence: `${riserTxt(topRiser)}. Selbstversuch-Format mit klarer Geschichte über den Zeitraum, gut zum Mitfiebern und Teilen.${faceTxt}`,
     });
   if (prod0 && cat0)
     fun.push({
-      title: `„Ich ersetze meine ${cat0.category} komplett durch ${prod0.name} — was passiert?“`,
+      title: `„Ich ersetze meine ${cat0.category} komplett durch ${prod0.name}. Was passiert?“`,
       stat: "Experiment",
       statSub: "Format",
       evidence: `Ein riskanter Umbau rund um das meistbesprochene Produkt (${fmtNum(prod0.videos)} Videos) und die Top-Kategorie ${cat0.category}. Konflikt und offener Ausgang halten die Zuschauer bis zum Schluss.`,
     });
   if (cat1)
     fun.push({
-      title: `„Das billigste ${cat1.category}-Setup, das wirklich funktioniert — der Härtetest“`,
+      title: `„Der Härtetest: das billigste ${cat1.category}-Setup, das wirklich funktioniert“`,
       stat: fmtNum(cat1.mentions),
       statSub: "Nennungen",
       evidence: `${cat1.category} (${fmtNum(cat1.mentions)} Nennungen) als Budget-Challenge inszeniert: klare Vorgabe, sichtbares Risiko, überprüfbares Ergebnis.`,
@@ -537,10 +537,10 @@ export default async function KioskRezeptPage() {
       title: `„Ihr habt es euch gewünscht: ${riser3.display} bis zum Limit“`,
       stat: fmtNum(contentReqN),
       statSub: "Content-Wünsche",
-      evidence: `${riserTxt(riser3)}. Content-Wünsche sind mit ${fmtNum(contentReqN)} Nennungen ein klares Community-Signal — ein Wunschthema als Challenge zurückgespielt.`,
+      evidence: `${riserTxt(riser3)}. Content-Wünsche sind mit ${fmtNum(contentReqN)} Nennungen ein klares Community-Signal. Das Video spielt ein Wunschthema als Challenge zurück.`,
     });
   if (fun.length)
-    groups.push({ format: "Unterhaltung", blurb: "Geschichten und Selbstversuche — die Formate, die geteilt und zu Ende geschaut werden.", ideas: fun });
+    groups.push({ format: "Unterhaltung", blurb: "Geschichten und Selbstversuche: Formate, die geteilt und zu Ende geschaut werden.", ideas: fun });
 
   const ideaCount = groups.reduce((a, g) => a + g.ideas.length, 0);
 
@@ -566,7 +566,7 @@ export default async function KioskRezeptPage() {
   if (gapDays != null) spec.push({ label: "Takt", value: `alle ${fmtRate(gapDays)} Tage`, sub: "typischer Upload-Abstand" });
 
   const NOTE =
-    "Korrelation über 14 Kanäle, keine Garantie: die Zahl zeigt, was mit mehr Aufrufen einhergeht — nicht, dass das eine das andere verursacht.";
+    "Korrelation über 14 Kanäle, keine Garantie: die Zahl zeigt, was mit mehr Aufrufen einhergeht, aber nicht, dass das eine das andere verursacht.";
 
   return (
     <div className="k-page">
@@ -574,7 +574,7 @@ export default async function KioskRezeptPage() {
         <h1>Das Rezept</h1>
         <p>
           Der ganze Datensatz als ein Rezept: Schritt für Schritt, wie ein deutscher Smart-Home-Kanal
-          von 0 auf ~25.000 Abonnenten wächst. Jede Empfehlung trägt ihren Beweis direkt daneben —
+          von 0 auf ~25.000 Abonnenten wächst. Jede Empfehlung trägt ihren Beweis direkt daneben:
           die Korrelation (Spearman ρ) oder den Median-Vergleich, die Richtung und die Stichprobengröße n.
           Ohne Zahl aus unseren eigenen 14 Kanälen steht hier nichts; bei n &lt; 30 heißt es ehrlich
           „zu wenig Daten“ statt geraten.
@@ -584,7 +584,7 @@ export default async function KioskRezeptPage() {
       {/* ===== 1. Das Versprechen / Realität ===== */}
       {stats && (
         <section className="k-card">
-          <div className="k-card-h"><span>1 · Das Versprechen — und die Realität</span></div>
+          <div className="k-card-h"><span>1 · Das Versprechen und die Realität</span></div>
           <p className="k-card-note">
             Erst die ehrliche Erwartung: Reichweite ist extrem ungleich verteilt. Plane mit einzelnen
             Hits, die den Kanal tragen, nicht mit gleichmäßigem Wachstum.
@@ -616,7 +616,7 @@ export default async function KioskRezeptPage() {
                   value={best.subsPctPer30d != null ? signedPct(best.subsPctPer30d) : "–"}
                   label="schnellstes Abo-Wachstum in 30 Tagen"
                   tone="good"
-                  context={`${best.title ?? best.id} — von den ${grown.length} Kanälen mit messbarem Zuwachs im Zeitraum.`}
+                  context={`${best.title ?? best.id} (von den ${grown.length} Kanälen mit messbarem Zuwachs im Zeitraum).`}
                 />
               ) : null;
             })()}
@@ -641,7 +641,7 @@ export default async function KioskRezeptPage() {
                   Aufrufe und Videolänge: Spearman ρ = {rho(durPair.rho)}
                   {medMin != null ? `. Median-Länge ${medMin} Minuten` : ""}
                   {stats && stats.durations.bimodalityCoefficient > 0.555
-                    ? " — die Längen sind zweigipflig (kurze Clips und lange Erklärvideos)."
+                    ? ". Die Längen sind zweigipflig (kurze Clips und lange Erklärvideos)."
                     : "."}
                 </>
               }
@@ -651,7 +651,7 @@ export default async function KioskRezeptPage() {
               instruction={
                 shortMed > longMed
                   ? "Kurzformate (Shorts) ziehen im Median mehr Aufrufe."
-                  : "Setz auf Langformat — es zieht im Median mehr Aufrufe als Shorts."
+                  : "Setz auf Langformat. Es zieht im Median mehr Aufrufe als Shorts."
               }
               stat={shortMed > longMed ? fmtShort(shortMed) : fmtShort(longMed)}
               statSub="Median-Aufrufe"
@@ -672,7 +672,7 @@ export default async function KioskRezeptPage() {
                 evidence={
                   <>
                     Von allen Längenklassen holt {optimalBand.label} die höchsten Median-Aufrufe
-                    ({fmtShort(optimalBand.median)}) — exakt ausgezählt, nicht nur die Korrelationsrichtung.
+                    ({fmtShort(optimalBand.median)}), exakt ausgezählt statt nur aus der Korrelationsrichtung abgeleitet.
                   </>
                 }
               />
@@ -729,12 +729,12 @@ export default async function KioskRezeptPage() {
       {rising.length > 0 && (
         <section className="k-card">
           <div className="k-card-h">
-            <span>Im Trend — was gerade steigt</span>
+            <span>Im Trend: was gerade steigt</span>
             <span className="k-card-note" style={{ margin: 0 }}>letzte {windowMonths} Monate vs. die {windowMonths} davor</span>
           </div>
           <p className="k-card-note">
             Anteil der Videos, die den Begriff erwähnen (gesprochen, im Titel, in der Beschreibung oder den
-            Kommentaren), im jüngsten Fenster gegenüber dem vorigen. Reine Auszählung — der richtige Moment,
+            Kommentaren), im jüngsten Fenster gegenüber dem vorigen. Reine Auszählung. Jetzt ist der richtige Moment,
             ein Video auf eine steigende Welle zu setzen.
           </p>
           <div className="k-recipe">
@@ -755,7 +755,7 @@ export default async function KioskRezeptPage() {
             ))}
           </div>
           <p className="k-card-note" style={{ margin: "14px 0 0" }}>
-            Aus einem festen Korb von Szene-Begriffen ({ALL_TREND_TERMS.join(", ")}). Kleine Monats-Stichproben —
+            Aus einem festen Korb von Szene-Begriffen ({ALL_TREND_TERMS.join(", ")}). Kleine Monats-Stichproben:
             die Richtung lesen, nicht die Nachkommastelle.
           </p>
         </section>
@@ -818,14 +818,14 @@ export default async function KioskRezeptPage() {
             {ab && (
               <RecipeStep
                 n={ab.summary.totalTests}
-                instruction="Teste Titel und Thumbnail — und überlass die Entscheidung den Zuschauern."
+                instruction="Teste Titel und Thumbnail und überlass die Entscheidung den Zuschauern."
                 stat={`${fmtNum(ab.summary.decided)}/${fmtNum(ab.summary.totalTests)}`}
                 statSub="entschieden"
                 tone="good"
                 evidence={
                   <>
                     {fmtNum(ab.summary.decided)} von {fmtNum(ab.summary.totalTests)} beobachteten A/B-Tests
-                    endeten mit einer klaren Variante — gewählt von den Zuschauern per Klick
+                    endeten mit einer klaren Variante, gewählt von den Zuschauern per Klick
                     {ab.summary.medianDurationHours != null
                       ? `, im Median nach ${Math.round(ab.summary.medianDurationHours)}\u00a0Std.`
                       : "."}
@@ -880,7 +880,7 @@ export default async function KioskRezeptPage() {
             {fillCorr && (
               <RecipeStep
                 n={fillCorr.n}
-                instruction={`Halte Füllwörter niedrig — unter etwa ${fmtRate(trans.overall.medianFillerPer100)} je 100 Wörter.`}
+                instruction={`Halte Füllwörter niedrig, unter etwa${fmtRate(trans.overall.medianFillerPer100)} je 100 Wörter.`}
                 stat={`ρ ${rho(fillCorr.spearman)}`}
                 tone={fillCorr.spearman <= 0 ? "good" : "bad"}
                 evidence={
@@ -935,8 +935,8 @@ export default async function KioskRezeptPage() {
                 n={usuc.n}
                 instruction={
                   usTimingMatters
-                    ? `Lade ${DOW[bestUsDow.key - 1]} ${BLOCKS[bestUsBlock.key]} hoch — da schneiden Videos im eigenen Kanal am besten ab.`
-                    : "Häng dich nicht an der Uhrzeit auf — Inhalt schlägt Timing."
+                    ? `Lade ${DOW[bestUsDow.key - 1]} ${BLOCKS[bestUsBlock.key]} hoch. Dann schneiden Videos im eigenen Kanal am besten ab.`
+                    : "Häng dich nicht an der Uhrzeit auf. Der Inhalt zählt mehr als das Timing."
                 }
                 stat={`Ø ${Math.round(bestUsDow.score)}.`}
                 statSub="Kanal-Perzentil"
@@ -948,7 +948,7 @@ export default async function KioskRezeptPage() {
                     beste Tageszeit: {BLOCKS[bestUsBlock.key]} {BLOCK_HOURS[bestUsBlock.key]}&nbsp;Uhr
                     (Ø {Math.round(bestUsBlock.score)}.)
                     {usSpread != null
-                      ? ` — Spanne zwischen bestem und schwächstem Tag: ${Math.round(usSpread)} Punkte.`
+                      ? ` · Spanne zwischen bestem und schwächstem Tag: ${Math.round(usSpread)} Punkte.`
                       : "."}
                   </>
                 }
@@ -971,7 +971,7 @@ export default async function KioskRezeptPage() {
             {gapDays != null && stats && (
               <RecipeStep
                 n={stats.publishingDetail.n}
-                instruction={`Bleib im Takt — etwa alle ${fmtRate(gapDays)} Tage ein Video.`}
+                instruction={`Bleib im Takt: etwa alle${fmtRate(gapDays)} Tage ein Video.`}
                 stat={`${fmtRate(gapDays)}\u00a0Tage`}
                 statSub="Median-Abstand"
                 evidence={<>Typischer Abstand zwischen zwei Uploads eines Kanals: {fmtRate(gapDays)} Tage (Median).</>}
@@ -999,7 +999,7 @@ export default async function KioskRezeptPage() {
           <div className="k-recipe">
             <RecipeStep
               n={half.n}
-              instruction="Mobilisiere früh — der erste Tag entscheidet über den Großteil der Woche."
+              instruction="Mobilisiere früh. Der erste Tag entscheidet über den Großteil der Woche."
               stat={day1 != null ? pct(day1) : undefined}
               statSub="schon an Tag 1"
               tone="accent"
@@ -1034,8 +1034,8 @@ export default async function KioskRezeptPage() {
                 n={liftN}
                 instruction={
                   liftGain != null && liftGain > -0.1
-                    ? "Sponsoring kostet kaum Reichweite — trau dich, Deals anzunehmen."
-                    : "Setz Sponsoring dosiert ein — gesponserte Videos liegen hier niedriger."
+                    ? "Sponsoring kostet kaum Reichweite. Trau dich, Deals anzunehmen."
+                    : "Setz Sponsoring dosiert ein. Gesponserte Videos liegen hier niedriger."
                 }
                 stat={liftGain != null ? signedPct(liftGain) : undefined}
                 statSub="gesponsert vs. nicht"
@@ -1077,7 +1077,7 @@ export default async function KioskRezeptPage() {
             {positivePct != null && sentN != null && (
               <RecipeStep
                 n={sentN}
-                instruction="Pfleg eine positive Community — sie ist hier die Norm."
+                instruction="Pfleg eine positive Community. Hier ist sie die Norm."
                 stat={fmtPct(positivePct)}
                 statSub="positiv"
                 tone="good"
@@ -1109,7 +1109,7 @@ export default async function KioskRezeptPage() {
                 n={heartN}
                 instruction={
                   heartLift > 0
-                    ? "Herz gute Kommentare — geherzte Videos haben die lebhafteren Kommentarspalten."
+                    ? "Herz gute Kommentare. Geherzte Videos haben die lebhafteren Kommentarspalten."
                     : "Herzen allein macht die Kommentarspalte nicht voller."
                 }
                 stat={signedPct(heartLift)}
@@ -1159,7 +1159,7 @@ export default async function KioskRezeptPage() {
             <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(ideaCount)} Vorschläge · {fmtNum(groups.length)} Formate</span>
           </div>
           <p className="k-card-note">
-            Konkrete, machbare Vorschläge für jedes Format — Tutorials, Shorts, kurze und lange Videos,
+            Konkrete, machbare Vorschläge für jedes Format: Tutorials, Shorts, kurze und lange Videos,
             Unterhaltung. Keine Statistik, sondern die bewährten Format-Hebel auf die gerade steigenden
             Themen, die meistbesprochenen Produkte und das gelegt, was die Community in den Kommentaren
             wirklich nachfragt. Jede Idee nennt die Zahlen, die sie motivieren.
@@ -1205,7 +1205,7 @@ export default async function KioskRezeptPage() {
         <section className="k-card">
           <div className="k-card-h"><span>Die Checkliste</span></div>
           <p className="k-card-note">
-            Das ganze Rezept auf einen Blick — jede Zeile eine belegte Anweisung mit ihrer Kennzahl.
+            Das ganze Rezept auf einen Blick: jede Zeile eine belegte Anweisung mit ihrer Kennzahl.
             Nur Schritte mit n ≥ 30 stehen hier.
           </p>
           <div className="k-recipe-checklist">
@@ -1220,7 +1220,7 @@ export default async function KioskRezeptPage() {
         <section className="k-card">
           <div className="k-card-h"><span>Das Rezept</span></div>
           <p className="k-empty">
-            Die Auswertungen sind gerade nicht verfügbar — in ein paar Minuten neu laden.
+            Die Auswertungen sind gerade nicht verfügbar. Bitte in ein paar Minuten neu laden.
           </p>
         </section>
       )}

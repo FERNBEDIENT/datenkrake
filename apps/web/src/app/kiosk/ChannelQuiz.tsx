@@ -148,7 +148,7 @@ export function ChannelQuiz({
         <p className="k-empty">
           {difficult
             ? "Im schweren Modus sind noch nicht genug Thumbnails ohne oder mit mehreren Gesichtern analysiert."
-            : "Noch nicht genug Videos mit Thumbnails erfasst — sobald der Sammler Bilder eingesammelt hat, gibt es hier etwas zu raten."}
+            : "Noch nicht genug Videos mit Thumbnails erfasst. Sobald der Sammler Bilder eingesammelt hat, gibt es hier etwas zu raten."}
         </p>
       </section>
     );
@@ -199,11 +199,11 @@ export function ChannelQuiz({
   if (done) {
     const pct = answered ? Math.round((score / answered) * 100) : 0;
     const verdict =
-      pct === 100 ? "Perfekt — jeden Kanal am Stil erkannt."
-      : pct >= 75 ? "Sehr gut — du kennst die Handschriften."
+      pct === 100 ? "Perfekt, jeden Kanal am Stil erkannt."
+      : pct >= 75 ? "Sehr gut, du kennst die Handschriften."
       : pct >= 50 ? "Mehr als die Hälfte sitzt."
       : pct >= 25 ? "Die Kanäle ähneln sich mehr, als man denkt."
-      : "Knifflig — die Stile gehen ineinander über.";
+      : "Knifflig, die Stile gehen ineinander über.";
     return (
       <section className="k-card k-quiz-card k-quiz-final">
         <div className="k-card-h"><span>Durchgespielt</span></div>
@@ -300,8 +300,8 @@ export function ChannelQuiz({
               {pickedCorrect
                 ? "Richtig erkannt."
                 : timedOut
-                  ? "Zeit abgelaufen — das war " + winner?.title + "."
-                  : "Daneben — der Kanal war " + winner?.title + "."}
+                  ? "Zeit abgelaufen. Das war " + winner?.title + "."
+                  : "Daneben. Der Kanal war " + winner?.title + "."}
               {round.videoTitle && <span className="k-quiz-chan"> · {round.videoTitle}</span>}
             </div>
             <div className="k-quiz-actions">

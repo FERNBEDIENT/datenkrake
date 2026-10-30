@@ -284,7 +284,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
       <section className="k-card">
         <div className="k-card-h"><span>Video-Börse</span></div>
         <p className="k-empty">
-          Noch nicht genug Videos mit lückenloser Startkurve erfasst — sobald der Sammler ein paar
+          Noch nicht genug Videos mit lückenloser Startkurve erfasst. Sobald der Sammler ein paar
           Uploads von Geburt an über zwei Wochen verfolgt hat, eröffnet die Börse.
         </p>
       </section>
@@ -358,12 +358,12 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     const ret = (bankroll - opening) / opening;
     const retPct = Math.round(ret * 100);
     const verdict =
-      ret >= 1 ? "Tycoon — du hast das Depot mehr als verdoppelt."
+      ret >= 1 ? "Tycoon! Du hast das Depot mehr als verdoppelt."
       : ret >= 0.4 ? "Starkes Händchen für Dauerbrenner."
-      : ret >= 0.1 ? "Im Plus — solides Gespür."
-      : ret > -0.1 ? "Plus/minus null — der Markt bleibt tückisch."
-      : ret > -0.4 ? "Im Minus — die Strohfeuer haben dich erwischt."
-      : "Depot geschrumpft — Virals sind eben unberechenbar.";
+      : ret >= 0.1 ? "Im Plus, solides Gespür."
+      : ret > -0.1 ? "Plus/minus null. Der Markt bleibt tückisch."
+      : ret > -0.4 ? "Im Minus. Die Strohfeuer haben dich erwischt."
+      : "Depot geschrumpft. Virals sind eben unberechenbar.";
     return (
       <section className="k-card k-quiz-card k-quiz-final">
         <div className="k-card-h"><span>Handelsschluss</span></div>
@@ -603,7 +603,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
                 disabled={!balanceLoaded}
               >
                 <span className="k-stock-btn-main">▼ Verkaufen</span>
-                <span className="k-stock-btn-sub">Strohfeuer — die Luft ist raus</span>
+                <span className="k-stock-btn-sub">Strohfeuer, die Luft ist raus</span>
               </button>
               <button
                 type="button"
@@ -612,7 +612,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
                 disabled={!balanceLoaded}
               >
                 <span className="k-stock-btn-main">▲ Kaufen</span>
-                <span className="k-stock-btn-sub">Dauerbrenner — läuft weiter</span>
+                <span className="k-stock-btn-sub">Dauerbrenner, läuft weiter</span>
               </button>
             </div>
           </>
@@ -625,11 +625,11 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
               ) : (
                 <>
                   {timedOut ? (
-                    <>Order verpasst — kein Trade. </>
+                    <>Order verpasst, kein Trade. </>
                   ) : won ? (
                     <>{pick === "buy" ? "Dauerbrenner!" : "Strohfeuer abgestoßen!"} Guter Trade. </>
                   ) : (
-                    <>{pick === "buy" ? "Strohfeuer — zu teuer gekauft." : "Dauerbrenner verpasst."} </>
+                    <>{pick === "buy" ? "Strohfeuer, zu teuer gekauft." : "Dauerbrenner verpasst."} </>
                   )}
                   <span className="k-quiz-chan">
                     {fmtRate(realMultiple)}× statt erwartet {fmtRate(round.expectedRemaining)}× ·{" "}

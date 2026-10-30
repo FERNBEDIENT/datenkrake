@@ -86,7 +86,7 @@ export function FindWord() {
       <div className="k-hero">
         <h1>Finde ein Wort</h1>
         <p>
-          Tippe ein Wort ein — z. B. einen Produktnamen, eine Marke oder ein Thema. Wir suchen es in{" "}
+          Tippe ein Wort ein, z. B. einen Produktnamen, eine Marke oder ein Thema. Wir suchen es in{" "}
           {fmtShort(map?.count ?? null)} wichtigen Wörtern aus Titeln, Transkripten und Kommentaren und zeigen, wo
           es auf der Karte sitzt.
         </p>
@@ -115,19 +115,19 @@ export function FindWord() {
         <div className="k-find-result">
           {highlight.length === 0 && comments.length === 0 && transcripts.length === 0 ? (
             <p className="k-empty big">
-              Keine Treffer für „{query}". Vielleicht kommt das Wort zu selten vor, um auf der Karte zu landen —
-              probiere eine andere Schreibweise.
+              Keine Treffer für „{query}". Vielleicht kommt das Wort zu selten vor, um auf der Karte zu landen.
+              Probiere eine andere Schreibweise.
             </p>
           ) : (
             <div className="k-find-summary">
               {highlight.length > 0 ? (
                 <span className="hit">
                   ✦ Gefunden! Auf der Karte hervorgehoben
-                  {matchCohort ? ` — Kohorte „${matchCohort.label}"` : ""}.
+                  {matchCohort ? ` (Kohorte „${matchCohort.label}")` : ""}.
                 </span>
               ) : (
                 <span className="hit dim">
-                  Wir haben Erwähnungen gefunden — aber das Wort kommt zu selten vor, um einen eigenen Punkt auf der
+                  Wir haben Erwähnungen gefunden, aber das Wort kommt zu selten vor, um einen eigenen Punkt auf der
                   Karte zu bekommen.
                 </span>
               )}
@@ -146,7 +146,7 @@ export function FindWord() {
           <KioskKeywordMap data={map} highlight={highlight} />
         </section>
       ) : mapErr ? (
-        <p className="k-empty">Die Karte wird noch berechnet — in ein paar Minuten erneut versuchen.</p>
+        <p className="k-empty">Die Karte wird noch berechnet. Bitte in ein paar Minuten erneut versuchen.</p>
       ) : (
         <p className="k-empty">Lade Wörter-Karte …</p>
       )}
