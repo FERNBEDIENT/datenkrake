@@ -215,7 +215,7 @@ names without prefix (`"youtube"`); add missing ones to `scripts/mdi-icons.txt` 
 | `graphCard(o)` | `header`, `context` (the one line under the chart), `chevron` (default true: "›" right of the title, as HA's history card; an `icon` is ignored), `height`, `minHeight` | `.chartEl`, `setContext` |
 | `markdownCard(o)` | `title`, `text` (string or array of strings/nodes), `html`, `content`, `textOnly` | |
 | `heading(o)` | `text`, `icon`, `style: "subtitle"`, `badges: [{ icon, text, color }]` | |
-| `badge(o)` | `icon`, `label` (small, above, 20 px), `content`, `color`, `size: "l"` (content 28 px: use it for names the room must read), `person` (`mdi:account` in the badge colour), `picture` | `setContent` |
+| `badge(o)` | `icon`, `label` (small, above, 20 px; leave it out when the icon and content already say it, e.g. calendar + date; keep it when it is the unit of a number), `content`, `color`, `size: "l"` (content 28 px: use it for names the room must read), `person` (`mdi:account` in the badge colour), `picture` | `setContent` |
 | `button(o)` | `label`, `icon`, `variant: "plain"\|"neutral"`, `onClick` | |
 | `personTile(o)` | `name`, `channel`, `state: "home"\|"unsure"\|"away"` (Zuhause / Unterwegs? / Abwesend), `stateText`, `vertical`, `picture` | |
 | `personBadge(o)` | `name`, `state`, `stateText`, `size: "l"` (name as content in 28 px, state only as icon colour; `showState: true` adds it as small label), `picture` | |

@@ -36,9 +36,9 @@
         wide: true,
         layout: "8+4",
         badges: [
-          K.badge({ icon: "calendar", label: "Gastspiel " + TALK_DAY.slice(0, 4), content: F.date(TALK_DAY), size: "l" }),
-          K.badge({ icon: "account-voice", label: "Vortrag", content: "Jan", size: "l" }),
-          K.badge({ icon: "cards-outline", label: "Karte", content: "1 von 100", size: "l" }),
+          K.badge({ icon: "calendar", content: F.date(TALK_DAY), size: "l" }),
+          K.badge({ icon: "account-voice", content: "Jan", size: "l" }),
+          K.badge({ icon: "cards-outline", content: "1 von 100", size: "l" }),
         ],
       });
       // Karte 1: a weather forecast card, as HA draws it (state, then the hours as a row of icons)
@@ -83,8 +83,8 @@
         wide: true,
         layout: "4+4+4",
         badges: [
-          K.badge({ icon: "calendar", label: "Gastspiel " + TALK_DAY.slice(0, 4) + ", Abendprogramm", content: F.date(TALK_DAY), size: "l" }),
-          K.badge({ icon: "account-voice", label: "Vortrag", content: "Linus & Jan", size: "l" }),
+          K.badge({ icon: "calendar", content: F.date(TALK_DAY), size: "l" }),
+          K.badge({ icon: "account-voice", content: "Linus & Jan", size: "l" }),
         ],
       });
       // One row of tiles, configured for this evening. The day count runs up to the day the deck

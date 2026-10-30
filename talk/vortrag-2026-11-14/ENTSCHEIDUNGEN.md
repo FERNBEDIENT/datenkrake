@@ -93,6 +93,7 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 
 - Die HA-Seitenleiste ist nur auf den beiden Titelfolien zu sehen; danach ist sie ausgeblendet wie bei HAs „Seitenleiste immer ausblenden“, die Werkzeugleiste zeigt den Menü-Knopf, und die Karten bekommen die Breite.
 - Neue erste Folie `regentage`: ein falsches Dashboard „Jans Top 100 Home-Assistant-Karten für Regentage“ (Wetterkarte, Regentag-Modus), dann meldet ein HA-Hinweis „Falsches Dashboard geladen“. „Jan“ ist hier der Sprecher Jan, nicht Jan Pörtner. Die „100“ gehört zum erfundenen Titel, sonst stehen auf der Folie keine Zahlen.
-- Der Vortrag ist abends nach dem Hauptprogramm: „Abendprogramm“ auf den Titelfolien; „nachher am Stand“ ist aus Assist-Dialog und Notizen raus (der Stand ist dann vielleicht schon abgebaut), dafür der Hinweis auf die offenen Daten.
+- Der Vortrag ist abends nach dem Hauptprogramm: „Gastspiel 2026, Abendprogramm“ im Untertitel von `regentage`; „nachher am Stand“ ist aus Assist-Dialog und Notizen raus (der Stand ist dann vielleicht schon abgebaut), dafür der Hinweis auf die offenen Daten.
 - `kein-rezept` füllt die Folie, die zwei Balken sind dicker als in den Ranglisten.
+- Badges ohne Überschrift, wenn Symbol und Inhalt schon alles sagen (Kalender + Datum, Sprecher, „1 von 100“). Bei Zahlen bleibt die kleine Zeile darüber, weil sie die Einheit ist („Videos“, „Stunden Material“).
 - Handy-Ansicht: hochkant die Folie oben, darunter Steuerung, Notiz, Folienliste und „Wer ist da?“; quer die Folie mit Menü-Knopf; Wischen und Tippen blättern. Nur auf Geräten ohne Maus mit kurzer Seite unter 900 px, `?mobil`/`?stage` erzwingen.
