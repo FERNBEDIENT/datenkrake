@@ -13,7 +13,7 @@
     return s.length >= 6 ? s.slice(0, 6) : s;
   }
 
-  // First date of a fact window "2026-05-25 – 2026-10-30"
+  // First and last date of a fact window "2026-05-25 – 2026-10-30"
   function windowStart(win) {
     var m = /^(\d{4}-\d{2}-\d{2})/.exec(win || "");
     return m ? m[1] : null;
@@ -23,17 +23,7 @@
     return m ? m[1] : null;
   }
 
-  // The headline changes between reveal steps; lock its height to the tallest variant so the
-  // cards below never move.
-  function lockHeadline(v, texts) {
-    var hl = v.headline;
-    if (!hl) return;
-    var keep = hl.textContent, max = 0;
-    texts.forEach(function (t) { hl.textContent = t; max = Math.max(max, hl.offsetHeight); });
-    hl.textContent = keep;
-    if (max) hl.style.minHeight = max + "px";
-  }
-
+  // "Jan. bis Okt. 2026" (the year once when both ends share it)
   function monthRange(F, a, b) {
     if (!a || !b) return "";
     var ma = F.monthShort(a), mb = F.monthShort(b);
@@ -41,8 +31,43 @@
     return ma + " bis " + mb;
   }
 
+  // Thresholds the pipeline states in its method sentence ("Kanäle ab 30 Thumbnails"), so the
+  // context line names them without typing a number into the slide.
+  function minThumbs(fact) {
+    var m = /ab (\d+) Thumbnails/.exec((fact && fact.method) || "");
+    return m ? Number(m[1]) : null;
+  }
+  function warmHue(fact) {
+    var m = /Warm[^=]*=\s*Farbton (\d+)° bis (\d+)°/.exec((fact && fact.method) || "");
+    return m ? [Number(m[1]), Number(m[2])] : null;
+  }
+  function channelsFrom(F, fact) {
+    var t = minThumbs(fact);
+    return t != null ? "Kanäle ab " + F.num(t) + " Thumbnails" : "Kanäle mit genug Thumbnails";
+  }
+
+  // The headline (or another text) changes between reveal steps; lock its height to the tallest
+  // variant so nothing below it moves.
+  function lockHeight(node, texts) {
+    if (!node) return;
+    var keep = node.textContent, max = 0;
+    texts.forEach(function (t) { node.textContent = t; max = Math.max(max, node.offsetHeight); });
+    node.textContent = keep;
+    if (max) node.style.minHeight = max + "px";
+  }
+
   function stand(ctx) {
-    return "Stand " + ctx.value("meta.snapshot_label", "–");
+    return "Stand " + String(ctx.value("meta.snapshot_label", "–")).replace(/ /g, ctx.fmt.NBSP);
+  }
+
+  // The automation row of the guess slides (same pattern as on herzen): switched off while
+  // the room guesses, on with the reveal.
+  function revealRow(K, name) {
+    return K.entityRow({ icon: "robot", color: "active", name: name, secondary: "Automation", toggle: false });
+  }
+  function setRevealRow(row, on) {
+    row.toggle.set(on);
+    row.setSecondary(on ? "Gerade eben" : "Automation");
   }
 
   // A word as it stands in a title: hashtags bare, everything else in German quotes.
@@ -64,25 +89,23 @@
     type: "kapitel",
     minutes: 0.25,
     render: function (el, ctx) {
-      var K = ctx.kit, F = ctx.fmt, h = K.h;
-      var vals = ctx.value("elf-titel.values", {}) || {};
-      var start = windowStart(ctx.fact("elf-titel").window);
-      var line = vals.titles_total == null ? "Das Schaufenster jedes Videos."
-        : "Das Schaufenster jedes Videos: " + F.num(vals.titles_total) + " Titel und " + F.num(vals.thumbnails_total) +
-          " Thumbnails für " + F.num(vals.videos_with_titles) + " Videos" + (start ? ", gesehen seit dem " + F.date(start) : "") + ".";
-      var v = K.view(el, {});
-      v.add(K.markdownCard({
-        content: [
-          h("h1", null, (Deck.PART_TITLES && Deck.PART_TITLES.thumbnails) || "05 Thumbnails & Titel"),
-          h("p", { class: "muted" }, line),
-        ],
-      }), { span: 7 });
+      var K = ctx.kit, F = ctx.fmt;
+      var x = ctx.value("elf-titel.values", null) || {};
+      var subtitle = x.videos_multi_title == null ? "Das Schaufenster jedes Videos."
+        : "Das Schaufenster jedes Videos, und es wird umgeräumt: " + F.short(x.videos_multi_title) + F.NBSP + "Videos hatten mehr als einen Titel, " +
+          F.short(x.videos_multi_thumb) + F.NBSP + "mehr als ein Thumbnail.";
+      var badges = [K.personBadge({ name: "Linus", stateText: "spricht", size: "l", showState: true })];
+      if (x.titles_total != null) badges.push(K.badge({ icon: "format-title", label: "Titel", content: F.short(x.titles_total), size: "l" }));
+      if (x.thumbnails_total != null) badges.push(K.badge({ icon: "image-multiple", label: "Thumbnails", content: F.short(x.thumbnails_total), size: "l" }));
+      if (x.videos_with_titles != null) badges.push(K.badge({ icon: "video-outline", label: "Videos", content: F.short(x.videos_with_titles), size: "l" }));
+      K.view(el, { headline: "Thumbnails & Titel", subtitle: subtitle, badges: badges });
     },
   });
 
-  // ---------- 41. Farbe: the thumbnail map, grey first, then in colour ----------
+  // ---------- 41. Farbe: the thumbnail map, grey, then in colour, then only the warm tones ----------
 
-  // Draw the map points onto a canvas. pts: [[x, y, paletteIndex, channelIndex], …] in layout units.
+  // Draw map points onto a canvas. pts: [[x, y, paletteIndex, channelIndex], …] in layout units.
+  // colorOf returns a CSS colour or null (point not drawn).
   function drawMap(canvas, pts, box, colorOf, opts) {
     var k = opts.k;
     canvas.width = Math.round(box.w * k);
@@ -96,9 +119,8 @@
     // batch points by fill colour: one path and one fill per colour
     var groups = {};
     for (var i = 0; i < pts.length; i++) {
-      var p = pts[i];
-      var c = colorOf(p);
-      (groups[c] || (groups[c] = [])).push(i);
+      var c = colorOf(pts[i]);
+      if (c) (groups[c] || (groups[c] = [])).push(i);
     }
     Object.keys(groups).forEach(function (c) {
       var idx = groups[c];
@@ -113,10 +135,11 @@
       g.fillStyle = c;
       g.globalAlpha = opts.alpha == null ? 1 : opts.alpha;
       g.fill();
-      if (opts.ring && opts.ring(c)) {
+      var ring = opts.ring && opts.ring(c);
+      if (ring) {
         g.globalAlpha = 1;
         g.lineWidth = opts.ringWidth;
-        g.strokeStyle = opts.ring(c);
+        g.strokeStyle = ring;
         g.stroke();
       }
     });
@@ -144,48 +167,59 @@
       var vals = f.values || {};
       var pts = f.points || [];
       var palette = f.palette || [];
+      var bucket = f.palette_bucket || [];
       var question = "Welche Farbe hat die Szene?";
-      var finding = "Bei " + F.num(vals.channels_red_top) + " von " + F.num(vals.channels_min30) +
-        " Kanälen ist Rot die häufigste Thumbnail-Farbe";
+      // Warm (red to brown, the former "red" number) against strong red only.
+      var kaumRot = vals.red_share != null && vals.warm_share != null && vals.red_share * 3 < vals.warm_share;
+      var finding = kaumRot ? "Die Szene ist warm, aber kaum rot" : "Die Szene ist warm";
+      var v = K.view(el, { headline: question, fill: true, layout: "8+4" });
+      lockHeight(v.headline, [question, finding]);
 
-      var v = K.view(el, { headline: question, fill: true });
-      lockHeadline(v, [question, finding]);
-      var g = K.graphCard({
-        header: "Thumbnail-Karte", icon: "image-multiple",
-        context: "Ein Punkt je Thumbnail, n = " + F.num(f.n != null ? f.n : pts.length) +
-          ". Ähnliche Bilder liegen beieinander, helle rechts. " + stand(ctx) + ".",
-      });
-      v.add(g, { span: 9, fill: true });
+      // context: neutral while the room guesses, the colour rule with the answer
+      var n = f.n != null ? f.n : pts.length;
+      var hue = warmHue(f);
+      var ctxGuess = "Ein Punkt je Thumbnail, n = " + F.num(n) + ". Ähnliche Bilder liegen beieinander, helle rechts. " + stand(ctx) + ".";
+      var ctxAnswer = "Farbig: warme Töne" + (hue ? " (Farbton " + F.num(hue[0]) + "° bis " + F.num(hue[1]) + "°)" : "") +
+        ", n = " + F.num(n) + ". Häufigste Farbe nur für " + channelsFrom(F, f) +
+        (vals.channels_min30 != null ? " (" + F.num(vals.channels_min30) + " von " + F.num(ctx.value("meta.channels_visible", null)) + ")" : "") +
+        ", Gleichstände zählen nicht. " + stand(ctx) + ".";
+      var g = K.graphCard({ header: "Thumbnail-Karte", context: ctxGuess });
+      v.add(g, { fill: true });
+      var ctxEl = g.querySelector(".context");
+      lockHeight(ctxEl, [ctxGuess, ctxAnswer]);
 
-      // right column: the share of red (step 2), and the same question for the room
+      // right column: the two automations, then the numbers of the answer (step 2)
+      var rowColour = revealRow(K, "Farben zeigen");
+      var rowWarm = revealRow(K, "Nur warme Töne");
+      var switches = K.entitiesCard({ rows: [rowColour, rowWarm] });
       // "häufigste Farbe" only counts for channels with enough thumbnails: the pipeline counts
       // them in values.channels_min30, so the qualifying channels are the ones with the most thumbnails.
       var qualified = (f.rows || []).slice().sort(function (a, b) { return b.thumbnails - a.thumbnails; })
         .slice(0, vals.channels_min30 != null ? vals.channels_min30 : (f.rows || []).length);
-      var roomRows = qualified.filter(function (r) { return ctx.room.has(r.ch) && r.ch !== "fernbedient"; });
-      var roomRed = roomRows.filter(function (r) { return r.top_colour === "rot"; }).length;
-      var red = K.sensorCard({ name: "Rote Thumbnails", icon: "palette", value: F.share(vals.red_share),
-        size: "hero", tone: "point", secondary: "aller Thumbnails" });
-      var cards = [red];
-      var roomCard = null;
+      var roomRows = qualified.filter(function (r) { return r.ch !== "fernbedient" && ctx.room.has(r.ch); });
+      // rows use the six ranges, where "rot" is the warm range; a tie counts for no colour
+      var roomWarm = roomRows.filter(function (r) { return r.top_colour === "rot" && !r.top_tie; }).length;
+      var answerRows = [
+        { icon: "palette", color: "point", name: "Warme Töne", secondary: "Rot bis Braun", state: F.share(vals.warm_share) },
+        { icon: "format-color-fill", name: "Kräftiges Rot", secondary: "satt und hell", state: F.share(vals.red_share) },
+      ];
       if (roomRows.length) {
-        roomCard = K.sensorCard({ name: "Im Raum", icon: "account-group", value: F.num(roomRed), unit: "von " + F.num(roomRows.length),
-          size: "xl", tone: "room", secondary: (roomRows.length === 1 ? "Kanal" : "Kanälen") + " mit Rot als häufigster Farbe" });
-        cards.push(roomCard);
+        answerRows.push({ icon: "account-group", name: "Im Raum", secondary: "warm vorn",
+          state: F.num(roomWarm) + " von " + F.num(roomRows.length) });
       }
-      var side = K.stack(cards, { gap: "l" });
-      v.add(side, { span: 3 });
+      var answer = K.entitiesCard({ rows: answerRows });
+      v.add(K.stack([switches, answer], { gap: "l" }));
 
-      // the map: two canvases on top of each other, grey below, colour above (fades in)
+      // the map: grey below, the full colours and the warm tones above (they fade in)
       var holder = g.chartEl;
       holder.style.overflow = "hidden";
-      var grey = document.createElement("canvas");
-      var colour = document.createElement("canvas");
-      [grey, colour].forEach(function (c) {
+      var layers = ["grey", "colour", "warm"].map(function () {
+        var c = document.createElement("canvas");
         c.style.position = "absolute";
         c.style.left = "0";
         c.style.top = "0";
         holder.appendChild(c);
+        return c;
       });
       var w = holder.clientWidth, hgt = holder.clientHeight;
       if (pts.length && w > 0 && hgt > 0) {
@@ -206,32 +240,38 @@
         var stageScale = holder.offsetWidth ? rect.width / holder.offsetWidth : 1;
         var k = Math.max(1, Math.min(2, (window.devicePixelRatio || 1) * stageScale));
         var restC = ctx.color.rest;
-        drawMap(grey, pts, box, function () { return restC; }, { k: k, r: r, alpha: 0.55 });
         // Very dark thumbnails would vanish on the dark card: they get a faint grey ring.
         var dark = {};
-        drawMap(colour, pts, box, function (p) { return palette[p[2]] || restC; }, {
-          k: k, r: r,
-          ring: function (c) {
-            if (!(c in dark)) dark[c] = luminance(c) < 48;
-            return dark[c] ? "rgba(160,160,160,0.45)" : null;
-          },
-          ringWidth: Math.max(1, zoom * 0.5),
-        });
+        var ring = function (c) {
+          if (!(c in dark)) dark[c] = luminance(c) < 48;
+          return dark[c] ? "rgba(160,160,160,0.45)" : null;
+        };
+        var ringWidth = Math.max(1, zoom * 0.5);
+        drawMap(layers[0], pts, box, function () { return restC; }, { k: k, r: r, alpha: 0.55 });
+        drawMap(layers[1], pts, box, function (p) { return palette[p[2]] || restC; }, { k: k, r: r, ring: ring, ringWidth: ringWidth });
+        drawMap(layers[2], pts, box, function (p) { return bucket[p[2]] === "rot" ? palette[p[2]] : null; },
+          { k: k, r: r, ring: ring, ringWidth: ringWidth });
       }
-      el._parts = { v: v, colour: colour, grey: grey, red: red, roomCard: roomCard, question: question, finding: finding };
+      el._parts = { v: v, g: g, layers: layers, answer: answer, rowColour: rowColour, rowWarm: rowWarm,
+        question: question, finding: finding, ctxGuess: ctxGuess, ctxAnswer: ctxAnswer };
     },
     step: function (el, ctx, n) {
       var p = el._parts;
       if (!p) return;
       var K = ctx.kit;
       p.v.headline.textContent = n >= 2 ? p.finding : p.question;
-      K.reveal(p.colour, n >= 1);
-      K.reveal(p.red, n >= 2);
-      if (p.roomCard) K.reveal(p.roomCard, n >= 2);
+      p.g.setContext(n >= 2 ? p.ctxAnswer : p.ctxGuess);
+      K.reveal(p.layers[1], n === 1);
+      K.reveal(p.layers[2], n >= 2);
+      K.reveal(p.answer, n >= 2);
+      setRevealRow(p.rowColour, n >= 1);
+      setRevealRow(p.rowWarm, n >= 2);
     },
   });
 
   // ---------- 42. Gesichter: share of thumbnails with a face, creators in the room ----------
+  var MAX_ROWS = 12; // readability rule of the deck: at most 12 rows per ranking
+
   Deck.slide({
     id: "gesichter",
     title: "Gesichter",
@@ -246,77 +286,94 @@
       var all = (f.rows || []).filter(function (r) { return r.ch !== "fernbedient"; }).slice()
         .sort(function (a, b) { return b.face_share - a.face_share; });
       var present = all.filter(function (r) { return ctx.room.has(r.ch); });
+      var roomMode = present.length >= 2;
       // Who the headline is about: the creators in the room, or the whole scene if fewer than two are here.
-      var group = present.length >= 2 ? present : all;
+      var group = roomMode ? present : all;
       var top = group[0], low = group[group.length - 1];
-      var shown;
-      if (present.length >= 2) {
-        shown = present.length > 14 ? present.slice(0, 7).concat(present.slice(-7)) : present; // more rows get unreadable
-      } else {
-        var ends = all.slice(0, 6).concat(all.slice(-6));
-        shown = all.filter(function (r) { return ends.indexOf(r) >= 0 || present.indexOf(r) >= 0; });
-      }
+      // Pool = the ranking the chart is a cut from. Shown = top and bottom of it (plus, for the
+      // scene, the one creator who is here); each run of left-out rows becomes one grey row.
+      var pool = roomMode ? present : all;
+      var keep = pool.length > MAX_ROWS
+        ? (roomMode ? pool.slice(0, 6).concat(pool.slice(-5)) : pool.slice(0, 5).concat(pool.slice(-4)).concat(present))
+        : pool;
+      var shown = pool.filter(function (r) { return keep.indexOf(r) >= 0; });
+      var cut = shown.length < pool.length;
       var headline = top
         ? "Bei " + ctx.title(top.ch) + " ist auf " + F.share(top.face_share) + " der Thumbnails ein Gesicht" +
           (low && low !== top ? ", bei " + ctx.title(low.ch) + " auf " + F.share(low.face_share) : "")
         : "Gesichter auf Thumbnails";
-      var v = K.view(el, { headline: headline, fill: true });
+      var v = K.view(el, { headline: headline, fill: true, layout: "12" });
       var n = all.reduce(function (s, r) { return s + (r.thumbnails || 0); }, 0);
-      var cut = present.length >= 2 ? shown.length < present.length : shown.length < all.length;
       var g = K.graphCard({
-        context: "Thumbnails mit erkanntem Gesicht, lange Videos, n = " + F.num(n) + (cut ? ", Ausschnitt der Rangliste" : "") +
-          ". " + stand(ctx) + ".",
+        context: "Thumbnails mit erkanntem Gesicht, lange Videos, " + channelsFrom(F, f) + ", n = " + F.num(n) + " (" +
+          F.plural(all.length, "Kanal", "Kanäle") + "). " +
+          (roomMode ? "Nur Kanäle im Raum" + (cut ? ", Anfang und Ende der Rangliste" : "") + ". "
+            : (cut ? "Anfang und Ende der Rangliste. " : "") + (present.length ? "Blau: heute hier. " : "")) + stand(ctx) + ".",
       });
-      v.add(g, { span: 9, fill: true });
+      v.add(g, { fill: true });
       var ref = f.values && f.values.face_share_long != null ? f.values.face_share_long * 100 : null;
+      var barRows = [], skipped = 0;
+      var flush = function () {
+        if (!skipped) return;
+        barRows.push({ label: roomMode ? F.plural(skipped, "weiterer", "weitere") + " im Raum" : F.plural(skipped, "weiterer Kanal", "weitere Kanäle"),
+          value: 0, color: "rest" });
+        skipped = 0;
+      };
+      pool.forEach(function (r) {
+        if (shown.indexOf(r) < 0) { skipped++; return; }
+        flush();
+        barRows.push({ label: ctx.title(r.ch), key: r.ch, value: r.face_share * 100, color: r === top || r === low ? "point" : undefined });
+      });
+      flush();
       ctx.charts.bars(g.chartEl, {
-        unit: "Anteil der Thumbnails mit Gesicht", room: ctx.room, labels: "all",
-        rows: shown.map(function (r) {
-          return { label: ctx.title(r.ch), key: r.ch, value: r.face_share * 100, color: r === top ? "point" : undefined };
-        }),
+        unit: "Anteil der Thumbnails mit Gesicht", room: ctx.room, labels: "highlight", sort: "none",
+        rows: barRows,
         format: function (x) { return F.pct(x); },
         axisFormat: function (x) { return F.pct(x, { digits: 0 }); },
-        max: 100, interval: 25,
+        max: 100, interval: 25, // a share: the axis runs to 100 %
         ref: ref != null ? { value: ref, label: "alle langen Videos " + F.pct(ref) } : undefined,
       });
     },
   });
 
-  // ---------- 43. Elf Titel: simon42's baby video ----------
+  // ---------- 43. Titel: the video with the most titles (simon42) ----------
   Deck.slide({
     id: "elf-titel",
-    title: "Elf Titel",
+    title: "Zehn Titel",
     part: "thumbnails",
     speaker: "linus",
     type: "schaufenster",
     minutes: 1.25,
     steps: 1,
     requires: ["simon42"],
-    skip: function (ctx) { var f = ctx.fact(); return !f.rows || !f.rows.length; },
+    skip: function (ctx) {
+      var r = ctx.fact().record;
+      return !r || !r.titles || !r.titles.length || (r.ch && !ctx.room.has(r.ch));
+    },
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt, h = K.h;
-      var f = ctx.fact();
-      var vid = (f.values && f.values.video) || {};
-      var rows = (f.rows || []).slice();
-      var winner = rows.filter(function (r) { return r.is_current; })[0] ||
-        rows.filter(function (r) { return r.title === vid.current_title; })[0] || null;
-      var others = rows.filter(function (r) { return r !== winner; });
-      var count = vid.titles != null ? vid.titles : rows.length;
-      var who = ctx.title(vid.ch || "simon42");
+      var rec = ctx.fact().record || {};
+      var titles = (rec.titles || []).slice();
+      var winner = titles.filter(function (r) { return r.is_current; })[0] ||
+        titles.filter(function (r) { return r.title === rec.current_title; })[0] || null;
+      var others = titles.filter(function (r) { return r !== winner; });
+      var count = rec.n_titles != null ? rec.n_titles : titles.length;
+      var who = ctx.title(rec.ch || "simon42");
       var question = "Wie viele Titel hatte dieses Video?";
       var finding = who + " hat für dieses Video " + F.num(count) + " Titel ausprobiert";
 
-      var v = K.view(el, { headline: question });
-      lockHeadline(v, [question, finding]);
+      var v = K.view(el, { headline: question, layout: "8+4" });
+      lockHeight(v.headline, [question, finding]);
 
-      // the video: its title today. Step 1: the audience's choice, in the point colour.
-      var since = winner ? "seit " + dm(F, winner.first_seen) : "";
-      var seen = winner ? F.num(winner.observation_n) + "-mal gesehen" : "";
-      var tile = K.tile({
-        icon: "youtube", name: winner ? winner.title : vid.current_title || F.EMPTY,
-        state: who + " · Video vom " + F.date(vid.published), color: "room",
-      });
-      v.add(tile, { span: 12 });
+      // the video as HA shows media: a tile with the title as name, "Kanal · Datum" as state
+      var views = rec.views != null ? " · " + F.short(rec.views) + " Aufrufe" + (rec.views_measured ? " am " + F.dayMonth(rec.views_measured) : "") : "";
+      var before = who + " · " + F.date(rec.published) + views;
+      var after = "Vom Publikum gewählt, per Klicks und Wiedergabezeit" +
+        (winner ? " · in " + F.num(winner.observation_n) + " Abfragen gesehen" : "");
+      var tile = K.tile({ icon: "youtube", name: winner ? winner.title : rec.current_title || F.EMPTY, state: before, color: "room" });
+      v.add(tile);
+      var row = revealRow(K, "Titelverlauf zeigen");
+      v.add(K.entitiesCard({ rows: [row] }));
 
       // the other titles, in the order they appeared; faded in at step 1
       var list = h("div", { style: {
@@ -324,25 +381,27 @@
         columnGap: "var(--ha-space-6)", rowGap: "var(--ha-space-1)", alignItems: "baseline",
         lineHeight: "var(--ha-line-height-condensed)",
       } });
+      var muted = { color: "var(--secondary-text-color)" };
+      var year = rec.published ? rec.published.slice(0, 4) : "";
+      list.appendChild(h("span", { style: muted }, "Zeitraum " + year));
+      list.appendChild(h("span", { style: muted }, "Titel"));
+      list.appendChild(h("span", { style: { color: "var(--secondary-text-color)", textAlign: "right" } }, "Abfragen"));
       others.forEach(function (r) {
         var range = r.first_seen === r.last_seen ? dm(F, r.first_seen) : dm(F, r.first_seen) + "–" + dm(F, r.last_seen);
         list.appendChild(h("span", { style: { color: "var(--secondary-text-color)", fontVariantNumeric: "tabular-nums" } }, range));
         list.appendChild(h("span", { style: { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, r.title));
         list.appendChild(h("span", { style: { color: "var(--secondary-text-color)", textAlign: "right", fontVariantNumeric: "tabular-nums" } },
-          F.num(r.observation_n) + "×"));
+          F.num(r.observation_n)));
       });
-      var start = windowStart(f.window);
       var card = K.graphCard({
-        context: "Alle Titel, die die Datenkrake für das Video gesehen hat" + (start ? ", seit " + F.date(start) : "") +
-          "; rechts: wie oft der Titel beim Abfragen auftauchte. " + stand(ctx) + ".",
+        context: "Alle Titel, die die Datenkrake seit dem " + F.date(rec.published) + " für das Video gesehen hat. Gleiche Zeiträume heißt: " +
+          "die Titel liefen gleichzeitig im Test. Abfragen = wie oft die Datenkrake den Titel sah, keine Aufrufe. " + stand(ctx) + ".",
       });
       card.chartEl.style.minHeight = "0";
       card.chartEl.appendChild(list);
       v.add(card, { span: 12 });
 
-      el._parts = { v: v, tile: tile, card: card, question: question, finding: finding,
-        before: who + " · Video vom " + F.date(vid.published),
-        after: "Vom Publikum gewählt, über Klicks und Wiedergabezeit · " + [since, seen].filter(Boolean).join(" · ") };
+      el._parts = { v: v, tile: tile, row: row, card: card, question: question, finding: finding, before: before, after: after };
     },
     step: function (el, ctx, n) {
       var p = el._parts;
@@ -350,11 +409,12 @@
       p.v.headline.textContent = n >= 1 ? p.finding : p.question;
       p.tile.setActive(true, n >= 1 ? "point" : "room");
       p.tile.setState(n >= 1 ? p.after : p.before);
+      setRevealRow(p.row, n >= 1);
       ctx.kit.reveal(p.card, n >= 1);
     },
   });
 
-  // ---------- 44. Kein Rezept: question mark or not, the audience's choice ----------
+  // ---------- 44. Kein Rezept: question mark or not, the audience does not care ----------
   Deck.slide({
     id: "kein-rezept",
     title: "Kein Rezept",
@@ -368,31 +428,42 @@
       var f = ctx.fact();
       var x = f.values || {};
       var duels = x.question_duels != null ? x.question_duels : x.question_won + x.no_question_won;
-      var headline = "Frage oder keine Frage? Das Publikum wählt " + F.num(x.question_won) + " zu " + F.num(x.no_question_won);
-      var v = K.view(el, { headline: headline });
+      var headline = "Fragezeichen im Titel? Dem Publikum egal: " + F.num(x.question_won) + " zu " + F.num(x.no_question_won);
+      var v = K.view(el, { headline: headline, layout: "12" });
       var a = windowStart(f.window), b = windowEnd(f.window);
+      var since = ctx.value("titel.values.start_date", null);
       var g = K.graphCard({
-        header: "Titel-Duelle mit Fragezeichen", icon: "ab-testing", minHeight: "calc(190px * var(--deck-zoom))",
-        context: F.num(duels) + " Duelle aus " + F.num(x.tests) + " Titel-Tests von " + F.num(x.channels) + " Kanälen" +
-          (a && b ? ", " + monthRange(F, a, b) : "") + "; je Duell hatte genau ein Titel ein Fragezeichen.",
+        header: "Titel-Duelle mit Fragezeichen", minHeight: "calc(160px * var(--deck-zoom))",
+        context: F.num(duels) + " Duelle aus " + F.num(x.tests) + " Titel-Tests von " + F.num(x.channels) +
+          " Kanälen: heutiger gegen abgelösten Titel, genau einer mit Fragezeichen. " +
+          (a && b ? "Videos veröffentlicht " + monthRange(F, a, b) : "") +
+          (since ? ", Tests beobachtet seit dem " + F.date(since) : "") + ".",
       });
-      v.add(g, { span: 10 });
-      // The axis runs to all duels, so "half" sits in the middle: that is the coin flip.
-      var sc = ctx.charts.scale(duels, 5);
-      ctx.charts.bars(g.chartEl, {
-        unit: "Duelle, in denen das Publikum diesen Titel wählte", sort: "none", labels: "none",
+      v.add(g);
+      // Axis just past the longer bar, so the coin-flip line (half of all duels) sits between the bar ends.
+      var sc = ctx.charts.scale(Math.max(x.question_won, x.no_question_won), 3);
+      var inst = ctx.charts.bars(g.chartEl, {
+        unit: "Duelle, in denen das Publikum diesen Titel wählte", sort: "none", labels: "highlight",
         rows: [
-          { label: "Titel mit Fragezeichen", value: x.question_won, color: "point" },
-          { label: "Titel ohne Fragezeichen", value: x.no_question_won },
+          { label: "Titel mit Fragezeichen", value: x.question_won, showLabel: true },
+          { label: "Titel ohne Fragezeichen", value: x.no_question_won, showLabel: true },
         ],
         format: F.num, axisFormat: F.num,
         max: sc.max, interval: sc.step,
         ref: { value: duels / 2, label: "Münzwurf" },
       });
+      var longer = Math.max(x.question_won, x.no_question_won);
+      var data = (inst.getOption().series[0].data || []).map(function (d) {
+        var dx = inst.convertToPixel({ xAxisIndex: 0 }, longer) - inst.convertToPixel({ xAxisIndex: 0 }, d.value);
+        return Object.assign({}, d, { label: Object.assign({}, d.label, { offset: [dx, 0] }) });
+      });
+      inst.setOption({ series: [{ data: data }] });
     },
   });
 
   // ---------- 45. sowie: title words with an owner, one per creator in the room ----------
+  var MAX_WORDS = 10; // two columns of five rows fit under a two-line headline
+
   Deck.slide({
     id: "sowie",
     title: "Titelwörter mit Besitzer",
@@ -415,12 +486,13 @@
         return c ? { ch: ch, word: c.word, count: c.count, total: c.total, share: c.share, cand: true } : null;
       }
       var inRoom = ctx.room.keys().map(wordFor).filter(Boolean);
-      var rows = inRoom.length ? inRoom : named.map(function (r) { return wordFor(r.ch); }).filter(Boolean);
+      var roomMode = inRoom.length > 0;
+      var rows = roomMode ? inRoom : named.map(function (r) { return wordFor(r.ch); }).filter(Boolean);
       var score = function (r) { return r.count * r.share; };
-      rows.sort(function (a, b) { return b.share - a.share || b.count - a.count; });
-      // two cards of five rows fit under a two-line headline; more creators keep their strongest words
-      if (rows.length > 10) rows = rows.slice().sort(function (a, b) { return score(b) - score(a); }).slice(0, 10)
-        .sort(function (a, b) { return b.share - a.share || b.count - a.count; });
+      var order = function (a, b) { return b.share - a.share || b.count - a.count; };
+      rows.sort(order);
+      var cut = rows.length > MAX_WORDS;
+      if (cut) rows = rows.slice().sort(function (a, b) { return score(b) - score(a); }).slice(0, MAX_WORDS).sort(order);
       // the headline word: „sowie“ when smartrev is here (or nobody is), else the strongest word in the room
       var lead = rows.filter(function (r) { return r.ch === "smartrev"; })[0] ||
         rows.slice().sort(function (a, b) { return score(b) - score(a); })[0];
@@ -431,19 +503,27 @@
         : "Titelwörter mit Besitzer";
       if (lead) rows = [lead].concat(rows.filter(function (r) { return r !== lead; }));
 
-      var v = K.view(el, { headline: headline });
+      var v = K.view(el, { headline: headline, layout: "12" });
+      // each creator is an entity whose state is their word (sensor.smartrev_wort: „sowie“)
       var mk = function (r) {
-        var c = r === lead ? "point" : ctx.room.has(r.ch) ? "room" : "rest";
-        return K.entityRow({ icon: "format-quote-close", color: c, name: wordLabel(F, r.word, r.cand),
-          secondary: ctx.title(r.ch), state: F.num(r.count) + " von " + F.num(r.total) });
+        return K.entityRow({ icon: "account", color: r === lead ? "point" : "rest", name: ctx.title(r.ch),
+          secondary: F.num(r.count) + " von " + F.num(r.total) + " Titeln", state: wordLabel(F, r.word, r.cand) });
       };
-      var half = rows.length > 6 ? Math.ceil(rows.length / 2) : rows.length;
-      var left = rows.slice(0, half), right = rows.slice(half);
-      v.add(K.entitiesCard({ rows: left.map(mk) }), { span: 6 });
-      if (right.length) v.add(K.entitiesCard({ rows: right.map(mk) }), { span: 6 });
-      v.add(K.markdownCard({ textOnly: true, content: h("p", { class: "muted" },
-        "Rechts: Titel mit dem Wort bei diesem Kanal, von allen Titeln der " +
-        F.num(ctx.value("meta.channels_visible", null)) + " Kanäle mit dem Wort. " + stand(ctx) + ".") }), { span: 12 });
+      var perCol = rows.length > 5 ? Math.ceil(rows.length / 2) : rows.length;
+      var grid = h("div", { style: {
+        display: "grid", gridAutoFlow: "column", gridTemplateRows: "repeat(" + perCol + ", auto)",
+        gridTemplateColumns: rows.length > 5 ? "minmax(0, 1fr) minmax(0, 1fr)" : "minmax(0, 1fr)",
+        columnGap: "var(--ha-space-12)", rowGap: "var(--ha-space-2)",
+      } }, rows.map(mk));
+      var card = K.graphCard({
+        context: "Je Kanal ein Wort, das fast nur in seinen Titeln steht" +
+          (lead ? "; " + F.quote(F.num(lead.count) + " von " + F.num(lead.total)) + " heißt: so viele aller Titel mit dem Wort sind von diesem Kanal" : "") +
+          (roomMode ? "; nur Kanäle im Raum" + (cut ? ", die stärksten Wörter" : "") : "; Auswahl der Szene, keiner davon im Raum") +
+          ". Aktuelle Titel der " + F.num(ctx.value("meta.channels_visible", null)) + " Kanäle, Groß- und Kleinschreibung egal. " + stand(ctx) + ".",
+      });
+      card.chartEl.style.minHeight = "0";
+      card.chartEl.appendChild(grid);
+      v.add(card);
     },
   });
 })();
