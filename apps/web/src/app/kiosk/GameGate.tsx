@@ -88,10 +88,15 @@ const RUN_IDLE_MS = 90_000;
 export function GameGate({
   game,
   label,
+  empty = false,
   children,
 }: {
   game: string;
   label: string;
+  // The game has no rounds (nothing collected yet, or the API failed). The gate
+  // then stays on its lock card with a note and the picker, and never starts a run:
+  // a run would only show the game's empty card with the scanner muted.
+  empty?: boolean;
   children: ReactNode;
 }) {
   const { player, armedToken, setBusy, playAsGuest, submitScore, fetchLeaderboard } = usePlayGate();
@@ -152,12 +157,13 @@ export function GameGate({
   // out of a finished game (reported), so "scan again to play again" always works
   // without hunting for a button first.
   useEffect(() => {
+    if (empty) return;
     const idle = phase === "locked" || phase === "done" || (phase === "playing" && reported);
     if (armedToken !== consumedRef.current && idle && player) {
       consumedRef.current = armedToken;
       void startRun();
     }
-  }, [armedToken, phase, reported, player, startRun]);
+  }, [empty, armedToken, phase, reported, player, startRun]);
 
   // Pause the global scanner while a game is loading or mid-run, so a passer-by's
   // scan can't interrupt. Once the run has reported, scanning is live again — the
@@ -306,6 +312,12 @@ export function GameGate({
             <span className="k-gate-dot" />
             Deine Runde wird vorbereitet
           </div>
+        </div>
+      ) : empty ? (
+        <div className="k-gate-lock">
+          <Glyph path={ICON_LOCK} />
+          <div className="k-gate-title">Gerade keine Runden</div>
+          <p className="k-gate-sub">Für dieses Spiel liegen im Moment keine Daten vor.</p>
         </div>
       ) : (
         <div className="k-gate-lock">
