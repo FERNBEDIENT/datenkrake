@@ -7,6 +7,12 @@ body.deck-body {
   overflow: hidden;
   background: #000;
 }
+/* The body is the containing block of the 1920 px stage and clips it: otherwise the unscaled
+   stage overflows the page and phone browsers zoom out to fit it before fit() runs. */
+body.deck-body {
+  position: fixed;
+  inset: 0;
+}
 #deck-stage {
   position: absolute;
   left: 50%;

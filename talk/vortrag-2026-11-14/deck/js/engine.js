@@ -215,11 +215,24 @@
     });
     dom.app.root.appendChild(dom.repairs);
   }
+  // Deck.layout (set by js/mobile.js on phones) may return { width, height, top } for the
+  // box the stage should fill; without it the stage is centred and letterboxed in the window.
   function fit() {
     if (!dom.stage) return;
-    var s = Math.min(root.innerWidth / STAGE_W, root.innerHeight / STAGE_H);
-    dom.stage.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+    var box = typeof Deck.layout === "function" ? Deck.layout() : null;
+    var w = box ? box.width : root.innerWidth, hh = box ? box.height : root.innerHeight;
+    var s = Math.min(w / STAGE_W, hh / STAGE_H);
+    if (box && box.top != null) {
+      dom.stage.style.top = box.top + "px";
+      dom.stage.style.transformOrigin = "50% 0";
+      dom.stage.style.transform = "translate(-50%, 0) scale(" + s + ")";
+    } else {
+      dom.stage.style.top = "";
+      dom.stage.style.transformOrigin = "";
+      dom.stage.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+    }
   }
+  Deck.fit = fit;
 
   function teardown(c) {
     if (!c) return;
@@ -370,7 +383,9 @@
       }));
       dom.settings = K.h("div", { class: "deck-settings-shell deck-settings-layer ha-root", "data-zoom": "", style: { "--deck-zoom": "1" } },
         sb, K.h("div", { class: "ha-main" }, page));
-      (dom.app ? dom.app.root.parentNode : document.body).appendChild(dom.settings);
+      // On phones (js/mobile.js) the screen sits outside the scaled stage, at device size.
+      var host = document.body.classList.contains("deck-mobile") || !dom.app ? document.body : dom.app.root.parentNode;
+      host.appendChild(dom.settings);
     } else if (!state.settings && dom.settings) {
       dom.settings.parentNode.removeChild(dom.settings);
       dom.settings = null;

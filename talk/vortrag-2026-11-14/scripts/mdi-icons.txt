@@ -189,3 +189,7 @@ arrow-top-right
 trending-up
 trending-down
 trending-neutral
+
+# Phone mode (js/mobile.js)
+chevron-left
+format-list-bulleted

@@ -19,6 +19,17 @@ Auf der Bühne:
    Die Uhr startet beim ersten Weiterschalten, `t` setzt sie zurück.
 4. `b` oder `.` schaltet den Beamer schwarz und wieder an.
 
+## Auf dem Handy ansehen
+
+Online unter `https://vortrag.datenkrake.gastspiel.rath.li` (mit Dashboard-Login, siehe
+`deploy/README.md`). Auf einem Handy oder Tablet schaltet das Deck selbst in die Handy-Ansicht:
+hochkant oben die Folie, darunter Vor/Zurück, „Folie N von M“, Sprecher und Minuten, die
+Notiz zum Aufklappen, die Folienliste und „Wer ist da?“. Quer füllt die Folie den Bildschirm,
+der Knopf unten rechts öffnet dieselbe Leiste. Wischen nach links oder rechts blättert (auch
+durch die Reveals), Tippen ins rechte Zwei-Drittel der Folie geht weiter, ins linke Drittel
+zurück. `index.html?mobil` erzwingt die Handy-Ansicht, `index.html?stage` die Beamer-Ansicht.
+Am Beamer und in der Referentenansicht ändert sich dadurch nichts.
+
 ## Wer ist da? (Taste `p`)
 
 `p` öffnet „Einstellungen → Personen“: alle 39 Kanäle mit einem Schalter. Ein Schalter
