@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { ChannelRow } from "@/lib/api";
 import { DEFAULT_TAB, OVERVIEW_TABS } from "./overviewTabs";
 import { MORE_GAMES, QUIZ_TABS, resolveQuizTab } from "./quizTabs";
@@ -147,6 +147,7 @@ function restoreScroll(top: number) {
 }
 
 export function useBackTarget(url: string | null, channels: ChannelRow[]) {
+  const router = useRouter();
   const trail = useRef<string[]>([]);
   const nextKind = useRef<Kind | null>(null);
   const scrolls = useRef(new Map<string, number>());
@@ -196,5 +197,10 @@ export function useBackTarget(url: string | null, channels: ChannelRow[]) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);
 
-  return target;
+  // Start a new trail at href (the idle reset).
+  const restart = (href: string) => {
+    nextKind.current = "root";
+    router.push(href);
+  };
+  return { target, restart };
 }

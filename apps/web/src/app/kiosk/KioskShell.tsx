@@ -5,7 +5,7 @@ import { Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { ChannelRow } from "@/lib/api";
-import { fmtShort } from "@/lib/fmt";
+import { fmtNum, fmtShort } from "@/lib/fmt";
 import { thumbHref } from "@/lib/thumbs";
 import { OverviewTabBar } from "./OverviewTabBar";
 import { ChannelTabBar } from "./ChannelTabBar";
@@ -18,6 +18,7 @@ import { SettingsToolbar, sectionDefaultTab, sectionTabs } from "./KioskSettings
 import { applyDisplay } from "./kioskDisplay";
 import { KioskKeyboard } from "./KioskKeyboard";
 import { UrlWatch, useBackTarget, useTapFeedback } from "./kioskNav";
+import { useIdleReset } from "./kioskIdle";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
 // recognisable swatch.
@@ -128,7 +129,7 @@ export function KioskShell({
   // null until the first report so the trail doesn't start with a half URL
   const [url, setUrl] = useState<string | null>(null);
   const navigating = useTapFeedback(url);
-  const back = useBackTarget(url, channels);
+  const { target: back, restart } = useBackTarget(url, channels);
 
   // Which footer overlay is open: the notification drawer, the account dialog,
   // or the (fake) Home-Assistant settings screen.
@@ -195,6 +196,35 @@ export function KioskShell({
     setDrawerOpen(false);
     setPanel("none");
   }, [path]);
+
+  // Return to the start when the screen has been left alone: the next visitor
+  // finds the Übersicht at the top, not the last one's page, search or settings.
+  const idle = useIdleReset(
+    () => {
+      const c = document.querySelector(".kiosk .k-content");
+      const a = document.activeElement;
+      return (
+        url !== "/kiosk" ||
+        panel !== "none" ||
+        drawerOpen ||
+        collapsed ||
+        (c?.scrollTop ?? 0) > 0 ||
+        (a instanceof HTMLInputElement || a instanceof HTMLTextAreaElement)
+      );
+    },
+    () => {
+      setPanel("none");
+      setSettingsStack([]);
+      setDrawerOpen(false);
+      (document.activeElement as HTMLElement | null)?.blur?.();
+      if (collapsed) {
+        setCollapsed(false);
+        localStorage.setItem("kioskSidebarCollapsed", "0");
+      }
+      if (url !== "/kiosk") restart("/kiosk");
+      else document.querySelector(".kiosk .k-content")?.scrollTo({ top: 0, behavior: "instant" });
+    },
+  );
 
   // Escape backs out one level: from a settings sub-page to the dashboard, then
   // out of settings entirely — like stepping back through HA's panels.
@@ -448,6 +478,17 @@ export function KioskShell({
         tabIndex={drawerOpen ? 0 : -1}
         onClick={() => setDrawerOpen(false)}
       />
+
+      {idle.left !== null && (
+        <div className="k-scrim center open" onClick={idle.stay}>
+          <div className="k-dialog open k-idle" role="alertdialog" aria-labelledby="k-idle-title">
+            <div className="k-dialog-title" id="k-idle-title">Noch da?</div>
+            <p className="k-dialog-lead">Sonst geht es gleich zurück zur Übersicht.</p>
+            <div className="k-idle-count">{fmtNum(idle.left)}</div>
+            <button type="button" className="k-ha-btn filled">Weiter</button>
+          </div>
+        </div>
+      )}
 
       <NotificationDrawer open={panel === "notes"} onClose={closePanel} />
       <AccountDialog open={panel === "account"} onClose={closePanel} channelCount={channels.length} />
