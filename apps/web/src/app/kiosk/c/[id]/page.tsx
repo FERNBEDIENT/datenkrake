@@ -464,12 +464,12 @@ export default async function KioskChannelPage({
                           f.channelId ? (
                             <Link className="k-fan k-fan-link" key={i} href={`/kiosk/c/${id}/fans/${f.channelId}`}>
                               <span className="k-fan-name">{f.author}</span>
-                              <span className="k-fan-meta">{fmtNum(f.videos)} Videos · {fmtNum(f.comments)} Komm.</span>
+                              <span className="k-fan-meta">{fmtNum(f.videos)} Videos · {fmtNum(f.comments)} Kommentare</span>
                             </Link>
                           ) : (
                             <div className="k-fan" key={i}>
                               <span className="k-fan-name">{f.author}</span>
-                              <span className="k-fan-meta">{fmtNum(f.videos)} Videos · {fmtNum(f.comments)} Komm.</span>
+                              <span className="k-fan-meta">{fmtNum(f.videos)} Videos · {fmtNum(f.comments)} Kommentare</span>
                             </div>
                           ),
                         )}
