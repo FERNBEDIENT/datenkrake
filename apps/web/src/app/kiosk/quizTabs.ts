@@ -76,7 +76,7 @@ export const MORE_GAMES: QuizTab[] = [
   {
     key: "friedhof",
     label: "Hype-Friedhof",
-    blurb: "Gibt's das schon — oder ist es längst eingestellt?",
+    blurb: "Gibt's das schon – oder ist es längst eingestellt?",
     // mdiGhost
     icon: "M12,2A9,9 0 0,0 3,11V22L6,19L9,22L12,19L15,22L18,19L21,22V11A9,9 0 0,0 12,2M9,9.75A1.25,1.25 0 0,1 10.25,11A1.25,1.25 0 0,1 9,12.25A1.25,1.25 0 0,1 7.75,11A1.25,1.25 0 0,1 9,9.75M15,9.75A1.25,1.25 0 0,1 16.25,11A1.25,1.25 0 0,1 15,12.25A1.25,1.25 0 0,1 13.75,11A1.25,1.25 0 0,1 15,9.75Z",
   },
