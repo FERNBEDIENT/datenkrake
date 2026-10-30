@@ -111,8 +111,8 @@
     font-weight: 500;
   }
   .k-page[data-kpage] .k-back:active { border-color: var(--primary-color); }
-  /* "↗ auf YouTube" / "↗ Kanal" inside the meta line: the text stays where it
-     is, the box around it is 48 px high */
+  /* a link inside the meta line (the channel on a video page): the text stays
+     where it is, the box around it is 48 px high */
   .k-page[data-kpage] .k-hero p a {
     display: inline-block;
     margin: -11px -8px;

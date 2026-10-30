@@ -9,7 +9,7 @@ import { Storyboard } from "@/components/Storyboard";
 import { Music } from "@/components/Music";
 import type { CtaStats, PronounStats } from "@/lib/api";
 import { resolveVideoTab } from "../../videoTabs";
-import { isChannelHidden } from "@/lib/kioskChannels";
+import { isChannelHidden, visibleChannels } from "@/lib/kioskChannels";
 import { categoryDe } from "@/lib/kioskCategories";
 import { CommentSignalsPanel } from "../../CommentSignalsPanel";
 
@@ -195,6 +195,9 @@ export default async function KioskVideoPage({
   // A video of a channel hidden from the kiosk is a 404 here too, or the channel
   // would still be named on every one of its video pages.
   if (await isChannelHidden(video.channelId)) notFound();
+  // The channel's name for the line under the title; the list is the request-cached
+  // one the kiosk layout already loaded.
+  const channel = (await safe(visibleChannels()))?.find((c) => c.id === video.channelId) ?? null;
 
   // The channel-wide language profile ("gesamt") gives context to this video's
   // own numbers; only needed on the Sprache tab, and degrades gracefully.
@@ -398,11 +401,12 @@ export default async function KioskVideoPage({
         llm.description.callsToAction.length > 0));
 
   return (
-    <div className="k-page" data-kpage="video" data-tab={tab}>
+    <div className="k-page" data-kpage="video" data-tab={tab} data-channel={video.channelId}>
       <div className="k-hero">
         <Link href={`/kiosk/c/${video.channelId}`} className="k-back">← Kanal</Link>
         <h1>{canonical?.title ?? video.id}</h1>
         <p>
+          <Link href={`/kiosk/c/${video.channelId}`}>{channel?.title ?? channel?.handle ?? "Kanal"}</Link> ·{" "}
           {fmtShort(latest?.views ?? null)} Aufrufe · {fmtDuration(video.durationS)} ·{" "}
           veröffentlicht am {fmtDateTime(video.publishedAt)}
         </p>
