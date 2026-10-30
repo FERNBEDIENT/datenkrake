@@ -26,7 +26,8 @@ import {
   filterStats,
   filterVideoChanges,
 } from "@/lib/kioskFilters";
-import { resolveTab, trendsHref } from "./overviewTabs";
+import { OVERVIEW_TABS, resolveTab, tabHref, trendsHref } from "./overviewTabs";
+import { TabPicker } from "./TabPicker";
 import { HalfLifePanel, HalfLifeEmpty } from "./HalfLifePanel";
 import { KeywordTrends } from "./KeywordTrends";
 import { SponsorsPanel, SponsorsEmpty } from "./SponsorsPanel";
@@ -1037,6 +1038,8 @@ export default async function KioskHome({
         (halfLife ? <HalfLifePanel data={halfLife} /> : <HalfLifeEmpty />)}
 
       {tab === "sprache" && <TranscriptPanel />}
+
+      <TabPicker tabs={OVERVIEW_TABS} active={tab} href={tabHref} />
     </div>
   );
 }

@@ -19,7 +19,8 @@ import { ChannelBarcode } from "../../ChannelBarcode";
 import { TranscriptPanel } from "../../TranscriptPanel";
 import { ChannelPosts } from "@/components/ChannelPosts";
 import { ChannelContent } from "@/components/ChannelContent";
-import { resolveChannelTab } from "../../channelTabs";
+import { CHANNEL_TABS, channelTabHref, resolveChannelTab } from "../../channelTabs";
+import { TabPicker } from "../../TabPicker";
 import { assertChannelVisible } from "@/lib/kioskChannels";
 import { ChannelSteckbrief } from "../../ChannelSteckbrief";
 import { categoryDe } from "@/lib/kioskCategories";
@@ -629,6 +630,8 @@ export default async function KioskChannelPage({
       {tab === "ideen" && (
         <VideoIdeas channelId={id} analyzedVideos={videos.filter((v) => v.has_ai).length} />
       )}
+
+      <TabPicker tabs={CHANNEL_TABS} active={tab} href={(k) => channelTabHref(id, k)} />
     </div>
   );
 }

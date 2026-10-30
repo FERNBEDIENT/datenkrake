@@ -8,7 +8,8 @@ import { Heatmap } from "@/components/Heatmap";
 import { Storyboard } from "@/components/Storyboard";
 import { Music } from "@/components/Music";
 import type { CtaStats, PronounStats } from "@/lib/api";
-import { resolveVideoTab, videoTabHref } from "../../videoTabs";
+import { VIDEO_TABS, resolveVideoTab, videoTabHref } from "../../videoTabs";
+import { TabPicker } from "../../TabPicker";
 import { isChannelHidden, visibleChannels } from "@/lib/kioskChannels";
 import { categoryDe } from "@/lib/kioskCategories";
 import { trendsHref } from "../../overviewTabs";
@@ -927,6 +928,8 @@ export default async function KioskVideoPage({
           </section>
         </>
       )}
+
+      <TabPicker tabs={VIDEO_TABS} active={tab} href={(k) => videoTabHref(id, k)} />
     </div>
   );
 }
