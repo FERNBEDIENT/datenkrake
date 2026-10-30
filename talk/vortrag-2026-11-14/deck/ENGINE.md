@@ -120,11 +120,22 @@ variables of the file.
 
 ### Layout rules
 
-- `ctx.kit.view(el, { headline, subtitle, badges, fill, wide })` builds the HA view: the
-  headline (one full German sentence, the finding) as the view header, an optional row of
+- `ctx.kit.view(el, { headline, subtitle, badges, fill, wide, layout })` builds the HA view:
+  the headline (one full German sentence, the finding) as the view header, an optional row of
   badges, and a 12-column grid. `v.add(node, { span: 1–12, start, row, fill })` places a
   card. `fill: true` on both the view and the cell lets a graph card take the remaining height.
+- Two layouts, nothing else (design review): the chart over all 12 columns, or 8 + 4 when the
+  right card carries the number from the headline. `view({ layout: "12" })` or
+  `view({ layout: "8+4" })` and `v.add(card)` without `span` takes the next width
+  (`"6+6"` and `"4+4+4"` exist for tiles and badge rows). A second message goes into the
+  notes, not into a side card.
 - At most three cards on a slide, usually one or two. Lots of dark space. Left-aligned.
+- Chapter slides: no card. Use the view header itself:
+  `K.view(el, { headline: "Videos & Shorts", subtitle: "…", badges: [ …number badges…, K.personBadge({ name: "Linus", stateText: "spricht" }) ] })`.
+- Readable from the back row: anything the audience must read is at least 28 px on stage
+  (14 HA px: body text, entity rows, tile names, `badge({ size: "l" })`). 24 px only for
+  axis ticks, context lines and dense chart category labels; 20 px (badge labels) only for
+  small print. Never set font sizes in a slide.
 - The headline wraps at about 760 HA px (1.520 stage px) and is balanced; keep it to two
   lines. `wide: true` lifts the limit (title slides only).
 - Group cards vertically with `ctx.kit.stack([a, b])`, side by side with `{ horizontal: true }`.
@@ -192,29 +203,42 @@ names without prefix (`"youtube"`); add missing ones to `scripts/mdi-icons.txt` 
 
 | Builder | Options | Methods |
 |---|---|---|
-| `view(el, o)` | `headline`, `subtitle`, `badges` (options or elements), `fill`, `wide` | returns `{ el, header, headline, grid, add(node, { span, start, row, fill }) }` |
+| `view(el, o)` | `headline`, `subtitle`, `badges` (options or elements), `fill`, `wide`, `layout: "12"\|"8+4"\|"6+6"\|"4+4+4"` | returns `{ el, header, headline, grid, add(node, { span, start, row, fill }) }` |
 | `stack(children, o)` | `horizontal`, `gap: "l"` | |
-| `card(o)` | `header`, `icon`, `content` (node, array or text), `footer`, `class`, `dim` | |
-| `tile(o)` | `icon`, `name`, `state`, `color`, `active` (false = grey), `vertical`, `badge: { icon, color }`, `feature` (node), `initials`/`person` | `setState`, `setName`, `setActive(on, color)` |
+| `card(o)` | `header`, `icon` (left of the title, as HA's entities card), `content` (node, array or text), `footer`, `chevron` ("›" right, as HA's graph cards), `class`, `dim` | |
+| `tile(o)` | `icon`, `name`, `state`, `color`, `active` (false = grey), `vertical`, `badge: { icon, color }`, `feature` (node), `person` (a person entity: `mdi:account`, blue by default), `picture` (image URL in the circle) | `setState`, `setName`, `setActive(on, color)` |
 | `controlBar(o)` | `value` 0–1, `color`, `handle` | `set(v)` (animated) |
-| `toggle(o)` | `checked`, `disabled`, `onChange` | `set(on)` (animated), `.checked` |
-| `entityRow(o)` | `icon`, `color`, `name`, `secondary` (HA "last changed" line), `state` or `toggle: bool`, `dim`, `initials`/`person` | `setState`, `setSecondary`, `setDim`, `.toggle` |
-| `entitiesCard(o)` | `header`, `headerIcon`, `rows` (options or rows), `footer` | `.rows` |
+| `toggle(o)` | `checked`, `disabled`, `size: "row"` (38×20 like `ha-entity-toggle`; default 48×24), `onChange` | `set(on)` (animated), `.checked` |
+| `entityRow(o)` | `icon`, `color`, `name`, `secondary` (HA "last changed" line), `state` or `toggle: bool` (row-sized switch), `dim`, `person`, `picture` | `setState`, `setSecondary`, `setDim`, `.toggle` |
+| `entitiesCard(o)` | `header`, `headerIcon` (left of the title), `rows` (options or rows), `footer` | `.rows` |
 | `sensorCard(o)` | `name`, `icon`, `value` (formatted string), `unit`, `secondary`, `size: "l"\|"xl"\|"hero"` (56/80/112 px), `tone: "point"\|"room"`, `color` (icon) | `setValue(v, unit)`, `setSecondary` |
-| `graphCard(o)` | `header`, `icon`, `context` (the one line under the chart), `height`, `minHeight` | `.chartEl`, `setContext` |
+| `graphCard(o)` | `header`, `context` (the one line under the chart), `chevron` (default true: "›" right of the title, as HA's history card; an `icon` is ignored), `height`, `minHeight` | `.chartEl`, `setContext` |
 | `markdownCard(o)` | `title`, `text` (string or array of strings/nodes), `html`, `content`, `textOnly` | |
 | `heading(o)` | `text`, `icon`, `style: "subtitle"`, `badges: [{ icon, text, color }]` | |
-| `badge(o)` | `icon`, `label` (small, above), `content`, `color`, `person`/`initials` | `setContent` |
+| `badge(o)` | `icon`, `label` (small, above, 20 px), `content`, `color`, `size: "l"` (content 28 px: use it for names the room must read), `person` (`mdi:account` in the badge colour), `picture` | `setContent` |
 | `button(o)` | `label`, `icon`, `variant: "plain"\|"neutral"`, `onClick` | |
-| `personTile(o)` | `name`, `channel`, `state: "home"\|"unsure"\|"away"` (Zuhause / Unterwegs? / Abwesend), `stateText`, `vertical` | |
-| `personBadge(o)` | `name`, `state`, `stateText` | |
+| `personTile(o)` | `name`, `channel`, `state: "home"\|"unsure"\|"away"` (Zuhause / Unterwegs? / Abwesend), `stateText`, `vertical`, `picture` | |
+| `personBadge(o)` | `name`, `state`, `stateText`, `size: "l"` (name as content in 28 px, state only as icon colour; `showState: true` adds it as small label), `picture` | |
 | `updateTile(o)` | `name`, `latest`, `state` | |
 | `logbookCard(o)` | `header`, `date`, `entries: [{ icon, color, name, message, time, context }]` | `addEntry(e, atTop)` |
 | `dialog(o)` | `title`, `subtitle`, `content`, `action` (icon right), `wide`, `top` | `.box`, `.body` |
 | `moreInfo(o)` | `title`, `icon`, `color`, `state`, `unit`, `changed`, `row`, `content`, `attributes: [[key, value]]`, `attributesTitle`, `open` | `setOpen(bool)` (animated) |
-| `assist(o)` | `messages: [{ from: "user"\|"hass", text }]`, `shown`, `placeholder` | `show(n)` |
+| `assist(o)` | `messages: [{ from: "user"\|"hass", text }]`, `pipeline` (default "Datenkrake"; the title is always "Assist"), `shown`, `placeholder` | `show(n)` |
 | `reveal(el, visible, { gone })` | fade an element in/out without moving the layout (`gone` removes it from the flow) | |
-| `icon(name, { size, color })`, `h(tag, props, ...children)`, `color(meaning)`, `userBadge(name)` | small helpers | |
+| `icon(name, { size, color })`, `h(tag, props, ...children)`, `color(meaning)`, `userBadge(name)`, `initials(name)` | small helpers | |
+| `EMOJI_FONT` | font stack for emoji shown as data: `style: { fontFamily: K.EMOJI_FONT }` | |
+
+Persons as HA shows them: on dashboards a person without a picture is the `mdi:account` icon
+in the state colour (green Zuhause, blue Unterwegs?, grey Abwesend) with HA's small state
+badge on tiles. Initials (HA's rule: first letter of up to three words, "Andreas" → "A") appear
+only in Settings → Personen and the sidebar user. The old `initials` option on tiles and rows
+now also shows the icon; `showInitials: true` forces letters.
+
+Emoji: body text, chart labels and tiles use Roboto with the bundled "Deck Emoji" font
+(Noto Color Emoji subset) behind it, so emoji look the same on every laptop. A slide that sets
+its own font stack for emoji uses `K.EMOJI_FONT`. After adding emoji to slides or after a data
+refresh run `python -I scripts/build_emoji_subset.py` (it scans deck-data.json, notizen.json,
+slides/*.js and kit.html).
 
 HA idiom that works: a channel is an entity (`sensor.simon42_abonnenten` as the name of a
 sensor card), numbers are states, the [Methode] is the attributes view of a more-info dialog,
@@ -236,19 +260,39 @@ el._mi = mi;                       // step(): el._mi.setOpen(n >= 1)
 ECharts 6.1 with the HA theme, SVG renderer. Every helper takes the target element (usually
 `graphCard(...).chartEl`) and returns the ECharts instance. Colours by meaning: give a row a
 channel `key` and `room: ctx.room` and present creators turn blue; `color: "point"` marks the
-one record or answer (once per slide); everything else is grey. Value axes start at 0 with
-round ticks, German labels, and the `unit` is the axis name: always pass it. Labels sit at the
-data; no legends. The one context line goes into `graphCard({ context })`.
+one record or answer (once per slide); everything else is grey (HA neutral-40). Value axes
+start at 0 with round ticks, German labels, and the `unit` is the axis name: always pass it.
+Labels sit at the data; no legends. The one context line goes into `graphCard({ context })`.
+
+Rules the helpers apply for you (design review):
+
+- **Blue only where it separates.** `roomColor: "auto"` (default in `bars`, `dots`, `slope`,
+  `clock`, `smallMultiples`): if every keyed row of a chart is in the room, room colour carries
+  no information and those rows are grey; orange stays on the answer, and with
+  `labels: "highlight"` only the orange bar gets a number. Mark the one or two names from the
+  headline with `color: "room"` yourself, or pass `roomColor: "always"` to keep the old
+  behaviour. Then the context line must not say „blau: heute hier“.
+- Bar value labels are 32 px on a card-coloured background (they stay readable on grid and
+  reference lines); in dense lists they shrink to the row height, never below the category size.
+- The y unit stands directly above the axis, as in HA. Mark labels sit above it.
+- No axis name under time axes and under year/date categories (HA shows none); the period goes
+  into the context line. `x.showUnit: true` brings it back.
+- Category labels always include the last one (2026) and step back evenly; `x.every: 2` forces
+  the step. `x.partial: "bis " + F.dayMonth(ctx.data.meta.snapshot_utc)` marks an unfinished
+  last period: dashed last segment and a second line under the last label.
+- Value x-axes that start at 0 next to a y-axis at 0 drop the duplicate "0" at the origin.
+- Scatter points draw at full opacity in the theme, also in your own `C.init` options.
 
 ```js
 C.bars(el, { rows: [{ label, value, key?, color?, labelText?, showLabel? }], unit: "Wörter pro Minute", room: ctx.room,
   format: F.num, axisFormat: F.short, sort: "desc"|"asc"|"none", labels: "highlight"|"all"|"none",
-  ref: { value: 167, label: "Median 167" }, max, ticks: 5 })
-  // sorted horizontal bars, value labels on room/point bars; up to about 20 rows fit a full-height card
+  ref: { value: 167, label: "Median 167" }, max, ticks: 5, roomColor: "auto"|"always", categoryFontSize })
+  // sorted horizontal bars, value labels on room/point bars; at most about 12 rows for 28 px names,
+  // more only with categoryFontSize: 12 * z (24 px) as the dense exception
 
 C.line(el, { series: [{ name, data: [[x, y], …] | [y, …], color, area, markers, endLabel, endValue, endLabelText, step }],
-  x: { type: "category"|"time"|"value", data, unit: "Jahr", format, years }, y: { unit: "Videos", format, min, max },
-  marks: [{ x: "2021", label: "Shorts in DE" }], yMarks: [{ y, label }] })
+  x: { type: "category"|"time"|"value", data, unit, showUnit, format, years, every, partial: "bis 30. Okt." },
+  y: { unit: "Videos", format, min, max }, marks: [{ x: "2021", label: "Shorts in DE" }], yMarks: [{ y, label }] })
   // series names stand at the line ends (pushed apart when they collide)
 
 C.slope(el, { left: "2024", right: "2026", rows: [{ label, a, b, key?, color?, endText? }], format: (v) => F.pct(v), room })
@@ -268,7 +312,7 @@ C.smallMultiples(el, { panels: [{ title, key?, color?, data: [y, …] }], column
 C.waffle(el, { total: 39, parts: [{ count: ctx.room.count(), color: "room" }], columns: 13 })  // DOM; .cells for reveals
 
 C.init(el, option)   // any other ECharts option with the HA theme
-C.color("room"), C.rowColor(row, room), C.scale(max, ticks), C.textWidth(text, px)
+C.color("room"), C.rowColor(row, room), C.autoRoom(rows, room, mode), C.scale(max, ticks), C.textWidth(text, px)
 ```
 
 To change a chart in a reveal step, keep the instance (`el._chart = C.bars(...)`) and call
@@ -322,13 +366,20 @@ request worked ("Live-API ok 20:15" or "Snapshot").
 Format in `CONTRACT.md`. Templates `{{path|formatter}}`:
 
 - `shorts.values.shorts_2026|num` (facts are implied; `facts.` may be written out),
-  `shorts.rows.0.wpm`, `meta.snapshot_label`, `channels.simon42.subs|short`,
-  `channels.simon42.title`;
+  `meta.snapshot_label`, `channels.simon42.subs|short`, `channels.simon42.title`;
+- rows by key, not by position: `herzen.rows[ch=flotomation].heart_share|share`,
+  `shorts.series[year=2021].shorts|num`, `besitzer.rows[ch=spiel_und_zeug].offenbar|num`. A `[field=value]`
+  step picks the first element whose field equals the value (numbers compare as numbers,
+  quotes around the value are optional), so the number stays with its name when the order
+  changes after a refresh. `rows.0` and `rows[0]` still pick by position; use them only where
+  the position is the point ("the record holder");
 - from the toggles: `room.count`, `room.total`, `room.names`, `room.share.views|pct`,
   `room.sum.views|short`;
 - formatters: `raw num short rate factor dec dec0 dec2 pct pct0 pct1 pctSigned share pp
   signed dur hours date dateLong dateNum dayMonth month monthLong monthShort time clock
-  stamp stand upper quote`. Without a formatter numbers use `short`.
+  stamp stand upper quote`, plus for spoken text `share0` (0.097 → „10 %“), `share1`
+  (0.097 → „9,7 %“), `nodec` (9.7 → „10 %“, same as `pct0`) and `int` (12.6 → „13“).
+  Without a formatter numbers use `short`. On slides keep NAKO (one decimal below 10 %).
 - A path that does not resolve shows as `[?path]` in red in the presenter view and the PDFs.
 - `{ "nurWennDa": "smartrev" | ["a", "b"], "text": "…", "sonst": "…" }`: the presenter shows
   the text while the creator is present, otherwise struck through with "[nur wenn da]" and the

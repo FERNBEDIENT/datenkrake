@@ -80,8 +80,32 @@ body.presenter {
   color: var(--secondary-text-color);
   font-variant-numeric: tabular-nums;
 }
-.presenter .p-topbar .ha-tab.over .p-tab-time {
+.presenter .p-topbar .ha-tab.over .p-tab-time,
+.presenter .p-topbar .ha-tab.over {
   color: var(--warning-color);
+}
+.presenter .p-topbar .ha-tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.presenter .p-topbar .ha-tab {
+  flex: none;
+}
+@media (max-width: 1500px) {
+  .presenter .p-topbar .ha-tab {
+    padding: 0 var(--ha-space-2);
+  }
+  .presenter .p-topbar .p-status .badge-label {
+    display: none;
+  }
+}
+@media (max-width: 1300px) {
+  .presenter .p-topbar .p-status .ha-badge:not(.p-room):not(.p-black-flag) {
+    display: none;
+  }
+}
+.presenter .p-timer .ha-entity-row .info > * {
+  white-space: normal;
 }
 .presenter .p-topbar .p-status {
   display: flex;

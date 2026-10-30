@@ -159,11 +159,13 @@
       el.tRows.appendChild(K.entityRow({ icon: "view-dashboard", name: Deck.PART_TITLES[cur.part] || cur.part, secondary: "Teil", state: mmss(pe) + " / " + mmss(pp), color: pe > pp ? "var(--warning-color)" : null }));
       el.tRows.appendChild(K.entityRow({ icon: "timer-outline", name: def.title || def.id, secondary: "Folie", state: mmss(se) + " / " + mmss(sp), color: se > sp ? "var(--warning-color)" : null }));
     }
-    // tab labels with elapsed / planned per part
+    // elapsed / planned only on the active tab (and a mark on parts that ran over), so all
+    // nine tabs fit on a 1280 px laptop screen; the timer card has the numbers
     el.topbar.querySelectorAll(".ha-tab").forEach(function (t) {
       var id = t.dataset.id;
       var e = el2.parts[id] || 0, p = planMs(pl.parts[id] || 0);
-      t.querySelector(".p-tab-time").textContent = p ? (e ? mmss(e) + "/" : "") + mmss(p) : "";
+      var active = cur && cur.part === id;
+      t.querySelector(".p-tab-time").textContent = active && p ? (e ? mmss(e) + "/" : "") + mmss(p) : "";
       t.classList.toggle("over", p > 0 && e > p);
     });
   }

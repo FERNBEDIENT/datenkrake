@@ -11,7 +11,7 @@
   var instances = [];
   var themes = {};
   var Charts = { static: false };
-  var FONT = "Roboto, Noto, sans-serif";
+  var FONT = 'Roboto, "Deck Emoji", Noto, sans-serif';
 
   function css(name, el) {
     return getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
@@ -35,10 +35,21 @@
   // Colour of a row: explicit colour wins; else a channel key that is in the room is "room"; else "rest".
   function rowColor(row, room) {
     if (row.color) return row.color;
-    if (row.key && room && room.has && room.has(row.key)) return "room";
+    if (row.key && row.key !== "fernbedient" && room && room.has && room.has(row.key)) return "room";
     return "rest";
   }
   Charts.rowColor = rowColor;
+  // Blue only means something when the same chart also shows channels that are not here.
+  // With roomColor "auto" (default) a chart whose keyed rows are all in the room colours them
+  // grey; "always" keeps them blue. Explicit row colours are never changed.
+  var NOBODY = { has: function () { return false; } };
+  function autoRoom(rows, room, mode) {
+    if (!room || mode === "always") return room;
+    var keyed = (rows || []).filter(function (r) { return r.key && r.key !== "fernbedient"; });
+    var anyAbsent = keyed.some(function (r) { return !room.has(r.key); });
+    return anyAbsent ? room : NOBODY;
+  }
+  Charts.autoRoom = autoRoom;
   function isHi(c) { return c === "room" || c === "point"; }
 
   // Text width in px with the deck font (for axis gutters; ECharts' own containLabel is unreliable here).
@@ -76,6 +87,8 @@
       textStyle: { color: text, fontFamily: FONT, fontSize: fs },
       title: { textStyle: { color: text, fontSize: 14 * z, fontWeight: 500 }, subtextStyle: { color: muted } },
       line: { lineStyle: { width: 2 * z }, showSymbol: false, symbolSize: 8 * z, symbol: "circle", smooth: false },
+      // ECharts draws scatter points at opacity 0.8, which shifts room blue and point orange
+      scatter: { itemStyle: { opacity: 1 } },
       categoryAxis: cat, valueAxis: axis(), timeAxis: axis(), logAxis: axis(),
       legend: { textStyle: { color: text, fontSize: fs } },
       tooltip: {
@@ -158,24 +171,31 @@
     var dataMax = Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([o.ref ? o.ref.value : 0, 0]));
     var sc = o.max != null ? { min: 0, max: o.max, step: o.interval || niceStep(o.max, o.ticks || 5) } : scale(dataMax, o.ticks || 5);
     var catSize = o.categoryFontSize || s.label;
+    // value labels 16 HA px (32 px on stage), smaller only when the bars are too close for it
+    var topPad = (o.ref ? 32 : 20) * s.z; // graph card headers have no bottom padding (as in HA)
+    var plotH = (el.clientHeight || 600) - topPad - (labels === "all" ? 28 : 56) * s.z;
+    var band = rows.length ? plotH / rows.length : plotH;
+    var valueSize = Math.round(Math.min(16 * s.z, Math.max(catSize, band * 0.85)));
+    var room = autoRoom(rows, o.room, o.roomColor);
     var hiCat = {};
     var data = rows.map(function (r) {
-      var c = rowColor(r, o.room);
+      var c = rowColor(r, room);
       hiCat[r.label] = isHi(c);
       var show = labels === "all" || (labels === "highlight" && isHi(c)) || r.showLabel;
       return {
         value: r.value, name: r.label,
         itemStyle: { color: color(c), borderRadius: [0, 4 * s.z, 4 * s.z, 0] },
-        label: { show: !!show, position: "right", distance: 6 * s.z, color: text, fontSize: s.label, fontWeight: isHi(c) ? 500 : 400,
+        label: { show: !!show, position: "right", distance: 6 * s.z, color: text, fontSize: valueSize, fontWeight: isHi(c) ? 500 : 400,
+          backgroundColor: color("card"), padding: [0, 2 * s.z],
           formatter: function () { return r.labelText != null ? r.labelText : fmt(r.value); } },
       };
     });
     var cats = rows.map(function (r) { return r.label; });
     var left = maxWidth(cats, catSize, 400) + 10 * s.z;
-    var valueLabelW = maxWidth(rows.map(function (r) { return r.labelText != null ? r.labelText : fmt(r.value); }), s.label, 500);
+    var valueLabelW = maxWidth(rows.map(function (r) { return r.labelText != null ? r.labelText : fmt(r.value); }), valueSize, 500) + 4 * s.z;
     return init(el, {
       grid: { left: left, right: Math.max(valueLabelW + 12 * s.z, textWidth(axisFmt(sc.max), s.axis) / 2 + 4 * s.z),
-        top: o.ref ? 32 * s.z : 4 * s.z, bottom: labels === "all" ? 28 * s.z : 56 * s.z },
+        top: topPad, bottom: labels === "all" ? 28 * s.z : 56 * s.z },
       xAxis: {
         type: "value", min: 0, max: sc.max, interval: sc.step,
         name: o.unit || "", nameLocation: "middle", nameGap: (labels === "all" ? 10 : 36) * s.z,
@@ -220,13 +240,27 @@
   }
 
   // ---------- line over time ----------
-  // Charts.line(el, { series: [{ name, data: [[x, y]…] | [y…], color, area, endLabel, endValue, markers, step }],
-  //   x: { type: "time"|"category"|"value", data, unit, format, years, min, max }, y: { unit, format, min: 0, max },
-  //   marks: [{ x, label }], yMarks: [{ y, label }] })
+  // Category data that are years or dates: such an x-axis gets no axis name, as in HA.
+  function dateLike(list) {
+    if (!list || !list.length) return false;
+    return list.every(function (v) {
+      var t = String(v);
+      return /^(19|20)\d{2}$/.test(t) || /^\d{4}-\d{2}(-\d{2})?/.test(t) || /^\d{1,2}\.\d{1,2}\.(\d{4})?$/.test(t) ||
+        /^\d{2}\.\d{4}$/.test(t) || /^Q\d\s?\d{2,4}$/.test(t);
+    });
+  }
+  // Charts.line(el, { series: [{ name, data: [[x, y]…] | [y…], color, area, endLabel, endValue, endLabelText, markers, step }],
+  //   x: { type: "time"|"category"|"value", data, unit, showUnit, format, years, every, partial, min, max },
+  //   y: { unit, format, min: 0, max }, marks: [{ x, label }], yMarks: [{ y, label }] })
+  // x.unit is shown on value axes and on category axes that are not dates; time axes and
+  // year/date categories get no axis name (HA shows none) unless x.showUnit: true.
+  // Category labels always include the last one (e.g. 2026) and step back evenly; x.every
+  // forces the step. x.partial ("bis 30. Okt.") marks an unfinished last period: the last
+  // segment is dashed and the last category label gets the text as a second line.
   Charts.line = function (el, o) {
     var s = sizes(el);
     var x = o.x || {}, y = o.y || {};
-    var text = color("text");
+    var text = color("text"), muted = color("muted");
     var yFmt = y.format || fmtShort;
     var xType = x.type || "time";
     var xFmt = x.format || (xType === "time" ? function (v) {
@@ -237,45 +271,88 @@
     (o.series || []).forEach(function (sr) { sr.data.forEach(function (d) { allY.push(Array.isArray(d) ? d[1] : d && d.value != null ? d.value : d); }); });
     var sc = y.max != null ? { min: y.min || 0, max: y.max, step: y.interval || niceStep(y.max - (y.min || 0), 5) } : scale(Math.max.apply(null, allY.concat([0])), 5, y.min || 0);
     var left = maxWidth(ticks(sc).map(yFmt), s.axis) + 8 * s.z;
-    var series = (o.series || []).map(function (sr, i) {
+    var showXName = !!x.unit && (x.showUnit === true ||
+      (x.showUnit !== false && (xType === "value" || (xType === "category" && !dateLike(x.data)))));
+    var partial = x.partial && xType !== "value" ? String(x.partial) : null;
+    function endLabelFor(sr, cn) {
+      return sr.endLabel === false ? undefined : {
+        show: true, color: text, fontSize: s.label, distance: 8 * s.z, fontWeight: isHi(cn) ? 500 : 400,
+        formatter: function (p) {
+          if (sr.endLabelText != null) return sr.endLabelText;
+          var v = Array.isArray(p.value) ? p.value[1] : p.value;
+          return sr.name + (sr.endValue ? "  " + yFmt(v) : "");
+        },
+      };
+    }
+    var series = [];
+    (o.series || []).forEach(function (sr, i) {
       var cn = sr.color || (i === 0 ? "point" : "rest");
       var c = color(cn);
-      return {
-        type: "line", name: sr.name, data: sr.data, step: sr.step || false, symbol: "circle", showSymbol: !!sr.markers,
+      var base = {
+        type: "line", name: sr.name, step: sr.step || false, symbol: "circle", showSymbol: !!sr.markers,
         symbolSize: 8 * s.z, z: cn === "rest" ? 2 : 3,
         lineStyle: { color: c, width: sr.width ? sr.width * s.z : s.line, cap: "round", join: "round" },
-        itemStyle: { color: c, borderColor: color("card"), borderWidth: 2 * s.z },
+        itemStyle: { color: c, borderColor: color("card"), borderWidth: 2 * s.z, opacity: 1 },
         areaStyle: sr.area ? { color: c, opacity: 0.12 } : undefined,
-        endLabel: sr.endLabel === false ? undefined : {
-          show: true, color: text, fontSize: s.label, distance: 8 * s.z, fontWeight: isHi(cn) ? 500 : 400,
-          formatter: function (p) {
-            if (sr.endLabelText != null) return sr.endLabelText;
-            var v = Array.isArray(p.value) ? p.value[1] : p.value;
-            return sr.name + (sr.endValue ? "  " + yFmt(v) : "");
-          },
-        },
         emphasis: { disabled: true },
       };
+      var n = sr.data.length;
+      if (partial && n >= 2) {
+        var pairs = Array.isArray(sr.data[0]);
+        // the tail holds only the last two points (as [index, value] on a category axis): leading
+        // gaps would leave ECharts without a start for the end label (NaN position on first draw)
+        var yv = function (d) { return d && d.value != null ? d.value : d; };
+        var tail = pairs ? sr.data.slice(-2) : [[n - 2, yv(sr.data[n - 2])], [n - 1, yv(sr.data[n - 1])]];
+        series.push(Object.assign({}, base, { data: sr.data.slice(0, -1), endLabel: undefined }));
+        series.push(Object.assign({}, base, { data: tail, endLabel: endLabelFor(sr, cn),
+          lineStyle: Object.assign({}, base.lineStyle, { type: [6 * s.z, 5 * s.z] }) }));
+      } else {
+        series.push(Object.assign({}, base, { data: sr.data, endLabel: endLabelFor(sr, cn) }));
+      }
     });
     var endW = maxWidth((o.series || []).map(function (sr) { return sr.endLabelText || (sr.name + (sr.endValue ? "  0.000" : "")); }), s.label, 500);
+    var right = o.rightPad != null ? o.rightPad * s.z : endW + 16 * s.z;
     var markData = (o.marks || []).map(function (m) { return { xAxis: m.x, label: { formatter: m.label || "" } }; })
       .concat((o.yMarks || []).map(function (m) { return { yAxis: m.y, label: { formatter: m.label || "", position: "insideEndTop" } }; }));
     if (markData.length && series[0]) {
+      // mark labels sit above the y unit, which stays right next to the axis (as in HA)
       series[0].markLine = { silent: true, symbol: "none", animation: false, lineStyle: dashed(s),
-        label: { color: color("muted"), fontSize: s.small, position: "end", distance: 4 * s.z }, data: markData };
+        label: { color: muted, fontSize: s.small, position: "end", distance: 30 * s.z }, data: markData };
     }
+    // category labels: always the last one, then every k-th going back
+    var catInterval = "auto";
+    if (xType === "category" && x.data && x.data.length) {
+      var nCat = x.data.length;
+      if (x.every || (!x.format && x.interval == null)) {
+        var labW = maxWidth(x.data.map(function (v) { return String(v); }), s.axis) + 16 * s.z;
+        var plotW = Math.max(100, (el.clientWidth || 800) - left - right);
+        var every = x.every || Math.max(1, Math.ceil((nCat * labW) / plotW));
+        catInterval = function (k) { return (nCat - 1 - k) % every === 0; };
+      }
+    }
+    var labelFmt = function (v, k) {
+      var t = xFmt ? xFmt(v, k) : String(v);
+      if (partial && xType === "category" && k === x.data.length - 1) return t + "\n{p|" + partial + "}";
+      return t;
+    };
+    var bottom = (showXName ? 60 : 30) * s.z + (partial && xType === "category" ? s.small * 1.4 : 0);
     var inst = init(el, {
-      grid: { left: left, right: o.rightPad != null ? o.rightPad * s.z : endW + 16 * s.z, top: (markData.length ? 64 : 40) * s.z, bottom: x.unit ? 60 * s.z : 30 * s.z },
+      grid: { left: left, right: right, top: (markData.length ? 72 : 40) * s.z, bottom: bottom },
       xAxis: {
         type: xType, data: x.data, min: x.min, max: x.max, interval: x.interval, minInterval: x.minInterval,
         boundaryGap: xType === "category" ? false : undefined,
-        name: x.unit || "", nameLocation: "middle", nameGap: 36 * s.z,
-        axisLabel: { formatter: xFmt || undefined, hideOverlap: true },
+        name: showXName ? x.unit : "", nameLocation: "middle", nameGap: (36 * s.z) + (partial && xType === "category" ? s.small * 1.4 : 0),
+        axisLabel: {
+          formatter: xFmt || partial ? labelFmt : undefined, hideOverlap: catInterval === "auto", interval: catInterval,
+          alignMinLabel: xType === "value" ? undefined : "left",
+          showMinLabel: xType === "value" && sc.min === 0 && (x.min == null || x.min === 0) ? false : undefined,
+          rich: { p: { fontSize: s.small, color: muted, lineHeight: s.small * 1.4 } },
+        },
         splitLine: { show: xType !== "category" },
       },
       yAxis: {
         type: "value", min: sc.min, max: sc.max, interval: sc.step,
-        name: y.unit || "", nameGap: (markData.length ? 40 : 14) * s.z, nameTextStyle: { align: "left", padding: [0, 0, 0, -left] },
+        name: y.unit || "", nameGap: 14 * s.z, nameTextStyle: { align: "left", padding: [0, 0, 0, -left] },
         axisLabel: { formatter: yFmt },
       },
       tooltip: Charts.static ? undefined : { trigger: "axis" },
@@ -292,11 +369,12 @@
     var fmt = o.format || F().num;
     var text = color("text"), muted = color("muted");
     var rows = o.rows || [];
+    var room = autoRoom(rows, o.room, o.roomColor);
     var maxV = o.max || scale(Math.max.apply(null, rows.map(function (r) { return Math.max(r.a, r.b); }).concat([0])), 4).max;
     var leftTexts = rows.map(function (r) { return r.label + "  " + fmt(r.a); });
     var rightTexts = rows.map(function (r) { return fmt(r.b) + (r.endText ? "  " + r.endText : ""); });
     var series = rows.map(function (r, i) {
-      var cn = rowColor(r, o.room);
+      var cn = rowColor(r, room);
       var c = color(cn);
       var lab = function (pos, txt) {
         return { show: true, position: pos, distance: 12 * s.z, fontSize: s.label, color: isHi(cn) ? text : muted, fontWeight: isHi(cn) ? 500 : 400, formatter: txt };
@@ -326,11 +404,12 @@
     var fmt = o.format || F().num;
     var text = color("text"), muted = color("muted");
     var rows = o.rows || [];
+    var room = autoRoom(rows, o.room, o.roomColor);
     var cats = rows.map(function (r) { return r.label; });
     var pts = [], lines = [], all = [], hiCat = {}, labelTexts = [];
     rows.forEach(function (r) {
       var vals = r.values || [{ value: r.value }];
-      var rc = rowColor(r, o.room);
+      var rc = rowColor(r, room);
       hiCat[r.label] = isHi(rc) || vals.some(function (v) { return v.color && isHi(v.color); });
       var top = Math.max.apply(null, vals.map(function (v) { return v.value; }));
       vals.forEach(function (v) {
@@ -339,8 +418,9 @@
         var show = v.label != null || o.labels === "all" || (o.labels !== "none" && isHi(cn) && v.value === top);
         var txt = v.label != null ? v.label : fmt(v.value);
         if (show) labelTexts.push(txt);
-        pts.push({ value: [v.value, r.label], itemStyle: { color: color(cn) },
-          label: { show: show, formatter: txt, position: "right", color: text, fontSize: s.label, distance: 12 * s.z } });
+        pts.push({ value: [v.value, r.label], itemStyle: { color: color(cn), opacity: 1 },
+          label: { show: show, formatter: txt, position: v.labelPos || "right", color: text, fontSize: s.label, distance: 12 * s.z,
+            backgroundColor: color("card"), padding: [0, 2 * s.z] } });
       });
       if (vals.length > 1 && o.connect !== false) {
         var lo = Math.min.apply(null, vals.map(function (v) { return v.value; }));
@@ -351,7 +431,7 @@
     var sc = o.max != null ? { min: o.min || 0, max: o.max, step: o.interval || niceStep(o.max - (o.min || 0), 4) } : scale(Math.max.apply(null, all.concat([o.ref ? o.ref.value : 0, 0])), 4, o.min || 0);
     return init(el, {
       grid: { left: maxWidth(cats, s.label) + 12 * s.z, right: Math.max(maxWidth(labelTexts, s.label) + 20 * s.z, textWidth(axisFmt(sc.max), s.axis) / 2 + 4 * s.z),
-        top: o.ref ? 32 * s.z : 8 * s.z, bottom: 56 * s.z },
+        top: o.ref ? 32 * s.z : 20 * s.z, bottom: 56 * s.z },
       xAxis: { type: "value", min: sc.min, max: sc.max, interval: sc.step, name: o.unit || "", nameLocation: "middle", nameGap: 36 * s.z,
         axisLabel: { formatter: axisFmt } },
       yAxis: { type: "category", inverse: true, data: cats, splitLine: { show: true },
@@ -398,14 +478,14 @@
       return { xAxis: idx, label: { formatter: m.label || "" } };
     });
     return init(el, {
-      grid: { left: maxWidth(ticks(sc).map(fmtShort), s.axis) + 8 * s.z, right: 16 * s.z, top: (marks.length ? 64 : 40) * s.z, bottom: 60 * s.z },
+      grid: { left: maxWidth(ticks(sc).map(fmtShort), s.axis) + 8 * s.z, right: 16 * s.z, top: (marks.length ? 72 : 40) * s.z, bottom: (o.unit ? 60 : 30) * s.z },
       xAxis: { type: "category", data: cats, name: o.unit || "", nameLocation: "middle", nameGap: 36 * s.z,
         axisLabel: { interval: o.labelEvery != null ? o.labelEvery - 1 : "auto", hideOverlap: true } },
-      yAxis: { type: "value", min: 0, max: sc.max, interval: sc.step, name: o.yUnit || "", nameGap: (marks.length ? 40 : 14) * s.z,
+      yAxis: { type: "value", min: 0, max: sc.max, interval: sc.step, name: o.yUnit || "", nameGap: 14 * s.z,
         nameTextStyle: { align: "left", padding: [0, 0, 0, -(maxWidth(ticks(sc).map(fmtShort), s.axis) + 8 * s.z)] }, axisLabel: { formatter: fmtShort } },
       series: [{ type: "bar", data: data, barCategoryGap: o.gap || "8%",
         markLine: marks.length ? { silent: true, symbol: "none", animation: false, lineStyle: dashed(s),
-          label: { color: color("muted"), fontSize: s.small, position: "end", distance: 4 * s.z }, data: marks } : undefined }],
+          label: { color: color("muted"), fontSize: s.small, position: "end", distance: 30 * s.z }, data: marks } : undefined }],
     });
   };
 
@@ -417,11 +497,12 @@
     var s = sizes(el);
     var text = color("text"), muted = color("muted");
     var rows = o.rows || [];
+    var room = autoRoom(rows, o.room, o.roomColor);
     var cats = rows.map(function (r) { return r.label; });
     var right = rows.map(function (r) { return r.markLabel != null ? r.markLabel : r.mark != null ? F().clock(r.mark, false) : ""; });
     var tickPts = [], marks = [], hiCat = {};
     rows.forEach(function (r) {
-      var cn = rowColor(r, o.room);
+      var cn = rowColor(r, room);
       hiCat[r.label] = isHi(cn);
       var c = color(cn);
       (r.points || []).forEach(function (p) { tickPts.push({ value: [p, r.label], itemStyle: { color: c, opacity: o.tickOpacity || 0.45 } }); });
@@ -431,7 +512,7 @@
     var hiRight = {};
     rows.forEach(function (r, i) { hiRight[right[i]] = hiRight[right[i]] || hiCat[r.label]; });
     return init(el, {
-      grid: { left: maxWidth(cats, s.label) + 12 * s.z, right: maxWidth(right, s.label, 500) + 20 * s.z, top: 8 * s.z, bottom: 56 * s.z },
+      grid: { left: maxWidth(cats, s.label) + 12 * s.z, right: maxWidth(right, s.label, 500) + 20 * s.z, top: 20 * s.z, bottom: 56 * s.z },
       xAxis: { type: "value", min: from, max: to, interval: o.every || 3, name: o.unit || "Uhrzeit", nameLocation: "middle", nameGap: 36 * s.z,
         axisLabel: { formatter: function (v) { return (v < 10 ? "0" : "") + v; } } },
       yAxis: [
@@ -442,7 +523,7 @@
       ],
       series: [
         { type: "scatter", data: tickPts, symbol: "rect", symbolSize: [1.5 * s.z, 20 * s.z], z: 2, silent: true },
-        { type: "scatter", data: marks, symbol: "circle", symbolSize: 14 * s.z, z: 3, itemStyle: { borderColor: color("card"), borderWidth: 2 * s.z } },
+        { type: "scatter", data: marks, symbol: "circle", symbolSize: 14 * s.z, z: 3, itemStyle: { borderColor: color("card"), borderWidth: 2 * s.z, opacity: 1 } },
       ],
     });
   };
@@ -454,6 +535,7 @@
   Charts.smallMultiples = function (el, o) {
     var s = sizes(el);
     var panels = o.panels || [];
+    var room = autoRoom(panels, o.room, o.roomColor);
     var cols = o.columns || Math.min(4, panels.length);
     var rowsN = Math.ceil(panels.length / cols);
     var x = o.x || {}, y = o.y || {};
@@ -470,7 +552,7 @@
     panels.forEach(function (p, i) {
       var c = i % cols, r = Math.floor(i / cols);
       var left = yLab + c * (cellW + gapX), top = topPad + r * (cellH + gapY);
-      var cn = rowColor(p, o.room);
+      var cn = rowColor(p, room);
       var n = p.data.length;
       grids.push({ left: left, width: cellW, top: top + titleH, height: cellH - titleH - xLabH });
       titles.push({ text: p.title, left: left, top: top, textStyle: { fontSize: s.label, fontWeight: 500, color: isHi(cn) ? color("text") : color("muted") } });

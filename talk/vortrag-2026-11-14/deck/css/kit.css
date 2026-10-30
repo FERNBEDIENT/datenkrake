@@ -237,7 +237,7 @@
   font-size: var(--deck-headline-size);
   font-weight: var(--ha-font-weight-heading);
   line-height: var(--ha-line-height-condensed);
-  letter-spacing: -0.012em;
+  letter-spacing: -0.012em; /* as HA's card headers; keeps every headline on the lines it was set for */
   color: var(--primary-text-color);
   text-wrap: balance;
 }
@@ -325,13 +325,35 @@
   letter-spacing: -0.012em;
 }
 .ha-card > .card-header .name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ha-card > .card-header .name .title {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ha-card > .card-header .ha-icon {
-  color: var(--secondary-text-color);
+/* hui-entities-card: icon left of the title, `.icon { padding: 0px 18px 0px 8px }` */
+.ha-card > .card-header .header-icon {
+  display: inline-flex;
+  flex: none;
+  padding: 0 calc(18px * var(--deck-zoom)) 0 calc(8px * var(--deck-zoom));
+  color: inherit;
+}
+/* hui-history-graph-card / hui-statistics-graph-card: ha-icon-next, 24 px, primary text colour */
+.ha-card > .card-header .header-next {
+  display: inline-flex;
+  flex: none;
+  color: var(--primary-text-color);
+  --mdc-icon-size: var(--ha-space-6);
+}
+.ha-graph > .card-header {
+  padding-bottom: 0;
+}
+.ha-graph > .card-header + .card-content {
+  margin-top: 0;
 }
 .ha-card > .card-content {
   padding: var(--ha-space-4);
@@ -577,10 +599,14 @@
   font-weight: var(--ha-font-weight-normal);
   white-space: nowrap;
 }
+/* the unit stays beside the value while its longest word fits there (a long unit wraps in
+   its own column); only a unit that cannot fit at all moves below the value */
 .ha-sensor .sensor-unit {
+  flex: 1 1 0;
+  min-width: min-content;
   font-size: var(--ha-font-size-l);
   color: var(--secondary-text-color);
-  white-space: nowrap;
+  line-height: 1.1;
 }
 .ha-sensor .sensor-secondary {
   padding: 0 var(--ha-space-4) var(--ha-space-4);
@@ -588,6 +614,7 @@
   color: var(--secondary-text-color);
   font-size: var(--ha-font-size-m);
   line-height: var(--ha-line-height-condensed);
+  text-wrap: pretty;
 }
 .ha-sensor.size-xl .sensor-value {
   font-size: var(--ha-font-size-5xl);
@@ -630,6 +657,7 @@
   overflow: visible;
 }
 .ha-graph .context {
+  text-wrap: pretty;
   margin-top: var(--ha-space-3);
   font-size: var(--ha-font-size-s);
   line-height: var(--ha-line-height-condensed);
@@ -660,6 +688,7 @@
 .ha-markdown h2 { font-size: var(--ha-font-size-xl); }
 .ha-markdown h3 { font-size: var(--ha-font-size-l); }
 .ha-markdown p {
+  text-wrap: pretty;
   margin: 0 0 var(--ha-space-2);
 }
 .ha-markdown p:last-child {
@@ -832,10 +861,23 @@
 .ha-person.state-away {
   --tile-color: var(--state-inactive-color);
 }
-.ha-person .ha-tile-icon::before {
-  opacity: 0;
+.ha-badge.ha-person {
+  --badge-color: var(--state-person-home-color);
 }
-.ha-person .ha-tile-icon .ha-user-badge {
+.ha-badge.ha-person.state-unsure {
+  --badge-color: var(--state-person-active-color);
+}
+.ha-badge.ha-person.state-away {
+  --badge-color: var(--state-inactive-color);
+}
+.ha-tile-icon.picture::before {
+  display: none;
+}
+.ha-tile-icon.picture img,
+.ha-state-badge.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   border-radius: var(--ha-border-radius-circle);
 }
 .ha-person.state-away .ha-user-badge {
@@ -1242,6 +1284,61 @@
   aspect-ratio: 1;
   border-radius: var(--ha-border-radius-sm);
   background: var(--deck-rest);
+}
+
+/* ---------- switch in entity rows: ha-entity-toggle sets 38×20, thumb 14 ---------- */
+.ha-switch.row {
+  width: calc(38px * var(--deck-zoom));
+  height: calc(20px * var(--deck-zoom));
+}
+.ha-switch.row .thumb {
+  width: calc(14px * var(--deck-zoom));
+  height: calc(14px * var(--deck-zoom));
+  left: calc(2px * var(--deck-zoom));
+}
+.ha-switch.row.checked .thumb {
+  left: calc(100% - 16px * var(--deck-zoom));
+}
+
+/* ---------- large badge: content readable from the back (28 px on stage) ---------- */
+.ha-badge.size-l .badge-content {
+  font-size: var(--ha-font-size-m);
+}
+/* ha-badge: ::slotted(img[slot="icon"]) 30 px circle */
+.ha-badge .badge-picture {
+  width: calc(30px * var(--deck-zoom));
+  height: calc(30px * var(--deck-zoom));
+  margin-inline-start: calc(-10px * var(--deck-zoom));
+  border-radius: var(--ha-border-radius-circle);
+  object-fit: cover;
+}
+
+/* ---------- Assist: pipeline button below the title (ha-voice-command-dialog) ---------- */
+.ha-dialog .header-pipeline {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2px * var(--deck-zoom));
+  align-self: flex-start;
+  margin-top: calc(2px * var(--deck-zoom));
+  font-size: var(--ha-font-size-m);
+  font-weight: var(--ha-font-weight-medium);
+  line-height: var(--ha-line-height-condensed);
+  color: var(--secondary-text-color);
+  --mdc-icon-size: calc(18px * var(--deck-zoom));
+}
+
+/* ---------- Settings → Personen with HA's sidebar (cog selected) ---------- */
+.deck-settings-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  background: var(--primary-background-color);
+}
+.deck-settings-shell > .ha-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
 }
 
 /* ---------- reveal helpers ---------- */

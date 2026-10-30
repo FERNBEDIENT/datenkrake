@@ -75,13 +75,21 @@
     return MEANING[c] || c;
   }
 
+  // HA's computeUserInitials (src/data/user.ts): the first letter of up to three words.
+  // HA shows initials only for users (sidebar, Settings → Personen); on dashboards a person
+  // without a picture is the mdi:account icon (src/data/icons.ts), see personIcon().
   function initials(name) {
     if (!name) return "?";
-    var parts = String(name).replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/).filter(Boolean);
-    if (!parts.length) return "?";
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    return String(name).trim().split(" ").slice(0, 3).map(function (s) { return s.substring(0, 1); }).join("") || "?";
   }
+  function personIcon(opts) {
+    opts = opts || {};
+    if (opts.picture) return h("img", { class: "entity-picture", src: opts.picture, alt: "" });
+    if (opts.showInitials) return userBadge(opts.person || opts.name, { initials: opts.initials });
+    return icon(opts.icon || "account");
+  }
+  // Person state → colour, as HA colours person entities
+  var PERSON_COLOR = { home: "var(--state-person-home-color)", unsure: "var(--state-person-active-color)", away: "var(--state-inactive-color)" };
   function userBadge(name, opts) {
     opts = opts || {};
     var ini = opts.initials || initials(name);
@@ -164,12 +172,18 @@
     var grid = h("div", { class: ["ha-grid", opts.fill ? "fill" : ""] });
     var el = h("section", { class: "ha-view" }, header.childNodes.length ? header : null, grid);
     if (container) container.appendChild(el);
+    // Layout presets: "12" (one card over the full width), "8+4" (chart + the card with the
+    // headline's number), "6+6", "4+4+4". add() without span takes the next width.
+    var PRESETS = { "12": [12], "8+4": [8, 4], "6+6": [6, 6], "4+4+4": [4, 4, 4] };
+    var preset = PRESETS[opts.layout] || null;
+    var slot = 0;
     return {
       el: el, header: header, headline: headline, grid: grid,
       add: function (node, o) {
         o = o || {};
+        var span = o.span || (preset ? preset[slot++ % preset.length] : 12);
         var cell = h("div", { class: ["cell", o.fill ? "fill" : ""],
-          style: { gridColumn: (o.start ? o.start + " / " : "") + "span " + (o.span || 12), gridRow: o.row ? String(o.row) : null } }, node);
+          style: { gridColumn: (o.start ? o.start + " / " : "") + "span " + span, gridRow: o.row ? String(o.row) : null } }, node);
         grid.appendChild(cell);
         return node;
       },
@@ -183,13 +197,16 @@
   }
 
   // ---------- ha-card ----------
-  // Kit.card({ header: "Titel", icon: "mdi:youtube", content: node|[nodes]|"text", footer: "…", class: "", dim: false })
+  // Kit.card({ header: "Titel", icon: "youtube", content: node|[nodes]|"text", footer: "…", chevron: false, class: "", dim: false })
+  // The header follows HA: an icon stands left of the title (hui-entities-card), a graph card
+  // has a "›" on the right instead (hui-history-graph-card, ha-icon-next).
   function card(opts) {
     opts = opts || {};
     var el = h("div", { class: ["ha-card", opts.class, opts.dim ? "dim" : ""], style: opts.style });
     if (opts.header) {
-      el.appendChild(h("div", { class: "card-header" }, h("span", { class: "name" }, opts.header),
-        opts.icon ? icon(opts.icon) : null));
+      el.appendChild(h("div", { class: "card-header" },
+        h("div", { class: "name" }, opts.icon ? h("span", { class: "header-icon" }, icon(opts.icon)) : null, h("span", { class: "title" }, opts.header)),
+        opts.chevron ? h("span", { class: "header-next" }, icon("chevron-right")) : null));
     }
     if (opts.content != null) el.appendChild(h("div", { class: "card-content" }, nodes(opts.content)));
     if (opts.footer != null) el.appendChild(h("div", { class: "card-footer" }, nodes(opts.footer)));
@@ -201,9 +218,10 @@
   function tile(opts) {
     opts = opts || {};
     var active = opts.active !== false;
-    var col = color(opts.color) || (active ? "var(--state-active-color)" : null);
-    var iconBox = h("div", { class: "ha-tile-icon" },
-      opts.initials || opts.person ? userBadge(opts.person || opts.name, { initials: opts.initials }) : icon(opts.icon || "toggle-switch"));
+    var isPerson = !!(opts.person || opts.initials || opts.picture || opts.showInitials);
+    var col = color(opts.color) || (isPerson ? "var(--state-person-active-color)" : active ? "var(--state-active-color)" : null);
+    var iconBox = h("div", { class: ["ha-tile-icon", opts.picture ? "picture" : ""] },
+      isPerson ? personIcon(opts) : icon(opts.icon || "toggle-switch"));
     if (opts.badge) {
       iconBox.appendChild(h("span", { class: "tile-badge", style: { "--tile-badge-color": color(opts.badge.color) || null } }, icon(opts.badge.icon)));
     }
@@ -234,10 +252,11 @@
   }
 
   // ---------- switch ----------
-  // Kit.toggle({ checked, disabled, onChange(checked) }) → el.set(checked), el.checked
+  // Kit.toggle({ checked, disabled, size: "row", onChange(checked) }) → el.set(checked), el.checked
+  // size "row" is ha-entity-toggle's 38×20 switch (entity rows); the default is ha-switch's 48×24.
   function toggle(opts) {
     opts = opts || {};
-    var el = h("span", { class: ["ha-switch", opts.disabled ? "disabled" : ""], role: "switch", tabindex: opts.disabled ? null : "0" },
+    var el = h("span", { class: ["ha-switch", opts.size === "row" ? "row" : "", opts.disabled ? "disabled" : ""], role: "switch", tabindex: opts.disabled ? null : "0" },
       h("span", { class: "thumb" }));
     el.set = function (on) {
       el.checked = !!on;
@@ -263,13 +282,14 @@
   // Kit.entityRow({ icon, color, name, secondary, state, toggle, onToggle, dim, initials })
   function entityRow(opts) {
     opts = opts || {};
-    var badge = h("span", { class: "ha-state-badge", style: { color: color(opts.color) } },
-      opts.initials || opts.person ? userBadge(opts.person || opts.name, { initials: opts.initials }) : icon(opts.icon || "eye"));
+    var isPerson = !!(opts.person || opts.initials || opts.picture || opts.showInitials);
+    var badge = h("span", { class: ["ha-state-badge", opts.picture ? "picture" : ""], style: { color: color(opts.color) || (isPerson ? "var(--state-person-home-color)" : null) } },
+      isPerson ? personIcon(opts) : icon(opts.icon || "eye"));
     var name = h("div", { class: "name" }, opts.name || "");
     var sec = h("div", { class: "secondary" }, opts.secondary || "");
     var info = h("div", { class: "info" }, name, opts.secondary != null ? sec : null);
     var right = null;
-    if (opts.toggle != null) right = toggle({ checked: opts.toggle, onChange: opts.onToggle, disabled: opts.toggleDisabled });
+    if (opts.toggle != null) right = toggle({ checked: opts.toggle, onChange: opts.onToggle, disabled: opts.toggleDisabled, size: "row" });
     else if (opts.state != null) right = h("div", { class: "state" }, opts.state);
     var el = h("div", { class: ["ha-entity-row", opts.dim ? "dim" : ""] }, badge, info, right);
     el.setState = function (s) { if (right && right.classList.contains("state")) right.textContent = s; };
@@ -282,7 +302,7 @@
   function entitiesCard(opts) {
     opts = opts || {};
     var rows = (opts.rows || []).map(function (r) { return r instanceof Node ? r : entityRow(r); });
-    var el = card({ header: opts.header, icon: opts.headerIcon, content: rows, footer: opts.footer, class: ["ha-entities", opts.class].join(" "), dim: opts.dim });
+    var el = card({ header: opts.header, icon: opts.headerIcon || opts.icon, content: rows, footer: opts.footer, class: ["ha-entities", opts.class].join(" "), dim: opts.dim });
     el.rows = rows;
     return el;
   }
@@ -311,7 +331,9 @@
   }
 
   // ---------- graph card ----------
-  // var g = Kit.graphCard({ header, icon, context: "n = …, Stand …", height: "100%" }); ctx.charts.bars(g.chartEl, {...})
+  // var g = Kit.graphCard({ header, context: "n = …, Stand …", height: "100%", chevron: true }); ctx.charts.bars(g.chartEl, {...})
+  // Like HA's history and statistics graph cards: title left, "›" right, no icon (an `icon`
+  // option is accepted and ignored); chevron: false hides the arrow.
   function graphCard(opts) {
     opts = opts || {};
     var chartEl = h("div", { class: "chart", style: { height: opts.height || null, minHeight: opts.minHeight || null } });
@@ -321,7 +343,7 @@
       ctxEl = h("div", { class: "context" }, opts.context);
       content.push(ctxEl);
     }
-    var el = card({ header: opts.header, icon: opts.icon, content: content, class: ["ha-graph", opts.class].join(" "), dim: opts.dim });
+    var el = card({ header: opts.header, chevron: opts.chevron !== false, content: content, class: ["ha-graph", opts.class].join(" "), dim: opts.dim });
     el.chartEl = chartEl;
     el.setContext = function (s) { if (ctxEl) ctxEl.textContent = s; };
     return el;
@@ -353,12 +375,17 @@
   }
 
   // ---------- badge (pill) ----------
-  // Kit.badge({ icon, label, content, color, person })
+  // Kit.badge({ icon, label, content, color, person, picture, size: "l" })
+  // size "l": content in 14 HA px (28 px on stage) for anything the room must read, e.g. a
+  // name with show_state off. person: a person without a picture shows mdi:account.
   function badge(opts) {
     opts = opts || {};
     var contentEl = h("span", { class: "badge-content" }, opts.content == null ? "" : opts.content);
-    var el = h("span", { class: ["ha-badge", opts.class], style: { "--badge-color": color(opts.color) } },
-      opts.person ? userBadge(opts.person, { small: true, initials: opts.initials }) : opts.icon ? h("span", { class: "badge-icon" }, icon(opts.icon)) : null,
+    var lead = opts.picture ? h("img", { class: "badge-picture", src: opts.picture, alt: "" })
+      : opts.person && opts.showInitials ? userBadge(opts.person, { small: true, initials: opts.initials })
+      : opts.person || opts.icon ? h("span", { class: "badge-icon" }, icon(opts.icon || "account")) : null;
+    var el = h("span", { class: ["ha-badge", opts.size === "l" ? "size-l" : "", opts.class], style: { "--badge-color": color(opts.color) } },
+      lead,
       h("span", { class: "badge-info" }, opts.label ? h("span", { class: "badge-label" }, opts.label) : null, contentEl));
     el.setContent = function (s) { contentEl.textContent = s; };
     return el;
@@ -377,21 +404,28 @@
   var PERSON_BADGE = { home: { icon: "home", color: "var(--state-person-home-color)" },
     unsure: { icon: "map-marker-question", color: "var(--state-person-active-color)" },
     away: { icon: "home-export-outline", color: "var(--state-inactive-color)" } };
-  // Kit.personTile({ name: "Andreas", channel: "Spiel und Zeug", state: "home"|"unsure"|"away", vertical })
+  // Kit.personTile({ name: "Andreas", channel: "Spiel und Zeug", state: "home"|"unsure"|"away", vertical, picture })
+  // A person entity: mdi:account (or the picture) in the state colour, plus HA's state badge.
   function personTile(opts) {
     opts = opts || {};
     var st = opts.state || "home";
-    var el = tile({ name: opts.name || opts.channel, state: opts.stateText || (opts.channel && opts.name ? opts.channel + " · " : "") + PERSON_STATE[st],
-      initials: opts.initials || initials(opts.name || opts.channel), vertical: opts.vertical, class: ["ha-person", "state-" + st, opts.class].join(" "),
-      badge: PERSON_BADGE[st] });
-    el.style.removeProperty("--tile-color");
-    return el;
+    return tile({ name: opts.name || opts.channel, state: opts.stateText || (opts.channel && opts.name ? opts.channel + " · " : "") + PERSON_STATE[st],
+      person: opts.name || opts.channel, picture: opts.picture, showInitials: opts.showInitials, initials: opts.initials,
+      color: PERSON_COLOR[st], vertical: opts.vertical, class: ["ha-person", "state-" + st, opts.class].join(" "), badge: PERSON_BADGE[st] });
   }
-  // Kit.personBadge({ name, state })
+  // Kit.personBadge({ name, state, stateText, size: "l", showState, picture })
+  // Default: HA's badge with the name as small label and the state as content. size "l": the
+  // name is the content in 28 px and the state shows only as the icon colour (show_state off);
+  // showState: true adds the state back as the small label.
   function personBadge(opts) {
     opts = opts || {};
     var st = opts.state || "home";
-    return badge({ person: opts.name, initials: opts.initials, label: opts.name, content: opts.stateText || PERSON_STATE[st], class: "ha-person state-" + st });
+    var large = opts.size === "l";
+    var showState = opts.showState != null ? opts.showState : !large;
+    var stateText = opts.stateText || PERSON_STATE[st];
+    return badge({ person: opts.name, picture: opts.picture, showInitials: opts.showInitials, initials: opts.initials, color: PERSON_COLOR[st], size: opts.size,
+      label: large ? (showState ? stateText : null) : (showState ? opts.name : null),
+      content: large || !showState ? opts.name : stateText, class: "ha-person state-" + st });
   }
 
   // ---------- update ----------
@@ -435,6 +469,7 @@
         h("span", { class: "ha-icon-button" }, icon(opts.navIcon || "close")),
         h("div", { class: "header-content" },
           h("div", { class: "header-title" }, opts.title || "", opts.titleChevron ? icon("chevron-down", { size: "calc(20px * var(--deck-zoom))" }) : null),
+          opts.pipeline ? h("span", { class: "header-pipeline" }, opts.pipeline, icon("chevron-down")) : null,
           opts.subtitle ? h("div", { class: "header-subtitle" }, opts.subtitle) : null),
         opts.action ? h("span", { class: "ha-icon-button" }, icon(opts.action)) : null),
       body);
@@ -471,7 +506,9 @@
     return layer;
   }
 
-  // Kit.assist({ messages: [{ from: "user"|"hass", text }], shown: 2, placeholder })
+  // Kit.assist({ messages: [{ from: "user"|"hass", text }], shown: 2, pipeline: "Datenkrake", placeholder })
+  // The title is always "Assist"; the pipeline name sits below it as a small button with a
+  // chevron (ha-voice-command-dialog). A `title` other than "Assist" is taken as the pipeline.
   function assist(opts) {
     opts = opts || {};
     var msgs = (opts.messages || []).map(function (m) {
@@ -481,7 +518,8 @@
       h("div", { class: "messages" }, msgs),
       h("div", { class: "input" }, h("span", { class: "placeholder" }, opts.placeholder || "Text eingeben"),
         h("span", { class: "ha-icon-button" }, icon("microphone"))));
-    var layer = dialog({ title: opts.title || "Assist", titleChevron: true, action: "help-circle-outline", content: content, top: opts.top });
+    var pipeline = opts.pipeline || (opts.title && opts.title !== "Assist" ? opts.title : "Datenkrake");
+    var layer = dialog({ title: "Assist", pipeline: pipeline, action: "help-circle-outline", content: content, top: opts.top });
     layer.box.querySelector(".dialog-content").style.padding = "0";
     layer.show = function (n) {
       msgs.forEach(function (m, i) { m.classList.toggle("hidden", n != null && i >= n); });
@@ -546,6 +584,8 @@
     markdownCard: markdownCard, heading: heading, badge: badge, button: button,
     personTile: personTile, personBadge: personBadge, PERSON_STATE: PERSON_STATE, updateTile: updateTile,
     logbookCard: logbookCard, logbookEntry: logbookEntry, dialog: dialog, moreInfo: moreInfo, assist: assist,
-    reveal: reveal, app: app, PARTS: PARTS, SIDEBAR: SIDEBAR,
+    reveal: reveal, app: app, PARTS: PARTS, SIDEBAR: SIDEBAR, PERSON_COLOR: PERSON_COLOR, personIcon: personIcon,
+    // font stack for emoji shown as data (the bundled Noto subset first, see scripts/build_emoji_subset.py)
+    EMOJI_FONT: '"Deck Emoji", "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif',
   };
 })(window);

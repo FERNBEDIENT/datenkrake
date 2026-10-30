@@ -361,8 +361,15 @@
   function setSettings(open) {
     state.settings = !!open;
     if (state.settings && !dom.settings) {
-      dom.settings = A.renderSettings({ zoom: 1, onClose: function () { setSettings(false); } });
-      dom.settings.classList.add("deck-settings-layer");
+      // HA keeps the sidebar on settings pages, with the cog selected
+      var page = A.renderSettings({ zoom: 1, onClose: function () { setSettings(false); } });
+      var unselect = function (it) { return Object.assign({}, it, { selected: false }); };
+      var sb = K.sidebar(Object.assign({}, K.SIDEBAR, {
+        items: K.SIDEBAR.items.map(unselect),
+        bottom: K.SIDEBAR.bottom.map(function (it) { return Object.assign({}, it, { selected: it.icon === "cog" }); }),
+      }));
+      dom.settings = K.h("div", { class: "deck-settings-shell deck-settings-layer ha-root", "data-zoom": "", style: { "--deck-zoom": "1" } },
+        sb, K.h("div", { class: "ha-main" }, page));
       (dom.app ? dom.app.root.parentNode : document.body).appendChild(dom.settings);
     } else if (!state.settings && dom.settings) {
       dom.settings.parentNode.removeChild(dom.settings);
@@ -499,9 +506,12 @@
       // fonts.ready only waits for weights some element already asked for; load all four
       // up front so the first chart with bold text does not measure before Roboto Bold arrives.
       if (!document.fonts || !document.fonts.load) return null;
-      return Promise.all(["300", "400", "500", "700"].map(function (w) {
+      var loads = ["300", "400", "500", "700"].map(function (w) {
         return document.fonts.load(w + " 16px Roboto").catch(function () {});
-      })).then(function () { return document.fonts.ready; });
+      });
+      // the bundled emoji subset (css/emoji.css) loads on first use; fetch it before the first slide
+      loads.push(document.fonts.load('16px "Deck Emoji"', "\u{1F44D}").catch(function () {}));
+      return Promise.all(loads).then(function () { return document.fonts.ready; });
     }).then(function () {
       if (role !== "presenter") buildStage();
       if (role !== "preview" && role !== "print" && typeof BroadcastChannel !== "undefined") {

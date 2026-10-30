@@ -8,6 +8,8 @@
  * attribute recomputes the size tokens for its subtree, so a local
  * style="--deck-zoom: 1.25" works there. */
 
+@import url("emoji.css"); /* "Deck Emoji": Noto Color Emoji subset, built by scripts/build_emoji_subset.py */
+
 @font-face { font-family: "Roboto"; font-weight: 300; font-style: normal; font-display: block; src: url("../vendor/roboto/Roboto-Light.woff2") format("woff2"); }
 @font-face { font-family: "Roboto"; font-weight: 400; font-style: normal; font-display: block; src: url("../vendor/roboto/Roboto-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Roboto"; font-weight: 500; font-style: normal; font-display: block; src: url("../vendor/roboto/Roboto-Medium.woff2") format("woff2"); }
@@ -71,7 +73,9 @@
 
 /* ---- non-size tokens ---- */
 :root {
-  --ha-font-family-body: Roboto, Noto, sans-serif;
+  /* DEVIATION: HA uses Roboto, Noto, sans-serif. "Deck Emoji" (Noto Color Emoji subset) is
+     inserted after Roboto so emoji look the same on every laptop. */
+  --ha-font-family-body: Roboto, "Deck Emoji", Noto, sans-serif;
   --ha-font-weight-light: 300;
   --ha-font-weight-normal: 400;
   --ha-font-weight-medium: 500;
@@ -200,7 +204,7 @@
   /* ---- the three meaning colours of the deck (CONTRACT.md) ---- */
   --deck-room: var(--primary-color);       /* creator in the room */
   --deck-point: var(--accent-color);       /* the one record or answer */
-  --deck-rest: var(--ha-color-neutral-50); /* everything else */
+  --deck-rest: var(--ha-color-neutral-40); /* everything else; neutral-40 so it is darker than room blue */
 
   color-scheme: dark;
 }
