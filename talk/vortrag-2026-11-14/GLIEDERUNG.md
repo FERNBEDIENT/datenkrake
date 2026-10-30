@@ -1,14 +1,14 @@
 # Gliederung: Datenkrake beim Gastspiel, 14.11.2026
 
-Stand: 30.10.2026, zweite Fassung (mit den neuen Kandidaten aus `kandidaten/raum/` und
-`kandidaten/szene/`). Zahlen in den Überschriften sind Entwürfe; auf der Folie stehen nur
-Werte aus `deck/data/deck-data.json`. Die Folien-ID ist zugleich URL-Hash, Schlüssel in
-deck-data (`facts.<id>`) und in `deck/data/notizen.json`.
+Stand: 30.10.2026, dritte Fassung, nach dem Bau und den drei Prüfungen (Zahlen, Design,
+Verständnis). Die Folientabelle unten ist aus dem laufenden Deck erzeugt
+(`scripts/outline_from_deck.mjs`), mit der Anwesenheit aus `deck/data/anwesend.json` und dem
+Snapshot vom 30.10.; die Überschriften sind die echten, aus `deck-data.json` gebauten. Fehlt
+ein Creator, ändern sich Überschriften und einzelne Folien fallen weg (Spalte „Bedingung“).
 
 Typ: **Z** = Zusammenhang (in fünf Sekunden verstanden), **S** = Schaufenster (schön oder
-lustig), K = Kapitelfolie, T = Titel. **Raten** = erst fragen, nächster Tastendruck löst auf.
-**Live** = liest die offene API, fällt auf den Snapshot zurück. „dynamisch“ = Überschrift
-und Antwort werden aus den Anwesenden gewählt.
+lustig), K = Kapitelfolie, T = Titel. „Reveals“ = Tastendrücke nach dem ersten Bild; auf
+Rate-Folien ist der erste Zustand die Frage.
 
 ## Ablauf
 
@@ -18,123 +18,84 @@ und Antwort werden aus den Anwesenden gewählt.
 | Ein Blick in den Raum | Jan | 2 |
 | 01 Videos & Shorts | Linus | 6,25 |
 | 02 Wie die Szene spricht | Jan | 7 |
-| 03 Kommentare | Linus | 5,75 |
+| 03 Kommentare | Linus | 5 (3,25, solange `besuch` und `top-kommentar` auf die Prod-Daten warten) |
 | 04 Rhythmus | Jan | 4 |
 | 05 Thumbnails & Titel | Linus | 5 |
 | Selbstexperiment FERNBEDIENT | beide | 3 |
 | Danke + Fragen | beide | 2 |
 
-50 Folien, knapp 40 Minuten. Abweichung vom Vorschlag im Prompt: Rhythmus kommt vor
-Thumbnails & Titel. So wechseln Jan und Linus wirklich Kapitel für Kapitel, und das
-Titel-Kapitel mit den A/B-Tests führt direkt in unser eigenes Experiment, bei dem wir
-selbst vier Titel getestet haben.
+Rhythmus kommt vor Thumbnails & Titel, damit Jan und Linus Kapitel für Kapitel wechseln und das
+Titel-Kapitel mit den A/B-Tests direkt in unser eigenes Experiment führt.
 
-Acht Rate-Momente: erstes Video (Min. 8), acht Minuten (11), „einfach“ (15), Tempo (16),
-Herzen (24), Update-Rennen (31), Farbe der Szene (35), elf Titel (37). Dazwischen Namen,
-Lacher und die Live-Zähler, sodass alle drei bis vier Minuten etwas für den Raum kommt.
+Acht Rate-Momente: erstes Video, acht Minuten, „einfach“, Tempo, Herzen, Update-Rennen, Farbe
+der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 
 ## Folien
 
-### Start (Jan, ab „wie“ Linus) · 4,75 Min.
+| # | ID | Teil | Wer | Min. | Typ | Reveals | Überschrift (Ende, Standard-Anwesenheit) | Bedingung |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `titel` | start | jan | 0,5 | T | 0 | YouTube Mining |  |
+| 2 | `wer` | start | jan | 0,5 | T | 0 | Wer? |  |
+| 3 | `was` | start | jan | 1 | S | 0 | 39 Kanäle, alles Öffentliche, seit Mai gespeichert |  |
+| 4 | `warum` | start | jan | 0,75 | S | 1 | Warum? Fortwährende, nicht aufhaltbare Eskalation |  |
+| 5 | `wie` | start | linus | 1,25 | Z | 0 | Seit Mai kam im Schnitt alle 3,4 Sekunden ein neuer Messwert dazu |  |
+| 6 | `abfragen` | start | linus | 0,75 | S | 0 | Wir haben die Abozahl von haus:automation 26.625-mal abgefragt, sie hat sich einmal geändert | requires haus_automation |
+| 7 | `raum` | raum | jan | 1,5 | Z | 2 | 15 von 39 Kanälen, aber sechs von zehn Aufrufen sitzen hier |  |
+| 8 | `festland` | raum | jan | 0,5 | S | 0 | 693 von 741 Kanalpaaren teilen sich Kommentierende: kein Archipel, sondern ein Festland |  |
+| 9 | `kapitel-videos` | videos | linus | 0,25 | K | 0 | Videos & Shorts |  |
+| 10 | `erste-videos` | videos | linus | 1,25 | S | 1 | Am Anfang war „EEE Pc Touchscreen Kalibrierung & Tests“ |  |
+| 11 | `shorts` | videos | linus | 1 | Z | 0 | 2026 wird zum ersten Mal mehr hochkant gefilmt |  |
+| 12 | `ifa` | videos | linus | 0,5 | S | 0 | Jan Pörtner hat an einem einzigen IFA-Tag 63 Shorts hochgeladen | requires jan_poertner |
+| 13 | `laenger` | videos | linus | 0,75 | Z | 0 | Wer 2019 schon dabei war, macht heute 1,6-mal so lange Videos |  |
+| 14 | `acht-minuten` | videos | linus | 1 | Z | 1 | Knapp über 8 Minuten gibt es fast doppelt so viele Videos wie knapp darunter |  |
+| 15 | `abos` | videos | linus | 0,75 | Z | 0 | Seit dem 20. Juni ging ein Drittel aller neuen Abos an simon42 |  |
+| 16 | `serverschrank` | videos | linus | 0,75 | Z | 0 | Richard Polzer gewann von Juni bis Oktober 7 Abos – dann kam der Serverschrank | requires richard_polzer |
+| 17 | `kapitel-sprache` | sprache | jan | 0,25 | K | 0 | Wie die Szene spricht |  |
+| 18 | `einfach` | sprache | jan | 0,75 | Z | 1 | In 77 % aller Videos fällt das Wort „einfach“ |  |
+| 19 | `tempo` | sprache | jan | 1,25 | Z | 1 | Jan Pörtner auf 0,75× ist immer noch schneller als smartrev |  |
+| 20 | `fuellwoerter` | sprache | jan | 1 | S | 0 | verdrahtet sagt „halt“ 4,7-mal so oft wie die Szene |  |
+| 21 | `laengste-woerter` | sprache | jan | 0,75 | S | 1 | Den Rekord hält Spiel und Zeug mit 40 Buchstaben |  |
+| 22 | `besitzer` | sprache | jan | 0,75 | S | 1 | Manche Wörter gehören einer einzigen Person |  |
+| 23 | `ki` | sprache | jan | 0,75 | Z | 0 | 2021 fiel „KI“ alle 122.000 Wörter, 2026 schon alle 2.700 |  |
+| 24 | `woerterkarte` | sprache | jan | 0,75 | S | 1 | Wörter, die oft zusammen fallen, liegen nah beieinander |  |
+| 25 | `ciao` | sprache | jan | 0,75 | Z | 0 | Jedes zweite Video endet mit Ciao oder Tschüss – gehört wird es kaum |  |
+| 26 | `kapitel-kommentare` | kommentare | linus | 0,25 | K | 0 | Kommentare |  |
+| 27 | `stimmung` | kommentare | linus | 1 | Z | 0 | In euren Kommentarspalten steht gut doppelt so oft Dank wie Enttäuschung |  |
+| 28 | `herzen` | kommentare | linus | 1 | Z | 1 | Smartzeug herzt neun von zehn Zuschauerkommentaren |  |
+| 29 | `emoji` | kommentare | linus | 1 | S | 1 | Bei simon42 schlägt 💙 den Daumen |  |
+| 30 | `besuch` | kommentare | linus | 1 | Z | 0 |  | übersprungen (skip) |
+| 31 | `top-kommentar` | kommentare | linus | 0,75 | S | 1 |  | übersprungen (skip) |
+| 32 | `kapitel-rhythmus` | rhythmus | jan | 0,25 | K | 0 | Rhythmus |  |
+| 33 | `sonntag` | rhythmus | jan | 0,5 | Z | 0 | Sonntag ist Smart-Home-Tag: 3,5× so viele lange Videos wie am Montag |  |
+| 34 | `uhrzeit` | rhythmus | jan | 0,75 | S | 0 | smarterkram lädt im Schnitt um 08:00 Uhr hoch |  |
+| 35 | `rennen` | rhythmus | jan | 1 | Z | 1 | Smartzeug ist beim Update in 36 von 50 Monaten zuerst online, meist schon vor dem Release |  |
+| 36 | `serie` | rhythmus | jan | 0,5 | S | 0 | simon42 lädt seit 158 Wochen jede Woche hoch, den Rekord im Raum hält Spiel und Zeug mit 164 |  |
+| 37 | `gleichzeitig` | rhythmus | jan | 0,5 | S | 0 | Am 9. September 2024 gingen 10 Kanäle in 44 Sekunden online, 8 davon sind heute hier |  |
+| 38 | `saison` | rhythmus | jan | 0,5 | S | 0 | Das typische Weihnachtsvideo der Szene kommt um den 8. Dezember |  |
+| 39 | `kapitel-thumbnails` | thumbnails | linus | 0,25 | K | 0 | Thumbnails & Titel |  |
+| 40 | `farbe` | thumbnails | linus | 1,25 | S | 2 | Die Szene ist warm, aber kaum rot |  |
+| 41 | `gesichter` | thumbnails | linus | 0,5 | Z | 0 | Bei T-Flow Smart Home ist auf 98 % der Thumbnails ein Gesicht, bei Jan Pörtner auf 13 % |  |
+| 42 | `elf-titel` | thumbnails | linus | 1,25 | S | 1 | simon42 hat für dieses Video 10 Titel ausprobiert | requires simon42 |
+| 43 | `kein-rezept` | thumbnails | linus | 0,75 | Z | 0 | Fragezeichen im Titel? Dem Publikum egal: 61 zu 64 |  |
+| 44 | `sowie` | thumbnails | linus | 1 | S | 0 | Von 88 Titeln mit „sowie“ sind 83 von smartrev |  |
+| 45 | `fernbedient` | experiment | beide | 1,5 | S | 0 | Unser Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille |  |
+| 46 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene. Relativ. |  |
+| 47 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
+| 48 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 506.000 Aufrufen |  |
+| 49 | `danke` | danke | beide | 0,75 | T | 1 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
 
-| # | ID | Wer | Min. | Typ | Überschrift (Entwurf) | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 1 | `titel` | Jan | 0,5 | T | YouTube Mining – die deutschsprachige Smart-Home-YouTube-Landschaft im Detail | Dashboard „Datenkrake“, Ansicht „Start“: Titel als Abschnitt, Tile „Datenkrake: läuft seit N Tagen“, Update-Badge (Easter Egg) | – |
-| 2 | `wer` | Jan | 0,5 | T | Wer? | zwei person-Karten (Linus @linusrath, Jan @Subnet_Zero), Zustand „Zuhause“ bzw. „Im Discord von Andreas“ | – |
-| 3 | `was` | Jan | 1 | S | 39 Kanäle, alles Öffentliche, jede Änderung gespeichert | eine Entitäten-Karte mit sechs Sensoren: Kanäle, Abos (nicht bereinigt), Videos, Aufrufe, Kommentare, Stunden Material | – |
-| 4 | `warum` | Jan | 0,75 | S | Warum? Fortwährende, nicht aufhaltbare Eskalation | Logbuch-Karte: Projektgeschichte mit echten Daten (Start der Erfassung 25.05.2026, Kiosk, Open Data) und ein Witz-Eintrag; Reveal: „– oder: Wir verbringen einfach zu viel Zeit miteinander“ | Reveal; [Übergabe an Linus] |
-| 5 | `wie` | Linus | 1,25 | Z | Alle fünf Minuten einmal nachgucken | Integrations-Karte „Datenkrake“: Abfrage anonym, Takt 5 Min., Messwerte gesamt, „alle N Sekunden ein Messwert“, Transkripte, Wörter | **Live**: neue Messwerte seit Vortragsbeginn |
-| 6 | `abfragen` | Linus | 0,75 | S | Wir haben die Abozahl von haus:automation 26.625-mal abgefragt, sie hat sich einmal geändert | Verlaufsgraph wie HA-History: flache Linie mit einer Stufe (136.000 → 137.000, Juli); daneben Szene gesamt: N von M Abfragen mit Änderung | Lacher; requires `haus_automation`; [Übergabe an Jan] |
+49 Folien, davon 47 mit der Standard-Anwesenheit sichtbar; geplant 39 Min., ohne übersprungene 37,25 Min.
 
-### Ein Blick in den Raum (Jan) · 2 Min.
+## Was sich seit der zweiten Fassung geändert hat
 
-| # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 7 | `raum` | Jan | 1,5 | Z | N von 39 Kanälen – aber zwei Drittel der Aufrufe sitzen hier | Reveal 1: person-Badges der Anwesenden („Zuhause“); Reveal 2: drei Sensor-Karten Aufrufe, Kommentare, Publikum – Anteile aus den Toggles berechnet | Namen nennen |
-| 8 | `festland` | Jan | 0,5 | S | Die Szene ist kein Archipel, sondern ein Festland | Kanalnetz (gespeichertes Layout), Anwesende in Raumfarbe; Callout: engstes Publikum im Raum (dynamisch; Standard haus:automation und verdrahtet, 2.091 gemeinsame Kommentierende, Podcast 2018 in derselben Sekunde gestartet) | [Übergabe an Linus] |
-
-### 01 Videos & Shorts (Linus) · 6,25 Min.
-
-| # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 9 | `kapitel-videos` | Linus | 0,25 | K | 01 Videos & Shorts | Tab-Wechsel, Markdown-Karte | – |
-| 10 | `erste-videos` | Linus | 1,25 | S | Am Anfang war ein Eee PC (dynamisch: ältestes erstes Video im Raum) | Frage „Wessen erstes Video ist das älteste hier im Raum?“; Reveal: Zeitstrahl der ersten Videos aller Anwesenden, ältestes markiert | **Raten** 10 s |
-| 11 | `shorts` | Linus | 1 | Z | 2026 wird zum ersten Mal mehr hochkant gefilmt | Shorts und lange Videos je Jahr, Markierung 14.07.2021 Shorts-Start; Rekord im Raum: Flotomation N % Shorts | – |
-| 12 | `ifa` | Linus | 0,5 | S | Jan Pörtner hat an einem einzigen IFA-Tag 63 Shorts hochgeladen | Uploads je Tag im September 2026 als Streifen, der eine Tag als Spitze | requires `jan_poertner` |
-| 13 | `laenger` | Linus | 0,75 | Z | Ein Video ist heute fünfmal so lang wie 2014 | Linie: Median-Dauer langer Videos je Jahr | – |
-| 14 | `acht-minuten` | Linus | 1 | Z | Knapp über acht Minuten gibt es doppelt so oft wie knapp darunter | Frage „Was passiert hier bei acht Minuten?“, Histogramm 6–10 Min.; Reveal: Linie bei 8:00 „ab hier Werbung mitten im Video“ | **Raten** 10 s |
-| 15 | `abos` | Linus | 0,75 | Z | Seit Juni ging ein Drittel aller neuen Abos an simon42 | sortierte Balken Abo-Zuwachs seit Juni; Notiz: relativ wächst nur smarterkram gleich schnell | – |
-| 16 | `serverschrank` | Linus | 0,75 | Z | Richard Polzer gewann von Juni bis Oktober 7 Abos – dann kam der Serverschrank | Abo-Verlauf als Stufenlinie: flach, dann +102 in elf Tagen; Kontext: 32.000 Aufrufe | requires `richard_polzer`; [Übergabe an Jan] |
-
-### 02 Wie die Szene spricht (Jan) · 7 Min.
-
-| # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 17 | `kapitel-sprache` | Jan | 0,25 | K | 02 Wie die Szene spricht | 17 Mio. Wörter aus 8.000 Transkripten – N-mal „Krieg und Frieden“ | – |
-| 18 | `einfach` | Jan | 0,75 | Z | In 77 % aller Videos fällt das Wort „einfach“ | Frage „Welches Wort fällt in den meisten Videos?“; Reveal: große Zahl, Platz 2 „natürlich“ | **Raten** 10 s |
-| 19 | `tempo` | Jan | 1,25 | Z | Jan Pörtner auf 0,75× ist immer noch schneller als smartrev (dynamisch, Rückfall: Techpool redet doppelt so schnell wie …) | Frage „Wer redet am schnellsten?“; Reveal: sortierte Balken Wörter/Min., Anwesende blau, Linie „Jan Pörtner × 0,75“ | **Raten** 10 s |
-| 20 | `fuellwoerter` | Jan | 1 | S | Jeder hat sein Wort | je Anwesendem das Füllwort mit dem höchsten Verhältnis zur Szene; dazu „letztendlich“ (Jan Pörtner) und „letztlich“ (smarterkram) | Lacher |
-| 21 | `laengste-woerter` | Jan | 0,75 | S | Das längste Wort, das ihr je gesagt habt | Liste je Anwesendem; Reveal: der Rekord | vorlesen |
-| 22 | `besitzer` | Jan | 0,75 | S | Manche Wörter gehören einer einzigen Person (dynamisch) | drei Zeilen: „offenbar“ 508 von 530 (Andreas), „Däumchen“ 287 von 293 (Jörg), „YAML“ am häufigsten je Wort bei Olli, bei Andreas nie; je Zeile nurWennDa | „Wer sagt ‚offenbar‘?“ |
-| 23 | `ki` | Jan | 0,75 | Z | 2021 fiel „KI“ alle 110.000 Wörter, heute alle 2.800 | Linie „KI“ je 100.000 Wörter je Jahr; Notiz: simon42 fragte vier Wochen nach ChatGPT, ob sein Kanal überflüssig wird | – |
-| 24 | `woerterkarte` | Jan | 0,75 | S | Die ganze Szene auf einer Karte: Wörter, die oft zusammen fallen, liegen nah beieinander | Wörter-Karte (`assets/karten/woerter-gesamt.jpg`), ruhiger Zoom in eine Gegend; keine Aussage über „Kontrolle“, weil sie für die 39 Kanäle nicht trägt (die Karte stammt vom 12.09. und enthält alle erfassten Kanäle) | – |
-| 25 | `ciao` | Jan | 0,75 | Z | Jedes zweite Video endet mit Ciao – gehört wird es kaum | gemittelte „Meistgesehen“-Kurve über die Laufzeit, am Ende markiert: „hier: Ciao“ | [Übergabe an Linus] |
-
-### 03 Kommentare (Linus) · 5,75 Min.
-
-| # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 26 | `kapitel-kommentare` | Linus | 0,25 | K | 03 Kommentare | 610.000 Kommentare, 152.000 davon Antworten von euch | – |
-| 27 | `stimmung` | Linus | 1 | Z | Auf jede Enttäuschung kommen zwei Dankeschöns | Balken der Absichten (Dank, Enttäuschung, Lob, Frage …); Zusatz: nur jeder N. Kommentar korrigiert den Creator | – |
-| 28 | `herzen` | Linus | 1 | Z | Flotomation herzt jeden zweiten Kommentar (dynamisch) | Frage „Wer verteilt die meisten Herzen?“; Reveal: sortierte Balken Herz-Quote, Anwesende blau | **Raten** 10 s |
-| 29 | `antworten` | Linus | 0,75 | Z | Smartzeug antwortet öfter, als kommentiert wird (dynamisch) | Antworten des Creators je 100 Zuschauer-Kommentare, Anwesende | – |
-| 30 | `emoji` | Linus | 1 | S | Bei simon42 schlägt 💙 den Daumen | je Anwesendem die drei häufigsten Emoji mit Anzahl (Emoji sind hier Daten) | „Wer erkennt sein Emoji?“ |
-| 31 | `besuch` | Linus | 1 | Z | Drei von euch waren schon bei allen hier (dynamisch) | bei wie vielen anderen Anwesenden ein Creator-Account kommentiert hat; „Stille Verehrung“ Jan Pörtner → Spiel und Zeug | Augenzwinkern; braucht Prod-Aggregat |
-| 32 | `top-kommentar` | Linus | 0,75 | S | Der meistgelikte Kommentar der Szene | zwei Zitate ohne Verfasser (#1 und „Steckdosen“) | „Hand hoch, wer hat zu wenige Steckdosen?“; [Übergabe an Jan]; braucht Prod-Aggregat |
-
-### 04 Rhythmus (Jan) · 4 Min.
-
-| # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 33 | `kapitel-rhythmus` | Jan | 0,25 | K | 04 Rhythmus | – | – |
-| 34 | `sonntag` | Jan | 0,5 | Z | Sonntag ist Smart-Home-Tag | Balken lange Videos je Wochentag; Jan Pörtner 92 % sonntags | – |
-| 35 | `uhrzeit` | Jan | 0,75 | S | smarterkram ist vor dem ersten Kaffee online | 24-Stunden-Streifen: mittlere Upload-Uhrzeit 2026 je Anwesendem, dazu Anteil exakt zur vollen Stunde | – |
-| 36 | `rennen` | Jan | 1 | Z | Kommt ein Home-Assistant-Update, ist Smartzeug fast immer zuerst online (dynamisch) | Frage „Wer ist beim monatlichen Update als Erster online?“; Reveal: Punktstreifen je Monat (Sieger je Release), Zähler 36 / 13 / 1; die zwei knappsten Rennen als Callout | **Raten** 10 s |
-| 37 | `serie` | Jan | 0,5 | S | Andreas hat seit 164 Wochen keine Woche ohne Video (dynamisch) | längste Wochenserien im Raum als Balken; Simon 158 und läuft noch; Andreas 92 von 95 Samstagen, auch am Tag des ersten Gastspiels | – |
-| 38 | `gleichzeitig` | Jan | 0,5 | S | Am 9. September 2024 gingen zehn Kanäle in 44 Sekunden online | Zeitstrahl der zehn Uploads auf die Sekunde | – |
-| 39 | `saison` | Jan | 0,5 | S | Das Weihnachtsvideo der Szene kommt um den 10. Dezember | Streifen je Saison: Weihnachtstitel von Sept. bis Jan., Median markiert; frühester (T-Flow, 18.09.) und spätester (Flo, 19.01.) | [Übergabe an Linus] |
-
-### 05 Thumbnails & Titel (Linus) · 5 Min.
-
-| # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 40 | `kapitel-thumbnails` | Linus | 0,25 | K | 05 Thumbnails & Titel | Das Schaufenster jedes Videos | – |
-| 41 | `farbe` | Linus | 1,25 | S | Die Szene ist rot | Frage „Welche Farbe hat die Szene?“: Thumbnail-Karte aus dem gespeicherten Layout, alle Punkte grau; Reveal: Punkte färben sich in ihrer dominanten Farbe + „N % rot, bei N von M Kanälen die häufigste Farbe“ | **Raten** 10 s |
-| 42 | `gesichter` | Linus | 0,5 | Z | Bei T-Flow ist auf 98 % der Thumbnails ein Gesicht (dynamisch) | sortierte Balken Gesichtsanteil, Anwesende | – |
-| 43 | `elf-titel` | Linus | 1,25 | S | Elf Titel für ein Video | Frage „Wie viele Titel hatte dieses Video?“; Reveal: alle Titel mit Zeitraum und Häufigkeit, der Gewinner markiert („das Publikum hat entschieden“) | **Raten** 10 s; requires `simon42` |
-| 44 | `kein-rezept` | Linus | 0,75 | Z | Frage oder keine Frage? Das Publikum wählt 57 zu 58 | zwei Balken; Satz: auch im eigenen Kanal sagt kein Merkmal die Aufrufe voraus | – |
-| 45 | `sowie` | Linus | 1 | S | „sowie“ gehört smartrev (dynamisch) | Titelwörter mit Besitzer, je Anwesendem eins; dazu der erste Shelly-Titel der Szene (smartrev, 22 Std. vor haus:automation) | [Übergabe an beide] |
-
-### Selbstexperiment FERNBEDIENT (beide) · 3 Min.
-
-| # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 46 | `fernbedient` | beide | 1,5 | S | Das Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille | Integrations-Karte „FERNBEDIENT – 1 Gerät, N Abos“; Uploads, Aufrufe, A/B-Tests (4 Titel, 4 Thumbnails), Tage seit dem letzten Upload (im Browser gerechnet); Willkommens-Kommentare der Anwesenden | braucht Prod-Aggregat für die Zitate |
-| 47 | `champion` | beide | 1,5 | Z | Wachstums-Champion der Szene. Relativ. | Verlaufsgraph Abos wie HA-History; „Unsere N Abos holt simon42 in 4,7 Std.“ | **Live**: Abo-Sensor FERNBEDIENT mit „zuletzt geändert vor N Tagen“ |
-
-### Danke (beide) · 2 Min.
-
-| # | ID | Wer | Min. | Typ | Überschrift | Form | Interaktion |
-|---|---|---|---|---|---|---|---|
-| 48 | `hof` | Jan | 0,75 | S | Das Gastspiel kam schon in 26 Videos vor | „neben der IFA so das größte Smart-Home-Event Deutschlands“ (Podcast smarterkram/T-Flow), Hühner in N Videos, nur drei echte Traktoren (der Rest ist verhörter „Aktor“), die Talks vom ersten Gastspiel kamen 271 Tage später online | [zu Andreas schauen]; Lacher am Ende |
-| 49 | `live-raum` | Linus | 0,5 | Z | Seit Beginn des Vortrags haben eure Videos N Aufrufe bekommen | großer Live-Zähler; darunter das Video von Andreas von heute Morgen als Entitätszeile | **Live** |
-| 50 | `danke` | beide | 0,75 | T | Danke! | „Das häufigste Gefühl in euren Kommentarspalten“, N-mal; Reveal: Assist-Dialog „Fragen?“ | Fragen |
-
-Herausgenommen gegenüber der ersten Fassung: „Bei 500 Videos öfter nachgeschaut als
-angesehen“ (durch `abfragen` ersetzt, die Zahl kommt in die Notiz), „erste 1.000 Aufrufe“,
-„Hallo, hey, moin“, „2026 ist jedes zweite lange Video live“ (Premieren-Falle macht die
-Aussage schwach). Nicht genommen: der Likes-Rekord am ersten Tag (das Video handelt von
-Simons Kündigung), „smart home & more lädt seit Juli nicht mehr hoch“.
+- `antworten` ist in `herzen` aufgegangen (beide erzählten dasselbe über denselben Creator).
+- Die Kapitelfolien sind HA-Ansichtsköpfe mit Sprecher-Badge statt nummerierter Karten.
+- Überschriften, die die Zahlenprüfung nicht hielten, sind ersetzt: `farbe` (warm statt rot),
+  `elf-titel` (Rekordvideo mit 10 Titeln), `laenger` (dieselben 9 Kanäle seit 2019 statt
+  „fünfmal so lang wie 2014“), `herzen` (gegen Kommentare anderer Leute), `ciao` („Ciao oder
+  Tschüss“), `was` (kein „jede Änderung gespeichert“), `wie` (eine Einheit), `uhrzeit` (ohne
+  Kaffee-Pointe auf der Folie), `kein-rezept`, `festland`, `stimmung`, `danke`.
+- Einzelheiten in `ENTSCHEIDUNGEN.md` und `AENDERUNGEN.md`.
 
 ## Daten je Folie
 
@@ -170,7 +131,7 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 - `kapitel-kommentare`: Kommentare gesamt, Creator-Antworten.
 - `stimmung` (Fakt `danke`): Absichten summiert, Korrektur-Quote.
 - `herzen`: Herz-Quote je Kanal, Herzen absolut.
-- `antworten`: Creator-Antworten je 100 Zuschauer-Kommentare je Kanal.
+- `antworten` (in `herzen` aufgegangen): Creator-Antworten je 100 Kommentare von anderen.
 - `emoji`: Top-3-Emoji je Kanal mit Anzahl.
 - `besuch`: Creator-Account → Kanal, Anzahl Kommentare (Prod-Aggregat).
 - `top-kommentar`: zwei Kommentare mit Likes, Video-Titel, Kanal, ohne Verfasser (Prod-Aggregat).
