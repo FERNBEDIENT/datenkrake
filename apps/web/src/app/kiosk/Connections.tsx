@@ -20,9 +20,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ConnGroup, ConnPuzzle, ConnRank } from "@/lib/api";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { useTapGuard } from "./quizTapGuard";
 import { fmtNum } from "@/lib/fmt";
 
 const MAX_MISTAKES = 4;
+// A double tap on one tile would select it and deselect it again at once.
+const SAME_TILE_MS = 350;
 
 const DIFFS: { rank: ConnRank; label: string }[] = [
   { rank: 1, label: "Leicht" },
@@ -93,6 +96,10 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   // Square board: N groups of N words. Read the size off the puzzle so the selection
   // size, the "one away" hint and the grid column count all follow the difficulty.
   const groupSize = puzzle ? puzzle.groups.length : 4;
+  // A new board (mount, level, "Neue Wörter") can sit under the second tap of a
+  // double tap on the guest button.
+  const tilesLive = useTapGuard(puzzle?.id ?? "");
+  const lastToggleRef = useRef({ word: "", at: 0 });
 
   // Each puzzle is shown only once per game for a given badge; the DB-backed seen-set
   // (via the gate) makes that span every kiosk device. Puzzle ids are unique across
@@ -130,6 +137,11 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   }, [puzzles, dealDifficulty, seenInit]);
 
   function toggle(word: string) {
+    if (!tilesLive()) return;
+    const now = performance.now();
+    const last = lastToggleRef.current;
+    if (last.word === word && now - last.at < SAME_TILE_MS) return;
+    lastToggleRef.current = { word, at: now };
     setBoard((b) => {
       if (b.status !== "playing") return b;
       if (b.selected.includes(word)) return { ...b, selected: b.selected.filter((w) => w !== word) };
@@ -203,6 +215,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
 
   const triesLeft = MAX_MISTAKES - board.mistakes;
   const done = board.status !== "playing";
+  // The end button appears where Prüfen was; a double tap on Prüfen must not skip
+  // the solution.
+  const endLive = useTapGuard(done, 500);
   // A game is "fresh" until the player commits to it — nothing solved, no mistakes.
   // Only then may they swap the whole puzzle out for new words without penalty.
   const fresh = board.solved.length === 0 && board.mistakes === 0;
@@ -362,11 +377,13 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
           </div>
           <div className="k-quiz-actions">
             {showResults ? (
-              <button type="button" className="k-quiz-btn" onClick={showResults}>
+              <button type="button" className="k-quiz-btn" onClick={() => endLive() && showResults()}>
                 Ergebnis &amp; Bestenliste →
               </button>
             ) : (
-              <button type="button" className="k-quiz-btn" onClick={next}>Nochmal spielen</button>
+              <button type="button" className="k-quiz-btn" onClick={() => endLive() && next()}>
+                Nochmal spielen
+              </button>
             )}
           </div>
         </div>

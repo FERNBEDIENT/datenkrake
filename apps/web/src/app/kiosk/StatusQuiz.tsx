@@ -21,6 +21,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { useTapGuard } from "./quizTapGuard";
 import { fmtPct, fmtNum } from "@/lib/fmt";
 const ROUND_LEN = 8; // rounds per play-through
 const ROUND_SECONDS = 16; // a five-way call with a product to read needs a beat
@@ -171,6 +172,8 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
     lockIn(null);
   });
   const urgent = timerActive && remaining <= 4;
+  // the second tap of a double tap on the guest button or "Nächste Runde" lands here
+  const tapLive = useTapGuard(`${start}-${pos}`);
 
   // Token glide along the lifeline on reveal (pick → truth).
   const revProg = useProgress(`rev-${start}-${pos}-${locked}`, locked, 760);
@@ -368,7 +371,7 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
               type="button"
               className={cls}
               style={{ animationDelay: `${i * 55}ms` }}
-              onClick={() => lockIn(s.key)}
+              onClick={() => tapLive() && lockIn(s.key)}
               disabled={locked}
             >
               <span className="k-grave-dot" />

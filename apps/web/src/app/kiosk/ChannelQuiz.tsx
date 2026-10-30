@@ -295,8 +295,9 @@ export function ChannelQuiz({
                 disabled={revealed}
               >
                 <div className="k-quiz-opt-title">{channel.title}</div>
+                {/* "Richtig!" only for a hit; after a miss the line below says "Daneben" */}
                 {revealed && isWinner ? (
-                  <div className="k-quiz-opt-meta">Richtig!</div>
+                  <div className="k-quiz-opt-meta">{isPick ? "Richtig!" : "Richtige Antwort"}</div>
                 ) : null}
               </button>
             );
