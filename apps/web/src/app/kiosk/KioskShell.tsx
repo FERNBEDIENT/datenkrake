@@ -17,7 +17,7 @@ import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } fro
 import { SettingsToolbar, sectionDefaultTab, sectionTabs } from "./KioskSettingsSections";
 import { applyDisplay } from "./kioskDisplay";
 import { KioskKeyboard } from "./KioskKeyboard";
-import { UrlWatch, useTapFeedback } from "./kioskNav";
+import { UrlWatch, useBackTarget, useTapFeedback } from "./kioskNav";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
 // recognisable swatch.
@@ -59,6 +59,7 @@ const ICONS: Record<string, string> = {
   // mdiFormatListChecks — the data-driven recipe / checklist
   recipe:
     "M3,5H9V11H3V5M5,7V9H7V7H5M11,7H21V9H11V7M11,15H21V17H11V15M5,20L1.5,16.5L2.91,15.09L5,17.17L9.59,12.58L11,14L5,20Z",
+  arrowLeft: "M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",
 };
 
 function Icon({ name }: { name: keyof typeof ICONS | string }) {
@@ -123,9 +124,11 @@ export function KioskShell({
   fontClass?: string;
 }) {
   const path = usePathname();
-  // path + query, reported by UrlWatch (tab switches only change the query)
-  const [url, setUrl] = useState(path);
+  // path + query, reported by UrlWatch (tab switches only change the query);
+  // null until the first report so the trail doesn't start with a half URL
+  const [url, setUrl] = useState<string | null>(null);
   const navigating = useTapFeedback(url);
+  const back = useBackTarget(url, channels);
 
   // Which footer overlay is open: the notification drawer, the account dialog,
   // or the (fake) Home-Assistant settings screen.
@@ -427,6 +430,14 @@ export function KioskShell({
             children
           )}
         </div>
+        {/* Back to the page the visitor came from, low on the screen where every
+            hand reaches; labelled with where it leads. */}
+        {back && !inSettings && (
+          <Link href={back.href} scroll={back.kind === "root"} data-nav={back.kind} className="k-back-fab">
+            <Icon name="arrowLeft" />
+            <span>{back.label}</span>
+          </Link>
+        )}
       </div>
 
       {/* Scrim behind the modal sidebar drawer (narrow only); tap to dismiss. */}

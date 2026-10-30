@@ -29,8 +29,7 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
     return (
       <div className="k-page" data-kpage="fans">
         <div className="k-hero">
-          <Link href={`/kiosk/c/${id}`} className="k-back">← {channelTitle}</Link>
-          <h1>Superfans</h1>
+          <h1>Superfans von {channelTitle}</h1>
         </div>
         <section className="k-card">
           <p className="k-empty">Noch keine Superfans erfasst.</p>
@@ -55,8 +54,7 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="k-page" data-kpage="fans">
       <div className="k-hero">
-        <Link href={`/kiosk/c/${id}`} className="k-back">← {channelTitle}</Link>
-        <h1>Superfans</h1>
+        <h1>Superfans von {channelTitle}</h1>
         <p>
           {fmtNum(fans.superfanCount)} Zuschauer haben unter mindestens {fmtNum(fans.minVideos)} der{" "}
           {fmtNum(fans.capturedVideos)} erfassten Videos kommentiert (≥{fmtPct(fans.minShare * 100, { digits: 0 })} des Katalogs).

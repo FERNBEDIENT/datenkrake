@@ -403,7 +403,6 @@ export default async function KioskVideoPage({
   return (
     <div className="k-page" data-kpage="video" data-tab={tab} data-channel={video.channelId}>
       <div className="k-hero">
-        <Link href={`/kiosk/c/${video.channelId}`} className="k-back">← Kanal</Link>
         <h1>{canonical?.title ?? video.id}</h1>
         <p>
           <Link href={`/kiosk/c/${video.channelId}`}>{channel?.title ?? channel?.handle ?? "Kanal"}</Link> ·{" "}
