@@ -80,6 +80,11 @@ function GamePicker({ current, tapLive }: { current: string; tapLive: () => bool
 // or the API's answer with the fresh standing.
 type SubmitState = "saving" | "failed" | SubmitResult;
 
+// A run walked away from would keep the scanner muted for the next visitor. It is
+// dropped after this long without a touch, before the shell's own idle reset
+// (kioskIdle.ts, 2 min plus the "Noch da?" warning) takes the page back to start.
+const RUN_IDLE_MS = 90_000;
+
 export function GameGate({
   game,
   label,
@@ -207,10 +212,34 @@ export function GameGate({
     setPhase("done");
   }, []);
 
-  // The second tap of a double tap on "Ergebnis & Bestenliste" lands on the result
-  // screen's picker tile or guest button; drop taps there for a moment.
+  // Drop the running game without a score: back to the lock screen, which also
+  // lets the busy effect above re-arm the scanner.
+  const endRun = useCallback(() => {
+    setResult(null);
+    setPhase("locked");
+  }, []);
+
+  // Idle timeout for an unfinished run, restarted by every touch anywhere.
+  useEffect(() => {
+    if (phase !== "playing" || reported) return;
+    let t = window.setTimeout(endRun, RUN_IDLE_MS);
+    const bump = () => {
+      clearTimeout(t);
+      t = window.setTimeout(endRun, RUN_IDLE_MS);
+    };
+    // capture: a game may stop the event before it bubbles up
+    window.addEventListener("pointerdown", bump, true);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("pointerdown", bump, true);
+    };
+  }, [phase, reported, endRun]);
+
+  // The second tap of a double tap on "Ergebnis & Bestenliste" or "Runde beenden"
+  // lands on the next screen's picker tile or guest button; drop taps there for a
+  // moment.
   const tapLive = useTapGuard(phase, 500);
-  const guestAgain = useCallback(() => {
+  const startGuest = useCallback(() => {
     if (tapLive()) playAsGuest();
   }, [tapLive, playAsGuest]);
 
@@ -226,6 +255,12 @@ export function GameGate({
         }}
       >
         <div key={runKey} className="k-game-run">{children}</div>
+        {/* the saved bar takes this button's place once the run has reported */}
+        {!reported && (
+          <button type="button" className="k-gate-guest k-gate-end" onClick={endRun}>
+            Runde beenden
+          </button>
+        )}
         {reported && (
           <div className="k-gate-savedbar">
             <span className="k-gate-savedbar-txt">
@@ -261,7 +296,7 @@ export function GameGate({
           submitState={submitState}
           board={board}
           runPlayer={runPlayer}
-          onGuest={guestAgain}
+          onGuest={startGuest}
         />
       ) : loading ? (
         <div className="k-gate-lock">
@@ -284,7 +319,7 @@ export function GameGate({
             <span className="k-gate-dot" />
             Warte auf Scan…
           </div>
-          <button type="button" className="k-gate-guest" onClick={playAsGuest}>
+          <button type="button" className="k-gate-guest" onClick={startGuest}>
             Als Gast ohne Badge spielen
           </button>
         </div>

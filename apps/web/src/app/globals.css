@@ -3562,6 +3562,8 @@ button.k-foot-item {
   transition: border-color 0.12s, color 0.12s;
 }
 .k-gate-guest:active { border-color: var(--primary-color); color: var(--primary-text-color); }
+/* "Runde beenden" under a running game, same look, centred in the page column */
+.k-gate-end { align-self: center; }
 
 /* Slim status bar under a finished game: the score saved in the background while
    the game's own end screen stays readable; the button opens the full result view. */
@@ -4227,11 +4229,13 @@ button.k-foot-item {
     white-space: nowrap;
   }
 
-  /* the saved-score bar under a finished game: its place is held open too. Here
-     it is a status line only; every game's end state already carries the
-     "Ergebnis & Bestenliste" button right above it. */
-  .k-quiz-page .k-game-run:not(:has(+ .k-gate-savedbar)) { margin-bottom: 72px; }
-  .k-quiz-page .k-gate-savedbar { min-height: 56px; margin-top: 0; padding: 10px 20px; justify-content: center; }
+  /* the saved-score bar under a finished game: it takes the place of "Runde
+     beenden" at the same height, so the game doesn't move when the run reports.
+     Here it is a status line only; every game's end state already carries the
+     "Ergebnis & Bestenliste" button right above it. The 32px keep "Runde
+     beenden" out of reach of a low miss on the game's full-width next button. */
+  .k-quiz-page .k-game-run:not(:has(+ .k-gate-savedbar, + .k-gate-end)) { margin-bottom: 104px; }
+  .k-quiz-page .k-gate-savedbar { min-height: 56px; margin-top: 32px; padding: 10px 20px; justify-content: center; }
   .k-quiz-page .k-gate-savedbar-txt { font-size: 18px; }
   .k-quiz-page .k-gate-savedbar-btn { display: none; }
 
@@ -4496,6 +4500,8 @@ button.k-foot-item {
     border-radius: 10px;
     color: var(--primary-text-color);
   }
+  /* same slot as the saved bar (see .k-gate-savedbar above) */
+  .k-quiz-page .k-gate-end { min-height: 56px; margin-top: 32px; font-size: 19px; }
   .k-quiz-page .k-gate-done { gap: 10px; padding: 20px 0 12px; }
   .k-quiz-page .k-gate-result { gap: 8px; margin-bottom: 20px; }
   .k-quiz-page .k-gate-result-score { font-size: clamp(64px, 8.5cqw, 96px); }
