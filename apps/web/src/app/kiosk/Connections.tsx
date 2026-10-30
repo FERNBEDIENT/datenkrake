@@ -20,6 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ConnGroup, ConnPuzzle, ConnRank } from "@/lib/api";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { fmtNum } from "@/lib/fmt";
 
 const MAX_MISTAKES = 4;
 
@@ -65,6 +66,11 @@ const EMPTY_BOARD: Board = {
 // Order-independent identity of a selection.
 const setKey = (words: string[]) => words.map(norm).sort().join("|");
 const REPEAT_MSG = "Schon probiert.";
+
+// Boards run from 3×3 to 5×5, so the counts in the messages are spelled out like
+// the rest of the copy; anything else falls back to digits.
+const COUNT_WORDS: Record<number, string> = { 3: "drei", 4: "vier", 5: "fünf" };
+const countWord = (n: number) => COUNT_WORDS[n] ?? fmtNum(n);
 
 // Fresh board for a puzzle. `reshuffle` is false only for the SSR/first-render board,
 // so the server and client markup agree before the post-mount deal kicks in.
@@ -180,7 +186,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
         ...b,
         mistakes,
         misses: [...b.misses, key],
-        msg: oneAway ? "Eins daneben." : "Diese vier gehören nicht zusammen.",
+        msg: oneAway ? "Eins daneben." : `Diese ${countWord(groupSize)} gehören nicht zusammen.`,
       };
     });
   }
@@ -352,7 +358,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
               ? board.mistakes === 0
                 ? "Ohne einen Fehler gelöst!"
                 : `Gelöst mit ${board.mistakes} ${board.mistakes === 1 ? "Fehler" : "Fehlern"}.`
-              : "Vorbei. So hätten die vier Gruppen ausgesehen."}
+              : `Vorbei. So hätten die ${countWord(puzzle.groups.length)} Gruppen ausgesehen.`}
           </div>
           <div className="k-quiz-actions">
             {showResults ? (

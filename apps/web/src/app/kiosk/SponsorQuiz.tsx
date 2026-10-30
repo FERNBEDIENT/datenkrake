@@ -246,7 +246,8 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
                 : timedOut
                   ? "Zeit abgelaufen. Das war " + winner?.name + "."
                   : "Daneben. Der Sponsor war " + winner?.name + "."}
-              {round.videoTitle && <span className="k-quiz-chan"> · {round.videoTitle}</span>}
+              {/* .k-quiz-chan is a line of its own, so no leading separator */}
+              {round.videoTitle && <span className="k-quiz-chan">{round.videoTitle}</span>}
             </div>
             <div className="k-quiz-actions">
               {/* not in a gated run: leaving the page mid-run drops the run and its score */}

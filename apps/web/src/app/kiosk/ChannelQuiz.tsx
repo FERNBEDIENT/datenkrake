@@ -311,7 +311,8 @@ export function ChannelQuiz({
                 : timedOut
                   ? "Zeit abgelaufen. Das war " + winner?.title + "."
                   : "Daneben. Der Kanal war " + winner?.title + "."}
-              {round.videoTitle && <span className="k-quiz-chan"> · {round.videoTitle}</span>}
+              {/* .k-quiz-chan is a line of its own, so no leading separator */}
+              {round.videoTitle && <span className="k-quiz-chan">{round.videoTitle}</span>}
             </div>
             <div className="k-quiz-actions">
               {/* not in a gated run: leaving the page mid-run drops the run and its score */}
