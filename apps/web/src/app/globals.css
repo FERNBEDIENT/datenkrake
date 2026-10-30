@@ -2232,6 +2232,27 @@ button.k-foot-item {
   backdrop-filter: blur(2px);
 }
 .k-vid-badge svg { width: 16px; height: 16px; fill: #fff; display: block; }
+/* comment badges (what the comments stand out for), bottom left on the thumbnail */
+.k-vid-cbadges { position: absolute; left: 6px; bottom: 6px; display: flex; gap: 4px; }
+.k-cbadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+.k-cbadge svg { width: 16px; height: 16px; fill: #fff; display: block; }
+.k-cbadge.strong { box-shadow: inset 0 0 0 2px #fff; }
+/* video page: the video's badges with their names, and its rank per dimension */
+.k-cbadge-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; }
+.k-cbadge-item { display: inline-flex; align-items: center; gap: 8px; }
+.k-cscores { display: flex; flex-direction: column; gap: 10px; }
+.k-cscore { display: grid; grid-template-columns: 24px minmax(110px, auto) 1fr auto; align-items: center; gap: 10px; }
+.k-cscore-bar { height: 8px; border-radius: 4px; background: var(--divider-color); overflow: hidden; }
+.k-cscore-bar > span { display: block; height: 100%; }
+.k-cscore-v { color: var(--secondary-text-color); font-size: 13px; white-space: nowrap; }
 /* sponsor badge reveals "who" on hover, sliding in to the left of the icon.
    The pill sizes to its text and wraps, so long sponsor names show in full
    (multi-line) instead of truncating; capped so it can't spill past the

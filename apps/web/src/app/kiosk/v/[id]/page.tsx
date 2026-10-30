@@ -10,6 +10,7 @@ import { Music } from "@/components/Music";
 import type { CtaStats, PronounStats } from "@/lib/api";
 import { resolveVideoTab } from "../../videoTabs";
 import { isChannelHidden } from "@/lib/kioskChannels";
+import { CommentSignalsPanel } from "../../CommentSignalsPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -198,6 +199,9 @@ export default async function KioskVideoPage({
   // own numbers; only needed on the Sprache tab, and degrades gracefully.
   const channelAnalysisResp = tab === "sprache" ? await safe(api.channelAnalysis(video.channelId)) : null;
   const chProfile = channelAnalysisResp?.status === "ok" ? channelAnalysisResp.data : null;
+  // Per-comment labels rolled up for this video; only the Community tab shows them.
+  const signalsResp = tab === "community" ? await safe(api.videoCommentSignals(id)) : null;
+  const signals = signalsResp?.status === "ok" ? signalsResp : null;
 
   const canonical = titles.find((t) => t.isCanonical) ?? titles[0];
   const latest = stats[0];
@@ -626,6 +630,8 @@ export default async function KioskVideoPage({
           )}
         </section>
       )}
+
+      {tab === "community" && signals && <CommentSignalsPanel resp={signals} />}
 
       {/* ───────── Resonanz in der Community ───────── */}
       {tab === "community" && hasCommunity && <div className="k-section-h">Resonanz in der Community</div>}
