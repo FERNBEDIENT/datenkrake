@@ -55,13 +55,17 @@
     "typ": "Schaufenster",
     "minuten": 1,
     "regie": [
-      "[Die Folie startet mit einem Eintrag, dem Python-Skript. Klick 1 bis 3 bringen je einen Eintrag dazu.]",
+      "[Die Folie startet mit einem Eintrag, dem Python-Skript für Jan Pörtner. Klick 1 bis 3 bringen je einen Eintrag dazu.]",
       "[Klick 4: Der Rest stapelt sich von selbst, immer schneller, etwa acht Sekunden lang; oben landet „Nur noch ein Feature“. Dabei nichts sagen.]",
       "[Klick 5: Der Untertitel wird zu „Oder: Wir verbringen einfach zu viel Zeit miteinander“.]"
     ],
     "absaetze": [
-      "Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Dazu gibt es natürlich eine Geschichte, und das Logbuch erzählt sie von ganz unten. Angefangen hat alles am {{warum.repo.at.python_floto|dateLong}} spätabends mit einem kleinen Python-Skript, das die Transkripte von Flotomation geholt hat.",
-      "[Klick] Kurz danach hat dasselbe Skript die von Spiel und Zeug geholt. [Klick] Am nächsten Abend hat das Ganze eine richtige Datenbank bekommen, [Klick] und kurz darauf hat die Datenkrake zum ersten Mal nachgeschaut, bei {{warum.values.channels_first_day|num}} Kanälen.",
+      "Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Dazu gibt es natürlich eine Geschichte, und das Logbuch erzählt sie von ganz unten. Angefangen hat alles am {{warum.repo.at.python_jp|dateLong}} mit einem kleinen Python-Skript, das die Transkripte von Jan Pörtner geholt hat.",
+      {
+        "nurWennDa": "jan_poertner",
+        "text": "[zu Jan Pörtner] Du warst also, ohne es zu wissen, unser erstes Versuchskaninchen. Danke dafür."
+      },
+      "[Klick] Am nächsten Abend haben wir geschaut, welche Sätze immer wiederkommen, also Begrüßungen und Verabschiedungen. [Klick] Ein paar Tage später hat ein Skript nach Füllwörtern und verhaspelten Sätzen gesucht, [Klick] und dann kamen die Thumbnails dazu.",
       "[Klick] Und ab da wurde es, sagen wir mal, nicht weniger.",
       "Heute sind es {{warum.values.channels_now|num}} Kanäle, und für heute muss die Kurzfassung reichen: Das alles ist das Zwischenergebnis fortwährender Eskalation.",
       "[Klick] Oder, ehrlich gesagt: Wir verbringen einfach zu viel Zeit miteinander."

@@ -109,7 +109,7 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 
 - `titel`: Tage seit Beginn der Erfassung.
 - `was`: Kanäle, Abos (Summe, nicht bereinigt), Videos, Aufrufe (channel_stats, aktuell), Kommentare (comment_counts.total_fetched), Stunden Material.
-- `warum`: Daten für das Logbuch: Meilensteine aus dem Repo (Migrationen, erste Commits, der Python-Versuch vom 24.05.), die Tage, an denen Kanäle dazukamen, Zahl der Kanäle damals und heute.
+- `warum`: Daten für das Logbuch: Meilensteine aus dem Repo (Migrationen, erste Commits, der Python-Versuch ab dem 08.05. mit Jan Pörtners Transkripten), die Tage, an denen Kanäle dazukamen, Zahl der Kanäle damals und heute.
 - `wie`: Messwerte gesamt (video_stats + channel_stats), Sekunden je Messwert seit Beginn, Transkripte, Wörter; Basis für den Live-Zähler.
 - `abfragen`: Abfragen und Änderungen der Abozahl je Kanal (alle 39), Verlauf haus:automation (szene M01); dazu „Videos öfter abgefragt als angesehen“ für die Notiz.
 - `raum`: je Kanal Aufrufe gesamt, Kommentare gesamt; Kommentierenden-Muster für den Publikumsanteil (Prod-Aggregat).

@@ -198,14 +198,22 @@ def collector_intervals():
 
 # Milestones for the logbook on "warum", dated from the repository itself. The slide holds the
 # texts; a key without a date (not in the repo yet, or after the snapshot) is left out.
-#   zip        first file time in a committed zip (the Python experiment from before the repo, Berlin time)
+#   legacy     first file time below a path of legacy/ (the Python experiment from before the repo).
+#              Git keeps no file times, so they were read once from the original files on 30.10.2026
+#              into legacy_dateizeiten.csv.
+#   zip        first file time in a committed zip (the same experiment, Berlin time)
 #   migration  drizzle's journal entry ("when" in ms) at HEAD
 #   path       first commit that added the path
 #   subject    first commit whose subject matches
 #   author     first commit by that author
 #   first      the first commit of the repo
 REPO_MILESTONES = [
+    ("python_jp", "legacy", "legacy/reports/transcripts"),
+    ("phrases", "legacy", "legacy/reports/phrases_report.json"),
+    ("find_funny", "legacy", "legacy/python/find_funny.py"),
+    ("thumbs", "legacy", "legacy/reports/thumbnails"),
     ("python_floto", "zip", "legacy/archive/flotomation.zip"),
+    ("python_smartrev", "legacy", "legacy/reports/smartrev"),
     ("python_suz", "zip", "legacy/archive/spielundzeug.zip"),
     ("db", "migration", "0000_milky_thunderbolt_ross"),
     ("analysis", "migration", "0001_ambiguous_nextwave"),
@@ -262,11 +270,14 @@ def repo_history(ts):
         log.append((utc(dt.datetime.fromisoformat(when)), author, subject))
     journal = {e["tag"]: e["when"] for e in json.loads(git("show", "HEAD:packages/db/drizzle/meta/_journal.json"))["entries"]}
     berlin = ZoneInfo("Europe/Berlin")
+    legacy = {r["path"]: r["first_file_time"] for r in csv.DictReader(open(HERE / "legacy_dateizeiten.csv", encoding="utf-8"))}
 
     at = {}
     for key, kind, arg in REPO_MILESTONES:
         when = None
-        if kind == "zip":
+        if kind == "legacy" and arg in legacy:
+            when = utc(dt.datetime.fromisoformat(legacy[arg]))
+        elif kind == "zip":
             zf = zipfile.ZipFile(io.BytesIO(git("show", f"HEAD:{arg}", binary=True)))
             when = utc(dt.datetime(*min(i.date_time for i in zf.infolist()), tzinfo=berlin))
         elif kind == "migration" and arg in journal:
@@ -393,7 +404,7 @@ def main():
         if fid == "warum":
             fact["repo"] = repo_history(ts)
             fact["method"] += (" Dazu die Meilensteine aus dem Repo: Datenbank-Migrationen (Drizzle-Journal),"
-                               " erste Commits und die Dateizeiten des Python-Versuchs vom Vorabend.")
+                               " erste Commits und die Dateizeiten des Python-Versuchs ab dem 8. Mai (legacy/).")
         data["facts"][fid] = fact
         timings[fid] = time.time() - t1
 

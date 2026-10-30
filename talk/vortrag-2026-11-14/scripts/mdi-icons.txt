@@ -218,3 +218,4 @@ lock-outline
 presentation-play
 account-multiple-plus
 source-commit
+emoticon-confused-outline

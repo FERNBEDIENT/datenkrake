@@ -159,8 +159,13 @@
   var PILE_STEP = 4;       // the step that lets the rest pile in
   // [repo key, icon, name, message]; "name" is the bold part of the logbook line
   var MILESTONES = [
-    ["python_floto", "language-python", "Ein Python-Skript", "holt die Transkripte von {flotomation}"],
-    ["python_suz", "language-python", "Dasselbe Skript", "holt die von {spiel_und_zeug}"],
+    ["python_jp", "language-python", "Ein Python-Skript", "holt die Transkripte von {jan_poertner}"],
+    ["phrases", "format-quote-open", "Erste Auswertung", "sucht wiederkehrende Sätze, Begrüßungen und Verabschiedungen"],
+    ["find_funny", "emoticon-confused-outline", "Ein Skript", "sucht Füllwörter und verhaspelte Sätze"],
+    ["thumbs", "image-multiple", "Thumbnails", "werden zum ersten Mal gesammelt und verglichen"],
+    ["python_floto", "language-python", "Dasselbe Python-Skript", "holt die Transkripte von {flotomation}"],
+    ["python_smartrev", "language-python", "Dasselbe Python-Skript", "holt die von {smartrev}"],
+    ["python_suz", "language-python", "Dasselbe Python-Skript", "holt die von {spiel_und_zeug}"],
     ["db", "database", "Datenkrake", "bekommt eine Datenbank"],
     ["analysis", "chart-box-outline", "Auswertung", "je Video und je Kanal kommt dazu"],
     ["comments", "comment-text-multiple-outline", "Kommentare", "werden mitgeschrieben"],
@@ -203,7 +208,7 @@
     function stamp(iso) { return F.date(z(iso)) + ", " + F.time(z(iso)); }
     function minutesBetween(a, b) { return Math.round((Date.parse(z(b)) - Date.parse(z(a))) / 60000); }
     var fill = {
-      days_repo: at.python_floto && at.repo ? F.plural(daysBetween(at.python_floto, new Date(z(at.repo))), "Tag", "Tagen") : "",
+      days_repo: at.python_jp && at.repo ? F.plural(daysBetween(at.python_jp, new Date(z(at.repo))), "Tag", "Tagen") : "",
       minutes_kiosk: at.kiosk_app && at.kiosk_app_104 ? F.plural(minutesBetween(at.kiosk_app, at.kiosk_app_104), "Minute", "Minuten") : "",
       jan_rest: f.repo && f.repo.jan_commits === 1 ? ", und bisher auch seinen einzigen" : "",
     };

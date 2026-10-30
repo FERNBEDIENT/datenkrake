@@ -1,6 +1,6 @@
 # Notizen Jan
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 11:43 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 12:10 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -66,15 +66,17 @@ Die Daten haben wir uns dann angesehen, Kanäle gegeneinander gehalten und Chart
 
 *Jan · Schaufenster · 1 Min.*
 
-_[Die Folie startet mit einem Eintrag, dem Python-Skript. Klick 1 bis 3 bringen je einen Eintrag dazu.]_
+_[Die Folie startet mit einem Eintrag, dem Python-Skript für Jan Pörtner. Klick 1 bis 3 bringen je einen Eintrag dazu.]_
 
 _[Klick 4: Der Rest stapelt sich von selbst, immer schneller, etwa acht Sekunden lang; oben landet „Nur noch ein Feature“. Dabei nichts sagen.]_
 
 _[Klick 5: Der Untertitel wird zu „Oder: Wir verbringen einfach zu viel Zeit miteinander“.]_
 
-Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Dazu gibt es natürlich eine Geschichte, und das Logbuch erzählt sie von ganz unten. Angefangen hat alles am 24. Mai 2026 spätabends mit einem kleinen Python-Skript, das die Transkripte von Flotomation geholt hat.
+Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Dazu gibt es natürlich eine Geschichte, und das Logbuch erzählt sie von ganz unten. Angefangen hat alles am 8. Mai 2026 mit einem kleinen Python-Skript, das die Transkripte von Jan Pörtner geholt hat.
 
-[Klick] Kurz danach hat dasselbe Skript die von Spiel und Zeug geholt. [Klick] Am nächsten Abend hat das Ganze eine richtige Datenbank bekommen, [Klick] und kurz darauf hat die Datenkrake zum ersten Mal nachgeschaut, bei 12 Kanälen.
+**[nur wenn Jan Pörtner da]** [zu Jan Pörtner] Du warst also, ohne es zu wissen, unser erstes Versuchskaninchen. Danke dafür.
+
+[Klick] Am nächsten Abend haben wir geschaut, welche Sätze immer wiederkommen, also Begrüßungen und Verabschiedungen. [Klick] Ein paar Tage später hat ein Skript nach Füllwörtern und verhaspelten Sätzen gesucht, [Klick] und dann kamen die Thumbnails dazu.
 
 [Klick] Und ab da wurde es, sagen wir mal, nicht weniger.
 
@@ -84,7 +86,7 @@ Heute sind es 39 Kanäle, und für heute muss die Kurzfassung reichen: Das alles
 
 **[Übergabe an Linus]**
 
-*Methode:* Projektgeschichte aus den Zeitstempeln der Tabellen: erster Messwert je Tabelle (Berliner Datum) und die Tage, an denen Kanäle zum ersten Mal gemessen wurden, mit der Uhrzeit des ersten Messwerts (nur die 39 Kiosk-Kanäle). Dazu die Meilensteine aus dem Repo: Datenbank-Migrationen (Drizzle-Journal), erste Commits und die Dateizeiten des Python-Versuchs vom Vorabend. Stand 30. Okt. 2026.
+*Methode:* Projektgeschichte aus den Zeitstempeln der Tabellen: erster Messwert je Tabelle (Berliner Datum) und die Tage, an denen Kanäle zum ersten Mal gemessen wurden, mit der Uhrzeit des ersten Messwerts (nur die 39 Kiosk-Kanäle). Dazu die Meilensteine aus dem Repo: Datenbank-Migrationen (Drizzle-Journal), erste Commits und die Dateizeiten des Python-Versuchs ab dem 8. Mai (legacy/). Stand 30. Okt. 2026.
 
 **Danach** übernimmt Linus mit Folie 6 Wie?: „Kurz zur Technik, damit ihr wisst, woher die Zahlen kommen.“
 
