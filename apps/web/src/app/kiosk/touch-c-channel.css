@@ -13,10 +13,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 12px;
-  border: 1px solid var(--divider-color);
-  border-radius: 6px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--divider-color);
 }
+.k-sub-h.k-poll-h { margin: 0; }
 .k-poll-choice img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 4px; object-fit: cover; }
 .k-card-note.k-poll-total { margin: 2px 0 0; }
 .k-post-video {
@@ -267,7 +267,7 @@
   .k-page[data-kpage="channel"] .k-post-imgs img { max-height: 280px; border-radius: 8px; }
   .k-page[data-kpage="channel"] .k-post-imgs.single img { max-height: 480px; }
   .k-page[data-kpage="channel"] .k-poll { gap: 8px; }
-  .k-page[data-kpage="channel"] .k-poll-choice { gap: 14px; min-height: 56px; padding: 8px 16px; border-radius: 8px; font-size: 16px; }
+  .k-page[data-kpage="channel"] .k-poll-choice { gap: 14px; min-height: 48px; padding: 8px 0; font-size: 16px; }
   .k-page[data-kpage="channel"] .k-poll-choice img { width: 48px; height: 48px; }
   .k-page[data-kpage="channel"] .k-post-video { gap: 16px; padding: 10px; border-radius: 10px; font-size: 16px; }
   .k-page[data-kpage="channel"] .k-post-video:active { border-color: var(--primary-color); }

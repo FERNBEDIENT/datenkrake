@@ -33,7 +33,10 @@ export function ChannelPosts({ posts }: { posts: ChannelPost[] }) {
           )}
 
           {p.poll && (
+            // A list of the choices, not boxes: boxes looked like vote buttons, and
+            // neither voting nor the result is available here.
             <div className="k-poll">
+              <div className="k-sub-h k-poll-h">Umfrage</div>
               {p.poll.choices.map((c, i) => (
                 <div key={i} className="k-poll-choice">
                   {c.imageUrl && (
