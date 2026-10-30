@@ -167,6 +167,9 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
   // (via the gate) makes that span every kiosk device. New plays go via markSeen.
   const { seen: seenInit, markSeen } = useGameSeen();
   const playerCode = useGamePlayer();
+  // Only a badge keeps a depot. Guests share one account, so a carried depot would
+  // open at a stranger's balance; every guest run starts at START_CAPITAL.
+  const depotCode = playerCode && playerCode !== "guest" ? playerCode : null;
 
   // Load the persistent depot for this player at run start (defaults to the starting
   // capital for a first-time player), and only then allow trading.
@@ -174,10 +177,10 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     let cancelled = false;
     void (async () => {
       let bal = START_CAPITAL;
-      if (playerCode) {
+      if (depotCode) {
         try {
           const res = await fetch(
-            `/kiosk/data/play/balance?game=boerse&code=${encodeURIComponent(playerCode)}`,
+            `/kiosk/data/play/balance?game=boerse&code=${encodeURIComponent(depotCode)}`,
             { cache: "no-store" },
           );
           if (res.ok) {
@@ -197,7 +200,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     return () => {
       cancelled = true;
     };
-  }, [playerCode]);
+  }, [depotCode]);
 
   // After mount, deal charts this player hasn't seen in this game first.
   useEffect(() => {
@@ -318,11 +321,11 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     setPhase("revealed");
     markPlayed();
     // Persist the depot so it carries to the next play-through and across devices.
-    if (playerCode) {
+    if (depotCode) {
       void fetch("/kiosk/data/play/balance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: playerCode, game: "boerse", balance: Math.round(next) }),
+        body: JSON.stringify({ code: depotCode, game: "boerse", balance: Math.round(next) }),
       }).catch(() => {});
     }
   }

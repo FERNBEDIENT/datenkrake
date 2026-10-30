@@ -85,6 +85,10 @@ type SubmitState = "saving" | "failed" | SubmitResult;
 // (kioskIdle.ts, 2 min plus the "Noch da?" warning) takes the page back to start.
 const RUN_IDLE_MS = 90_000;
 
+// playGate's shared guest account. Its standing, plays, best and history belong to
+// every guest so far, so a guest's result screen leaves them out.
+const GUEST_CODE = "guest";
+
 export function GameGate({
   game,
   label,
@@ -274,7 +278,9 @@ export function GameGate({
                 ? "Ergebnis wird gespeichert…"
                 : submitState === "failed"
                   ? "Ergebnis konnte nicht gespeichert werden."
-                  : `Gespeichert als ${runPlayer?.name ?? "–"} · Platz ${submitState.rank} von ${submitState.entries}`}
+                  : runPlayer?.code === GUEST_CODE
+                    ? `Gespeichert als ${runPlayer.name}`
+                    : `Gespeichert als ${runPlayer?.name ?? "–"} · Platz ${submitState.rank} von ${submitState.entries}`}
             </span>
             <button type="button" className="k-gate-savedbar-btn" onClick={showResults}>
               Ergebnis &amp; Bestenliste →
@@ -367,15 +373,18 @@ function DoneBody({
       ? Math.round((result.score / result.max) * 100)
       : null;
 
+  // A guest run shows its own score only: the guest account's rank, plays, best and
+  // history mix in every guest before.
+  const isGuest = runPlayer?.code === GUEST_CODE;
+  const me = isGuest ? null : (board?.me ?? null);
+
   // Top 10, with the run's player appended when their best sits below the cut, so
   // everyone finds themselves on the board.
   const top = board?.top.slice(0, 10) ?? [];
   const meBelowTop =
-    board?.me && board.me.rank > 0 && runPlayer && !top.some((e) => e.code === runPlayer.code)
-      ? board.me
-      : null;
+    me && me.rank > 0 && runPlayer && !top.some((e) => e.code === runPlayer.code) ? me : null;
 
-  const history = board?.me?.history ?? [];
+  const history = me?.history ?? [];
 
   return (
     <div className="k-gate-done">
@@ -391,14 +400,14 @@ function DoneBody({
           <div className="k-gate-rank k-gate-rank-pending">
             Konnte nicht gespeichert werden. Die Runde zählt leider nicht.
           </div>
-        ) : (
+        ) : isGuest ? null : (
           <div className="k-gate-rank">
             Platz {submitState.rank} von {submitState.entries}
           </div>
         )}
-        {board?.me && board.me.plays > 1 && (
+        {board && me && me.plays > 1 && (
           <div className="k-gate-saved">
-            {fmtNum(board.me.plays)} Runden gespielt · Bestwert {bestLabel(board)}
+            {fmtNum(me.plays)} Runden gespielt · Bestwert {bestLabel(board)}
           </div>
         )}
       </div>
@@ -410,7 +419,7 @@ function DoneBody({
             {top.map((e, i) => (
               <li
                 key={e.code}
-                className={`k-gate-board-row${runPlayer && e.code === runPlayer.code ? " me" : ""}`}
+                className={`k-gate-board-row${!isGuest && runPlayer && e.code === runPlayer.code ? " me" : ""}`}
               >
                 <span className="k-gate-board-pos">{i + 1}</span>
                 <span className="k-gate-board-name">{e.name ?? "–"}</span>
@@ -448,7 +457,7 @@ function DoneBody({
         Erneut scannen, um nochmal zu spielen
       </div>
       <button type="button" className="k-gate-guest" onClick={onGuest}>
-        {runPlayer?.code === "guest" ? "Nochmal als Gast spielen" : "Als Gast ohne Badge spielen"}
+        {isGuest ? "Nochmal als Gast spielen" : "Als Gast ohne Badge spielen"}
       </button>
     </div>
   );
