@@ -46,7 +46,20 @@ c AS (SELECT key,
              median(duration_s) FILTER (WHERE year = (SELECT year FROM b)) AS m0, count(*) FILTER (WHERE year = (SELECT year FROM b)) AS n0,
              median(duration_s) FILTER (WHERE year = (SELECT year FROM cur)) AS m1, count(*) FILTER (WHERE year = (SELECT year FROM cur)) AS n1
       FROM _l GROUP BY 1)
-SELECT (SELECT year FROM b) AS base_year, (SELECT year FROM cur) AS last_year,
+SELECT (SELECT year FROM b) AS base_year, (SELECT year FROM cur) AS last_year, 10 AS min_videos,
        count(*) AS channels, median(m1 / m0) AS median_factor,
        count(*) FILTER (WHERE m1 > m0) AS channels_longer
 FROM c WHERE n0 >= 10 AND n1 >= 10;
+-- @values
+SELECT 40 AS min_videos_year, 20 AS min_videos_channel, 3600 AS live_max_s;
+-- @rows same_channel_rows
+-- the channels behind values.same_channel, one row each: median length in the base year and now
+WITH y AS (SELECT year, count(*) AS videos, count(DISTINCT key) AS channels FROM _l GROUP BY 1),
+b AS (SELECT min(year) AS year FROM y WHERE channels >= 10 AND videos >= 200),
+cur AS (SELECT max(year) AS year FROM y WHERE videos >= 40),
+c AS (SELECT key,
+             median(duration_s) FILTER (WHERE year = (SELECT year FROM b)) AS m0, count(*) FILTER (WHERE year = (SELECT year FROM b)) AS n0,
+             median(duration_s) FILTER (WHERE year = (SELECT year FROM cur)) AS m1, count(*) FILTER (WHERE year = (SELECT year FROM cur)) AS n1
+      FROM _l GROUP BY 1)
+SELECT key AS ch, n0 AS videos_base, m0 / 60.0 AS median_base_min, n1 AS videos_last, m1 / 60.0 AS median_last_min, m1 / m0 AS factor
+FROM c WHERE n0 >= 10 AND n1 >= 10 ORDER BY factor DESC, ch;

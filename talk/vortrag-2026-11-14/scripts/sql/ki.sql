@@ -47,3 +47,5 @@ SELECT count(*) AS channels_compared, count(*) FILTER (WHERE coalesce(rcur, 0) >
        date_diff('day', DATE '2022-11-30', (SELECT pub_local::DATE FROM v WHERE key = 'simon42' AND title ILIKE '%chatgpt%' ORDER BY published_at LIMIT 1)) AS simon42_days_after_chatgpt,
        (SELECT sum(words) FROM _w) AS n
 FROM c WHERE w24 >= 20000 AND wcur >= 20000;
+-- @values
+SELECT 20000 AS min_words_per_year, 2024 AS compare_year, DATE '2022-11-30' AS chatgpt_release_date;

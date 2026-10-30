@@ -13,3 +13,7 @@ SELECT count(*) AS segments_with_kontrolle,
        count(DISTINCT key) FILTER (WHERE regexp_matches(t, 'volle[nr]? kontrolle')) AS channels_volle_kontrolle,
        (SELECT count(*) FROM analysis_video a JOIN v ON v.id = a.video_id) AS n
 FROM _k;
+-- @values
+-- the day the word map was built, from the name of its input file (follows a re-render)
+SELECT max(regexp_extract(file, 'keyword-graph-(\d{4}-\d{2}-\d{2})\.json', 1))::DATE AS map_date
+FROM glob('{REPO}/analysis/woerter-karte/data/keyword-graph-*.json');

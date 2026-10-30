@@ -30,3 +30,5 @@ SELECT max(score) - min(score) AS weekday_spread_points,
        (SELECT count(*) FROM _u) AS n,
        (SELECT min(pub_local)::DATE FROM _u) AS window_from, berlin((SELECT ts FROM snap))::DATE AS window_to
 FROM w;
+-- @values
+SELECT 10 AS min_uploads, year(berlin((SELECT ts FROM snap))) AS year;

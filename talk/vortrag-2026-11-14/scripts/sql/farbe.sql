@@ -1,4 +1,4 @@
--- method: Thumbnail-Karte aus analysis_network (scope thumbnails): Lage x/y aus dem gespeicherten Layout (PCA der Bildmerkmale, 2000 × 2000), Farbe = auffälligste Farbe des Thumbnails (meta.color, die Farbfläche mit dem größten Produkt aus Anteil und Sättigung); nur Thumbnails der 39 Kanäle, Shorts eingeschlossen. Feine Farbnamen (bucket_fine): Helligkeit unter 25 % = dunkel, Sättigung unter 25 % = grau; sonst nach Farbton: rot 345° bis 15° (nur kräftig: Sättigung ab 50 %, Helligkeit ab 40 %, sonst braun), orange 15° bis 45° (nur kräftig: Sättigung und Helligkeit ab 60 %, sonst braun, das fängt Haut- und Holztöne), gelb bis 70°, grün bis 170°, türkis bis 200°, blau bis 260°, violett bis 300°, pink bis 345°. Warm (warm_*, die frühere „rot“-Zahl) = Farbton 330° bis 30° mit Sättigung ab 25 %, also Rot, Orange, Braun und Haut zusammen. „Häufigste Farbe“ eines Kanals = der häufigste Farbname ohne grau und dunkel, Kanäle ab 30 Thumbnails; bei Gleichstand zweier Farben zählt der Kanal für keine (top_tie, top_fine_tie). Für die Karte sind die Farben auf 4 Bit je Kanal gerundet.
+-- method: Thumbnail-Karte aus analysis_network (scope thumbnails): Lage x/y aus dem gespeicherten Layout (PCA der Bildmerkmale, 2000 × 2000), Farbe = auffälligste Farbe des Thumbnails (meta.color, die Farbfläche mit dem größten Produkt aus Anteil und Sättigung); nur Thumbnails der 39 Kanäle, Shorts eingeschlossen. Feine Farbnamen (bucket_fine): Helligkeit unter 25 % = dunkel, Sättigung unter 25 % = grau; sonst nach Farbton: rot 345° bis 15° (nur kräftig: Sättigung ab 50 %, Helligkeit ab 40 %, sonst braun), orange 15° bis 45° (nur kräftig: Sättigung und Helligkeit ab 60 %, sonst braun, das fängt Haut- und Holztöne), gelb bis 70°, grün bis 170°, türkis bis 200°, blau bis 260°, violett bis 300°, pink bis 345°. Warm (warm_*, die frühere „rot“-Zahl) = Farbton 330° bis 30° mit Sättigung ab 25 %, also Rot, Orange, Braun und Haut zusammen. „Häufigste Farbe“ eines Kanals = der häufigste Farbname ohne grau und dunkel, Kanäle ab 30 Thumbnails; bei Gleichstand zweier Farben zählt der Kanal für keine (top_tie, top_fine_tie). Für die Karte sind die Farben auf 4 Bit je Kanal gerundet; points = [x, y, Index in palette, Index in channel_keys, warm 0/1], warm aus der echten Farbe nach derselben Regel wie warm_share.
 CREATE TEMP TABLE _tn AS
 SELECT n.id AS video_id, n.x, n.y, n.meta.color AS color, n.meta.channelId AS channel_id
 FROM (SELECT unnest(from_json(data->'nodes', '[{"id":"VARCHAR","x":"DOUBLE","y":"DOUBLE","meta":{"color":"VARCHAR","channelId":"VARCHAR"}}]')) AS n
@@ -50,7 +50,9 @@ FROM _pal ORDER BY pi;
 -- @list channel_keys
 SELECT key FROM ch ORDER BY idx;
 -- @matrix points
-SELECT round(c.x)::INTEGER, round(c.y)::INTEGER, p.pi, c.idx
+-- [x, y, palette index, channel index, warm 0/1]; warm is computed from the real colour (meta.color, not the
+-- 4-bit palette) with the same rule as warm_share, so the warm points are exactly warm_share of all points
+SELECT round(c.x)::INTEGER, round(c.y)::INTEGER, p.pi, c.idx, (c.bucket = 'rot')::INTEGER
 FROM _c c JOIN _pal p USING (q) ORDER BY c.video_id;
 -- @rows buckets
 -- the six 60° ranges (first version, "rot" = warm)
@@ -102,3 +104,9 @@ SELECT (SELECT avg((fine = 'rot')::INT) FROM _c) AS red_share,
        (SELECT count(*) FROM _c) AS n,
        2000 AS layout_size,
        (SELECT berlin(generated_at)::DATE FROM analysis_network WHERE scope = 'thumbnails') AS generated;
+-- @values
+-- the thresholds of this file as numbers, so slides do not read them out of the method sentence
+SELECT 30 AS min_thumbnails, 330 AS warm_hue_from, 30 AS warm_hue_to, 0.25 AS warm_min_saturation,
+       345 AS red_hue_from, 15 AS red_hue_to, 0.5 AS red_min_saturation, 0.4 AS red_min_brightness,
+       0.25 AS dark_max_brightness, 0.25 AS grey_max_saturation,
+       (SELECT avg((bucket = 'rot')::INT) FROM _c) AS warm_share_points_check;

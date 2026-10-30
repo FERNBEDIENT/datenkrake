@@ -72,3 +72,5 @@ SELECT t.key AS ch, t.regime, t.word, t.ratio, t.n AS count,
        (SELECT sum(n) * 1000.0 / (SELECT sum(words) FROM _cwr WHERE regime = 'bis_2024') FROM _cfr WHERE regime = 'bis_2024' AND word IN ('äh', 'ähm')) AS aeh_rate_to_2024
 FROM main m JOIN _top_r t ON t.key = m.key AND t.regime = m.regime
 ORDER BY t.ratio DESC, t.key LIMIT 1;
+-- @values
+SELECT 50 AS min_count, 2025 AS regime_split_year;

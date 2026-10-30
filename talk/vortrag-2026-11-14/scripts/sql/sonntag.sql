@@ -26,3 +26,6 @@ SELECT (SELECT n FROM d WHERE dow = 7) AS sunday,
        (SELECT channels FROM slot) AS top_slot_channels,
        (SELECT sum(n) FROM d) AS n,
        (SELECT min(pub_local)::DATE FROM v) AS window_from, berlin((SELECT ts FROM snap))::DATE AS window_to;
+-- @values
+-- thresholds of the per-channel rows
+SELECT DATE '2025-01-01' AS since, 15 AS min_videos;

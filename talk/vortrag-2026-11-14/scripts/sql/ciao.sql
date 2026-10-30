@@ -64,3 +64,5 @@ SELECT (SELECT count(*) FROM _c) AS n,
        (SELECT s FROM curve WHERE idx = 1) / (SELECT s FROM curve WHERE idx = 0) AS second_vs_first_segment,
        (SELECT median(pk) / 100.0 FROM peak) AS median_peak_position,
        (SELECT avg((pk >= 90)::INT) FROM peak) AS share_peak_last_tenth;
+-- @values
+SELECT 20 AS min_videos_channel, 2 AS peak_from_segment_index, 3600 AS live_max_s;

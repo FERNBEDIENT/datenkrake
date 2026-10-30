@@ -141,7 +141,8 @@ def put(fact, name, value):
 
 def run_file(con, path, fact):
     text = path.read_text(encoding="utf-8")
-    for mark, sql in statements(text):
+    # {REPO} in a fact file = the repository root, for facts that read a file name (woerterkarte)
+    for mark, sql in statements(text.replace("{REPO}", TALK.parents[1].as_posix())):
         cur = con.execute(sql)
         if mark is None:
             continue

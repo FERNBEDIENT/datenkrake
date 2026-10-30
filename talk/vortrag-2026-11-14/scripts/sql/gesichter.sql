@@ -8,3 +8,5 @@ SELECT avg(((t.data->>'faces')::INTEGER > 0)::INT) AS face_share_all,
        avg(((t.data->>'faces')::INTEGER > 0)::INT) FILTER (WHERE NOT v.short) AS face_share_long,
        count(*) AS n
 FROM thumbnail_features t JOIN v ON v.id = t.video_id;
+-- @values
+SELECT 30 AS min_thumbnails;
