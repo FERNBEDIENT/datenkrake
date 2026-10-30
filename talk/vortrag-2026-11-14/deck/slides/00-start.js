@@ -337,7 +337,7 @@
         layout: "8+4",
       });
       v.add(K.entitiesCard({ header: "Datenkrake", headerIcon: "database", rows: [
-        { icon: "earth", name: "Abfrage", secondary: "öffentliche Seiten, ohne Anmeldung", state: "anonym" },
+        { icon: "earth", name: "Abfrage", secondary: "öffentliche Seiten", state: "anonym" },
         { icon: "timer-outline", name: "Takt für neue Videos", secondary: "ältere Videos seltener", state: "alle " + F.plural(hot, "Minute", "Minuten") },
         { icon: "chart-line", name: "Messwerte", secondary: F.date(startDay) + " bis " + F.date(meta.snapshot_utc), state: F.short(val.measurements) },
         { icon: "clock-time-eight-outline", name: "In den ersten zehn Minuten erfasst", secondary: "Videos, die seit dem Start erschienen sind",

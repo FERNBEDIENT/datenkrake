@@ -344,8 +344,7 @@
       var log = K.logbookCard({ header: "Logbuch vom Hof", entries: entries });
       // Step 1: the same delay, applied to tonight (on stage the real date, in print the snapshot).
       // Added in step() so that step 0 has no empty slot in the list.
-      var expected = talk ? { icon: "timer-sand", color: "point", name: "Dieser Vortrag", message: "ab " + F.monthLong(addDays(berlinDay(ctx.now()), talk.days_after_event)),
-        context: "erwartet, gleicher Abstand wie " + eventDay.slice(0, 4) } : null;
+      var expected = talk ? { icon: "timer-sand", color: "point", name: "Dieser Vortrag", message: "ab " + F.monthLong(addDays(berlinDay(ctx.now()), talk.days_after_event)) } : null;
 
       v.add(bars, { fill: true });
       v.add(log);
