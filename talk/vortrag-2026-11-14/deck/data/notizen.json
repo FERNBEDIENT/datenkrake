@@ -27,8 +27,8 @@
     "typ": "Schaufenster",
     "minuten": 1,
     "absaetze": [
-      "So, worum geht es hier eigentlich? Sicher haben viele von euch unseren Stand zur Datenkrake gesehen und hoffentlich auch fleißig betoucht. Aber was steckt dahinter? Wir haben die deutschsprachige Smart-Home-YouTube-Landschaft gevorratsdatenspeichert, und zwar so ziemlich alles an Metadaten, was ihr euch vorstellen könnt.",
-      "Heute schauen wir auf die {{was.values.channels|num}} Kanäle, die auch im Kiosk freigegeben sind. Zusammen haben sie {{was.values.subs|short}} Abonnenten, nicht bereinigt, wer mehrere Kanäle abonniert hat, zählt also mehrfach. Dazu kommen {{was.values.videos|short}} Videos, {{was.values.views|short}} Aufrufe, {{was.values.comments|short}} Kommentare und {{was.values.hours|short}} Stunden Videomaterial.",
+      "So, worum geht es hier eigentlich? Sicher haben viele von euch unseren Stand zur Datenkrake gesehen und hoffentlich auch fleißig betoucht. Aber was steckt dahinter? Wir haben die deutschsprachige Smart-Home-YouTube-Landschaft gevorratsdatenspeichert, und zwar so ziemlich alles an Metadaten, was ihr euch vorstellen könnt, seit dem {{titel.values.start_date|dateLong}}.",
+      "Heute schauen wir auf die {{was.values.channels|num}} Kanäle, die auch im Kiosk am Stand freigegeben sind. Zusammen haben sie {{was.values.subs|short}} Abonnenten, wer mehrere Kanäle abonniert hat, zählt dabei mehrfach. Dazu kommen {{was.values.videos|short}} Videos, mindestens {{was.values.views|short}} Aufrufe, {{was.values.comments|short}} Kommentare und {{was.values.hours|short}} Stunden Videomaterial. Mindestens deshalb, weil wir ältere Videos zuletzt im Sommer gemessen haben.",
       "Diese Daten haben wir uns angesehen, gegeneinander gehalten, Charts erstellt, verglichen, gestaunt und gelacht. Und einiges aus diesem gewaltigen Datensatz möchten wir gern mit euch teilen."
     ],
     "methode": "{{was.method}} n = {{was.n|num}} Kanäle, {{was.window}}, Stand {{meta.snapshot_label}}."
@@ -38,9 +38,9 @@
     "sprecher": "jan",
     "typ": "Schaufenster",
     "minuten": 0.75,
-    "regie": ["[auf Klick: Untertitel „– oder: Wir verbringen einfach zu viel Zeit miteinander“]"],
+    "regie": ["[auf Klick: der Untertitel wird zu „– oder: Wir verbringen einfach zu viel Zeit miteinander“]"],
     "absaetze": [
-      "Doch bevor wir in die Daten eintauchen, stellt sich vielleicht der eine oder die andere die Frage: Warum das Ganze? Nun ja, selbstverständlich gibt es eine Geschichte dahinter. Das Logbuch erzählt sie in Kurzform: Am {{warum.values.first_video_stats|dateLong}} hat die Datenkrake zum ersten Mal nachgeschaut, bei {{warum.values.channels_first_day|num}} Kanälen. Dann kam Kanal um Kanal dazu, eine KI-Auswertung, Heatmaps und Werbeabschnitte, und heute sind es {{warum.values.channels_now|num}} Kanäle.",
+      "Doch bevor wir in die Daten eintauchen, stellt sich vielleicht der eine oder die andere die Frage: Warum das Ganze? Nun ja, selbstverständlich gibt es eine Geschichte dahinter. Das Logbuch erzählt sie von unten nach oben: Am {{warum.values.first_video_stats|dateLong}} hat die Datenkrake zum ersten Mal nachgeschaut, bei {{warum.values.channels_first_day|num}} Kanälen. Dann kam Kanal um Kanal dazu, eine KI-Auswertung, die meistgesehenen Stellen und die Werbeblöcke, und heute sind es {{warum.values.channels_now|num}} Kanäle.",
       "Aber für diesen Talk muss reichen: Es ist das Zwischenergebnis fortwährender Eskalation.",
       "[Klick] Oder: Wir verbringen einfach zu viel Zeit miteinander."
     ],
@@ -53,20 +53,20 @@
     "typ": "Zusammenhang",
     "minuten": 1.25,
     "regie": [
-      "[Die Karte rechts zählt live die neuen Messwerte seit Vortragsbeginn; ohne Netz zeigt sie den Wochenschnitt mit Zeitstempel]",
+      "[Die Karte rechts zählt live die neuen Messwerte seit Vortragsbeginn; ohne Netz zeigt sie das Tempo der letzten Woche mit Datum]",
       "[Wirkt der Zähler träge, ist das normal: Die Datenkrake schreibt nicht jede Stunde gleich viel]"
     ],
     "absaetze": [
       "Kurz zur Technik, damit ihr wisst, woher die Zahlen kommen. Die Datenkrake fragt YouTube anonym ab, also genau die Daten, die jeder im Browser sieht. Frische Videos schaut sie sich alle {{meta.collector.hot_minutes|num}} Minuten an, ältere seltener. Gespeichert wird alles Öffentliche: Titel, Thumbnails, Aufrufe, Kommentare, Transkripte, und jede nachträgliche Änderung.",
-      "Seit dem {{titel.values.start_date|dateLong}} sind rund {{wie.values.measurements|short}} Messwerte zusammengekommen, im Schnitt alle {{wie.values.seconds_per_measurement|rate}} Sekunden einer. Dabei haben wir {{wie.values.from_first_minutes|num}} Videos ab der ersten Minute nach dem Upload begleitet, und wir haben {{wie.values.transcripts|num}} Transkripte mit {{wie.values.words|short}} gesprochenen Wörtern.",
+      "Seit Mai sind rund {{wie.values.measurements|short}} Messwerte zusammengekommen, im Schnitt alle {{wie.values.seconds_per_measurement|rate}} Sekunden einer, in der letzten Woche eher alle {{wie.values.seconds_per_measurement_last_week|rate}}. {{wie.values.from_first_ten_minutes|num}} neue Videos haben wir in den ersten zehn Minuten nach dem Upload erwischt, {{wie.values.from_first_minute|num}} sogar in der ersten Minute, die meisten davon geplante Premieren, die wir schon vorher kannten. Dazu kommen {{wie.values.transcripts|num}} Transkripte mit {{wie.values.words|short}} gesprochenen Wörtern.",
       "Dahinter stecken Node, TypeScript und PostgreSQL, vorne die Kioske am Stand. Und weil die Datenkrake nicht pausiert, nur weil wir hier reden, zählt die Karte rechts mit, wie viele neue Messwerte seit Beginn dieses Vortrags reingekommen sind.",
       {
         "nurWennDa": "haus_automation",
         "text": "Wie geduldig sie dabei ist, sieht man am besten an einem Kanal hier im Raum.",
-        "sonst": "Geduldig ist sie auch: Von {{abfragen.values.polls_total|short}} Abfragen der Abozahl zeigte nur {{abfragen.values.change_share|share}} eine andere Zahl als die davor, weil YouTube große Abozahlen grob rundet. [Übergabe an Jan]"
+        "sonst": "Geduldig ist sie auch: Von {{abfragen.values.polls_total|short}} Abfragen der Abozahl zeigte nur {{abfragen.values.change_share|share1}} eine andere Zahl als die davor, weil YouTube große Abozahlen grob rundet. [Übergabe an Jan]"
       }
     ],
-    "methode": "{{wie.method}} n = {{wie.n|num}} Messwerte, {{wie.window}}, Stand {{meta.snapshot_label}}."
+    "methode": "{{wie.method}} n = {{wie.n|num}} Messwerte, {{wie.window}}, Stand {{meta.snapshot_label}}. Von den {{wie.values.from_first_minute|num}} Videos aus der ersten Minute hatten wir {{wie.values.from_before_publication|num}} schon vor der Veröffentlichung abgefragt."
   },
 
   "abfragen": {
@@ -75,7 +75,7 @@
     "minuten": 0.75,
     "absaetze": [
       "Matthias, wir haben deine Abozahl seit Mai {{abfragen.values.haus_automation_polls|num}}-mal abgefragt. Geändert hat sie sich genau {{abfragen.values.haus_automation_changes|num}}-mal, zuletzt im {{abfragen.values.haus_automation_last_change_utc|monthLong}}, und seitdem steht sie bei {{channels.haus_automation.subs|num}}.",
-      "Das liegt nicht an dir, sondern an YouTube: Große Abozahlen zeigt YouTube so grob gerundet an, dass sich die Anzeige nur in großen Sprüngen bewegt. Über die ganze Szene hat nur {{abfragen.values.change_share|share}} aller {{abfragen.values.polls_total|short}} Abfragen eine andere Zahl gezeigt als die davor.",
+      "Das liegt nicht an dir, sondern an YouTube: Große Abozahlen zeigt YouTube so grob gerundet an, dass sich die Anzeige nur in großen Sprüngen bewegt. Über die ganze Szene hat nur {{abfragen.values.change_share|share1}} aller {{abfragen.values.polls_total|short}} Abfragen eine andere Zahl gezeigt als die davor.",
       "Wir fragen also sehr oft nach, um sehr selten etwas Neues zu erfahren. Bei {{abfragen.values.more_polls_than_views.videos|num}} Videos haben wir sogar öfter nachgeschaut, als sie Aufrufe hatten. Da waren wir wohl das treueste Publikum."
     ],
     "uebergabe": "[Übergabe an Jan]",
@@ -88,18 +88,18 @@
     "minuten": 1.5,
     "regie": [
       "[Namen nicht einzeln vorlesen, kurz in den Raum winken]",
-      "[auf Klick: Aufrufe und Kommentare]",
-      "[auf Klick: Abos]",
+      "[auf Klick: Aufrufe]",
+      "[auf Klick: Kommentare]",
       "[Die Anteile rechnet das Deck aus der Anwesenheitsliste (Taste p), sie stimmen also auch, wenn kurzfristig jemand fehlt]"
     ],
     "absaetze": [
-      "Bevor es richtig losgeht, ein Blick in den Raum. Von den {{room.total}} Kiosk-Kanälen sind heute {{room.count}} vertreten. Oben seht ihr sie als Personen, so wie Home Assistant sie anzeigen würde, mit dem Status Zuhause. Wer noch „Unterwegs?“ hat, war sich bei der Anmeldung nicht ganz sicher und darf sich gern mit einem Winken auf Zuhause schalten.",
-      "[Klick] Und das sind nicht irgendwelche Kanäle: {{room.share.views|pct}} aller Aufrufe der {{room.total}} Kanäle gehören euch, und {{room.share.comments|pct}} aller Kommentare stehen unter euren Videos. Wenn wir gleich über die Szene reden, reden wir also zu einem guten Teil über euch.",
-      "[Klick] Bei den Abos sind es {{room.share.subs|pct}}. Die Abozahlen sind allerdings nicht bereinigt: Wer mehrere von euch abonniert hat, zählt mehrfach, und davon dürfte es in diesem Raum einige geben.",
+      "Bevor es richtig losgeht, ein Blick in den Raum. Von den {{room.total}} Kiosk-Kanälen sind heute {{room.count}} vertreten. Oben seht ihr sie als Personen, so wie Home Assistant sie zeigt, grün heißt Zuhause. Wer noch „Unterwegs?“ hat, war sich bei der Anmeldung nicht ganz sicher und darf sich gern mit einem Winken auf Zuhause schalten.",
+      "[Klick] Und das sind nicht irgendwelche Kanäle: {{room.share.views|nodec}} aller Aufrufe der {{room.total}} Kanäle gehören euch.",
+      "[Klick] Und {{room.share.comments|nodec}} aller Kommentare stehen unter euren Videos. Wenn wir gleich über die Szene reden, reden wir also zu einem guten Teil über euch.",
       "Wo eine Grafik euch mit anderen Kanälen mischt, seid ihr blau. Orange ist die Antwort oder der Rekord, um den es gerade geht, und alles andere ist grau.",
       "Die Liste haben wir bis kurz vor dem Vortrag gepflegt. Falls wir jemanden übersehen haben, sagt Bescheid, das Deck rechnet sofort neu."
     ],
-    "methode": "{{raum.method}} n = {{raum.n|num}} Kanäle, Stand {{meta.snapshot_label}}. Der Anteil am Publikum (Kommentierende) braucht ein Aggregat aus den privaten Kommentaren und fehlt noch; bis dahin zeigt die Karte rechts die Abos."
+    "methode": "{{raum.method}} n = {{raum.n|num}} Kanäle, Stand {{meta.snapshot_label}}. Der Anteil am Publikum (Kommentierende) braucht ein Aggregat aus den privaten Kommentaren und fehlt noch; sobald er da ist, erscheint er als dritte Karte."
   },
 
   "festland": {
@@ -107,7 +107,7 @@
     "typ": "Schaufenster",
     "minuten": 0.5,
     "absaetze": [
-      "Und ihr hängt alle zusammen: Jede Linie heißt, mindestens eine Person hat bei beiden Kanälen kommentiert, und das gilt für {{festland.values.pairs_connected|num}} von {{festland.values.pairs_total|num}} Kanalpaaren.",
+      "Und ihr hängt alle zusammen: Jede Linie heißt, mindestens eine Person hat bei beiden Kanälen kommentiert. Das gilt für fast alle Paare der Szene.",
       {
         "nurWennDa": ["smarterkram", "t_flow"],
         "text": "Orange markiert ist das engste Publikum hier im Raum: smarterkram und T-Flow.",
@@ -115,12 +115,12 @@
       },
       {
         "nurWennDa": ["haus_automation", "verdrahtet"],
-        "text": "Und Matthias und Stefan sind füreinander das ähnlichste Publikum der ganzen Szene. Kein Wunder, die beiden haben im {{festland.podcast.0.haus_automation_local|monthLong}} zusammen einen Podcast gestartet, die ersten Folgen gingen auf beiden Kanälen in derselben Sekunde online.",
+        "text": "Und Matthias und Stefan sind füreinander das ähnlichste Publikum der ganzen Szene. Kein Wunder, die beiden haben im {{festland.podcast[seconds_apart=0].haus_automation_local|monthLong}} zusammen einen Podcast gestartet, die ersten Folgen gingen auf beiden Kanälen in derselben Sekunde online.",
         "sonst": "Je dicker die Linie, desto ähnlicher das Publikum, und manche Paare teilen es sich seit Jahren."
       }
     ],
     "uebergabe": "[Übergabe an Linus]",
-    "methode": "{{festland.method}} n = {{festland.n|num}} Kanäle, Stand {{meta.snapshot_label}}."
+    "methode": "{{festland.method}} n = {{festland.n|num}} Kanäle, {{festland.values.pairs_connected|num}} von {{festland.values.pairs_total|num}} Paaren verbunden, Stand {{meta.snapshot_label}}."
   },
 
   "kapitel-videos": {
@@ -137,25 +137,25 @@
     "sprecher": "linus",
     "typ": "Schaufenster",
     "minuten": 1.25,
-    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Auflösung]"],
+    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Namen zeigen, Auflösung]"],
     "absaetze": [
-      "Jeder hat mal klein angefangen. Gleich seht ihr die ersten Videos von allen, die heute da sind. Aber vorher eine Frage an euch: Wessen erstes Video ist das älteste hier im Raum? Ruft ruhig rein.",
+      "Jeder hat mal klein angefangen. Jeder Punkt ist das erste Video von jemandem, der heute da ist, die Namen sind noch aus. Wessen erstes Video ist das älteste hier im Raum? Ruft ruhig rein.",
       {
         "nurWennDa": "tristan",
-        "text": "[Klick] Es ist Tristan. Sein erstes Video ist vom {{erste-videos.rows.0.first_date|dateLong}} und heißt „{{erste-videos.rows.0.title}}“. Danach kamen {{erste-videos.rows.0.days_to_second|num}} Tage Funkstille, und dann ging es weiter, als wäre nichts gewesen.",
-        "sonst": "[Klick] [Ganz oben in Orange steht das älteste erste Video im Raum: Kanal, Datum und Titel vorlesen]"
+        "text": "[Klick] Es ist Tristan. Sein erstes Video ist vom {{erste-videos.rows[ch=tristan].first_date|dateLong}} und heißt „{{erste-videos.rows[ch=tristan].title}}“. Danach kamen {{erste-videos.rows[ch=tristan].days_to_second|num}} Tage Funkstille, und dann ging es weiter, als wäre nichts gewesen.",
+        "sonst": "[Klick] [Rechts in Orange steht, wessen erstes Video das älteste im Raum ist: Kanal und Datum vorlesen]"
       },
       {
         "nurWennDa": "spiel_und_zeug",
-        "text": "Andreas hat am {{erste-videos.rows.2.first_date|dateLong}} mit „{{erste-videos.rows.2.title}}“ angefangen, am selben Tag kam noch ein Chromecast hinterher.",
+        "text": "Andreas hat am {{erste-videos.rows[ch=spiel_und_zeug].first_date|dateLong}} mit „{{erste-videos.rows[ch=spiel_und_zeug].title}}“ angefangen, am selben Tag kam noch ein Chromecast hinterher.",
         "sonst": "Daneben stehen die Anfänge der anderen, lest ruhig mit."
       },
       {
         "nurWennDa": ["verdrahtet", "haus_automation"],
-        "text": "Stefan startete mit „{{erste-videos.rows.3.title}}“, Matthias mit „{{erste-videos.rows.6.title}}“. Da war früh klar, wohin die Reise geht.",
+        "text": "Stefan startete mit „{{erste-videos.rows[ch=verdrahtet].title}}“, Matthias mit „{{erste-videos.rows[ch=haus_automation].title}}“. Da war früh klar, wohin die Reise geht.",
         "sonst": "Bei vielen fing es mit dem an, was damals Smart Home hieß: Homematic, FHEM oder Siri."
       },
-      "Unter allen {{meta.channels_visible}} Kiosk-Kanälen ist übrigens CTech&Media am längsten durchgehend dabei, seit {{erste-videos.rows.1.continuous_since|monthLong}}."
+      "Unter allen {{meta.channels_visible}} Kiosk-Kanälen ist übrigens CTech&Media am längsten durchgehend dabei, seit {{erste-videos.rows[ch=ctech_media].continuous_since|monthLong}}."
     ],
     "methode": "{{erste-videos.method}} n = {{erste-videos.n|num}} Kanäle, Stand {{meta.snapshot_label}}."
   },
@@ -165,8 +165,8 @@
     "typ": "Zusammenhang",
     "minuten": 1,
     "absaetze": [
-      "Auf diesem Chart sieht man den Aufstieg der Shorts. Die gestrichelte Linie ist ihr offizieller Start in Deutschland, der {{shorts.values.shorts_launch_de|dateLong}}. Die Szene hat sich danach etwas Zeit gelassen: {{shorts.series.8.year|raw}} waren es {{shorts.series.8.shorts|num}} Shorts, {{shorts.series.9.year|raw}} schon {{shorts.series.9.shorts|num}}.",
-      "Und {{shorts.series.13.year|raw}} passiert es: Zum ersten Mal gibt es mehr Shorts als lange Videos, {{shorts.values.shorts_this_year|num}} gegen {{shorts.values.long_this_year|num}}. Lange Videos gibt es dabei kaum weniger, {{shorts.series.12.year|raw}} waren es {{shorts.series.12.long|num}}. YouTube wird also ein bisschen TikTok, oder vereinfacht gesagt: Es muss mehr hoch als breit sein.",
+      "Auf diesem Chart sieht man den Aufstieg der Shorts. Die gestrichelte Linie ist ihr offizieller Start in Deutschland, der {{shorts.values.shorts_launch_de|dateLong}}. Die Szene hat sich danach etwas Zeit gelassen: {{shorts.series[year=2021].year|raw}} waren es {{shorts.series[year=2021].shorts|num}} Shorts, {{shorts.series[year=2022].year|raw}} schon {{shorts.series[year=2022].shorts|num}}.",
+      "Und {{shorts.series[year=2026].year|raw}} passiert es: Zum ersten Mal gibt es mehr Shorts als lange Videos, {{shorts.values.shorts_this_year|num}} gegen {{shorts.values.long_this_year|num}}. Lange Videos gibt es dabei kaum weniger, {{shorts.series[year=2025].year|raw}} waren es {{shorts.series[year=2025].long|num}}. YouTube wird also ein bisschen TikTok, oder vereinfacht gesagt: Es muss mehr hoch als breit sein.",
       "Die paar Shorts vor der Linie sind ältere Kurzclips, die YouTube nachträglich als Shorts führt.",
       {
         "nurWennDa": "flotomation",
@@ -187,7 +187,7 @@
     "typ": "Schaufenster",
     "minuten": 0.5,
     "absaetze": [
-      "Jan Pörtner, am {{ifa.values.jan_poertner_day|dateLong}} hast du {{ifa.values.jan_poertner_shorts|num}} Shorts hochgeladen, an einem einzigen Tag, von der IFA. Auf der Folie seht ihr den September Tag für Tag, und dieser Tag ragt ziemlich heraus. Der nächstgrößte Upload-Tag, den wir bei irgendeinem Kanal gefunden haben, kommt auf {{ifa.values.second_uploads|num}}.",
+      "Jan Pörtner, am {{ifa.values.jan_poertner_day|dateLong}} hast du {{ifa.values.jan_poertner_shorts|num}} Shorts hochgeladen, an einem einzigen Tag, von der IFA. Auf der Folie seht ihr den September Tag für Tag, und dieser Tag ragt ziemlich heraus. Der nächstgrößte Upload-Tag unter allen {{meta.channels_visible}} Kanälen kommt auf {{ifa.values.second_uploads|num}}.",
       "Zum Vergleich: Wir haben für unseren eigenen Kanal einen ganzen Sommer gebraucht, um {{fernbedient.values.shorts|num}} Shorts hochzuladen. Dazu später mehr."
     ],
     "methode": "{{ifa.method}} {{ifa.window}}, Stand {{meta.snapshot_label}}."
@@ -197,23 +197,29 @@
     "sprecher": "linus",
     "typ": "Zusammenhang",
     "minuten": 0.75,
+    "regie": ["[Mit Kanalzeilen: Ring = {{laenger.values.same_channel.base_year|raw}}, Punkt = heute]"],
     "absaetze": [
-      "Die Videos werden länger. {{laenger.series.1.year|raw}} dauerte ein typisches langes Video {{laenger.values.median_2014_min|dec}} Minuten, dieses Jahr sind es {{laenger.values.last_year_median_min|dec}}, also etwa {{laenger.values.factor_vs_2014|dec0}}-mal so lang. Lange Livestreams haben wir dafür rausgelassen, die würden sonst alles verzerren.",
-      "Den großen Sprung gab es zwischen {{laenger.series.4.year|raw}} und {{laenger.series.7.year|raw}}, danach blieb die Länge ein paar Jahre fast gleich, und seit {{laenger.series.11.year|raw}} geht es wieder nach oben. Ganz kurze Videos sind dafür praktisch ausgestorben, die gibt es ja jetzt als Shorts.",
+      "Die Videos werden länger. Damit wir dabei nicht nur messen, dass neue Kanäle dazugekommen sind, vergleichen wir dieselben Kanäle: alle, die {{laenger.values.same_channel.base_year|raw}} und dieses Jahr genug lange Videos hatten. Das sind {{laenger.values.same_channel.channels|num}}.",
+      "Bei {{laenger.values.same_channel.channels_longer|num}} von {{laenger.values.same_channel.channels|num}} sind die Videos heute länger, im Median {{laenger.values.same_channel.median_factor|rate}}-mal so lang. Lange Livestreams haben wir dafür rausgelassen, die würden sonst alles verzerren.",
+      {
+        "nurWennDa": "spiel_und_zeug",
+        "text": "Andreas zum Beispiel: {{laenger.same_channel_rows[ch=spiel_und_zeug].median_base_min|dec}} Minuten waren es {{laenger.values.same_channel.base_year|raw}}, heute {{laenger.same_channel_rows[ch=spiel_und_zeug].median_last_min|dec}}.",
+        "sonst": "[eine Zeile von der Folie vorlesen]"
+      },
       {
         "nurWennDa": "alex_kly",
-        "text": "Den längsten Median der ganzen Szene hast übrigens du, Alex: {{laenger.rows.0.median_min|dec}} Minuten je Video. Wir nehmen an, das liegt an der Gründlichkeit.",
-        "sonst": "Den längsten Median der ganzen Szene hat übrigens Alex Kly mit {{laenger.rows.0.median_min|dec}} Minuten je Video."
+        "text": "Den längsten Median der ganzen Szene hat übrigens Alex, {{laenger.rows[ch=alex_kly].median_min|dec}} Minuten je Video. Wir nehmen an, das liegt an der Gründlichkeit.",
+        "sonst": "Den längsten Median der ganzen Szene hat übrigens Alex Kly mit {{laenger.rows[ch=alex_kly].median_min|dec}} Minuten je Video."
       }
     ],
-    "methode": "{{laenger.method}} n = {{laenger.n|num}} Videos, {{laenger.window}}, Stand {{meta.snapshot_label}}."
+    "methode": "{{laenger.method}} Vergleich: Kanäle mit mindestens {{laenger.values.same_channel.min_videos|num}} langen Videos {{laenger.values.same_channel.base_year|raw}} und {{laenger.values.same_channel.last_year|raw}}. Über alle Kanäle: {{laenger.values.base.base_year_median_min|dec}} Minuten {{laenger.values.base.base_year|raw}}, {{laenger.values.base.last_year_median_min|dec}} heute. n = {{laenger.n|num}} Videos, {{laenger.window}}, Stand {{meta.snapshot_label}}."
   },
 
   "acht-minuten": {
     "sprecher": "linus",
     "typ": "Zusammenhang",
     "minuten": 1,
-    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Auflösung]"],
+    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Auflösung zeigen]"],
     "absaetze": [
       "Jetzt wird es kurz technisch, aber mit Rätsel. Das hier zählt, wie viele lange Videos wie lang sind, fein aufgeteilt. Was passiert hier bei {{acht-minuten.values.midroll_threshold_s|dur}} Minuten? Schaut genau hin.",
       "[Klick] Ab {{acht-minuten.values.midroll_threshold_s|dur}} Minuten darf YouTube Werbung mitten ins Video setzen. Und knapp über der Grenze gibt es {{acht-minuten.values.ratio|rate}}-mal so viele Videos wie knapp darunter, {{acht-minuten.values.from_8_00_to_8_29|num}} gegen {{acht-minuten.values.from_7_30_to_7_59|num}}.",
@@ -230,18 +236,18 @@
     "absaetze": [
       {
         "nurWennDa": "simon42",
-        "text": "Simon, seit Juni gingen {{abos.values.top_share|share}} aller neuen Abos der ganzen Szene an dich, {{abos.rows.0.gain|short}} von {{abos.values.gain_total|short}}.",
-        "sonst": "Seit Juni gingen {{abos.values.top_share|share}} aller neuen Abos der ganzen Szene an einen einzigen Kanal, an simon42."
+        "text": "Simon, seit Juni gingen {{abos.values.top_share|share0}} aller neuen Abos der ganzen Szene an dich, {{abos.rows[ch=simon42].gain|short}} von {{abos.values.gain_total|short}}.",
+        "sonst": "Seit Juni gingen {{abos.values.top_share|share0}} aller neuen Abos der ganzen Szene an einen einzigen Kanal, an simon42."
       },
       {
         "nurWennDa": "smarterkram",
-        "text": "Relativ, also gemessen an der eigenen Größe, wächst hier im Raum nur einer genauso schnell: Olli. smarterkram ist seit Juni um {{abos.rows.5.growth|share}} gewachsen, simon42 um {{abos.rows.0.growth|share}}. YouTube rundet die Abozahlen, also nennen wir das ehrlich gleichauf.",
+        "text": "Relativ, also gemessen an der eigenen Größe, wächst hier im Raum nur einer genauso schnell: Olli. smarterkram ist seit Juni um {{abos.rows[ch=smarterkram].growth|share0}} gewachsen, simon42 um {{abos.rows[ch=simon42].growth|share0}}. YouTube rundet die Abozahlen, also nennen wir das ehrlich gleichauf.",
         "sonst": "Relativ, also gemessen an der eigenen Größe, kommt hier im Raum niemand an dieses Tempo heran."
       },
       {
         "nurWennDa": "spiel_und_zeug",
-        "text": "Andreas, du hast als größter Kanal der Szene seit Juni {{abos.rows.2.gain|short}} neue Abos dazubekommen. Bei deiner Größe ist das relativ ein kleinerer Schritt, absolut aber eine ganze Menge Leute.",
-        "sonst": "Spiel und Zeug, der größte Kanal der Szene, hat seit Juni {{abos.rows.2.gain|short}} neue Abos dazubekommen, relativ ein kleinerer Schritt, absolut eine ganze Menge Leute."
+        "text": "Andreas, du hast als größter Kanal der Szene seit Juni {{abos.rows[ch=spiel_und_zeug].gain|short}} neue Abos dazubekommen. Bei deiner Größe ist das relativ ein kleinerer Schritt, absolut aber eine ganze Menge Leute.",
+        "sonst": "Spiel und Zeug, der größte Kanal der Szene, hat seit Juni {{abos.rows[ch=spiel_und_zeug].gain|short}} neue Abos dazubekommen, relativ ein kleinerer Schritt, absolut eine ganze Menge Leute."
       },
       {
         "nurWennDa": "richard_polzer",
@@ -257,12 +263,12 @@
     "typ": "Zusammenhang",
     "minuten": 0.75,
     "absaetze": [
-      "Und jetzt mein Lieblingsgraph. Richard, von Juni bis Mitte Oktober hast du {{serverschrank.values.gain_before|num}} Abos dazugewonnen. Dann kam am {{serverschrank.values.published|dateLong}} dein Video „{{serverschrank.values.title}}“, und in {{serverschrank.values.days_after|num}} Tagen kamen {{serverschrank.values.gain_after|num}} neue Abos dazu.",
-      "Das Video steht bei {{serverschrank.values.views|num}} Aufrufen, das sind {{serverschrank.values.views_per_sub|dec0}}-mal so viele, wie der Kanal vorher Abonnenten hatte. Bei kleinen Kanälen zeigt YouTube die Abozahl übrigens genau an, das hier ist also echtes Wachstum und kein Rundungssprung.",
-      "Mit Richards älteren Videos vergleichen wir die Aufrufe nicht, weil YouTube seit August anders zählt. Aber falls ihr noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu ziehen."
+      "Und jetzt mein Lieblingsgraph. Richard, von Juni bis Mitte Oktober hast du {{serverschrank.values.gain_before|num}} Abos dazugewonnen. Dann kam am {{serverschrank.values.published|dateLong}} dein Video „{{serverschrank.values.title}}“, und bis Ende Oktober kamen {{serverschrank.values.gain_after|num}} neue Abos dazu. Rechts an der Kurve steht, wie schnell das ging.",
+      "Das Video steht bei {{serverschrank.values.views|short}} Aufrufen, das ist {{serverschrank.values.views_per_sub|int}}-mal so viel, wie der Kanal vorher Abonnenten hatte. Bei kleinen Kanälen zeigt YouTube die Abozahl übrigens genau an, das hier ist also echtes Wachstum und kein Rundungssprung.",
+      "Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu ziehen."
     ],
     "uebergabe": "[Übergabe an Jan]",
-    "methode": "{{serverschrank.method}} {{serverschrank.window}}, Stand {{meta.snapshot_label}}."
+    "methode": "{{serverschrank.method}} {{serverschrank.window}}, Stand {{meta.snapshot_label}}. Mit Richards älteren Videos vergleichen wir die Aufrufe nicht, weil YouTube seit dem 24. August anders zählt."
   },
 
   "kapitel-sprache": {
@@ -270,7 +276,7 @@
     "typ": "Kapitel",
     "minuten": 0.25,
     "absaetze": [
-      "Kapitel zwei: Wir haben zugehört. In euren Transkripten stecken {{kapitel-sprache.values.words|short}} Wörter, das ist ungefähr {{kapitel-sprache.values.books|dec0}}-mal „Krieg und Frieden“."
+      "Kapitel zwei: Wir haben zugehört. In euren Transkripten stecken {{kapitel-sprache.values.words|short}} Wörter, das ist ungefähr {{kapitel-sprache.values.books|int}}-mal „Krieg und Frieden“."
     ],
     "methode": "{{kapitel-sprache.method}} n = {{kapitel-sprache.n|num}} Transkripte, Stand {{meta.snapshot_label}}."
   },
@@ -279,11 +285,11 @@
     "sprecher": "jan",
     "typ": "Zusammenhang",
     "minuten": 0.75,
-    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Auflösung]"],
+    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Auflösen]"],
     "absaetze": [
       "Eine Frage an euch: Welches Wort fällt in den meisten Videos der Szene? Füllwörter wie „äh“ und „also“ zählen nicht.",
-      "[Klick] Das Lieblingswort der Szene ist „einfach“. Es fällt in {{einfach.values.share|share}} aller Videos, bei wirklich jedem einzelnen Kanal. Das ist das Versprechen von euch allen: Ihr nehmt etwas Kompliziertes und macht es zugänglich. Ob es dann wirklich einfach war, steht in den Kommentaren.",
-      "Dahinter liegen „mir“ und „natürlich“ fast auf das Video genau gleichauf. Die Szene ist sich ihrer Sache also sicher und erzählt dabei gern von sich selbst."
+      "[Klick] Das Lieblingswort der Szene ist „einfach“. Es fällt in {{einfach.values.share|share0}} aller Videos, bei wirklich jedem einzelnen Kanal. Das ist das Versprechen von euch allen: Ihr nehmt etwas Kompliziertes und macht es zugänglich. Ob es dann wirklich einfach war, steht in den Kommentaren.",
+      "Dahinter liegt „natürlich“ mit {{einfach.rows_direct[word=natürlich].videos|num}} Videos, ganz knapp vor „mir“ mit {{einfach.rows_direct[word=mir].videos|num}}. Die Szene ist sich ihrer Sache also sicher und erzählt dabei gern von sich selbst."
     ],
     "methode": "{{einfach.method}} n = {{einfach.n|num}} Videos mit Transkript, Stand {{meta.snapshot_label}}."
   },
@@ -292,22 +298,22 @@
     "sprecher": "jan",
     "typ": "Zusammenhang",
     "minuten": 1.25,
-    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Auflösung]"],
+    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Rangliste zeigen]"],
     "absaetze": [
       "Nächste Frage: Wie schnell wird geredet? Wer von euch redet am schnellsten, und wer am ruhigsten?",
-      "[Klick] Ganz vorn liegt Techpool mit {{tempo.values.fastest_wpm|dec0}} Wörtern pro Minute. Am anderen Ende steht Aber Einfach mit {{tempo.values.slowest_wpm|dec0}}, entspannter geht es kaum. Die Mitte der Szene liegt bei {{tempo.values.median_channels|dec0}}. Gezählt haben wir die Wörter in den Untertiteln, geteilt durch die Zeit vom ersten bis zum letzten gesprochenen Wort, Musik vor dem ersten Wort zählt also nicht mit.",
+      "[Klick] Ganz oben in Grau steht Techpool mit {{tempo.values.fastest_wpm|int}} Wörtern pro Minute, der Schnellste der ganzen Szene, heute aber nicht hier. Blau seid ihr, orange sind die, um die es gleich geht. Die Mitte der Szene liegt bei {{tempo.values.median_channels|int}}. Gezählt haben wir die Wörter in den Untertiteln, geteilt durch die Zeit vom ersten bis zum letzten gesprochenen Wort, Musik vor dem ersten Wort zählt also nicht mit.",
       {
         "nurWennDa": "jan_poertner",
-        "text": "Knapp dahinter liegt Jan Pörtner mit {{tempo.values.jan_poertner_wpm|dec0}} Wörtern pro Minute, damit ist er der Schnellste hier im Raum.",
-        "sonst": "Blau sind alle, die heute hier sind, und wer oben steht, redet im Raum am schnellsten."
+        "text": "Knapp dahinter liegt Jan Pörtner mit {{tempo.values.jan_poertner_wpm|int}} Wörtern pro Minute, damit ist er der Schnellste hier im Raum.",
+        "sonst": "Orange sind die, um die es in der Überschrift geht."
       },
       {
         "nurWennDa": ["jan_poertner", "smartrev"],
-        "text": "Und jetzt der Teil, der uns am meisten Spaß gemacht hat: Stellt man Jan Pörtner bei YouTube eine Stufe langsamer, kommt er auf {{tempo.values.jan_poertner_075|dec0}} Wörter pro Minute. Das ist immer noch schneller als smartrev mit {{tempo.values.smartrev_wpm|dec0}}. Jörg, nimm es als Kompliment, bei dir kommt man wenigstens mit.",
+        "text": "Und jetzt der Teil, der uns am meisten Spaß gemacht hat: Stellt man Jan Pörtner bei YouTube eine Stufe langsamer, kommt er auf {{tempo.values.jan_poertner_075|int}} Wörter pro Minute, das ist die Linie im Diagramm. Das ist immer noch schneller als smartrev mit {{tempo.values.smartrev_wpm|int}}. Jörg, nimm es als Kompliment, bei dir kommt man wenigstens mit.",
         "sonst": "Und als Gedankenspiel: Selbst eine Stufe langsamer gestellt wäre Jan Pörtner noch schneller als {{tempo.values.channels_slower_than_jan_poertner_075|num}} Kanäle der Szene."
       }
     ],
-    "methode": "{{tempo.method}} n = {{tempo.n|num}} Videos, Stand {{meta.snapshot_label}}. Eine Stufe langsamer heißt die nächstkleinere Wiedergabegeschwindigkeit bei YouTube; der Wert steht an der Linie im Diagramm."
+    "methode": "{{tempo.method}} n = {{tempo.n|num}} Videos, Stand {{meta.snapshot_label}}. Der ruhigste Kanal der Szene ist Aber Einfach mit {{tempo.values.slowest_wpm|int}} Wörtern pro Minute."
   },
 
   "fuellwoerter": {
@@ -315,26 +321,31 @@
     "typ": "Schaufenster",
     "minuten": 1,
     "absaetze": [
-      "Hier darf gelacht werden. Jeder hat ein Wort, das er öfter sagt als der Rest der Szene, und die Balken zeigen, wie viel öfter.",
+      "Hier darf gelacht werden. Jeder hat ein Wort, das er öfter sagt als der Rest der Szene, und die Balken zeigen, wie viel öfter. Verglichen haben wir dabei nur gleiche Untertitel, denn YouTube schreibt „äh“ und „ähm“ seit {{fuellwoerter.values.regime_split_year|raw}} viel öfter aus als früher.",
       {
         "nurWennDa": "verdrahtet",
-        "text": "Stefan sagt „halt“, {{fuellwoerter.rows.2.ratio|rate}}-mal so oft wie die Szene, insgesamt rund {{fuellwoerter.rows.2.count|short}}-mal.",
-        "sonst": "Oben steht, wer im Raum sein Füllwort am häufigsten sagt, gemessen am Schnitt der Szene."
+        "text": "Stefan sagt „halt“, {{fuellwoerter.robust[ch=verdrahtet].ratio|rate}}-mal so oft wie die Szene, und das in alten wie in neuen Videos.",
+        "sonst": "Oben steht in Orange, wer im Raum sein Füllwort am deutlichsten öfter sagt als die Szene."
+      },
+      {
+        "nurWennDa": "jan_poertner",
+        "text": "Bei Jan Pörtner ist es „quasi“, {{fuellwoerter.robust[ch=jan_poertner].ratio|rate}}-mal so oft.",
+        "sonst": "[nächste Zeile auf der Folie vorlesen]"
       },
       {
         "nurWennDa": "smartrev",
-        "text": "Bei Jörg ist es „ja“, rund {{fuellwoerter.rows.9.count|short}}-mal.",
+        "text": "Bei Jörg ist es „ja“, insgesamt rund {{fuellwoerter.rows[ch=smartrev].count|short}}-mal.",
         "sonst": "[nächste Zeile auf der Folie vorlesen]"
       },
       {
         "nurWennDa": ["haus_automation", "simon42"],
-        "text": "Matthias und Simon teilen sich „eben“, Matthias sagt es {{fuellwoerter.rows.16.ratio|rate}}-mal und Simon {{fuellwoerter.rows.17.ratio|rate}}-mal so oft wie die Szene.",
+        "text": "Matthias und Simon teilen sich „eben“, beide sagen es etwa {{fuellwoerter.robust[ch=haus_automation].ratio|rate}}-mal so oft wie die Szene.",
         "sonst": "[nächste Zeile auf der Folie vorlesen]"
       },
-      "Rechts stehen Wörter, die fast einem Kanal allein gehören: „letztendlich“ sagt zu {{fuellwoerter.owners.0.share|share}} Jan Pörtner, „letztlich“ zu {{fuellwoerter.owners.1.share|share}} smarterkram. Das ist im Grunde dasselbe Wort, die beiden haben es sich nur aufgeteilt.",
-      "Liebevoll gemeint: Füllwörter sind das, was frei gesprochene Videos von vorgelesenen unterscheidet. Den Rekord der ganzen Szene hält übrigens Tech:Things mit „äh“, {{fuellwoerter.values.record_ratio|dec0}}-mal so oft wie der Schnitt."
+      "Und noch etwas, das nicht auf der Folie steht: „letztendlich“ sagt zu {{fuellwoerter.owners[word=letztendlich].share|share0}} Jan Pörtner, „letztlich“ zu {{fuellwoerter.owners[word=letztlich].share|share0}} smarterkram. Das ist im Grunde dasselbe Wort, die beiden haben es sich nur aufgeteilt.",
+      "Liebevoll gemeint: Füllwörter sind das, was frei gesprochene Videos von vorgelesenen unterscheidet."
     ],
-    "methode": "{{fuellwoerter.method}} n = {{fuellwoerter.n|short}} Wörter, Stand {{meta.snapshot_label}}."
+    "methode": "{{fuellwoerter.method}} n = {{fuellwoerter.n|short}} Wörter, Stand {{meta.snapshot_label}}. Rekord der Szene unter gleichen Untertiteln: Tech:Things mit „äh“, {{fuellwoerter.values.robust_record.ratio|rate}}-mal so oft wie der Schnitt."
   },
 
   "laengste-woerter": {
@@ -346,17 +357,17 @@
       "Jetzt kommen die längsten Wörter, die ihr je gesagt habt, so wie YouTubes automatische Untertitel sie gehört haben. Die müssen wir natürlich vorlesen.",
       {
         "nurWennDa": "t_flow",
-        "text": "Bei T-Flow sind es die {{laengste-woerter.rows.2.word|quote}}.",
+        "text": "Bei T-Flow sind es die {{laengste-woerter.rows[ch=t_flow].word|quote}}.",
         "sonst": "[ein Wort von der Folie vorlesen]"
       },
       {
         "nurWennDa": "smarterkram",
-        "text": "Bei smarterkram steht ausgerechnet {{laengste-woerter.rows.8.word|quote}}, passender geht es für eine Datenkrake kaum.",
+        "text": "Bei smarterkram steht ausgerechnet {{laengste-woerter.rows[ch=smarterkram].word|quote}}, passender geht es für eine Datenkrake kaum.",
         "sonst": "[ein weiteres Wort vorlesen]"
       },
       {
         "nurWennDa": ["jan_poertner", "flotomation"],
-        "text": "Jan Pörtner und Flo haben übrigens dasselbe längste Wort, die {{laengste-woerter.rows.25.word|quote}}.",
+        "text": "Jan Pörtner und Flo haben übrigens dasselbe längste Wort, die {{laengste-woerter.rows[ch=jan_poertner].word|quote}}.",
         "sonst": "[weiter zum Rekord]"
       },
       "[Klick] Und den Rekord unter allen Kiosk-Kanälen hält Spiel und Zeug mit {{laengste-woerter.values.record_len|num}} Buchstaben: {{laengste-woerter.values.record_word|quote}}.",
@@ -375,26 +386,26 @@
     "minuten": 0.75,
     "regie": ["[Raum kurz raten lassen, 5 s]", "[auf Klick: Auflösung]"],
     "absaetze": [
-      "Manche Wörter gehören einer einzigen Person. Ratet mal: Wer sagt „offenbar“? Und wer „Däumchen“?",
+      "Manche Wörter gehören einer einzigen Person. Ratet mal: Wer sagt „offenbar“? Wer sagt „Däumchen“? Und wer sagt nie „YAML“?",
       {
         "nurWennDa": "spiel_und_zeug",
-        "text": "[Klick] Es ist Andreas. Von {{besitzer.values.offenbar_total|num}}-mal „offenbar“ in allen Transkripten sagst du {{besitzer.rows.29.offenbar|num}}.",
-        "sonst": "[Klick] „Offenbar“ sagt fast nur Spiel und Zeug: {{besitzer.rows.29.offenbar|num}} von {{besitzer.values.offenbar_total|num}}."
+        "text": "[Klick] „Offenbar“ ist Andreas. Von {{besitzer.values.offenbar_total|num}}-mal „offenbar“ in allen Transkripten sagst du {{besitzer.rows[ch=spiel_und_zeug].offenbar|num}}.",
+        "sonst": "[Klick] „Offenbar“ sagt fast nur Spiel und Zeug: {{besitzer.rows[ch=spiel_und_zeug].offenbar|num}} von {{besitzer.values.offenbar_total|num}}."
       },
       {
         "nurWennDa": "smartrev",
-        "text": "„Däumchen“ gehört Jörg, {{besitzer.rows.26.daeumchen|num}} von {{besitzer.values.daeumchen_total|num}}. Alle anderen sagen einfach Daumen.",
-        "sonst": "„Däumchen“ sagt fast nur smartrev, {{besitzer.rows.26.daeumchen|num}} von {{besitzer.values.daeumchen_total|num}}, alle anderen sagen einfach Daumen."
-      },
-      {
-        "nurWennDa": "smarterkram",
-        "text": "Und „YAML“ sagt hier im Raum am häufigsten Olli, {{besitzer.rows.21.yaml|num}}-mal in {{besitzer.rows.21.yaml_videos|num}} Videos.",
-        "sonst": "Und rechts steht, wer hier im Raum am häufigsten „YAML“ sagt."
+        "text": "„Däumchen“ gehört Jörg, {{besitzer.rows[ch=smartrev].daeumchen|num}} von {{besitzer.values.daeumchen_total|num}}. Alle anderen sagen einfach Daumen.",
+        "sonst": "„Däumchen“ sagt fast nur smartrev, {{besitzer.rows[ch=smartrev].daeumchen|num}} von {{besitzer.values.daeumchen_total|num}}, alle anderen sagen einfach Daumen."
       },
       {
         "nurWennDa": "spiel_und_zeug",
-        "text": "Andreas dagegen hat in {{besitzer.rows.29.words|short}} gesprochenen Wörtern kein einziges Mal „YAML“ gesagt.",
-        "sonst": "Spiel und Zeug hat in {{besitzer.rows.29.words|short}} gesprochenen Wörtern kein einziges Mal „YAML“ gesagt."
+        "text": "Und „YAML“ hat Andreas in {{besitzer.rows[ch=spiel_und_zeug].words|short}} gesprochenen Wörtern kein einziges Mal gesagt.",
+        "sonst": "Und „YAML“ hat Spiel und Zeug in {{besitzer.rows[ch=spiel_und_zeug].words|short}} gesprochenen Wörtern kein einziges Mal gesagt."
+      },
+      {
+        "nurWennDa": "smarterkram",
+        "text": "Am häufigsten sagt es hier im Raum Olli, {{besitzer.rows[ch=smarterkram].yaml|num}}-mal in {{besitzer.rows[ch=smarterkram].yaml_videos|num}} Videos.",
+        "sonst": "Wer es hier im Raum am häufigsten sagt, steht unter der Karte."
       },
       "YouTube schreibt es übrigens meistens „Jammel“, {{besitzer.values.yaml_as_jammel|num}}-mal von {{besitzer.values.yaml_total|num}}."
     ],
@@ -406,14 +417,14 @@
     "typ": "Zusammenhang",
     "minuten": 0.75,
     "absaetze": [
-      "Ein Wort hat in den letzten Jahren eine steile Karriere gemacht. {{ki.series.2.year|raw}} fiel „KI“ in euren Videos ungefähr alle {{ki.series.2.words_per_ki|short}} Wörter, dieses Jahr alle {{ki.series.7.words_per_ki|short}}. Bei allen {{ki.values.channels_up|num}} Kanälen, die genug Text für einen Vergleich haben, fällt es heute öfter als {{ki.series.5.year|raw}}.",
+      "Ein Wort hat in den letzten Jahren eine steile Karriere gemacht. {{ki.series[year=2021].year|raw}} fiel „KI“ in euren Videos ungefähr alle {{ki.series[year=2021].words_per_ki|short}} Wörter, dieses Jahr alle {{ki.series[year=2026].words_per_ki|short}}. Bei allen {{ki.values.channels_up|num}} Kanälen, die genug Text für einen Vergleich haben, fällt es heute öfter als {{ki.values.compare_year|raw}}.",
       {
         "nurWennDa": "simon42",
-        "text": "Simon hat das früh kommen sehen. {{ki.values.simon42_days_after_chatgpt|num}} Tage nach dem Start von ChatGPT hast du gefragt, ob dein Kanal bald überflüssig wird. Nach unseren Zahlen können wir dich beruhigen: Seit Juni gingen {{abos.values.top_share|share}} aller neuen Abos der Szene an dich.",
-        "sonst": "Rechts steht die Frage, die sich simon42 {{ki.values.simon42_days_after_chatgpt|num}} Tage nach dem Start von ChatGPT gestellt hat: Ist mein Kanal bald überflüssig? Die Antwort kennt ihr, den Kanal gibt es noch."
+        "text": "Simon hat das früh kommen sehen. {{ki.values.simon42_days_after_chatgpt|num}} Tage nach dem Start von ChatGPT hast du in einem Video gefragt, ob dein Kanal bald überflüssig wird. Nach unseren Zahlen können wir dich beruhigen: Seit Juni gingen {{abos.values.top_share|share0}} aller neuen Abos der Szene an dich.",
+        "sonst": "simon42 hat sich {{ki.values.simon42_days_after_chatgpt|num}} Tage nach dem Start von ChatGPT in einem Video gefragt, ob sein Kanal bald überflüssig wird. Die Antwort kennt ihr, den Kanal gibt es noch."
       }
     ],
-    "methode": "{{ki.method}} n = {{ki.n|short}} Wörter, Stand {{meta.snapshot_label}}."
+    "methode": "{{ki.method}} n = {{ki.n|short}} Wörter, Stand {{meta.snapshot_label}}. simon42s Video vom {{ki.values.simon42_date|dateLong}}: „{{ki.values.simon42_title}}“."
   },
 
   "woerterkarte": {
@@ -423,10 +434,10 @@
     "regie": ["[ruhig reden, die Karte wirken lassen]", "[auf Klick: Ausschnitt Saugroboter-Insel]"],
     "absaetze": [
       "Und jetzt etwas fürs Auge. Das ist die ganze Szene als Karte. Jeder Punkt ist ein Wort, und je größer er ist, desto öfter fällt es. Wörter, die oft im selben Video vorkommen, ziehen sich an, und die Farben sind Gruppen, die der Algorithmus selbst gefunden hat.",
-      "Man kann sich darauf stundenlang verlaufen, wir zoomen mal hinein.",
-      "[Klick] Ganz unten am Rand liegt eine Insel mit eigenem Wortschatz: die Saugroboter. Da stehen Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station. Wer einmal einen Saugroboter getestet hat, landet offenbar automatisch in dieser Gegend."
+      "Man kann sich darauf stundenlang verlaufen. Unten im orangen Rahmen liegt der Ausschnitt, in den wir jetzt hineinzoomen.",
+      "[Klick] Da liegt eine Insel mit eigenem Wortschatz: die Saugroboter. Da stehen Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station. Wer einmal einen Saugroboter getestet hat, landet offenbar automatisch in dieser Gegend."
     ],
-    "methode": "Die Karte ist ein fertiges Bild aus dem Wortnetz der Datenkrake (Titel, Untertitel, Kommentare): Lage = gemeinsames Vorkommen, Größe = Häufigkeit, Farbe = Gruppe. Das Netz stammt aus einem älteren Stand mit mehr Kanälen als den {{meta.channels_visible}} im Kiosk, deshalb nennen wir zur Karte keine Zahlen."
+    "methode": "Fertiges Bild aus dem Wortnetz der Datenkrake vom {{woerterkarte.values.map_date|dateLong}}: Wörter aus Titeln, Untertiteln und Kommentaren aller damals beobachteten Kanäle, auch der im Kiosk ausgeblendeten. Lage = gemeinsames Vorkommen, Größe = Häufigkeit, Farbe = Gruppe. Deshalb nennen wir zur Karte keine Zahlen."
   },
 
   "ciao": {
@@ -434,16 +445,16 @@
     "typ": "Zusammenhang",
     "minuten": 0.75,
     "absaetze": [
-      "Und wie geht die Szene wieder? Mit Ciao, in {{ciao.rows.0.share|share}} aller Videos. Das Dankeschön kommt in {{ciao.rows.1.share|share}}, die berühmte Glocke nur in {{ciao.rows.8.share|share}}.",
+      "Und wie geht die Szene wieder? Mit Ciao oder Tschüss, in {{ciao.values.ciao_or_tschuess_share|share0}} aller Videos, nur mit „Ciao“ in {{ciao.values.ciao_only_share|share0}}. Das Dankeschön kommt in {{ciao.rows[id=danke].share|share0}}, die berühmte Glocke nur in {{ciao.rows[id=glocke].share|share0}}.",
       {
         "nurWennDa": "jan_poertner",
-        "text": "Jan Pörtner ist da der Musterschüler: Er sagt in {{ciao.by_channel.4.ciao_share|share}} seiner Videos Ciao und erinnert in {{ciao.by_channel.4.glocke_share|share}} an die Glocke.",
+        "text": "Jan Pörtner ist da der Musterschüler: Er sagt in {{ciao.by_channel[ch=jan_poertner].ciao_only_share|share0}} seiner Videos Ciao und erinnert in {{ciao.by_channel[ch=jan_poertner].glocke_share|share0}} an die Glocke.",
         "sonst": "Rechts steht, wer sich hier im Raum am zuverlässigsten mit Ciao verabschiedet."
       },
-      "Nur: Gehört wird das Ciao kaum. YouTube zeigt unter dem Player, welche Stellen am häufigsten gesehen werden. Über {{ciao.values.heatmap_videos|num}} Videos gemittelt ist die Kurve eindeutig: Die ersten Sekunden werden übersprungen, die Mitte hält, und am Ende sind nur noch {{ciao.values.end_vs_max|share}} der Spitze da. Das Ciao ist also vor allem für euch selbst."
+      "Nur: Gehört wird das Ciao kaum. YouTube zeigt unter dem Player, welche Stellen am häufigsten gesehen werden. Gemessen an der meistgesehenen Stelle jedes Videos, gemittelt über {{ciao.values.heatmap_videos_peak|num}} Videos, stehen ganz am Ende nur noch {{ciao.values.end_vs_peak|share1}} der Spitze. Das Ciao ist also vor allem für euch selbst."
     ],
     "uebergabe": "[Übergabe an Linus]",
-    "methode": "{{ciao.method}} n = {{ciao.n|num}} lange Videos, Kurve aus {{ciao.values.heatmap_videos|num}} Videos, Stand {{meta.snapshot_label}}."
+    "methode": "{{ciao.method}} n = {{ciao.n|num}} lange Videos, Kurve aus {{ciao.values.heatmap_videos_peak|num}} Videos, Stand {{meta.snapshot_label}}."
   },
 
   "kapitel-kommentare": {
@@ -451,7 +462,7 @@
     "typ": "Kapitel",
     "minuten": 0.25,
     "absaetze": [
-      "Kapitel drei: die Kommentarspalten, also der Ort, an dem eure Videos weitergehen. Wir haben {{kapitel-kommentare.values.comments|short}} Kommentare gesammelt, {{kapitel-kommentare.values.creator_replies|short}} davon sind Antworten von euch selbst."
+      "Kapitel drei: die Kommentarspalten, also der Ort, an dem eure Videos weitergehen. Wir haben {{kapitel-kommentare.values.comments|short}} Kommentare gesammelt, {{kapitel-kommentare.values.creator_replies|short}} davon sind Antworten der Creator, und wie viele davon von euch hier im Raum kommen, steht oben."
     ],
     "methode": "{{kapitel-kommentare.method}} n = {{kapitel-kommentare.n|num}} Kanäle, Stand {{meta.snapshot_label}}."
   },
@@ -461,10 +472,10 @@
     "typ": "Zusammenhang",
     "minuten": 1,
     "absaetze": [
-      "Was steht eigentlich in den Kommentaren? Die Datenkrake sucht nach typischen Formulierungen und ordnet sie Absichten zu. Enttäuschung gibt es, {{danke.values.disappointment|short}}-mal. Aber Dank kommt {{danke.values.gratitude_per_disappointment|rate}}-mal so oft, {{danke.values.gratitude|short}}-mal.",
+      "Was steht eigentlich in den Kommentaren? Die Datenkrake sucht nach typischen Formulierungen. Enttäuschung, also „leider“, „schade“ und Ähnliches, kommt {{danke.values.disappointment|short}}-mal vor. Dank kommt {{danke.values.gratitude_per_disappointment|rate}}-mal so oft, {{danke.values.gratitude|short}}-mal.",
+      "Fairerweise muss man sagen: Eure eigenen Antworten zählen mit, das sind {{kapitel-kommentare.values.creator_share|share0}} aller Kommentare, ein Teil des Danks kommt also von euch selbst. Ihr bedankt euch eben auch gern.",
       "Dahinter folgen Lob, Kaufabsichten und Wie-Fragen, also ungefähr das, was man von einem Publikum erwartet, das gern selbst bastelt.",
-      "Mein Lieblingswert steht rechts: Nur etwa jeder {{danke.values.comments_per_correction|dec0}}. Kommentar korrigiert euch, mit Sätzen wie „stimmt nicht“ oder „kleiner Fehler“. Entweder macht ihr sehr wenige Fehler, oder euer Publikum ist sehr höflich.",
-      "Und ihr antwortet fleißig: {{danke.values.creator_replies|short}} Antworten und {{danke.values.hearts|short}} Herzen kommen von euch selbst. Eure Antworten zählen bei den Absichten übrigens mit, ein Teil des Danks stammt also auch von euch."
+      "Und mein Lieblingswert steht gar nicht auf der Folie: Nur etwa jeder {{danke.values.comments_per_correction|int}}. Kommentar korrigiert euch, mit Sätzen wie „stimmt nicht“ oder „kleiner Fehler“. Entweder macht ihr sehr wenige Fehler, oder euer Publikum ist sehr höflich."
     ],
     "methode": "{{danke.method}} n = {{danke.n|num}} Kommentare, Stand {{meta.snapshot_label}}."
   },
@@ -473,52 +484,27 @@
     "sprecher": "linus",
     "typ": "Zusammenhang",
     "minuten": 1,
-    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Rangliste, die Automation schaltet um]"],
+    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Rangliste zeigen, die Automation schaltet um]"],
     "absaetze": [
-      "Ihr könnt Kommentare unter euren Videos mit einem Herz markieren. Wer von euch verteilt die meisten Herzen, gemessen an allen Kommentaren?",
+      "Ihr könnt Kommentare unter euren Videos mit einem Herz markieren. Wer von euch verteilt die meisten Herzen, gemessen an den Kommentaren eurer Zuschauer?",
       {
-        "nurWennDa": "flotomation",
-        "text": "[Klick] Flo ist am großzügigsten: {{herzen.rows.0.heart_share|share}} aller Kommentare bei ihm bekommen ein Herz.",
-        "sonst": "[Klick] Oben steht, wer hier im Raum am großzügigsten herzt, und die Überschrift sagt, wie oft."
+        "nurWennDa": "smartzeug",
+        "text": "[Klick] Es ist Ugur: Smartzeug herzt {{herzen.rows[ch=smartzeug].heart_share_others|share0}} der Kommentare von anderen. Und rechts steht, wie viel er antwortet: im Schnitt {{antworten.rows[ch=smartzeug].share_of_others|dec}} Antworten auf jeden Kommentar von anderen.",
+        "sonst": "[Klick] [Überschrift vorlesen: wer hier im Raum am großzügigsten herzt] Rechts steht, wie oft derselbe Kanal antwortet."
       },
       {
-        "nurWennDa": ["richard_polzer", "smartzeug"],
-        "text": "Richard und Ugur sind fast genauso großzügig, beide liegen bei rund {{herzen.rows.1.heart_share|share}}.",
+        "nurWennDa": ["flotomation", "richard_polzer"],
+        "text": "Flo und Richard liegen mit {{herzen.rows[ch=flotomation].heart_share_others|share0}} und {{herzen.rows[ch=richard_polzer].heart_share_others|share0}} knapp dahinter.",
         "sonst": "[die nächsten Zeilen vorlesen]"
       },
       {
         "nurWennDa": "spiel_und_zeug",
-        "text": "Andreas liegt bei {{herzen.rows.32.heart_share|share}}. Bei {{herzen.rows.32.comments|short}} Kommentaren wäre so eine Quote aber auch eine Lebensaufgabe.",
+        "text": "Andreas steht ganz unten, bei {{herzen.rows[ch=spiel_und_zeug].heart_share_others|share1}}. Bei {{herzen.rows[ch=spiel_und_zeug].comments_others|short}} Kommentaren von anderen wäre so eine Quote aber auch eine Lebensaufgabe.",
         "sonst": "Bei sehr großen Kommentarspalten ist eine hohe Quote übrigens kaum zu schaffen."
       },
-      "Die Herzen kommen übrigens vom Kanal selbst, also von euch und nicht vom Publikum. Ein Herz kostet einen Klick und sagt: Ich habe das gelesen. Insgesamt haben die Creator der Szene {{herzen.values.hearts_total|short}} Herzen verteilt."
+      "Gezählt haben wir nur Kommentare von anderen, eure eigenen Antworten nicht. Insgesamt haben die Creator der Szene {{herzen.values.hearts_total|short}} Herzen verteilt."
     ],
-    "methode": "{{herzen.method}} n = {{herzen.n|num}} Kanäle, Stand {{meta.snapshot_label}}."
-  },
-
-  "antworten": {
-    "sprecher": "linus",
-    "typ": "Zusammenhang",
-    "minuten": 0.75,
-    "absaetze": [
-      {
-        "nurWennDa": "smartzeug",
-        "text": "Ugur, du antwortest öfter, als kommentiert wird: {{antworten.rows.0.creator_replies|short}} Antworten von dir auf {{antworten.rows.0.top_level|short}} Kommentare. Es lohnt sich also, bei Smartzeug eine Frage zu stellen.",
-        "sonst": "Oben steht, wer hier im Raum am fleißigsten antwortet. Alles rechts der Linie heißt: mehr Antworten vom Creator als Kommentare."
-      },
-      {
-        "nurWennDa": ["smarterkram", "alex_kly"],
-        "text": "Olli und Alex liegen auch rechts der Linie.",
-        "sonst": "Die Karte daneben zählt, wie viele von euch über der Linie liegen."
-      },
-      "Gezählt haben wir eure Antworten unter den eigenen Videos, geteilt durch die Kommentare oben in der Spalte, also ohne die Antworten darunter. Rechts der Linie heißt: Unter euren Videos stehen mehr Antworten von euch als neue Kommentare. In der ganzen Szene schaffen das nur {{antworten.values.channels_over_100|num}} von {{antworten.n|num}} Kanälen.",
-      {
-        "nurWennDa": "simon42",
-        "text": "Und Simon, du hast absolut am häufigsten selbst geantwortet, {{antworten.rows.12.creator_replies|short}}-mal.",
-        "sonst": "Absolut hat übrigens simon42 am häufigsten selbst geantwortet, {{antworten.rows.12.creator_replies|short}}-mal."
-      }
-    ],
-    "methode": "{{antworten.method}} n = {{antworten.n|num}} Kanäle, Stand {{meta.snapshot_label}}."
+    "methode": "{{herzen.method}} n = {{herzen.n|num}} Kanäle, Stand {{meta.snapshot_label}}. Antworten: {{antworten.method}}"
   },
 
   "emoji": {
@@ -558,7 +544,7 @@
     "typ": "Zusammenhang",
     "minuten": 1,
     "regie": [
-      "[Folie erscheint erst, wenn das Prod-Aggregat im Datenstand liegt; bis dahin wird sie übersprungen]",
+      "[Folie erscheint erst, wenn das Prod-Aggregat im Datenstand liegt und mindestens drei aus der Liste da sind; bis dahin wird sie übersprungen]",
       "[Überschrift vorlesen, mit Augenzwinkern]"
     ],
     "absaetze": [
@@ -605,8 +591,8 @@
       "Wann lädt die Szene hoch? Am liebsten sonntags. {{sonntag.values.sunday|num}} lange Videos sind an einem Sonntag erschienen, an einem Montag nur {{sonntag.values.monday|num}}.",
       {
         "nurWennDa": "jan_poertner",
-        "text": "Und einige von euch sind Uhrwerke: Jan Pörtner hat seit letztem Jahr {{sonntag.rows.2.top_share|share}} seiner langen Videos an einem Sonntag veröffentlicht.",
-        "sonst": "Und einige von euch sind Uhrwerke, rechts steht, wer seinen festen Tag hat."
+        "text": "Und einige von euch sind Uhrwerke: Jan Pörtner hat seit dem {{sonntag.values.since|dateLong}} {{sonntag.rows[ch=jan_poertner].top_share|share0}} seiner langen Videos an einem Sonntag veröffentlicht.",
+        "sonst": "Und einige von euch sind Uhrwerke, rechts steht, wer am verlässlichsten sonntags hochlädt."
       },
       "Der vollste Termin seit letztem Jahr ist übrigens Samstag um {{sonntag.values.top_slot_hour|num}} Uhr, da drängeln sich {{sonntag.values.top_slot_channels|num}} Kanäle."
     ],
@@ -621,23 +607,23 @@
       "Und um welche Uhrzeit? Jeder Punkt ist die mittlere Upload-Uhrzeit eines Kanals in diesem Jahr.",
       {
         "nurWennDa": "smarterkram",
-        "text": "Olli ist im Schnitt um {{uhrzeit.rows.0.mean_hour|clock}} online, also vor dem ersten Kaffee.",
+        "text": "Olli lädt im Schnitt um {{uhrzeit.rows[ch=smarterkram].mean_hour|clock}} hoch, also noch vor dem ersten Kaffee.",
         "sonst": "Oben steht, wer hier im Raum am frühesten hochlädt."
       },
       {
-        "nurWennDa": "richard_polzer",
-        "text": "Am anderen Ende sitzt Richard, die Nachteule, im Schnitt um {{uhrzeit.rows.34.mean_hour|clock}}.",
+        "nurWennDa": "t_flow",
+        "text": "T-Flow ist dagegen die Nachteule, im Schnitt um {{uhrzeit.rows[ch=t_flow].mean_hour|clock}}.",
         "sonst": "Ganz unten sitzen die Nachteulen."
       },
       {
         "nurWennDa": ["simon42", "tristan"],
-        "text": "Simon und Tristan veröffentlichen meistens exakt zur vollen Stunde, {{uhrzeit.rows.25.on_hour_share|share}} und {{uhrzeit.rows.21.on_hour_share|share}} ihrer Uploads, da plant offenbar jemand.",
-        "sonst": "Rechts steht, wer exakt zur vollen Stunde veröffentlicht, ein ziemlich sicheres Zeichen für einen geplanten Upload."
+        "text": "Was nicht auf der Folie steht: Simon und Tristan veröffentlichen meistens zur vollen Stunde, in Minute null, {{uhrzeit.rows[ch=simon42].on_hour_share|share0}} und {{uhrzeit.rows[ch=tristan].on_hour_share|share0}} ihrer Uploads. Gezählt haben wir die Minute, auf die Sekunde genau sind es nur {{uhrzeit.rows[ch=simon42].on_hour_exact_share|share0}} und {{uhrzeit.rows[ch=tristan].on_hour_exact_share|share0}}.",
+        "sonst": "Manche von euch veröffentlichen fast immer zur vollen Stunde, ein ziemlich sicheres Zeichen für einen geplanten Upload."
       },
       {
         "nurWennDa": "haus_automation",
-        "text": "Bei Matthias passiert das fast nie, {{uhrzeit.rows.14.on_hour_share|share}}. Wir vermuten, da drückt noch jemand selbst auf den Knopf.",
-        "sonst": "Und ganz unten steht, wer fast nie zur vollen Stunde veröffentlicht, vermutlich noch mit der Hand auf dem Knopf."
+        "text": "Bei Matthias passiert das fast nie, {{uhrzeit.rows[ch=haus_automation].on_hour_share|share1}}. Wir vermuten, da drückt noch jemand selbst auf den Knopf.",
+        "sonst": "Bei manchen passiert das fast nie, da drückt vermutlich noch jemand selbst auf den Knopf."
       }
     ],
     "methode": "{{uhrzeit.method}} n = {{uhrzeit.n|num}} Uploads, {{uhrzeit.window}}, Stand {{meta.snapshot_label}}."
@@ -647,22 +633,22 @@
     "sprecher": "jan",
     "typ": "Zusammenhang",
     "minuten": 1,
-    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Auflösung]"],
+    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Erste markieren, Auflösung]"],
     "absaetze": [
-      "Jeden Monat kommt ein neues Home-Assistant-Update, und jeden Monat gibt es ein kleines Rennen: Wer hat sein Video dazu als Erster draußen? Die Folie zeigt für jeden Monat einen Strich je Kanal, und gleich leuchtet auf, wer jeweils vorn war. Wer von euch gewinnt das meistens?",
+      "Jeden Monat kommt ein neues Home-Assistant-Update, und jeden Monat gibt es ein kleines Rennen: Wer hat sein Video dazu als Erster draußen? Die Folie zeigt für jeden Monat einen Strich je Kanal, und gleich wird markiert, wer jeweils vorn war. Wer von euch gewinnt das meistens?",
       {
         "nurWennDa": "smartzeug",
-        "text": "[Klick] Es ist Ugur. Smartzeug ist beim Update meistens zuerst online, [Zahl aus der Überschrift vorlesen].",
-        "sonst": "[Klick] [Überschrift vorlesen: wer hier im Raum beim Update meistens zuerst online ist]"
+        "text": "[Klick] Es ist Ugur. Smartzeug ist beim Update meistens zuerst online, [Zahl aus der Überschrift vorlesen], und zwar meist schon in der Beta-Woche, bevor das Update offiziell draußen ist. Beta-Videos zählen hier mit.",
+        "sonst": "[Klick] [Überschrift vorlesen: wer hier im Raum beim Update meistens zuerst online ist] Beta-Videos zählen hier mit."
       },
       {
         "nurWennDa": ["smartrev", "smartzeug"],
-        "text": "Jörg ist der ewige Herausforderer, und rechts stehen die knappsten Rennen, da ging es um Minuten.",
-        "sonst": "Rechts stehen die knappsten Rennen, da ging es um Minuten."
+        "text": "Jörg ist der ewige Herausforderer, und rechts steht das knappste Rennen, da ging es um Minuten.",
+        "sonst": "Rechts steht das knappste Rennen, da ging es um Minuten."
       },
-      "Selbst gegen alle {{meta.channels_visible}} Kanäle gewinnt Smartzeug übrigens noch {{rennen.winners_all.0.wins|num}}-mal. Gezählt haben wir nur Videos mit der Versionsnummer im Titel, wer sein Update-Video anders nennt, läuft außer Konkurrenz."
+      "Selbst gegen alle {{meta.channels_visible}} Kanäle gewinnt Smartzeug übrigens noch {{rennen.winners_all[ch=smartzeug].wins|num}}-mal. Gezählt haben wir nur Videos mit der Versionsnummer im Titel, wer sein Update-Video anders nennt, läuft außer Konkurrenz."
     ],
-    "methode": "{{rennen.method}} n = {{rennen.n|num}} Release-Videos zu {{rennen.values.versions|num}} Versionen, {{rennen.window}}, Stand {{meta.snapshot_label}}."
+    "methode": "{{rennen.method}} n = {{rennen.n|num}} Release-Videos zu {{rennen.values.versions|num}} Versionen, {{rennen.window}}, Stand {{meta.snapshot_label}}. Zählt man erst ab dem offiziellen Release-Tag, gewinnt smartrev öfter als Smartzeug."
   },
 
   "serie": {
@@ -673,7 +659,7 @@
     "absaetze": [
       {
         "nurWennDa": ["simon42", "spiel_und_zeug"],
-        "text": "Simon hat seit {{serie.rows.3.running_weeks|num}} Wochen keine einzige Woche ohne Upload. Den Rekord im Raum hält trotzdem Andreas mit {{serie.rows.2.longest_weeks|num}} Wochen am Stück. Wenn Simon so weitermacht, fällt der Rekord aber noch vor Weihnachten.",
+        "text": "Simon hat seit {{serie.rows[ch=simon42].running_weeks|num}} Wochen keine einzige Woche ohne Upload. Den Rekord im Raum hält trotzdem Andreas mit {{serie.rows[ch=spiel_und_zeug].longest_weeks|num}} Wochen am Stück. Wenn Simon so weitermacht, fällt der Rekord aber noch vor Weihnachten.",
         "sonst": "Die Überschrift nennt die längste Serie im Raum: Wochen am Stück mit mindestens einem Upload, Shorts zählen mit."
       },
       {
@@ -690,7 +676,7 @@
     "typ": "Schaufenster",
     "minuten": 0.5,
     "absaetze": [
-      "Manchmal ist die Szene erstaunlich synchron. An diesem Tag ging um {{gleichzeitig.rows.0.time_local}} Uhr das erste Video online, und innerhalb von {{gleichzeitig.values.span_seconds|num}} Sekunden waren {{gleichzeitig.values.channels|num}} Kanäle dabei. Das war der gemeinsame Community-Showcase, bei dem sich die deutschsprachigen Home-Assistant-Kanäle gegenseitig vorgestellt haben.",
+      "Manchmal ist die Szene erstaunlich synchron. An diesem Tag gingen innerhalb von {{gleichzeitig.values.span_seconds|num}} Sekunden {{gleichzeitig.values.channels|num}} Kanäle online. Das war der gemeinsame Community-Showcase, bei dem sich die deutschsprachigen Home-Assistant-Kanäle gegenseitig vorgestellt haben, deshalb heißt die Hälfte der Videos auch gleich.",
       "Einige von euch waren dabei und haben die Uhrzeit fast auf die Sekunde gehalten. So pünktlich waren wir mit unserem eigenen Kanal übrigens nie."
     ],
     "methode": "{{gleichzeitig.method}} n = {{gleichzeitig.n|num}} Kanäle, {{gleichzeitig.window}}, Stand {{meta.snapshot_label}}."
@@ -701,7 +687,7 @@
     "typ": "Schaufenster",
     "minuten": 0.5,
     "absaetze": [
-      "Und zum Schluss des Kapitels ein Blick in den Kalender. Das typische Weihnachtsvideo der Szene kommt seit Jahren um dieselbe Zeit, letzte Saison lag der Median am {{saison.series.10.median_day|dateLong}}.",
+      "Und zum Schluss des Kapitels ein Blick in den Kalender. Das typische Weihnachtsvideo der Szene kommt seit Jahren um dieselbe Zeit, letzte Saison lag der Median am {{saison.series[season=2025].median_day|dateLong}}.",
       {
         "nurWennDa": ["t_flow", "flotomation"],
         "text": "Die Ausreißer sitzen hier im Raum: Bei T-Flow stand Weihnachten schon am {{saison.values.earliest.day|dateLong}} vor der Tür, und bei Flo war am {{saison.values.latest_greeting.day|dateLong}} noch frohe Weihnachten.",
@@ -710,7 +696,7 @@
       "Für diese Saison zählt die Datenkrake bisher {{saison.values.this_season_so_far|num}} Weihnachtstitel, ihr habt also noch Zeit."
     ],
     "uebergabe": "[Übergabe an Linus]",
-    "methode": "{{saison.method}} n = {{saison.n|num}} Videos, {{saison.window}}, Stand {{meta.snapshot_label}}. Für Nachfragen: „Black Friday“ stand {{saison.black_friday.7.year|raw}} in {{saison.black_friday.7.titles|num}} Titeln, {{saison.black_friday.8.year|raw}} in {{saison.black_friday.8.titles|num}} und {{saison.black_friday.9.year|raw}} in {{saison.black_friday.9.titles|num}}."
+    "methode": "{{saison.method}} Die Überschrift nimmt den mittleren der Saison-Mediane. n = {{saison.n|num}} Videos, {{saison.window}}, Stand {{meta.snapshot_label}}. Für Nachfragen: „Black Friday“ stand {{saison.black_friday[year=2023].year|raw}} in {{saison.black_friday[year=2023].titles|num}} Titeln, {{saison.black_friday[year=2024].year|raw}} in {{saison.black_friday[year=2024].titles|num}} und {{saison.black_friday[year=2025].year|raw}} in {{saison.black_friday[year=2025].titles|num}}."
   },
 
   "kapitel-thumbnails": {
@@ -718,7 +704,7 @@
     "typ": "Kapitel",
     "minuten": 0.25,
     "absaetze": [
-      "Letztes Kapitel: das Schaufenster, also Thumbnails und Titel. Die Datenkrake hat seit Mai {{elf-titel.values.titles_total|short}} Titel und {{elf-titel.values.thumbnails_total|short}} Thumbnails gesehen."
+      "Letztes Kapitel: das Schaufenster, also Thumbnails und Titel. Und das Schaufenster wird ständig umgeräumt: {{elf-titel.values.videos_multi_title|num}} Videos hatten mehr als einen Titel, {{elf-titel.values.videos_multi_thumb|short}} mehr als ein Thumbnail."
     ],
     "methode": "{{elf-titel.method}} n = {{elf-titel.n|num}} Videos, {{elf-titel.window}}, Stand {{meta.snapshot_label}}."
   },
@@ -727,12 +713,12 @@
     "sprecher": "linus",
     "typ": "Schaufenster",
     "minuten": 1.25,
-    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Karte in Farbe]", "[auf Klick: Auflösung]"],
+    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Farben zeigen]", "[auf Klick: nur warme Töne, Auflösung]"],
     "absaetze": [
-      "Das hier sind die unglaublichen Weiten der Thumbnails. Jeder Punkt ist ein Thumbnail, {{farbe.n|num}} Stück. Ähnliche Bilder liegen beieinander, links die dunklen, rechts die hellen. Und jetzt eure Frage: Welche Farbe hat die Szene?",
-      "[Klick] So sieht es in Farbe aus. Jeder Punkt hat die auffälligste Farbe seines Thumbnails. Für die Karte sind die Farben gerundet, nachzählen müsst ihr also nicht, das haben wir schon gemacht.",
-      "[Klick] Rot ist die häufigste echte Farbe der Szene: {{farbe.values.red_share|share}} aller Thumbnails sind rot, und bei {{farbe.values.channels_red_top|num}} von {{farbe.values.channels_min30|num}} Kanälen ist Rot die häufigste Farbe. Ungefähr genauso oft gibt es nur Bilder ganz ohne echte Farbe, also grau oder blass, und die zählen wir nicht als Farbe.",
-      "Rechts unten steht, wie viele von euch Rot als häufigste Farbe haben."
+      "Das hier sind die unglaublichen Weiten der Thumbnails. Jeder Punkt ist ein Thumbnail, {{farbe.n|num}} Stück, ähnliche Bilder liegen beieinander, links die dunklen, rechts die hellen. Und jetzt eure Frage: Welche Farbe hat die Szene?",
+      "[Klick] So sieht es in Farbe aus, jeder Punkt in der auffälligsten Farbe seines Thumbnails. Für die Karte sind die Farben gerundet, nachzählen müsst ihr also nicht.",
+      "[Klick] Und jetzt nur die warmen Töne, von Rot über Orange bis Braun und Hautfarbe: {{farbe.values.warm_share|share0}} aller Thumbnails, und bei {{farbe.values.warm_channels_top|num}} von {{farbe.values.channels_min30|num}} Kanälen ist das der häufigste Bereich. Kräftiges, sattes Rot sind dagegen nur {{farbe.values.red_share|share1}}. Wer auf Rot getippt hat, liegt also nur halb richtig.",
+      "Die häufigste einzelne Farbe ist übrigens Braun mit {{farbe.values.brown_share|share0}}, und {{farbe.values.dark_share|share0}} der auffälligsten Farben sind fast schwarz. Rechts unten steht, bei wie vielen von euch warme Töne vorn liegen."
     ],
     "methode": "{{farbe.method}} n = {{farbe.n|num}} Thumbnails, Stand {{meta.snapshot_label}}."
   },
@@ -744,15 +730,20 @@
     "absaetze": [
       {
         "nurWennDa": "t_flow",
-        "text": "Bei T-Flow ist auf {{gesichter.rows.0.face_share|share}} der Thumbnails ein Gesicht, praktisch auf jedem.",
+        "text": "Bei T-Flow ist auf {{gesichter.rows[ch=t_flow].face_share|share0}} der Thumbnails ein Gesicht, praktisch auf jedem.",
         "sonst": "Oben steht, wer hier im Raum fast immer ein Gesicht aufs Thumbnail nimmt."
       },
       {
         "nurWennDa": "jan_poertner",
-        "text": "Bei Jan Pörtner dagegen nur auf {{gesichter.rows.29.face_share|share}}, da spielt die Technik die Hauptrolle.",
+        "text": "Bei Jan Pörtner dagegen nur auf {{gesichter.rows[ch=jan_poertner].face_share|share0}}, da spielt die Technik die Hauptrolle.",
         "sonst": "Ganz unten stehen die, bei denen die Technik die Hauptrolle spielt."
       },
-      "Über alle langen Videos der Szene ist auf {{gesichter.values.face_share_long|share}} der Thumbnails ein Gesicht. Ein Gesicht auf dem Thumbnail ist hier also eher die Regel als die Ausnahme.",
+      "Über alle langen Videos der Szene ist auf {{gesichter.values.face_share_long|share0}} der Thumbnails ein Gesicht, eher die Regel als die Ausnahme.",
+      {
+        "nurWennDa": "spiel_und_zeug",
+        "text": "Andreas liegt übrigens mit {{gesichter.rows[ch=spiel_und_zeug].face_share|share0}} irgendwo in der Mitte.",
+        "sonst": "[weiter]"
+      },
       {
         "nurWennDa": "simon42",
         "text": "Und jetzt zu einem Video mit sehr vielen Titeln.",
@@ -766,14 +757,14 @@
     "sprecher": "linus",
     "typ": "Schaufenster",
     "minuten": 1.25,
-    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Auflösung]"],
+    "regie": ["[Raum raten lassen, 10 s]", "[auf Klick: Titelverlauf zeigen]", "[zwei, drei Titel aus der Liste vorlesen]"],
     "absaetze": [
-      "Bei YouTube kann man für ein Video mehrere Titel testen. YouTube verteilt, wie oft welcher Titel gezeigt wird, aber welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit. Simon, oben steht dein Video über das smarte Kinderzimmer. Was meint ihr: Wie viele Titel hatte es?",
-      "[Klick] Die Datenkrake hat {{elf-titel.values.video.titles|num}} Titel gesehen. Die Liste reicht von „Our nursery might be too smart“ bis „Die Boomer haben recht“. Gewählt hat das Publikum am Ende „Was passiert, wenn ein Smart-Home-Nerd Vater wird“, und dabei ist es seitdem geblieben.",
-      "Ein Titel scheint doppelt dazustehen, „Was kann man als Smart-Home-Daddy für sein Baby machen“. Die beiden Fassungen unterscheiden sich nur darin, wie das „ü“ gespeichert ist, deshalb hat die Datenkrake sie getrennt gezählt.",
-      "Simon testet bei {{elf-titel.by_channel.0.multi_title_share|share}} seiner Videos mehr als einen Titel, so oft wie kein anderer Kanal. In der ganzen Szene hatten {{elf-titel.values.videos_multi_title|num}} Videos mehr als einen Titel und {{elf-titel.values.videos_multi_thumb|num}} mehr als ein Thumbnail."
+      "Bei YouTube kann man für ein Video mehrere Titel testen. YouTube verteilt, wie oft welcher Titel gezeigt wird, aber welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit. Simon, oben steht dein Video vom {{elf-titel.record.published|dateLong}}. Was meint ihr: Wie viele Titel hatte es?",
+      "[Klick] Es waren {{elf-titel.record.n_titles|num}}, so viele wie bei keinem anderen Video, das wir gesehen haben. [Titel vorlesen] Gewählt hat das Publikum am Ende {{elf-titel.record.current_title|quote}}, und den seht ihr jetzt oben.",
+      "Dein Video über das smarte Kinderzimmer aus dem Mai hatte übrigens {{elf-titel.simon42_video.n_titles|num}} Titel, bis hin zu „Die Boomer haben recht“.",
+      "In der ganzen Szene hatten {{elf-titel.values.videos_multi_title|num}} Videos mehr als einen Titel und {{elf-titel.values.videos_multi_thumb|short}} mehr als ein Thumbnail. Simon testet Titel bei {{elf-titel.by_channel[ch=simon42].multi_title_share|share0}} seiner Videos."
     ],
-    "methode": "{{elf-titel.method}} n = {{elf-titel.n|num}} Videos, {{elf-titel.window}}, Stand {{meta.snapshot_label}}. Der Titel mit „Smart-Home-Daddy“ steht in beiden Unicode-Schreibweisen des „ü“ in der Liste und zählt deshalb doppelt."
+    "methode": "{{elf-titel.method}} n = {{elf-titel.n|num}} Videos, {{elf-titel.window}}, Stand {{meta.snapshot_label}}. Das Rekordvideo stand am {{elf-titel.record.views_measured|dateLong}} bei {{elf-titel.record.views|short}} Aufrufen."
   },
 
   "kein-rezept": {
@@ -785,7 +776,7 @@
       "Das Publikum hat {{kein-rezept.values.question_won|num}}-mal den Titel mit Fragezeichen gewählt und {{kein-rezept.values.no_question_won|num}}-mal den ohne. Das ist ein Münzwurf. Ob ihr im Titel eine Frage stellt, ist eurem Publikum offenbar ziemlich egal.",
       "Und noch einmal, weil es wichtig ist: Welcher Titel bleibt, entscheidet nicht YouTube. YouTube verteilt nur, wie oft welche Version gezeigt wird, gewählt wird mit Klicks und Wiedergabezeit."
     ],
-    "methode": "{{kein-rezept.method}} n = {{kein-rezept.n|num}}, {{kein-rezept.window}}, Stand {{meta.snapshot_label}}. Für Nachfragen: Bei einer Zahl im Titel steht es {{kein-rezept.rows.1.mit_gewann|num}} zu {{kein-rezept.rows.1.ohne_gewann|num}}, beim Ausrufezeichen {{kein-rezept.rows.2.mit_gewann|num}} zu {{kein-rezept.rows.2.ohne_gewann|num}}; das Ausrufezeichen liegt vorn, für ein sicheres Rezept sind das aber zu wenige Duelle."
+    "methode": "{{kein-rezept.method}} n = {{kein-rezept.n|num}}, {{kein-rezept.window}}, Stand {{meta.snapshot_label}}. Für Nachfragen: Bei einer Zahl im Titel steht es {{kein-rezept.rows[merkmal=Zahl].mit_gewann|num}} zu {{kein-rezept.rows[merkmal=Zahl].ohne_gewann|num}}, beim Ausrufezeichen {{kein-rezept.rows[merkmal=Ausrufezeichen].mit_gewann|num}} zu {{kein-rezept.rows[merkmal=Ausrufezeichen].ohne_gewann|num}}; das Ausrufezeichen liegt vorn, für ein sicheres Rezept sind das aber zu wenige Duelle."
   },
 
   "sowie": {
@@ -796,33 +787,33 @@
       "Zum Schluss kommen Titelwörter mit Besitzer. Manche Wörter stehen fast nur in den Titeln eines einzigen Kanals, und zu jedem von euch haben wir eins gefunden.",
       {
         "nurWennDa": "smartrev",
-        "text": "„Sowie“ gehört Jörg: Von {{sowie.rows.8.total|num}} Titeln mit „sowie“ sind {{sowie.rows.8.count|num}} von smartrev.",
-        "sonst": "Oben steht das Wort mit dem deutlichsten Besitzer hier im Raum."
+        "text": "„Sowie“ gehört Jörg: Von {{sowie.rows[word=sowie].total|num}} Titeln mit „sowie“ sind {{sowie.rows[word=sowie].count|num}} von smartrev.",
+        "sonst": "Oben steht in Orange das Wort mit dem deutlichsten Besitzer hier im Raum."
       },
       {
         "nurWennDa": "haus_automation",
-        "text": "„FHEM-Tutorial“ steht {{sowie.rows.0.count|num}}-mal in einem Titel, jedes Mal bei Matthias.",
+        "text": "„FHEM-Tutorial“ steht {{sowie.rows[word=FHEM-Tutorial].count|num}}-mal in einem Titel, jedes Mal bei Matthias.",
         "sonst": "[eine weitere Zeile vorlesen]"
       },
       {
         "nurWennDa": "tristan",
-        "text": "Tristan ist der Node-RED-Kanal der Szene, {{sowie.rows.9.count|num}} von {{sowie.rows.9.total|num}} Node-RED-Titeln sind von ihm.",
+        "text": "Tristan ist der Node-RED-Kanal der Szene, {{sowie.rows[word=Node-RED].count|num}} von {{sowie.rows[word=Node-RED].total|num}} Node-RED-Titeln sind von ihm.",
         "sonst": "[eine weitere Zeile vorlesen]"
       },
       {
         "nurWennDa": ["smartrev", "haus_automation"],
-        "text": "Und weil wir bei Jörg sind: Den allerersten Shelly-Titel der Szene hatte smartrev am {{sowie.shelly_first.0.published_local|dateLong}}. Matthias kam {{sowie.shelly_first.1.hours_after_first|dec0}} Stunden später.",
-        "sonst": "Den allerersten Shelly-Titel der Szene hatte übrigens smartrev, im {{sowie.shelly_first.0.published_local|monthLong}}."
+        "text": "Und weil wir bei Jörg sind: Den allerersten Shelly-Titel der Szene hatte smartrev am {{sowie.shelly_first[ch=smartrev].published_local|dateLong}}. Matthias kam {{sowie.shelly_first[ch=haus_automation].hours_after_first|int}} Stunden später.",
+        "sonst": "Den allerersten Shelly-Titel der Szene hatte übrigens smartrev, im {{sowie.shelly_first[ch=smartrev].published_local|monthLong}}."
       },
       {
         "nurWennDa": "smart_home_more",
-        "text": "smart home & more schreibt in {{sowie.title_traits.1.home_assistant_share|share}} seiner Titel „Home Assistant“.",
-        "sonst": "Beim mittleren Kanal steht „Home Assistant“ in {{sowie.values.median_home_assistant_share|share}} der Titel."
+        "text": "smart home & more schreibt in {{sowie.title_traits[ch=smart_home_more].home_assistant_share|share0}} seiner Titel „Home Assistant“.",
+        "sonst": "Beim mittleren Kanal steht „Home Assistant“ in {{sowie.values.median_home_assistant_share|share0}} der Titel."
       },
       {
         "nurWennDa": "t_flow",
-        "text": "Und T-Flow setzt in {{sowie.title_traits.17.exclamation_share|share}} seiner Titel ein Ausrufezeichen.",
-        "sonst": "Ein Ausrufezeichen steht beim mittleren Kanal in {{sowie.values.median_exclamation_share|share}} der Titel."
+        "text": "Und T-Flow setzt in {{sowie.title_traits[ch=t_flow].exclamation_share|share0}} seiner Titel ein Ausrufezeichen.",
+        "sonst": "Ein Ausrufezeichen steht beim mittleren Kanal in {{sowie.values.median_exclamation_share|share0}} der Titel."
       },
       "Damit sind wir durch mit den Daten der anderen. Jetzt kommen unsere eigenen."
     ],
@@ -840,13 +831,13 @@
     ],
     "absaetze": [
       "[Linus] Und jetzt das Selbstexperiment aus dem Titel. Aus der Datenkrake heraus haben wir einen eigenen Kanal gegründet: FERNBEDIENT, Smart Home auf eigener Hardware, ohne fremde Cloud.",
-      "[Jan] Das Ergebnis: {{fernbedient.values.videos|num}} Videos und {{fernbedient.values.shorts|num}} Shorts, hochgeladen an genau {{fernbedient.values.upload_days|num}} Freitagen, dem {{fernbedient.upload_days.0|dateLong}} und dem {{fernbedient.upload_days.1|dateLong}}. Zusammen haben sie {{fernbedient.values.views|num}} Aufrufe bekommen, {{fernbedient.values.shorts_view_share|share}} davon über die Shorts.",
-      "[Linus] Allein für das erste Video haben wir {{fernbedient.values.first_video_titles|num}} Titel und {{fernbedient.values.first_video_thumbnails|num}} Thumbnails getestet, ganz wie die Großen. Das Video steht jetzt bei {{fernbedient.values.first_video_views|num}} Aufrufen, über den Gewinnertitel hat also eine sehr kleine Jury entschieden.",
+      "[Jan] Das Ergebnis: {{fernbedient.values.videos|num}} Videos und {{fernbedient.values.shorts|num}} Shorts, hochgeladen an genau {{fernbedient.values.upload_days|num}} Freitagen, dem {{fernbedient.values.first_upload|dateLong}} und dem {{fernbedient.values.last_upload|dateLong}}. Online sind davon noch {{fernbedient.values.videos|num}} Videos und {{fernbedient.values.shorts_online|num}} Shorts. Zusammen hatten sie mindestens {{fernbedient.values.views|short}} Aufrufe, {{fernbedient.values.shorts_view_share|share0}} davon über die Shorts.",
+      "[Linus] Allein für das erste Video haben wir {{fernbedient.values.first_video_titles|num}} Titel und {{fernbedient.values.first_video_thumbnails|num}} Thumbnails getestet, ganz wie die Großen. Das Video stand zuletzt bei {{fernbedient.values.first_video_views|num}} Aufrufen, über den Gewinnertitel hat also eine sehr kleine Jury entschieden.",
       "[Jan] Und dann war Funkstille. Die Zahl rechts zählt jeden Tag weiter, seit unserem letzten Upload am {{fernbedient.values.last_upload|dateLong}}.",
       "[Linus] Unser Learning: YouTube ist anstrengend. Wir haben eine Datenkrake gebaut, die frische Videos alle {{meta.collector.hot_minutes|num}} Minuten anschaut, und selbst schaffen wir kein Video im Quartal. Großen Respekt an alle hier im Raum, die das Woche für Woche machen.",
       "[Jan] [Nur wenn rechts Willkommens-Kommentare stehen:] Gefreut haben uns eure Kommentare unter unseren Videos, ein paar von euch haben uns in der Szene begrüßt. [Zitate vorlesen] Danke dafür."
     ],
-    "methode": "{{fernbedient.method}} n = {{fernbedient.n|num}} Videos, Stand {{meta.snapshot_label}}."
+    "methode": "{{fernbedient.method}} n = {{fernbedient.n|num}} Videos, Aufrufe gemessen {{fernbedient.values.views_oldest_measurement|dateLong}} bis {{fernbedient.values.views_newest_measurement|dateLong}}, Stand {{meta.snapshot_label}}."
   },
 
   "champion": {
@@ -858,14 +849,14 @@
       "[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempel]"
     ],
     "absaetze": [
-      "[Jan] Und das Wachstum? Laut Kiosk sind wir der am schnellsten wachsende Kanal der Szene, plus {{champion.growth.0.pct_per_30d|share}} pro Monat. Das klingt gut, bis man sieht, dass wir bei {{champion.values.subs_start|num}} Abos angefangen haben.",
+      "[Jan] Und das Wachstum? Laut Kiosk-Rangliste sind wir der am schnellsten wachsende Kanal der Szene, hochgerechnet plus {{champion.growth[ch=fernbedient].pct_per_30d|share0}} im Monat. Das klingt gut, bis man sieht, dass wir bei {{champion.values.subs_start|num}} Abos angefangen haben.",
       "[Linus] Vor dem ersten Video hatten wir {{champion.values.subs_before_first_upload|num}} Abos, kurz danach {{champion.values.subs_two_weeks_after_first_upload|num}}. Das nächste Video hat dann kaum noch etwas bewegt, heute stehen wir bei {{champion.values.subs_now|num}}. Das letzte neue Abo kam am {{champion.values.last_change_utc|dateLong}}, danke an die Person, wer immer das war.",
       {
         "nurWennDa": ["simon42", "spiel_und_zeug"],
-        "text": "[Jan] [Klick] Wobei das natürlich nur relativ gilt. Unsere {{champion.values.gain|num}} neuen Abos holt simon42 im Schnitt in {{champion.time_for_our_gain.0.hours_for_our_gain|rate}} Stunden und Spiel und Zeug in {{champion.time_for_our_gain.2.hours_for_our_gain|dec0}}, also ungefähr an einem Tag.",
+        "text": "[Jan] [Klick] Wobei das natürlich nur relativ gilt. Unsere {{champion.values.gain|num}} neuen Abos holt simon42 im Schnitt in {{champion.time_for_our_gain[ch=simon42].hours_for_our_gain|rate}} Stunden und Spiel und Zeug in {{champion.time_for_our_gain[ch=spiel_und_zeug].hours_for_our_gain|int}}, also ungefähr an einem Tag.",
         "sonst": "[Jan] [Klick] Wobei das natürlich nur relativ gilt. Rechts steht, wie lange die Schnellsten hier im Raum für unsere {{champion.values.gain|num}} Abos brauchen, und das sind Stunden, keine Monate."
       },
-      "[Linus] Und der Kiosk hält uns sogar für den fleißigsten Kanal der Szene, mit {{champion.uploads_per_week.0.uploads_per_week|rate}} Uploads pro Woche. Gezählt hat er eben nur die {{fernbedient.values.upload_days|num}} Freitage, an denen wir hochgeladen haben.",
+      "[Linus] Und die Kiosk-Rangliste hält uns sogar für den fleißigsten Kanal der Szene, mit {{champion.uploads_per_week[ch=fernbedient].uploads_per_week|rate}} Uploads pro Woche. Gezählt hat sie eben nur die {{fernbedient.values.upload_days|num}} Freitage, an denen wir hochgeladen haben.",
       "[Jan] Rechts läuft unsere Abozahl übrigens live mit. Sie bewegt sich selten, aber wer uns jetzt abonniert, kann seine Tat ein paar Minuten später hier auf der Folie sehen."
     ],
     "uebergabe": "[Übergabe an Jan]",
@@ -882,7 +873,7 @@
       "[Ist niemand aus der Liste da, wird die Live-Folie übersprungen: dann direkt zum Danke, beide]"
     ],
     "absaetze": [
-      "Wir sind heute auf einem Hof, und das Gastspiel ist in der Szene längst ein Begriff: Es kam schon in {{hof.values.gastspiel_videos|num}} Videos von {{hof.values.gastspiel_channels|num}} Kanälen vor. Im Podcast von smarterkram und T-Flow hieß es sogar, das sei neben der IFA so das größte Smart-Home-Event Deutschlands.",
+      "Das Gastspiel ist in der Szene längst ein Begriff: Es kam schon in {{hof.values.gastspiel_videos|num}} Videos von {{hof.values.gastspiel_channels|num}} Kanälen vor. Im Podcast von smarterkram und T-Flow hieß es sogar, das sei neben der IFA so das größte Smart-Home-Event Deutschlands.",
       {
         "nurWennDa": "spiel_und_zeug",
         "text": "{{hof.values.gastspiel_videos_spiel_und_zeug|num}} davon sind von dir, Andreas.",
@@ -904,13 +895,13 @@
     "sprecher": "linus",
     "typ": "Zusammenhang",
     "minuten": 0.5,
-    "regie": ["[Die Zahl ist live; ohne Netz zeigt die Folie die Aufrufe eurer Videos der letzten Tage mit Zeitstempel, dann den letzten Absatz sagen]"],
+    "regie": ["[Die Zahl ist live; ohne Netz zeigt die Folie die Aufrufe eurer Videos der letzten Tage mit Zeitstempel, dann den zweiten Absatz sagen]"],
     "absaetze": [
-      "Und während wir hier geredet haben, ist da draußen einiges passiert. Die Zahl zählt, wie viele Aufrufe eure Videos der letzten Tage seit Beginn dieses Vortrags bekommen haben, live aus der offenen Schnittstelle der Datenkrake.",
+      "Und während wir hier geredet haben, ist da draußen einiges passiert. Die große Zahl zählt, wie viele Aufrufe eure Videos der letzten Tage seit Beginn dieses Vortrags bekommen haben, live aus der offenen Schnittstelle der Datenkrake. Rechts steht das je Kanal.",
       "[Ohne Netz:] Die Zahl hier ist der letzte Stand vor dem Vortrag, live nachschauen könnt ihr nachher am Stand.",
       {
         "nurWennDa": "spiel_und_zeug",
-        "text": "Ganz oben in der Liste steht das neueste Video von Andreas. Es ist Samstag, ihr wisst inzwischen, was das heißt.",
+        "text": "Darunter steht das neueste Video von Andreas. Es ist Samstag, ihr wisst inzwischen, was das heißt.",
         "sonst": "Rechts steht, bei wem gerade am meisten dazukommt."
       },
       "Und damit kommen wir zum Schluss."
@@ -925,7 +916,7 @@
     "minuten": 0.75,
     "regie": ["[auf Klick: Assist-Dialog „Datenkrake“, dann Fragen]"],
     "absaetze": [
-      "[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, es steht da {{danke.values.gratitude|num}}-mal.",
+      "[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, {{danke.values.gratitude|short}}-mal, eure eigenen Antworten eingerechnet. Und es ist auch unseres.",
       "[Linus] Also geben wir es zurück: an alle Creator hier im Raum, an alle, die erklären, antworten, herzen und hochladen, und an die Community, die das alles kommentiert.",
       {
         "nurWennDa": "spiel_und_zeug",

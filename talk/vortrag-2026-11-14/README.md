@@ -91,6 +91,12 @@ aktuellen Zahlen gefüllt, Absätze „[nur wenn … da]“ stehen gedruckt in b
 `folien-backup.pdf` nutzt die Anwesenheit aus `anwesend.json` und den Snapshot statt der
 Live-Werte.
 
+Nach jedem neuen Snapshot (12.11.) und jeder Änderung an den Notizen
+`node talk/vortrag-2026-11-14/scripts/check_notes.mjs` laufen lassen (braucht kein
+Playwright): Es prüft, dass jeder Platzhalter für „alle da“, `anwesend.json` und „niemand da“
+aufgelöst wird, listet Pfade nach Zeilennummer, vergleicht Sprecher, Typ und Minuten mit den
+Folien und zählt die Wörter je Teil; mit `--words` auch je Folie.
+
 ## Für alle, die Folien bauen
 
 `deck/CONTRACT.md` (Absprachen), `deck/ENGINE.md` (wie man eine Folie schreibt),

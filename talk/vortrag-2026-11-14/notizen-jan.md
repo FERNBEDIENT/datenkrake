@@ -1,6 +1,6 @@
 # Notizen Jan
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 06:26 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 07:32 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -34,21 +34,21 @@ Unser Status auf der Folie ist übrigens ehrlich: Linus ist zu Hause, ich bin im
 
 *Jan · Schaufenster · 1 Min.*
 
-So, worum geht es hier eigentlich? Sicher haben viele von euch unseren Stand zur Datenkrake gesehen und hoffentlich auch fleißig betoucht. Aber was steckt dahinter? Wir haben die deutschsprachige Smart-Home-YouTube-Landschaft gevorratsdatenspeichert, und zwar so ziemlich alles an Metadaten, was ihr euch vorstellen könnt.
+So, worum geht es hier eigentlich? Sicher haben viele von euch unseren Stand zur Datenkrake gesehen und hoffentlich auch fleißig betoucht. Aber was steckt dahinter? Wir haben die deutschsprachige Smart-Home-YouTube-Landschaft gevorratsdatenspeichert, und zwar so ziemlich alles an Metadaten, was ihr euch vorstellen könnt, seit dem 25. Mai 2026.
 
-Heute schauen wir auf die 39 Kanäle, die auch im Kiosk freigegeben sind. Zusammen haben sie 1,8 Mio. Abonnenten, nicht bereinigt, wer mehrere Kanäle abonniert hat, zählt also mehrfach. Dazu kommen 13.900 Videos, 332 Mio. Aufrufe, 614.000 Kommentare und 2.700 Stunden Videomaterial.
+Heute schauen wir auf die 39 Kanäle, die auch im Kiosk am Stand freigegeben sind. Zusammen haben sie 1,8 Mio. Abonnenten, wer mehrere Kanäle abonniert hat, zählt dabei mehrfach. Dazu kommen 13.900 Videos, mindestens 332 Mio. Aufrufe, 614.000 Kommentare und 2.700 Stunden Videomaterial. Mindestens deshalb, weil wir ältere Videos zuletzt im Sommer gemessen haben.
 
 Diese Daten haben wir uns angesehen, gegeneinander gehalten, Charts erstellt, verglichen, gestaunt und gelacht. Und einiges aus diesem gewaltigen Datensatz möchten wir gern mit euch teilen.
 
-*Methode:* 39 Kiosk-Kanäle. Abos: Summe der angezeigten Abozahlen am letzten Messtag (nicht bereinigt, dieselbe Person zählt mehrfach, von YouTube gerundet). Videos: alle Videos der Videolisten. Aufrufe: Summe der höchsten gemessenen Aufrufzahl je Video (ältere Videos zuletzt im Sommer gemessen, also eher zu niedrig). Kommentare: alle gesammelten Kommentare samt Antworten. Stunden: Summe der Videolängen (Shorts meist ohne Länge). n = 39 Kanäle, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026.
+*Methode:* 39 Kiosk-Kanäle. Abos: Summe der angezeigten Abozahlen am letzten Messtag (nicht bereinigt, dieselbe Person zählt mehrfach, von YouTube gerundet). Videos: alle Videos der Videolisten. Aufrufe: Summe der höchsten gemessenen Aufrufzahl je Video, eine Untergrenze: ältere Videos (kaltes Tier) wurden zuletzt im Juni oder Juli gemessen; views_share_measured_since_august = Anteil der Aufrufe von Videos, deren letzte Messung ab dem 01.08.2026 liegt. Kommentare: alle gesammelten Kommentare samt Antworten. Stunden: Summe der Videolängen (Shorts meist ohne Länge). n = 39 Kanäle, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026.
 
 ### 4. Warum?
 
 *Jan · Schaufenster · 0,75 Min.*
 
-_[auf Klick: Untertitel „– oder: Wir verbringen einfach zu viel Zeit miteinander“]_
+_[auf Klick: der Untertitel wird zu „– oder: Wir verbringen einfach zu viel Zeit miteinander“]_
 
-Doch bevor wir in die Daten eintauchen, stellt sich vielleicht der eine oder die andere die Frage: Warum das Ganze? Nun ja, selbstverständlich gibt es eine Geschichte dahinter. Das Logbuch erzählt sie in Kurzform: Am 25. Mai 2026 hat die Datenkrake zum ersten Mal nachgeschaut, bei 12 Kanälen. Dann kam Kanal um Kanal dazu, eine KI-Auswertung, Heatmaps und Werbeabschnitte, und heute sind es 39 Kanäle.
+Doch bevor wir in die Daten eintauchen, stellt sich vielleicht der eine oder die andere die Frage: Warum das Ganze? Nun ja, selbstverständlich gibt es eine Geschichte dahinter. Das Logbuch erzählt sie von unten nach oben: Am 25. Mai 2026 hat die Datenkrake zum ersten Mal nachgeschaut, bei 12 Kanälen. Dann kam Kanal um Kanal dazu, eine KI-Auswertung, die meistgesehenen Stellen und die Werbeblöcke, und heute sind es 39 Kanäle.
 
 Aber für diesen Talk muss reichen: Es ist das Zwischenergebnis fortwährender Eskalation.
 
@@ -70,29 +70,29 @@ Aber für diesen Talk muss reichen: Es ist das Zwischenergebnis fortwährender E
 
 _[Namen nicht einzeln vorlesen, kurz in den Raum winken]_
 
-_[auf Klick: Aufrufe und Kommentare]_
+_[auf Klick: Aufrufe]_
 
-_[auf Klick: Abos]_
+_[auf Klick: Kommentare]_
 
 _[Die Anteile rechnet das Deck aus der Anwesenheitsliste (Taste p), sie stimmen also auch, wenn kurzfristig jemand fehlt]_
 
-Bevor es richtig losgeht, ein Blick in den Raum. Von den 39 Kiosk-Kanälen sind heute 15 vertreten. Oben seht ihr sie als Personen, so wie Home Assistant sie anzeigen würde, mit dem Status Zuhause. Wer noch „Unterwegs?“ hat, war sich bei der Anmeldung nicht ganz sicher und darf sich gern mit einem Winken auf Zuhause schalten.
+Bevor es richtig losgeht, ein Blick in den Raum. Von den 39 Kiosk-Kanälen sind heute 15 vertreten. Oben seht ihr sie als Personen, so wie Home Assistant sie zeigt, grün heißt Zuhause. Wer noch „Unterwegs?“ hat, war sich bei der Anmeldung nicht ganz sicher und darf sich gern mit einem Winken auf Zuhause schalten.
 
-[Klick] Und das sind nicht irgendwelche Kanäle: 61 % aller Aufrufe der 39 Kanäle gehören euch, und 65 % aller Kommentare stehen unter euren Videos. Wenn wir gleich über die Szene reden, reden wir also zu einem guten Teil über euch.
+[Klick] Und das sind nicht irgendwelche Kanäle: 61 % aller Aufrufe der 39 Kanäle gehören euch.
 
-[Klick] Bei den Abos sind es 65 %. Die Abozahlen sind allerdings nicht bereinigt: Wer mehrere von euch abonniert hat, zählt mehrfach, und davon dürfte es in diesem Raum einige geben.
+[Klick] Und 65 % aller Kommentare stehen unter euren Videos. Wenn wir gleich über die Szene reden, reden wir also zu einem guten Teil über euch.
 
 Wo eine Grafik euch mit anderen Kanälen mischt, seid ihr blau. Orange ist die Antwort oder der Rekord, um den es gerade geht, und alles andere ist grau.
 
 Die Liste haben wir bis kurz vor dem Vortrag gepflegt. Falls wir jemanden übersehen haben, sagt Bescheid, das Deck rechnet sofort neu.
 
-*Methode:* Anteile im Raum rechnet der Browser aus den Werten je Kanal: Aufrufe = Summe der höchsten gemessenen Aufrufzahl je Video, Kommentare = alle gesammelten Kommentare samt Antworten, beides über die 39 Kiosk-Kanäle; FERNBEDIENT zählt nie als anwesend. n = 39 Kanäle, Stand 30. Okt. 2026. Der Anteil am Publikum (Kommentierende) braucht ein Aggregat aus den privaten Kommentaren und fehlt noch; bis dahin zeigt die Karte rechts die Abos.
+*Methode:* Anteile im Raum rechnet der Browser aus den Werten je Kanal: Aufrufe = Summe der höchsten gemessenen Aufrufzahl je Video, Kommentare = alle gesammelten Kommentare samt Antworten, beides über die 39 Kiosk-Kanäle; FERNBEDIENT zählt nie als anwesend. n = 39 Kanäle, Stand 30. Okt. 2026. Der Anteil am Publikum (Kommentierende) braucht ein Aggregat aus den privaten Kommentaren und fehlt noch; sobald er da ist, erscheint er als dritte Karte.
 
 ### 8. Festland
 
 *Jan · Schaufenster · 0,5 Min.*
 
-Und ihr hängt alle zusammen: Jede Linie heißt, mindestens eine Person hat bei beiden Kanälen kommentiert, und das gilt für 693 von 741 Kanalpaaren.
+Und ihr hängt alle zusammen: Jede Linie heißt, mindestens eine Person hat bei beiden Kanälen kommentiert. Das gilt für fast alle Paare der Szene.
 
 **[nur wenn smarterkram, T-Flow Smart Home da]** Orange markiert ist das engste Publikum hier im Raum: smarterkram und T-Flow.
 
@@ -104,13 +104,13 @@ Und ihr hängt alle zusammen: Jede Linie heißt, mindestens eine Person hat bei 
 
 **[Übergabe an Linus]**
 
-*Methode:* Kanalnetz aus analysis_network (scope channels): Kante = Zahl der Menschen, die bei beiden Kanälen kommentiert haben (alle gesammelten Kommentare samt Antworten, ohne Mindestzahl), Jaccard = gemeinsame geteilt durch alle Kommentierenden der beiden; Lage x/y aus dem gespeicherten Layout (1000 × 1000), nur die 39 Kiosk-Kanäle und ihre Kanten untereinander. Der Browser wählt das engste Paar unter den Anwesenden (höchster Jaccard). Podcast: Uploads von haus:automation und verdrahtet, die höchstens 60 Sekunden auseinanderliegen. n = 39 Kanäle, Stand 30. Okt. 2026.
+*Methode:* Kanalnetz aus analysis_network (scope channels): Kante = Zahl der Menschen, die bei beiden Kanälen kommentiert haben (alle gesammelten Kommentare samt Antworten, ohne Mindestzahl), Jaccard = gemeinsame geteilt durch alle Kommentierenden der beiden; Lage x/y aus dem gespeicherten Layout (1000 × 1000), nur die 39 Kiosk-Kanäle und ihre Kanten untereinander. Der Browser wählt das engste Paar unter den Anwesenden (höchster Jaccard). Podcast: Uploads von haus:automation und verdrahtet, die höchstens 60 Sekunden auseinanderliegen. n = 39 Kanäle, 693 von 741 Paaren verbunden, Stand 30. Okt. 2026.
 
 **Danach** übernimmt Linus mit Folie 9 Kapitel: Videos & Shorts: „Kommen wir zur ersten, nicht ganz unlogischen Kategorie: Videos und Shorts.“
 
 ## 02 Wie die Szene spricht · ab Folie 17
 
-**Stichwort davor** (Linus, Folie 16 Serverschrank): „Aber falls ihr noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu ziehen.“ [Übergabe an Jan]
+**Stichwort davor** (Linus, Folie 16 Serverschrank): „Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu ziehen.“ [Übergabe an Jan]
 
 ### 17. Kapitel 02: Wie die Szene spricht
 
@@ -126,15 +126,15 @@ Kapitel zwei: Wir haben zugehört. In euren Transkripten stecken 17 Mio. Wörte
 
 _[Raum raten lassen, 10 s]_
 
-_[auf Klick: Auflösung]_
+_[auf Klick: Auflösen]_
 
 Eine Frage an euch: Welches Wort fällt in den meisten Videos der Szene? Füllwörter wie „äh“ und „also“ zählen nicht.
 
 [Klick] Das Lieblingswort der Szene ist „einfach“. Es fällt in 77 % aller Videos, bei wirklich jedem einzelnen Kanal. Das ist das Versprechen von euch allen: Ihr nehmt etwas Kompliziertes und macht es zugänglich. Ob es dann wirklich einfach war, steht in den Kommentaren.
 
-Dahinter liegen „mir“ und „natürlich“ fast auf das Video genau gleichauf. Die Szene ist sich ihrer Sache also sicher und erzählt dabei gern von sich selbst.
+Dahinter liegt „natürlich“ mit 5.970 Videos, ganz knapp vor „mir“ mit 5.960. Die Szene ist sich ihrer Sache also sicher und erzählt dabei gern von sich selbst.
 
-*Methode:* Wie im Kiosk („Marken-Wortschatz“ der Kanalseiten, analysis_channel.brandTokens): je Kanal die 40 Wörter, die in den meisten Videos fallen (ohne Füll- und Stoppwörter); Videos mit dem Wort über die 39 Kanäle summiert, geteilt durch alle Videos mit Transkript (Shorts und Livestreams eingeschlossen). Gegenprobe direkt aus den Transkripten in direct_share. n = 8.097 Videos mit Transkript, Stand 30. Okt. 2026.
+*Methode:* Wie im Kiosk („Marken-Wortschatz“ der Kanalseiten, analysis_channel.brandTokens): je Kanal die 40 Wörter, die in den meisten Videos fallen (ohne Füll- und Stoppwörter); Videos mit dem Wort über die 39 Kanäle summiert, geteilt durch alle Videos mit Transkript (Shorts und Livestreams eingeschlossen). Gegenprobe direkt aus den Transkripten in direct_share; rows_direct zählt die Wörter der Kiosk-Listen direkt in allen Transkripten (Platz 2 und 3 von dort). n = 8.097 Videos mit Transkript, Stand 30. Okt. 2026.
 
 ### 19. Tempo
 
@@ -142,45 +142,49 @@ Dahinter liegen „mir“ und „natürlich“ fast auf das Video genau gleichau
 
 _[Raum raten lassen, 10 s]_
 
-_[auf Klick: Auflösung]_
+_[auf Klick: Rangliste zeigen]_
 
 Nächste Frage: Wie schnell wird geredet? Wer von euch redet am schnellsten, und wer am ruhigsten?
 
-[Klick] Ganz vorn liegt Techpool mit 207 Wörtern pro Minute. Am anderen Ende steht Aber Einfach mit 108, entspannter geht es kaum. Die Mitte der Szene liegt bei 164. Gezählt haben wir die Wörter in den Untertiteln, geteilt durch die Zeit vom ersten bis zum letzten gesprochenen Wort, Musik vor dem ersten Wort zählt also nicht mit.
+[Klick] Ganz oben in Grau steht Techpool mit 207 Wörtern pro Minute, der Schnellste der ganzen Szene, heute aber nicht hier. Blau seid ihr, orange sind die, um die es gleich geht. Die Mitte der Szene liegt bei 164. Gezählt haben wir die Wörter in den Untertiteln, geteilt durch die Zeit vom ersten bis zum letzten gesprochenen Wort, Musik vor dem ersten Wort zählt also nicht mit.
 
 **[nur wenn Jan Pörtner da]** Knapp dahinter liegt Jan Pörtner mit 202 Wörtern pro Minute, damit ist er der Schnellste hier im Raum.
 
-**Sonst:** Blau sind alle, die heute hier sind, und wer oben steht, redet im Raum am schnellsten.
+**Sonst:** Orange sind die, um die es in der Überschrift geht.
 
-**[nur wenn Jan Pörtner, smartrev da]** Und jetzt der Teil, der uns am meisten Spaß gemacht hat: Stellt man Jan Pörtner bei YouTube eine Stufe langsamer, kommt er auf 151 Wörter pro Minute. Das ist immer noch schneller als smartrev mit 143. Jörg, nimm es als Kompliment, bei dir kommt man wenigstens mit.
+**[nur wenn Jan Pörtner, smartrev da]** Und jetzt der Teil, der uns am meisten Spaß gemacht hat: Stellt man Jan Pörtner bei YouTube eine Stufe langsamer, kommt er auf 151 Wörter pro Minute, das ist die Linie im Diagramm. Das ist immer noch schneller als smartrev mit 143. Jörg, nimm es als Kompliment, bei dir kommt man wenigstens mit.
 
 **Sonst:** Und als Gedankenspiel: Selbst eine Stufe langsamer gestellt wäre Jan Pörtner noch schneller als 9 Kanäle der Szene.
 
-*Methode:* Wie im Kiosk („Sprech-Signatur“): je Video Wörter (Buchstabenfolgen, Bindestrich-Wörter zählen einfach) geteilt durch die gesprochene Spanne vom Beginn des ersten bis zum Ende des letzten Untertitels; Videos mit mindestens 50 Wörtern, 30 Sekunden und 40 bis 400 Wörtern pro Minute; je Kanal der Mittelwert über alle Videos mit Transkript (Shorts und Livestreams eingeschlossen). Meist automatische Untertitel. n = 7.644 Videos, Stand 30. Okt. 2026. Eine Stufe langsamer heißt die nächstkleinere Wiedergabegeschwindigkeit bei YouTube; der Wert steht an der Linie im Diagramm.
+*Methode:* Wie im Kiosk („Sprech-Signatur“): je Video Wörter (Buchstabenfolgen, Bindestrich-Wörter zählen einfach) geteilt durch die gesprochene Spanne vom Beginn des ersten bis zum Ende des letzten Untertitels; Videos mit mindestens 50 Wörtern, 30 Sekunden und 40 bis 400 Wörtern pro Minute; je Kanal der Mittelwert über alle Videos mit Transkript (Shorts und Livestreams eingeschlossen). Meist automatische Untertitel. n = 7.644 Videos, Stand 30. Okt. 2026. Der ruhigste Kanal der Szene ist Aber Einfach mit 108 Wörtern pro Minute.
 
 ### 20. Füllwörter
 
 *Jan · Schaufenster · 1 Min.*
 
-Hier darf gelacht werden. Jeder hat ein Wort, das er öfter sagt als der Rest der Szene, und die Balken zeigen, wie viel öfter.
+Hier darf gelacht werden. Jeder hat ein Wort, das er öfter sagt als der Rest der Szene, und die Balken zeigen, wie viel öfter. Verglichen haben wir dabei nur gleiche Untertitel, denn YouTube schreibt „äh“ und „ähm“ seit 2025 viel öfter aus als früher.
 
-**[nur wenn verdrahtet da]** Stefan sagt „halt“, 4,8-mal so oft wie die Szene, insgesamt rund 9.300-mal.
+**[nur wenn verdrahtet da]** Stefan sagt „halt“, 4,7-mal so oft wie die Szene, und das in alten wie in neuen Videos.
 
-**Sonst:** Oben steht, wer im Raum sein Füllwort am häufigsten sagt, gemessen am Schnitt der Szene.
+**Sonst:** Oben steht in Orange, wer im Raum sein Füllwort am deutlichsten öfter sagt als die Szene.
 
-**[nur wenn smartrev da]** Bei Jörg ist es „ja“, rund 21.300-mal.
-
-**Sonst:** [nächste Zeile auf der Folie vorlesen]
-
-**[nur wenn haus:automation, simon42 da]** Matthias und Simon teilen sich „eben“, Matthias sagt es 2,5-mal und Simon 2,4-mal so oft wie die Szene.
+**[nur wenn Jan Pörtner da]** Bei Jan Pörtner ist es „quasi“, 3,4-mal so oft.
 
 **Sonst:** [nächste Zeile auf der Folie vorlesen]
 
-Rechts stehen Wörter, die fast einem Kanal allein gehören: „letztendlich“ sagt zu 70 % Jan Pörtner, „letztlich“ zu 78 % smarterkram. Das ist im Grunde dasselbe Wort, die beiden haben es sich nur aufgeteilt.
+**[nur wenn smartrev da]** Bei Jörg ist es „ja“, insgesamt rund 21.300-mal.
 
-Liebevoll gemeint: Füllwörter sind das, was frei gesprochene Videos von vorgelesenen unterscheidet. Den Rekord der ganzen Szene hält übrigens Tech:Things mit „äh“, 12-mal so oft wie der Schnitt.
+**Sonst:** [nächste Zeile auf der Folie vorlesen]
 
-*Methode:* Zwölf Füllwörter (ja, so, mal, also, eben, halt, ähm, äh, quasi, wirklich, eigentlich, irgendwie) in allen Transkripten der 39 Kanäle (meist automatische Untertitel): Rate je 1.000 Wörter des Kanals geteilt durch die Rate aller 39 Kanäle; je Kanal das Wort mit dem höchsten Verhältnis bei mindestens 50 Nennungen. Dazu „letztendlich“ und „letztlich“: Anteil des Kanals, der sie am häufigsten sagt. n = 17 Mio. Wörter, Stand 30. Okt. 2026.
+**[nur wenn haus:automation, simon42 da]** Matthias und Simon teilen sich „eben“, beide sagen es etwa 2,1-mal so oft wie die Szene.
+
+**Sonst:** [nächste Zeile auf der Folie vorlesen]
+
+Und noch etwas, das nicht auf der Folie steht: „letztendlich“ sagt zu 70 % Jan Pörtner, „letztlich“ zu 78 % smarterkram. Das ist im Grunde dasselbe Wort, die beiden haben es sich nur aufgeteilt.
+
+Liebevoll gemeint: Füllwörter sind das, was frei gesprochene Videos von vorgelesenen unterscheidet.
+
+*Methode:* Zwölf Füllwörter (ja, so, mal, also, eben, halt, ähm, äh, quasi, wirklich, eigentlich, irgendwie) in allen Transkripten der 39 Kanäle (meist automatische Untertitel): Rate je 1.000 Wörter des Kanals geteilt durch die Rate aller 39 Kanäle; je Kanal das Wort mit dem höchsten Verhältnis bei mindestens 50 Nennungen. Weil YouTubes Untertitel für Uploads ab 2025 „äh“ und „ähm“ viel öfter ausschreiben, gibt es dieselbe Rechnung getrennt für Uploads bis 2024 und ab 2025 (by_regime); robust = das Wort im Zeitraum, in dem der Kanal mehr Wörter hat, holds_both = es ist auch im anderen Zeitraum vorn. Dazu „letztendlich“ und „letztlich“: Anteil des Kanals, der sie am häufigsten sagt. n = 17 Mio. Wörter, Stand 30. Okt. 2026. Rekord der Szene unter gleichen Untertiteln: Tech:Things mit „äh“, 6,6-mal so oft wie der Schnitt.
 
 ### 21. Längste Wörter
 
@@ -220,9 +224,9 @@ _[Raum kurz raten lassen, 5 s]_
 
 _[auf Klick: Auflösung]_
 
-Manche Wörter gehören einer einzigen Person. Ratet mal: Wer sagt „offenbar“? Und wer „Däumchen“?
+Manche Wörter gehören einer einzigen Person. Ratet mal: Wer sagt „offenbar“? Wer sagt „Däumchen“? Und wer sagt nie „YAML“?
 
-**[nur wenn Spiel und Zeug da]** [Klick] Es ist Andreas. Von 530-mal „offenbar“ in allen Transkripten sagst du 508.
+**[nur wenn Spiel und Zeug da]** [Klick] „Offenbar“ ist Andreas. Von 530-mal „offenbar“ in allen Transkripten sagst du 508.
 
 **Sonst:** [Klick] „Offenbar“ sagt fast nur Spiel und Zeug: 508 von 530.
 
@@ -230,13 +234,13 @@ Manche Wörter gehören einer einzigen Person. Ratet mal: Wer sagt „offenbar�
 
 **Sonst:** „Däumchen“ sagt fast nur smartrev, 287 von 293, alle anderen sagen einfach Daumen.
 
-**[nur wenn smarterkram da]** Und „YAML“ sagt hier im Raum am häufigsten Olli, 106-mal in 27 Videos.
+**[nur wenn Spiel und Zeug da]** Und „YAML“ hat Andreas in 1 Mio. gesprochenen Wörtern kein einziges Mal gesagt.
 
-**Sonst:** Und rechts steht, wer hier im Raum am häufigsten „YAML“ sagt.
+**Sonst:** Und „YAML“ hat Spiel und Zeug in 1 Mio. gesprochenen Wörtern kein einziges Mal gesagt.
 
-**[nur wenn Spiel und Zeug da]** Andreas dagegen hat in 1 Mio. gesprochenen Wörtern kein einziges Mal „YAML“ gesagt.
+**[nur wenn smarterkram da]** Am häufigsten sagt es hier im Raum Olli, 106-mal in 27 Videos.
 
-**Sonst:** Spiel und Zeug hat in 1 Mio. gesprochenen Wörtern kein einziges Mal „YAML“ gesagt.
+**Sonst:** Wer es hier im Raum am häufigsten sagt, steht unter der Karte.
 
 YouTube schreibt es übrigens meistens „Jammel“, 807-mal von 1.246.
 
@@ -246,13 +250,13 @@ YouTube schreibt es übrigens meistens „Jammel“, 807-mal von 1.246.
 
 *Jan · Zusammenhang · 0,75 Min.*
 
-Ein Wort hat in den letzten Jahren eine steile Karriere gemacht. 2021 fiel „KI“ in euren Videos ungefähr alle 109.000 Wörter, dieses Jahr alle 2.700. Bei allen 22 Kanälen, die genug Text für einen Vergleich haben, fällt es heute öfter als 2024.
+Ein Wort hat in den letzten Jahren eine steile Karriere gemacht. 2021 fiel „KI“ in euren Videos ungefähr alle 122.000 Wörter, dieses Jahr alle 2.700. Bei allen 22 Kanälen, die genug Text für einen Vergleich haben, fällt es heute öfter als 2024.
 
-**[nur wenn simon42 da]** Simon hat das früh kommen sehen. 26 Tage nach dem Start von ChatGPT hast du gefragt, ob dein Kanal bald überflüssig wird. Nach unseren Zahlen können wir dich beruhigen: Seit Juni gingen 33 % aller neuen Abos der Szene an dich.
+**[nur wenn simon42 da]** Simon hat das früh kommen sehen. 26 Tage nach dem Start von ChatGPT hast du in einem Video gefragt, ob dein Kanal bald überflüssig wird. Nach unseren Zahlen können wir dich beruhigen: Seit Juni gingen 33 % aller neuen Abos der Szene an dich.
 
-**Sonst:** Rechts steht die Frage, die sich simon42 26 Tage nach dem Start von ChatGPT gestellt hat: Ist mein Kanal bald überflüssig? Die Antwort kennt ihr, den Kanal gibt es noch.
+**Sonst:** simon42 hat sich 26 Tage nach dem Start von ChatGPT in einem Video gefragt, ob sein Kanal bald überflüssig wird. Die Antwort kennt ihr, den Kanal gibt es noch.
 
-*Methode:* Gesprochenes „KI“ (als eigenes Wort) oder „künstliche Intelligenz“ in den Transkripten der 39 Kanäle (meist automatische Untertitel), je Veröffentlichungsjahr: Wörter je Nennung und Nennungen je 100.000 Wörter. Kanalvergleich 2024 gegen das laufende Jahr für Kanäle mit mindestens 20.000 Wörtern in beiden Jahren. ChatGPT erschien am 30.11.2022. n = 17 Mio. Wörter, Stand 30. Okt. 2026.
+*Methode:* Gesprochenes „KI“ (frei stehend oder als Wortteil mit Bindestrich wie „KI-Assistent“) oder „künstliche Intelligenz“ in den Transkripten der 39 Kanäle (meist automatische Untertitel), je Veröffentlichungsjahr: Wörter je Nennung und Nennungen je 100.000 Wörter. Nicht gezählt: „ki.ka“ und andere „ki.“ mit Buchstaben dahinter (KiKa, Kurz-Links) und die Stellen, an denen die Untertitel das englische „key“ als „ki“ schreiben (nach create, cloud, api, secret, public, private, access, network, security, transport, product, pairing, master, admin, Lizenz, Unterstrich und vor keypad, moon, value, id). Kanalvergleich 2024 gegen das laufende Jahr für Kanäle mit mindestens 20.000 Wörtern in beiden Jahren. ChatGPT erschien am 30.11.2022. n = 17 Mio. Wörter, Stand 30. Okt. 2026. simon42s Video vom 26. Dezember 2022: „ChatGPT für Home Assistant nutzen - Ist mein Kanal bald überflüssig? 🙊“.
 
 ### 24. Wörter-Karte
 
@@ -264,35 +268,35 @@ _[auf Klick: Ausschnitt Saugroboter-Insel]_
 
 Und jetzt etwas fürs Auge. Das ist die ganze Szene als Karte. Jeder Punkt ist ein Wort, und je größer er ist, desto öfter fällt es. Wörter, die oft im selben Video vorkommen, ziehen sich an, und die Farben sind Gruppen, die der Algorithmus selbst gefunden hat.
 
-Man kann sich darauf stundenlang verlaufen, wir zoomen mal hinein.
+Man kann sich darauf stundenlang verlaufen. Unten im orangen Rahmen liegt der Ausschnitt, in den wir jetzt hineinzoomen.
 
-[Klick] Ganz unten am Rand liegt eine Insel mit eigenem Wortschatz: die Saugroboter. Da stehen Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station. Wer einmal einen Saugroboter getestet hat, landet offenbar automatisch in dieser Gegend.
+[Klick] Da liegt eine Insel mit eigenem Wortschatz: die Saugroboter. Da stehen Roborock, Dreame und Ecovacs, dazu wischen, saugen und Station. Wer einmal einen Saugroboter getestet hat, landet offenbar automatisch in dieser Gegend.
 
-*Methode:* Die Karte ist ein fertiges Bild aus dem Wortnetz der Datenkrake (Titel, Untertitel, Kommentare): Lage = gemeinsames Vorkommen, Größe = Häufigkeit, Farbe = Gruppe. Das Netz stammt aus einem älteren Stand mit mehr Kanälen als den 39 im Kiosk, deshalb nennen wir zur Karte keine Zahlen.
+*Methode:* Fertiges Bild aus dem Wortnetz der Datenkrake vom 12. September 2026: Wörter aus Titeln, Untertiteln und Kommentaren aller damals beobachteten Kanäle, auch der im Kiosk ausgeblendeten. Lage = gemeinsames Vorkommen, Größe = Häufigkeit, Farbe = Gruppe. Deshalb nennen wir zur Karte keine Zahlen.
 
 ### 25. Ciao
 
 *Jan · Zusammenhang · 0,75 Min.*
 
-Und wie geht die Szene wieder? Mit Ciao, in 49 % aller Videos. Das Dankeschön kommt in 39 %, die berühmte Glocke nur in 8,9 %.
+Und wie geht die Szene wieder? Mit Ciao oder Tschüss, in 49 % aller Videos, nur mit „Ciao“ in 40 %. Das Dankeschön kommt in 39 %, die berühmte Glocke nur in 9 %.
 
-**[nur wenn Jan Pörtner da]** Jan Pörtner ist da der Musterschüler: Er sagt in 87 % seiner Videos Ciao und erinnert in 92 % an die Glocke.
+**[nur wenn Jan Pörtner da]** Jan Pörtner ist da der Musterschüler: Er sagt in 86 % seiner Videos Ciao und erinnert in 92 % an die Glocke.
 
 **Sonst:** Rechts steht, wer sich hier im Raum am zuverlässigsten mit Ciao verabschiedet.
 
-Nur: Gehört wird das Ciao kaum. YouTube zeigt unter dem Player, welche Stellen am häufigsten gesehen werden. Über 1.288 Videos gemittelt ist die Kurve eindeutig: Die ersten Sekunden werden übersprungen, die Mitte hält, und am Ende sind nur noch 9,7 % der Spitze da. Das Ciao ist also vor allem für euch selbst.
+Nur: Gehört wird das Ciao kaum. YouTube zeigt unter dem Player, welche Stellen am häufigsten gesehen werden. Gemessen an der meistgesehenen Stelle jedes Videos, gemittelt über 1.288 Videos, stehen ganz am Ende nur noch 5,6 % der Spitze. Das Ciao ist also vor allem für euch selbst.
 
 **[Übergabe an Linus]**
 
-*Methode:* Abschied: die letzten rund 30 Wörter der Transkript-Auswertung (analysis_video.closer), Stichwortsuche ohne Groß- und Kleinschreibung; lange Videos der 39 Kanäle, Premieren mitgezählt, Livestreams über einer Stunde nicht; je Kanal ab 20 Videos. Aufmerksamkeit: YouTubes „Meistgesehen“-Kurve (video_heatmap, 100 Abschnitte je Video, 0 bis 1 relativ zum Maximum des Videos) für alle langen Videos mit dieser Kurve gemittelt (Premieren mit, Livestreams über einer Stunde ohne); „das Ciao hören“ = Mittel des letzten Abschnitts geteilt durch den höchsten Abschnitts-Mittelwert; Höhepunkt je Video = höchster Abschnitt ab dem dritten. n = 5.360 lange Videos, Kurve aus 1.288 Videos, Stand 30. Okt. 2026.
+*Methode:* Abschied: die letzten rund 30 Wörter der Transkript-Auswertung (analysis_video.closer), Stichwortsuche ohne Groß- und Kleinschreibung; „Ciao“ allein (Zeile ciao_allein) und „Ciao oder Tschüss“ (Zeile ciao) getrennt gezählt; lange Videos der 39 Kanäle, Premieren mitgezählt, Livestreams über einer Stunde nicht; je Kanal ab 20 Videos. Kurve: YouTubes „Meistgesehen“-Werte (video_heatmap, 100 Abschnitte je Video), für jedes Video durch seinen höchsten Wert ab dem dritten Abschnitt geteilt und dann über alle langen Videos mit Kurve gemittelt; 100 % = der meistgesehene Moment eines Videos (die ersten zwei Abschnitte, der Videostart, können darüber liegen). Das ist kein Anteil der Zuschauer, sondern wie oft eine Stelle im Vergleich zur meistgesehenen Stelle desselben Videos angesehen wird. „Das Ciao hören“ = mittlerer Wert des letzten Abschnitts (end_vs_peak); end_vs_curve_peak bezieht stattdessen die gemittelte Kurve auf ihren höchsten Wert ab dem dritten Abschnitt. Ältere Werte: series und end_vs_max sind auf den Mittelwert des ersten Abschnitts bezogen. n = 5.360 lange Videos, Kurve aus 1.288 Videos, Stand 30. Okt. 2026.
 
-**Danach** übernimmt Linus mit Folie 26 03 Kommentare: „Kapitel drei: die Kommentarspalten, also der Ort, an dem eure Videos weitergehen.“
+**Danach** übernimmt Linus mit Folie 26 Kapitel: Kommentare: „Kapitel drei: die Kommentarspalten, also der Ort, an dem eure Videos weitergehen.“
 
-## 04 Rhythmus · ab Folie 31
+## 04 Rhythmus · ab Folie 30
 
 **Stichwort davor** (Linus, Folie – Top-Kommentar): „Jan erzählt euch jetzt, wann die Szene das alles eigentlich hochlädt.“ [Übergabe an Jan]
 
-### 31. Kapitel: Rhythmus
+### 30. Kapitel: Rhythmus
 
 *Jan · Kapitel · 0,25 Min.*
 
@@ -300,67 +304,67 @@ Kapitel vier: Rhythmus. Jedes der 13.900 Videos hat einen Zeitstempel auf die Se
 
 *Methode:* Veröffentlichungszeitpunkt (published_at) aller Videos der 39 Kanäle in Berliner Zeit, n = 13.896, Stand 30. Okt. 2026.
 
-### 32. Sonntag
+### 31. Sonntag
 
 *Jan · Zusammenhang · 0,5 Min.*
 
 Wann lädt die Szene hoch? Am liebsten sonntags. 2.244 lange Videos sind an einem Sonntag erschienen, an einem Montag nur 642.
 
-**[nur wenn Jan Pörtner da]** Und einige von euch sind Uhrwerke: Jan Pörtner hat seit letztem Jahr 92 % seiner langen Videos an einem Sonntag veröffentlicht.
+**[nur wenn Jan Pörtner da]** Und einige von euch sind Uhrwerke: Jan Pörtner hat seit dem 1. Januar 2025 92 % seiner langen Videos an einem Sonntag veröffentlicht.
 
-**Sonst:** Und einige von euch sind Uhrwerke, rechts steht, wer seinen festen Tag hat.
+**Sonst:** Und einige von euch sind Uhrwerke, rechts steht, wer am verlässlichsten sonntags hochlädt.
 
 Der vollste Termin seit letztem Jahr ist übrigens Samstag um 9 Uhr, da drängeln sich 16 Kanäle.
 
 *Methode:* Lange Videos (ohne Shorts) der 39 Kanäle nach Wochentag der Veröffentlichung in Berliner Zeit, alle Jahre. Je Kanal der häufigste Wochentag seit 01.01.2025 (ab 15 langen Videos, bei Gleichstand der frühere Wochentag). Vollster Termin = Wochentag und volle Stunde seit 01.01.2025 mit den meisten langen Videos. n = 9.659 lange Videos, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 33. Uhrzeit
+### 32. Uhrzeit
 
 *Jan · Schaufenster · 0,75 Min.*
 
 Und um welche Uhrzeit? Jeder Punkt ist die mittlere Upload-Uhrzeit eines Kanals in diesem Jahr.
 
-**[nur wenn smarterkram da]** Olli ist im Schnitt um 08:00 Uhr online, also vor dem ersten Kaffee.
+**[nur wenn smarterkram da]** Olli lädt im Schnitt um 08:00 Uhr hoch, also noch vor dem ersten Kaffee.
 
 **Sonst:** Oben steht, wer hier im Raum am frühesten hochlädt.
 
-**[nur wenn Richard Polzer da]** Am anderen Ende sitzt Richard, die Nachteule, im Schnitt um 21:26 Uhr.
+**[nur wenn T-Flow Smart Home da]** T-Flow ist dagegen die Nachteule, im Schnitt um 20:40 Uhr.
 
 **Sonst:** Ganz unten sitzen die Nachteulen.
 
-**[nur wenn simon42, Tristans Smartes Heim da]** Simon und Tristan veröffentlichen meistens exakt zur vollen Stunde, 69 % und 66 % ihrer Uploads, da plant offenbar jemand.
+**[nur wenn simon42, Tristans Smartes Heim da]** Was nicht auf der Folie steht: Simon und Tristan veröffentlichen meistens zur vollen Stunde, in Minute null, 69 % und 66 % ihrer Uploads. Gezählt haben wir die Minute, auf die Sekunde genau sind es nur 36 % und 32 %.
 
-**Sonst:** Rechts steht, wer exakt zur vollen Stunde veröffentlicht, ein ziemlich sicheres Zeichen für einen geplanten Upload.
+**Sonst:** Manche von euch veröffentlichen fast immer zur vollen Stunde, ein ziemlich sicheres Zeichen für einen geplanten Upload.
 
 **[nur wenn haus:automation da]** Bei Matthias passiert das fast nie, 2,7 %. Wir vermuten, da drückt noch jemand selbst auf den Knopf.
 
-**Sonst:** Und ganz unten steht, wer fast nie zur vollen Stunde veröffentlicht, vermutlich noch mit der Hand auf dem Knopf.
+**Sonst:** Bei manchen passiert das fast nie, da drückt vermutlich noch jemand selbst auf den Knopf.
 
-*Methode:* Alle Uploads (lange Videos und Shorts) des laufenden Jahres in Berliner Zeit, je Kanal ab 10 Uploads: zirkulärer Mittelwert der Uhrzeit (23:50 und 00:10 mitteln zu Mitternacht), Anteil zur vollen Stunde (Minute null, ein Hinweis auf geplante Veröffentlichung) und Anteil am Wochenende. Upload-Tag: wie im Kiosk der Rang jedes langen Videos nach Aufrufen innerhalb von Kanal und Jahr (Perzentil, ohne Livestreams), gemittelt je Wochentag; Spanne zwischen bestem und schlechtestem Wochentag. Die Aufrufzahlen älterer Videos sind zuletzt im Sommer gemessen, der Rang bleibt innerhalb eines Jahres trotzdem vergleichbar. n = 2.927 Uploads, 2026-01-01 – 2026-10-30, Stand 30. Okt. 2026.
+*Methode:* Alle Uploads (lange Videos und Shorts) des laufenden Jahres in Berliner Zeit, je Kanal ab 10 Uploads im Jahr (Kanäle darunter fehlen): zirkulärer Mittelwert der Uhrzeit (23:50 und 00:10 mitteln zu Mitternacht), Anteil zur vollen Stunde (on_hour_share: Minute null, beliebige Sekunde, ein Hinweis auf geplante Veröffentlichung; on_hour_exact_share: genau :00:00) und Anteil am Wochenende. Upload-Tag: wie im Kiosk der Rang jedes langen Videos nach Aufrufen innerhalb von Kanal und Jahr (Perzentil, ohne Livestreams), gemittelt je Wochentag; Spanne zwischen bestem und schlechtestem Wochentag. Die Aufrufzahlen älterer Videos sind zuletzt im Sommer gemessen, der Rang bleibt innerhalb eines Jahres trotzdem vergleichbar. n = 2.927 Uploads, 2026-01-01 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 34. Update-Rennen
+### 33. Update-Rennen
 
 *Jan · Zusammenhang · 1 Min.*
 
 _[Raum raten lassen, 10 s]_
 
-_[auf Klick: Auflösung]_
+_[auf Klick: Erste markieren, Auflösung]_
 
-Jeden Monat kommt ein neues Home-Assistant-Update, und jeden Monat gibt es ein kleines Rennen: Wer hat sein Video dazu als Erster draußen? Die Folie zeigt für jeden Monat einen Strich je Kanal, und gleich leuchtet auf, wer jeweils vorn war. Wer von euch gewinnt das meistens?
+Jeden Monat kommt ein neues Home-Assistant-Update, und jeden Monat gibt es ein kleines Rennen: Wer hat sein Video dazu als Erster draußen? Die Folie zeigt für jeden Monat einen Strich je Kanal, und gleich wird markiert, wer jeweils vorn war. Wer von euch gewinnt das meistens?
 
-**[nur wenn Smartzeug da]** [Klick] Es ist Ugur. Smartzeug ist beim Update meistens zuerst online, [Zahl aus der Überschrift vorlesen].
+**[nur wenn Smartzeug da]** [Klick] Es ist Ugur. Smartzeug ist beim Update meistens zuerst online, [Zahl aus der Überschrift vorlesen], und zwar meist schon in der Beta-Woche, bevor das Update offiziell draußen ist. Beta-Videos zählen hier mit.
 
-**Sonst:** [Klick] [Überschrift vorlesen: wer hier im Raum beim Update meistens zuerst online ist]
+**Sonst:** [Klick] [Überschrift vorlesen: wer hier im Raum beim Update meistens zuerst online ist] Beta-Videos zählen hier mit.
 
-**[nur wenn smartrev, Smartzeug da]** Jörg ist der ewige Herausforderer, und rechts stehen die knappsten Rennen, da ging es um Minuten.
+**[nur wenn smartrev, Smartzeug da]** Jörg ist der ewige Herausforderer, und rechts steht das knappste Rennen, da ging es um Minuten.
 
-**Sonst:** Rechts stehen die knappsten Rennen, da ging es um Minuten.
+**Sonst:** Rechts steht das knappste Rennen, da ging es um Minuten.
 
 Selbst gegen alle 39 Kanäle gewinnt Smartzeug übrigens noch 31-mal. Gezählt haben wir nur Videos mit der Versionsnummer im Titel, wer sein Update-Video anders nennt, läuft außer Konkurrenz.
 
-*Methode:* Release-Video = Titel mit einer Home-Assistant-Versionsnummer 20JJ.M (2018 bis 2026) und „Home Assistant“, „HA“ oder „#homeassistant“, Shorts eingeschlossen, 39 Kanäle. Je Version und Kanal das erste solche Video mit Zeitpunkt (UTC); der Browser kürt den Ersten unter den Anwesenden. Gezählt werden nur Versionen, bei denen mindestens zwei der verglichenen Kanäle ein Video haben. Videos mehr als zehn Tage vor dem Ersten des Release-Monats zählen nicht (sie meinen eine ältere Version). Ein Release-Video ohne Versionsnummer im Titel ist unsichtbar. n = 281 Release-Videos zu 55 Versionen, 2021-12-10 – 2026-10-29, Stand 30. Okt. 2026.
+*Methode:* Release-Video = Titel mit einer Home-Assistant-Versionsnummer 20JJ.M (2018 bis 2026) und „Home Assistant“, „HA“ oder „#homeassistant“, Shorts eingeschlossen, 39 Kanäle. Je Version und Kanal das erste solche Video mit Zeitpunkt (UTC); der Browser kürt den Ersten unter den Anwesenden. Gezählt werden nur Versionen, bei denen mindestens zwei der verglichenen Kanäle ein Video haben. Videos mehr als zehn Tage vor dem Ersten des Release-Monats zählen nicht (sie meinen eine ältere Version). Ein Release-Video ohne Versionsnummer im Titel ist unsichtbar. n = 281 Release-Videos zu 55 Versionen, 2021-12-10 – 2026-10-29, Stand 30. Okt. 2026. Zählt man erst ab dem offiziellen Release-Tag, gewinnt smartrev öfter als Smartzeug.
 
-### 35. Wochenserie
+### 34. Wochenserie
 
 *Jan · Schaufenster · 0,5 Min.*
 
@@ -376,17 +380,17 @@ _[nur wenn Spiel und Zeug da: zu Andreas schauen]_
 
 *Methode:* Wochen am Stück mit mindestens einem Upload (Shorts zählen mit, Wochen ab Montag in Berliner Zeit, nur heute öffentliche Videos), je Kanal die längste Serie (bei zwei gleich langen die jüngere) und die laufende (bis zur Woche des Snapshots); dazu nur lange Videos. Spiel und Zeug: Samstage ab 04.01.2025 bis zum letzten Samstag vor dem Snapshot mit einem langen Video, davon zwischen 9:00 und 9:04 Uhr. n = 39 Kanäle, Stand 30. Okt. 2026.
 
-### 36. Gleichzeitig
+### 35. Gleichzeitig
 
 *Jan · Schaufenster · 0,5 Min.*
 
-Manchmal ist die Szene erstaunlich synchron. An diesem Tag ging um 17:00:05 Uhr das erste Video online, und innerhalb von 44 Sekunden waren 10 Kanäle dabei. Das war der gemeinsame Community-Showcase, bei dem sich die deutschsprachigen Home-Assistant-Kanäle gegenseitig vorgestellt haben.
+Manchmal ist die Szene erstaunlich synchron. An diesem Tag gingen innerhalb von 44 Sekunden 10 Kanäle online. Das war der gemeinsame Community-Showcase, bei dem sich die deutschsprachigen Home-Assistant-Kanäle gegenseitig vorgestellt haben, deshalb heißt die Hälfte der Videos auch gleich.
 
 Einige von euch waren dabei und haben die Uhrzeit fast auf die Sekunde gehalten. So pünktlich waren wir mit unserem eigenen Kanal übrigens nie.
 
 *Methode:* Lange Videos der 39 Kanäle, die am 09.09.2024 zwischen 17:00:00 und 17:01:59 Uhr Berliner Zeit erschienen sind, auf die Sekunde (published_at). n = 10 Kanäle, 2024-09-09 – 2024-09-09, Stand 30. Okt. 2026.
 
-### 37. Weihnachten
+### 36. Weihnachten
 
 *Jan · Schaufenster · 0,5 Min.*
 
@@ -400,15 +404,15 @@ Für diese Saison zählt die Datenkrake bisher 0 Weihnachtstitel, ihr habt also 
 
 **[Übergabe an Linus]**
 
-*Methode:* Weihnachtstitel = „Weihnacht“, „Christmas“, „Advent“ oder „Nikolaus“ in irgendeiner Titelversion, die wir gesehen haben (video_titles und heutiger Titel), 39 Kanäle, Berliner Datum; Saison = 1. August bis Ende Februar. Median = mittlerer Tag der Weihnachtstitel ab August je Saison. Black Friday = „Black Friday“, „Black Week“ oder „Cyber Monday“ im Titel, je Jahr. n = 140 Videos, 2019-08-01 – 2026-10-30, Stand 30. Okt. 2026. Für Nachfragen: „Black Friday“ stand 2023 in 0 Titeln, 2024 in 21 und 2025 in 12.
+*Methode:* Weihnachtstitel = „Weihnacht“, „Christmas“, „Advent“ oder „Nikolaus“ in irgendeiner Titelversion, die wir gesehen haben (video_titles und heutiger Titel), 39 Kanäle, Berliner Datum; Saison = 1. August bis Ende Februar. Median = mittlerer Tag der Weihnachtstitel ab August je Saison. Black Friday = „Black Friday“, „Black Week“ oder „Cyber Monday“ im Titel, je Jahr. Die Überschrift nimmt den mittleren der Saison-Mediane. n = 140 Videos, 2019-08-01 – 2026-10-30, Stand 30. Okt. 2026. Für Nachfragen: „Black Friday“ stand 2023 in 0 Titeln, 2024 in 21 und 2025 in 12.
 
-**Danach** übernimmt Linus mit Folie 38 Kapitel Thumbnails & Titel: „Letztes Kapitel: das Schaufenster, also Thumbnails und Titel.“
+**Danach** übernimmt Linus mit Folie 37 Kapitel Thumbnails & Titel: „Letztes Kapitel: das Schaufenster, also Thumbnails und Titel.“
 
-## Selbstexperiment FERNBEDIENT · ab Folie 44
+## Selbstexperiment FERNBEDIENT · ab Folie 43
 
-**Stichwort davor** (Linus, Folie 43 Titelwörter mit Besitzer): „Jetzt kommen unsere eigenen.“ [Übergabe an beide]
+**Stichwort davor** (Linus, Folie 42 Titelwörter mit Besitzer): „Jetzt kommen unsere eigenen.“ [Übergabe an beide]
 
-### 44. Selbstexperiment
+### 43. Selbstexperiment
 
 *Linus & Jan · Schaufenster · 1,5 Min.*
 
@@ -418,9 +422,9 @@ _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist
 
 [Linus] Und jetzt das Selbstexperiment aus dem Titel. Aus der Datenkrake heraus haben wir einen eigenen Kanal gegründet: FERNBEDIENT, Smart Home auf eigener Hardware, ohne fremde Cloud.
 
-[Jan] Das Ergebnis: 2 Videos und 10 Shorts, hochgeladen an genau 2 Freitagen, dem 24. Juli 2026 und dem 7. August 2026. Zusammen haben sie 8.892 Aufrufe bekommen, 89 % davon über die Shorts.
+[Jan] Das Ergebnis: 2 Videos und 10 Shorts, hochgeladen an genau 2 Freitagen, dem 24. Juli 2026 und dem 7. August 2026. Online sind davon noch 2 Videos und 7 Shorts. Zusammen hatten sie mindestens 8.900 Aufrufe, 89 % davon über die Shorts.
 
-[Linus] Allein für das erste Video haben wir 4 Titel und 4 Thumbnails getestet, ganz wie die Großen. Das Video steht jetzt bei 725 Aufrufen, über den Gewinnertitel hat also eine sehr kleine Jury entschieden.
+[Linus] Allein für das erste Video haben wir 4 Titel und 4 Thumbnails getestet, ganz wie die Großen. Das Video stand zuletzt bei 725 Aufrufen, über den Gewinnertitel hat also eine sehr kleine Jury entschieden.
 
 [Jan] Und dann war Funkstille. Die Zahl rechts zählt jeden Tag weiter, seit unserem letzten Upload am 7. August 2026.
 
@@ -428,9 +432,9 @@ _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist
 
 [Jan] [Nur wenn rechts Willkommens-Kommentare stehen:] Gefreut haben uns eure Kommentare unter unseren Videos, ein paar von euch haben uns in der Szene begrüßt. [Zitate vorlesen] Danke dafür.
 
-*Methode:* Unser eigener Kanal FERNBEDIENT: Videoliste, Aufrufe = höchste gemessene Zahl je Video, summiert; A/B-Tests des ersten langen Videos = gesehene Titel (video_titles) und Thumbnails (thumbnails); Abos wie bei allen Kanälen (Tagesmaximum). Die Tage seit dem letzten Upload rechnet die Folie aus dem Datum. Willkommens-Kommentare von Creator-Accounts der 39 Kanäle kommen aus der privaten Kommentartabelle (Prod-Aggregat). n = 12 Videos, Stand 30. Okt. 2026.
+*Methode:* Unser eigener Kanal FERNBEDIENT: Videoliste, Aufrufe = höchste gemessene Zahl je Video mit dem Tag dieser Messung (views_measured; die langen Videos werden seltener abgefragt, die Summe ist eine Untergrenze), summiert; A/B-Tests des ersten langen Videos = gesehene Titel (video_titles) und Thumbnails (thumbnails); Abos wie bei allen Kanälen (Tagesmaximum). „Weg“ (gone) = ein Video, das die Datenkrake seit mehr als 30 Tagen vor dem Snapshot nirgends mehr gesehen hat (keine Messung, kein Titel, kein Thumbnail), vermutlich gelöscht oder privat. Die Tage seit dem letzten Upload rechnet die Folie aus dem Datum. Willkommens-Kommentare von Creator-Accounts der 39 Kanäle kommen aus der privaten Kommentartabelle (Prod-Aggregat). n = 12 Videos, Aufrufe gemessen 24. September 2026 bis 30. Oktober 2026, Stand 30. Okt. 2026.
 
-### 45. Wachstums-Champion
+### 44. Wachstums-Champion
 
 *Linus & Jan · Zusammenhang · 1,5 Min.*
 
@@ -438,7 +442,7 @@ _[auf Klick: „Relativ.“ und der Vergleich rechts]_
 
 _[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempel]_
 
-[Jan] Und das Wachstum? Laut Kiosk sind wir der am schnellsten wachsende Kanal der Szene, plus 135 % pro Monat. Das klingt gut, bis man sieht, dass wir bei 3 Abos angefangen haben.
+[Jan] Und das Wachstum? Laut Kiosk-Rangliste sind wir der am schnellsten wachsende Kanal der Szene, hochgerechnet plus 135 % im Monat. Das klingt gut, bis man sieht, dass wir bei 3 Abos angefangen haben.
 
 [Linus] Vor dem ersten Video hatten wir 24 Abos, kurz danach 86. Das nächste Video hat dann kaum noch etwas bewegt, heute stehen wir bei 103. Das letzte neue Abo kam am 18. Oktober 2026, danke an die Person, wer immer das war.
 
@@ -446,7 +450,7 @@ _[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempe
 
 **Sonst:** [Jan] [Klick] Wobei das natürlich nur relativ gilt. Rechts steht, wie lange die Schnellsten hier im Raum für unsere 100 Abos brauchen, und das sind Stunden, keine Monate.
 
-[Linus] Und der Kiosk hält uns sogar für den fleißigsten Kanal der Szene, mit 5,5 Uploads pro Woche. Gezählt hat er eben nur die 2 Freitage, an denen wir hochgeladen haben.
+[Linus] Und die Kiosk-Rangliste hält uns sogar für den fleißigsten Kanal der Szene, mit 5,5 Uploads pro Woche. Gezählt hat sie eben nur die 2 Freitage, an denen wir hochgeladen haben.
 
 [Jan] Rechts läuft unsere Abozahl übrigens live mit. Sie bewegt sich selten, aber wer uns jetzt abonniert, kann seine Tat ein paar Minuten später hier auf der Folie sehen.
 
@@ -454,7 +458,7 @@ _[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempe
 
 *Methode:* Abo-Verlauf FERNBEDIENT (höchster angezeigter Wert je Tag, unter 1.000 genau). „Wer wächst am schnellsten?“ wie im Kiosk: letzter Wert je Berliner Tag über die ganze Erfassung, Wachstum je 30 Tage = (letzter / erster Wert) hoch (30 / Tage) minus 1, Kanäle mit mindestens vier Messtagen und sieben Tagen Abstand. Vergleich: Abo-Zuwachs aller Kanäle im selben Zeitraum wie unserer (erster bis letzter Messtag von FERNBEDIENT), umgerechnet auf die Zeit, die sie für unseren Zuwachs brauchen. Uploads pro Woche wie im Kiosk: (Uploads − 1) / Wochen zwischen erstem und letztem Upload. n = 118 Messtage, 2026-06-28 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 46. Hof
+### 45. Hof
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -464,7 +468,7 @@ _[auf Klick: neuer Logbuch-Eintrag „Dieser Vortrag“, Lacher abwarten]_
 
 _[Ist niemand aus der Liste da, wird die Live-Folie übersprungen: dann direkt zum Danke, beide]_
 
-Wir sind heute auf einem Hof, und das Gastspiel ist in der Szene längst ein Begriff: Es kam schon in 26 Videos von 5 Kanälen vor. Im Podcast von smarterkram und T-Flow hieß es sogar, das sei neben der IFA so das größte Smart-Home-Event Deutschlands.
+Das Gastspiel ist in der Szene längst ein Begriff: Es kam schon in 26 Videos von 5 Kanälen vor. Im Podcast von smarterkram und T-Flow hieß es sogar, das sei neben der IFA so das größte Smart-Home-Event Deutschlands.
 
 **[nur wenn Spiel und Zeug da]** 17 davon sind von dir, Andreas.
 
@@ -482,19 +486,19 @@ Und weil wir auf einem Hof sind: Hühner kommen in 29 Videos vor. Das Wort Trakt
 
 *Methode:* „Gastspiel“ in einer Titelversion, einer Beschreibung oder im Transkript (automatische Untertitel) der 39 Kanäle, ein Video zählt einmal; ein Treffer von 2021 ohne Bezug zum Event („halte das Gastspiel an“) ist ausgenommen. Kommentare zählen nicht (die Begriffs-Trends im Kiosk zählen sie mit). „Traktor“ im Transkript mit Handbewertung jedes Treffers (echt, verhörter „Aktor“, „Extraktor“, unklar); neue, unbewertete Treffer stehen in traktor_unlabelled. Hühner = „Hühner…“ (auch Hühnerstall, Hühnerklappe) in Titel, Beschreibung oder Transkript. n = 26 Videos, Stand 30. Okt. 2026.
 
-**Danach** übernimmt Linus mit Folie 47 Live: Aufrufe im Raum: „Und während wir hier geredet haben, ist da draußen einiges passiert.“
+**Danach** übernimmt Linus mit Folie 46 Live: Aufrufe im Raum: „Und während wir hier geredet haben, ist da draußen einiges passiert.“
 
-## Danke + Fragen · ab Folie 48
+## Danke + Fragen · ab Folie 47
 
-**Stichwort davor** (Linus, Folie 47 Live: Aufrufe im Raum): „Und damit kommen wir zum Schluss.“ [Übergabe an beide]
+**Stichwort davor** (Linus, Folie 46 Live: Aufrufe im Raum): „Und damit kommen wir zum Schluss.“ [Übergabe an beide]
 
-### 48. Danke
+### 47. Danke
 
 *Linus & Jan · Titel · 0,75 Min.*
 
 _[auf Klick: Assist-Dialog „Datenkrake“, dann Fragen]_
 
-[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, es steht da 116.442-mal.
+[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, 116.000-mal, eure eigenen Antworten eingerechnet. Und es ist auch unseres.
 
 [Linus] Also geben wir es zurück: an alle Creator hier im Raum, an alle, die erklären, antworten, herzen und hochladen, und an die Community, die das alles kommentiert.
 
