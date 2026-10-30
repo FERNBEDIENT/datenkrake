@@ -13,6 +13,15 @@
    component (KioskCommenterMap / KioskKeywordMap read the canvas' own height). */
 .k-map-wrap canvas { height: var(--map-h, 560px); }
 
+/* A tapped link answers at once (kioskNav.tsx marks it until the next page is
+   there): tabs and sidebar rows take the active colour, everything else gets an
+   outline. If the page takes longer than a moment, the pane fades so a second
+   tap isn't the first thing a visitor tries. */
+.kiosk a[data-pending] { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.kiosk .k-tab[data-pending] { outline: none; color: var(--primary-color); border-bottom-color: var(--primary-color); }
+.kiosk :is(.k-nav-item, .k-chan, .k-menu-title)[data-pending] { outline: none; color: var(--primary-color); background: rgba(var(--rgb-primary-color), 0.12); }
+.kiosk.k-navigating .k-content { opacity: 0.6; transition: opacity 150ms ease 300ms; }
+
 @media (orientation: portrait) and (min-width: 871px) {
   /* ---- sidebar ---- */
   .k-nav-item,

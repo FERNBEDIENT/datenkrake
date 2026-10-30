@@ -17,6 +17,7 @@ import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } fro
 import { SettingsToolbar, sectionDefaultTab, sectionTabs } from "./KioskSettingsSections";
 import { applyDisplay } from "./kioskDisplay";
 import { KioskKeyboard } from "./KioskKeyboard";
+import { UrlWatch, useTapFeedback } from "./kioskNav";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
 // recognisable swatch.
@@ -122,6 +123,9 @@ export function KioskShell({
   fontClass?: string;
 }) {
   const path = usePathname();
+  // path + query, reported by UrlWatch (tab switches only change the query)
+  const [url, setUrl] = useState(path);
+  const navigating = useTapFeedback(url);
 
   // Which footer overlay is open: the notification drawer, the account dialog,
   // or the (fake) Home-Assistant settings screen.
@@ -260,8 +264,11 @@ export function KioskShell({
     <div
       className={`kiosk ${fontClass ?? ""} ${showCollapsed ? "collapsed" : ""} ${
         narrow && drawerOpen ? "drawer-open" : ""
-      }`}
+      } ${navigating ? "k-navigating" : ""}`}
     >
+      <Suspense fallback={null}>
+        <UrlWatch path={path} onChange={setUrl} />
+      </Suspense>
       <aside className="k-side">
         <div className="k-menu">
           <button
