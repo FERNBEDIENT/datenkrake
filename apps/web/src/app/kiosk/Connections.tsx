@@ -229,6 +229,10 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
       ? [...board.solved, ...puzzle.groups.filter((g) => !board.solved.some((s) => s.label === g.label))]
       : board.solved;
 
+  // A level switch deals a new board, so it is offered only before the first guess
+  // on this one, or after the end when the game isn't gated (a gated run has already
+  // reported, so a second board would go unscored); mid-puzzle it reset the tries.
+  const canSwitch = fresh || (done && !showResults);
   const difficultyBar = (
     <div className="k-conn-diff">
       {DIFFS.map((d) => (
@@ -237,6 +241,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
           type="button"
           className={`k-conn-diff-btn${d.rank === difficulty ? " active" : ""}`}
           onClick={() => dealDifficulty(d.rank)}
+          disabled={!canSwitch}
         >
           {d.label}
         </button>

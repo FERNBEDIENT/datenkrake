@@ -103,10 +103,13 @@ export function ChannelQuiz({
     }
   }, [done, score, answered, reportComplete]);
 
+  // Once a round is answered the mode is fixed: a switch would wipe the run's score.
+  const modeLocked = answered > 0;
+
   // Flip difficulty: changing `rounds` re-runs the deal effect (resets order/pos),
   // but the score and reveal state are ours to clear so the new mode starts clean.
   function setMode(next: boolean) {
-    if (next === difficult) return;
+    if (next === difficult || modeLocked) return;
     if (next && !hardAvailable) return;
     setDifficult(next);
     setPicked(null);
@@ -117,26 +120,32 @@ export function ChannelQuiz({
     setStarted(false);
   }
 
+  // The touchscreen shows no title tooltips, so why Schwer is off is spelled out.
   const modeToggle = (
-    <div className="k-quiz-mode" role="group" aria-label="Schwierigkeit">
-      <button
-        type="button"
-        className={`k-quiz-mode-btn${!difficult ? " active" : ""}`}
-        onClick={() => setMode(false)}
-        aria-pressed={!difficult}
-      >
-        Normal
-      </button>
-      <button
-        type="button"
-        className={`k-quiz-mode-btn${difficult ? " active" : ""}`}
-        onClick={() => setMode(true)}
-        aria-pressed={difficult}
-        disabled={!hardAvailable}
-        title={hardAvailable ? "Nur Thumbnails ohne oder mit mehreren Gesichtern" : "Noch nicht genug analysierte Thumbnails"}
-      >
-        Schwer
-      </button>
+    <div className="k-quiz-mode-row">
+      <div className="k-quiz-mode" role="group" aria-label="Schwierigkeit">
+        <button
+          type="button"
+          className={`k-quiz-mode-btn${!difficult ? " active" : ""}`}
+          onClick={() => setMode(false)}
+          aria-pressed={!difficult}
+          disabled={modeLocked}
+        >
+          Normal
+        </button>
+        <button
+          type="button"
+          className={`k-quiz-mode-btn${difficult ? " active" : ""}`}
+          onClick={() => setMode(true)}
+          aria-pressed={difficult}
+          disabled={!hardAvailable || modeLocked}
+        >
+          Schwer
+        </button>
+      </div>
+      {!hardAvailable && (
+        <span className="k-quiz-mode-note">Für Schwer sind noch zu wenige Thumbnails analysiert.</span>
+      )}
     </div>
   );
 

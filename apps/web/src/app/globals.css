@@ -3415,6 +3415,12 @@ button.k-foot-item {
 .k-quiz-mode-btn + .k-quiz-mode-btn { border-left: 1px solid var(--line); }
 .k-quiz-mode-btn.active { background: var(--primary-color); color: #fff; }
 .k-quiz-mode-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* locked mid-game: the chosen mode stays readable, only the other one dims */
+.k-quiz-mode-btn.active:disabled { opacity: 1; }
+/* toggle + the reason a mode is off, side by side */
+.k-quiz-mode-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
+.k-quiz-mode-row .k-quiz-mode { margin-bottom: 0; }
+.k-quiz-mode-note { font-size: 13px; color: var(--secondary-text-color); }
 
 /* Variante-Quiz: keep the whole game inside the kiosk viewport so the touch
    player never has to scroll — even when a video tested many thumbnails. The
@@ -4010,6 +4016,8 @@ button.k-foot-item {
   border-color: var(--primary-color);
   color: #fff;
 }
+/* mid-puzzle the level is fixed: the others dim, the current one stays as it is */
+.k-conn-diff-btn:disabled:not(.active) { opacity: 0.4; cursor: default; }
 
 /* 4×4 word grid; tiles are equal-height word buttons, not thumbnails. */
 .k-conn-grid {
@@ -4304,6 +4312,9 @@ button.k-foot-item {
   }
   .k-quiz-page .k-quiz-sponsor-opt .k-quiz-opt-meta { margin-top: 6px; }
   .k-quiz-page .k-quiz-mode { margin-bottom: 20px; border-radius: 10px; }
+  .k-quiz-page .k-quiz-mode-row { margin-bottom: 20px; }
+  .k-quiz-page .k-quiz-mode-row .k-quiz-mode { margin-bottom: 0; }
+  .k-quiz-page .k-quiz-mode-note { font-size: 18px; }
   .k-quiz-page .k-quiz-mode-btn { min-height: 56px; padding: 0 26px; font-size: 18px; }
 
   .k-quiz-page .k-comquiz-vtitle { font-size: 18px; max-width: 640px; margin-bottom: 20px; }
