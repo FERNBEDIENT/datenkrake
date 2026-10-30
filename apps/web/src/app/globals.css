@@ -3555,7 +3555,10 @@ button.k-foot-item {
 .k-gate-pct { font-size: 15px; color: var(--secondary-text-color); }
 .k-gate-hist .k-gate-board-pos { width: auto; }
 
-/* Guest entry: a plain visible button on the lock and result screens. */
+/* Guest entry on the lock card: the filled game button (.k-quiz-btn), spaced. */
+.k-gate-start { margin-top: 12px; }
+
+/* Guest entry on the result screen: a plain visible button. */
 .k-gate-guest {
   margin-top: 12px;
   background: transparent;
@@ -4511,6 +4514,7 @@ button.k-foot-item {
     border-radius: 10px;
     color: var(--primary-text-color);
   }
+  .k-quiz-page .k-gate-start { min-height: 76px; margin-top: 24px; padding: 0 48px; font-size: 22px; }
   /* same slot as the saved bar (see .k-gate-savedbar above) */
   .k-quiz-page .k-gate-end { min-height: 56px; margin-top: 32px; font-size: 19px; }
   .k-quiz-page .k-gate-done { gap: 10px; padding: 20px 0 12px; }
