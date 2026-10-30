@@ -419,7 +419,8 @@ export function StatusQuiz({ rounds }: { rounds: StatusQuizRound[] }) {
         </>
       )}
 
-      {locked && pick !== null && dist === 0 && <Confetti key={`${start}-${pos}`} />}
+      {/* own key prefix: a sibling sharing the lifeline's key leaves stale lifelines behind */}
+      {locked && pick !== null && dist === 0 && <Confetti key={`c-${start}-${pos}`} />}
     </section>
   );
 }

@@ -662,7 +662,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
         )}
       </div>
 
-      {celebrate && <Confetti key={`${start}-${pos}`} />}
+      {celebrate && <Confetti key={`c-${start}-${pos}`} />}
     </section>
   );
 }
