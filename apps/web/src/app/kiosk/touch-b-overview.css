@@ -500,7 +500,9 @@
   .kiosk a.k-winner-link:active { border-color: var(--primary-color); }
   .kiosk a.k-rt-chan { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--primary-color); touch-action: manipulation; }
   .kiosk a.k-rt-chan:active { text-decoration: underline; }
-  .kiosk a.k-vchange-chan { color: var(--primary-color); }
+  /* in the card heading: the text stays put, the box around it is 48 px high */
+  .kiosk a.k-vchange-chan { display: inline-block; margin: -12px -8px; padding: 12px 8px; color: var(--primary-color); touch-action: manipulation; }
+  .kiosk a.k-vchange-chan:active { text-decoration: underline; }
   .kiosk a.k-vchange-thumbs { color: inherit; touch-action: manipulation; }
   .kiosk a.k-vchange-thumbs:active img { outline: 2px solid var(--primary-color); outline-offset: -2px; }
 }
