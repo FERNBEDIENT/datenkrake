@@ -36,7 +36,7 @@ slide could not find in deck-data.json. Look at the PNGs yourself.
   card headers 48 px, headline 56 px). Do not set font sizes or spacing in slides.
 - The active tab follows the slide's `part`. Tabs: `start` (house icon), `raum` Raum,
   `videos` Videos, `sprache` Sprache, `kommentare` Kommentare, `rhythmus` Rhythmus,
-  `thumbnails` Thumbnails, `experiment` Experiment, `danke` Danke (in this order, as in
+  `thumbnails` Thumbnails, `geld` Geld, `experiment` Experiment, `danke` Danke (in this order, as in
   GLIEDERUNG.md).
 
 ## Write a slide

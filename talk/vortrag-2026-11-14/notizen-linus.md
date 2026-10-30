@@ -1,6 +1,6 @@
 # Notizen Linus
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 15:32 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 19:38 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -18,29 +18,29 @@ _[Wirkt der Zähler träge, ist das normal: Die Datenkrake schreibt nicht jede S
 
 Damit ihr wisst, woher die Zahlen kommen: Die Datenkrake fragt YouTube anonym ab, also genau die Daten, die jeder im Browser sieht. Frische Videos schaut sie sich alle 5 Minuten an, ältere seltener. Gespeichert wird alles Öffentliche: Titel, Thumbnails, Aufrufe, Kommentare, Transkripte, und jede nachträgliche Änderung.
 
-Seit Mai sind rund 4 Mio. Messwerte zusammengekommen, im Schnitt alle 3,4 Sekunden einer, in der letzten Woche eher alle 4,6. 635 neue Videos haben wir in den ersten zehn Minuten nach dem Upload erwischt, 121 sogar in der ersten Minute, die meisten davon geplante Premieren, die wir schon vorher kannten. Dazu kommen 8.097 Transkripte mit 17 Mio. gesprochenen Wörtern.
+Seit Mai sind rund 4 Mio. Messwerte zusammengekommen, im Schnitt alle 3,4 Sekunden einer, in der letzten Woche eher alle 4,6. 635 neue Videos haben wir in den ersten zehn Minuten nach dem Upload erwischt, 121 sogar in der ersten Minute, die meisten davon geplante Premieren, die wir schon vorher kannten. Dazu kommen 8.100 Transkripte mit 17 Mio. gesprochenen Wörtern.
 
 Dahinter stecken Node, TypeScript und PostgreSQL, vorne die Kioske am Stand. Und weil die Datenkrake nicht pausiert, nur weil wir hier reden, zählt die Karte rechts mit, wie viele neue Messwerte seit Beginn dieses Vortrags reingekommen sind.
 
 **[nur wenn haus:automation da]** Wie geduldig sie dabei ist, sieht man am besten an einem Kanal hier im Raum.
 
-**Sonst:** Geduldig ist sie auch: Von 976.000 Abfragen der Abozahl zeigte nur 0,3 % eine andere Zahl als die davor, weil YouTube große Abozahlen grob rundet. Welche Kanäle heute hier sind, zeigt euch Jan. [Übergabe an Jan]
+**Sonst:** Geduldig ist sie auch: Von 977.000 Abfragen der Abozahl zeigte nur 0,3 % eine andere Zahl als die davor, weil YouTube große Abozahlen grob rundet. Welche Kanäle heute hier sind, zeigt euch Jan. [Übergabe an Jan]
 
-*Methode:* Messwerte = Zeilen in video_stats und channel_stats der 39 Kanäle seit dem ersten Messwert. Tempo zweimal, je als Sekunden pro Messwert und Messwerte pro Minute: im Schnitt seit dem Start (seconds_per_measurement, per_minute_since_start) und in den sieben Tagen vor dem Snapshot (…_last_week). Transkripte = Videos mit ausgewerteten Untertiteln (analysis_video), Wörter = Wortzahl dieser Auswertung. Videos, die nach dem Start der Erfassung erschienen sind: erste Messung höchstens zehn Minuten nach der Veröffentlichung (from_first_ten_minutes, früher from_first_minutes) bzw. höchstens eine Minute danach (from_first_minute), davon schon vor der Veröffentlichung abgefragt (geplante Premieren und Streams). n = 3.996.955 Messwerte, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Von den 121 Videos aus der ersten Minute hatten wir 114 schon vor der Veröffentlichung abgefragt.
+*Methode:* Messwerte = Zeilen in video_stats und channel_stats der 39 Kanäle seit dem ersten Messwert. Tempo zweimal, je als Sekunden pro Messwert und Messwerte pro Minute: im Schnitt seit dem Start (seconds_per_measurement, per_minute_since_start) und in den sieben Tagen vor dem Snapshot (…_last_week). Transkripte = Videos mit ausgewerteten Untertiteln (analysis_video), Wörter = Wortzahl dieser Auswertung. Videos, die nach dem Start der Erfassung erschienen sind: erste Messung höchstens zehn Minuten nach der Veröffentlichung (from_first_ten_minutes, früher from_first_minutes) bzw. höchstens eine Minute danach (from_first_minute), davon schon vor der Veröffentlichung abgefragt (geplante Premieren und Streams). n = 4.007.641 Messwerte, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Von den 121 Videos aus der ersten Minute hatten wir 114 schon vor der Veröffentlichung abgefragt.
 
 ### 7. Abfragen
 
 *Linus · Schaufenster · 0,75 Min. · nur wenn haus:automation da*
 
-Matthias, wir haben deine Abozahl seit Mai 26.625-mal abgefragt. Geändert hat sie sich genau 1-mal, zuletzt im Juli 2026, und seitdem steht sie bei 137.000.
+Matthias, wir haben deine Abozahl seit Mai 26.646-mal abgefragt. Geändert hat sie sich genau 1-mal, zuletzt im Juli 2026, und seitdem steht sie bei 137.000.
 
-Das liegt übrigens an YouTube und nicht an dir: Große Abozahlen zeigt YouTube so grob gerundet an, dass sich die Anzeige nur in großen Sprüngen bewegt. Über die ganze Szene hat nur 0,3 % aller 976.000 Abfragen eine andere Zahl gezeigt als die davor.
+Das liegt übrigens an YouTube und nicht an dir: Große Abozahlen zeigt YouTube so grob gerundet an, dass sich die Anzeige nur in großen Sprüngen bewegt. Über die ganze Szene hat nur 0,3 % aller 977.000 Abfragen eine andere Zahl gezeigt als die davor.
 
-Wir fragen also ziemlich oft nach und erfahren dabei ziemlich selten etwas Neues. Bei 528 Videos haben wir sogar öfter nachgeschaut, als sie Aufrufe hatten, da waren wir dann wohl das treueste Publikum. Welche Kanäle heute hier sind, zeigt euch Jan.
+Wir fragen also ziemlich oft nach und erfahren dabei ziemlich selten etwas Neues. Bei 530 Videos haben wir sogar öfter nachgeschaut, als sie Aufrufe hatten, da waren wir dann wohl das treueste Publikum. Welche Kanäle heute hier sind, zeigt euch Jan.
 
 **[Übergabe an Jan]**
 
-*Methode:* Jede Abfrage der Abozahl (channel_stats) der 39 Kanäle seit Beginn der Erfassung; „Änderung“ = die angezeigte Zahl ist anders als bei der Abfrage davor. YouTube zeigt große Abozahlen auf drei Stellen gerundet, über 100.000 bewegt sich die Anzeige also erst nach 1.000 neuen Abos; die echte Zahl ändert sich öfter. Für die Notiz: Videos, die wir öfter abgefragt haben (Zeilen in video_stats), als sie Aufrufe hatten (höchste gemessene Zahl). n = 975.847 Abfragen, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Beim Spitzenreiter unter den öfter abgefragten als angesehenen Videos stehen 721 Abfragen gegen 110 Aufrufe.
+*Methode:* Jede Abfrage der Abozahl (channel_stats) der 39 Kanäle seit Beginn der Erfassung; „Änderung“ = die angezeigte Zahl ist anders als bei der Abfrage davor. YouTube zeigt große Abozahlen auf drei Stellen gerundet, über 100.000 bewegt sich die Anzeige also erst nach 1.000 neuen Abos; die echte Zahl ändert sich öfter. Für die Notiz: Videos, die wir öfter abgefragt haben (Zeilen in video_stats), als sie Aufrufe hatten (höchste gemessene Zahl). n = 976.516 Abfragen, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Beim Spitzenreiter unter den öfter abgefragten als angesehenen Videos stehen 721 Abfragen gegen 110 Aufrufe.
 
 **Danach** übernimmt Jan mit Folie 8 Raum: „Von den 39 Kiosk-Kanälen sind heute 15 vertreten.“
 
@@ -52,9 +52,9 @@ Wir fragen also ziemlich oft nach und erfahren dabei ziemlich selten etwas Neues
 
 *Linus · Kapitel · 0,25 Min.*
 
-Kapitel eins, nicht ganz unlogisch: Videos und Shorts. Davon haben wir 13.896 in den Daten.
+Kapitel eins, nicht ganz unlogisch: Videos und Shorts. Davon haben wir 13.899 in den Daten.
 
-*Methode:* Alle Videos der Videolisten der 39 Kanäle, n = 13.896, davon 4.237 Shorts, Stand 30. Okt. 2026.
+*Methode:* Alle Videos der Videolisten der 39 Kanäle, n = 13.899, davon 4.239 Shorts, Stand 30. Okt. 2026.
 
 ### 11. Erste Videos
 
@@ -88,7 +88,7 @@ Unter allen 39 Kiosk-Kanälen ist übrigens CTech&Media am längsten durchgehend
 
 Auf diesem Chart sieht man den Aufstieg der Shorts. Die gestrichelte Linie ist ihr offizieller Start in Deutschland, der 14. Juli 2021. Die Szene hat sich danach etwas Zeit gelassen: 2021 waren es 17 Shorts, 2022 schon 137.
 
-Und 2026 ist es dann so weit: Zum ersten Mal gibt es mehr Shorts als lange Videos, 1.515 gegen 1.412. Lange Videos gibt es dabei kaum weniger, 2025 waren es 1.802. YouTube wird also ein bisschen TikTok, oder vereinfacht gesagt: Es muss mehr hoch als breit sein.
+Und 2026 ist es dann so weit: Zum ersten Mal gibt es mehr Shorts als lange Videos, 1.517 gegen 1.413. Lange Videos gibt es dabei kaum weniger, 2025 waren es 1.802. YouTube wird also ein bisschen TikTok, oder vereinfacht gesagt: Es muss mehr hoch als breit sein.
 
 Die paar Shorts vor der Linie sind ältere Kurzclips, die YouTube nachträglich als Shorts führt.
 
@@ -100,7 +100,7 @@ Die paar Shorts vor der Linie sind ältere Kurzclips, die YouTube nachträglich 
 
 **Sonst:** Den Tagesrekord hält übrigens Jan Pörtner mit 63 Shorts an einem einzigen IFA-Tag.
 
-*Methode:* Shorts-Kennung je Video (is_short) aus den Videolisten der 39 Kanäle, Jahr der Veröffentlichung in Berliner Zeit; nur Videos, die heute noch öffentlich sind, frühe Jahre sind dadurch unterschätzt; das laufende Jahr bis zum Snapshot. Shorts vor dem Start in Deutschland sind ältere Kurzclips, die YouTube nachträglich als Shorts führt. Startdatum 14.07.2021: Ankündigung im offiziellen YouTube-Blog zum Start von YouTube Shorts in Deutschland (blog.youtube, deutsche Ausgabe), übernommen aus Jans v2; offline nicht nachgeprüft. n = 13.896 Videos, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026. Von den 45 Shorts vor dem Start stammen 30 von SmarthomeAssistent.
+*Methode:* Shorts-Kennung je Video (is_short) aus den Videolisten der 39 Kanäle, Jahr der Veröffentlichung in Berliner Zeit; nur Videos, die heute noch öffentlich sind, frühe Jahre sind dadurch unterschätzt; das laufende Jahr bis zum Snapshot. Shorts vor dem Start in Deutschland sind ältere Kurzclips, die YouTube nachträglich als Shorts führt. Startdatum 14.07.2021: Ankündigung im offiziellen YouTube-Blog zum Start von YouTube Shorts in Deutschland (blog.youtube, deutsche Ausgabe), übernommen aus Jans v2; offline nicht nachgeprüft. n = 13.899 Videos, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026. Von den 45 Shorts vor dem Start stammen 30 von SmarthomeAssistent.
 
 ### 13. IFA
 
@@ -126,11 +126,11 @@ Bei 9 von 9 sind die Videos heute länger, im Median 1,6-mal so lang. Lange Live
 
 **Sonst:** [eine Zeile von der Folie vorlesen]
 
-**[nur wenn Alex Kly da]** Den längsten Median der ganzen Szene hat übrigens Alex, 29,4 Minuten je Video. Wir nehmen an, das liegt an der Gründlichkeit.
+**[nur wenn Alex Kly da]** Den längsten Median der ganzen Szene hat übrigens Alex, 29,3 Minuten je Video. Wir nehmen an, das liegt an der Gründlichkeit.
 
-**Sonst:** Den längsten Median der ganzen Szene hat übrigens Alex Kly mit 29,4 Minuten je Video.
+**Sonst:** Den längsten Median der ganzen Szene hat übrigens Alex Kly mit 29,3 Minuten je Video.
 
-*Methode:* Median der Länge (duration_s) langer Videos je Veröffentlichungsjahr, 39 Kanäle; Premieren mitgezählt (YouTube markiert sie wie Livestreams), Livestreams über einer Stunde nicht; Jahre mit mindestens 40 Videos, das laufende Jahr bis zum Snapshot. Je Kanal Median ab 20 Videos. Vergleichsjahr nach Regel (base): das erste Jahr mit mindestens 10 Kanälen und 200 langen Videos; dazu derselbe Vergleich nur innerhalb derselben Kanäle (same_channel: Median der Faktoren je Kanal, Kanäle mit je mindestens 10 langen Videos in beiden Jahren). factor_vs_2014 vergleicht mit 2014 (72 Videos von 2 Kanälen) und zeigt vor allem, dass neue Kanäle dazukamen. Vergleich: Kanäle mit mindestens 10 langen Videos 2019 und 2026. Über alle Kanäle: 11,8 Minuten 2019, 15,6 heute. n = 9.481 Videos, 2013-01-01 – 2026-10-30, Stand 30. Okt. 2026.
+*Methode:* Median der Länge (duration_s) langer Videos je Veröffentlichungsjahr, 39 Kanäle; Premieren mitgezählt (YouTube markiert sie wie Livestreams), Livestreams über einer Stunde nicht; Jahre mit mindestens 40 Videos, das laufende Jahr bis zum Snapshot. Je Kanal Median ab 20 Videos. Vergleichsjahr nach Regel (base): das erste Jahr mit mindestens 10 Kanälen und 200 langen Videos; dazu derselbe Vergleich nur innerhalb derselben Kanäle (same_channel: Median der Faktoren je Kanal, Kanäle mit je mindestens 10 langen Videos in beiden Jahren). factor_vs_2014 vergleicht mit 2014 (72 Videos von 2 Kanälen) und zeigt vor allem, dass neue Kanäle dazukamen. Vergleich: Kanäle mit mindestens 10 langen Videos 2019 und 2026. Über alle Kanäle: 11,8 Minuten 2019, 15,6 heute. n = 9.482 Videos, 2013-01-01 – 2026-10-30, Stand 30. Okt. 2026.
 
 ### 15. Acht Minuten
 
@@ -154,7 +154,7 @@ Bei den älteren Videos, als die Grenze noch woanders lag, gibt es den Sprung ni
 
 *Linus · Zusammenhang · 0,75 Min.*
 
-**[nur wenn simon42 da]** Simon, seit Juni gingen 33 % aller neuen Abos der ganzen Szene an dich, 66.000 von 197.000.
+**[nur wenn simon42 da]** Simon, seit Juni gingen 33 % aller neuen Abos der ganzen Szene an dich, 66.000 von 198.000.
 
 **Sonst:** Seit Juni gingen 33 % aller neuen Abos der ganzen Szene an einen einzigen Kanal, an simon42.
 
@@ -168,7 +168,7 @@ Bei den älteren Videos, als die Grenze noch woanders lag, gibt es den Sprung ni
 
 **[nur wenn Richard Polzer da]** Aber auch kleine Kanäle können springen, und dafür gibt es ein schönes Beispiel hier im Raum.
 
-**Sonst:** Kleine Kanäle können übrigens auch springen: Bei Richard Polzer hat ein einziges Video über seinen Serverschrank im Oktober 102 neue Abos gebracht, nach 7 in den Monaten davor. Was ihr in euren Videos sagt, erzählt euch jetzt Jan. [Übergabe an Jan]
+**Sonst:** Kleine Kanäle können übrigens auch springen: Bei Richard Polzer hat ein einziges Video über seinen Serverschrank im Oktober 103 neue Abos gebracht, nach 7 in den Monaten davor. Was ihr in euren Videos sagt, erzählt euch jetzt Jan. [Übergabe an Jan]
 
 *Methode:* Abo-Zuwachs je Kanal = höchster angezeigter Wert am letzten Messtag minus höchster Wert am 20.06.2026, dem ersten Tag, an dem alle Kanäle außer FERNBEDIENT schon gemessen wurden (Tagesmaxima, damit Fehlmessungen der ersten Abfrage nicht zählen; FERNBEDIENT ab seinem ersten Messtag). YouTube rundet große Abozahlen auf drei Stellen, kleine Zuwächse großer Kanäle sind deshalb ungenau. Anteil = Zuwachs des Kanals / Netto-Zuwachs aller 39 Kanäle; relativ = Zuwachs / Startwert (wegen der Rundung bei großen Kanälen etwa ±0,5 Prozentpunkte). n = 39 Kanäle, 2026-06-20 – 2026-10-30, Stand 30. Okt. 2026.
 
@@ -176,9 +176,9 @@ Bei den älteren Videos, als die Grenze noch woanders lag, gibt es den Sprung ni
 
 *Linus · Zusammenhang · 0,75 Min. · nur wenn Richard Polzer da*
 
-Und jetzt kommt mein Lieblingsgraph. Richard, von Juni bis Mitte Oktober hast du 7 Abos dazugewonnen. Dann kam am 18. Oktober 2026 dein Video „Endlich Ordnung im Serverschrank - UniFi 10 Gbits/s Netz“, und bis Ende Oktober kamen 102 neue Abos dazu. Rechts an der Kurve steht, wie schnell das ging.
+Und jetzt kommt mein Lieblingsgraph. Richard, von Juni bis Mitte Oktober hast du 7 Abos dazugewonnen. Dann kam am 18. Oktober 2026 dein Video „Endlich Ordnung im Serverschrank - UniFi 10 Gbits/s Netz“, und bis Ende Oktober kamen 103 neue Abos dazu. Rechts an der Kurve steht, wie schnell das ging.
 
-Das Video steht bei 32.100 Aufrufen, das ist 55-mal so viel, wie der Kanal vorher Abonnenten hatte. Bei kleinen Kanälen zeigt YouTube die Abozahl übrigens genau an, das hier ist also echtes Wachstum und kein Rundungssprung.
+Das Video steht bei 32.200 Aufrufen, das ist 55-mal so viel, wie der Kanal vorher Abonnenten hatte. Bei kleinen Kanälen zeigt YouTube die Abozahl übrigens genau an, das hier ist also echtes Wachstum und kein Rundungssprung.
 
 Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu ziehen. Was ihr in euren Videos sagt, erzählt euch jetzt Jan.
 
@@ -196,7 +196,7 @@ Falls ihr also noch ein Thema sucht: Ein aufgeräumter Serverschrank scheint zu 
 
 *Linus · Kapitel · 0,25 Min.*
 
-Kapitel drei: die Kommentarspalten, also der Ort, an dem eure Videos weitergehen. Wir haben 614.000 Kommentare gesammelt, 152.000 davon sind Antworten der Creator, und wie viele davon von euch hier im Raum kommen, steht oben.
+Kapitel drei: die Kommentarspalten, also der Ort, an dem eure Videos weitergehen. Wir haben 615.000 Kommentare gesammelt, 153.000 davon sind Antworten der Creator, und wie viele davon von euch hier im Raum kommen, steht oben.
 
 *Methode:* Kommentar-Auswertung je Kanal (analysis_comments_channel) über die 39 Kanäle summiert: alle gesammelten Kommentare samt Antworten (bis zu 500 Kommentare der obersten Ebene je Video und ihre Antworten); Antworten = alle gesammelten Antworten, davon vom Creator selbst = Antworten des Kanal-Accounts unter eigenen Videos. Je Kanal in rows, damit der Browser die Anwesenden summieren kann. n = 39 Kanäle, Stand 30. Okt. 2026.
 
@@ -204,7 +204,7 @@ Kapitel drei: die Kommentarspalten, also der Ort, an dem eure Videos weitergehen
 
 *Linus · Zusammenhang · 1 Min.*
 
-Was steht eigentlich in den Kommentaren? Die Datenkrake sucht nach typischen Formulierungen. Enttäuschung, also „leider“, „schade“ und Ähnliches, kommt 55.000-mal vor. Dank kommt 2,1-mal so oft, 116.000-mal.
+Was steht eigentlich in den Kommentaren? Die Datenkrake sucht nach typischen Formulierungen. Enttäuschung, also „leider“, „schade“ und Ähnliches, kommt 55.000-mal vor. Dank kommt 2,1-mal so oft, 117.000-mal.
 
 Fairerweise muss man sagen: Eure eigenen Antworten zählen mit, das sind 25 % aller Kommentare, ein Teil des Danks kommt also von euch selbst. Ihr bedankt euch eben auch gern.
 
@@ -212,7 +212,7 @@ Dahinter folgen Lob, Kaufabsichten und Wie-Fragen, also ungefähr das, was man v
 
 Und mein Lieblingswert steht gar nicht auf der Folie: Nur etwa jeder 354. Kommentar korrigiert euch, mit Sätzen wie „stimmt nicht“ oder „kleiner Fehler“. Entweder macht ihr sehr wenige Fehler, oder euer Publikum ist sehr höflich.
 
-*Methode:* Absichten laut Kommentar-Auswertung der Kanäle (analysis_comments_channel.intentsTotal, Schlagwortsuche: gezählt werden Treffer, ein Kommentar kann mehrere haben), über die 39 Kanäle summiert; Antworten der Creator zählen mit. Korrektur = Formulierungen wie „stimmt nicht“, „kleiner Fehler“, „kleine Korrektur“. n = 614.027 Kommentare, Stand 30. Okt. 2026.
+*Methode:* Absichten laut Kommentar-Auswertung der Kanäle (analysis_comments_channel.intentsTotal, Schlagwortsuche: gezählt werden Treffer, ein Kommentar kann mehrere haben), über die 39 Kanäle summiert; Antworten der Creator zählen mit. Korrektur = Formulierungen wie „stimmt nicht“, „kleiner Fehler“, „kleine Korrektur“. n = 614.539 Kommentare, Stand 30. Okt. 2026.
 
 ### 29. Herzen
 
@@ -306,7 +306,7 @@ Damit sind wir durch die Kommentarspalten. Jan erzählt euch jetzt, wann die Sze
 
 **[Übergabe an Jan]**
 
-*Methode:* Rangliste aller gesammelten Kommentare unter Videos der 39 Kanäle nach Likes (private Kommentartabelle, Prod-Aggregat): Text, Likes, Videotitel und Kanal, ohne Verfasser. Offen verfügbar ist nur die Grundgesamtheit. n = 614.027 Kommentare, Stand 30. Okt. 2026.
+*Methode:* Rangliste aller gesammelten Kommentare unter Videos der 39 Kanäle nach Likes (private Kommentartabelle, Prod-Aggregat): Text, Likes, Videotitel und Kanal, ohne Verfasser. Offen verfügbar ist nur die Grundgesamtheit. n = 614.539 Kommentare, Stand 30. Okt. 2026.
 
 **Danach** übernimmt Jan mit Folie 31 Kapitel: Rhythmus: „Kapitel vier: Rhythmus.“
 
@@ -318,9 +318,9 @@ Damit sind wir durch die Kommentarspalten. Jan erzählt euch jetzt, wann die Sze
 
 *Linus · Kapitel · 0,25 Min.*
 
-Kapitel fünf, das letzte: das Schaufenster, also Thumbnails und Titel. Und das Schaufenster wird ständig umgeräumt: 395 Videos hatten mehr als einen Titel, 3.100 mehr als ein Thumbnail.
+Kapitel fünf: das Schaufenster, also Thumbnails und Titel. Und das Schaufenster wird ständig umgeräumt: 396 Videos hatten mehr als einen Titel, 3.100 mehr als ein Thumbnail.
 
-*Methode:* Alle Titel und Thumbnails, die die Datenkrake je Video gesehen hat (video_titles, thumbnails, A/B-Varianten eingeschlossen), seit Beginn der Erfassung, 39 Kanäle. Titel werden vor dem Zählen vereinheitlicht (Unicode NFC, sonst zählt ein „ü“ aus zwei Zeichen als eigener Titel). Nicht gezählt werden YouTubes automatische Übersetzungen: ein Titel, der genau einmal gesehen wurde, kein deutsches Merkmal hat (Umlaut, ß oder eines von gut 50 häufigen deutschen Wörtern) und zu einem Video gehört, das einen Titel mit deutschem Merkmal hat. observation_n = in wie vielen unserer Abfragen der Titel auftauchte (keine Aufrufe). Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 13.896 Videos, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026.
+*Methode:* Alle Titel und Thumbnails, die die Datenkrake je Video gesehen hat (video_titles, thumbnails, A/B-Varianten eingeschlossen), seit Beginn der Erfassung, 39 Kanäle. Titel werden vor dem Zählen vereinheitlicht (Unicode NFC, sonst zählt ein „ü“ aus zwei Zeichen als eigener Titel). Nicht gezählt werden YouTubes automatische Übersetzungen: ein Titel, der genau einmal gesehen wurde, kein deutsches Merkmal hat (Umlaut, ß oder eines von gut 50 häufigen deutschen Wörtern) und zu einem Video gehört, das einen Titel mit deutschem Merkmal hat. observation_n = in wie vielen unserer Abfragen der Titel auftauchte (keine Aufrufe). Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 13.899 Videos, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026.
 
 ### 39. Farbe der Szene
 
@@ -332,7 +332,7 @@ _[auf Klick: Farben zeigen]_
 
 _[auf Klick: nur warme Töne, Auflösung]_
 
-Das hier sind die unglaublichen Weiten der Thumbnails. Jeder Punkt ist ein Thumbnail, 12.582 Stück, ähnliche Bilder liegen beieinander, links die dunklen, rechts die hellen. Und jetzt eure Frage: Welche Farbe hat die Szene?
+Das hier sind die unglaublichen Weiten der Thumbnails. Jeder Punkt ist ein Thumbnail, 12.583 Stück, ähnliche Bilder liegen beieinander, links die dunklen, rechts die hellen. Und jetzt eure Frage: Welche Farbe hat die Szene?
 
 [Klick] So sieht es in Farbe aus, jeder Punkt in der auffälligsten Farbe seines Thumbnails. Für die Karte sind die Farben gerundet, nachzählen müsst ihr also nicht.
 
@@ -340,7 +340,7 @@ Das hier sind die unglaublichen Weiten der Thumbnails. Jeder Punkt ist ein Thumb
 
 Die häufigste einzelne Farbe ist übrigens Braun mit 15 %, und 41 % der auffälligsten Farben sind fast schwarz. Rechts unten steht, bei wie vielen von euch warme Töne vorn liegen.
 
-*Methode:* Thumbnail-Karte aus analysis_network (scope thumbnails): Lage x/y aus dem gespeicherten Layout (PCA der Bildmerkmale, 2000 × 2000), Farbe = auffälligste Farbe des Thumbnails (meta.color, die Farbfläche mit dem größten Produkt aus Anteil und Sättigung); nur Thumbnails der 39 Kanäle, Shorts eingeschlossen. Feine Farbnamen (bucket_fine): Helligkeit unter 25 % = dunkel, Sättigung unter 25 % = grau; sonst nach Farbton: rot 345° bis 15° (nur kräftig: Sättigung ab 50 %, Helligkeit ab 40 %, sonst braun), orange 15° bis 45° (nur kräftig: Sättigung und Helligkeit ab 60 %, sonst braun, das fängt Haut- und Holztöne), gelb bis 70°, grün bis 170°, türkis bis 200°, blau bis 260°, violett bis 300°, pink bis 345°. Warm (warm_*, die frühere „rot“-Zahl) = Farbton 330° bis 30° mit Sättigung ab 25 %, also Rot, Orange, Braun und Haut zusammen. „Häufigste Farbe“ eines Kanals = der häufigste Farbname ohne grau und dunkel, Kanäle ab 30 Thumbnails; bei Gleichstand zweier Farben zählt der Kanal für keine (top_tie, top_fine_tie). Für die Karte sind die Farben auf 4 Bit je Kanal gerundet; points = [x, y, Index in palette, Index in channel_keys, warm 0/1], warm aus der echten Farbe nach derselben Regel wie warm_share. n = 12.582 Thumbnails, Stand 30. Okt. 2026.
+*Methode:* Thumbnail-Karte aus analysis_network (scope thumbnails): Lage x/y aus dem gespeicherten Layout (PCA der Bildmerkmale, 2000 × 2000), Farbe = auffälligste Farbe des Thumbnails (meta.color, die Farbfläche mit dem größten Produkt aus Anteil und Sättigung); nur Thumbnails der 39 Kanäle, Shorts eingeschlossen. Feine Farbnamen (bucket_fine): Helligkeit unter 25 % = dunkel, Sättigung unter 25 % = grau; sonst nach Farbton: rot 345° bis 15° (nur kräftig: Sättigung ab 50 %, Helligkeit ab 40 %, sonst braun), orange 15° bis 45° (nur kräftig: Sättigung und Helligkeit ab 60 %, sonst braun, das fängt Haut- und Holztöne), gelb bis 70°, grün bis 170°, türkis bis 200°, blau bis 260°, violett bis 300°, pink bis 345°. Warm (warm_*, die frühere „rot“-Zahl) = Farbton 330° bis 30° mit Sättigung ab 25 %, also Rot, Orange, Braun und Haut zusammen. „Häufigste Farbe“ eines Kanals = der häufigste Farbname ohne grau und dunkel, Kanäle ab 30 Thumbnails; bei Gleichstand zweier Farben zählt der Kanal für keine (top_tie, top_fine_tie). Für die Karte sind die Farben auf 4 Bit je Kanal gerundet; points = [x, y, Index in palette, Index in channel_keys, warm 0/1], warm aus der echten Farbe nach derselben Regel wie warm_share. n = 12.583 Thumbnails, Stand 30. Okt. 2026.
 
 ### 40. Gesichter
 
@@ -364,7 +364,7 @@ Die häufigste einzelne Farbe ist übrigens Braun mit 15 %, und 41 % der auf
 
 **Sonst:** Titel werden übrigens fleißig getestet, und welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit.
 
-*Methode:* Gesichtserkennung auf dem aktuellen Thumbnail (thumbnail_features.data.faces > 0), lange Videos der 39 Kanäle, Kanäle ab 30 Thumbnails; Szene gesamt über alle Thumbnails einschließlich Shorts. n = 12.582 Thumbnails, Stand 30. Okt. 2026.
+*Methode:* Gesichtserkennung auf dem aktuellen Thumbnail (thumbnail_features.data.faces > 0), lange Videos der 39 Kanäle, Kanäle ab 30 Thumbnails; Szene gesamt über alle Thumbnails einschließlich Shorts. n = 12.583 Thumbnails, Stand 30. Okt. 2026.
 
 ### 41. Zehn Titel
 
@@ -378,25 +378,25 @@ _[zwei, drei Titel aus der Liste vorlesen]_
 
 Bei YouTube kann man für ein Video mehrere Titel testen. YouTube verteilt, wie oft welcher Titel gezeigt wird, aber welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit. Simon, oben steht dein Video vom 18. Oktober 2026. Was meint ihr: Wie viele Titel hatte es?
 
-[Klick] Es waren 10, so viele wie bei keinem anderen Video, das wir gesehen haben. [Titel vorlesen] Gewählt hat das Publikum am Ende „Der Heizungsfehler, den FAST jeder Smart-Home-Nutzer macht“, und den seht ihr jetzt oben.
+[Klick] Es waren 10, so viele wie bei keinem anderen Video, das wir gesehen haben. [Titel vorlesen] Oben steht der Titel, den das Video am 30. Okt. 2026 trug. [Wenn darunter „Test läuft noch“ steht:] Entschieden ist da noch nichts. Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit.
 
 Dein Video über das smarte Kinderzimmer aus dem Mai hatte übrigens 9 Titel, bis hin zu „Die Boomer haben recht“.
 
 Simon testet Titel bei 11 % seiner Videos.
 
-*Methode:* Alle Titel und Thumbnails, die die Datenkrake je Video gesehen hat (video_titles, thumbnails, A/B-Varianten eingeschlossen), seit Beginn der Erfassung, 39 Kanäle. Titel werden vor dem Zählen vereinheitlicht (Unicode NFC, sonst zählt ein „ü“ aus zwei Zeichen als eigener Titel). Nicht gezählt werden YouTubes automatische Übersetzungen: ein Titel, der genau einmal gesehen wurde, kein deutsches Merkmal hat (Umlaut, ß oder eines von gut 50 häufigen deutschen Wörtern) und zu einem Video gehört, das einen Titel mit deutschem Merkmal hat. observation_n = in wie vielen unserer Abfragen der Titel auftauchte (keine Aufrufe). Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 13.896 Videos, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Das Rekordvideo stand am 29. Oktober 2026 bei 125.000 Aufrufen.
+*Methode:* Alle Titel und Thumbnails, die die Datenkrake je Video gesehen hat (video_titles, thumbnails, A/B-Varianten eingeschlossen), seit Beginn der Erfassung, 39 Kanäle. Titel werden vor dem Zählen vereinheitlicht (Unicode NFC, sonst zählt ein „ü“ aus zwei Zeichen als eigener Titel). Nicht gezählt werden YouTubes automatische Übersetzungen: ein Titel, der genau einmal gesehen wurde, kein deutsches Merkmal hat (Umlaut, ß oder eines von gut 50 häufigen deutschen Wörtern) und zu einem Video gehört, das einen Titel mit deutschem Merkmal hat. observation_n = in wie vielen unserer Abfragen der Titel auftauchte (keine Aufrufe). Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 13.899 Videos, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Das Rekordvideo stand am 30. Oktober 2026 bei 127.000 Aufrufen.
 
 ### 42. Kein Rezept
 
 *Linus · Zusammenhang · 0,75 Min.*
 
-Gibt es ein Rezept für den Titel, der gewinnt? Wir haben alle entschiedenen Titel-Tests angeschaut, bei denen genau einer der Titel ein Fragezeichen hatte. Das sind 125 Duelle aus 248 Tests von 27 Kanälen.
+Gibt es ein Rezept für den Titel, der gewinnt? Wir haben alle entschiedenen Titel-Tests angeschaut, bei denen genau einer der Titel ein Fragezeichen hatte. Das sind 125 Duelle aus 249 Tests von 27 Kanälen.
 
 Das Publikum hat 61-mal den Titel mit Fragezeichen gewählt und 64-mal den ohne, das ist also praktisch ein Münzwurf. Ob ihr im Titel eine Frage stellt, ist eurem Publikum offenbar ziemlich egal.
 
 Und noch einmal, weil es wichtig ist: Welcher Titel bleibt, entscheidet nicht YouTube. YouTube verteilt nur, wie oft welche Version gezeigt wird, gewählt wird mit Klicks und Wiedergabezeit.
 
-*Methode:* Entschiedene Titel-A/B-Tests der 39 Kanäle: Videos mit mindestens zwei verschiedenen Titeln in den gezeigten Titel-Thumbnail-Paaren (video_variants), veröffentlicht mindestens 16 Tage vor dem Snapshot (YouTube testet höchstens 14 Tage), deren heutiger Titel einer der getesteten ist. Jedes Paar aus heutigem und unterlegenem Titel, bei dem nur einer das Merkmal hat, zählt einmal. Gewählt hat das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 472, 2026-01-15 – 2026-10-13, Stand 30. Okt. 2026. Für Nachfragen: Bei einer Zahl im Titel steht es 44 zu 50, beim Ausrufezeichen 62 zu 44; das Ausrufezeichen liegt vorn, für ein sicheres Rezept sind das aber zu wenige Duelle.
+*Methode:* Entschiedene Titel-A/B-Tests der 39 Kanäle: Videos mit mindestens zwei verschiedenen Titeln in den gezeigten Titel-Thumbnail-Paaren (video_variants), veröffentlicht mindestens 16 Tage vor dem Snapshot (YouTube testet höchstens 14 Tage), deren heutiger Titel einer der getesteten ist. Jedes Paar aus heutigem und unterlegenem Titel, bei dem nur einer das Merkmal hat, zählt einmal. Gewählt hat das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 474, 2026-01-15 – 2026-10-14, Stand 30. Okt. 2026. Für Nachfragen: Bei einer Zahl im Titel steht es 45 zu 50, beim Ausrufezeichen 62 zu 44; das Ausrufezeichen liegt vorn, für ein sicheres Rezept sind das aber zu wenige Duelle.
 
 ### 43. Titelwörter mit Besitzer
 
@@ -428,13 +428,19 @@ Zum Schluss kommen Titelwörter mit Besitzer. Manche Wörter stehen fast nur in 
 
 **Sonst:** Ein Ausrufezeichen steht beim mittleren Kanal in 25 % der Titel.
 
-Damit sind wir mit den Daten der anderen durch, und jetzt kommen unsere eigenen.
+Damit sind wir mit den Titeln durch. Bleibt die Frage, womit ihr das alles bezahlt, und die stellt Jan.
 
-**[Übergabe an beide]**
+**[Übergabe an Jan]**
 
 *Methode:* Aktuelle Videotitel der 39 Kanäle (videos.title), Groß- und Kleinschreibung ignoriert. Je Wort: in wie vielen Titeln es steht und welcher Kanal die meisten davon hat (Besitzanteil). Gezeigt: die Wörter von Jans v2-Folie, neu gezählt (ganze Wörter). Weitere Kandidaten je Kanal: Wörter ab 4 Zeichen in mindestens 6 Titeln mit mindestens 75 % Besitzanteil, ohne Wörter aus dem eigenen Kanalnamen, sortiert nach Anzahl × Anteil. Dazu der erste Titel mit „Shelly“ unter den 39 Kanälen (heute öffentliche Videos, heutiger Titel). n = 39 Kanäle, Stand 30. Okt. 2026.
 
-### 44. Selbstexperiment
+**Danach** übernimmt Jan mit Folie 44 Kapitel: Geld & Produkte: „Kapitel sechs: Geld.“
+
+## Selbstexperiment FERNBEDIENT · ab Folie 51
+
+**Stichwort davor** (Jan, Folie 50 Rabattcodes): „Wie wir überhaupt zu diesen 103 Abos gekommen sind, erzählen wir jetzt zu zweit.“ [Übergabe an beide]
+
+### 51. Selbstexperiment
 
 *Linus & Jan · Schaufenster · 1,5 Min.*
 
@@ -456,7 +462,7 @@ _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist
 
 *Methode:* Unser eigener Kanal FERNBEDIENT: Videoliste, Aufrufe = höchste gemessene Zahl je Video mit dem Tag dieser Messung (views_measured; die langen Videos werden seltener abgefragt, die Summe ist eine Untergrenze), summiert; A/B-Tests des ersten langen Videos = gesehene Titel (video_titles) und Thumbnails (thumbnails); Abos wie bei allen Kanälen (Tagesmaximum). „Weg“ (gone) = ein Video, das die Datenkrake seit mehr als 30 Tagen vor dem Snapshot nirgends mehr gesehen hat (keine Messung, kein Titel, kein Thumbnail), vermutlich gelöscht oder privat. Die Tage seit dem letzten Upload rechnet die Folie aus dem Datum. Willkommens-Kommentare von Creator-Accounts der 39 Kanäle kommen aus der privaten Kommentartabelle (Prod-Aggregat). n = 12 Videos, Aufrufe gemessen 24. September 2026 bis 30. Oktober 2026, Stand 30. Okt. 2026.
 
-### 45. Wachstums-Champion
+### 52. Wachstums-Champion
 
 *Linus & Jan · Zusammenhang · 1,5 Min.*
 
@@ -480,13 +486,13 @@ _[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempe
 
 *Methode:* Abo-Verlauf FERNBEDIENT (höchster angezeigter Wert je Tag, unter 1.000 genau). „Wer wächst am schnellsten?“ wie im Kiosk: letzter Wert je Berliner Tag über die ganze Erfassung, Wachstum je 30 Tage = (letzter / erster Wert) hoch (30 / Tage) minus 1, Kanäle mit mindestens vier Messtagen und sieben Tagen Abstand. Vergleich: Abo-Zuwachs aller Kanäle im selben Zeitraum wie unserer (erster bis letzter Messtag von FERNBEDIENT), umgerechnet auf die Zeit, die sie für unseren Zuwachs brauchen. Uploads pro Woche wie im Kiosk: (Uploads − 1) / Wochen zwischen erstem und letztem Upload. n = 118 Messtage, 2026-06-28 – 2026-10-30, Stand 30. Okt. 2026.
 
-**Danach** übernimmt Jan mit Folie 46 Hof: „Bleibt noch das Gastspiel, in der Szene längst ein Begriff: Es kam schon in 26 Videos von 5 Kanälen vor.“
+**Danach** übernimmt Jan mit Folie 53 Hof: „Bleibt noch das Gastspiel, in der Szene längst ein Begriff: Es kam schon in 26 Videos von 5 Kanälen vor.“
 
-## Danke + Fragen · ab Folie 47
+## Danke + Fragen · ab Folie 54
 
-**Stichwort davor** (Jan, Folie 46 Hof): „[Nur wenn die Live-Folie kommt:] Eine Live-Zahl hat Linus noch.“ [Übergabe an Linus]
+**Stichwort davor** (Jan, Folie 53 Hof): „[Nur wenn die Live-Folie kommt:] Eine Live-Zahl hat Linus noch.“ [Übergabe an Linus]
 
-### 47. Live: Aufrufe im Raum
+### 54. Live: Aufrufe im Raum
 
 *Linus · Zusammenhang · 0,5 Min.*
 
@@ -504,15 +510,15 @@ Und damit kommen wir zum Schluss.
 
 **[Übergabe an beide]**
 
-*Methode:* Basis für den Live-Zähler: je Kanal die Videos der sieben Tage vor dem Snapshot mit ihrer letzten Aufrufzahl und deren Messzeit (genau das, was die offene API liefert); der Browser summiert die Anwesenden und zieht beim ersten Abruf nach Vortragsbeginn diese Werte ab. Dazu das neueste lange Video von Spiel und Zeug. Aufrufe seit dem 24.08.2026 zählen ab dem ersten Bild. n = 75 Videos, 2026-10-23T03:09:50 – 2026-10-30T03:09:50, Stand 30. Okt. 2026.
+*Methode:* Basis für den Live-Zähler: je Kanal die Videos der sieben Tage vor dem Snapshot mit ihrer letzten Aufrufzahl und deren Messzeit (genau das, was die offene API liefert); der Browser summiert die Anwesenden und zieht beim ersten Abruf nach Vortragsbeginn diese Werte ab. Dazu das neueste lange Video von Spiel und Zeug. Aufrufe seit dem 24.08.2026 zählen ab dem ersten Bild. n = 68 Videos, 2026-10-23T17:08:06 – 2026-10-30T17:08:06, Stand 30. Okt. 2026.
 
-### 48. Danke
+### 55. Danke
 
 *Linus & Jan · Titel · 0,75 Min.*
 
 _[Klick 1: Der Assist-Dialog „Datenkrake“ geht auf, mit der Frage nach dem nächsten FERNBEDIENT-Video. Klick 2 bis 4 bringen je eine Nachricht, die älteren rutschen nach oben.]_
 
-[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, 116.000-mal, eure eigenen Antworten eingerechnet, und heute Abend ist es ehrlich gesagt auch unseres.
+[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, 117.000-mal, eure eigenen Antworten eingerechnet, und heute Abend ist es ehrlich gesagt auch unseres.
 
 [Linus] Also geben wir es zurück, und zwar an alle Creator hier im Raum und überhaupt an alle, die erklären, antworten, herzen und hochladen, und natürlich an die Community, die das alles kommentiert.
 
@@ -522,6 +528,6 @@ _[Klick 1: Der Assist-Dialog „Datenkrake“ geht auf, mit der Frage nach dem n
 
 [Linus] [Klick] [lesen lassen] [Klick] [Lacher abwarten] [Klick] [Klick] Fragen gern jetzt, oder nachher bei einem Getränk. Und wer selbst in den Daten stöbern will, findet die offenen Daten unter open.datenkrake.gastspiel.rath.li.
 
-*Methode:* Absichten laut Kommentar-Auswertung der Kanäle (analysis_comments_channel.intentsTotal, Schlagwortsuche: gezählt werden Treffer, ein Kommentar kann mehrere haben), über die 39 Kanäle summiert; Antworten der Creator zählen mit. Korrektur = Formulierungen wie „stimmt nicht“, „kleiner Fehler“, „kleine Korrektur“. n = 614.027 Kommentare, Stand 30. Okt. 2026. Die offenen Daten der Datenkrake (ohne Kommentare) liegen unter open.datenkrake.gastspiel.rath.li.
+*Methode:* Absichten laut Kommentar-Auswertung der Kanäle (analysis_comments_channel.intentsTotal, Schlagwortsuche: gezählt werden Treffer, ein Kommentar kann mehrere haben), über die 39 Kanäle summiert; Antworten der Creator zählen mit. Korrektur = Formulierungen wie „stimmt nicht“, „kleiner Fehler“, „kleine Korrektur“. n = 614.539 Kommentare, Stand 30. Okt. 2026. Die offenen Daten der Datenkrake (ohne Kommentare) liegen unter open.datenkrake.gastspiel.rath.li.
 
 **Ende des Vortrags.**

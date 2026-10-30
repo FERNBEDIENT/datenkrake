@@ -90,12 +90,15 @@ nur halb so viele Werte; liegt der Vortrag dort, laufen die Zähler langsam.
    der Folie ansehen (`export_slides_pdf.mjs --png`) und in `AENDERUNGEN.md` für Jan nachtragen.
 2. Falls die Prod-Aggregate jetzt da sind: die zwei Kommentar-Zitate auf `top-kommentar` und
    die Willkommens-Kommentare auf `fernbedient` von Hand lesen, bevor sie auf den Beamer gehen.
-3. `elf-titel`: am 30.10. lief der Titeltest des Heizungsvideos gerade erst aus; prüfen, ob der
-   aktuelle Titel noch derselbe ist, sonst ist „vom Publikum gewählt“ zu früh.
-4. `scripts/check_notes.mjs`, dann `build_notes.mjs` und `export_slides_pdf.mjs` für die PDFs;
+3. `elf-titel`: am 30.10. (17 Uhr) liefen beim Heizungsvideo wieder drei Titel. Die Folie zeigt
+   dann von selbst „Test läuft noch“; ist der Test vorbei, steht dort „vom Publikum gewählt“.
+4. Geld-Kapitel: `aqara-welle` (ist es noch dieselbe Welle?), die Ausnahmen auf `codes` und die
+   größten Adressen unter „Sonstiges“ in `links` (`facts.links.hosts`) ansehen; neue Codes oder
+   Adressen können eine Regel in `scripts/sql/codes.sql` oder `links.sql` brauchen.
+5. `scripts/check_notes.mjs`, dann `build_notes.mjs` und `export_slides_pdf.mjs` für die PDFs;
    `scripts/outline_from_deck.mjs` gibt die Folienliste für `GLIEDERUNG.md` neu aus.
-5. Live-Folien einmal mit Netz und einmal ohne ansehen (WLAN aus): `wie`, `champion`, `live-raum`.
-6. Ab 13.11. ändert sich nur noch `anwesend.json` bzw. die Schalter auf Taste `p`.
+6. Live-Folien einmal mit Netz und einmal ohne ansehen (WLAN aus): `wie`, `champion`, `live-raum`.
+7. Ab 13.11. ändert sich nur noch `anwesend.json` bzw. die Schalter auf Taste `p`.
 
 ## Notizen und Backup-PDF
 

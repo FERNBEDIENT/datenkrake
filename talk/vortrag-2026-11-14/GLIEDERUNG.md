@@ -1,9 +1,9 @@
 # Gliederung: Datenkrake beim Gastspiel, 14.11.2026
 
-Stand: 30.10.2026, dritte Fassung, nach dem Bau und den drei Prüfungen (Zahlen, Design,
-Verständnis). Die Folientabelle unten ist aus dem laufenden Deck erzeugt
+Stand: 30.10.2026, vierte Fassung: dritte Fassung plus das Kapitel 06 Geld & Produkte, auf dem
+Snapshot vom 30.10., 17:08 UTC (`data/csv-2026-10-30b`). Die Folientabelle unten ist aus dem laufenden Deck erzeugt
 (`scripts/outline_from_deck.mjs`), mit der Anwesenheit aus `deck/data/anwesend.json` und dem
-Snapshot vom 30.10.; die Überschriften sind die echten, aus `deck-data.json` gebauten. Fehlt
+Snapshot vom 30.10. (17:08 UTC); die Überschriften sind die echten, aus `deck-data.json` gebauten. Fehlt
 ein Creator, ändern sich Überschriften und einzelne Folien fallen weg (Spalte „Bedingung“).
 
 Typ: **Z** = Zusammenhang (in fünf Sekunden verstanden), **S** = Schaufenster (schön oder
@@ -21,14 +21,18 @@ Rate-Folien ist der erste Zustand die Frage.
 | 03 Kommentare | Linus | 5 (3,25, solange `besuch` und `top-kommentar` auf die Prod-Daten warten) |
 | 04 Rhythmus | Jan | 4 |
 | 05 Thumbnails & Titel | Linus | 5 |
+| 06 Geld & Produkte | Jan | 5 |
 | Selbstexperiment FERNBEDIENT | beide | 3 |
 | Danke + Fragen | beide | 2 |
 
-Rhythmus kommt vor Thumbnails & Titel, damit Jan und Linus Kapitel für Kapitel wechseln und das
-Titel-Kapitel mit den A/B-Tests direkt in unser eigenes Experiment führt.
+Rhythmus kommt vor Thumbnails & Titel, damit Jan und Linus Kapitel für Kapitel wechseln. Das
+Geld-Kapitel (Jan) sitzt zwischen Thumbnails & Titel (Linus) und unserem Experiment: Es endet bei
+unserem eigenen Kanal ohne Code und ohne Werbung und übergibt von dort an „Wie wir überhaupt zu
+unseren Abos gekommen sind“. Die A/B-Tests kommen im Experiment als „vier Titel, ganz wie die
+Großen“ zurück (siehe ENTSCHEIDUNGEN.md).
 
-Acht Rate-Momente: erstes Video, acht Minuten, „einfach“, Tempo, Herzen, Update-Rennen, Farbe
-der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
+Zwölf Rate-Momente: erstes Video, acht Minuten, „einfach“, Tempo, Herzen, Update-Rennen, Farbe
+der Szene, Titel-Rekord, Sponsor oder Abo-Bitte, Akara, ein Gerät, die Zahl im Code. Dazwischen Namen, Lacher und zwei Live-Zähler.
 
 ## Folien
 
@@ -40,7 +44,7 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 4 | `was` | start | jan | 1 | S | 0 | 39 Kanäle, alles Öffentliche, seit Mai gespeichert |  |
 | 5 | `warum` | start | jan | 1 | S | 5 | Warum? Fortwährende, nicht aufhaltbare Eskalation |  |
 | 6 | `wie` | start | linus | 1,25 | Z | 0 | Seit Mai kam im Schnitt alle 3,4 Sekunden ein neuer Messwert dazu |  |
-| 7 | `abfragen` | start | linus | 0,75 | S | 0 | Wir haben die Abozahl von haus:automation 26.625-mal abgefragt, sie hat sich einmal geändert | requires haus_automation |
+| 7 | `abfragen` | start | linus | 0,75 | S | 0 | Wir haben die Abozahl von haus:automation 26.646-mal abgefragt, sie hat sich einmal geändert | requires haus_automation |
 | 8 | `raum` | raum | jan | 1,5 | Z | 2 | 15 von 39 Kanälen, aber sechs von zehn Aufrufen sitzen hier |  |
 | 9 | `festland` | raum | jan | 0,5 | S | 0 | 693 von 741 Kanalpaaren teilen sich Kommentierende, die Szene hängt also fast komplett zusammen |  |
 | 10 | `kapitel-videos` | videos | linus | 0,25 | K | 0 | Videos & Shorts |  |
@@ -79,13 +83,30 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 43 | `elf-titel` | thumbnails | linus | 1,25 | S | 1 | simon42 hat für dieses Video 10 Titel ausprobiert | requires simon42 |
 | 44 | `kein-rezept` | thumbnails | linus | 0,75 | Z | 0 | Dem Publikum ist ein Fragezeichen im Titel egal: 61 zu 64 |  |
 | 45 | `sowie` | thumbnails | linus | 1 | S | 0 | Von 88 Titeln mit „sowie“ sind 83 von smartrev |  |
-| 46 | `fernbedient` | experiment | beide | 1,5 | S | 0 | Unser Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille |  |
-| 47 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene, relativ |  |
-| 48 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
-| 49 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 506.000 Aufrufen |  |
-| 50 | `danke` | danke | beide | 0,75 | T | 4 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
+| 46 | `kapitel-geld` | geld | jan | 0,25 | K | 0 | Geld & Produkte |  |
+| 47 | `werbung-wo` | geld | jan | 0,75 | Z | 1 | Der Sponsor kommt in der ersten Hälfte, die Bitte ums Abo am Schluss |  |
+| 48 | `aqara-welle` | geld | jan | 0,75 | Z | 0 | Zu den Prime Deal Days hatten 9 Kanäle in 71 Stunden ein Video mit Aqara-Code oder Werbehinweis |  |
+| 49 | `akara` | geld | jan | 0,75 | S | 1 | YouTubes Untertitel schreiben Aqara, Dreame und Narwal fast nie richtig |  |
+| 50 | `ein-geraet` | geld | jan | 0,75 | S | 1 | Aqara FP2 und UGREEN DXP4800 Plus standen bei je 11 von 39 Kanälen im Titel |  |
+| 51 | `links` | geld | jan | 0,75 | Z | 0 | In euren Beschreibungen führen 38 % der Links zu Amazon und 40 % zu euren eigenen Seiten und Kanälen |  |
+| 52 | `codes` | geld | jan | 1 | S | 3 | Die Zahl hinter eurem Namen ist in sieben von acht Fällen der Rabatt in Prozent |  |
+| 53 | `fernbedient` | experiment | beide | 1,5 | S | 0 | Unser Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille |  |
+| 54 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene, relativ |  |
+| 55 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
+| 56 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 518.000 Aufrufen |  |
+| 57 | `danke` | danke | beide | 0,75 | T | 4 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
 
-50 Folien, davon 48 mit der Standard-Anwesenheit sichtbar; geplant 40,5 Min., ohne übersprungene 38,75 Min.
+57 Folien, davon 55 mit der Standard-Anwesenheit sichtbar; geplant 45,5 Min., ohne übersprungene 43,75 Min.
+
+## Was sich seit der dritten Fassung geändert hat
+
+- Neues Kapitel 06 Geld & Produkte (Jan, sieben Folien, 5 Min.) zwischen Thumbnails & Titel und dem
+  Experiment, neuer Tab „Geld“. Grundlage: `recherche-sponsoren/` (sechs Recherchen, zwei
+  unabhängige Prüfungen, `VERIFY.md`); `links` und die Ausnahmen auf `codes` kamen danach auf Wunsch
+  dazu und sind von Hand geprüft (`VERIFY.md`, Nachtrag).
+- Neuer Arbeits-Snapshot `data/csv-2026-10-30b` (30.10., 17:08 UTC). Geänderte Zahlen in
+  `AENDERUNGEN.md`; zwei Überschriften ändern sich (`abfragen`, `live-raum`).
+- `kapitel-thumbnails` sagt nicht mehr „das letzte Kapitel“, `sowie` übergibt an Jan.
 
 ## Was sich seit der zweiten Fassung geändert hat
 
@@ -148,6 +169,13 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 - `elf-titel`: alle Titel des Videos mit Zeitraum, observation_n, kanonisch; Gesamtzahl Titel, Videos mit mehr als einem Titel/Thumbnail.
 - `kein-rezept`: Duelle mit genau einem Fragezeichen und die Wahl des Publikums.
 - `sowie`: je Kanal das Titelwort mit dem höchsten Besitzanteil; erster Shelly-Titel (raum 03).
+- `kapitel-geld`: Anteil langer Videos mit Amazon-Link, Rabattcodes, Videos mit Sponsor-Ansage (aus `codes`, `werbung-wo`).
+- `werbung-wo`: erste Sponsor-Ansage und erste Abo-Bitte je langem Video im Transkript, Position in Zehnteln der Laufzeit.
+- `aqara-welle`: Marken mit Code oder Werbehinweis in der Beschreibung oder als Sponsor gesprochen; die breiteste 72-Stunden-Welle, die breiteste Woche jeder anderen Marke.
+- `akara`: Marken in automatischen Untertiteln, richtig gegen verhört; sevDesk-Schreibweisen für die Notiz.
+- `ein-geraet`: Einzelgeräte in allen Titelfassungen, Kanäle je Gerät, je Kanal für die Zählung im Raum.
+- `links`: alle Links in der aktuellen Beschreibung langer Videos nach Art der Adresse; die Beschreibung mit den meisten Links.
+- `codes`: Rabattcodes in allen Beschreibungsfassungen, Zahl am Ende gegen Prozentsatz daneben, Ausnahmen, Rekord-Code, Amazon-Anteil; unsere eigene Zeile zur Werbung.
 - `fernbedient`: Uploads, Aufrufe, Varianten des ersten Videos, letzter Upload, Abos; Willkommens-Kommentare (Prod-Aggregat).
 - `champion`: Abo-Verlauf FERNBEDIENT je Tag, letzte Änderung; Zeit, die simon42 und Spiel und Zeug für dieselbe Zahl Abos brauchen.
 - `hof`: Gastspiel-Erwähnungen (Videos, Kanäle), Zitat, Hühner, Traktoren, Abstand Gastspiel → Upload der Talks (szene G01, G02).

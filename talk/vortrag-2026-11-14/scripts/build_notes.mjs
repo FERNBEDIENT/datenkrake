@@ -19,7 +19,7 @@ const room = Attendees.room(data);
 
 const PART_TITLES = {
   start: "Start", raum: "Ein Blick in den Raum", videos: "01 Videos & Shorts", sprache: "02 Wie die Szene spricht",
-  kommentare: "03 Kommentare", rhythmus: "04 Rhythmus", thumbnails: "05 Thumbnails & Titel",
+  kommentare: "03 Kommentare", rhythmus: "04 Rhythmus", thumbnails: "05 Thumbnails & Titel", geld: "06 Geld & Produkte",
   experiment: "Selbstexperiment FERNBEDIENT", danke: "Danke + Fragen",
 };
 const PERSON = { jan: "Jan", linus: "Linus" };

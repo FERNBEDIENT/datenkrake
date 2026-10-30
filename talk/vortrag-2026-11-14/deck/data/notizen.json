@@ -766,7 +766,7 @@
     "typ": "Kapitel",
     "minuten": 0.25,
     "absaetze": [
-      "Kapitel fünf, das letzte: das Schaufenster, also Thumbnails und Titel. Und das Schaufenster wird ständig umgeräumt: {{elf-titel.values.videos_multi_title|num}} Videos hatten mehr als einen Titel, {{elf-titel.values.videos_multi_thumb|short}} mehr als ein Thumbnail."
+      "Kapitel fünf: das Schaufenster, also Thumbnails und Titel. Und das Schaufenster wird ständig umgeräumt: {{elf-titel.values.videos_multi_title|num}} Videos hatten mehr als einen Titel, {{elf-titel.values.videos_multi_thumb|short}} mehr als ein Thumbnail."
     ],
     "methode": "{{elf-titel.method}} n = {{elf-titel.n|num}} Videos, {{elf-titel.window}}, Stand {{meta.snapshot_label}}."
   },
@@ -827,7 +827,7 @@
     ],
     "absaetze": [
       "Bei YouTube kann man für ein Video mehrere Titel testen. YouTube verteilt, wie oft welcher Titel gezeigt wird, aber welcher bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit. Simon, oben steht dein Video vom {{elf-titel.record.published|dateLong}}. Was meint ihr: Wie viele Titel hatte es?",
-      "[Klick] Es waren {{elf-titel.record.n_titles|num}}, so viele wie bei keinem anderen Video, das wir gesehen haben. [Titel vorlesen] Gewählt hat das Publikum am Ende {{elf-titel.record.current_title|quote}}, und den seht ihr jetzt oben.",
+      "[Klick] Es waren {{elf-titel.record.n_titles|num}}, so viele wie bei keinem anderen Video, das wir gesehen haben. [Titel vorlesen] Oben steht der Titel, den das Video am {{meta.snapshot_label}} trug. [Wenn darunter „Test läuft noch“ steht:] Entschieden ist da noch nichts. Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit.",
       "Dein Video über das smarte Kinderzimmer aus dem Mai hatte übrigens {{elf-titel.simon42_video.n_titles|num}} Titel, bis hin zu „Die Boomer haben recht“.",
       "Simon testet Titel bei {{elf-titel.by_channel[ch=simon42].multi_title_share|share0}} seiner Videos."
     ],
@@ -883,10 +883,120 @@
         "text": "Und T-Flow setzt in {{sowie.title_traits[ch=t_flow].exclamation_share|share0}} seiner Titel ein Ausrufezeichen.",
         "sonst": "Ein Ausrufezeichen steht beim mittleren Kanal in {{sowie.values.median_exclamation_share|share0}} der Titel."
       },
-      "Damit sind wir mit den Daten der anderen durch, und jetzt kommen unsere eigenen."
+      "Damit sind wir mit den Titeln durch. Bleibt die Frage, womit ihr das alles bezahlt, und die stellt Jan."
+    ],
+    "uebergabe": "[Übergabe an Jan]",
+    "methode": "{{sowie.method}} n = {{sowie.n|num}} Kanäle, Stand {{meta.snapshot_label}}."
+  },
+  "kapitel-geld": {
+    "sprecher": "jan",
+    "typ": "Kapitel",
+    "minuten": 0.25,
+    "absaetze": [
+      "Kapitel sechs: Geld. Sponsoring zahlt bei vielen von euch die Miete, und genau so entspannt schauen wir es uns an. Wir selbst haben damit keinerlei Erfahrung, dazu am Ende mehr."
+    ],
+    "methode": "Amazon-Links in der aktuellen Beschreibung von {{codes.values.long_descriptions|num}} langen Videos, Rabattcodes in allen gespeicherten Beschreibungsfassungen, Sponsor-Ansagen in den Untertiteln; Einzelheiten auf den nächsten Folien. Stand {{meta.snapshot_label}}."
+  },
+  "werbung-wo": {
+    "sprecher": "jan",
+    "typ": "Zusammenhang",
+    "minuten": 0.75,
+    "regie": [
+      "[Raum raten lassen, 10 s]",
+      "[auf Klick: Auflösung zeigen]"
+    ],
+    "absaetze": [
+      "Eine Frage, die ihr euch bei jedem Video stellt: Wo kommt der Sponsor hin, und wo die Bitte ums Abo? Wir haben in euren Untertiteln nach den typischen Sätzen gesucht. Was schätzt ihr?",
+      "[Klick] Der Sponsor kommt nach vorn: {{werbung-wo.values.sponsor_first_half|share0}} der Ansagen fallen in die erste Hälfte, im letzten Viertel liegen gerade mal {{werbung-wo.values.sponsor_last_quarter|share0}}.",
+      "Die Bitte ums Abo gehört dagegen in den Abspann, {{werbung-wo.values.abo_last_quarter|share0}} davon kommen im letzten Viertel. Abgesprochen hat das vermutlich niemand, trotzdem machen es fast alle so."
+    ],
+    "methode": "{{werbung-wo.method}} n = {{werbung-wo.n|num}} lange Videos mit Transkript von {{werbung-wo.values.channels_with_transcript|num}} Kanälen, davon {{werbung-wo.values.sponsor_videos|num}} mit Sponsor-Ansage und {{werbung-wo.values.abo_videos|num}} mit Abo-Bitte; {{werbung-wo.window}}, Stand {{meta.snapshot_label}}. Ohne {{werbung-wo.values.sponsor_top_channel}}, den Kanal mit den meisten Ansagen, liegen {{werbung-wo.values.sponsor_last_quarter_without_top|share1}} der Sponsor-Ansagen im letzten Viertel."
+  },
+  "aqara-welle": {
+    "sprecher": "jan",
+    "typ": "Zusammenhang",
+    "minuten": 0.75,
+    "regie": [
+      "[auf die blauen Punkte zeigen: die sind heute hier]"
+    ],
+    "absaetze": [
+      "Jetzt zu den Marken. Anfang Oktober waren die Prime Deal Days, und Aqara hatte offenbar früh gebucht: In {{aqara-welle.values.span_hours|int}} Stunden hatten {{aqara-welle.values.channels|num}} der {{meta.channels_visible}} Kanäle ein Video mit Aqara-Code oder Werbehinweis. Die blauen Punkte sitzen heute hier.",
+      "Keine andere Marke kam je auf mehr als {{aqara-welle.values.next_brand_channels_7d|num}} Kanäle in einer Woche. Ein paar von euch sehen hier vermutlich zum ersten Mal, wer am selben Wochenende denselben Partner hatte."
+    ],
+    "methode": "{{aqara-welle.method}} Uploads vom {{aqara-welle.values.first_utc|dateLong}} bis {{aqara-welle.values.last_utc|dateLong}}, jedes Video von Hand gelesen; die nächstbreiteste Welle hatte {{aqara-welle.other_brands.0.brand}} im {{aqara-welle.other_brands.0.week_from|monthLong}}. Reine Amazon-Linklisten zählen nicht. n = {{aqara-welle.n|num}} Videos mit einer der {{aqara-welle.values.brands_checked|num}} Marken, {{aqara-welle.window}}, Stand {{meta.snapshot_label}}."
+  },
+  "akara": {
+    "sprecher": "jan",
+    "typ": "Schaufenster",
+    "minuten": 0.75,
+    "regie": [
+      "[Raum raten lassen, 5 s]",
+      "[auf Klick: die Marken]"
+    ],
+    "absaetze": [
+      "Bleiben wir bei Aqara. Das hier sind vier Wörter aus euren automatischen Untertiteln. Welche Marken sind das?",
+      "[Klick] {{akara.rows[brand=Aqara].top_wrong}} ist Aqara: Von {{akara.rows[brand=Aqara].total|num}} Nennungen sind nur {{akara.rows[brand=Aqara].right_n|num}} richtig geschrieben. Aus Dreame wird {{akara.rows[brand=Dreame].top_wrong}}, aus Narwal {{akara.rows[brand=Narwal].top_wrong}}. Fairerweise sagen die meisten von uns auch „Akara“.",
+      {
+        "nurWennDa": "spiel_und_zeug",
+        "text": "Andreas, bei dir ist es noch schöner. sevDesk, das du seit {{akara.values.sevdesk.first_spoken|monthLong}} ansagst, steht in deinen Untertiteln in {{akara.values.sevdesk.spellings|num}} Schreibweisen, von „das Heft ist“ bis „Tesco seine Web“, und in keinem einzigen Video richtig.",
+        "sonst": "Den Rekord hält sevDesk bei Spiel und Zeug: seit {{akara.values.sevdesk.first_spoken|monthLong}} in {{akara.values.sevdesk.spellings|num}} Schreibweisen, von „das Heft ist“ bis „Tesco seine Web“, und in keinem einzigen Video richtig."
+      }
+    ],
+    "methode": "{{akara.method}} n = {{akara.n|num}} Videos mit automatischen Untertiteln, {{akara.window}}, Stand {{meta.snapshot_label}}. sevDesk: {{akara.values.sevdesk.mentions|num}} Nennungen in {{akara.values.sevdesk.videos|num}} Videos, richtig geschrieben in {{akara.values.sevdesk.right_videos|num}} Transkripten."
+  },
+  "ein-geraet": {
+    "sprecher": "jan",
+    "typ": "Schaufenster",
+    "minuten": 0.75,
+    "regie": [
+      "[Raum raten lassen, 10 s]",
+      "[auf Klick: die Zahlen]"
+    ],
+    "absaetze": [
+      "Jetzt die Produkte. Welches dieser vier Geräte stand bei den meisten Kanälen im Titel: der Präsenzmelder, die Kamera, das Schloss oder das NAS?",
+      "[Klick] Gleichstand: Aqaras FP2 und das UGREEN DXP4800 Plus stehen bei je {{ein-geraet.rows[device=FP2].channels|num}} von {{meta.channels_visible}} Kanälen im Titel. Dass ausgerechnet ein NAS hier vorn liegt, hätten wir auch nicht gedacht.",
+      "Der FP2 ist schon seit {{ein-geraet.rows[device=FP2].first_day|monthLong}} dabei, das NAS erst seit {{ein-geraet.rows[device=DXP4800 Plus].first_day|monthLong}}."
+    ],
+    "methode": "{{ein-geraet.method}} n = {{ein-geraet.n|num}} Videos, {{ein-geraet.window}}, Stand {{meta.snapshot_label}}. Ohne Shorts liegt der FP2 mit {{ein-geraet.rows[device=FP2].channels_long|num}} Kanälen vor dem NAS mit {{ein-geraet.rows[device=DXP4800 Plus].channels_long|num}}."
+  },
+  "links": {
+    "sprecher": "jan",
+    "typ": "Zusammenhang",
+    "minuten": 0.75,
+    "regie": [
+      "[bei „Rekord“ auf die Karte rechts zeigen]"
+    ],
+    "absaetze": [
+      "Wo wir schon bei Geräten sind: Die meisten davon verlinkt ihr in der Beschreibung. Dort stehen {{links.values.links|short}} Links, und wir haben nachgeschaut, wohin sie führen. {{links.rows[kind=amazon].share|share0}} gehen zu Amazon, und ungefähr genauso viele, {{links.values.own_share|share0}}, zu euch selbst, also zu euren Websites, Social-Media-Profilen und Unterstützer-Seiten.",
+      "Andere Partnerprogramme als Amazon kommen zusammen auf {{links.rows[kind=partner].share|share1}}. Bei {{links.rows[kind=own_short].share|share0}} der Links sehen wir nur einen eigenen Kurzlink und nicht, wohin er führt.",
+      "Eine typische Beschreibung hat {{links.values.median_links|num}} Links. Den Rekord hält Jan Pörtner mit {{links.record.links|num}} Links in einer einzigen Beschreibung, {{links.record.amazon|num}} davon zu Amazon. Bei {{links.record.chars|num}} Zeichen ist das alle {{links.record.chars_per_link|int}} Zeichen ein Link."
+    ],
+    "methode": "{{links.method}} n = {{links.n|num}} lange Videos, {{links.values.links|num}} Links, {{links.window}}, Stand {{meta.snapshot_label}}. Rekord: „{{links.record.title}}“ vom {{links.record.published|dateLong}}; Platz zwei hat {{links.record.second_links|num}} Links."
+  },
+  "codes": {
+    "sprecher": "jan",
+    "typ": "Schaufenster",
+    "minuten": 1,
+    "regie": [
+      "[Raum raten lassen, 5 s]",
+      "[Klick 1: Auflösung]",
+      "[Klick 2: die Ausnahmen]",
+      "[Klick 3: unsere Kachel]"
+    ],
+    "absaetze": [
+      "Neben den Links stehen oft Codes. Hier seht ihr eure eigenen, und fast alle haben hinten eine Zahl. Was bedeutet die?",
+      "[Klick] Die Zahl ist der Rabatt: Steht ein Prozentsatz daneben, passt er bei {{codes.values.number_is_pct|num}} von {{codes.values.number_and_pct|num}} Codes genau.",
+      {
+        "nurWennDa": "simon42",
+        "text": "Den großzügigsten Code hat Simon: {{codes.record.pct|num}} Prozent auf einen Cloud-Speicher-Tarif bei {{codes.record.brand}}.",
+        "sonst": "Den großzügigsten Code hat simon42: {{codes.record.pct|num}} Prozent auf einen Cloud-Speicher-Tarif bei {{codes.record.brand}}."
+      },
+      "[Klick] Und wo passt die Zahl nicht? Das sind nur {{codes.mismatch.length|num}} Codes. Bei Spiel und Zeug steht die Jahreszahl im Code, SUZ2024 bis SUZ2026, und bei SIMON42 ist die 42 einfach der Kanalname, ausgerechnet beim Rekord-Code. Bei SPIELDH2300 steckt die Modellnummer des NAS drin.",
+      "[Klick] Und unser eigener Code? Da steht, wie bei Home Assistant, „Unbekannt“. In unserer Beschreibung steht stattdessen „{{codes.values.fernbedient.werbung_line}}“, und bei {{channels.fernbedient.subs|num}} Abos hat auch noch keine Firma nachgefragt.",
+      "Wie wir überhaupt zu diesen {{channels.fernbedient.subs|num}} Abos gekommen sind, erzählen wir jetzt zu zweit."
     ],
     "uebergabe": "[Übergabe an beide]",
-    "methode": "{{sowie.method}} n = {{sowie.n|num}} Kanäle, Stand {{meta.snapshot_label}}."
+    "methode": "{{codes.method}} {{codes.values.codes|num}} Codes von {{codes.values.code_channels|num}} Kanälen in {{codes.values.code_videos|num}} Videos; 5 oder 10 Prozent bei {{codes.values.share_5_or_10|share0}} der {{codes.values.offers|num}} Kombinationen aus Kanal, Code und Prozentsatz. Rekord: {{codes.record.code}}, {{codes.record.videos|num}} Videos vom {{codes.record.first_day|dateLong}} bis {{codes.record.last_day|dateLong}}. n = {{codes.n|num}} Videos mit gespeicherter Beschreibung, Stand {{meta.snapshot_label}}."
   },
   "fernbedient": {
     "sprecher": "beide",

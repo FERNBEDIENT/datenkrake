@@ -169,7 +169,7 @@ files are listed in `index.html` in chapter order.
 Deck.slide({
   id: 'shorts',             // unique; URL hash #shorts; also the key in deck-data facts and notizen.json
   title: 'Shorts',          // optional short name for the presenter's slide list
-  part: 'videos',           // start | raum | videos | sprache | kommentare | rhythmus | thumbnails | experiment | danke
+  part: 'videos',           // start | raum | videos | sprache | kommentare | rhythmus | thumbnails | geld | experiment | danke
   speaker: 'linus',         // jan | linus | beide
   type: 'zusammenhang',     // zusammenhang | schaufenster | kapitel | titel
   minutes: 1,               // planned speaking time

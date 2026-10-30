@@ -371,8 +371,13 @@
       // the video as HA shows media: a tile with the title as name, "Kanal · Datum" as state
       var views = rec.views != null ? " · " + F.short(rec.views) + " Aufrufe" + (rec.views_measured ? " am " + F.dayMonth(rec.views_measured) : "") : "";
       var before = who + " · " + F.date(rec.published) + views;
-      var after = "Vom Publikum gewählt, per Klicks und Wiedergabezeit" +
-        (winner ? " · in " + F.num(winner.observation_n) + " Abfragen gesehen" : "");
+      // Still testing when more than one title was seen on the last day we saw any of them: then
+      // nothing is chosen yet (on 30.10. three titles ran again).
+      var lastDay = titles.reduce(function (m, r) { return r.last_seen > m ? r.last_seen : m; }, "");
+      var running = titles.filter(function (r) { return r.last_seen === lastDay; }).length;
+      var after = running > 1
+        ? "Test läuft noch: " + F.num(running) + " Titel am " + F.dayMonth(lastDay) + " gesehen"
+        : "Vom Publikum gewählt, per Klicks und Wiedergabezeit" + (winner ? " · in " + F.num(winner.observation_n) + " Abfragen gesehen" : "");
       var tile = K.tile({ icon: "youtube", name: winner ? winner.title : rec.current_title || F.EMPTY, state: before, color: "room" });
       v.add(tile);
       var row = revealRow(K, "Titelverlauf zeigen");

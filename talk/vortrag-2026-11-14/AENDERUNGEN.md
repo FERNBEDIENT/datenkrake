@@ -1,7 +1,8 @@
 # Was sich an den Zahlen geändert hat
 
 Für Jan, damit dich auf der Bühne nichts überrascht. Alle neuen Zahlen kommen aus
-`deck/data/deck-data.json`, Snapshot vom 30.10.2026, 03:09 UTC, nur die 39 Kiosk-Kanäle.
+`deck/data/deck-data.json`, Snapshot vom 30.10.2026, 17:08 UTC (bis zum Geld-Kapitel 03:09 UTC),
+nur die 39 Kiosk-Kanäle.
 Gerechnet von `scripts/build_deck_data.py`, je Folie eine Datei in `scripts/sql/`.
 
 Quellen der alten Zahlen: **v2** = dein Hauptentwurf (Kiosk-Stand 17.10.), **B** = B-Seite
@@ -14,6 +15,38 @@ Browser diese Anteile aus den Schaltern neu.
 Die Gründe heißen kurz: **neue Daten** (zwölf Tage mehr), **Definition** (anders gezählt, meist
 so wie der Kiosk es tut), **ausgeblendet** (die acht versteckten Kanäle sind raus), **Falle**
 (eine bekannte Datenfalle angewendet), **Fehler** (der alte Wert stimmte nicht).
+
+## Neuer Snapshot am 30.10., 17:08 UTC, und das Geld-Kapitel
+
+Das Deck rechnet jetzt auf `data/csv-2026-10-30b` (14 Stunden neuer als der Stand oben). Fast
+alles bewegt sich um weniger als ein Prozent. Was du merkst:
+
+- **`abfragen`**: Die Abozahl von haus:automation ist jetzt 26.646-mal abgefragt (vorher 26.625),
+  geändert hat sie sich weiter einmal.
+- **`live-raum`**: Die Videos der letzten 7 Tage stehen beim Snapshot bei 518.000 statt 506.000
+  Aufrufen; auf der Bühne zählt die Folie ohnehin live.
+- **`elf-titel`**: Beim Heizungsvideo von simon42 läuft der Titeltest wieder. Seit dem 24.10. sind
+  zwei neue Titel dazugekommen, am 30.10. waren drei gleichzeitig zu sehen, und der aktuelle Titel
+  ist jetzt „Heizung vs. Smart Home: Warum du manche Thermostate sofort ausbauen solltest“. Die
+  Folie sagt deshalb „Test läuft noch“ statt „vom Publikum gewählt“, die Notiz entsprechend. Es
+  bleiben 10 Titel.
+- **`festland`**: Die Datenkrake hat das Kanal-Netz neu gelegt, die Punkte stehen an anderen
+  Stellen. Die Zahlen (693 von 741 Paaren) sind gleich.
+- **`emoji`**: Bei ein paar Kanälen haben zwei Emoji jetzt die Plätze getauscht; die Überschrift
+  (💙 bei simon42) bleibt.
+- Sonst nur kleine Verschiebungen: Alex Kly hat eine Woche mehr in der laufenden Serie (6 statt 5),
+  Richard Polzer 685 statt 684 Abos, ein Release-Video mehr im Update-Rennen, ein Titeltest mehr
+  bei `kein-rezept`.
+
+Neu ist Kapitel 06 **Geld & Produkte** (deine Folien, 5 Minuten, nach Thumbnails & Titel). Alle
+Zahlen dort sind neu und geprüft (`recherche-sponsoren/VERIFY.md`): Sponsor-Ansage in der ersten
+Hälfte (86 %), Abo-Bitte im letzten Viertel (64 %), 9 Kanäle mit Aqara in 71 Stunden zu den Prime
+Deal Days, „Akara“ (Aqara 24-mal richtig bei 2.229 Nennungen), FP2 und DXP4800 Plus je bei 11 von
+39 Kanälen im Titel, 38 % der Links zu Amazon und der Rekord von 79 Links bei Jan Pörtner, und die
+Zahl im Rabattcode als Rabatt in 59 von 68 Fällen. In der Prüfung durchgefallen und deshalb
+nicht auf den Folien: „AliExpress ist Platz zwei der Shops“ (ein Shop eines Kanals steht öfter da) und
+„Link in der Beschreibung: von jedem fünften auf jedes zweite Video“ (das war ein Wechsel der
+Schreibweise in den Untertiteln).
 
 ## Diese Aussagen halten so nicht mehr
 

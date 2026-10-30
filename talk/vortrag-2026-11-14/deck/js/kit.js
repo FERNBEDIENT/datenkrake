@@ -548,6 +548,7 @@
     { id: "kommentare", label: "Kommentare" },
     { id: "rhythmus", label: "Rhythmus" },
     { id: "thumbnails", label: "Thumbnails" },
+    { id: "geld", label: "Geld" },
     { id: "experiment", label: "Experiment" },
     { id: "danke", label: "Danke" },
   ];

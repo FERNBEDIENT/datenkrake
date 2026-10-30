@@ -234,7 +234,8 @@
   display: flex;
   align-items: center;
   gap: var(--ha-space-2);
-  padding: 0 var(--ha-space-4);
+  /* HA pads view tabs with 16 px; 12 px so that ten tabs fit next to search and Assist at zoom 2 */
+  padding: 0 var(--ha-space-3);
   font-size: var(--ha-font-size-m);
   font-weight: var(--ha-font-weight-medium);
   white-space: nowrap;

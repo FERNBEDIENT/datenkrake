@@ -140,7 +140,8 @@ comparison in `vergleich/`.
   39 channels in three columns with a switch each, which HA's person page does not have.
 - **Logbook** uses the list layout of the 2026.10 logbook (icon node on a rail, subject in medium
   weight, time below), with the message inline after the subject.
-- **Top bar actions**: search and Assist only (no pencil), so nine view tabs fit at zoom 2.
+- **Top bar actions**: search and Assist only (no pencil). With the tenth tab (Geld) the tabs use
+  12 instead of HA's 16 px side padding (`.ha-tab` in `kit.css`), so ten view tabs fit at zoom 2.
 - **Layout presets.** HA sections views size cards freely; the deck limits itself to the
   presets `12`, `8+4`, `6+6` and `4+4+4` (`K.view({ layout })`) so slides line up with each
   other.

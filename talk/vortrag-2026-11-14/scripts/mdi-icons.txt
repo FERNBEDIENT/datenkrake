@@ -219,3 +219,13 @@ presentation-play
 account-multiple-plus
 source-commit
 emoticon-confused-outline
+cart-outline
+bullhorn-outline
+bell-outline
+closed-caption-outline
+motion-sensor
+lock-smart
+cctv
+tablet
+dialpad
+tag-off-outline
