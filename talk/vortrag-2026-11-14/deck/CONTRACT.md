@@ -209,9 +209,20 @@ keep state outside `el`.
 
 - `room`: a creator who is in the room. HA's primary blue `#009ac7`.
 - `point`: the one record or answer the slide is about. HA's accent orange `#ff9800`, used once per slide.
-- `rest`: everything else. HA grey `#7a7a7a` (neutral-50).
+- `rest`: everything else. HA grey (neutral-40 since the design review).
 
 No other colours in charts, except where colour is the data (thumbnail colours).
+
+Blue only separates something when the chart mixes creators in the room with other
+channels. So:
+
+- A chart that shows **only** creators in the room has grey bars and the answer (or the
+  one or two names the headline is about) in orange. No blue in it. The context line says
+  „nur Kanäle im Raum“.
+- A chart that mixes room and non-room channels uses blue for the room, grey for the rest,
+  orange for the answer, and its context line ends with „Blau: heute hier.“
+- Value labels only on the highlighted bars (and at most the first and last), not on
+  every bar. At most 12 rows per ranking; more rows means a cut-out, said in the context line.
 
 ## Notes
 
