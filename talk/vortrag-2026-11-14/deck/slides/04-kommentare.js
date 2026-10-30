@@ -259,11 +259,13 @@
   });
 
   // ---------- 30 · Emoji ----------
-  // Skin tones are merged (👍🏻 counts as 👍), as the number review asked.
+  // Each comment section shows its own emoji, not its most frequent one: 👍 leads almost
+  // everywhere, so that would be the same picture fifteen times. Own = the largest factor between
+  // its share in this comment section and its share in the whole scene (fact rows "signature").
   var EMOJI_Q = "Wer erkennt sein Emoji?";
-  function emojiByChannel(fact) {
+  function emojiByChannel(rows) {
     var by = {};
-    (fact.rows_merged || fact.rows || []).forEach(function (r) {
+    (rows || []).forEach(function (r) {
       if (!r.ch || r.ch === SELF) return;
       (by[r.ch] = by[r.ch] || []).push(r);
     });
@@ -274,23 +276,40 @@
     var v = fact.values || {};
     return fact.rows_merged && v.merged ? v.merged : v;
   }
-  function emojiHeadline(ctx) {
-    var F = ctx.fmt;
+  // The channels on the slide (the room, or the biggest comment sections when nobody is here),
+  // one emoji each: the channel with the strongest emoji picks first, no emoji shows twice. A
+  // comment section without any emoji 10 times (no "signature" rows) shows its most frequent.
+  function emojiModel(ctx) {
     var fact = ctx.fact("emoji");
-    var by = emojiByChannel(fact);
-    var vals = emojiValues(fact);
-    var thumb = vals.most_common_top_emoji;
-    var keys = ctx.room.keys().filter(function (k) { return by[k] && by[k].length; });
-    if (!keys.length) {
-      return vals.channels_with_that_top != null ? "Bei " + F.num(vals.channels_with_that_top) + " von " + F.num(fact.n) + " Kanälen steht " + emo(thumb) + " vorn" : EMOJI_Q;
+    var top = emojiByChannel(fact.rows_merged || fact.rows);
+    var sig = emojiByChannel(fact.signature);
+    Object.keys(top).forEach(function (k) {
+      if (!sig[k]) sig[k] = top[k].map(function (r) { return Object.assign({}, r, { lift: 0, others_upper: Infinity }); });
+    });
+    var keys = ctx.room.keys().filter(function (k) { return sig[k] && sig[k].length; });
+    var inRoom = keys.length > 0;
+    if (!inRoom) {
+      keys = Object.keys(sig).filter(function (k) { return top[k]; })
+        .sort(function (a, b) { return top[b][0].count - top[a][0].count; }).slice(0, 10);
     }
-    var odd = keys.filter(function (k) { return !sameEmoji(by[k][0].emoji, thumb); })
-      .sort(function (a, b) { return by[b][0].count - by[a][0].count; });
-    if (odd.length) {
-      var k = odd[0];
-      return "Bei " + ctx.title(k) + " schlägt " + emo(by[k][0].emoji) + " " + (sameEmoji(thumb, "👍") ? "den Daumen" : emo(thumb));
-    }
-    return keys.length > 1 ? "Bei allen hier steht " + emo(thumb) + " vorn" : "Bei " + ctx.title(keys[0]) + " steht " + emo(thumb) + " vorn";
+    var pick = {}, taken = [];
+    keys.slice().sort(function (a, b) { return sig[b][0].lift - sig[a][0].lift; }).forEach(function (k) {
+      var r = sig[k].filter(function (s) { return !taken.some(function (t) { return sameEmoji(t, s.emoji); }); })[0];
+      if (r) { pick[k] = r; taken.push(r.emoji); }
+    });
+    keys = keys.filter(function (k) { return pick[k]; }).sort(function (a, b) { return pick[b].count - pick[a].count; });
+    var thumb = emojiValues(fact).most_common_top_emoji;
+    var withThumb = keys.filter(function (k) { return top[k] && sameEmoji(top[k][0].emoji, thumb); }).length;
+    return { pick: pick, keys: keys, inRoom: inRoom, thumb: thumb, withThumb: withThumb };
+  }
+  // The answer: the biggest own emoji that beats all other channels together, even against the
+  // upper bound for theirs (others_upper); else how many have 👍 first.
+  function emojiHeadline(ctx, m) {
+    var F = ctx.fmt;
+    var best = m.keys.filter(function (k) { return m.pick[k].count > m.pick[k].others_upper; })[0];
+    if (best) return "Bei " + ctx.title(best) + " steht " + emo(m.pick[best].emoji) + " öfter als bei allen anderen Kanälen zusammen";
+    if (!m.thumb || !m.keys.length) return EMOJI_Q;
+    return "Bei " + F.num(m.withThumb) + " von " + F.num(m.keys.length) + (m.inRoom ? " hier" : "") + " steht " + emo(m.thumb) + " vorn";
   }
   Deck.slide({
     id: "emoji",
@@ -302,55 +321,36 @@
     steps: 1,
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt, h = K.h;
-      var fact = ctx.fact("emoji");
-      var by = emojiByChannel(fact);
-      var vals = emojiValues(fact);
-      var thumb = vals.most_common_top_emoji;
-      var keys = ctx.room.keys().filter(function (k) { return by[k] && by[k].length; });
-      var inRoom = keys.length > 0;
-      if (!inRoom) keys = Object.keys(by); // nobody here: the biggest comment sections of the scene
-      keys.sort(function (a, b) { return by[b][0].count - by[a][0].count; });
-      var cut = keys.length > (inRoom ? 18 : 10);
-      keys = keys.slice(0, inRoom ? 18 : 10); // 18 cells fit in three rows of six
-      var n = keys.length;
-      var cols = n <= 15 ? 5 : 6;
-      var few = n <= 10; // up to two rows: the card hugs its content
-      var size = n <= 15 ? "var(--ha-font-size-5xl)" : "var(--ha-font-size-4xl)";
-
-      var v = K.view(el, { headline: EMOJI_Q, fill: !few, layout: "12" });
-      reserveHeadline(v.headline, [EMOJI_Q, emojiHeadline(ctx)]);
+      var m = emojiModel(ctx);
+      var n = m.keys.length;
+      var v = K.view(el, { headline: EMOJI_Q, fill: true, layout: "12" });
+      reserveHeadline(v.headline, [EMOJI_Q, emojiHeadline(ctx, m)]);
       var names = [];
+      // one emoji per channel, the name below it (hidden until the click)
+      var cols = n > 15 ? 6 : 5;
       var grid = h("div", { style: { display: "grid", gridTemplateColumns: "repeat(" + cols + ", minmax(0, 1fr))",
-        columnGap: "var(--ha-space-4)", rowGap: "var(--ha-space-3)", alignContent: "start", flex: few ? "none" : "1", minHeight: "0" } },
-        keys.map(function (k) {
-          var name = h("div", { style: { fontSize: "var(--ha-font-size-m)", lineHeight: "var(--ha-line-height-condensed)", whiteSpace: "nowrap",
-            overflow: "hidden", textOverflow: "ellipsis", color: inRoom ? "var(--primary-text-color)" : "var(--secondary-text-color)",
-            marginBottom: "var(--ha-space-1)" } }, ctx.title(k));
+        gridTemplateRows: "repeat(" + Math.ceil(n / cols) + ", minmax(0, 1fr))", columnGap: "var(--ha-space-4)", rowGap: "var(--ha-space-3)",
+        flex: "1", minHeight: "0", marginBottom: "var(--ha-space-3)" } },
+        m.keys.map(function (k) {
+          var name = h("div", { style: { maxWidth: "100%", fontSize: "var(--ha-font-size-l)", lineHeight: "var(--ha-line-height-condensed)",
+            whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+            color: m.inRoom ? "var(--primary-text-color)" : "var(--secondary-text-color)" } }, ctx.title(k));
           names.push(name);
-          // three emoji; only the first carries its count (the one the room can read from the back)
-          return h("div", { style: { minWidth: 0 } }, name,
-            h("div", { style: { display: "flex", gap: "var(--ha-space-2)", alignItems: "flex-start" } },
-              by[k].slice(0, 3).map(function (e, i) {
-                return h("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", minWidth: 0 } },
-                  h("span", { style: { fontFamily: K.EMOJI_FONT, fontSize: size, lineHeight: 1 } }, emo(e.emoji)),
-                  i === 0 ? h("span", { style: { fontSize: "var(--ha-font-size-m)", color: "var(--primary-text-color)", marginTop: "var(--ha-space-1)" } }, F.short(e.count)) : null);
-              })));
+          return h("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+            gap: "var(--ha-space-1)", minWidth: 0 } },
+            h("span", { style: { fontFamily: K.EMOJI_FONT, fontSize: "calc(48px * var(--deck-zoom))", lineHeight: 1 } }, emo(m.pick[k].emoji)),
+            name);
         }));
-      var thumbs = keys.filter(function (k) { return sameEmoji(by[k][0].emoji, thumb); }).length;
-      var merged = !!(fact.rows_merged && vals === (fact.values || {}).merged);
-      var how = (merged ? "Hauttöne zusammengefasst" : "Hauttöne getrennt gezählt") + ", Antworten der Creator mitgezählt";
-      var context = inRoom
-        ? (cut ? "Die " + F.num(n) + " größten Kommentarspalten hier" : "Häufigste Emoji je Kommentarspalte") + " (Zahl: das erste), " + how +
-          "; bei " + F.num(thumbs) + " von " + F.num(n) + " hier steht " + emo(thumb) + " vorn. " + stand(ctx)
-        : "Häufigste Emoji in den größten Kommentarspalten (Zahl: das erste), " + how + "; bei " +
-          F.num(vals.channels_with_that_top) + " von " + F.num(fact.n) + " Kanälen steht " + emo(thumb) + " vorn. " + stand(ctx);
-      var card = K.card({ content: [grid, h("div", { class: "context" }, context)], class: "ha-graph" });
-      v.add(card, { fill: !few });
-      el._parts = { headline: v.headline, names: names };
+      var context = (m.inRoom ? "" : "Die " + F.num(n) + " größten Kommentarspalten. ") +
+        "Je Kanal das Emoji, das am stärksten über dem Schnitt der " + F.num(ctx.value("meta.channels_visible", null)) +
+        " Kanäle liegt (mindestens 10-mal, sonst das häufigste; aus seinen 15 häufigsten), keins doppelt; Antworten der Creator zählen mit. Vorn steht bei " +
+        F.num(m.withThumb) + " von " + F.num(n) + (m.inRoom ? " hier " : " ") + emo(m.thumb) + ". " + stand(ctx);
+      v.add(K.card({ content: [grid, h("div", { class: "context" }, context)], class: "ha-graph" }), { fill: true });
+      el._parts = { headline: v.headline, names: names, answer: emojiHeadline(ctx, m) };
     },
     step: function (el, ctx, n) {
       var p = el._parts;
-      p.headline.textContent = n >= 1 ? emojiHeadline(ctx) : EMOJI_Q;
+      p.headline.textContent = n >= 1 ? p.answer : EMOJI_Q;
       p.names.forEach(function (nm) { ctx.kit.reveal(nm, n >= 1); });
     },
   });

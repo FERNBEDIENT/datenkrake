@@ -87,7 +87,8 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 - „Fünfmal so lang wie 2014“ fällt; die Längen-Folie vergleicht dieselben 9 Kanäle 2019 und 2026 (1,6-mal so lang).
 - Füllwort-Verhältnisse werden innerhalb einer Untertitel-Generation gerechnet, weil YouTube seit 2025 „äh“ und „ähm“ fast achtmal so oft ausschreibt.
 - Die Notizen lesen Werte über den Kanal-Schlüssel (`rows[ch=…]`), nicht über die Zeilennummer, damit der Snapshot vom 12.11. nichts vertauscht.
-- Ein Noto-Color-Emoji-Ausschnitt (80 Zeichen) liegt im Deck, damit die Emoji-Folie auf jedem Laptop gleich aussieht.
+- Ein Noto-Color-Emoji-Ausschnitt (104 Zeichen) liegt im Deck, damit die Emoji-Folie auf jedem Laptop gleich aussieht.
+- Die Emoji-Folie zeigt je Kommentarspalte ein Emoji, und zwar das, das dort am stärksten über dem Schnitt der Szene liegt (mindestens 10-mal), nicht das häufigste: Vorn steht bei 9 von 15 der Daumen, das gab fast überall dasselbe Bild. Kein Emoji steht doppelt; Richard Polzer hat keins 10-mal und zeigt sein häufigstes. Die Auflösung „simon42 hat mehr 💙 als alle anderen zusammen“ hält auch gegen die obere Grenze, die die Top-15-Listen der anderen erlauben (11.544 gegen höchstens 2.445).
 
 ## Nach der ersten Durchsicht (30.10.)
 

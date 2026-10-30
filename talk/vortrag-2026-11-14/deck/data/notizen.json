@@ -567,21 +567,25 @@
       "[Sind „Besuch“ und „Top-Kommentar“ in der Folienliste durchgestrichen (Daten fehlen noch), endet Kapitel 03 hier: letzten Absatz sagen, dann Übergabe an Jan]"
     ],
     "absaetze": [
-      "Und jetzt eine Runde Emoji-Raten. Das sind die häufigsten Emoji in euren Kommentarspalten, die Namen sind noch versteckt. Wer erkennt seine Kommentarspalte wieder?",
-      "[Klick] Bei den meisten von euch steht der Daumen vorn, bei manchen verrät das Emoji die Handschrift.",
+      "Und jetzt eine Runde Emoji-Raten. Bei den meisten von euch steht der Daumen vorn, das wäre ein langweiliges Raten. Deshalb seht ihr hier je Kommentarspalte das Emoji, das dort auffällig oft vorkommt, verglichen mit dem Rest der Szene. Die Namen sind noch versteckt. Wer erkennt seine Kommentarspalte wieder?",
       {
         "nurWennDa": "simon42",
-        "text": "Bei Simon steht das blaue Herz ganz vorn, vermutlich zu einem guten Teil von Simon selbst, denn eure Antworten zählen hier mit.",
-        "sonst": "Wo der Daumen nicht vorn steht, ist es oft die eigene Handschrift, denn die Antworten der Creator zählen mit."
+        "text": "[Klick] Bei Simon ist es das blaue Herz, und zwar öfter als bei allen anderen Kanälen zusammen. Vermutlich zu einem guten Teil von Simon selbst, denn eure Antworten zählen hier mit.",
+        "sonst": "[Klick] Wo es nach Handschrift aussieht, ist es oft die eigene, denn die Antworten der Creator zählen mit."
       },
       {
         "nurWennDa": "spiel_und_zeug",
-        "text": "Bei Andreas lacht die Kommentarspalte, da steht der Smiley mit den Lachtränen vorn.",
-        "sonst": "[eine Spalte ohne Daumen vorn heraussuchen und vorlesen]"
+        "text": "Bei Andreas lacht die Kommentarspalte, da steht der Smiley mit den Lachtränen.",
+        "sonst": "[eine Spalte heraussuchen und vorlesen]"
       },
       {
         "nurWennDa": "smartzeug",
-        "text": "Und bei Ugur lächelt sie freundlich.",
+        "text": "Bei Ugur guckt sie eher skeptisch.",
+        "sonst": "[weiter]"
+      },
+      {
+        "nurWennDa": "jan_poertner",
+        "text": "Und bei Jan Pörtner ist es der Pfeil nach rechts. Den hat sonst kein Kanal unter seinen 15 häufigsten Emoji.",
         "sonst": "[weiter]"
       },
       "[Nur wenn „Besuch“ und „Top-Kommentar“ übersprungen werden:] Damit sind wir durch die Kommentarspalten. Jan erzählt euch jetzt, wann die Szene das alles eigentlich hochlädt. [Übergabe an Jan]"

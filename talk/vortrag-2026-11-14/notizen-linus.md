@@ -1,6 +1,6 @@
 # Notizen Linus
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 15:05 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 15:15 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -250,25 +250,27 @@ _[auf Klick: Namen]_
 
 _[Sind „Besuch“ und „Top-Kommentar“ in der Folienliste durchgestrichen (Daten fehlen noch), endet Kapitel 03 hier: letzten Absatz sagen, dann Übergabe an Jan]_
 
-Und jetzt eine Runde Emoji-Raten. Das sind die häufigsten Emoji in euren Kommentarspalten, die Namen sind noch versteckt. Wer erkennt seine Kommentarspalte wieder?
+Und jetzt eine Runde Emoji-Raten. Bei den meisten von euch steht der Daumen vorn, das wäre ein langweiliges Raten. Deshalb seht ihr hier je Kommentarspalte das Emoji, das dort auffällig oft vorkommt, verglichen mit dem Rest der Szene. Die Namen sind noch versteckt. Wer erkennt seine Kommentarspalte wieder?
 
-[Klick] Bei den meisten von euch steht der Daumen vorn, bei manchen verrät das Emoji die Handschrift.
+**[nur wenn simon42 da]** [Klick] Bei Simon ist es das blaue Herz, und zwar öfter als bei allen anderen Kanälen zusammen. Vermutlich zu einem guten Teil von Simon selbst, denn eure Antworten zählen hier mit.
 
-**[nur wenn simon42 da]** Bei Simon steht das blaue Herz ganz vorn, vermutlich zu einem guten Teil von Simon selbst, denn eure Antworten zählen hier mit.
+**Sonst:** [Klick] Wo es nach Handschrift aussieht, ist es oft die eigene, denn die Antworten der Creator zählen mit.
 
-**Sonst:** Wo der Daumen nicht vorn steht, ist es oft die eigene Handschrift, denn die Antworten der Creator zählen mit.
+**[nur wenn Spiel und Zeug da]** Bei Andreas lacht die Kommentarspalte, da steht der Smiley mit den Lachtränen.
 
-**[nur wenn Spiel und Zeug da]** Bei Andreas lacht die Kommentarspalte, da steht der Smiley mit den Lachtränen vorn.
+**Sonst:** [eine Spalte heraussuchen und vorlesen]
 
-**Sonst:** [eine Spalte ohne Daumen vorn heraussuchen und vorlesen]
+**[nur wenn Smartzeug da]** Bei Ugur guckt sie eher skeptisch.
 
-**[nur wenn Smartzeug da]** Und bei Ugur lächelt sie freundlich.
+**Sonst:** [weiter]
+
+**[nur wenn Jan Pörtner da]** Und bei Jan Pörtner ist es der Pfeil nach rechts. Den hat sonst kein Kanal unter seinen 15 häufigsten Emoji.
 
 **Sonst:** [weiter]
 
 [Nur wenn „Besuch“ und „Top-Kommentar“ übersprungen werden:] Damit sind wir durch die Kommentarspalten. Jan erzählt euch jetzt, wann die Szene das alles eigentlich hochlädt. [Übergabe an Jan]
 
-*Methode:* Die häufigsten Emoji in allen gesammelten Kommentaren je Kanal (analysis_comments_channel.topEmojis, jedes Vorkommen gezählt, Antworten der Creator eingeschlossen, Hautton-Varianten getrennt); je Kanal die ersten fünf. rows_merged und values.merged fassen die Hauttöne zusammen (aus derselben Liste der 15 häufigsten je Kanal). n = 39 Kanäle, Stand 30. Okt. 2026.
+*Methode:* Die häufigsten Emoji in allen gesammelten Kommentaren je Kanal (analysis_comments_channel.topEmojis, die 15 häufigsten je Kanal, jedes Vorkommen gezählt, Antworten der Creator eingeschlossen). Auf der Folie steht je Kanal sein eigenes Emoji: das mit dem größten Faktor zwischen seinem Anteil in dieser Kommentarspalte und seinem Anteil in allen 39 (mindestens 10-mal; Hauttöne und Varianten zusammengefasst); zwei Kanäle zeigen nie dasselbe. „Öfter als bei allen anderen zusammen“ gilt nur, wenn es auch die obere Grenze schlägt: bei Kanälen ohne das Emoji unter ihren 15 zählt die kleinste Zahl ihrer Liste. rows und rows_merged sind die ersten fünf je Kanal (rows_merged mit zusammengefassten Hauttönen), values die Zahl der Kanäle mit demselben ersten Emoji. n = 39 Kanäle, Stand 30. Okt. 2026.
 
 ### –. Besuch
 

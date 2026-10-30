@@ -63,7 +63,7 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 27 | `kapitel-kommentare` | kommentare | linus | 0,25 | K | 0 | Kommentare |  |
 | 28 | `stimmung` | kommentare | linus | 1 | Z | 0 | In euren Kommentarspalten steht gut doppelt so oft Dank wie Enttäuschung |  |
 | 29 | `herzen` | kommentare | linus | 1 | Z | 1 | Smartzeug herzt neun von zehn Zuschauerkommentaren |  |
-| 30 | `emoji` | kommentare | linus | 1 | S | 1 | Bei simon42 schlägt 💙 den Daumen |  |
+| 30 | `emoji` | kommentare | linus | 1 | S | 1 | Bei simon42 steht 💙 öfter als bei allen anderen Kanälen zusammen |  |
 | 31 | `besuch` | kommentare | linus | 1 | Z | 0 |  | übersprungen (skip) |
 | 32 | `top-kommentar` | kommentare | linus | 0,75 | S | 1 |  | übersprungen (skip) |
 | 33 | `kapitel-rhythmus` | rhythmus | jan | 0,25 | K | 0 | Rhythmus |  |
@@ -134,7 +134,7 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 - `stimmung` (Fakt `danke`): Absichten summiert, Korrektur-Quote.
 - `herzen`: Herz-Quote je Kanal, Herzen absolut.
 - `antworten` (in `herzen` aufgegangen): Creator-Antworten je 100 Kommentare von anderen.
-- `emoji`: Top-3-Emoji je Kanal mit Anzahl.
+- `emoji`: Top-5-Emoji je Kanal mit Anzahl; dazu je Kanal die fünf Emoji mit dem größten Faktor gegenüber der Szene (`signature`) und eine obere Grenze für die anderen Kanäle.
 - `besuch`: Creator-Account → Kanal, Anzahl Kommentare (Prod-Aggregat).
 - `top-kommentar`: zwei Kommentare mit Likes, Video-Titel, Kanal, ohne Verfasser (Prod-Aggregat).
 - `sonntag`: lange Videos je Wochentag; je Kanal häufigster Wochentag seit 2025.
