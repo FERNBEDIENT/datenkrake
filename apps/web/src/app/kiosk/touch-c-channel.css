@@ -201,17 +201,14 @@
   }
   .k-page[data-kpage="video"] .k-titlerow > .k-bar-track + .k-titlerow-m { flex: 0 0 56px; text-align: right; }
 
-  /* storyboard: larger frames, a timestamp that can be read; each frame opens
-     the video at that second */
+  /* storyboard: larger frames, a timestamp that can be read */
   .k-page[data-kpage="video"] .k-sb-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
   .k-page[data-kpage="video"] .k-sb-frame { border-radius: 4px; }
-  .k-page[data-kpage="video"] .k-sb-frame:active { outline: 2px solid var(--primary-color); outline-offset: -2px; }
   .k-page[data-kpage="video"] .k-sb-time { left: 4px; bottom: 4px; padding: 0 6px; font-size: 14px; line-height: 20px; }
 
-  /* music: rows tall enough to tap, artist and album readable */
+  /* music: artist and album readable */
   .k-page[data-kpage="video"] .k-music { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
   .k-page[data-kpage="video"] .k-track { gap: 14px; padding: 12px; border-radius: 10px; font-size: 16px; }
-  .k-page[data-kpage="video"] a.k-track:active { border-color: var(--primary-color); }
   .k-page[data-kpage="video"] .k-track-cover { width: 64px; height: 64px; border-radius: 6px; }
   .k-page[data-kpage="video"] .k-track-artist { font-size: 15px; }
   .k-page[data-kpage="video"] .k-track-album { font-size: 14px; }

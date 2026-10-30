@@ -27,12 +27,10 @@ const AD_LABEL: Record<string, string> = {
 export function Heatmap({
   markers,
   durationMs,
-  videoId,
   adSegments = [],
 }: {
   markers: HeatmapMarker[];
   durationMs: number | null;
-  videoId: string;
   adSegments?: AdSegment[];
 }) {
   if (markers.length < 2) return null;
@@ -88,7 +86,6 @@ export function Heatmap({
   const peak = markers.reduce((a, b) => (b.score > a.score ? b : a), markers[0]!);
   const peakMs = peak.startMs + peak.durationMs / 2;
   const peakX = (fx(peak) / W) * 100;
-  const peakSec = Math.floor(peakMs / 1000);
 
   const TICKS = 5;
   const ticks = Array.from({ length: TICKS }, (_, i) => {
@@ -177,9 +174,7 @@ export function Heatmap({
       </div>
       <p className="k-card-note" style={{ gridColumn: "1 / -1", margin: "8px 0 0" }}>
         Die Zuschauer:innen spulen am häufigsten zu{" "}
-        <a href={`https://youtu.be/${videoId}?t=${peakSec}`} target="_blank" rel="noreferrer" style={{ color: "var(--warn)" }}>
-          {mmss(peakMs)}
-        </a>{" "}
+        <strong style={{ color: "var(--warn)", fontWeight: "inherit" }}>{mmss(peakMs)}</strong>{" "}
         zurück, die meistwiederholte Stelle des Videos.
         {hasAds && (
           <>

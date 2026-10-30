@@ -50,14 +50,6 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
         <h1>{name}</h1>
         <p>
           {fmtNum(a.comments)} Kommentare unter {fmtNum(a.videos)} Videos · vom {fmtDateTime(a.firstSeen, { time: false })} bis {fmtDateTime(a.lastSeen, { time: false })}
-          {a.authorChannelId.startsWith("UC") ? (
-            <>
-              {" · "}
-              <a href={`https://www.youtube.com/channel/${a.authorChannelId}`} target="_blank" rel="noreferrer">
-                ↗ Kanal
-              </a>
-            </>
-          ) : null}
         </p>
       </div>
 

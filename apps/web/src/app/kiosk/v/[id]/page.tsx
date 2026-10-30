@@ -404,8 +404,7 @@ export default async function KioskVideoPage({
         <h1>{canonical?.title ?? video.id}</h1>
         <p>
           {fmtShort(latest?.views ?? null)} Aufrufe · {fmtDuration(video.durationS)} ·{" "}
-          veröffentlicht am {fmtDateTime(video.publishedAt)} ·{" "}
-          <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noreferrer">↗ auf YouTube</a>
+          veröffentlicht am {fmtDateTime(video.publishedAt)}
         </p>
       </div>
 
@@ -564,7 +563,7 @@ export default async function KioskVideoPage({
             Wohin die Zuschauer:innen zurückspulen: je höher die Kurve, desto öfter wurde diese Stelle erneut
             angesehen. Eine direkte Spur dessen, was beim Publikum hängenbleibt.
           </p>
-          <Heatmap markers={heatmap.markers} durationMs={heatmap.durationMs} videoId={video.id} adSegments={heatmap.adSegments} />
+          <Heatmap markers={heatmap.markers} durationMs={heatmap.durationMs} adSegments={heatmap.adSegments} />
         </section>
       )}
 
@@ -574,7 +573,7 @@ export default async function KioskVideoPage({
             <span>Vorschaubilder</span>
             <span className="k-card-note" style={{ margin: 0 }}>Storyboard · {storyboard.totalFrames} Bilder</span>
           </div>
-          <Storyboard data={storyboard} videoId={video.id} />
+          <Storyboard data={storyboard} />
         </section>
       )}
 

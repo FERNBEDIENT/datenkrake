@@ -19,8 +19,11 @@ function mmss(ms: number): string {
  * The last sheet is cropped to the rows it actually needs (e.g. 3×2, not 3×3), so
  * the row count is computed per sheet rather than assumed, otherwise the final
  * frames would be positioned against the wrong grid height.
+ *
+ * The frames are not links: the kiosk shell blocks YouTube, so a link to the
+ * moment in the video did nothing on the touchscreen.
  */
-export function Storyboard({ data, videoId }: { data: Ok; videoId: string }) {
+export function Storyboard({ data }: { data: Ok }) {
   const { frameWidth, frameHeight, cols, rows, intervalMs, totalFrames, sheets } = data;
   const perSheet = cols * rows;
 
@@ -54,12 +57,8 @@ export function Storyboard({ data, videoId }: { data: Ok; videoId: string }) {
       </p>
       <div className="k-sb-grid">
         {frames.map((f) => (
-          <a
+          <div
             key={f.i}
-            href={`https://youtu.be/${videoId}?t=${Math.floor(f.t / 1000)}`}
-            target="_blank"
-            rel="noreferrer"
-            title={mmss(f.t)}
             className="k-sb-frame"
             style={{
               aspectRatio: `${frameWidth} / ${frameHeight}`,
@@ -69,7 +68,7 @@ export function Storyboard({ data, videoId }: { data: Ok; videoId: string }) {
             }}
           >
             <span className="k-sb-time">{mmss(f.t)}</span>
-          </a>
+          </div>
         ))}
       </div>
     </>
