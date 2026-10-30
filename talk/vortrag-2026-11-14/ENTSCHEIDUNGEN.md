@@ -73,3 +73,18 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 - Live-Werte werden ignoriert, wenn die Vortragsuhr älter als zwölf Stunden ist, damit ein Probedurchlauf am Vortag keine Unsinnszahlen zeigt.
 - `live-raum` fällt weg, wenn niemand aus dem Raum markiert ist, statt „0 Aufrufe“ zu zeigen.
 - Sieben Easter Eggs statt höchstens sechs: zwei davon (die Zone und das Upload-Badge) sind kaum mehr als ein Augenzwinkern.
+
+## Nach den drei Prüfungen (30.10.)
+
+- Blau heißt weiter „heute hier“, erscheint aber nur in Grafiken, die Anwesende und andere Kanäle mischen; reine Raum-Grafiken sind grau mit der Antwort in Orange. Das Grau ist HA neutral-40 (`#5e5e5e`), damit es sich auch auf einem blassen Beamer über die Helligkeit vom Blau absetzt.
+- Höchstens 12 Zeilen je Rangliste, Werte nur an den markierten Balken, nichts unter 28 px, was der Raum lesen muss.
+- Nur zwei Layouts: eine Karte über die volle Breite oder 8 + 4 Spalten; Nebenkarten nur, wenn sie zur selben Aussage gehören.
+- Kapitelfolien sind HA-Ansichtsköpfe (Name, eine Zeile, Badges mit Sprecher und zwei, drei Zahlen) statt einer nummerierten Karte in der Ecke.
+- Überschriften dürfen rhetorische Brüche als Wörter schreiben („jedes zweite“, „sechs von zehn“); Anzahlen stehen als Ziffern. Kacheln runden nach NAKO, außer n und der Danke-Zahl am Schluss.
+- „Die Szene ist rot“ hält nicht: kräftiges Rot sind 4 % der Thumbnails. Die Farbfolie löst jetzt mit „warm, aber kaum rot“ auf (Rot, Orange und Braun zusammen 27 %, bei 18 von 34 Kanälen vorn).
+- Die Titel-Folie zeigt das Rekordvideo mit 10 echten Titeln (simon42, Heizungsfehler); das Baby-Video hatte 9, nicht 11 (ein Unicode-Doppel, eine englische Übersetzung).
+- Herz-Quote und Antwort-Quote rechnen gegen die Kommentare anderer Leute, nicht gegen alle Kommentare samt eigener Antworten.
+- „Fünfmal so lang wie 2014“ fällt; die Längen-Folie vergleicht dieselben 9 Kanäle 2019 und 2026 (1,6-mal so lang).
+- Füllwort-Verhältnisse werden innerhalb einer Untertitel-Generation gerechnet, weil YouTube seit 2025 „äh“ und „ähm“ fast achtmal so oft ausschreibt.
+- Die Notizen lesen Werte über den Kanal-Schlüssel (`rows[ch=…]`), nicht über die Zeilennummer, damit der Snapshot vom 12.11. nichts vertauscht.
+- Ein Noto-Color-Emoji-Ausschnitt (80 Zeichen) liegt im Deck, damit die Emoji-Folie auf jedem Laptop gleich aussieht.
