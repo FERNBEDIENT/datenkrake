@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import type { CommenterGraph, CommenterResp, CommentHit, SearchResult } from "@/lib/api";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import { KioskCommenterMap } from "./KioskCommenterMap";
@@ -32,6 +33,7 @@ export function FindYourself() {
     const trimmed = q.trim();
     setQuery(trimmed);
     if (trimmed.length < 2) {
+      ++reqId.current; // a search still on its way must not refill the cleared list
       setStatus("idle");
       setHits([]);
       return;
@@ -99,13 +101,19 @@ export function FindYourself() {
         <input
           type="search"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value);
+            // emptied: the comments of whoever searched before must not stay on screen
+            if (!e.target.value.trim()) run("");
+          }}
           placeholder="Dein YouTube-Name…"
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
         />
-        <button type="submit">Suchen</button>
+        <button type="submit" disabled={status === "searching"}>
+          {status === "searching" ? "Sucht …" : "Suchen"}
+        </button>
       </form>
 
       {status === "done" && (
@@ -161,7 +169,7 @@ export function FindYourself() {
           <div className="k-card-h"><span>Deine Kommentare</span></div>
           <div className="k-comments">
             {hits.slice(0, 12).map((h) => (
-              <div className="k-comment" key={h.id}>
+              <Link className="k-comment k-comment-link" key={h.id} href={`/kiosk/v/${h.video_id}?tab=community`}>
                 <div className="k-comment-top">
                   <span className="k-comment-author">{h.author_name ?? "(anonym)"}</span>
                   {h.like_count ? <span className="k-comment-likes">{fmtShort(h.like_count)} ♥</span> : null}
@@ -170,7 +178,7 @@ export function FindYourself() {
                 <div className="k-comment-meta">
                   {h.channel_title ?? ""}{h.video_title ? ` · ${h.video_title}` : ""}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

@@ -396,9 +396,10 @@
   /* several hundred comments: keep two columns down to 340 px each, so UI
      scale 1.25 does not fall back to one column and double the page */
   .k-page[data-kpage="fan"] .k-comments-2col { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-  .k-page[data-kpage="fan"] .k-comment-link { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 6px; }
-  .k-page[data-kpage="fan"] .k-comment-link:active { background: var(--divider-color); }
-  .k-page[data-kpage="fan"] .k-comment-link .k-comment-author { color: var(--primary-color); }
+  /* a comment or mention that opens its video (fan page, the two find pages) */
+  .k-page .k-comment-link { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 6px; }
+  .k-page .k-comment-link:active { background: var(--divider-color); }
+  .k-page .k-comment-link .k-comment-author { color: var(--primary-color); }
 }
 
 /* a narrow pane (a large UI scale): the roster gives up the creator column */
