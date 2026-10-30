@@ -39,6 +39,10 @@
     var sp = cut.lastIndexOf(" ");
     return (sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,.;:–-]+$/, "") + "…";
   }
+  // Month label for a daily axis: only on the first of a month, without the year (it stands in the context line).
+  function monthTick(F, iso) {
+    return String(iso).slice(8) === "01" ? F.MONTHS_SHORT[+String(iso).slice(5, 7) - 1] : "";
+  }
   // Replace the rows of an entities card.
   function setRows(K, card, rows) {
     var box = card.querySelector(".card-content");
@@ -61,44 +65,57 @@
       var fact = ctx.fact();
       var videos = ctx.value("fernbedient.values.videos", 0);
       var shorts = ctx.value("fernbedient.values.shorts", 0);
+      var shortsOnline = ctx.value("fernbedient.values.shorts_online", shorts);
+      var gone = ctx.value("fernbedient.values.gone", 0);
+      var goneSeen = ctx.value("fernbedient.values.gone_last_seen", null);
       var views = ctx.value("fernbedient.values.views", null);
+      var viewsFrom = ctx.value("fernbedient.values.views_oldest_measurement", null);
+      var viewsTo = ctx.value("fernbedient.values.views_newest_measurement", null);
       var shortsShare = ctx.value("fernbedient.values.shorts_view_share", null);
       var firstViews = ctx.value("fernbedient.values.first_video_views", null);
+      var firstMeasured = ctx.value("fernbedient.values.first_video_views_measured", null);
       var titles = ctx.value("fernbedient.values.first_video_titles", null);
       var thumbs = ctx.value("fernbedient.values.first_video_thumbnails", null);
       var lastUpload = ctx.value("fernbedient.values.last_upload", null);
-      var subs = ctx.value("fernbedient.values.subs", ctx.value("channels.fernbedient.subs", null));
+      var subs = ctx.value("fernbedient.values.subs", null);
       var uploadDays = fact.upload_days || [];
 
       var days = lastUpload ? daysBetween(lastUpload, berlinDay(ctx.now())) : null; // counts up to the day the deck is shown
 
       var v = K.view(el, {
         headline: "Unser Selbstexperiment: " + F.plural(videos, "Video", "Videos") + ", " + F.plural(shorts, "Short", "Shorts") + ", dann Funkstille",
+        layout: "8+4",
       });
 
       var dayTexts = uploadDays.map(function (d, i) { return i === uploadDays.length - 1 ? F.date(d) : F.dayMonth(d); });
-      var integration = K.entitiesCard({
-        header: "FERNBEDIENT – 1 Gerät, " + F.plural(subs, "Abo", "Abos"),
-        headerIcon: "remote",
-        rows: [
-          { icon: "youtube", name: "Hochgeladen", secondary: dayTexts.length ? "am " + joinAnd(dayTexts) : "",
-            state: F.plural(videos, "Video", "Videos") + " + " + F.plural(shorts, "Short", "Shorts") },
-          { icon: "eye", name: "Aufrufe", secondary: shortsShare == null ? "" : F.share(shortsShare) + " davon über die Shorts",
-            state: F.num(views) },
-          { icon: "ab-testing", name: "A/B-Test des ersten Videos", secondary: firstViews == null ? "" : F.plural(firstViews, "Aufruf", "Aufrufe"),
-            state: F.plural(titles, "Titel", "Titel") + ", " + F.plural(thumbs, "Thumbnail", "Thumbnails") },
-        ],
-      });
+      var rows = [
+        { icon: "youtube", name: "Hochgeladen", secondary: dayTexts.length ? "am " + joinAnd(dayTexts) : "",
+          state: F.plural(videos, "Video", "Videos") + " + " + F.plural(shorts, "Short", "Shorts") },
+      ];
+      // Shorts that the Datenkrake has not seen for a month: probably deleted or private.
+      if (gone > 0) rows.push({ icon: "play-box-multiple", name: "Noch online",
+        secondary: F.plural(gone, "Short", "Shorts") + (goneSeen ? " zuletzt am " + F.dayMonth(goneSeen) + " gesehen" : " nicht mehr zu sehen"),
+        state: F.plural(videos, "Video", "Videos") + " + " + F.plural(shortsOnline, "Short", "Shorts") });
+      // Views: the highest measurement per video, summed. The long videos are polled rarely, so
+      // this is a lower bound with a measurement period, not a current state.
+      rows.push({ icon: "eye", name: "Aufrufe",
+        secondary: [shortsShare == null ? null : F.share(shortsShare) + " über die Shorts",
+          viewsFrom && viewsTo ? "gemessen " + F.dayMonth(viewsFrom) + " bis " + F.dayMonth(viewsTo) : null].filter(Boolean).join(", "),
+        state: "mind. " + F.short(views) });
+      rows.push({ icon: "ab-testing", name: "A/B-Tests des ersten Videos",
+        secondary: firstViews == null ? "" : F.plural(firstViews, "Aufruf", "Aufrufe") + (firstMeasured ? ", Stand " + F.dayMonth(firstMeasured) : ""),
+        state: F.plural(titles, "Titel", "Titel") + ", " + F.plural(thumbs, "Thumbnail", "Thumbnails") });
+      var integration = K.entitiesCard({ header: "FERNBEDIENT – 1 Gerät, " + F.plural(subs, "Abo", "Abos"), headerIcon: "remote", rows: rows });
 
       // Welcome comments of creators under our videos: a prod aggregate. Shown only when the
-      // data exists ("willkommen" rows), and only from creators who are in the room.
+      // data exists ("willkommen" rows), and only from creator accounts of creators in the room.
       var byCh = {};
       (fact.willkommen || []).forEach(function (r) {
         if (!r || !r.ch || r.ch === SELF || !ctx.room.has(r.ch) || !r.text) return;
         if (!byCh[r.ch] || String(r.text).length < String(byCh[r.ch]).length) byCh[r.ch] = r.text;
       });
-      var quotes = Object.keys(byCh).map(function (k) { return { ch: k, text: clip(byCh[k], 70) }; })
-        .sort(function (a, b) { return a.text.length - b.text.length; }).slice(0, 3);
+      var quotes = Object.keys(byCh).map(function (k) { return { ch: k, text: clip(byCh[k], 60) }; })
+        .sort(function (a, b) { return a.text.length - b.text.length; }).slice(0, 2);
 
       var silence = K.sensorCard({
         name: "Seit dem letzten Upload", icon: "timer-sand",
@@ -107,7 +124,7 @@
         size: quotes.length ? "xl" : "hero", tone: "point",
       });
 
-      v.add(integration, { span: 7 });
+      v.add(integration);
       if (quotes.length) {
         var welcome = K.markdownCard({
           title: "Willkommen in der Szene",
@@ -115,9 +132,9 @@
             return K.h("p", null, F.quote(q.text) + " ", K.h("span", { class: "muted" }, "– " + ctx.title(q.ch)));
           }),
         });
-        v.add(K.stack([silence, welcome], { gap: "l" }), { span: 5 });
+        v.add(K.stack([silence, welcome], { gap: "l" }));
       } else {
-        v.add(silence, { span: 5 });
+        v.add(silence);
       }
     },
   });
@@ -141,23 +158,24 @@
       var gain = ctx.value("champion.values.gain", null);
       var lastChange = utc(ctx.value("champion.values.last_change_utc", null));
       var snapAt = ctx.value("meta.snapshot_utc", null);
+      var first = series.length ? series[0].day : null, last = series.length ? series[series.length - 1].day : null;
 
-      // Badges: rank in the kiosk's "Wer wächst am schnellsten?" and in uploads per week.
+      // Badges: both ranks come from the kiosk's own lists, and the kiosk counts uploads per week
+      // only between the first and the last upload. That is the joke, so the badge says where it is from.
       var growth = (fact.growth || []).slice().sort(function (a, b) { return b.pct_per_30d - a.pct_per_30d; });
       var gRank = growth.findIndex(function (r) { return r.ch === SELF; }) + 1;
       var gOwn = growth[gRank - 1];
       var upw = (fact.uploads_per_week || []).slice().sort(function (a, b) { return b.uploads_per_week - a.uploads_per_week; });
       var uRank = upw.findIndex(function (r) { return r.ch === SELF; }) + 1;
       var badges = [];
-      if (gOwn) badges.push(K.badge({ icon: "trophy", label: "Wachstum je 30 Tage",
+      if (gOwn) badges.push(K.badge({ icon: "trophy", size: "l", label: "Wachstum, auf 30 Tage hochgerechnet",
         content: F.pct(gOwn.pct_per_30d * 100, { signed: true }) + " · Platz " + F.num(gRank) + " von " + F.num(growth.length) }));
-      if (uRank > 0) badges.push(K.badge({ icon: "calendar-week", label: "Uploads pro Woche",
+      if (uRank > 0) badges.push(K.badge({ icon: "calendar-week", size: "l", label: "Uploads pro Woche laut Kiosk-Rangliste",
         content: F.rate(upw[uRank - 1].uploads_per_week) + " · Platz " + F.num(uRank) }));
 
-      var v = K.view(el, { headline: "Wir sind der Wachstums-Champion der Szene.", badges: badges, fill: true });
+      var v = K.view(el, { headline: "Wir sind der Wachstums-Champion der Szene.", badges: badges, fill: true, layout: "8+4" });
 
       // History graph: one value per day, gaps stay gaps (no measurement), upload days as points.
-      var first = series.length ? series[0].day : null, last = series.length ? series[series.length - 1].day : null;
       var byDay = {};
       series.forEach(function (r) { byDay[r.day] = r.subs; });
       var uploads = {};
@@ -170,11 +188,11 @@
         return uploads[x] ? { value: byDay[x], symbol: "circle" } : { value: byDay[x], symbol: "none" };
       });
       var g = K.graphCard({
-        header: "FERNBEDIENT Abonnenten", icon: "chart-line",
-        context: "Höchster angezeigter Wert je Tag, " + (first ? F.dateNum(first) + " bis " + F.dateNum(last) : F.EMPTY)
+        header: "FERNBEDIENT Abonnenten",
+        context: "Höchster angezeigter Wert je Tag, " + (first ? F.dayMonth(first) + " bis " + F.date(last) : F.EMPTY)
           + ". Punkte: unsere Upload-Tage" + (hasGap ? "; Lücke: keine Messung." : "."),
       });
-      v.add(g, { span: 7, fill: true });
+      v.add(g, { fill: true });
 
       // Live sensor: our subscriber count with HA's "zuletzt geändert". It barely moves.
       var live = K.sensorCard({ name: "FERNBEDIENT Abonnenten", icon: "youtube-subscription", value: F.num(subsNow), unit: "Abos", size: "l", secondary: "" });
@@ -183,28 +201,33 @@
       sec.appendChild(secChanged);
       sec.appendChild(secStand);
 
-      // Comparison: how long the fastest creators in the room need for our whole gain.
+      // Comparison: how long the fastest creators in the room need for our whole gain, in the
+      // same window as our own series (first to last day of FERNBEDIENT).
       var times = (fact.time_for_our_gain || []).filter(function (r) { return r.ch !== SELF && r.hours_for_our_gain != null; })
         .sort(function (a, b) { return a.hours_for_our_gain - b.hours_for_our_gain; });
       var inRoom = times.filter(function (r) { return ctx.room.has(r.ch); });
       var pick = (inRoom.length ? inRoom : times).slice(0, 2);
       var cmpCard = K.entitiesCard({
         rows: pick.map(function (r) {
-          return { icon: "youtube", color: ctx.tone(r.ch), name: ctx.title(r.ch),
-            secondary: F.signed(r.gain_same_window) + " seit " + F.dayMonth(first), state: F.hours(r.hours_for_our_gain) };
+          return { icon: "youtube", name: ctx.title(r.ch),
+            secondary: F.signed(r.gain_same_window) + " Abos", state: F.hours(r.hours_for_our_gain) };
         }),
       });
       // A section heading instead of a card title keeps the right column as tall as the graph.
-      var cmp = K.stack([K.heading({ text: "Zeit für " + F.plural(gain, "Abo", "Abos"), icon: "timer-outline" }), cmpCard]);
-      v.add(K.stack([live, cmp], { gap: "l" }), { span: 5 });
+      // The window is the same as the graph's (the abos slide counts from another day, so it is named).
+      var cmp = K.stack([K.heading({ text: "Zeit für " + F.plural(gain, "Abo", "Abos"), icon: "timer-outline",
+        badges: first ? [{ icon: "calendar", text: "seit " + F.dayMonth(first) }] : null }), cmpCard]);
+      v.add(K.stack([live, cmp], { gap: "l" }));
 
       el._parts = { headline: v.headline, cmp: cmp, live: live, secChanged: secChanged, secStand: secStand,
         subsNow: subsNow, lastChange: lastChange, snapAt: snapAt, chId: ctx.channel(SELF).id };
 
       var inst = ctx.charts.line(g.chartEl, {
-        x: { type: "category", data: days, unit: "Monat", format: function (x) { return String(x).slice(8) === "01" ? F.monthLong(x) : ""; } },
+        x: { type: "category", data: days, format: function (x) { return monthTick(F, x); } },
         y: { unit: "Abos", format: F.num },
-        series: [{ name: "FERNBEDIENT", color: "point", data: data, markers: true, step: "end", endLabelText: F.num(subsNow) }],
+        // no end label: the live sensor next to the graph carries the current value
+        series: [{ name: "FERNBEDIENT", color: "point", data: data, markers: true, step: "end", endLabel: false }],
+        rightPad: 16,
       });
       inst.setOption({
         xAxis: { axisLabel: { interval: function (i) { return days[i] && days[i].slice(8) === "01"; } } },
@@ -278,54 +301,57 @@
       var nVideos = ctx.value("hof.values.gastspiel_videos", null);
       var nChannels = ctx.value("hof.values.gastspiel_channels", null);
       var firstMention = ctx.value("hof.values.gastspiel_first_mention", null);
+      var channels = ctx.value("meta.channels_visible", null);
 
-      var v = K.view(el, {
-        headline: "Das Gastspiel kam schon in " + F.plural(nVideos, "Video", "Videos") + " von " + F.plural(nChannels, "Kanal", "Kanälen") + " vor",
-        fill: true,
-      });
-
-      // The podcast quote (ASR text, cut after "Deutschlands", compound written as one word).
+      // The podcast quote as the view's subtitle (ASR text, cut after "Deutschlands", compound
+      // written as one word). The second podcast channel comes from the video description.
       var q = val.quote || {};
       var qt = String(q.text || "");
       var cut = qt.indexOf("Deutschlands");
       if (cut >= 0) qt = qt.slice(0, cut + "Deutschlands".length);
       qt = qt.replace(/Smart Home Event/g, "Smart-Home-Event").replace(/[\s,]+$/, "");
-      var quote = K.markdownCard({
-        title: F.quote(qt),
-        text: [K.h("p", { class: "muted" }, "Podcast von " + joinAnd([ctx.title(q.ch || "smarterkram"), ctx.title("t_flow")]) + (q.day ? ", " + F.date(q.day) : ""))],
+      var v = K.view(el, {
+        headline: "Das Gastspiel kam schon in " + F.plural(nVideos, "Video", "Videos") + " von " + F.plural(nChannels, "Kanal", "Kanälen") + " vor",
+        subtitle: qt ? F.quote(qt) + " – Podcast von " + joinAnd([ctx.title(q.ch || "smarterkram"), ctx.title("t_flow")]) + (q.day ? ", " + F.date(q.day) : "") : null,
+        fill: true, layout: "8+4",
       });
 
+      var rows = (fact.rows || []).map(function (r, i, all) {
+        return { label: ctx.title(r.ch), key: r.ch, value: r.videos, showLabel: i === 0 || i === all.length - 1 };
+      });
+      var mixed = rows.some(function (r) { return ctx.room.has(r.key); }) && rows.some(function (r) { return !ctx.room.has(r.key); });
       var bars = K.graphCard({
-        header: "Videos mit „Gastspiel“", icon: "barn",
-        context: "Titel, Beschreibung oder gesprochener Text, ohne Kommentare, 39 Kanäle, "
-          + (firstMention ? F.dateNum(firstMention) + " bis " : "") + ctx.value("meta.snapshot_label", F.EMPTY) + ".",
+        header: "Videos mit „Gastspiel“",
+        context: "Titel, Beschreibung oder gesprochener Text, ohne Kommentare, " + F.num(channels) + " Kanäle, "
+          + (firstMention ? F.date(firstMention) + " bis " : "") + ctx.value("meta.snapshot_label", F.EMPTY) + "." + (mixed ? " Blau: heute hier." : ""),
       });
 
-      // Logbook of the farm: chickens, tractors, the talks of the first Gastspiel.
+      // Logbook of the farm: tractors and the talks of the first Gastspiel (the chickens went to the notes: no room in 4 columns).
       var traktor = {};
       (fact.traktor || []).forEach(function (r) { traktor[r.label] = r.segments; });
+      var rest = [];
+      if (traktor.aktor) rest.push(F.num(traktor.aktor) + " verhörte „Aktoren“");
+      if (traktor.unklar) rest.push(F.num(traktor.unklar) + " unklar");
+      if (traktor.extraktor) rest.push(F.num(traktor.extraktor) + " „Extraktor“");
       var talk = (fact.talks || [])[0];
       var talkDay = talk ? String(talk.published_local).slice(0, 10) : null;
       var eventDay = talk ? addDays(talkDay, -talk.days_after_event) : null;
       var entries = [];
-      if (val.huehner_videos != null) entries.push({ icon: "egg-outline", name: "Hühner", message: "in " + F.plural(val.huehner_videos, "Video", "Videos"),
-        context: val.huehner_top_ch ? "am häufigsten bei " + ctx.title(val.huehner_top_ch) : null });
-      if (val.traktor_segments != null) entries.push({ icon: "tractor", name: "Traktor", message: F.num(val.traktor_segments) + "-mal gehört, " + F.num(val.traktor_real) + "-mal echt",
-        context: traktor.aktor ? F.num(traktor.aktor) + "-mal ein verhörter „Aktor“" : null });
+      if (val.traktor_segments != null) entries.push({ icon: "tractor", name: "Traktor", message: F.num(val.traktor_segments) + "-mal, davon " + F.num(val.traktor_real) + " echt",
+        context: rest.length ? "sonst " + joinAnd(rest) : null });
       if (talk) entries.push({ icon: "play-circle-outline", name: "Talks", message: "nach " + F.plural(talk.days_after_event, "Tag", "Tagen") + " online",
-        context: "Gastspiel " + eventDay.slice(0, 4), time: "hochgeladen am " + F.date(talkDay) });
+        context: "Gastspiel " + eventDay.slice(0, 4), time: F.date(talkDay) });
       var log = K.logbookCard({ header: "Logbuch vom Hof", entries: entries });
-      // Step 1: the same delay, applied to tonight. Added in step() so that step 0 has no empty slot in the list.
-      var expected = talk ? { icon: "timer-sand", color: "point", name: "Dieser Vortrag", message: "erwartet ab " + F.monthLong(addDays(berlinDay(ctx.now()), talk.days_after_event)),
-        context: "gleicher Abstand wie " + eventDay.slice(0, 4) } : null;
+      // Step 1: the same delay, applied to tonight (on stage the real date, in print the snapshot).
+      // Added in step() so that step 0 has no empty slot in the list.
+      var expected = talk ? { icon: "timer-sand", color: "point", name: "Dieser Vortrag", message: "ab " + F.monthLong(addDays(berlinDay(ctx.now()), talk.days_after_event)),
+        context: "erwartet, gleicher Abstand wie " + eventDay.slice(0, 4) } : null;
 
-      bars.style.flex = "1"; // the graph card takes the height the quote leaves
-      v.add(K.stack([quote, bars], { gap: "l" }), { span: 7, fill: true });
-      v.add(log, { span: 5 });
+      v.add(bars, { fill: true });
+      v.add(log);
       el._parts = { log: log, expected: expected, node: null };
 
-      var rows = (fact.rows || []).map(function (r) { return { label: ctx.title(r.ch), key: r.ch, value: r.videos }; });
-      ctx.charts.bars(bars.chartEl, { rows: rows, unit: "Videos", room: ctx.room, labels: "all" });
+      ctx.charts.bars(bars.chartEl, { rows: rows, unit: "Videos", room: ctx.room, labels: "highlight" });
     },
     step: function (el, ctx, n) {
       var p = el._parts;
@@ -363,14 +389,16 @@
       var suz = ctx.room.has("spiel_und_zeug") ? ctx.value("live-raum.values.spiel_und_zeug_newest_long", null) : null;
 
       // Texts are set by showRoomSnapshot / showRoomLive; the placeholders only create the elements.
-      var v = K.view(el, { headline: "Seit Beginn des Vortrags" });
+      var v = K.view(el, { headline: "Seit Beginn des Vortrags", layout: "8+4" });
       var hero = K.sensorCard({ name: "Aufrufe", icon: "eye", value: F.EMPTY, unit: "Aufrufe", secondary: "", size: "hero", tone: "point" });
-      var list = K.entitiesCard({ header: "Eure Videos", headerIcon: "play-box-multiple", rows: [] });
-      v.add(hero, { span: 6 });
-      v.add(list, { span: 6 });
+      // Andreas' newest video is one video, so it is a tile of its own, not a row among channel totals.
+      var video = suz ? K.tile({ icon: "youtube", color: "sensor", name: suz.title || F.EMPTY, state: "" }) : null;
+      var list = K.entitiesCard({ header: "Je Kanal", headerIcon: "youtube", rows: [] });
+      v.add(video ? K.stack([hero, video], { gap: "l" }) : hero);
+      v.add(list);
 
       el._parts = {
-        v: v, hero: hero, list: list, winDays: winDays, rows: rows, snapSum: snapSum, snapAt: utc(snapAt), suz: suz,
+        v: v, hero: hero, video: video, list: list, winDays: winDays, rows: rows, snapSum: snapSum, snapAt: utc(snapAt), suz: suz,
         ids: ctx.room.keys().map(function (k) { return ctx.channel(k).id; }).filter(Boolean),
         suzId: ctx.channel("spiel_und_zeug").id, max: 0,
       };
@@ -419,22 +447,18 @@
     var span = p.winDays != null ? F.plural(p.winDays, "Tag", "Tage") : F.EMPTY;
     p.v.headline.textContent = "Eure Videos der letzten " + span + " stehen zusammen bei " + F.short(p.snapSum) + " Aufrufen";
     p.hero.querySelector(".sensor-name").textContent = "Aufrufe eurer Videos der letzten " + span;
-    p.hero.setValue(F.num(p.snapSum));
+    p.hero.setValue(F.num(p.snapSum));            // a counter: exact
     p.hero.setSecondary(p.snapAt ? F.stand(p.snapAt) : "");
-    p.list.querySelector(".card-header .name").textContent = "Letzte " + span;
+    if (p.video) p.video.setState(videoState(ctx, utc(p.suz.published_utc), F.short(p.suz.views) + " Aufrufe"));
 
     var per = {};
     p.rows.forEach(function (r) {
-      if (p.suz && r.ch === "spiel_und_zeug") return;
       per[r.ch] = per[r.ch] || { ch: r.ch, n: 0, v: 0 };
       per[r.ch].n++;
       per[r.ch].v += r.views || 0;
     });
-    var out = [];
-    if (p.suz) out.push(suzRow(ctx, p.suz.title, utc(p.suz.published_utc), F.num(p.suz.views)));
-    Object.keys(per).map(function (k) { return per[k]; }).sort(function (a, b) { return b.v - a.v; }).slice(0, p.suz ? 3 : 4)
-      .forEach(function (c) { out.push(creatorRow(ctx, c.ch, c.n, F.num(c.v))); });
-    setRows(K, p.list, out);
+    setRows(K, p.list, Object.keys(per).map(function (k) { return per[k]; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 5)
+      .map(function (c) { return creatorRow(ctx, c.ch, c.n, F.short(c.v)); }));
   }
 
   // Live: views gained since the talk started, from two API answers (at T0 and now).
@@ -455,12 +479,12 @@
       var d = Math.max(0, cur.views - b);
       total += d;
       if (!at || cur.observed_at > at) at = cur.observed_at;
-      var k = chKey[vid.channel_id];
       if (vid.channel_id === p.suzId && !vid.is_short && p.suz && (!suzVid || vid.published_at > suzVid.published_at)) {
-        suzVid = { title: vid.title, published_at: vid.published_at, views: cur.views, d: d };
+        suzVid = { title: vid.title, published_at: vid.published_at, d: d };
       }
+      var k = chKey[vid.channel_id];
       if (!k) return;
-      per[k] = per[k] || { ch: k, n: 0, v: 0, suz: 0 };
+      per[k] = per[k] || { ch: k, n: 0, v: 0 };
       per[k].n++;
       per[k].v += d;
     });
@@ -471,27 +495,21 @@
     p.hero.querySelector(".sensor-name").textContent = "Aufrufe seit Vortragsbeginn";
     p.hero.setValue(F.signed(shown, true));
     p.hero.setSecondary(at ? F.stand(at) : "");
-    p.list.querySelector(".card-header .name").textContent = "Seit Vortragsbeginn";
-
-    var out = [];
-    if (suzVid) {
-      out.push(suzRow(ctx, suzVid.title, suzVid.published_at, F.signed(suzVid.d, true)));
-      if (per.spiel_und_zeug) { per.spiel_und_zeug.v -= suzVid.d; per.spiel_und_zeug.n--; if (per.spiel_und_zeug.n <= 0) delete per.spiel_und_zeug; }
-    } else if (p.suz) {
-      out.push(suzRow(ctx, p.suz.title, utc(p.suz.published_utc), F.num(p.suz.views)));
+    if (p.video && suzVid) {
+      p.video.setName(suzVid.title || p.suz.title);
+      p.video.setState(videoState(ctx, suzVid.published_at, F.signed(suzVid.d, true) + " seit Vortragsbeginn"));
     }
-    Object.keys(per).map(function (k) { return per[k]; }).sort(function (a, b) { return b.v - a.v; }).slice(0, out.length ? 3 : 4)
-      .forEach(function (c) { out.push(creatorRow(ctx, c.ch, c.n, F.signed(c.v, true))); });
-    setRows(K, p.list, out);
+    setRows(K, p.list, Object.keys(per).map(function (k) { return per[k]; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 5)
+      .map(function (c) { return creatorRow(ctx, c.ch, c.n, F.signed(c.v, true)); }));
   }
 
-  function suzRow(ctx, title, published, state) {
+  function videoState(ctx, published, views) {
     var F = ctx.fmt;
-    return { icon: "play-circle", color: "room", name: title || F.EMPTY,
-      secondary: ctx.title("spiel_und_zeug") + (published ? " · " + F.ago(published, ctx.now()) : ""), state: state };
+    return "Neuestes Video von " + ctx.title("spiel_und_zeug") + (published ? " · " + F.ago(published, ctx.now()) : "") + " · " + views;
   }
+  // Only creators in the room are listed, so their icons stay neutral (colour rule).
   function creatorRow(ctx, ch, n, state) {
-    return { icon: "youtube", color: "room", name: ctx.title(ch), secondary: ctx.fmt.plural(n, "Video", "Videos"), state: state };
+    return { icon: "account", name: ctx.title(ch), secondary: ctx.fmt.plural(n, "Video", "Videos"), state: state };
   }
 
   // ======================================================================
@@ -508,23 +526,22 @@
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
       var thanks = ctx.value("danke.values.gratitude", null);
-      var n = ctx.value("danke.n", null);
-      var channels = ctx.value("meta.channels_visible", null);
       var lastUpload = ctx.value("fernbedient.values.last_upload", null);
       var days = lastUpload ? daysBetween(lastUpload, berlinDay(ctx.now())) : null;
 
-      var v = K.view(el, { headline: "Danke!", subtitle: "Das häufigste Gefühl in euren Kommentarspalten" });
+      var v = K.view(el, { headline: "Das häufigste Gefühl in euren Kommentarspalten ist auch unseres", layout: "8+4" });
+      // The state is the word itself, in the largest kit size; the count is the exact final number.
       v.add(K.sensorCard({
-        name: "Dank in euren Kommentaren", icon: "heart", value: F.num(thanks), unit: "Mal",
-        secondary: "in " + F.num(n) + " Kommentaren der " + F.num(channels) + " Kanäle", size: "hero", tone: "point",
-      }), { span: 6 });
+        name: "Häufigstes Gefühl in euren Kommentaren", icon: "heart", value: "Danke", size: "hero", tone: "point",
+        secondary: F.num(thanks) + "-mal, eure eigenen Antworten eingerechnet",
+      }));
       v.add(K.markdownCard({ text: [
         "Von uns kommt jetzt eins dazu – an alle, die erklären, antworten, herzen und hochladen.",
         "Und ganz besonders an Andreas fürs Gastgeben.",
-      ] }), { span: 6 });
+      ] }));
 
-      // Easter egg: the Assist pipeline is called "Datenkrake" and knows about our channel.
-      var assist = K.assist({ title: "Datenkrake", messages: [
+      // Easter egg: the Assist pipeline "Datenkrake" knows about our channel.
+      var assist = K.assist({ pipeline: "Datenkrake", messages: [
         { from: "user", text: "Wann kommt das nächste Video von FERNBEDIENT?" },
         { from: "hass", text: "Dazu habe ich keine Daten. Das letzte kam vor " + F.plural(days, "Tag", "Tagen") + "." },
         { from: "user", text: "Und jetzt?" },
