@@ -131,7 +131,7 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
                         <div
                           className="k-success-box"
                           style={cellStyle(score, n)}
-                          title={n >= MIN_CELL ? `${DOW_FULL[di]} ${BLOCKS[b]}: Perzentil ${Math.round(score)} (${fmtNum(n)} Videos)` : `${DOW_FULL[di]} ${BLOCKS[b]}: zu wenige Videos`}
+                          title={n >= MIN_CELL ? `${DOW_FULL[di]} ${BLOCKS[b]}: ${Math.round(score)} von 100 (${fmtNum(n)} Videos)` : `${DOW_FULL[di]} ${BLOCKS[b]}: zu wenige Videos`}
                         >
                           <span className="k-success-val">
                             {n >= MIN_CELL ? Math.round(score) : ""}
@@ -150,8 +150,8 @@ export function UploadSuccess({ data }: { data: UploadSuccessData }) {
       </div>
 
       <p className="k-card-note" style={{ margin: "12px 0 0" }}>
-        Zahl = mittleres Aufruf-Perzentil der zu dieser Zeit hochgeladenen Videos.
-        Grün über 50 (überdurchschnittlich), rot darunter. Leere Felder: zu wenige Videos.
+        Die Zahl sagt, besser als wie viel Prozent der Videos ihres Kanals die zu dieser Zeit
+        hochgeladenen Videos im Schnitt sind. Grün über 50, rot darunter. Leere Felder: zu wenige Videos.
         Ein Zusammenhang, keine Ursache: Upload-Gewohnheiten und Themen hängen zusammen.
       </p>
     </section>
