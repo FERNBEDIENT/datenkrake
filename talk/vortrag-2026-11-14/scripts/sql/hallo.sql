@@ -8,17 +8,17 @@ WHERE NOT v.short AND NOT (v.live AND coalesce(v.duration_s, 0) >= 3600)
 -- @rows scene
 SELECT CASE WHEN w[1] = 'herzlich' AND w[2] = 'willkommen' THEN 'herzlich willkommen' ELSE w[1] END AS first_word,
        count(*) AS videos, count(*) / (SELECT count(*) FROM _o) AS share
-FROM _o GROUP BY 1 ORDER BY videos DESC LIMIT 12;
+FROM _o GROUP BY 1 ORDER BY videos DESC, first_word LIMIT 12;
 -- @rows
 WITH c AS (SELECT key, count(*) AS videos FROM _o GROUP BY 1 HAVING count(*) >= 20),
 fw AS (SELECT key, w[1] AS word, count(*) AS n FROM _o GROUP BY 1, 2),
 f3 AS (SELECT key, array_to_string(w[1:3], ' ') AS phrase, count(*) AS n FROM _o GROUP BY 1, 2)
 SELECT c.key AS ch, c.videos,
-       (SELECT arg_max(word, n) FROM fw WHERE fw.key = c.key) AS first_word,
+       (SELECT first(word ORDER BY n DESC, word) FROM fw WHERE fw.key = c.key) AS first_word,
        (SELECT max(n) FROM fw WHERE fw.key = c.key) / c.videos AS first_word_share,
-       (SELECT arg_max(phrase, n) FROM f3 WHERE f3.key = c.key) AS opening,
+       (SELECT first(phrase ORDER BY n DESC, phrase) FROM f3 WHERE f3.key = c.key) AS opening,
        (SELECT max(n) FROM f3 WHERE f3.key = c.key) / c.videos AS opening_share
-FROM c ORDER BY first_word_share DESC;
+FROM c ORDER BY first_word_share DESC, ch;
 -- @series haus_automation
 WITH o AS (
   SELECT year, list_filter(w, x -> x NOT IN ('musik', 'applaus', 'gelächter', '')) AS w

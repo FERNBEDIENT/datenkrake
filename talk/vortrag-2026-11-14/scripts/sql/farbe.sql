@@ -1,4 +1,4 @@
--- method: Thumbnail-Karte aus analysis_network (scope thumbnails): Lage x/y aus dem gespeicherten Layout (PCA der Bildmerkmale, 2000 × 2000), Farbe = auffälligste Farbe des Thumbnails (meta.color, die Farbfläche mit dem größten Produkt aus Anteil und Sättigung); nur Thumbnails der 39 Kanäle, Shorts eingeschlossen. Farbnamen nach Farbton in sechs 60°-Bereichen: rot = 330° bis 30°, gelb, grün, türkis, blau, violett; Sättigung unter 25 % = grau. „Häufigste Farbe“ eines Kanals = der häufigste der sechs Farbbereiche (grau zählt nicht), Kanäle ab 30 Thumbnails. Für die Karte sind die Farben auf 4 Bit je Kanal gerundet.
+-- method: Thumbnail-Karte aus analysis_network (scope thumbnails): Lage x/y aus dem gespeicherten Layout (PCA der Bildmerkmale, 2000 × 2000), Farbe = auffälligste Farbe des Thumbnails (meta.color, die Farbfläche mit dem größten Produkt aus Anteil und Sättigung); nur Thumbnails der 39 Kanäle, Shorts eingeschlossen. Farbnamen nach Farbton in sechs 60°-Bereichen: rot = 330° bis 30°, gelb, grün, türkis, blau, violett; Sättigung unter 25 % = grau. „Häufigste Farbe“ eines Kanals = der häufigste der sechs Farbbereiche (grau zählt nicht), Kanäle ab 30 Thumbnails; bei Gleichstand zweier Farben zählt der Kanal für keine (top_tie). Für die Karte sind die Farben auf 4 Bit je Kanal gerundet.
 CREATE TEMP TABLE _tn AS
 SELECT n.id AS video_id, n.x, n.y, n.meta.color AS color, n.meta.channelId AS channel_id
 FROM (SELECT unnest(from_json(data->'nodes', '[{"id":"VARCHAR","x":"DOUBLE","y":"DOUBLE","meta":{"color":"VARCHAR","channelId":"VARCHAR"}}]')) AS n
@@ -36,19 +36,24 @@ SELECT key FROM ch ORDER BY idx;
 SELECT round(c.x)::INTEGER, round(c.y)::INTEGER, p.pi, c.idx
 FROM _c c JOIN _pal p USING (q) ORDER BY c.video_id;
 -- @rows buckets
-SELECT bucket, count(*) AS thumbnails, count(*) / (SELECT count(*) FROM _c) AS share FROM _c GROUP BY 1 ORDER BY 2 DESC;
+SELECT bucket, count(*) AS thumbnails, count(*) / (SELECT count(*) FROM _c) AS share FROM _c GROUP BY 1 ORDER BY 2 DESC, 1;
 -- @rows
 WITH b AS (SELECT key, bucket, count(*) AS n FROM _c GROUP BY 1, 2),
 t AS (SELECT key, count(*) AS thumbnails, avg((bucket = 'rot')::INT) AS red_share FROM _c GROUP BY 1)
 SELECT t.key AS ch, t.thumbnails, t.red_share,
-       (SELECT arg_max(bucket, n) FROM b WHERE b.key = t.key AND bucket <> 'grau') AS top_colour
-FROM t ORDER BY t.red_share DESC;
+       -- tie between two colours: alphabetical (blau, gelb, grün, rot, türkis, violett)
+       (SELECT first(bucket ORDER BY n DESC, bucket) FROM b WHERE b.key = t.key AND bucket <> 'grau') AS top_colour,
+       -- true when another colour is exactly as frequent (then the channel does not count for any colour)
+       (SELECT count(*) FROM b WHERE b.key = t.key AND bucket <> 'grau'
+          AND n = (SELECT max(n) FROM b b2 WHERE b2.key = t.key AND b2.bucket <> 'grau')) > 1 AS top_tie
+FROM t ORDER BY t.red_share DESC, ch;
 -- @values
 WITH b AS (SELECT key, bucket, count(*) AS n FROM _c WHERE bucket <> 'grau' GROUP BY 1, 2),
-top AS (SELECT key, arg_max(bucket, n) AS top FROM b GROUP BY 1),
+-- red counts as a channel's most frequent colour only if it is strictly ahead of every other colour (no tie)
+top AS (SELECT key, max(n) FILTER (WHERE bucket = 'rot') AS red_n, max(n) FILTER (WHERE bucket <> 'rot') AS other_n FROM b GROUP BY 1),
 t AS (SELECT key, count(*) AS thumbnails FROM _c GROUP BY 1)
 SELECT (SELECT avg((bucket = 'rot')::INT) FROM _c) AS red_share,
-       (SELECT count(*) FROM top JOIN t USING (key) WHERE t.thumbnails >= 30 AND top.top = 'rot') AS channels_red_top,
+       (SELECT count(*) FROM top JOIN t USING (key) WHERE t.thumbnails >= 30 AND top.red_n > coalesce(top.other_n, 0)) AS channels_red_top,
        (SELECT count(*) FROM t WHERE thumbnails >= 30) AS channels_min30,
        (SELECT count(*) FROM _c) AS n,
        2000 AS layout_size,

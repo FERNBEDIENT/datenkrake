@@ -1,4 +1,4 @@
--- method: Wochen am Stück mit mindestens einem Upload (Shorts zählen mit, Wochen ab Montag in Berliner Zeit, nur heute öffentliche Videos), je Kanal die längste Serie und die laufende (bis zur Woche des Snapshots); dazu nur lange Videos. Spiel und Zeug: Samstage ab 04.01.2025 bis zum letzten Samstag vor dem Snapshot mit einem langen Video, davon zwischen 9:00 und 9:04 Uhr.
+-- method: Wochen am Stück mit mindestens einem Upload (Shorts zählen mit, Wochen ab Montag in Berliner Zeit, nur heute öffentliche Videos), je Kanal die längste Serie (bei zwei gleich langen die jüngere) und die laufende (bis zur Woche des Snapshots); dazu nur lange Videos. Spiel und Zeug: Samstage ab 04.01.2025 bis zum letzten Samstag vor dem Snapshot mit einem langen Video, davon zwischen 9:00 und 9:04 Uhr.
 CREATE TEMP TABLE _wk AS
 SELECT DISTINCT key, short, date_trunc('week', pub_local)::DATE AS w FROM v;
 CREATE TEMP TABLE _cur AS SELECT date_trunc('week', berlin((SELECT ts FROM snap)))::DATE AS w;
@@ -13,13 +13,14 @@ SELECT key, min(w) AS first_week, max(w) AS last_week, count(*) AS weeks FROM g 
 -- @rows
 SELECT ch.key AS ch,
        (SELECT max(weeks) FROM _st WHERE key = ch.key) AS longest_weeks,
-       (SELECT arg_max(first_week, weeks) FROM _st WHERE key = ch.key) AS longest_from,
-       (SELECT arg_max(last_week, weeks) FROM _st WHERE key = ch.key) AS longest_to,
+              -- two equally long streaks: the more recent one counts
+       (SELECT first(first_week ORDER BY weeks DESC, last_week DESC) FROM _st WHERE key = ch.key) AS longest_from,
+       (SELECT first(last_week ORDER BY weeks DESC, last_week DESC) FROM _st WHERE key = ch.key) AS longest_to,
        coalesce((SELECT max(weeks) FROM _st WHERE key = ch.key AND last_week >= (SELECT w FROM _cur) - 7), 0) AS running_weeks,
        (SELECT max(first_week) FROM _st WHERE key = ch.key AND last_week >= (SELECT w FROM _cur) - 7) AS running_since,
        (SELECT max(weeks) FROM _stl WHERE key = ch.key) AS longest_weeks_long,
        coalesce((SELECT max(weeks) FROM _stl WHERE key = ch.key AND last_week >= (SELECT w FROM _cur) - 7), 0) AS running_weeks_long
-FROM ch ORDER BY longest_weeks DESC NULLS LAST;
+FROM ch ORDER BY longest_weeks DESC NULLS LAST, ch;
 CREATE TEMP TABLE _sats AS
 SELECT CAST(g AS DATE) AS sat
 FROM generate_series(TIMESTAMP '2025-01-04', berlin((SELECT ts FROM snap)) - INTERVAL 1 DAY, INTERVAL 7 DAY) t(g);

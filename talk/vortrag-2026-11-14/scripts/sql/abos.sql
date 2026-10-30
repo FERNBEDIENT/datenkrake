@@ -10,10 +10,10 @@ SELECT key AS ch, subs_start, subs_end, gain, gain / (SELECT sum(gain) FROM _g) 
 FROM _g ORDER BY gain DESC, ch;
 -- @values
 SELECT sum(gain) AS gain_total,
-       (SELECT key FROM _g ORDER BY gain DESC LIMIT 1) AS top_ch,
-       (SELECT gain FROM _g ORDER BY gain DESC LIMIT 1) / sum(gain) AS top_share,
-       (SELECT key FROM _g ORDER BY subs_end DESC LIMIT 1) AS biggest_ch,
-       (SELECT gain FROM _g ORDER BY subs_end DESC LIMIT 1) / sum(gain) AS biggest_share,
+       (SELECT key FROM _g ORDER BY gain DESC, key LIMIT 1) AS top_ch,
+       (SELECT gain FROM _g ORDER BY gain DESC, key LIMIT 1) / sum(gain) AS top_share,
+       (SELECT key FROM _g ORDER BY subs_end DESC, key LIMIT 1) AS biggest_ch,
+       (SELECT gain FROM _g ORDER BY subs_end DESC, key LIMIT 1) / sum(gain) AS biggest_share,
        count(*) AS n,
        DATE '2026-06-20' AS window_from, max(day_end) AS window_to
 FROM _g;

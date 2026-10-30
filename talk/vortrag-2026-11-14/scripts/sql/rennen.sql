@@ -9,14 +9,14 @@ WHERE regexp_matches(v.title, '(^|[^0-9.])20(1[89]|2[0-6])\.(1[0-2]|[1-9])([^0-9
 DELETE FROM _rel WHERE published_at < make_date((split_part(version, '.', 1))::INTEGER, (split_part(version, '.', 2))::INTEGER, 1) - INTERVAL 10 DAY;
 -- @rows
 SELECT version, key AS ch, min(published_at) AS published_utc,
-       arg_min(id, published_at) AS video_id, arg_min(title, published_at) AS title, arg_min(short, published_at) AS short
+       first(id ORDER BY published_at, id) AS video_id, first(title ORDER BY published_at, id) AS title, first(short ORDER BY published_at, id) AS short
 FROM _rel GROUP BY 1, 2
-ORDER BY (split_part(version, '.', 1))::INTEGER, (split_part(version, '.', 2))::INTEGER, published_utc;
+ORDER BY (split_part(version, '.', 1))::INTEGER, (split_part(version, '.', 2))::INTEGER, published_utc, ch;
 -- @rows winners_all
 -- winner among all 39 channels, versions with at least two channels
 WITH f AS (SELECT version, key, min(published_at) AS t FROM _rel GROUP BY 1, 2),
-q AS (SELECT *, row_number() OVER (PARTITION BY version ORDER BY t) AS rn, count(*) OVER (PARTITION BY version) AS nch FROM f)
-SELECT key AS ch, count(*) AS wins FROM q WHERE rn = 1 AND nch >= 2 GROUP BY 1 ORDER BY wins DESC;
+q AS (SELECT *, row_number() OVER (PARTITION BY version ORDER BY t, key) AS rn, count(*) OVER (PARTITION BY version) AS nch FROM f)
+SELECT key AS ch, count(*) AS wins FROM q WHERE rn = 1 AND nch >= 2 GROUP BY 1 ORDER BY wins DESC, ch;
 -- @values
 SELECT count(DISTINCT version) AS versions, count(DISTINCT key) AS channels, count(*) AS n,
        min(published_at)::DATE AS window_from, max(published_at)::DATE AS window_to

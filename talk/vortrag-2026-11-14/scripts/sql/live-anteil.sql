@@ -9,8 +9,8 @@ SELECT key AS ch, count(*) AS long, count(*) FILTER (WHERE live) AS live_or_prem
        count(*) FILTER (WHERE live AND duration_s >= 3600) AS live_over_1h
 FROM v WHERE NOT short GROUP BY 1 ORDER BY share DESC, ch;
 -- @values
-SELECT (SELECT key FROM v WHERE NOT short AND live GROUP BY key ORDER BY count(*) DESC LIMIT 1) AS most_ch,
-       (SELECT count(*) FROM v WHERE NOT short AND live GROUP BY key ORDER BY count(*) DESC LIMIT 1) AS most_videos,
+SELECT (SELECT key FROM v WHERE NOT short AND live GROUP BY key ORDER BY count(*) DESC, key LIMIT 1) AS most_ch,
+       (SELECT count(*) FROM v WHERE NOT short AND live GROUP BY key ORDER BY count(*) DESC, key LIMIT 1) AS most_videos,
        count(*) FILTER (WHERE live) / count(*) AS share_this_year,
        count(*) AS n,
        DATE '2018-01-01' AS window_from, berlin((SELECT ts FROM snap))::DATE AS window_to

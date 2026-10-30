@@ -15,6 +15,6 @@ SELECT o.key AS ch, o.pub_local::DATE AS first_date, o.id AS video_id, o.title,
        coalesce(g.restart, o.pub_local)::DATE AS continuous_since
 FROM _o o JOIN gaps g USING (key)
 WHERE o.rn = 1
-ORDER BY o.pub_local;
+ORDER BY o.pub_local, ch;
 -- @values
 SELECT count(*) AS n FROM ch;

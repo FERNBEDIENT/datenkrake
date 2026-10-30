@@ -9,7 +9,7 @@ SELECT year, count(*) AS videos, median(duration_s) / 60.0 AS median_min,
 FROM _l GROUP BY 1 HAVING count(*) >= 40 ORDER BY 1;
 -- @rows
 SELECT key AS ch, count(*) AS videos, median(duration_s) / 60.0 AS median_min
-FROM _l GROUP BY 1 HAVING count(*) >= 20 ORDER BY median_min DESC;
+FROM _l GROUP BY 1 HAVING count(*) >= 20 ORDER BY median_min DESC, ch;
 -- @values
 WITH y AS (SELECT year, median(duration_s) AS med FROM _l GROUP BY 1 HAVING count(*) >= 40)
 SELECT (SELECT min(year) FROM y) AS first_year,

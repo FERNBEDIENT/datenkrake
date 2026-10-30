@@ -11,8 +11,8 @@ WITH t AS (
   SELECT ch.key, from_json(a.data->'topEmojis', '[{"emoji":"VARCHAR","n":"BIGINT"}]')[1] AS e
   FROM analysis_comments_channel a JOIN ch USING (channel_id)
   WHERE json_array_length(a.data->'topEmojis') > 0
-)
-SELECT count(*) AS n,
-       mode(e.emoji) AS most_common_top_emoji,
-       count(*) FILTER (WHERE e.emoji = (SELECT mode(e.emoji) FROM t)) AS channels_with_that_top
-FROM t;
+),
+-- tie: the same number of channels for two emoji -> the one that comes first in Unicode order
+top AS (SELECT e.emoji AS emoji, count(*) AS channels FROM t GROUP BY 1 ORDER BY channels DESC, emoji LIMIT 1)
+SELECT (SELECT count(*) FROM t) AS n, top.emoji AS most_common_top_emoji, top.channels AS channels_with_that_top
+FROM top;

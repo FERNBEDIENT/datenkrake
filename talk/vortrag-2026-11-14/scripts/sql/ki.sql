@@ -21,7 +21,7 @@ c AS (
   FROM _w w LEFT JOIN _k k USING (key, year) GROUP BY 1)
 SELECT key AS ch, 100000.0 * coalesce(k24, 0) / w24 AS ki_per_100k_2024,
        100000.0 * coalesce(kcur, 0) / wcur AS ki_per_100k_now
-FROM c WHERE w24 >= 20000 AND wcur >= 20000 ORDER BY ki_per_100k_now DESC;
+FROM c WHERE w24 >= 20000 AND wcur >= 20000 ORDER BY ki_per_100k_now DESC, ch;
 -- @values
 WITH c AS (
   SELECT w.key,

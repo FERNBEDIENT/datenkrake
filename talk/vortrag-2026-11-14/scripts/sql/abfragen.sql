@@ -10,7 +10,7 @@ SELECT key AS ch, count(*) AS polls,
        count(*) FILTER (WHERE prev IS NOT NULL AND subscribers > prev) AS ups,
        count(*) FILTER (WHERE prev IS NOT NULL AND subscribers < prev) AS downs,
        berlin(min(observed_at))::DATE AS since, arg_max(subscribers, observed_at) AS latest
-FROM _cs GROUP BY 1 ORDER BY changes, polls DESC;
+FROM _cs GROUP BY 1 ORDER BY changes, polls DESC, ch;
 -- @rows haus_automation
 -- every displayed value of haus:automation with its first and last poll (the History graph)
 SELECT subscribers, count(*) AS polls, min(observed_at) AS first_seen_utc, max(observed_at) AS last_seen_utc

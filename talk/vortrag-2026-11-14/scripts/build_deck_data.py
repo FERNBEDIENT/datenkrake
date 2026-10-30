@@ -25,6 +25,17 @@ Some facts need aggregates from the private comments table. Their SQL for the pr
 database is in prod_sql/. If <snapshot>/prod/<name>.csv exists, it is loaded as the
 temporary table prod_<name> and sql/<fact-id>.prod.sql adds its results to the fact; if a
 file is missing, the fact gets "pending": "prod".
+
+Determinism: two runs on the same snapshot give the same bytes apart from meta.generated_at.
+DuckDB returns ties in any order, so every ORDER BY, first(… ORDER BY …) and row_number()
+in sql/ ends in a unique key. The rules where a tie changes a value, not just an order:
+equal streaks -> the more recent one; equal weekday counts -> the earlier weekday (Monday
+first); equal colour counts -> alphabetical, and a channel counts as "red first" only when
+red is strictly ahead (farbe.rows.top_tie); two equally high heatmap sections -> the earlier;
+two words or phrases with the same count or length -> alphabetical; everything else -> the
+channel key, then the video id. observed_at is unique per video and per channel (checked
+on the 30.10. snapshot), so arg_max(x, observed_at) has no ties. Compare two outputs with
+scripts/diff_deck_data.py.
 """
 import argparse, csv, datetime as dt, decimal, json, math, pathlib, re, sys, time
 

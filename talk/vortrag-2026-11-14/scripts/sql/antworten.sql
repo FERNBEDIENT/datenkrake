@@ -6,7 +6,7 @@ SELECT ch.key AS ch, (a.data->>'totalComments')::BIGINT AS comments,
        100.0 * (a.data->>'creatorReplies')::BIGINT / ((a.data->>'totalComments')::BIGINT - (a.data->>'fetchedReplies')::BIGINT) AS replies_per_100
 FROM analysis_comments_channel a JOIN ch USING (channel_id)
 WHERE (a.data->>'totalComments')::BIGINT >= 200
-ORDER BY replies_per_100 DESC;
+ORDER BY replies_per_100 DESC, ch;
 -- @values
 SELECT count(*) FILTER (WHERE (a.data->>'totalComments')::BIGINT >= 200) AS n,
        count(*) FILTER (WHERE (a.data->>'totalComments')::BIGINT >= 200

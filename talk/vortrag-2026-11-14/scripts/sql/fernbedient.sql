@@ -6,11 +6,11 @@ FROM v LEFT JOIN vmax m ON m.video_id = v.id WHERE v.key = 'fernbedient';
 SELECT id AS video_id, title, short, pub_local::DATE AS published, views,
        (SELECT count(*) FROM video_titles t WHERE t.video_id = _f.id) AS titles,
        (SELECT count(*) FROM thumbnails t WHERE t.video_id = _f.id) AS thumbnails
-FROM _f ORDER BY pub_local;
+FROM _f ORDER BY pub_local, id;
 -- @list upload_days
 SELECT DISTINCT pub_local::DATE FROM _f ORDER BY 1;
 -- @values
-WITH first_long AS (SELECT * FROM _f WHERE NOT short ORDER BY pub_local LIMIT 1)
+WITH first_long AS (SELECT * FROM _f WHERE NOT short ORDER BY pub_local, id LIMIT 1)
 SELECT count(*) FILTER (WHERE NOT short) AS videos, count(*) FILTER (WHERE short) AS shorts,
        sum(views) AS views, sum(views) FILTER (WHERE short) / sum(views) AS shorts_view_share,
        (SELECT views FROM first_long) AS first_video_views,

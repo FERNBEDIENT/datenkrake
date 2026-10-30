@@ -1,7 +1,7 @@
 -- method: Angezeigte Abozahl von Richard Polzer, höchster Wert je Tag seit dem ersten Messtag (unter 1.000 zeigt YouTube die genaue Zahl); das Video mit „Serverschrank“ im Titel mit seinen Aufrufen je Tag (nach der Zählumstellung vom 24.08.2026, also nicht mit seinen älteren Videos vergleichbar). Vergleich: Aufrufe je Abo bei allen Videos der 39 Kanäle aus derselben Zeit (ab zwei Tagen vor dem Upload bis zum Snapshot, Abozahl am Tag vor dem Upload).
 CREATE TEMP TABLE _vid AS
 SELECT id, title, published_at, pub_local FROM v WHERE key = 'richard_polzer' AND title ILIKE '%serverschrank%'
-ORDER BY published_at LIMIT 1;
+ORDER BY published_at, id LIMIT 1;
 CREATE TEMP TABLE _d AS SELECT day, subs FROM subs_day WHERE key = 'richard_polzer';
 -- @series
 SELECT day, subs FROM _d ORDER BY day;
@@ -31,4 +31,4 @@ WITH subs AS (SELECT key, arg_max(subs, day) AS subs_before FROM subs_day
 SELECT v.key AS ch, v.id AS video_id, v.short, m.views, s.subs_before, m.views / s.subs_before AS views_per_sub
 FROM v JOIN vmax m ON m.video_id = v.id JOIN subs s USING (key)
 WHERE v.published_at >= (SELECT published_at FROM _vid) - INTERVAL 2 DAY
-ORDER BY views_per_sub DESC LIMIT 6;
+ORDER BY views_per_sub DESC, video_id LIMIT 6;

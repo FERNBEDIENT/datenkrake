@@ -12,7 +12,7 @@ SELECT key AS ch, n AS uploads,
        ((atan2(s, c) / (2 * pi()) * 24) + 24) % 24 AS mean_hour,
        sqrt(s * s + c * c) AS concentration,
        on_hour_share, weekend_share
-FROM c ORDER BY mean_hour;
+FROM c ORDER BY mean_hour, ch;
 CREATE TEMP TABLE _r AS
 SELECT v.key, year(v.pub_local) AS yr, isodow(v.pub_local) AS dow,
        100 * percent_rank() OVER (PARTITION BY v.key, year(v.pub_local) ORDER BY m.views) AS pct,
@@ -25,7 +25,7 @@ FROM _r WHERE n_cy >= 5 GROUP BY 1, 2 ORDER BY 1;
 -- @values
 WITH w AS (SELECT dow, avg(pct) AS score, count(*) AS n FROM _r WHERE n_cy >= 5 GROUP BY 1 HAVING count(*) >= 8)
 SELECT max(score) - min(score) AS weekday_spread_points,
-       arg_max(dow, score) AS best_dow, arg_min(dow, score) AS worst_dow,
+       first(dow ORDER BY score DESC, dow) AS best_dow, first(dow ORDER BY score, dow) AS worst_dow,
        (SELECT count(*) FROM _u) AS n,
        (SELECT min(pub_local)::DATE FROM _u) AS window_from, berlin((SELECT ts FROM snap))::DATE AS window_to
 FROM w;

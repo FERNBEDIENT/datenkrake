@@ -25,4 +25,4 @@ SELECT a.pub_local AS haus_automation_local, epoch(b.published_at - a.published_
        a.title AS haus_automation_title, b.title AS verdrahtet_title
 FROM v a JOIN v b ON abs(epoch(b.published_at - a.published_at)) <= 60
 WHERE a.key = 'haus_automation' AND b.key = 'verdrahtet'
-ORDER BY a.published_at;
+ORDER BY a.published_at, b.published_at, a.id, b.id;

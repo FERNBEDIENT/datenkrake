@@ -9,9 +9,9 @@ WHERE NOT v.short AND v.pub_local < TIMESTAMP '2024-06-01'
 GROUP BY 1, 2, 3, 4;
 -- @rows
 SELECT key AS ch, id AS video_id, title, published, v1 - v0 AS gained, date_diff('day', t0, t1) AS days
-FROM _g ORDER BY gained DESC LIMIT 10;
+FROM _g ORDER BY gained DESC, video_id LIMIT 10;
 -- @values
 SELECT count(*) AS n, median(v1 - v0) AS median_gained, median(date_diff('day', t0, t1)) AS median_days,
-       (SELECT (v1 - v0) FROM _g ORDER BY v1 - v0 DESC LIMIT 1) / (SELECT (v1 - v0) FROM _g ORDER BY v1 - v0 DESC LIMIT 1 OFFSET 1) AS first_vs_second,
+       (SELECT (v1 - v0) FROM _g ORDER BY v1 - v0 DESC, id LIMIT 1) / (SELECT (v1 - v0) FROM _g ORDER BY v1 - v0 DESC, id LIMIT 1 OFFSET 1) AS first_vs_second,
        berlin(min(t0))::DATE AS window_from, berlin(max(t1))::DATE AS window_to
 FROM _g;

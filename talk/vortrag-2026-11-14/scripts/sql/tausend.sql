@@ -25,15 +25,15 @@ SELECT key AS ch, count(*) AS n, median(t_min) AS median_min,
        median(t_min) FILTER (WHERE published_at < TIMESTAMP '2026-08-24') AS median_min_before_0824,
        count(*) FILTER (WHERE published_at >= TIMESTAMP '2026-08-24') AS n_after_0824,
        median(t_min) FILTER (WHERE published_at >= TIMESTAMP '2026-08-24') AS median_min_after_0824
-FROM _t GROUP BY 1 HAVING count(*) >= 8 ORDER BY median_min;
+FROM _t GROUP BY 1 HAVING count(*) >= 8 ORDER BY median_min, ch;
 -- @rows rows_small
 SELECT key AS ch, count(*) AS n, median(t_min) AS median_min
-FROM _t GROUP BY 1 HAVING count(*) < 8 ORDER BY median_min;
+FROM _t GROUP BY 1 HAVING count(*) < 8 ORDER BY median_min, ch;
 -- @values
 SELECT count(*) AS n, 8 AS min_videos_per_channel,
-       (SELECT key FROM _t GROUP BY key HAVING count(*) >= 8 ORDER BY median(t_min) LIMIT 1) AS fastest,
-       (SELECT median(t_min) FROM _t GROUP BY key HAVING count(*) >= 8 ORDER BY median(t_min) LIMIT 1) AS fastest_median_min,
-       (SELECT key FROM _t GROUP BY key HAVING count(*) >= 8 ORDER BY median(t_min) DESC LIMIT 1) AS slowest,
-       (SELECT median(t_min) FROM _t GROUP BY key HAVING count(*) >= 8 ORDER BY median(t_min) DESC LIMIT 1) AS slowest_median_min,
+       (SELECT key FROM _t GROUP BY key HAVING count(*) >= 8 ORDER BY median(t_min), key LIMIT 1) AS fastest,
+       (SELECT median(t_min) FROM _t GROUP BY key HAVING count(*) >= 8 ORDER BY median(t_min), key LIMIT 1) AS fastest_median_min,
+       (SELECT key FROM _t GROUP BY key HAVING count(*) >= 8 ORDER BY median(t_min) DESC, key LIMIT 1) AS slowest,
+       (SELECT median(t_min) FROM _t GROUP BY key HAVING count(*) >= 8 ORDER BY median(t_min) DESC, key LIMIT 1) AS slowest_median_min,
        DATE '2026-06-08' AS window_from, berlin((SELECT ts FROM snap))::DATE AS window_to
 FROM _t;

@@ -5,7 +5,7 @@ SELECT ch.key AS ch, (a.data->>'totalComments')::BIGINT AS comments, (a.data->>'
        (a.data->>'creatorReplies')::BIGINT AS creator_replies
 FROM analysis_comments_channel a JOIN ch USING (channel_id)
 WHERE (a.data->>'totalComments')::BIGINT >= 200
-ORDER BY heart_share DESC;
+ORDER BY heart_share DESC, ch;
 -- @values
 SELECT count(*) FILTER (WHERE (a.data->>'totalComments')::BIGINT >= 200) AS n,
        sum((a.data->>'heartedCount')::BIGINT) AS hearts_total,

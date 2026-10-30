@@ -20,11 +20,11 @@ FROM _g GROUP BY 1 ORDER BY videos DESC, ch;
 -- @rows talks
 -- Spiel und Zeug's uploads titled "Gastspiel 2025" and their distance to the event day (25.10.2025)
 SELECT id AS video_id, title, pub_local AS published_local, date_diff('day', DATE '2025-10-25', pub_local::DATE) AS days_after_event
-FROM v WHERE key = 'spiel_und_zeug' AND title ILIKE '%gastspiel 2025%' ORDER BY published_at;
+FROM v WHERE key = 'spiel_und_zeug' AND title ILIKE '%gastspiel 2025%' ORDER BY published_at, id;
 -- @values quote
 -- the podcast line about the Gastspiel (transcript text, a public video)
 WITH hit AS (SELECT s.video_id, s.idx FROM transcript_segments s JOIN v ON v.id = s.video_id
-             WHERE lower(s.text) LIKE '%neben der ifa so das größte%' ORDER BY v.published_at LIMIT 1)
+             WHERE lower(s.text) LIKE '%neben der ifa so das größte%' ORDER BY v.published_at, s.video_id, s.idx LIMIT 1)
 SELECT h.video_id, v.key AS ch, v.pub_local::DATE AS day, string_agg(s.text, ' ' ORDER BY s.idx) AS text
 FROM hit h JOIN transcript_segments s ON s.video_id = h.video_id AND s.idx BETWEEN h.idx AND h.idx + 1
 JOIN v ON v.id = h.video_id GROUP BY 1, 2, 3;
@@ -40,7 +40,7 @@ INSERT INTO _lab VALUES
  ('BT4iI4SztO0', 3696, 'extraktor'), ('NhyxYENNfxQ', 274, 'aktor');
 -- @rows traktor
 SELECT coalesce(l.label, 'unbewertet') AS label, count(*) AS segments, count(DISTINCT t.video_id) AS videos
-FROM _tr t LEFT JOIN _lab l USING (video_id, idx) GROUP BY 1 ORDER BY segments DESC;
+FROM _tr t LEFT JOIN _lab l USING (video_id, idx) GROUP BY 1 ORDER BY segments DESC, label;
 CREATE TEMP TABLE _h AS
 SELECT DISTINCT video_id FROM (
   SELECT video_id FROM (SELECT video_id, title FROM video_titles UNION SELECT id, title FROM videos) WHERE regexp_matches(lower(title), 'hühner')
@@ -56,13 +56,13 @@ SELECT (SELECT count(DISTINCT video_id) FROM _g) AS gastspiel_videos,
        (SELECT count(*) FROM _tr t JOIN _lab l USING (video_id, idx) WHERE l.label = 'echt') AS traktor_real,
        (SELECT count(*) FROM _tr t LEFT JOIN _lab l USING (video_id, idx) WHERE l.label IS NULL) AS traktor_unlabelled,
        (SELECT count(*) FROM _h) AS huehner_videos,
-       (SELECT v.key FROM _h JOIN v ON v.id = _h.video_id GROUP BY 1 ORDER BY count(*) DESC LIMIT 1) AS huehner_top_ch,
+       (SELECT v.key FROM _h JOIN v ON v.id = _h.video_id GROUP BY 1 ORDER BY count(*) DESC, v.key LIMIT 1) AS huehner_top_ch,
        (SELECT count(DISTINCT video_id) FROM (
           SELECT video_id FROM (SELECT video_id, title FROM video_titles UNION SELECT id, title FROM videos) WHERE lower(title) LIKE '%hühnerklappe%'
           UNION SELECT video_id FROM video_descriptions WHERE lower(description) LIKE '%hühnerklappe%'
           UNION SELECT video_id FROM transcript_segments WHERE lower(text) LIKE '%hühnerklappe%') WHERE video_id IN (SELECT id FROM v)) AS huehnerklappe_videos,
-       (SELECT title FROM v WHERE key = 'flotomation' AND duration_s IS NOT NULL ORDER BY duration_s DESC LIMIT 1) AS flotomation_longest_title,
-       (SELECT duration_s FROM v WHERE key = 'flotomation' AND duration_s IS NOT NULL ORDER BY duration_s DESC LIMIT 1) AS flotomation_longest_s,
+       (SELECT title FROM v WHERE key = 'flotomation' AND duration_s IS NOT NULL ORDER BY duration_s DESC, id LIMIT 1) AS flotomation_longest_title,
+       (SELECT duration_s FROM v WHERE key = 'flotomation' AND duration_s IS NOT NULL ORDER BY duration_s DESC, id LIMIT 1) AS flotomation_longest_s,
        (SELECT (SELECT count(*) FROM v v2 WHERE v2.key = 'flotomation' AND v2.duration_s > v1.duration_s) + 1
-          FROM v v1 WHERE v1.key = 'flotomation' AND v1.title ILIKE '%Spiel&Zeug Event%' LIMIT 1) AS flotomation_event_stream_rank,
+          FROM v v1 WHERE v1.key = 'flotomation' AND v1.title ILIKE '%Spiel&Zeug Event%' ORDER BY v1.published_at, v1.id LIMIT 1) AS flotomation_event_stream_rank,
        (SELECT count(DISTINCT video_id) FROM _g) AS n;

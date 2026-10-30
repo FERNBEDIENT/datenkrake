@@ -19,14 +19,14 @@ SELECT * FROM (VALUES
 -- @rows
 SELECT p.id, p.label, count(*) FILTER (WHERE regexp_matches(c.cl, p.re)) AS videos,
        count(*) FILTER (WHERE regexp_matches(c.cl, p.re)) / (SELECT count(*) FROM _c) AS share
-FROM _p p, _c c GROUP BY 1, 2 ORDER BY videos DESC;
+FROM _p p, _c c GROUP BY 1, 2 ORDER BY videos DESC, p.id;
 -- @rows by_channel
 SELECT c.key AS ch, count(*) AS videos,
        avg(regexp_matches(cl, 'ciao|tschüss|tschüs|tschau')::INT) AS ciao_share,
        avg(regexp_matches(cl, 'glocke')::INT) AS glocke_share,
        avg(regexp_matches(cl, 'dank')::INT) AS danke_share,
        avg(regexp_matches(cl, 'mach.?s gut|macht.?s gut|machts gut|machen sie.?s gut')::INT) AS machs_gut_share
-FROM _c c GROUP BY 1 HAVING count(*) >= 20 ORDER BY ciao_share DESC;
+FROM _c c GROUP BY 1 HAVING count(*) >= 20 ORDER BY ciao_share DESC, ch;
 CREATE TEMP TABLE _h AS
 SELECT m.video_id, m.idx, m.score
 FROM heatmap_markers m JOIN v ON v.id = m.video_id
@@ -35,7 +35,8 @@ WHERE NOT v.short AND NOT (v.live AND coalesce(v.duration_s, 0) >= 3600);
 SELECT idx AS segment, avg(score) AS mean_score FROM _h GROUP BY 1 ORDER BY 1;
 -- @values
 WITH curve AS (SELECT idx, avg(score) AS s FROM _h GROUP BY 1),
-peak AS (SELECT video_id, arg_max(idx, score) AS pk FROM _h WHERE idx >= 2 GROUP BY 1)
+-- tie: two equally high sections -> the earlier one
+peak AS (SELECT video_id, first(idx ORDER BY score DESC, idx) AS pk FROM _h WHERE idx >= 2 GROUP BY 1)
 SELECT (SELECT count(*) FROM _c) AS n,
        (SELECT count(DISTINCT video_id) FROM _h) AS heatmap_videos,
        (SELECT s FROM curve WHERE idx = 99) / (SELECT max(s) FROM curve) AS end_vs_max,

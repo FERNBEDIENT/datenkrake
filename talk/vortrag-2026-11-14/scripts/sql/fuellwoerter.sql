@@ -13,26 +13,27 @@ FROM _cf f JOIN _cw c USING (key) JOIN _scene s USING (word);
 SELECT c.key AS ch, c.words,
        t.word, t.n AS count, t.rate AS rate_per_1000, t.ratio,
        (SELECT sum(n) FROM _cf WHERE key = c.key) * 1000.0 / c.words AS filler_rate_per_1000,
-       (SELECT arg_max(word, n) FROM _cf WHERE key = c.key) AS most_said_word,
+       (SELECT first(word ORDER BY n DESC, word) FROM _cf WHERE key = c.key) AS most_said_word,
        (SELECT max(n) FROM _cf WHERE key = c.key) AS most_said_count
 FROM _cw c
-LEFT JOIN (SELECT key, arg_max(word, ratio) AS word, arg_max(n, ratio) AS n, arg_max(rate, ratio) AS rate, max(ratio) AS ratio
+LEFT JOIN (SELECT key, first(word ORDER BY ratio DESC, word) AS word, first(n ORDER BY ratio DESC, word) AS n,
+                  first(rate ORDER BY ratio DESC, word) AS rate, max(ratio) AS ratio
            FROM _r WHERE n >= 50 GROUP BY 1) t USING (key)
-ORDER BY t.ratio DESC NULLS LAST;
+ORDER BY t.ratio DESC NULLS LAST, ch;
 -- @rows all
-SELECT key AS ch, word, n AS count, rate AS rate_per_1000, ratio FROM _r WHERE n >= 50 ORDER BY key, ratio DESC;
+SELECT key AS ch, word, n AS count, rate AS rate_per_1000, ratio FROM _r WHERE n >= 50 ORDER BY key, ratio DESC, word;
 -- @rows scene
-SELECT word, rate AS rate_per_1000 FROM _scene ORDER BY rate DESC;
+SELECT word, rate AS rate_per_1000 FROM _scene ORDER BY rate DESC, word;
 -- @rows owners
 WITH o AS (SELECT key, w AS word, count(*) AS n FROM words WHERE w IN ('letztendlich', 'letztlich') GROUP BY 1, 2)
-SELECT word, arg_max(key, n) AS ch, max(n) AS count, sum(n) AS total, max(n) / sum(n) AS share,
-       (SELECT words FROM _cw WHERE key = arg_max(o.key, o.n)) / (SELECT sum(words) FROM _cw) AS share_of_all_words
+SELECT word, first(key ORDER BY n DESC, key) AS ch, max(n) AS count, sum(n) AS total, max(n) / sum(n) AS share,
+       (SELECT words FROM _cw WHERE key = first(o.key ORDER BY o.n DESC, o.key)) / (SELECT sum(words) FROM _cw) AS share_of_all_words
 FROM o GROUP BY 1 ORDER BY 1;
 -- @values
 SELECT (SELECT sum(words) FROM _cw) AS n,
-       (SELECT key FROM _r WHERE n >= 50 ORDER BY ratio DESC LIMIT 1) AS record_ch,
-       (SELECT word FROM _r WHERE n >= 50 ORDER BY ratio DESC LIMIT 1) AS record_word,
-       (SELECT ratio FROM _r WHERE n >= 50 ORDER BY ratio DESC LIMIT 1) AS record_ratio,
-       (SELECT key FROM _cf GROUP BY key ORDER BY sum(n) DESC LIMIT 1) AS most_fillers_absolute_ch,
-       (SELECT c.key FROM _cw c JOIN (SELECT key, sum(n) AS n FROM _cf GROUP BY 1) f USING (key) ORDER BY f.n * 1.0 / c.words DESC LIMIT 1) AS highest_rate_ch,
+       (SELECT key FROM _r WHERE n >= 50 ORDER BY ratio DESC, key, word LIMIT 1) AS record_ch,
+       (SELECT word FROM _r WHERE n >= 50 ORDER BY ratio DESC, key, word LIMIT 1) AS record_word,
+       (SELECT ratio FROM _r WHERE n >= 50 ORDER BY ratio DESC, key, word LIMIT 1) AS record_ratio,
+       (SELECT key FROM _cf GROUP BY key ORDER BY sum(n) DESC, key LIMIT 1) AS most_fillers_absolute_ch,
+       (SELECT c.key FROM _cw c JOIN (SELECT key, sum(n) AS n FROM _cf GROUP BY 1) f USING (key) ORDER BY f.n * 1.0 / c.words DESC, c.key LIMIT 1) AS highest_rate_ch,
        (SELECT sum(n) FROM _cf) * 1000.0 / (SELECT sum(words) FROM _cw) AS scene_filler_rate_per_1000;

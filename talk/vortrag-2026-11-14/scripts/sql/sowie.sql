@@ -24,7 +24,7 @@ WITH j(word, ch, re) AS (VALUES
   ('Node-RED', 'tristan', 'node-?red'))
 SELECT j.word, j.ch, count(*) FILTER (WHERE v.key = j.ch) AS count, count(*) AS total,
        count(*) FILTER (WHERE v.key = j.ch) / count(*) AS share
-FROM j JOIN v ON regexp_matches(lower(nfc_normalize(v.title)), j.re) GROUP BY 1, 2 ORDER BY share DESC, count DESC;
+FROM j JOIN v ON regexp_matches(lower(nfc_normalize(v.title)), j.re) GROUP BY 1, 2 ORDER BY share DESC, count DESC, j.word;
 -- @rows candidates
 SELECT * FROM (
   SELECT o.key AS ch, o.w AS word, o.n AS count, o.total, o.n / o.total AS share,
@@ -36,15 +36,15 @@ SELECT * FROM (
 SELECT key AS ch, count(*) AS videos,
        avg((strpos(lower(nfc_normalize(title)), 'home assistant') > 0)::INT) AS home_assistant_share,
        avg((strpos(title, '!') > 0)::INT) AS exclamation_share
-FROM v GROUP BY 1 ORDER BY home_assistant_share DESC;
+FROM v GROUP BY 1 ORDER BY home_assistant_share DESC, ch;
 -- @values
 SELECT count(*) AS n,
        median(ha) AS median_home_assistant_share, median(ex) AS median_exclamation_share
 FROM (SELECT key, avg((strpos(lower(nfc_normalize(title)), 'home assistant') > 0)::INT) AS ha, avg((strpos(title, '!') > 0)::INT) AS ex FROM v GROUP BY 1),
      (SELECT count(*) FROM v) AS c(cnt);
 -- @rows shelly_first
-WITH f AS (SELECT key, min(published_at) AS t, arg_min(title, published_at) AS title FROM v
+WITH f AS (SELECT key, min(published_at) AS t, first(title ORDER BY published_at, id) AS title FROM v
            WHERE regexp_matches(lower(title), '(^|[^a-z])shelly') GROUP BY 1)
 SELECT key AS ch, berlin(t) AS published_local, title,
        epoch(t - (SELECT min(t) FROM f)) / 3600.0 AS hours_after_first
-FROM f ORDER BY t LIMIT 3;
+FROM f ORDER BY t, key LIMIT 3;

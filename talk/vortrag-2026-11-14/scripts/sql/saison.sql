@@ -12,15 +12,15 @@ SELECT season, count(DISTINCT id) AS videos, count(DISTINCT key) AS channels, mi
 FROM (SELECT DISTINCT id, key, pb, season FROM _xm) GROUP BY 1 ORDER BY 1;
 -- @rows
 SELECT DISTINCT season, pb::DATE AS day, key AS ch, short, id AS video_id
-FROM _xm WHERE season >= 2019 ORDER BY season, day, ch;
+FROM _xm WHERE season >= 2019 ORDER BY season, day, ch, video_id;
 -- @values earliest
 SELECT pb::DATE AS day, key AS ch, short,
-       (SELECT title FROM _t WHERE _t.id = _xm.id AND regexp_matches(lower(title), 'weihnacht|christmas|advent|nikolaus') LIMIT 1) AS title
-FROM _xm WHERE month(pb) BETWEEN 8 AND 11 ORDER BY strftime(pb, '%m-%d') LIMIT 1;
+       (SELECT title FROM _t WHERE _t.id = _xm.id AND regexp_matches(lower(title), 'weihnacht|christmas|advent|nikolaus') ORDER BY title LIMIT 1) AS title
+FROM _xm WHERE month(pb) BETWEEN 8 AND 11 ORDER BY strftime(pb, '%m-%d'), pb, id LIMIT 1;
 -- @values latest_greeting
 SELECT pb::DATE AS day, key AS ch, short, title
 FROM _t WHERE regexp_matches(lower(title), '(frohe|fröhliche|schöne) weihnacht|merry christmas|frohes fest') AND month(pb) <= 2
-ORDER BY strftime(pb, '%m-%d') DESC, pb LIMIT 1;
+ORDER BY strftime(pb, '%m-%d') DESC, pb, id, title LIMIT 1;
 -- @series black_friday
 WITH bf AS (SELECT DISTINCT id, key, short, pb FROM _t WHERE regexp_matches(lower(title), 'black ?friday|black ?week|cyber ?monday'))
 SELECT y.y AS year, coalesce(b.videos, 0) AS titles, coalesce(b.channels, 0) AS channels, n.nov_uploads

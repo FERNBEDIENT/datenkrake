@@ -7,7 +7,7 @@ SELECT vt.title, berlin(vt.first_seen_at)::DATE AS first_seen, berlin(vt.last_se
        vt.observation_n, vt.title = v.title AS is_current
 FROM video_titles vt JOIN v ON v.id = vt.video_id
 WHERE vt.video_id = (SELECT video_id FROM _top)
-ORDER BY vt.first_seen_at;
+ORDER BY vt.first_seen_at, vt.title;
 -- @values video
 SELECT v.key AS ch, v.id AS video_id, v.title AS current_title, v.pub_local::DATE AS published, _nt.titles
 FROM v JOIN _nt ON _nt.video_id = v.id WHERE v.id = (SELECT video_id FROM _top);
@@ -18,7 +18,7 @@ SELECT v.key AS ch, count(*) AS videos,
        count(*) FILTER (WHERE coalesce(th.thumbs, 0) > 1) AS videos_multi_thumb,
        count(*) FILTER (WHERE coalesce(th.thumbs, 0) > 1) / count(*) AS multi_thumb_share
 FROM v LEFT JOIN _nt nt ON nt.video_id = v.id LEFT JOIN _nth th ON th.video_id = v.id
-GROUP BY 1 ORDER BY multi_title_share DESC;
+GROUP BY 1 ORDER BY multi_title_share DESC, ch;
 -- @values
 SELECT (SELECT sum(titles) FROM _nt) AS titles_total,
        (SELECT count(*) FROM _nt) AS videos_with_titles,
