@@ -247,8 +247,11 @@ channels. So:
 
 `{{path|formatter}}` is resolved against deck-data (`facts.` is implied for fact ids,
 `meta.` and `channels.` are explicit); `room.count`, `room.total`, `room.names`,
-`room.share.<field>` and `room.sum.<field>` come from the attendee toggles. The formatter
-names are listed in ENGINE.md; without one, numbers are rounded with `short`. `nurWennDa`
+`room.share.<field>` and `room.sum.<field>` come from the attendee toggles. Rows are looked
+up by a field, not by position: `{{herzen.rows[ch=flotomation].heart_share|share}}`,
+`{{shorts.series[year=2021].shorts|num}}` (positional `rows.0` only where the position is the
+point). The formatter names are listed in ENGINE.md (`share0` gives a whole percent for spoken
+text: 0.097 → „10 %“); without one, numbers are rounded with `short`. `nurWennDa`
 takes one key or a list. The engine shows a `nurWennDa` paragraph normally
 when the creator is present, otherwise struck through with "[nur wenn da]" and the
 `sonst` text below it. `scripts/build_notes.mjs` renders the same file to

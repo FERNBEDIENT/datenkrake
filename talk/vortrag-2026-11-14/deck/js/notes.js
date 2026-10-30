@@ -16,12 +16,36 @@
 
   function Fmt() { return root.Fmt; }
 
+  // "herzen.rows[ch=flotomation].rate" → ["herzen", "rows", { k: "ch", v: "flotomation" }, "rate"]
+  // A [field=value] step picks the first array element whose field equals the value, so a
+  // note keeps the right number when the row order changes after a data refresh. [0] and .0
+  // still pick by position.
+  function tokens(path) {
+    var out = [];
+    String(path).trim().replace(/\[\s*(\d+)\s*\]|\[\s*([^\]=]+?)\s*=\s*([^\]]*?)\s*\]|([^.\[\]]+)/g, function (m, idx, fk, fv, key) {
+      if (idx != null) out.push(idx);
+      else if (fk != null) out.push({ k: fk, v: fv.replace(/^["']|["']$/g, "") });
+      else out.push(key.trim());
+      return m;
+    });
+    return out;
+  }
+  function matches(el, f) {
+    if (el == null || typeof el !== "object") return false;
+    var have = el[f.k];
+    if (have == null) return false;
+    if (String(have) === f.v) return true;
+    return f.v !== "" && isFinite(f.v) && Number(have) === Number(f.v);
+  }
   function walk(obj, parts) {
     var cur = obj;
     for (var i = 0; i < parts.length; i++) {
       if (cur == null) return undefined;
       var p = parts[i];
-      if (Array.isArray(cur) && /^\d+$/.test(p)) cur = cur[Number(p)];
+      if (typeof p === "object") {
+        var list = Array.isArray(cur) ? cur : Object.keys(cur).map(function (k) { return cur[k]; });
+        cur = list.find(function (el) { return matches(el, p); });
+      } else if (Array.isArray(cur) && /^\d+$/.test(p)) cur = cur[Number(p)];
       else cur = cur[p];
     }
     return cur;
@@ -30,7 +54,7 @@
   // Notes.resolvePath("shorts.values.shorts_2026", data, room) → value | undefined
   function resolvePath(path, data, room) {
     data = data || {};
-    var parts = String(path).trim().split(".");
+    var parts = tokens(path);
     var head = parts[0];
     if (head === "meta") return walk(data.meta || {}, parts.slice(1));
     if (head === "channels") {
@@ -53,10 +77,17 @@
     return walk(data.facts || {}, parts);
   }
 
+  // Formatters only the notes need: whole percent for spoken text ("rund 10 Prozent").
+  var NOTE_FORMATTERS = {
+    share0: function (v) { return Fmt().pct(v * 100, { digits: 0 }); },  // 0.097 → "10 %"
+    share1: function (v) { return Fmt().pct(v * 100, { digits: 1 }); },  // 0.097 → "9,7 %"
+    nodec: function (v) { return Fmt().pct(v, { digits: 0 }); },         // 9.7 → "10 %" (= pct0)
+    int: function (v) { return Fmt().num(Math.round(v)); },              // 12.6 → "13"
+  };
   function format(value, formatter) {
     var F = Fmt();
     if (formatter) {
-      var f = F.formatters[formatter];
+      var f = NOTE_FORMATTERS[formatter] || F.formatters[formatter];
       if (!f) return "[?|" + formatter + "]";
       return f(value);
     }
@@ -173,7 +204,7 @@
   }
 
   var Notes = {
-    resolvePath: resolvePath, render: render, entry: entry, toHTML: toHTML, toMarkdown: toMarkdown,
+    resolvePath: resolvePath, tokens: tokens, render: render, entry: entry, toHTML: toHTML, toMarkdown: toMarkdown,
     speakerName: speakerName, format: format, minutes: minutes,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = Notes;
