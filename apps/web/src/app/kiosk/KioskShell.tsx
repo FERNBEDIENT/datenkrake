@@ -170,7 +170,9 @@ export function KioskShell({
     const c = contentRef.current;
     if (!settingsOpen || !c) return;
     const onClick = (e: MouseEvent) => {
-      if ((e.target as Element | null)?.closest?.("a[href]")) setPanel("none");
+      // real page links only: the fake tip links ("Foren", "Blog", …) point at "#"
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (a && !a.getAttribute("href")!.startsWith("#")) setPanel("none");
     };
     c.addEventListener("click", onClick);
     return () => c.removeEventListener("click", onClick);
