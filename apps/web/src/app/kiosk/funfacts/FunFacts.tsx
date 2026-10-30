@@ -423,8 +423,9 @@ export function FunFacts({ facts, hiddenTitles }: { facts: FunFact[]; hiddenTitl
       </div>
 
       <div className="k-ff-controls">
+        {/* not "Zurück": that is the shell's button back to the previous page */}
         <button type="button" className="k-ff-back" onClick={back} disabled={pos <= 0}>
-          Zurück
+          Voriger Fakt
         </button>
         <button type="button" className="k-ff-next" onClick={next}>
           Nächster Fakt
