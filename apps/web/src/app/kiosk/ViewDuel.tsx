@@ -103,7 +103,6 @@ function Card({
   showViews,
   animateViews,
   now,
-  onPick,
   className,
   children,
 }: {
@@ -111,31 +110,14 @@ function Card({
   showViews: boolean;
   animateViews: boolean;
   now: number | null;
-  onPick?: () => void;
   className?: string;
   children?: React.ReactNode;
 }) {
-  // While a pick is open the whole card is the button ("this one has more
-  // views"); once revealed it's a static result card.
-  const pickable = !!onPick;
+  // A static card (the "revealed" look, undimmed): only the two buttons under the
+  // right card answer. When the whole card meant "more", a near miss of the
+  // "Weniger" button inside it recorded the opposite answer.
   return (
-    <div
-      className={`k-quiz-opt ${pickable ? "pickable" : "revealed"} ${className ?? ""}`}
-      style={pickable ? { cursor: "pointer" } : { opacity: 1, cursor: "default" }}
-      onClick={onPick}
-      role={pickable ? "button" : undefined}
-      tabIndex={pickable ? 0 : undefined}
-      onKeyDown={
-        pickable
-          ? (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onPick!();
-              }
-            }
-          : undefined
-      }
-    >
+    <div className={`k-quiz-opt revealed ${className ?? ""}`} style={{ opacity: 1 }}>
       {video.thumb && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -370,28 +352,15 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
       </p>
 
       <div className="k-quiz-grid" data-n={2}>
-        {/* Tap a thumbnail to pick the video you think has more views — the left
-            card claims "left is higher" (= right lower), the right "right higher".
-            Each card ends in a slot that keeps its height through the reveal, so
-            the cards don't shrink under the player's finger: hint and buttons
-            before, the true answer after. */}
-        <Card
-          video={left}
-          showViews
-          animateViews={false}
-          now={now}
-          onPick={revealed ? undefined : () => guess("lower")}
-        >
-          <div className="k-duel-slot">
-            {!revealed && <div className="k-duel-pick-hint">Tippen, wenn <b>mehr</b> Aufrufe</div>}
-          </div>
-        </Card>
+        {/* The right card ends in a slot that keeps its height through the
+            reveal, so nothing moves under the player's finger: the two answer
+            buttons before, the true answer after. */}
+        <Card video={left} showViews animateViews={false} now={now} />
         <Card
           video={right}
           showViews={revealed}
           animateViews={revealed}
           now={now}
-          onPick={revealed ? undefined : () => guess("higher")}
           className={revealed ? (correct ? "winner" : "wrong") : ""}
         >
           <div className="k-duel-slot">
@@ -401,24 +370,10 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
               </div>
             ) : (
               <div className="k-quiz-actions k-duel-btns">
-                <button
-                  type="button"
-                  className="k-quiz-btn k-duel-less"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    guess("lower");
-                  }}
-                >
+                <button type="button" className="k-quiz-btn k-duel-less" onClick={() => guess("lower")}>
                   ▼ Weniger Aufrufe
                 </button>
-                <button
-                  type="button"
-                  className="k-quiz-btn k-duel-more"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    guess("higher");
-                  }}
-                >
+                <button type="button" className="k-quiz-btn k-duel-more" onClick={() => guess("higher")}>
                   ▲ Mehr Aufrufe
                 </button>
               </div>

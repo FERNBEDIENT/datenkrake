@@ -3105,14 +3105,9 @@ button.k-foot-item {
 /* guess buttons: Weniger left (red), Mehr right (blue) */
 .k-quiz-btn.k-duel-less { background: var(--error-color); }
 .k-quiz-btn.k-duel-more { background: #2563eb; }
-/* whole card is a "this one has more views" button while a pick is open */
-.k-quiz-opt.pickable { outline: none; }
-.k-quiz-opt.pickable:focus-visible { border-color: var(--primary-color); box-shadow: inset 0 0 0 1px var(--primary-color); }
-/* slot under each card: hint / guess buttons while deciding, the true answer
+/* slot under the right card: guess buttons while deciding, the true answer
    after — same height in both phases so the reveal doesn't resize the cards */
 .k-duel-slot { margin-top: 12px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
-.k-duel-pick-hint { text-align: center; font-size: 13px; color: var(--secondary-text-color); }
-.k-duel-pick-hint b { color: var(--primary-text-color); font-weight: 600; }
 .k-duel-truth { font-size: 14px; font-weight: 600; color: var(--secondary-text-color); }
 .k-quiz-opt.winner .k-duel-truth { color: var(--success-color); }
 .k-quiz-opt.wrong .k-duel-truth { color: var(--error-color); }
@@ -4278,7 +4273,6 @@ button.k-foot-item {
   .k-quiz-page .k-duel-views-num { font-size: clamp(34px, 4.4cqw, 50px); }
   .k-quiz-page .k-duel-views-lbl { font-size: 17px; }
   .k-quiz-page .k-duel-slot { min-height: var(--q-btn); margin-top: 16px; }
-  .k-quiz-page .k-duel-pick-hint { font-size: 18px; }
   .k-quiz-page .k-duel-truth { font-size: 20px; }
   .k-quiz-page .k-duel-btns { width: 100%; gap: 12px; }
   .k-quiz-page .k-duel-btns .k-quiz-btn { flex: 1 1 0; padding: 0 10px; font-size: clamp(15px, 1.75cqw, 20px); }
