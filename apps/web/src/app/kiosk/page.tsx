@@ -393,34 +393,50 @@ export default async function KioskHome({
 
           {needGrowth && (growth ? <ChannelGrowth data={growth} /> : <ChannelGrowthEmpty />)}
 
-          {stats && (
-            <section className="k-card">
-              <div className="k-card-h"><span>Wie konzentriert ist die Szene?</span></div>
-              <StatGrid>
-                <BigStat
-                  value={fmtPct(stats.channels.entropyNormalized * 100)}
-                  label="Gleichverteilung der Uploads"
-                  context={`100\u202f% hieße: jeder Kanal lädt gleich viel. Bei ${channels.length} Kanälen liegt die Vielfalt hier.`}
-                />
-                <BigStat
-                  value={fmtDec(stats.channels.entropy, 2)}
-                  label="Shannon-Entropie (Bit)"
-                  context={`von max. ${fmtDec(stats.channels.entropyMax, 2)} Bit — Maß für die Themen-/Kanalvielfalt.`}
-                />
-                {(() => {
-                  const lead = stats.channels.distribution[0];
-                  return lead ? (
+          {(() => {
+            // How much of the scene sits with a few channels: subscribers and uploads.
+            const subsTop5 = [...channels]
+              .map((c) => Number(c.subscribers ?? 0))
+              .sort((a, b) => b - a)
+              .slice(0, 5)
+              .reduce((a, v) => a + v, 0);
+            const dist = stats?.channels.distribution ?? [];
+            const vidsTop5 = dist.slice(0, 5).reduce((a, d) => a + d.share, 0);
+            const lead = dist[0];
+            if (totalSubs <= 0 && dist.length === 0) return null;
+            return (
+              <section className="k-card">
+                <div className="k-card-h">
+                  <span>
+                    {totalSubs > 0
+                      ? `Die fünf größten Kanäle haben ${fmtPct((subsTop5 / totalSubs) * 100)} aller Abos`
+                      : "Wer lädt am meisten hoch?"}
+                  </span>
+                </div>
+                {totalSubs > 0 && (
+                  <p className="k-card-note">
+                    Die {fmtNum(channels.length)} Kanäle haben zusammen {fmtShort(totalSubs)} Abos.
+                  </p>
+                )}
+                <StatGrid>
+                  {dist.length >= 5 && (
                     <BigStat
-                      value={fmtPct(lead.share * 100)}
-                      label="aller Videos vom aktivsten Kanal"
-                      context={lead.title ?? lead.channelId}
-                      tone="accent"
+                      value={fmtPct(vidsTop5 * 100)}
+                      label="der Videos von den fünf fleißigsten Kanälen"
+                      context={dist.slice(0, 5).map((d) => d.title ?? d.channelId).join(", ")}
                     />
-                  ) : null;
-                })()}
-              </StatGrid>
-            </section>
-          )}
+                  )}
+                  {lead && (
+                    <BigStat
+                      value={fmtShort(lead.videos)}
+                      label="Videos vom fleißigsten Kanal"
+                      context={`${lead.title ?? lead.channelId}, ${fmtPct(lead.share * 100)} aller Videos`}
+                    />
+                  )}
+                </StatGrid>
+              </section>
+            );
+          })()}
 
           {(() => {
             // Reach efficiency: lifetime channel views per subscriber.

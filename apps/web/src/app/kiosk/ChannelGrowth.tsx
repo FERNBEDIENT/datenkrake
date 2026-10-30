@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fmtShort, fmtPct } from "@/lib/fmt";
+import { fmtShort, fmtPct, fmtNum } from "@/lib/fmt";
 import { channelColor } from "@/components/PublishingPerChannel";
 import type { ChannelGrowthOk, GrowthChannel } from "@/lib/api";
 
@@ -14,6 +14,14 @@ const DIM = "var(--fg-dim)";
 // Signed percent for growth rates (small fractions, e.g. 0.012 → "+1,2 %").
 function fmtGrowth(f: number | null): string {
   return f == null ? "–" : fmtPct(f * 100, { signed: true });
+}
+
+// "ein Drittel", "ein Viertel", "die Hälfte" when a share is close to one, else a percentage.
+function shareWords(s: number): string {
+  if (Math.abs(s - 1 / 2) < 0.03) return "die Hälfte";
+  if (Math.abs(s - 1 / 3) < 0.03) return "ein Drittel";
+  if (Math.abs(s - 1 / 4) < 0.025) return "ein Viertel";
+  return fmtPct(s * 100);
 }
 
 function fmtDelta(n: number | null): string {
@@ -172,16 +180,36 @@ export function ChannelGrowth({ data }: { data: ChannelGrowthOk }) {
   const href = (id: string) => `/kiosk/c/${id}`;
   const name = (c: GrowthChannel) => c.title ?? c.id;
 
-  // Fastest sub growth (already sorted by subsPctPer30d desc), only channels that
-  // actually moved a rounded step — otherwise it's all rounding noise at 0.
-  const subRows = data.channels
-    .filter((c) => c.subsPctPer30d != null && (c.subsDelta ?? 0) !== 0)
+  // Who got the new subscribers: the net change per channel since tracking began, and
+  // its share of everything the scene gained. Big channels lead here; the relative list
+  // below shows the small ones that grow fast for their size.
+  const gained = data.channels.filter((c) => (c.subsDelta ?? 0) > 0);
+  const gainTotal = gained.reduce((a, c) => a + c.subsDelta!, 0);
+  const absRows = [...gained]
+    .sort((a, b) => b.subsDelta! - a.subsDelta!)
     .slice(0, 12)
     .map((c) => ({
       id: c.id,
       label: name(c),
+      value: c.subsDelta!,
+      valueLabel: `${fmtDelta(c.subsDelta)} · ${fmtPct((c.subsDelta! / gainTotal) * 100)}`,
+    }));
+  const lead = absRows[0];
+  const leadShare = lead && gainTotal > 0 ? shareWords(lead.value / gainTotal) : null;
+  const headline = leadShare
+    ? `${leadShare} aller neuen Abos ${leadShare.endsWith("%") ? "gingen" : "ging"} an ${lead!.label}`
+    : "Wer wächst?";
+
+  // Relative growth (already sorted by subsPctPer30d desc), only channels that
+  // actually moved a rounded step; otherwise it is all rounding noise at 0.
+  const subRows = data.channels
+    .filter((c) => c.subsPctPer30d != null && (c.subsDelta ?? 0) !== 0)
+    .slice(0, 8)
+    .map((c) => ({
+      id: c.id,
+      label: name(c),
       value: c.subsPctPer30d!,
-      valueLabel: `${fmtGrowth(c.subsPctPer30d)} ·${fmtDelta(c.subsDelta)}`,
+      valueLabel: `${fmtGrowth(c.subsPctPer30d)} je Monat`,
     }));
 
   const viewRows = [...data.channels]
@@ -201,16 +229,23 @@ export function ChannelGrowth({ data }: { data: ChannelGrowthOk }) {
   return (
     <>
       <section className="k-card">
-        <div className="k-card-h"><span>Wer wächst am schnellsten?</span></div>
+        <div className="k-card-h"><span>{headline.charAt(0).toUpperCase() + headline.slice(1)}</span></div>
         <p className="k-card-note">
-          Abonnenten-Zuwachs seit Beobachtungsbeginn, hochgerechnet auf 30 Tage. YouTube rundet
-          Abonnentenzahlen grob — kleine Kanäle springen daher in Stufen. Hinter jedem Balken:
-          Rate · absolute Veränderung über {days} Tage.
+          Neue Abos je Kanal in den letzten {fmtNum(days)} Tagen und ihr Anteil an allen{" "}
+          {fmtShort(gainTotal)} neuen Abos der Szene. YouTube rundet große Abozahlen auf drei Stellen,
+          große Kanäle springen deshalb in Tausenderschritten.
         </p>
-        {subRows.length > 0 ? (
-          <Leaderboard rows={subRows} href={href} />
+        {absRows.length > 0 ? (
+          <Leaderboard rows={absRows} href={href} />
         ) : (
           <p className="k-empty">Noch keine messbare Abo-Bewegung im erfassten Zeitraum.</p>
+        )}
+        {subRows.length > 0 && (
+          <>
+            <div className="k-sub-h" style={{ marginTop: 18 }}>Gemessen an der eigenen Größe</div>
+            <p className="k-card-note">Zuwachs in Prozent, auf einen Monat umgerechnet. Hier liegen die kleinen Kanäle vorn.</p>
+            <Leaderboard rows={subRows} href={href} />
+          </>
         )}
       </section>
 
@@ -218,8 +253,8 @@ export function ChannelGrowth({ data }: { data: ChannelGrowthOk }) {
         <section className="k-card">
           <div className="k-card-h"><span>Das Aufrufe-Rennen</span></div>
           <p className="k-card-note">
-            Gesamt-Aufrufe je Kanal, auf 100 zum eigenen Startpunkt indexiert — so starten alle Linien
-            gleich und zeigen reines Wachstum. Wie schnell der ganze Katalog weiter Aufrufe sammelt.
+            Gesamt-Aufrufe je Kanal, der erste Messwert jedes Kanals ist 100. So starten alle Linien
+            gleich, und man sieht, wessen Katalog am schnellsten weiter Aufrufe sammelt.
           </p>
           <RaceChart dayOffsets={data.race.dayOffsets} lines={raceLines} n={raceLines.length} />
           <div className="k-sentlegend" style={{ marginTop: 12 }}>
@@ -236,8 +271,8 @@ export function ChannelGrowth({ data }: { data: ChannelGrowthOk }) {
         <section className="k-card">
           <div className="k-card-h"><span>Aufrufe pro Tag</span></div>
           <p className="k-card-note">
-            Wie viele Aufrufe der gesamte Katalog eines Kanals aktuell pro Tag dazugewinnt — das Maß
-            dafür, wie lebendig das Archiv noch ist, nicht nur die neuesten Videos.
+            So viele Aufrufe gewinnt der ganze Katalog eines Kanals zurzeit pro Tag dazu, alte Videos
+            eingeschlossen.
           </p>
           <Leaderboard rows={viewRows} href={href} />
         </section>
@@ -251,8 +286,7 @@ export function ChannelGrowthEmpty() {
     <section className="k-card">
       <div className="k-card-h"><span>Wer wächst?</span></div>
       <p className="k-empty">
-        Wachstumsdaten noch nicht verfügbar — es braucht mehrere Tage an Messpunkten, um Abonnenten-
-        und Aufrufverläufe abzuleiten.
+        Noch zu wenige Messtage, um Abo- und Aufrufverläufe zu berechnen.
       </p>
     </section>
   );
