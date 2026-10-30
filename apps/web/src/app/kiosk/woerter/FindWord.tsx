@@ -7,8 +7,8 @@ import { KioskKeywordMap } from "./KioskKeywordMap";
 
 type Status = "idle" | "searching" | "done";
 
-export function FindWord() {
-  const [input, setInput] = useState("");
+export function FindWord({ initial = "" }: { initial?: string }) {
+  const [input, setInput] = useState(initial);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [map, setMap] = useState<KeywordGraph | null>(null);
@@ -54,6 +54,12 @@ export function FindWord() {
     }
     if (id === reqId.current) setStatus("done");
   }
+
+  // A word handed in through the URL is searched right away.
+  useEffect(() => {
+    if (initial.length >= 2) run(initial);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Indices of map nodes whose term matches the query (exact first, else prefix/substring).
   const highlight = useMemo(() => {

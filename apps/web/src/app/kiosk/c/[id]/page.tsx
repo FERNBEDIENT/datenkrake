@@ -446,11 +446,18 @@ export default async function KioskChannelPage({
 
                 <section className="k-card">
                   <div className="k-card-h"><span>Worüber gesprochen wird</span></div>
+                  <p className="k-card-note">Antippen zeigt, wo das Wort sonst fällt.</p>
                   <div className="k-chips">
                     {(c.topEntities ?? []).slice(0, 24).map((e, i) => (
-                      <span key={i} className="k-chip" style={{ fontSize: `${Math.min(28, 14 + e.total / 40)}px` }}>
+                      <Link
+                        key={i}
+                        href={`/kiosk/woerter?q=${encodeURIComponent(e.word)}`}
+                        className="k-chip"
+                        style={{ fontSize: `${Math.min(28, 14 + e.total / 40)}px` }}
+                      >
                         {e.word}
-                      </span>
+                        <span className="k-chip-count k-tap-only">{fmtNum(e.total)}</span>
+                      </Link>
                     ))}
                   </div>
                   {(c.topSuperfans?.length ?? 0) > 0 && (
