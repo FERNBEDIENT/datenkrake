@@ -102,6 +102,15 @@
   }
   .kiosk a.k-chip { color: var(--primary-color); }
   .kiosk a.k-chip:active { background: rgba(var(--rgb-primary-color), 0.26); }
+  /* a chip that leads nowhere is a label: outlined, in text colour, so the
+     tinted pill always means a tap opens something (the cohort chips on the
+     word map keep their cohort colour as the outline) */
+  :where(.k-page:not(.k-quiz-page)) span.k-chip:not(.k-chip-sponsor) {
+    background: none;
+    border: 1px solid var(--divider-color);
+    color: var(--primary-text-color);
+  }
+  :where(.k-page:not(.k-quiz-page)) span.k-chip:not(.k-chip-sponsor) .k-chip-count { background: rgba(255, 255, 255, 0.08); }
 
   /* label / value rows */
   :where(.k-page:not(.k-quiz-page)) .k-titlerow { padding: 13px 0; align-items: baseline; }

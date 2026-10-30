@@ -859,7 +859,7 @@ export default async function KioskVideoPage({
               <>
                 <div className="k-sub-h">Häufigste Füllwörter</div>
                 <div className="k-chips">
-                  {va.topFillers.slice(0, 12).map((f, i) => <span key={i} className="k-chip">{f.phrase} · {f.n}</span>)}
+                  {va.topFillers.slice(0, 12).map((f, i) => <span key={i} className="k-chip">{f.phrase} · {fmtNum(f.n)}</span>)}
                 </div>
               </>
             )}
