@@ -83,7 +83,7 @@ der Szene, Titel-Rekord. Dazwischen Namen, Lacher und zwei Live-Zähler.
 | 47 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene, relativ |  |
 | 48 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
 | 49 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 506.000 Aufrufen |  |
-| 50 | `danke` | danke | beide | 0,75 | T | 1 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
+| 50 | `danke` | danke | beide | 0,75 | T | 4 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
 
 50 Folien, davon 48 mit der Standard-Anwesenheit sichtbar; geplant 40,5 Min., ohne übersprungene 38,75 Min.
 

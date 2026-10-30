@@ -1,6 +1,6 @@
 # Notizen Jan
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 12:14 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 15:05 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -70,7 +70,7 @@ _[Die Folie startet mit einem Eintrag, dem Python-Skript für Jan Pörtner. Klic
 
 _[Klick 4: Der Rest stapelt sich von selbst, immer schneller, etwa acht Sekunden lang; oben landet „Nur noch ein Feature“. Dabei nichts sagen.]_
 
-_[Klick 5: Der Untertitel wird zu „Oder: Wir verbringen einfach zu viel Zeit miteinander“.]_
+_[Klick 5: Unter der Überschrift erscheint „Oder: Wir verbringen einfach zu viel Zeit miteinander“.]_
 
 Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Dazu gibt es natürlich eine Geschichte, und das Logbuch erzählt sie von ganz unten. Angefangen hat alles am 8. Mai 2026 mit einem kleinen Python-Skript, das die Transkripte von Jan Pörtner geholt hat.
 
@@ -530,7 +530,7 @@ Und weil wir auf einem Hof sind: Hühner kommen in 29 Videos vor. Das Wort Trakt
 
 *Linus & Jan · Titel · 0,75 Min.*
 
-_[auf Klick: Assist-Dialog „Datenkrake“, dann Fragen]_
+_[Klick 1: Der Assist-Dialog „Datenkrake“ geht auf, mit der Frage nach dem nächsten FERNBEDIENT-Video. Klick 2 bis 4 bringen je eine Nachricht, die älteren rutschen nach oben.]_
 
 [Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, 116.000-mal, eure eigenen Antworten eingerechnet, und heute Abend ist es ehrlich gesagt auch unseres.
 
@@ -540,7 +540,7 @@ _[auf Klick: Assist-Dialog „Datenkrake“, dann Fragen]_
 
 **Sonst:** [Jan] Und ganz besonders an Spiel und Zeug fürs Gastgeben.
 
-[Linus] [Klick] Fragen gern jetzt, oder nachher bei einem Getränk. Und wer selbst in den Daten stöbern will, findet die offenen Daten unter open.datenkrake.gastspiel.rath.li.
+[Linus] [Klick] [lesen lassen] [Klick] [Lacher abwarten] [Klick] [Klick] Fragen gern jetzt, oder nachher bei einem Getränk. Und wer selbst in den Daten stöbern will, findet die offenen Daten unter open.datenkrake.gastspiel.rath.li.
 
 *Methode:* Absichten laut Kommentar-Auswertung der Kanäle (analysis_comments_channel.intentsTotal, Schlagwortsuche: gezählt werden Treffer, ein Kommentar kann mehrere haben), über die 39 Kanäle summiert; Antworten der Creator zählen mit. Korrektur = Formulierungen wie „stimmt nicht“, „kleiner Fehler“, „kleine Korrektur“. n = 614.027 Kommentare, Stand 30. Okt. 2026. Die offenen Daten der Datenkrake (ohne Kommentare) liegen unter open.datenkrake.gastspiel.rath.li.
 

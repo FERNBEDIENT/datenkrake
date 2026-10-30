@@ -518,7 +518,7 @@
     speaker: "beide",
     type: "titel",
     minutes: 0.75,
-    steps: 1,
+    steps: 4,
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
       var thanks = ctx.value("danke.values.gratitude", null);
@@ -543,11 +543,35 @@
         { from: "user", text: "Und jetzt?" },
         { from: "hass", text: "Jetzt seid ihr dran. Fragen gern hier oder nachher bei einem Getränk." },
       ] });
+      // One message per click, like the logbook on the warum slide. A hidden copy of the whole chat
+      // keeps the dialog at its final height; the visible messages sit at the bottom, so every new
+      // one pushes the older ones up.
+      var box = assist.querySelector(".messages");
+      var live = [].slice.call(box.children);
+      var ghost = live.map(function (m) { return m.cloneNode(true); });
+      box.classList.add("deck-chat");
+      box.appendChild(K.h("div", { class: "deck-chat-ghost" }, ghost));
+      box.appendChild(K.h("div", { class: "deck-chat-live" }, live));
       ctx.overlay.appendChild(assist);
-      el._parts = { assist: assist };
+      el._parts = { assist: assist, live: live, ghost: ghost };
     },
     step: function (el, ctx, n) {
-      ctx.kit.reveal(el._parts.assist, n >= 1, { gone: true });
+      var p = el._parts;
+      var prev = p.step;
+      p.step = n;
+      ctx.kit.reveal(p.assist, n >= 1, { gone: true });
+      // Only a single click forward animates; going back, jumping and the PDF set the state.
+      var animate = ctx.mode === "stage" && prev === n - 1 && n >= 1;
+      p.live.forEach(function (m, i) {
+        m.classList.toggle("gone", i >= n);
+        m.classList.remove("in");
+        if (!animate || i !== n - 1) return;
+        m.style.setProperty("--chat-h", p.ghost[i].offsetHeight + "px");
+        // the first message waits for the dialog to fade in
+        m.style.setProperty("--chat-delay", n === 1 ? "200ms" : "0ms");
+        void m.offsetWidth;
+        m.classList.add("in");
+      });
     },
   });
 })();

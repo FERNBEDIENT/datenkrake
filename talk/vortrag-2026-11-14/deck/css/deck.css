@@ -368,3 +368,41 @@ body.presenter {
     opacity: 1;
   }
 }
+
+/* danke: the Assist chat, one message per click (see the danke slide) */
+.ha-assist .messages.deck-chat {
+  display: grid;
+}
+.deck-chat > .deck-chat-ghost,
+.deck-chat > .deck-chat-live {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+}
+.deck-chat-ghost {
+  visibility: hidden;
+}
+.deck-chat-live {
+  justify-content: flex-end;
+}
+.deck-chat-live .message.gone {
+  display: none;
+}
+.deck-chat-live .message.in {
+  overflow: hidden;
+  animation: deck-chat-in 360ms ease-out var(--chat-delay, 0ms) backwards;
+}
+@keyframes deck-chat-in {
+  from {
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+  }
+  to {
+    max-height: var(--chat-h, calc(160px * var(--deck-zoom)));
+    opacity: 1;
+  }
+}

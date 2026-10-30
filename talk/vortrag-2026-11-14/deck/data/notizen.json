@@ -57,7 +57,7 @@
     "regie": [
       "[Die Folie startet mit einem Eintrag, dem Python-Skript für Jan Pörtner. Klick 1 bis 3 bringen je einen Eintrag dazu.]",
       "[Klick 4: Der Rest stapelt sich von selbst, immer schneller, etwa acht Sekunden lang; oben landet „Nur noch ein Feature“. Dabei nichts sagen.]",
-      "[Klick 5: Der Untertitel wird zu „Oder: Wir verbringen einfach zu viel Zeit miteinander“.]"
+      "[Klick 5: Unter der Überschrift erscheint „Oder: Wir verbringen einfach zu viel Zeit miteinander“.]"
     ],
     "absaetze": [
       "Bevor wir zu den Daten kommen, fragt ihr euch vielleicht, warum man so etwas überhaupt baut. Dazu gibt es natürlich eine Geschichte, und das Logbuch erzählt sie von ganz unten. Angefangen hat alles am {{warum.repo.at.python_jp|dateLong}} mit einem kleinen Python-Skript, das die Transkripte von Jan Pörtner geholt hat.",
@@ -978,7 +978,7 @@
     "typ": "Titel",
     "minuten": 0.75,
     "regie": [
-      "[auf Klick: Assist-Dialog „Datenkrake“, dann Fragen]"
+      "[Klick 1: Der Assist-Dialog „Datenkrake“ geht auf, mit der Frage nach dem nächsten FERNBEDIENT-Video. Klick 2 bis 4 bringen je eine Nachricht, die älteren rutschen nach oben.]"
     ],
     "absaetze": [
       "[Jan] „Danke“ ist das häufigste Gefühl in euren Kommentarspalten, {{danke.values.gratitude|short}}-mal, eure eigenen Antworten eingerechnet, und heute Abend ist es ehrlich gesagt auch unseres.",
@@ -988,7 +988,7 @@
         "text": "[Jan] [zu Andreas schauen] Und ganz besonders an Andreas und Spiel und Zeug fürs Gastgeben.",
         "sonst": "[Jan] Und ganz besonders an Spiel und Zeug fürs Gastgeben."
       },
-      "[Linus] [Klick] Fragen gern jetzt, oder nachher bei einem Getränk. Und wer selbst in den Daten stöbern will, findet die offenen Daten unter open.datenkrake.gastspiel.rath.li."
+      "[Linus] [Klick] [lesen lassen] [Klick] [Lacher abwarten] [Klick] [Klick] Fragen gern jetzt, oder nachher bei einem Getränk. Und wer selbst in den Daten stöbern will, findet die offenen Daten unter open.datenkrake.gastspiel.rath.li."
     ],
     "methode": "{{danke.method}} n = {{danke.n|num}} Kommentare, Stand {{meta.snapshot_label}}. Die offenen Daten der Datenkrake (ohne Kommentare) liegen unter open.datenkrake.gastspiel.rath.li."
   }
