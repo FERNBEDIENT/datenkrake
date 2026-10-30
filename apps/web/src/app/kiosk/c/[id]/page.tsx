@@ -19,6 +19,7 @@ import { ChannelPosts } from "@/components/ChannelPosts";
 import { ChannelContent } from "@/components/ChannelContent";
 import { resolveChannelTab } from "../../channelTabs";
 import { assertChannelVisible } from "@/lib/kioskChannels";
+import { ChannelSteckbrief } from "../../ChannelSteckbrief";
 
 export const dynamic = "force-dynamic";
 
@@ -359,12 +360,14 @@ export default async function KioskChannelPage({
                   <div className="l">positiv</div>
                 </div>
                 <Link className="k-tile k-tile-link" href={`/kiosk/c/${id}/fans`}>
-                  <div className="v">{fmtNum(c.superfanCount ?? c.topSuperfans.length)}</div>
+                  <div className="v">{fmtNum(c.superfanCount ?? c.topSuperfans?.length ?? 0)}</div>
                   <div className="l">Superfans →</div>
                 </Link>
               </>
             )}
           </div>
+
+          <ChannelSteckbrief channelId={id} />
 
           {subPoints.length > 3 && (
             <section className="k-card">
@@ -509,22 +512,22 @@ export default async function KioskChannelPage({
                 <section className="k-card">
                   <div className="k-card-h"><span>Worüber gesprochen wird</span></div>
                   <div className="k-chips">
-                    {c.topEntities.slice(0, 24).map((e, i) => (
+                    {(c.topEntities ?? []).slice(0, 24).map((e, i) => (
                       <span key={i} className="k-chip" style={{ fontSize: `${Math.min(28, 14 + e.total / 40)}px` }}>
                         {e.word}
                       </span>
                     ))}
                   </div>
-                  {c.topSuperfans.length > 0 && (
+                  {(c.topSuperfans?.length ?? 0) > 0 && (
                     <>
                       <div className="k-sub-h k-sub-h-row">
                         <span>Superfans</span>
                         <Link href={`/kiosk/c/${id}/fans`} className="k-card-cta">
-                          Alle {fmtNum(c.superfanCount ?? c.topSuperfans.length)} →
+                          Alle {fmtNum(c.superfanCount ?? c.topSuperfans?.length ?? 0)} →
                         </Link>
                       </div>
                       <div className="k-fans">
-                        {c.topSuperfans.slice(0, 8).map((f, i) =>
+                        {(c.topSuperfans ?? []).slice(0, 8).map((f, i) =>
                           f.channelId ? (
                             <Link className="k-fan k-fan-link" key={i} href={`/kiosk/c/${id}/fans/${f.channelId}`}>
                               <span className="k-fan-name">{f.author}</span>
@@ -546,10 +549,10 @@ export default async function KioskChannelPage({
               <section className="k-card">
                 <div className="k-card-h"><span>Beliebteste Kommentare</span></div>
                 <div className="k-comments k-comments-2col">
-                  {c.topLikedComments.length === 0 ? (
+                  {(c.topLikedComments?.length ?? 0) === 0 ? (
                     <p className="k-empty">noch keine Daten</p>
                   ) : (
-                    c.topLikedComments.slice(0, 8).map((cm, i) => (
+                    (c.topLikedComments ?? []).slice(0, 8).map((cm, i) => (
                       <div className="k-comment" key={i}>
                         <div className="k-comment-top">
                           <span className="k-comment-author">{cm.author ?? "(anonym)"}</span>

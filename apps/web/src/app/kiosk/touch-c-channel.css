@@ -412,3 +412,40 @@
   .k-page[data-kpage="fans"] .k-ft-creator,
   .k-page[data-kpage="fans"] .k-ftable-head .k-ft-num:last-child { display: none; }
 }
+
+/* ---- Steckbrief (ChannelSteckbrief.tsx): rows of a Home Assistant entities card ---- */
+.k-sb-rows { display: flex; flex-direction: column; }
+.k-sb-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 6px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.k-sb-ico { flex: 0 0 40px; display: flex; justify-content: center; }
+.k-sb-ico svg { width: 28px; height: 28px; fill: var(--state-icon-color, #44739e); }
+.k-sb-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.k-sb-name { font-size: 18px; line-height: 1.4; color: var(--primary-text-color); }
+.k-sb-sub {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--secondary-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-sb-row.link .k-sb-sub { color: var(--primary-color); }
+.k-sb-state {
+  flex: 0 0 auto;
+  max-width: 45%;
+  text-align: right;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.k-sb-state.emoji { font-size: 32px; line-height: 1; }
+.k-card-note.k-sb-note { margin: 12px 0 0; }

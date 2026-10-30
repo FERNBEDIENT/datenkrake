@@ -1,0 +1,2570 @@
+{
+ "stand": "30. Okt. 2026",
+ "channels": {
+  "UC5skEvfXKjNRnxtd5M5Yv9Q": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🤩",
+    "secondary": "61-mal, 306-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "108 Wörter pro Minute",
+    "secondary": "Platz 39 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "34 Buchstaben",
+    "secondary": "„lamellenwinkelansteuerungsfunktion“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Freitag",
+    "secondary": "38 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "16:57 Uhr",
+    "secondary": "über 31 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "14 Wochen",
+    "secondary": "Rekord, von 30. Dez. 2024 bis 31. März 2025"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "4,9 %",
+    "secondary": "von 163 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "34 %",
+    "secondary": "von 1.695 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "2. Feb. 2022",
+    "secondary": "Zeitschaltuhr einstellen... einfach erklärt, wie du es machst",
+    "video": "t1PDIvc2Pc4"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "20.830-mal",
+    "secondary": "seit 19. Juni 2026, 73-mal hat sie sich geändert"
+   }
+  ],
+  "UCz2tJ0QDNx8uA189xvMyMfA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🍪",
+    "secondary": "129-mal, 32-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "183 Wörter pro Minute",
+    "secondary": "Platz 5 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "32 Buchstaben",
+    "secondary": "„keksausstechererstellungswebsite“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Mittwoch",
+    "secondary": "31 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "16:30 Uhr",
+    "secondary": "über 51 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "11 Wochen",
+    "secondary": "Rekord, von 13. Jan. 2025 bis 24. März 2025"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "95 %",
+    "secondary": "von 40 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "1,3 %",
+    "secondary": "von 11.300 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "23. Jan. 2016",
+    "secondary": "Kannst DU mich RETTEN? [60 Seconds REALLIFE] Interaktives Video",
+    "video": "lCnG8Ay7pO0"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "25.395-mal",
+    "secondary": "seit 2. Juni 2026, 33-mal hat sie sich geändert"
+   }
+  ],
+  "UCvgSyOl0NdnpBEYF7fX7Y_A": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😢",
+    "secondary": "40-mal, 10-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "187 Wörter pro Minute",
+    "secondary": "Platz 4 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„eigentlich“",
+    "secondary": "2,0-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "32 Buchstaben",
+    "secondary": "„industriekommunikationsprotokoll“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„#holidayswithyoutube“",
+    "secondary": "31 von 31 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Freitag",
+    "secondary": "69 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "14:17 Uhr",
+    "secondary": "über 106 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "10 Wochen",
+    "secondary": "läuft seit 24. Aug. 2026, Rekord 50 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "96 %",
+    "secondary": "von 91 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "4,9 %",
+    "secondary": "von 5.467 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "5. Dez. 2022",
+    "secondary": "dummer Gaszähler smart machen?",
+    "video": "tIRAW9R0Stw"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.410-mal",
+    "secondary": "seit 25. Mai 2026, 58-mal hat sie sich geändert"
+   }
+  ],
+  "UCOyx07uWVpEgQClNRz2x-gA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "👉",
+    "secondary": "31-mal, 160-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "181 Wörter pro Minute",
+    "secondary": "Platz 6 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„eben“",
+    "secondary": "2,0-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "34 Buchstaben",
+    "secondary": "„energieverbrauchsaufschlüsselungen“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Sonntag",
+    "secondary": "43 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "15:20 Uhr",
+    "secondary": "über 116 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "12 Wochen",
+    "secondary": "läuft seit 10. Aug. 2026, Rekord 82 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "85 %",
+    "secondary": "von 201 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "1,6 %",
+    "secondary": "von 2.945 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "19. Feb. 2024",
+    "secondary": "Automatisierungen mit Make.com | Instagram Kommentare automatisch beantworten | Alles automatisch",
+    "video": "WLByfJBqO5E"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.456-mal",
+    "secondary": "seit 27. Mai 2026, 27-mal hat sie sich geändert"
+   }
+  ],
+  "UC66phreQvczj6k74rwLCqLQ": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😊",
+    "secondary": "79-mal, 7,0-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "164 Wörter pro Minute",
+    "secondary": "Platz 20 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„äh“",
+    "secondary": "1,7-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "28 Buchstaben",
+    "secondary": "„berechtigungseinschränkungen“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Donnerstag",
+    "secondary": "94 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "12:39 Uhr",
+    "secondary": "über 68 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "34 Wochen",
+    "secondary": "läuft seit 9. März 2026, die längste Serie des Kanals"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "94 %",
+    "secondary": "von 35 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "0,0 %",
+    "secondary": "von 295 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "14. März 2026",
+    "secondary": "Batterie Sensoren unter Kontrolle - KI-Assistent hilft dem Smart Home (Home Assistant und OpenClaw)",
+    "video": "0pn8w-mBaww"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "20.569-mal",
+    "secondary": "seit 19. Juni 2026, 298-mal hat sie sich geändert"
+   }
+  ],
+  "UCoOZ8x60iJYz8aqpKZJ5Mkw": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🍾",
+    "secondary": "23-mal, 176-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "166 Wörter pro Minute",
+    "secondary": "Platz 18 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„eben“",
+    "secondary": "3,4-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "29 Buchstaben",
+    "secondary": "„dokumentenverwaltungssoftware“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Sonntag",
+    "secondary": "90 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "10:05 Uhr",
+    "secondary": "über 42 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "19 Wochen",
+    "secondary": "läuft seit 15. Juni 2026, Rekord 69 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "69 %",
+    "secondary": "von 658 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "12 %",
+    "secondary": "von 7.021 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "26. Sept. 2011",
+    "secondary": "Kostenlos den Bildschirm Filmen",
+    "video": "YdDmH-hm5ag"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "27.265-mal",
+    "secondary": "seit 25. Mai 2026, 36-mal hat sie sich geändert"
+   }
+  ],
+  "UCXHn09U_ix_Lk4URSoAiDig": [
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "146 Wörter pro Minute",
+    "secondary": "Platz 32 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "36 Buchstaben",
+    "secondary": "„batterieladezustandsbenachrichtigung“"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "16:24 Uhr",
+    "secondary": "über 12 Uploads 2026"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "24. Juli 2026",
+    "secondary": "Für 9 € schlägt IKEA alle: Smarte Steckdosen im Messtest",
+    "video": "eYwGMY90Bow"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "17.546-mal",
+    "secondary": "seit 28. Juni 2026, 116-mal hat sie sich geändert"
+   }
+  ],
+  "UCO7l1F-8kyiveCXyqlj96CA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😆",
+    "secondary": "10-mal, 609-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "153 Wörter pro Minute",
+    "secondary": "Platz 30 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„quasi“",
+    "secondary": "3,1-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "30 Buchstaben",
+    "secondary": "„benachrichtigungseinstellungen“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„Griechenland“",
+    "secondary": "13 von 13 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Sonntag",
+    "secondary": "32 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "15:19 Uhr",
+    "secondary": "über 49 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "11 Wochen",
+    "secondary": "Rekord, von 30. Sept. 2024 bis 9. Dez. 2024"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "82 %",
+    "secondary": "von 40 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "83 %",
+    "secondary": "von 811 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "20. Feb. 2022",
+    "secondary": "HomeKit Doorbell UnifiProtect",
+    "video": "NIeCuRm32PU"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.395-mal",
+    "secondary": "seit 25. Mai 2026, 62-mal hat sie sich geändert"
+   }
+  ],
+  "UCRDCsZvUg75Bibp9qYbHivw": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🙃",
+    "secondary": "118-mal, 29-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "176 Wörter pro Minute",
+    "secondary": "Platz 10 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„eben“",
+    "secondary": "2,1-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "31 Buchstaben",
+    "secondary": "„energiespeichersystemgeschichte“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„FHEM-Tutorial“",
+    "secondary": "76 von 76 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Dienstag",
+    "secondary": "28 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "14:25 Uhr",
+    "secondary": "über 73 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "5 Wochen",
+    "secondary": "läuft seit 28. Sept. 2026, Rekord 25 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "19 %",
+    "secondary": "von 377 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "52 %",
+    "secondary": "von 36.676 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "29. Apr. 2016",
+    "secondary": "FHEM mit Siri über iPhone steuern",
+    "video": "qx5v9Ca-7NY"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.625-mal",
+    "secondary": "seit 27. Mai 2026, einmal hat sie sich geändert"
+   }
+  ],
+  "UCmFmdM1ZMo0xJW-A4vMrcfw": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "➡️",
+    "secondary": "87-mal, 164-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "202 Wörter pro Minute",
+    "secondary": "Platz 2 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„quasi“",
+    "secondary": "3,4-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "30 Buchstaben",
+    "secondary": "„benachrichtigungseinstellungen“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„Eigenheim“",
+    "secondary": "9 von 9 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Sonntag",
+    "secondary": "92 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "17:30 Uhr",
+    "secondary": "über 179 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "14 Wochen",
+    "secondary": "läuft seit 27. Juli 2026, Rekord 49 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "13 %",
+    "secondary": "von 190 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "14 %",
+    "secondary": "von 5.528 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "21. Sept. 2021",
+    "secondary": "#1 Netzwerk im Eigenheim 🏡  | Welche Komponenten werden benötigt?",
+    "video": "I_wusC87bxA"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.396-mal",
+    "secondary": "seit 25. Mai 2026, 41-mal hat sie sich geändert"
+   }
+  ],
+  "UCl-yo1WhrZcGeCJF90jlUvg": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🙃",
+    "secondary": "15-mal, 42-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "167 Wörter pro Minute",
+    "secondary": "Platz 17 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„eben“",
+    "secondary": "1,7-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "31 Buchstaben",
+    "secondary": "„geschwindigkeitseinschränkungen“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Donnerstag",
+    "secondary": "29 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "7 Wochen",
+    "secondary": "Rekord, von 24. Apr. 2023 bis 5. Juni 2023"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "18 %",
+    "secondary": "von 83 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "48 %",
+    "secondary": "von 2.314 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "8. März 2023",
+    "secondary": "Windows 11 unter Proxmox installieren und konfigurieren",
+    "video": "Z3IJzH9NhzU"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "25.535-mal",
+    "secondary": "seit 1. Juni 2026, 4-mal hat sie sich geändert"
+   }
+  ],
+  "UCJJ0fiqPkZ3obx-JWU13YJQ": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🌞",
+    "secondary": "226-mal, 19-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "168 Wörter pro Minute",
+    "secondary": "Platz 16 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„äh“",
+    "secondary": "3,8-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "32 Buchstaben",
+    "secondary": "„balkkraftwerkspeicherherstellern“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Freitag",
+    "secondary": "47 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "17:07 Uhr",
+    "secondary": "über 87 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "98 Wochen",
+    "secondary": "Rekord, von 11. März 2024 bis 19. Jan. 2026"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "43 %",
+    "secondary": "von 297 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "39 %",
+    "secondary": "von 20.710 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "8. Okt. 2022",
+    "secondary": "Notstromgenerator Ecoflow Smart Generator",
+    "video": "S5ik5RNniR4"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "20.993-mal",
+    "secondary": "seit 19. Juni 2026, 12-mal hat sie sich geändert"
+   }
+  ],
+  "UCPpzG1lA071gQegxfKoKiqQ": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "👇",
+    "secondary": "10-mal, 419-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "112 Wörter pro Minute",
+    "secondary": "Platz 38 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "32 Buchstaben",
+    "secondary": "„benachrichtigungsautomatisierung“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Samstag",
+    "secondary": "36 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "10:23 Uhr",
+    "secondary": "über 44 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "6 Wochen",
+    "secondary": "läuft seit 21. Sept. 2026, Rekord 21 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "5,5 %",
+    "secondary": "von 73 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "64 %",
+    "secondary": "von 1.599 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "16. Juli 2021",
+    "secondary": "Unboxing Google Nest Hub (2. Generation) [deutsch]",
+    "video": "_Z7ZS8WGb1U"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.274-mal",
+    "secondary": "seit 27. Mai 2026, 111-mal hat sie sich geändert"
+   }
+  ],
+  "UCUCb8xPz36YBQrwlixHrZfw": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "💪",
+    "secondary": "32-mal, 36-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "174 Wörter pro Minute",
+    "secondary": "Platz 12 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„eigentlich“",
+    "secondary": "3,1-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "28 Buchstaben",
+    "secondary": "„administrationseinstellungen“"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "11 %",
+    "secondary": "von 541 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "19. Feb. 2026",
+    "secondary": "Kündige TEURE Cloud Dienste! Nutze dein eigenes NAS",
+    "video": "ymJFp5jkH4k"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "20.481-mal",
+    "secondary": "seit 19. Juni 2026, 135-mal hat sie sich geändert"
+   }
+  ],
+  "UC78B-KYk8lu9wCpJrMfY6aA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "☺️",
+    "secondary": "10-mal, 61-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "160 Wörter pro Minute",
+    "secondary": "Platz 23 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„quasi“",
+    "secondary": "3,6-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "25 Buchstaben",
+    "secondary": "„einstellungsmöglichkeiten“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Sonntag",
+    "secondary": "96 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "17:21 Uhr",
+    "secondary": "über 12 Uploads 2026"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "35 %",
+    "secondary": "von 207 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "11. Mai 2025",
+    "secondary": "Home Assistant Tutorial 2025 – Installation, Steckdose & Dashboard",
+    "video": "oDGYugsbABQ"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "20.539-mal",
+    "secondary": "seit 19. Juni 2026, 37-mal hat sie sich geändert"
+   }
+  ],
+  "UCQFKC_zmRnhR3DcGL4JtWuQ": [
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "157 Wörter pro Minute",
+    "secondary": "Platz 25 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "27 Buchstaben",
+    "secondary": "„verschlüsselungszertifikate“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Montag",
+    "secondary": "19 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "21:26 Uhr",
+    "secondary": "über 11 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "4 Wochen",
+    "secondary": "Rekord, von 15. Juli 2024 bis 5. Aug. 2024"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "80 %",
+    "secondary": "von 143 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "31. März 2019",
+    "secondary": "Eberbach - Eine Stadt erwacht",
+    "video": "BxkUYf7d2L4"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "24.504-mal",
+    "secondary": "seit 4. Juni 2026, 103-mal hat sie sich geändert"
+   }
+  ],
+  "UCiU--5PKQOMdfMTG7dTKc7g": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "💙",
+    "secondary": "11.544-mal, 3,2-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "193 Wörter pro Minute",
+    "secondary": "Platz 3 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„eben“",
+    "secondary": "2,2-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "34 Buchstaben",
+    "secondary": "„benachrichtigungsautomatisierungen“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Mittwoch",
+    "secondary": "56 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "16:34 Uhr",
+    "secondary": "über 114 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "158 Wochen",
+    "secondary": "läuft seit 23. Okt. 2023, die längste Serie des Kanals"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "86 %",
+    "secondary": "von 300 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "41 %",
+    "secondary": "von 46.249 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "3. Jan. 2020",
+    "secondary": "HomeBridge auf iPhone hinzufügen via Apple Home App",
+    "video": "hl1TEgVAo8A"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.637-mal",
+    "secondary": "seit 25. Mai 2026, 86-mal hat sie sich geändert"
+   }
+  ],
+  "UC8RvGxjoMXrUj5g6TTkJMEw": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "💬",
+    "secondary": "29-mal, 1.000-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "123 Wörter pro Minute",
+    "secondary": "Platz 37 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„ähm“",
+    "secondary": "2,0-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "29 Buchstaben",
+    "secondary": "„zusammenfassungseinstellungen“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Samstag",
+    "secondary": "25 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "11:17 Uhr",
+    "secondary": "über 60 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "73 Wochen",
+    "secondary": "läuft seit 9. Juni 2025, die längste Serie des Kanals"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "89 %",
+    "secondary": "von 119 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "58 %",
+    "secondary": "von 329 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "18. Dez. 2024",
+    "secondary": "Home Assistant: Die Revolution für dein Zuhause",
+    "video": "lAkJKWoQQL4"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "25.424-mal",
+    "secondary": "seit 2. Juni 2026, 11-mal hat sie sich geändert"
+   }
+  ],
+  "UCkwdS6Kc2yibIyjM04A0bFQ": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😀",
+    "secondary": "685-mal, 9,4-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "165 Wörter pro Minute",
+    "secondary": "Platz 19 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "29 Buchstaben",
+    "secondary": "„authentifizierungseinstellung“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Freitag",
+    "secondary": "78 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "20 Wochen",
+    "secondary": "Rekord, von 11. März 2024 bis 22. Juli 2024"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "93 %",
+    "secondary": "von 119 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "75 %",
+    "secondary": "von 6.964 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "4. Nov. 2023",
+    "secondary": "Home Assistant & Synology NAS",
+    "video": "LQ2cgMNRips"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.496-mal",
+    "secondary": "seit 27. Mai 2026, 16-mal hat sie sich geändert"
+   }
+  ],
+  "UCiIVot3G9fFiKBTQB9THP7w": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "✌️",
+    "secondary": "23-mal, 134-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "140 Wörter pro Minute",
+    "secondary": "Platz 36 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "28 Buchstaben",
+    "secondary": "„datensystemverschlüsselungen“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Samstag",
+    "secondary": "52 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "13:23 Uhr",
+    "secondary": "über 17 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "9 Wochen",
+    "secondary": "läuft seit 24. Aug. 2026, Rekord 10 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "9,5 %",
+    "secondary": "von 84 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "17 %",
+    "secondary": "von 844 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "25. Nov. 2020",
+    "secondary": "Amazon Alexa Dashboard auf Fire Tablet nutzbar | Smart Home Dashboard [DEUTSCH]",
+    "video": "utBQ_hm5iec"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "25.255-mal",
+    "secondary": "seit 2. Juni 2026, 143-mal hat sie sich geändert"
+   }
+  ],
+  "UC9rJWdu8-jyyxo73DPevpKg": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😃",
+    "secondary": "159-mal, 24-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "179 Wörter pro Minute",
+    "secondary": "Platz 7 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„eben“",
+    "secondary": "1,8-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "34 Buchstaben",
+    "secondary": "„wirtschaftlichkeitsgesichtspunkten“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Samstag",
+    "secondary": "61 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "11:48 Uhr",
+    "secondary": "über 53 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "4 Wochen",
+    "secondary": "läuft seit 5. Okt. 2026, Rekord 29 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "64 %",
+    "secondary": "von 344 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "26 %",
+    "secondary": "von 8.354 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "28. Sept. 2019",
+    "secondary": "Unboxing, Montage und Konfiguration des Friends Of Hue Busch Jäger Smart Switch",
+    "video": "zrwb1U61LRw"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.536-mal",
+    "secondary": "seit 25. Mai 2026, 28-mal hat sie sich geändert"
+   }
+  ],
+  "UCM7eEwh4LABV-lnG2yRdVFA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "✌️",
+    "secondary": "107-mal, 80-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "156 Wörter pro Minute",
+    "secondary": "Platz 27 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„ähm“",
+    "secondary": "2,0-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "34 Buchstaben",
+    "secondary": "„datenschutzvereinbarungsänderungen“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Samstag",
+    "secondary": "59 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "08:00 Uhr",
+    "secondary": "über 65 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "53 Wochen",
+    "secondary": "läuft seit 27. Okt. 2025, Rekord 60 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "96 %",
+    "secondary": "von 137 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "50 %",
+    "secondary": "von 3.009 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "7. Mai 2024",
+    "secondary": "Einkaufslisten-Benachrichtigung mit Bring! und Home Assistant",
+    "video": "hiq1uG178V4"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "25.385-mal",
+    "secondary": "seit 2. Juni 2026, 113-mal hat sie sich geändert"
+   }
+  ],
+  "UCd-TcFifNC20TrnEiESNumw": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😎",
+    "secondary": "37-mal, 5,7-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "154 Wörter pro Minute",
+    "secondary": "Platz 29 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„äh“",
+    "secondary": "3,2-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "31 Buchstaben",
+    "secondary": "„hochpräzisionsmenschenerkennung“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„KiCad“",
+    "secondary": "22 von 23 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Mittwoch",
+    "secondary": "57 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "15:14 Uhr",
+    "secondary": "über 56 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "8 Wochen",
+    "secondary": "läuft seit 31. Aug. 2026, Rekord 13 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "72 %",
+    "secondary": "von 315 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "41 %",
+    "secondary": "von 8.759 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "24. Okt. 2015",
+    "secondary": "SmartHome yourself - Vorstellung",
+    "video": "MNnb62WhHS4"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.589-mal",
+    "secondary": "seit 27. Mai 2026, 13-mal hat sie sich geändert"
+   }
+  ],
+  "UCaI0fhScgG93rrjX0J5hr9w": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🔍",
+    "secondary": "1.005-mal, 16-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "174 Wörter pro Minute",
+    "secondary": "Platz 13 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„ähm“",
+    "secondary": "1,6-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "34 Buchstaben",
+    "secondary": "„heißwasserselbstreinigungsfunktion“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Dienstag",
+    "secondary": "22 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "12:58 Uhr",
+    "secondary": "über 294 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "198 Wochen",
+    "secondary": "läuft seit 16. Jan. 2023, die längste Serie des Kanals"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "82 %",
+    "secondary": "von 554 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "6,1 %",
+    "secondary": "von 52.673 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "10. Nov. 2016",
+    "secondary": "Amazon Echo (Alexa) mit der Philips Hue Bridge im Test & Review",
+    "video": "pg9-MrfOUTI"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "27.292-mal",
+    "secondary": "seit 27. Mai 2026, 12-mal hat sie sich geändert"
+   }
+  ],
+  "UCKubwNhhZgd7tn9K8VdwxkQ": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "💰",
+    "secondary": "142-mal, 50-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "145 Wörter pro Minute",
+    "secondary": "Platz 33 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "32 Buchstaben",
+    "secondary": "„individualisierungsmöglichkeiten“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Dienstag",
+    "secondary": "25 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "17:57 Uhr",
+    "secondary": "über 346 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "117 Wochen",
+    "secondary": "läuft seit 5. Aug. 2024, die längste Serie des Kanals"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "73 %",
+    "secondary": "von 268 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "1,1 %",
+    "secondary": "von 6.030 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "16. März 2022",
+    "secondary": "Vorwerk Milbensauger: Matratzenreinigungsset im Test",
+    "video": "rODkrUhI6nA"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "21.291-mal",
+    "secondary": "seit 19. Juni 2026, 197-mal hat sie sich geändert"
+   }
+  ],
+  "UCkiS_mf8Y6YkkVThPIn8uDQ": [
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "171 Wörter pro Minute",
+    "secondary": "Platz 15 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„halt“",
+    "secondary": "3,2-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "33 Buchstaben",
+    "secondary": "„fahrzeugscheinhochlademechanismus“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Dienstag",
+    "secondary": "71 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "12:27 Uhr",
+    "secondary": "über 38 Uploads 2026"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "24. Feb. 2026",
+    "secondary": "Home Assistant Hardware und professionelles Ausschweifen",
+    "video": "yL2jcFCAuno"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.072-mal",
+    "secondary": "seit 27. Mai 2026, 11-mal hat sie sich geändert"
+   }
+  ],
+  "UCNvXHh8fiVdYo4NkbHph-9w": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😇",
+    "secondary": "50-mal, 77-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "143 Wörter pro Minute",
+    "secondary": "Platz 34 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„ja“",
+    "secondary": "2,6-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "29 Buchstaben",
+    "secondary": "„authentifizierungsmöglichkeit“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„sowie“",
+    "secondary": "83 von 88 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Mittwoch",
+    "secondary": "50 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "13:11 Uhr",
+    "secondary": "über 76 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "48 Wochen",
+    "secondary": "Rekord, von 30. Sept. 2019 bis 24. Aug. 2020"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "63 %",
+    "secondary": "von 665 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "27 %",
+    "secondary": "von 10.881 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "25. März 2018",
+    "secondary": "Mein Smartes Zuhause (Smart Home) mit vielen Komponenten und Technik Reviews",
+    "video": "9tuScVlOGZ0"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.828-mal",
+    "secondary": "seit 25. Mai 2026, 5-mal hat sie sich geändert"
+   }
+  ],
+  "UC9GhECy9pXpEnzedm_w07wA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😕",
+    "secondary": "252-mal, 12-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "172 Wörter pro Minute",
+    "secondary": "Platz 14 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„äh“",
+    "secondary": "1,7-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "32 Buchstaben",
+    "secondary": "„individualisierungsmöglichkeiten“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„Ladestopps“",
+    "secondary": "7 von 7 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Donnerstag",
+    "secondary": "59 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "15:49 Uhr",
+    "secondary": "über 74 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "5 Wochen",
+    "secondary": "läuft seit 28. Sept. 2026, Rekord 80 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "75 %",
+    "secondary": "von 255 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "91 %",
+    "secondary": "von 11.119 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "5. Apr. 2022",
+    "secondary": "Alle elektrischen Rollladen bequem smart machen - Shelly 2.5 leicht verkabelt & eingerichtet",
+    "video": "BNLRh4X27I0"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.364-mal",
+    "secondary": "seit 25. Mai 2026, 102-mal hat sie sich geändert"
+   }
+  ],
+  "UCDkSQpc1PUXPY0ipXTDUKjA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "❗️",
+    "secondary": "23-mal, 285-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "176 Wörter pro Minute",
+    "secondary": "Platz 9 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "34 Buchstaben",
+    "secondary": "„niederspannungsanschlussverordnung“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Freitag",
+    "secondary": "25 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "09:03 Uhr",
+    "secondary": "über 231 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "25 Wochen",
+    "secondary": "läuft seit 11. Mai 2026, die längste Serie des Kanals"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "93 %",
+    "secondary": "von 56 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "27 %",
+    "secondary": "von 1.857 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "14. Nov. 2024",
+    "secondary": "Warum Matter dein Smarthome revolutioniert – Die Zukunft der Smart Home Technologie einfach erklärt!",
+    "video": "aj9W77WyIOM"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.395-mal",
+    "secondary": "seit 27. Mai 2026, 321-mal hat sie sich geändert"
+   }
+  ],
+  "UCM1jNA8DM90LE4ywxBe8RmA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😂",
+    "secondary": "11.134-mal, 2,4-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "163 Wörter pro Minute",
+    "secondary": "Platz 21 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "40 Buchstaben",
+    "secondary": "„überwachungsverwaltungsdigitalfunktionen“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„Eure übertriebenen Smarthomes“",
+    "secondary": "5 von 5 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Samstag",
+    "secondary": "68 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "09:51 Uhr",
+    "secondary": "über 70 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "95 Wochen",
+    "secondary": "läuft seit 30. Dez. 2024, Rekord 164 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "79 %",
+    "secondary": "von 620 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "1,1 %",
+    "secondary": "von 146.615 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "10. Feb. 2014",
+    "secondary": "Sonos Play:1 unboxing - Spiel & Zeug",
+    "video": "czx5ouvoH7A"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.638-mal",
+    "secondary": "seit 25. Mai 2026, 22-mal hat sie sich geändert"
+   }
+  ],
+  "UC0zj_ofOhrOkkXgLCRpOiBw": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🩰",
+    "secondary": "13-mal, 297-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "155 Wörter pro Minute",
+    "secondary": "Platz 28 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„irgendwie“",
+    "secondary": "1,8-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "38 Buchstaben",
+    "secondary": "„heizungslüftungsklimatisierungsbranche“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Freitag",
+    "secondary": "57 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "13:47 Uhr",
+    "secondary": "über 28 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "34 Wochen",
+    "secondary": "Rekord, von 17. Apr. 2023 bis 4. Dez. 2023"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "83 %",
+    "secondary": "von 116 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "23 %",
+    "secondary": "von 1.597 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "28. März 2023",
+    "secondary": "Twist Steckdose von Bachmann - Wie gut ist diese Steckdose eigentlich für Schreibtisch, Büro & Küche",
+    "video": "IzVkKz1n_WU"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.469-mal",
+    "secondary": "seit 27. Mai 2026, 175-mal hat sie sich geändert"
+   }
+  ],
+  "UC6tOdC66bmw1PTYZ9Mxup0g": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "🩵",
+    "secondary": "535-mal, 28-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "156 Wörter pro Minute",
+    "secondary": "Platz 26 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„ähm“",
+    "secondary": "3,2-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "32 Buchstaben",
+    "secondary": "„bewegungserkennungseinstellungen“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Sonntag",
+    "secondary": "85 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "15:43 Uhr",
+    "secondary": "über 136 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "10 Wochen",
+    "secondary": "läuft seit 24. Aug. 2026, Rekord 215 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "97 %",
+    "secondary": "von 357 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "64 %",
+    "secondary": "von 14.089 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "27. Sept. 2020",
+    "secondary": "Review: myStrom Wifi Button - Alternative zum HUE Smart Button?",
+    "video": "pRxlhhhUGtY"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.674-mal",
+    "secondary": "seit 25. Mai 2026, 29-mal hat sie sich geändert"
+   }
+  ],
+  "UCVYMlBWR5WRXQBRwWeFLn0A": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😜",
+    "secondary": "38-mal, 80-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "159 Wörter pro Minute",
+    "secondary": "Platz 24 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„ähm“",
+    "secondary": "1,7-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "38 Buchstaben",
+    "secondary": "„bewegungsempfindlichkeitsmöglichkeiten“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Sonntag",
+    "secondary": "51 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "20:40 Uhr",
+    "secondary": "über 108 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "89 Wochen",
+    "secondary": "läuft seit 17. Feb. 2025, die längste Serie des Kanals"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "98 %",
+    "secondary": "von 192 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "66 %",
+    "secondary": "von 3.332 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "28. Juli 2024",
+    "secondary": "REVOLUTIONIER dein Zuhause mit GÜNSTIGER Home Assistant Hardware – Installation leicht gemacht!",
+    "video": "QZTi9BB5f0U"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "25.471-mal",
+    "secondary": "seit 2. Juni 2026, 12-mal hat sie sich geändert"
+   }
+  ],
+  "UCbyW8m3hBRICIf4Oi4ZXN1g": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😃",
+    "secondary": "23-mal, 11-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "161 Wörter pro Minute",
+    "secondary": "Platz 22 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„quasi“",
+    "secondary": "2,7-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "26 Buchstaben",
+    "secondary": "„fußbodenheizungscontroller“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Freitag",
+    "secondary": "58 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "18:43 Uhr",
+    "secondary": "über 24 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "32 Wochen",
+    "secondary": "Rekord, von 23. Dez. 2024 bis 28. Juli 2025"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "35 %",
+    "secondary": "von 91 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "9,1 %",
+    "secondary": "von 733 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "25. Dez. 2024",
+    "secondary": "BMW M135",
+    "video": "uXYJ7d0_Na4"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "20.724-mal",
+    "secondary": "seit 19. Juni 2026, 26-mal hat sie sich geändert"
+   }
+  ],
+  "UC-y96Krw0FjF9nJpF4Nbh9g": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "👍",
+    "secondary": "10-mal, 1,3-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "143 Wörter pro Minute",
+    "secondary": "Platz 35 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„äh“",
+    "secondary": "6,6-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "26 Buchstaben",
+    "secondary": "„hausautomatisierungsgeräte“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Freitag",
+    "secondary": "25 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "7 Wochen",
+    "secondary": "Rekord, von 10. März 2025 bis 21. Apr. 2025"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "13 %",
+    "secondary": "von 31 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "0,0 %",
+    "secondary": "von 257 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "9. Feb. 2025",
+    "secondary": "Stromverbrauch eines Thin Client - Proxmox, Home Assistant und PiHole  auf dem Fujitsu Futro S740",
+    "video": "bti5AUrDnIE"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "25.250-mal",
+    "secondary": "seit 2. Juni 2026, 167-mal hat sie sich geändert"
+   }
+  ],
+  "UC0rgZGosPuTxo2sWM-8KLOg": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "👑",
+    "secondary": "46-mal, 65-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "177 Wörter pro Minute",
+    "secondary": "Platz 8 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "27 Buchstaben",
+    "secondary": "„übertragungsgeschwindigkeit“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Montag",
+    "secondary": "59 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "16:29 Uhr",
+    "secondary": "über 42 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "8 Wochen",
+    "secondary": "Rekord, von 2. März 2026 bis 20. Apr. 2026"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "25 %",
+    "secondary": "von 123 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "9,6 %",
+    "secondary": "von 9.026 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "12. Dez. 2017",
+    "secondary": "Nintendo Switch Test Deutsch (Langzeit Test)",
+    "video": "TjJbA-Z0gVU"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.730-mal",
+    "secondary": "seit 27. Mai 2026, 112-mal hat sie sich geändert"
+   }
+  ],
+  "UCGhqHo8Qfv1WSqFvK2eLugA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😄",
+    "secondary": "845-mal, 12-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "207 Wörter pro Minute",
+    "secondary": "Platz 1 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„quasi“",
+    "secondary": "2,7-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "33 Buchstaben",
+    "secondary": "„verbindungswiederherstellungszeit“"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Sonntag",
+    "secondary": "60 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "17:39 Uhr",
+    "secondary": "über 81 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "54 Wochen",
+    "secondary": "läuft seit 20. Okt. 2025, Rekord 68 Wochen"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "47 %",
+    "secondary": "von 536 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "34 %",
+    "secondary": "von 8.212 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "9. Feb. 2020",
+    "secondary": ".techpool Episode 0 - Trailer",
+    "video": "9uURvNLM9ao"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "25.833-mal",
+    "secondary": "seit 2. Juni 2026, 36-mal hat sie sich geändert"
+   }
+  ],
+  "UCe06G4hqXjUlYhB-rDmns4g": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "💪",
+    "secondary": "46-mal, 9,4-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "147 Wörter pro Minute",
+    "secondary": "Platz 31 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„äh“",
+    "secondary": "1,6-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "30 Buchstaben",
+    "secondary": "„fernbedienungsaufbewahrungsbox“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„Node-RED“",
+    "secondary": "89 von 123 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Montag",
+    "secondary": "57 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "16:16 Uhr",
+    "secondary": "über 41 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "34 Wochen",
+    "secondary": "Rekord, von 29. Jan. 2024 bis 16. Sept. 2024"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "69 %",
+    "secondary": "von 211 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "26 %",
+    "secondary": "von 4.790 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "21. Feb. 2008",
+    "secondary": "EEE Pc Touchscreen Kalibrierung & Tests",
+    "video": "vvME8t9jKos"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.452-mal",
+    "secondary": "seit 25. Mai 2026, 9-mal hat sie sich geändert"
+   }
+  ],
+  "UCYh0OOdITnYFgkO_vjuvupA": [
+   {
+    "icon": "emoji",
+    "name": "Typisches Emoji in den Kommentaren",
+    "state": "😢",
+    "secondary": "52-mal, 8,8-mal so häufig wie im Schnitt der Szene"
+   },
+   {
+    "icon": "speed",
+    "name": "Sprechtempo",
+    "state": "175 Wörter pro Minute",
+    "secondary": "Platz 11 von 39, die Szene liegt im Mittel bei 164"
+   },
+   {
+    "icon": "filler",
+    "name": "Auffälligstes Füllwort",
+    "state": "„halt“",
+    "secondary": "4,7-mal so oft wie in der Szene"
+   },
+   {
+    "icon": "word",
+    "name": "Längstes gesagtes Wort",
+    "state": "33 Buchstaben",
+    "secondary": "„industrieelektronikerfachrichtung“"
+   },
+   {
+    "icon": "title",
+    "name": "Titelwort, das fast nur ihr benutzt",
+    "state": "„HmIP“",
+    "secondary": "26 von 26 Titeln der Szene mit diesem Wort"
+   },
+   {
+    "icon": "calendar",
+    "name": "Häufigster Upload-Tag",
+    "state": "Samstag",
+    "secondary": "33 % der langen Videos seit 2025"
+   },
+   {
+    "icon": "clock",
+    "name": "Upload-Uhrzeit im Schnitt",
+    "state": "14:34 Uhr",
+    "secondary": "über 58 Uploads 2026"
+   },
+   {
+    "icon": "streak",
+    "name": "Jede Woche ein Upload, in Folge",
+    "state": "27 Wochen",
+    "secondary": "Rekord, von 13. Nov. 2017 bis 14. Mai 2018"
+   },
+   {
+    "icon": "face",
+    "name": "Gesicht auf dem Thumbnail",
+    "state": "41 %",
+    "secondary": "von 634 Thumbnails, in der Szene 63 %"
+   },
+   {
+    "icon": "heart",
+    "name": "Kommentare anderer mit Herz vom Creator",
+    "state": "12 %",
+    "secondary": "von 18.674 Kommentaren, in der Szene 22 %"
+   },
+   {
+    "icon": "first",
+    "name": "Ältestes öffentliches Video",
+    "state": "25. Feb. 2015",
+    "secondary": "homematic Teil 1 - Einführung",
+    "video": "5myDgVQQUw0"
+   },
+   {
+    "icon": "poll",
+    "name": "Abozahl abgefragt",
+    "state": "26.829-mal",
+    "secondary": "seit 25. Mai 2026, 19-mal hat sie sich geändert"
+   }
+  ]
+ }
+}
