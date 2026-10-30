@@ -14,7 +14,7 @@ import { QuizTabBar } from "./QuizTabBar";
 import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
 import { PlayGateProvider } from "./playGate";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
-import { SettingsToolbar, sectionDefaultTab, sectionTabs } from "./KioskSettingsSections";
+import { SettingsToolbar, sectionDefaultTab, sectionTabs, sectionTitle } from "./KioskSettingsSections";
 import { applyDisplay } from "./kioskDisplay";
 import { KioskKeyboard } from "./KioskKeyboard";
 import { UrlWatch, useBackTarget, useTapFeedback } from "./kioskNav";
@@ -283,14 +283,17 @@ export function KioskShell({
   // Toolbar title mirrors the HA top app bar, which shows the current view name.
   const activeChan = activeChannel ? channels.find((c) => c.id === activeChannel) : null;
   let title = "datenkrake";
-  if (inSettings) title = "Einstellungen";
-  else if (isHome) title = "Übersicht";
+  if (isHome) title = "Übersicht";
   else if (isMe) title = "Finde dich selbst";
   else if (isWords) title = "Finde ein Wort";
+  else if (isFunfacts) title = "Fun Facts";
   else if (isRezept) title = "Das Rezept";
   else if (isQuiz) title = "Quiz";
   else if (activeChan) title = activeChan.title ?? activeChan.handle ?? activeChan.id;
   else if (path.startsWith("/kiosk/v/")) title = "Video";
+  // the page under the settings overlay, which the settings back button returns to
+  const pageTitle = title;
+  if (inSettings) title = "Einstellungen";
 
   return (
     <QuizTimerProvider>
@@ -312,27 +315,27 @@ export function KioskShell({
           >
             <Icon name={showCollapsed ? "menu" : "menuOpen"} />
           </button>
-          <Link href="/kiosk" className="k-menu-title">datenkrake</Link>
+          <Link href="/kiosk" className="k-menu-title" onClick={closePanel}>datenkrake</Link>
         </div>
 
         <nav className="k-nav">
-          <Link href="/kiosk" className={`k-nav-item ${isHome && !inSettings ? "active" : ""}`}>
+          <Link href="/kiosk" className={`k-nav-item ${isHome && !inSettings ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="dashboard" /></span>
             <span className="k-item-text">Übersicht</span>
           </Link>
-          <Link href="/kiosk/rezept" className={`k-nav-item ${isRezept ? "active" : ""}`}>
+          <Link href="/kiosk/rezept" className={`k-nav-item ${isRezept ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="recipe" /></span>
             <span className="k-item-text">Rezept</span>
           </Link>
-          <Link href="/kiosk/quiz" className={`k-nav-item ${isQuiz ? "active" : ""}`}>
+          <Link href="/kiosk/quiz" className={`k-nav-item ${isQuiz ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="gamepad" /></span>
             <span className="k-item-text">Quiz</span>
           </Link>
-          <Link href="/kiosk/me" className={`k-nav-item ${isMe ? "active" : ""}`}>
+          <Link href="/kiosk/me" className={`k-nav-item ${isMe ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="accountSearch" /></span>
             <span className="k-item-text">Finde dich selbst</span>
           </Link>
-          <Link href="/kiosk/funfacts" className={`k-nav-item ${isFunfacts ? "active" : ""}`}>
+          <Link href="/kiosk/funfacts" className={`k-nav-item ${isFunfacts ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="lightbulb" /></span>
             <span className="k-item-text">Fun Facts</span>
           </Link>
@@ -348,6 +351,7 @@ export function KioskShell({
               key={c.id}
               href={`/kiosk/c/${c.id}`}
               className={`k-chan ${activeChannel === c.id ? "active" : ""}`}
+              onClick={closePanel}
             >
               <span className="k-chan-ico">
                 {c.avatar_path ? (
@@ -418,7 +422,12 @@ export function KioskShell({
                 setTab={setSectionTab}
               />
             ) : (
-              <span className="k-toolbar-title">Einstellungen</span>
+              <>
+                <button type="button" className="k-toolbar-back" aria-label="Einstellungen schließen" onClick={closePanel}>
+                  <Icon name="arrowLeft" />
+                </button>
+                <span className="k-toolbar-title">Einstellungen</span>
+              </>
             )
           ) : isHome ? (
             <Suspense fallback={<span className="k-toolbar-title">Übersicht</span>}>
@@ -462,11 +471,24 @@ export function KioskShell({
         </div>
         {/* Back to the page the visitor came from, low on the screen where every
             hand reaches; labelled with where it leads. */}
-        {back && !inSettings && (
-          <Link href={back.href} scroll={back.kind === "root"} data-nav={back.kind} className="k-back-fab">
+        {inSettings ? (
+          <button type="button" className="k-back-fab" onClick={settingsSection ? goBack : closePanel}>
             <Icon name="arrowLeft" />
-            <span>{back.label}</span>
-          </Link>
+            <span>
+              {settingsStack.length > 1
+                ? sectionTitle(settingsStack[settingsStack.length - 2]!)
+                : settingsSection
+                  ? "Einstellungen"
+                  : pageTitle}
+            </span>
+          </button>
+        ) : (
+          back && (
+            <Link href={back.href} scroll={back.kind === "root"} data-nav={back.kind} className="k-back-fab">
+              <Icon name="arrowLeft" />
+              <span>{back.label}</span>
+            </Link>
+          )
         )}
       </div>
 

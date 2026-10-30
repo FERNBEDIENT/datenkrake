@@ -88,6 +88,11 @@ export function sectionDefaultTab(section: string): string {
   return sectionTabs(section)[0]?.key ?? "";
 }
 
+// A section's page title, for the back button that leads to it.
+export function sectionTitle(section: string): string {
+  return SECTIONS[section]?.title ?? "Einstellungen";
+}
+
 // A titled ha-card holding a vertical list of navigation rows.
 function NavCard({ items, onOpen }: { items: SetItem[]; onOpen: (s: string) => void }) {
   return (
