@@ -200,7 +200,7 @@ so wie der Kiosk es tut), **ausgeblendet** (die acht versteckten Kanäle sind ra
 |---|---|---|---|---|
 | farbe | Thumbnails auf der Karte | 12.000 (v2) | 12.582 | neue Daten |
 | farbe | Anteil rot | 27 % (v2) | 27 % | gleich; rot heißt jetzt fest Farbton 330° bis 30° mit mindestens 25 % Sättigung |
-| farbe | Rot als häufigste Farbe | 18 von 34 Kanälen (v2) | 19 von 34 | Definition festgelegt (grau zählt nicht mit) |
+| farbe | Rot als häufigste Farbe | 18 von 34 Kanälen (v2) | 20 von 34 | Definition festgelegt (grau zählt nicht mit) |
 | gesichter | T-Flow / Aber Einfach / alle | 98 % / 5 % / knapp sechs von zehn (FF C029) | 98 % / 5 % / 59 % | gleich |
 | elf-titel | Titel des Baby-Videos | 11 (v2) | 11 | gleich, Gewinner bleibt „Was passiert, wenn ein Smart-Home-Nerd Vater wird 😅“ |
 | elf-titel | Titel / Videos | 14.800 / 13.800 (v2) | 14.980 / 13.896 | neue Daten |
