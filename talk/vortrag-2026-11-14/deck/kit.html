@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kit – YouTube Mining</title>
+<link rel="stylesheet" href="css/ha-theme.css">
+<link rel="stylesheet" href="css/kit.css">
+<style>
+  /* Page frame only: every screen below is one 1920×1080 stage. */
+  html, body { margin: 0; background: #000; }
+  body { padding: 40px 0; display: flex; flex-direction: column; align-items: center; gap: 40px; font-family: Roboto, sans-serif; }
+  .kit-label { width: 1920px; color: #9b9b9b; font-size: 22px; }
+  .kit-screen { position: relative; width: 1920px; height: 1080px; flex: none; overflow: hidden; }
+</style>
+<script src="vendor/mdi.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="js/fmt.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/live.js"></script>
+<script src="js/attendees.js"></script>
+</head>
+<body>
+<script>
+/* Every number on this page is DUMMY data, only for showing the components. */
+(function () {
+  var K = Kit, F = Fmt, C = Charts;
+  var params = new URLSearchParams(location.search);
+  if (params.has("print")) C.static = true;
+  if (params.get("zoom")) document.documentElement.style.setProperty("--deck-zoom", params.get("zoom"));
+  if (params.has("offline")) Live.base = "https://offline.invalid/api/";
+  var ROOM = { has: function (k) { return ["simon42", "smartrev", "jan_poertner", "flotomation", "spiel_und_zeug"].indexOf(k) >= 0; } };
+
+  function screen(id, label, active) {
+    document.body.appendChild(K.h("div", { class: "kit-label" }, label));
+    var a = K.app({ active: active });
+    var s = K.h("div", { class: "kit-screen", id: id }, a.root);
+    document.body.appendChild(s);
+    return a;
+  }
+  var later = [];
+
+  // ---------- 1: overview, tiles, entities, sensor cards ----------
+  var a1 = screen("uebersicht", "1 · Ansicht mit Überschrift, Badges, Kacheln, Entitäten, Sensor-Karten", "videos");
+  a1.sidebar.setCount("Einstellungen", 1);
+  var v1 = K.view(a1.viewport, {
+    headline: "2026 wird zum ersten Mal mehr hochkant gefilmt",
+    badges: [
+      { icon: "calendar-clock", label: "Snapshot", content: F.date("2026-10-30T03:09:50Z") },
+      { icon: "video-outline", label: "Videos", content: F.num(13675) },
+      K.personBadge({ name: "Andreas", state: "home" }),
+    ],
+  });
+  v1.add(K.stack([
+    K.heading({ text: "Kacheln", icon: "view-dashboard" }),
+    K.tile({ icon: "youtube", name: "simon42", state: "274.000 Abonnenten", color: "room" }),
+    K.tile({ icon: "trophy", name: "Rekord", state: "87 % Shorts", color: "point" }),
+    K.tile({ icon: "video-outline", name: "Techpool", state: "nicht im Raum", active: false }),
+    K.updateTile({ name: "Datenkrake", latest: "2026.11.0" }),
+  ]), { span: 4 });
+  v1.add(K.tile({ icon: "phone-rotate-portrait", name: "Shorts-Anteil", state: "52 %", color: "room", feature: K.controlBar({ value: 0.52, color: "room" }) }), { span: 4 });
+  var tg;
+  v1.add(K.stack([
+    K.heading({ text: "Entitäten", icon: "format-list-bulleted-type", badges: [{ icon: "account-group", text: "15 von 39" }] }),
+    K.entitiesCard({ header: "Im Raum", rows: [
+      { icon: "home-account", color: "home", name: "Spiel und Zeug", secondary: "Vor 3 Minuten", state: "Zuhause" },
+      { icon: "map-marker-question", color: "primary", name: "Smartzeug", secondary: "Vor 12 Minuten", state: "Unterwegs?" },
+      { icon: "eye", name: "Aufrufe heute", secondary: F.stand("2026-10-30T03:09:50Z"), state: F.short(1234567) },
+      { icon: "robot", color: "active", name: "Automation „Folie weiter“", secondary: "Zuletzt ausgelöst vor 1 Minute", toggle: true },
+      { icon: "toggle-switch-off", name: "Schalter aus", secondary: "Vor 2 Stunden", toggle: false },
+    ] }),
+  ]), { span: 4 });
+  var a1b = screen("sensoren", "1b · Sensor-Karten in drei Größen, Markdown-Karte, Überschrift ohne Badges", "videos");
+  var v1b = K.view(a1b.viewport, { headline: "In 77 % aller Videos fällt das Wort „einfach“" });
+  v1b.add(K.markdownCard({ title: "Markdown-Karte", text: ["Text in einer Markdown-Karte. Eine Zeile Erklärung, mehr nicht.", K.h("p", { class: "muted" }, "Zweite Zeile in Grau.")] }), { span: 4 });
+  v1b.add(K.stack([
+    K.heading({ text: "Sensoren", icon: "chart-line", style: "subtitle" }),
+    K.sensorCard({ name: "Kommentare", icon: "comment-text-multiple-outline", value: F.short(610015), unit: "Kommentare" }),
+    K.sensorCard({ name: "Shorts 2026", icon: "phone-rotate-portrait", value: F.num(1442), unit: "Shorts", size: "xl", secondary: "lange Videos: " + F.num(1350) }),
+  ]), { span: 4 });
+  v1b.add(K.sensorCard({ name: "Anteil im Raum", icon: "account-group", value: F.pct(66), size: "hero", tone: "point", secondary: "aller Aufrufe der 39 Kanäle" }), { span: 4 });
+
+  // ---------- 2: graph cards: bars and line ----------
+  var a2 = screen("diagramme-1", "2 · Diagramm-Karten: sortierte Balken, Linie über Zeit", "sprache");
+  var v2 = K.view(a2.viewport, { headline: "Jan Pörtner auf 0,75× ist immer noch schneller als smartrev", fill: true });
+  var g21 = v2.add(K.graphCard({ header: "Wörter pro Minute", icon: "speedometer", context: "Tempo über die gesprochene Spanne der Transkripte, 15 Kanäle, Dummy-Werte." }), { span: 7, fill: true });
+  var g22 = v2.add(K.graphCard({ header: "Uploads je Jahr", icon: "chart-line", context: "Lange Videos und Shorts je Jahr, Dummy-Werte." }), { span: 5, fill: true });
+  later.push(function () {
+    C.bars(g21.chartEl, { unit: "Wörter pro Minute", room: ROOM, ref: { value: 167, label: "Median 167" }, rows: [
+      { label: "Techpool", key: "techpool", value: 207, color: "point" },
+      { label: "Jan Pörtner", key: "jan_poertner", value: 202 },
+      { label: "simon42", key: "simon42", value: 181 },
+      { label: "Smart Home Nerd", key: "smart_home_nerd", value: 176 },
+      { label: "Flotomation", key: "flotomation", value: 171 },
+      { label: "Kleines Zuhause", key: "kleines_zuhause", value: 165 },
+      { label: "Spiel und Zeug", key: "spiel_und_zeug", value: 158 },
+      { label: "smartrev", key: "smartrev", value: 143 },
+      { label: "Tech_Sweety", key: "tech_sweety", value: 131 },
+      { label: "Aber Einfach", key: "aber_einfach", value: 108 },
+    ] });
+    var yrs = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+    C.line(g22.chartEl, { x: { type: "category", data: yrs.map(String), unit: "Jahr" }, y: { unit: "Videos" },
+      marks: [{ x: "2021", label: "Shorts in DE" }],
+      series: [
+        { name: "Lange Videos", color: "rest", data: [820, 1010, 1240, 1500, 1610, 1720, 1795, 1350] },
+        { name: "Shorts", color: "point", data: [8, 12, 17, 137, 420, 880, 1210, 1442], markers: true },
+      ] });
+  });
+
+  // ---------- 3: slope, dots, histogram ----------
+  var a3 = screen("diagramme-2", "3 · Steigung, Punktdiagramm, Histogramm", "kommentare");
+  var v3 = K.view(a3.viewport, { headline: "Drei Formen für drei Arten von Vergleich", fill: true });
+  var g31 = v3.add(K.graphCard({ header: "Herz-Quote", context: "Anteil Kommentare mit Creator-Herz, 2024 und 2026, Dummy." }), { span: 4, fill: true });
+  var g32 = v3.add(K.graphCard({ header: "Upload-Abstand", context: "Median der Tage zwischen zwei Uploads, Dummy." }), { span: 4, fill: true });
+  var g33 = v3.add(K.graphCard({ header: "Videolänge", context: "Lange Videos 2026 nach Länge in Minuten, Dummy." }), { span: 4, fill: true });
+  later.push(function () {
+    C.slope(g31.chartEl, { left: "2024", right: "2026", room: ROOM, format: function (v) { return F.pct(v); }, leftPad: 230, rightPad: 70, rows: [
+      { label: "Flotomation", key: "flotomation", a: 38, b: 49, color: "point" },
+      { label: "simon42", key: "simon42", a: 12, b: 9 },
+      { label: "Techpool", key: "techpool", a: 22, b: 18 },
+      { label: "Spiel und Zeug", key: "spiel_und_zeug", a: 3, b: 1.2 },
+    ] });
+    C.dots(g32.chartEl, { unit: "Tage", room: ROOM, connect: true, rows: [
+      { label: "simon42", key: "simon42", values: [{ value: 4, color: "rest" }, { value: 7, color: "room" }] },
+      { label: "smartrev", key: "smartrev", values: [{ value: 6, color: "rest" }, { value: 5, color: "room" }] },
+      { label: "Techpool", key: "techpool", value: 11 },
+      { label: "Flotomation", key: "flotomation", value: 2, color: "point" },
+    ] });
+    var vals = [];
+    for (var i = 0; i < 400; i++) vals.push(Math.min(59, Math.max(0, Math.round(14 + 8 * Math.sin(i * 1.7) + (i % 37) / 2))));
+    C.histogram(g33.chartEl, { values: vals, binWidth: 5, min: 0, max: 59, unit: "Minuten", yUnit: "Videos",
+      binLabel: function (b) { return F.num(b.x0); }, highlight: function (b) { return b.x0 === 15 ? "point" : null; }, marks: [{ x: 17, label: "Median" }] });
+  });
+
+  // ---------- 4: clock strip, small multiples, waffle ----------
+  var a4 = screen("diagramme-3", "4 · 24-Stunden-Streifen, kleine Vielfache, Waffel", "rhythmus");
+  var v4 = K.view(a4.viewport, { headline: "smarterkram ist vor dem ersten Kaffee online", fill: true });
+  var g41 = v4.add(K.graphCard({ header: "Upload-Uhrzeit 2026", icon: "clock-outline", context: "Jeder Strich ein Upload, Punkt = mittlere Uhrzeit, Dummy." }), { span: 6, fill: true });
+  var g42 = v4.add(K.graphCard({ header: "Shorts je Quartal", context: "Vier Kanäle, gleiche Skala, Dummy." }), { span: 6, fill: true });
+  later.push(function () {
+    function pts(c, n) { var o = []; for (var i = 0; i < n; i++) o.push(((c + Math.sin(i * 2.3) * 2.2 + (i % 5) * 0.3) + 24) % 24); return o; }
+    C.clock(g41.chartEl, { unit: "Uhrzeit", room: ROOM, rows: [
+      { label: "smarterkram", key: "smarterkram", color: "point", points: pts(8, 30), mark: 8.0 },
+      { label: "Spiel und Zeug", key: "spiel_und_zeug", points: pts(10, 40), mark: 9.9 },
+      { label: "smartrev", key: "smartrev", points: pts(13, 30), mark: 13.2 },
+      { label: "simon42", key: "simon42", points: pts(16.5, 50), mark: 16.6 },
+      { label: "Richard Polzer", key: "richard_polzer", points: pts(22, 20), mark: 21.95 },
+    ] });
+    var q = ["Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026", "Q3 2026"];
+    C.smallMultiples(g42.chartEl, { columns: 2, type: "bar", room: ROOM, x: { data: q }, y: { unit: "Shorts" }, panels: [
+      { title: "Flotomation", key: "flotomation", data: [12, 18, 25, 30, 41, 38, 52] },
+      { title: "simon42", key: "simon42", data: [4, 6, 9, 12, 10, 14, 18] },
+      { title: "Techpool", key: "techpool", data: [20, 22, 19, 25, 30, 28, 26] },
+      { title: "smartrev", key: "smartrev", data: [0, 2, 1, 4, 6, 3, 5] },
+    ] });
+  });
+
+  // ---------- 5: logbook, people, live sensor ----------
+  var a5 = screen("logbuch", "5 · Logbuch, Personen, Live-Sensor (echte API, fällt auf den Snapshot zurück)", "experiment");
+  var v5 = K.view(a5.viewport, { headline: "Die Datenkrake war schon mal auf dem Hof" });
+  v5.add(K.logbookCard({ header: "Logbuch", date: "Heute", entries: [
+    { icon: "robot", color: "active", name: "Folie weiter", message: "ausgelöst durch Tastendruck", time: "20:14 Uhr" },
+    { icon: "home-account", color: "home", name: "Andreas", message: "ist nach Hause gekommen", time: "19:58 Uhr" },
+    { icon: "package-up", color: "update", name: "Datenkrake", message: "Update verfügbar", time: "19:30 Uhr" },
+    { icon: "egg-outline", name: "Hühnerklappe", message: "wurde geschlossen", time: "18:02 Uhr" },
+  ] }), { span: 5 });
+  v5.add(K.stack([
+    K.heading({ text: "Personen", icon: "account-group" }),
+    K.stack([
+      K.personTile({ name: "Andreas", channel: "Spiel und Zeug", state: "home" }),
+      K.personTile({ name: "Ugur", channel: "Smartzeug", state: "unsure" }),
+    ], { horizontal: true }),
+    K.stack([
+      K.personTile({ name: "Techpool", state: "away" }),
+      K.personTile({ name: "Simon", channel: "simon42", state: "home", vertical: true }),
+    ], { horizontal: true }),
+    K.h("div", { class: "ha-view-badges" }, [K.personBadge({ name: "Simon", state: "home" }), K.personBadge({ name: "Ugur", state: "unsure" }), K.personBadge({ name: "Techpool", state: "away" })]),
+  ]), { span: 4 });
+  var live = Live.scope();
+  var simonId = "UCiU--5PKQOMdfMTG7dTKc7g";
+  var pickSubs = function (rows) { return rows && rows[0] ? { value: rows[0].subscribers, at: rows[0].observed_at } : null; };
+  var liveCard = live.sensorCard({ name: "simon42 Abonnenten", icon: "youtube-subscription", unit: "Abos", size: "xl", every: 30,
+    path: "channel_stats?channel_id=eq." + simonId + "&order=observed_at.desc&limit=1&select=observed_at,subscribers",
+    pick: pickSubs, fallback: { value: 273000, at: "2026-10-30T03:09:50Z" } });
+  liveCard.id = "live-online";
+  var deadCard = live.sensorCard({ name: "Gleicher Sensor, API weg", icon: "cloud-off-outline", unit: "Abos", every: 30, base: "https://offline.invalid/api/",
+    path: "channel_stats?channel_id=eq." + simonId + "&order=observed_at.desc&limit=1&select=observed_at,subscribers",
+    pick: pickSubs, fallback: { value: 273000, at: "2026-10-30T03:09:50Z" } });
+  deadCard.id = "live-offline";
+  var liveRow = live.entityRow({ name: "Neuestes Video, Aufrufe", icon: "eye", every: 30,
+    path: "video_stats?order=observed_at.desc&limit=1&select=observed_at,views", pick: function (r) { return r && r[0] ? { value: r[0].views, at: r[0].observed_at } : null; },
+    fallback: { value: 750, at: "2026-10-30T03:32:35Z" } });
+  v5.add(K.stack([K.heading({ text: "Live", icon: "access-point" }), liveCard, deadCard, K.entitiesCard({ rows: [liveRow] })]), { span: 3 });
+
+  // ---------- 6: more-info dialog with attributes ----------
+  var a6 = screen("more-info", "6 · More-Info-Dialog, Attribute als [Methode]", "videos");
+  var v6 = K.view(a6.viewport, { headline: "Flotomation lädt fast nur noch Shorts hoch" });
+  v6.add(K.sensorCard({ name: "Shorts-Anteil Flotomation", icon: "phone-rotate-portrait", value: F.pct(87), size: "xl" }), { span: 4 });
+  var mi = K.moreInfo({ title: "Shorts-Anteil", icon: "phone-rotate-portrait", color: "point", state: "87", unit: "%", changed: "Vor 3 Minuten",
+    attributes: [["Gezählt", "Shorts-Kennung je Video"], ["Kanäle", "39 Kiosk-Kanäle"], ["n", F.num(13675) + " Videos"], ["Stand", F.date("2026-10-30T03:09:50Z")]], open: true });
+  a6.root.appendChild(mi);
+
+  // ---------- 7: Assist ----------
+  var a7 = screen("assist", "7 · Assist-Dialog für die Fragerunde", "danke");
+  var v7 = K.view(a7.viewport, { headline: "Danke!" });
+  v7.add(K.sensorCard({ name: "Dank in euren Kommentarspalten", icon: "heart", value: F.short(115861), unit: "×", size: "xl" }), { span: 4 });
+  a7.root.appendChild(K.assist({ messages: [
+    { from: "user", text: "Wie viele Kommentare hat die Datenkrake gezählt?" },
+    { from: "hass", text: "610.000 Kommentare unter 13.700 Videos." },
+    { from: "user", text: "Habt ihr noch Fragen?" },
+    { from: "hass", text: "Gerne jetzt oder nachher am Stand." },
+  ] }));
+
+  // ---------- 8: settings → people ----------
+  var a8 = screen("personen", "8 · Einstellungen → Personen (Taste p im Deck)", "raum");
+  var settingsReady = fetch("data/anwesend.json").then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (file) {
+    Attendees.init(file, null);
+    a8.root.appendChild(Attendees.renderSettings({ onClose: function () {} }));
+  });
+
+  // ---------- 9: toggle animation ----------
+  var a9 = screen("schalter", "9 · Aufdecken: Schalter springt um (läuft alle 2 Sekunden)", "raum");
+  var v9 = K.view(a9.viewport, { headline: "Wie viele von euch sitzen heute hier?" });
+  var row9 = K.entityRow({ icon: "account-group", color: "room", name: "Auflösung zeigen", secondary: "Automation", toggle: false });
+  var big9 = K.sensorCard({ name: "Kanäle im Raum", icon: "account-group", value: "?", unit: "von 39", size: "hero" });
+  v9.add(K.entitiesCard({ rows: [row9] }), { span: 4 });
+  v9.add(big9, { span: 4 });
+  var waf = v9.add(K.card({ header: "Kanäle", icon: "account-group", content: K.h("div", { class: "waffle-host" }), footer: "15 von 39 im Raum, Dummy." }), { span: 4 });
+  later.push(function () { C.waffle(waf.querySelector(".waffle-host"), { total: 39, columns: 10, parts: [{ count: 15, color: "room" }] }); });
+  var on = false;
+  setInterval(function () { on = !on; row9.toggle.set(on); big9.setValue(on ? "15" : "?"); }, 2000);
+
+  function run() { later.forEach(function (f) { f(); }); settingsReady.then(function () { document.body.dataset.ready = "1"; }); }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(run); });
+})();
+</script>
+</body>
+</html>

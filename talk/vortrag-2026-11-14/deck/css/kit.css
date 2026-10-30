@@ -1,0 +1,1265 @@
+/* The Home Assistant component kit for the deck.
+ * Every rule mirrors a component of home-assistant/frontend 20260930.5; the source
+ * file is named above each block. Sizes come from ha-theme.css tokens only, so the
+ * whole kit scales with --deck-zoom. No one-off styles in slides: add them here. */
+
+.ha-root,
+.ha-root * {
+  box-sizing: border-box;
+}
+.ha-root {
+  font-family: var(--ha-font-family-body);
+  font-size: var(--ha-font-size-m);
+  font-weight: var(--ha-font-weight-normal);
+  line-height: var(--ha-line-height-normal);
+  color: var(--primary-text-color);
+  background: var(--primary-background-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.ha-root .num,
+.ha-root .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- icons (ha-svg-icon) ---------- */
+.ha-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--mdc-icon-size);
+  height: var(--mdc-icon-size);
+  fill: currentColor;
+  vertical-align: middle;
+}
+
+/* ---------- app shell: sidebar + main (home-assistant-main, ha-drawer) ---------- */
+.ha-app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background: var(--primary-background-color);
+}
+.ha-app > .ha-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ha-main > .ha-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- sidebar, collapsed rail (src/components/ha-sidebar.ts) ---------- */
+.ha-sidebar {
+  flex: none;
+  width: var(--deck-sidebar-width);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar-background-color);
+  border-right: var(--deck-px) solid var(--divider-color);
+  user-select: none;
+}
+.ha-sidebar .menu {
+  height: var(--header-height);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: var(--deck-px) solid var(--divider-color);
+  color: var(--sidebar-icon-color);
+}
+.ha-sidebar .items {
+  display: flex;
+  flex-direction: column;
+  padding: var(--ha-space-2) 0;
+}
+.ha-sidebar .spacer {
+  flex: 1;
+}
+.ha-sidebar .item {
+  position: relative;
+  width: var(--ha-space-12);
+  height: var(--ha-space-10);
+  margin: 0 var(--ha-space-1) var(--ha-space-1);
+  border-radius: var(--ha-border-radius-sm);
+  display: flex;
+  align-items: center;
+  padding-inline-start: var(--ha-space-3);
+  color: var(--sidebar-icon-color);
+}
+.ha-sidebar .item.selected {
+  color: var(--sidebar-selected-icon-color);
+}
+.ha-sidebar .item.selected::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ha-border-radius-sm);
+  background: var(--sidebar-selected-icon-color);
+  opacity: var(--dark-divider-opacity);
+}
+.ha-sidebar .item .count {
+  position: absolute;
+  top: var(--ha-space-1);
+  left: calc(26px * var(--deck-zoom));
+  min-width: calc(16px * var(--deck-zoom));
+  padding: 0 var(--ha-space-1);
+  border-radius: var(--ha-border-radius-md);
+  background: var(--accent-color);
+  color: var(--text-primary-color);
+  font-size: calc(9px * var(--deck-zoom));
+  line-height: var(--ha-line-height-expanded);
+  text-align: center;
+}
+.ha-sidebar .user {
+  margin: var(--ha-space-1) var(--ha-space-1) var(--ha-space-2);
+  padding-inline-start: var(--ha-space-1);
+  height: var(--ha-space-12);
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- user badge with initials (src/components/user/ha-user-badge.ts) ---------- */
+.ha-user-badge {
+  flex: none;
+  width: var(--ha-space-10);
+  height: var(--ha-space-10);
+  border-radius: var(--ha-border-radius-circle);
+  background: var(--light-primary-color);
+  color: var(--text-light-primary-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--ha-font-size-m);
+  overflow: hidden;
+}
+.ha-user-badge.long {
+  font-size: var(--ha-font-size-s);
+}
+.ha-user-badge.small {
+  width: calc(30px * var(--deck-zoom));
+  height: calc(30px * var(--deck-zoom));
+  font-size: var(--ha-font-size-s);
+}
+
+/* ---------- top bar with view tabs (src/panels/lovelace/hui-root.ts, ha-tab-group) ---------- */
+.ha-topbar {
+  flex: none;
+  height: var(--header-height);
+  display: flex;
+  align-items: stretch;
+  padding: 0 var(--ha-space-3);
+  background: var(--app-header-background-color);
+  color: var(--app-header-text-color);
+  border-bottom: var(--app-header-border-bottom);
+  font-size: var(--ha-font-size-xl);
+  user-select: none;
+}
+.ha-topbar .main-title {
+  align-self: center;
+  margin-inline-start: var(--ha-space-6);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ha-tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+.ha-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-2);
+  padding: 0 var(--ha-space-4);
+  font-size: var(--ha-font-size-m);
+  font-weight: var(--ha-font-weight-medium);
+  white-space: nowrap;
+  opacity: 0.8;
+  transition: opacity var(--ha-animation-duration-fast) ease;
+}
+.ha-tab.active {
+  opacity: 1;
+}
+.ha-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--deck-px));
+  height: var(--ha-border-width-md);
+  background: var(--app-header-text-color);
+}
+.ha-topbar .actions {
+  display: flex;
+  align-items: center;
+}
+.ha-icon-button {
+  width: var(--ha-space-12);
+  height: var(--ha-space-12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ha-border-radius-circle);
+  color: inherit;
+  flex: none;
+}
+
+/* ---------- view, view header, grid (hui-sections-view, hui-view-header, hui-grid-section) ---------- */
+.ha-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ha-space-6);
+  padding: var(--ha-space-8) var(--ha-space-8) var(--ha-space-6);
+}
+.ha-view-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ha-space-4);
+  flex: none;
+}
+.ha-headline {
+  margin: 0;
+  max-width: calc(760px * var(--deck-zoom));
+  font-size: var(--deck-headline-size);
+  font-weight: var(--ha-font-weight-heading);
+  line-height: var(--ha-line-height-condensed);
+  letter-spacing: -0.012em;
+  color: var(--primary-text-color);
+  text-wrap: balance;
+}
+.ha-headline.wide {
+  max-width: none;
+}
+.ha-view-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ha-space-2);
+}
+.ha-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: min-content;
+  gap: var(--ha-space-4);
+  align-content: start;
+  align-items: start;
+}
+.ha-grid.fill {
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+.ha-grid > .cell {
+  min-width: 0;
+  min-height: 0;
+}
+.ha-grid > .cell.fill {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.ha-grid > .cell.fill > * {
+  flex: 1;
+  min-height: 0;
+}
+.ha-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ha-space-2);
+  min-width: 0;
+}
+.ha-stack.horizontal {
+  flex-direction: row;
+}
+.ha-stack.horizontal > * {
+  flex: 1;
+  min-width: 0;
+}
+.ha-stack.gap-l {
+  gap: var(--ha-space-4);
+}
+
+/* ---------- ha-card (src/components/ha-card.ts) ---------- */
+.ha-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--card-background-color);
+  border: var(--ha-border-width-sm) solid var(--divider-color);
+  border-radius: var(--ha-border-radius-lg);
+  color: var(--primary-text-color);
+  transition: border-color var(--ha-animation-duration-normal) ease, opacity var(--ha-animation-duration-normal) ease;
+}
+.ha-card > .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ha-space-2);
+  padding: var(--ha-space-5) var(--ha-space-4) var(--ha-space-6);
+  font-size: var(--ha-font-size-2xl);
+  font-weight: var(--ha-font-weight-normal);
+  line-height: var(--ha-line-height-condensed);
+  letter-spacing: -0.012em;
+}
+.ha-card > .card-header .name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ha-card > .card-header .ha-icon {
+  color: var(--secondary-text-color);
+}
+.ha-card > .card-content {
+  padding: var(--ha-space-4);
+  min-height: 0;
+}
+.ha-card > .card-header + .card-content {
+  padding-top: 0;
+  margin-top: calc(-1 * var(--ha-space-2));
+}
+.ha-card > .card-footer {
+  padding: 0 var(--ha-space-4) var(--ha-space-4);
+  font-size: var(--ha-font-size-s);
+  line-height: var(--ha-line-height-condensed);
+  letter-spacing: 0.4px;
+  color: var(--secondary-text-color);
+}
+.ha-card.dim {
+  opacity: 0.45;
+}
+
+/* ---------- tile card (hui-tile-card, ha-tile-container, ha-tile-icon, ha-tile-info) ---------- */
+.ha-tile {
+  --tile-color: var(--state-inactive-color);
+}
+.ha-tile .tile-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(10px * var(--deck-zoom));
+  min-height: calc(56px * var(--deck-zoom));
+  padding: 0 calc(10px * var(--deck-zoom));
+}
+.ha-tile.vertical .tile-content {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: calc(10px * var(--deck-zoom)) var(--ha-space-2);
+  gap: calc(2px * var(--deck-zoom));
+}
+.ha-tile.vertical .tile-info {
+  align-items: center;
+}
+.ha-tile-icon {
+  position: relative;
+  flex: none;
+  width: var(--ha-space-9);
+  height: var(--ha-space-9);
+  border-radius: var(--ha-border-radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tile-color);
+  transition: color 180ms ease-in-out;
+}
+.ha-tile-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tile-color);
+  opacity: 0.2;
+  transition: background-color 180ms ease-in-out;
+}
+.ha-tile-icon > * {
+  position: relative;
+}
+.ha-tile-icon .ha-user-badge {
+  width: 100%;
+  height: 100%;
+}
+.ha-tile-icon .tile-badge {
+  position: absolute;
+  top: calc(-3px * var(--deck-zoom));
+  right: calc(-3px * var(--deck-zoom));
+  width: var(--ha-space-4);
+  height: var(--ha-space-4);
+  border-radius: var(--ha-border-radius-md);
+  background: var(--tile-badge-color, var(--primary-color));
+  color: var(--ha-color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --mdc-icon-size: calc(12px * var(--deck-zoom));
+}
+.ha-tile .tile-icon-wrap {
+  position: relative;
+  flex: none;
+}
+.tile-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.tile-info .primary,
+.tile-info .secondary {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tile-info .primary {
+  font-size: var(--ha-font-size-m);
+  font-weight: var(--ha-font-weight-medium);
+  line-height: var(--ha-line-height-normal);
+  letter-spacing: 0.1px;
+  color: var(--primary-text-color);
+}
+.tile-info .secondary {
+  font-size: var(--ha-font-size-s);
+  font-weight: var(--ha-font-weight-normal);
+  line-height: var(--ha-line-height-condensed);
+  letter-spacing: 0.4px;
+  color: var(--primary-text-color);
+}
+.ha-tile .tile-feature {
+  padding: 0 var(--ha-space-3) var(--ha-space-3);
+}
+
+/* tile features: toggle and bar (hui-toggle-card-feature, ha-control-switch, ha-control-slider) */
+.ha-control-bar {
+  position: relative;
+  height: calc(42px * var(--deck-zoom));
+  border-radius: var(--ha-border-radius-lg);
+  overflow: hidden;
+}
+.ha-control-bar .track {
+  position: absolute;
+  inset: 0;
+  background: var(--feature-color, var(--tile-color));
+  opacity: 0.2;
+}
+.ha-control-bar .fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: var(--feature-color, var(--tile-color));
+  transition: width var(--ha-animation-duration-slow) ease;
+}
+.ha-control-bar .fill::after {
+  content: "";
+  position: absolute;
+  right: calc(8px * var(--deck-zoom));
+  top: 50%;
+  width: calc(4px * var(--deck-zoom));
+  height: calc(18px * var(--deck-zoom));
+  transform: translateY(-50%);
+  border-radius: var(--ha-border-radius-sm);
+  background: var(--ha-color-white);
+}
+.ha-control-bar.no-handle .fill::after {
+  display: none;
+}
+
+/* ---------- entities card and entity rows (hui-entities-card, hui-generic-entity-row, state-badge) ---------- */
+.ha-entities > .card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ha-space-2);
+}
+.ha-entity-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--ha-space-10);
+  transition: opacity var(--ha-animation-duration-normal) ease;
+}
+.ha-entity-row.dim {
+  opacity: 0.45;
+}
+.ha-state-badge {
+  flex: 0 0 var(--ha-space-10);
+  width: var(--ha-space-10);
+  height: var(--ha-space-10);
+  border-radius: var(--ha-border-radius-circle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--state-icon-color);
+}
+.ha-entity-row .info {
+  flex: 1 1 30%;
+  min-width: 0;
+  padding: 0 var(--ha-space-2) 0 var(--ha-space-4);
+}
+.ha-entity-row .info > * {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ha-entity-row .name {
+  line-height: var(--ha-line-height-normal);
+}
+.ha-entity-row .secondary {
+  color: var(--secondary-text-color);
+  line-height: var(--ha-line-height-normal);
+}
+.ha-entity-row .state {
+  flex: none;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ha-entity-row .ha-switch {
+  margin-inline-start: var(--ha-space-2);
+}
+
+/* ---------- entity / sensor card, big number (hui-entity-card) ---------- */
+.ha-sensor .sensor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ha-space-2);
+  padding: var(--ha-space-2) var(--ha-space-4) 0;
+}
+.ha-sensor .sensor-name {
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-l);
+  font-weight: var(--ha-font-weight-medium);
+  line-height: var(--ha-space-10);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ha-sensor .sensor-icon {
+  color: var(--sensor-color, var(--state-icon-color));
+  line-height: 0;
+}
+.ha-sensor .sensor-info {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: var(--ha-space-1);
+  padding: 0 var(--ha-space-4) var(--ha-space-4);
+  margin-top: calc(-4px * var(--deck-zoom));
+  line-height: var(--ha-line-height-condensed);
+}
+.ha-sensor .sensor-value {
+  font-size: var(--ha-font-size-3xl);
+  font-weight: var(--ha-font-weight-normal);
+  white-space: nowrap;
+}
+.ha-sensor .sensor-unit {
+  font-size: var(--ha-font-size-l);
+  color: var(--secondary-text-color);
+  white-space: nowrap;
+}
+.ha-sensor .sensor-secondary {
+  padding: 0 var(--ha-space-4) var(--ha-space-4);
+  margin-top: calc(-1 * var(--ha-space-2));
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-m);
+  line-height: var(--ha-line-height-condensed);
+}
+.ha-sensor.size-xl .sensor-value {
+  font-size: var(--ha-font-size-5xl);
+}
+.ha-sensor.size-xl .sensor-unit {
+  font-size: var(--ha-font-size-xl);
+}
+.ha-sensor.size-hero .sensor-value {
+  font-size: var(--deck-hero-size);
+  letter-spacing: -0.02em;
+}
+.ha-sensor.size-hero .sensor-unit {
+  font-size: var(--ha-font-size-2xl);
+}
+.ha-sensor.tone-point .sensor-value {
+  color: var(--deck-point);
+}
+.ha-sensor.tone-room .sensor-value {
+  color: var(--deck-room);
+}
+
+/* ---------- graph card (hui-history-graph-card, hui-statistics-graph-card) ---------- */
+.ha-graph > .card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ha-graph .chart {
+  position: relative;
+  flex: 1;
+  min-height: calc(120px * var(--deck-zoom));
+  width: 100%;
+}
+.ha-graph .chart > svg.deck-svg-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ha-graph .context {
+  margin-top: var(--ha-space-3);
+  font-size: var(--ha-font-size-s);
+  line-height: var(--ha-line-height-condensed);
+  letter-spacing: 0.4px;
+  color: var(--secondary-text-color);
+}
+
+/* ---------- markdown card (hui-markdown-card, ha-markdown) ---------- */
+.ha-markdown > .card-content {
+  padding: var(--ha-space-4);
+  overflow-wrap: break-word;
+}
+.ha-markdown.text-only {
+  background: none;
+  border: none;
+}
+.ha-markdown.text-only > .card-content {
+  padding: calc(2px * var(--deck-zoom)) var(--ha-space-1);
+}
+.ha-markdown h1,
+.ha-markdown h2,
+.ha-markdown h3 {
+  margin: 0 0 var(--ha-space-2);
+  line-height: var(--ha-line-height-condensed);
+  font-weight: var(--ha-font-weight-bold);
+}
+.ha-markdown h1 { font-size: var(--ha-font-size-3xl); }
+.ha-markdown h2 { font-size: var(--ha-font-size-xl); }
+.ha-markdown h3 { font-size: var(--ha-font-size-l); }
+.ha-markdown p {
+  margin: 0 0 var(--ha-space-2);
+}
+.ha-markdown p:last-child {
+  margin-bottom: 0;
+}
+.ha-markdown .muted {
+  color: var(--secondary-text-color);
+}
+.ha-markdown blockquote {
+  margin: 0;
+  padding-inline-start: var(--ha-space-3);
+  border-inline-start: var(--ha-border-width-md) solid var(--divider-color);
+  color: var(--secondary-text-color);
+}
+
+/* ---------- heading card (hui-heading-card) ---------- */
+.ha-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ha-space-2);
+  padding: 0 var(--ha-space-1);
+  min-height: var(--ha-space-6);
+}
+.ha-heading .content {
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-2);
+  min-width: 0;
+  font-size: var(--ha-font-size-l);
+  font-weight: var(--ha-font-weight-normal);
+  line-height: var(--ha-line-height-normal);
+  letter-spacing: 0.1px;
+  --mdc-icon-size: calc(18px * var(--deck-zoom));
+}
+.ha-heading.subtitle .content {
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-m);
+  font-weight: var(--ha-font-weight-medium);
+  line-height: var(--ha-line-height-condensed);
+}
+.ha-heading .badges {
+  display: flex;
+  gap: var(--ha-space-2);
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-m);
+  --mdc-icon-size: calc(14px * var(--deck-zoom));
+}
+.ha-heading .heading-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ha-space-1);
+}
+
+/* ---------- badge, pill (src/components/ha-badge.ts) ---------- */
+.ha-badge {
+  --badge-color: var(--secondary-text-color);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ha-space-2);
+  height: var(--ha-space-9);
+  min-width: var(--ha-space-9);
+  padding: 0 var(--ha-space-3);
+  border-radius: calc(18px * var(--deck-zoom));
+  background: var(--card-background-color);
+  border: var(--ha-border-width-sm) solid var(--divider-color);
+  white-space: nowrap;
+}
+.ha-badge .badge-icon {
+  color: var(--badge-color);
+  line-height: 0;
+  margin-inline-start: calc(-4px * var(--deck-zoom));
+  --mdc-icon-size: calc(18px * var(--deck-zoom));
+}
+.ha-badge .ha-user-badge {
+  margin-inline-start: calc(-10px * var(--deck-zoom));
+}
+.ha-badge .badge-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ha-badge .badge-label {
+  font-size: var(--ha-font-size-xs);
+  font-weight: var(--ha-font-weight-medium);
+  line-height: var(--ha-font-size-xs);
+  letter-spacing: 0.1px;
+  color: var(--secondary-text-color);
+}
+.ha-badge .badge-content {
+  font-size: var(--ha-font-size-s);
+  font-weight: var(--ha-font-weight-medium);
+  line-height: var(--ha-line-height-condensed);
+  letter-spacing: 0.1px;
+  color: var(--primary-text-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- switch (src/components/ha-switch.ts on the webawesome switch) ---------- */
+.ha-switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: calc(48px * var(--deck-zoom));
+  height: calc(24px * var(--deck-zoom));
+  border-radius: var(--ha-border-radius-pill);
+  border: var(--ha-border-width-sm) solid var(--ha-color-border-neutral-normal);
+  background: var(--ha-color-fill-disabled-quiet-resting);
+  cursor: pointer;
+  transition: background-color var(--ha-animation-duration-normal) ease, border-color var(--ha-animation-duration-normal) ease;
+}
+.ha-switch .thumb {
+  position: absolute;
+  top: 50%;
+  left: calc(2px * var(--deck-zoom));
+  width: calc(18px * var(--deck-zoom));
+  height: calc(18px * var(--deck-zoom));
+  border-radius: var(--ha-border-radius-circle);
+  background: var(--ha-color-on-neutral-normal);
+  box-shadow: var(--ha-box-shadow-s);
+  transform: translateY(-50%);
+  transition: left var(--ha-animation-duration-normal) ease, background-color var(--ha-animation-duration-normal) ease;
+}
+.ha-switch.checked {
+  background: var(--ha-color-fill-primary-normal-resting);
+  border-color: var(--ha-color-border-primary-loud);
+}
+.ha-switch.checked .thumb {
+  left: calc(100% - 20px * var(--deck-zoom));
+  background: var(--ha-color-on-primary-normal);
+}
+.ha-switch.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---------- buttons (ha-button) ---------- */
+.ha-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ha-space-2);
+  height: var(--ha-space-10);
+  padding: 0 var(--ha-space-4);
+  border: none;
+  border-radius: var(--ha-border-radius-pill);
+  background: var(--ha-color-fill-primary-loud-resting);
+  color: var(--ha-color-white);
+  font: inherit;
+  font-weight: var(--ha-font-weight-medium);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ha-button.plain {
+  background: transparent;
+  color: var(--ha-color-text-link);
+}
+.ha-button.neutral {
+  background: var(--secondary-background-color);
+  color: var(--primary-text-color);
+}
+
+/* ---------- person tiles and badges (person entity in a tile / badge) ---------- */
+.ha-person {
+  --tile-color: var(--state-person-home-color);
+}
+.ha-person.state-unsure {
+  --tile-color: var(--state-person-active-color);
+}
+.ha-person.state-away {
+  --tile-color: var(--state-inactive-color);
+}
+.ha-person .ha-tile-icon::before {
+  opacity: 0;
+}
+.ha-person .ha-tile-icon .ha-user-badge {
+  border-radius: var(--ha-border-radius-circle);
+}
+.ha-person.state-away .ha-user-badge {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* ---------- logbook card (src/panels/logbook/ha-logbook-entry.ts, list layout) ---------- */
+.ha-logbook .card-content {
+  padding-top: 0;
+}
+.ha-logbook .date {
+  padding: var(--ha-space-2) 0 0;
+  font-weight: var(--ha-font-weight-medium);
+}
+.ha-logbook-entry {
+  display: grid;
+  grid-template-columns: var(--ha-space-9) minmax(0, 1fr);
+  column-gap: var(--ha-space-3);
+  min-height: calc(60px * var(--deck-zoom));
+}
+.ha-logbook-entry .node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ha-logbook-entry .node::before,
+.ha-logbook-entry .node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: calc(2px * var(--deck-zoom));
+  transform: translateX(-50%);
+  background: var(--divider-color);
+}
+.ha-logbook-entry .node::before {
+  top: 0;
+  bottom: calc(50% + 20px * var(--deck-zoom));
+}
+.ha-logbook-entry .node::after {
+  top: calc(50% + 20px * var(--deck-zoom));
+  bottom: 0;
+}
+.ha-logbook-entry:first-child .node::before,
+.ha-logbook-entry:last-child .node::after {
+  display: none;
+}
+.ha-logbook-entry .glyph {
+  position: relative;
+  width: var(--ha-space-9);
+  height: var(--ha-space-9);
+  border-radius: var(--ha-border-radius-circle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--node-color, var(--state-icon-color));
+  --mdc-icon-size: calc(20px * var(--deck-zoom));
+}
+.ha-logbook-entry .glyph::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--node-color, var(--state-icon-color));
+  opacity: 0.18;
+}
+.ha-logbook-entry .glyph > * {
+  position: relative;
+}
+.ha-logbook-entry .body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--ha-space-2) 0;
+  border-bottom: var(--deck-px) solid var(--divider-color);
+}
+.ha-logbook-entry:last-child .body {
+  border-bottom: none;
+}
+.ha-logbook-entry .primary {
+  color: var(--primary-text-color);
+}
+.ha-logbook-entry .subject {
+  font-weight: var(--ha-font-weight-medium);
+}
+.ha-logbook-entry .secondary {
+  font-size: var(--ha-font-size-s);
+  color: var(--secondary-text-color);
+}
+
+/* ---------- dialogs (src/components/ha-dialog.ts, ha-dialog-header.ts) ---------- */
+.ha-dialog-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: var(--ha-dialog-scrim-backdrop-filter);
+  animation: ha-fade-in 200ms ease;
+}
+.ha-dialog-layer.top {
+  align-items: flex-start;
+  padding-top: calc(40px * var(--deck-zoom));
+}
+.ha-dialog {
+  width: calc(580px * var(--deck-zoom));
+  max-width: 95%;
+  max-height: 92%;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-background-color);
+  border-radius: var(--ha-border-radius-3xl);
+  box-shadow: 0 calc(8px * var(--deck-zoom)) calc(24px * var(--deck-zoom)) rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: ha-dialog-in 200ms ease;
+}
+.ha-dialog.wide {
+  width: calc(760px * var(--deck-zoom));
+}
+.ha-dialog .header-bar {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--ha-space-2);
+  flex: none;
+}
+.ha-dialog .header-content {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--ha-space-12);
+  padding: calc(10px * var(--deck-zoom)) var(--ha-space-1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ha-dialog .header-title {
+  font-size: var(--ha-font-size-xl);
+  font-weight: var(--ha-font-weight-medium);
+  line-height: var(--ha-line-height-condensed);
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-1);
+}
+.ha-dialog .header-subtitle {
+  font-size: var(--ha-font-size-m);
+  color: var(--secondary-text-color);
+}
+.ha-dialog .dialog-content {
+  padding: var(--ha-space-2) var(--ha-space-6) var(--ha-space-6);
+  min-height: 0;
+  overflow: hidden;
+}
+.ha-dialog .state-header {
+  text-align: center;
+  padding: var(--ha-space-4) 0 var(--ha-space-6);
+}
+.ha-dialog .state-header .big-state {
+  font-size: calc(36px * var(--deck-zoom));
+  line-height: var(--ha-line-height-condensed);
+  font-variant-numeric: tabular-nums;
+}
+.ha-dialog .state-header .big-state .unit {
+  font-size: var(--ha-font-size-2xl);
+  color: var(--secondary-text-color);
+  margin-inline-start: var(--ha-space-1);
+}
+.ha-dialog .state-header .changed {
+  font-size: var(--ha-font-size-l);
+  font-weight: var(--ha-font-weight-medium);
+}
+.ha-expansion {
+  margin-top: var(--ha-space-4);
+  border-top: var(--deck-px) solid var(--divider-color);
+}
+.ha-expansion .expansion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--ha-space-12);
+  font-weight: var(--ha-font-weight-medium);
+}
+.ha-expansion .expansion-header .ha-icon {
+  color: var(--secondary-text-color);
+  transition: transform var(--ha-animation-duration-normal) ease;
+}
+.ha-expansion.open .expansion-header .ha-icon {
+  transform: rotate(180deg);
+}
+.ha-expansion .expansion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ha-animation-duration-slow) ease;
+}
+.ha-expansion.open .expansion-body {
+  grid-template-rows: 1fr;
+}
+.ha-expansion .expansion-inner {
+  overflow: hidden;
+}
+.ha-attribute {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--ha-space-4);
+  padding: var(--ha-space-1) 0;
+}
+.ha-attribute .key {
+  flex: none;
+  max-width: 45%;
+}
+.ha-attribute .value {
+  text-align: right;
+  color: var(--primary-text-color);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Assist dialog (ha-voice-command-dialog, ha-assist-chat) ---------- */
+.ha-assist .messages {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--ha-space-3) var(--ha-space-4);
+}
+.ha-assist .message {
+  max-width: 85%;
+  margin: var(--ha-space-2) 0;
+  padding: var(--ha-space-2) var(--ha-space-3);
+  border-radius: var(--ha-border-radius-xl);
+  font-size: var(--ha-font-size-l);
+  line-height: var(--ha-line-height-normal);
+  overflow-wrap: break-word;
+}
+.ha-assist .message.user {
+  align-self: flex-end;
+  margin-inline-start: var(--ha-space-6);
+  border-bottom-right-radius: 0;
+  background: var(--primary-color);
+  color: var(--text-primary-color);
+}
+.ha-assist .message.hass {
+  align-self: flex-start;
+  margin-inline-end: var(--ha-space-6);
+  border-bottom-left-radius: 0;
+  background: var(--secondary-background-color);
+  color: var(--primary-text-color);
+}
+.ha-assist .message.hidden {
+  visibility: hidden;
+}
+.ha-assist .input {
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-2);
+  margin: var(--ha-space-1) var(--ha-space-4) var(--ha-space-6);
+  padding: 0 var(--ha-space-2) 0 var(--ha-space-4);
+  min-height: var(--ha-space-14);
+  border-radius: var(--ha-border-radius-lg);
+  background: var(--ha-color-form-background);
+  color: var(--secondary-text-color);
+}
+.ha-assist .input .placeholder {
+  flex: 1;
+}
+
+/* ---------- settings page layout (ha-config-section, hass-tabs-subpage) ---------- */
+.ha-config {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--primary-background-color);
+}
+.ha-config .subpage-toolbar {
+  height: var(--header-height);
+  display: flex;
+  align-items: stretch;
+  padding: 0 var(--ha-space-1);
+  background: var(--app-header-background-color);
+  border-bottom: var(--app-header-border-bottom);
+  flex: none;
+}
+.ha-config .subpage-tabs {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.ha-config .subpage-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-2);
+  padding: 0 var(--ha-space-8);
+  font-size: var(--ha-font-size-m);
+  color: var(--primary-text-color);
+}
+.ha-config .subpage-tab.active {
+  color: var(--primary-color);
+  box-shadow: inset 0 calc(-2px * var(--deck-zoom)) 0 var(--primary-color);
+}
+.ha-config .config-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--ha-space-6) var(--ha-space-8) var(--ha-space-16);
+}
+.ha-config .config-section {
+  max-width: calc(1040px * var(--deck-zoom));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--ha-space-8);
+}
+.ha-config .config-section .intro h1 {
+  margin: 0 0 var(--ha-space-4);
+  font-size: var(--ha-font-size-2xl);
+  font-weight: var(--ha-font-weight-normal);
+  line-height: var(--ha-line-height-condensed);
+}
+.ha-config .config-section .intro p {
+  margin: 0 0 var(--ha-space-3);
+  color: var(--primary-text-color);
+}
+.ha-config .config-section .intro .muted {
+  color: var(--secondary-text-color);
+}
+.ha-config .person-list > .card-content {
+  padding: var(--ha-space-2) 0;
+}
+.ha-config .person-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ha-space-4);
+  padding: var(--ha-space-1) var(--ha-space-5);
+  min-height: var(--ha-space-14);
+  cursor: pointer;
+}
+.ha-config .person-row:hover {
+  background: rgba(var(--rgb-primary-text-color), 0.04);
+}
+.ha-config .person-row .who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ha-config .person-row .who .name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ha-config .person-row .who .channel {
+  color: var(--secondary-text-color);
+  font-size: var(--ha-font-size-s);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ha-config .person-row .state {
+  flex: none;
+  min-width: calc(92px * var(--deck-zoom));
+  text-align: right;
+  font-size: var(--ha-font-size-s);
+  color: var(--secondary-text-color);
+}
+.ha-config .person-row .state.home { color: var(--state-person-home-color); }
+.ha-config .person-row .state.unsure { color: var(--state-person-active-color); }
+.ha-config .person-row.changed .state::after {
+  content: " ·";
+}
+.deck-settings .config-section {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr);
+}
+.deck-settings .config-body {
+  padding: var(--ha-space-6) var(--ha-space-6) var(--ha-space-6);
+}
+.deck-settings .person-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--ha-space-2);
+  padding: var(--ha-space-2) 0;
+}
+.deck-settings .person-row {
+  min-height: var(--ha-space-12);
+  padding: 0 var(--ha-space-3);
+  gap: var(--ha-space-3);
+}
+.deck-settings .person-row .state {
+  min-width: 0;
+}
+.ha-config .divider-title {
+  padding: var(--ha-space-3) var(--ha-space-5) var(--ha-space-1);
+  font-size: var(--ha-font-size-s);
+  font-weight: var(--ha-font-weight-medium);
+  color: var(--secondary-text-color);
+}
+
+/* ---------- waffle (deck chart helper, hand-written SVG) ---------- */
+.deck-waffle {
+  display: grid;
+  gap: calc(4px * var(--deck-zoom));
+}
+.deck-waffle .cell {
+  aspect-ratio: 1;
+  border-radius: var(--ha-border-radius-sm);
+  background: var(--deck-rest);
+}
+
+/* ---------- reveal helpers ---------- */
+.reveal {
+  transition: opacity var(--ha-animation-duration-slow) ease;
+}
+.reveal.hidden {
+  opacity: 0;
+}
+.reveal.gone {
+  display: none;
+}
+
+@keyframes ha-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ha-dialog-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* print / preview mode: no motion */
+.deck-static *,
+.deck-static *::before,
+.deck-static *::after {
+  transition: none !important;
+  animation: none !important;
+}

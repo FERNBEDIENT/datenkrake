@@ -1,0 +1,206 @@
+/* Home Assistant default theme, dark mode, as shipped in frontend 20260930.5 (HA 2026.10).
+ * Names and values are copied from home-assistant/frontend src/resources/theme/
+ * (core.globals.ts, typography.globals.ts, semantic.globals.ts, color/*.globals.ts).
+ * See design/HA_TOKENS.md for the file list and every deviation.
+ *
+ * The deck renders HA "zoomed in": every size token is multiplied by --deck-zoom
+ * (2 on the projector, 1 in the presenter view). Any element with a data-zoom
+ * attribute recomputes the size tokens for its subtree, so a local
+ * style="--deck-zoom: 1.25" works there. */
+
+@font-face { font-family: "Roboto"; font-weight: 300; font-style: normal; font-display: block; src: url("../vendor/roboto/Roboto-Light.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 400; font-style: normal; font-display: block; src: url("../vendor/roboto/Roboto-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 500; font-style: normal; font-display: block; src: url("../vendor/roboto/Roboto-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 700; font-style: normal; font-display: block; src: url("../vendor/roboto/Roboto-Bold.woff2") format("woff2"); }
+
+:root {
+  --deck-zoom: 2;
+}
+
+/* ---- size tokens (core.globals.ts, typography.globals.ts, main.globals.ts) ---- */
+:root,
+[data-zoom] {
+  --ha-border-width-sm: calc(1px * var(--deck-zoom));
+  --ha-border-width-md: calc(2px * var(--deck-zoom));
+  --ha-border-width-lg: calc(3px * var(--deck-zoom));
+
+  --ha-border-radius-sm: calc(4px * var(--deck-zoom));
+  --ha-border-radius-md: calc(8px * var(--deck-zoom));
+  --ha-border-radius-lg: calc(12px * var(--deck-zoom));
+  --ha-border-radius-xl: calc(16px * var(--deck-zoom));
+  --ha-border-radius-2xl: calc(20px * var(--deck-zoom));
+  --ha-border-radius-3xl: calc(24px * var(--deck-zoom));
+  --ha-border-radius-4xl: calc(28px * var(--deck-zoom));
+  --ha-border-radius-pill: 9999px;
+  --ha-border-radius-circle: 50%;
+
+  --ha-space-1: calc(4px * var(--deck-zoom));
+  --ha-space-2: calc(8px * var(--deck-zoom));
+  --ha-space-3: calc(12px * var(--deck-zoom));
+  --ha-space-4: calc(16px * var(--deck-zoom));
+  --ha-space-5: calc(20px * var(--deck-zoom));
+  --ha-space-6: calc(24px * var(--deck-zoom));
+  --ha-space-7: calc(28px * var(--deck-zoom));
+  --ha-space-8: calc(32px * var(--deck-zoom));
+  --ha-space-9: calc(36px * var(--deck-zoom));
+  --ha-space-10: calc(40px * var(--deck-zoom));
+  --ha-space-12: calc(48px * var(--deck-zoom));
+  --ha-space-14: calc(56px * var(--deck-zoom));
+  --ha-space-16: calc(64px * var(--deck-zoom));
+  --ha-space-20: calc(80px * var(--deck-zoom));
+
+  --ha-font-size-xs: calc(10px * var(--deck-zoom));
+  --ha-font-size-s: calc(12px * var(--deck-zoom));
+  --ha-font-size-m: calc(14px * var(--deck-zoom));
+  --ha-font-size-l: calc(16px * var(--deck-zoom));
+  --ha-font-size-xl: calc(20px * var(--deck-zoom));
+  --ha-font-size-2xl: calc(24px * var(--deck-zoom));
+  --ha-font-size-3xl: calc(28px * var(--deck-zoom));
+  --ha-font-size-4xl: calc(32px * var(--deck-zoom));
+  --ha-font-size-5xl: calc(40px * var(--deck-zoom));
+
+  --header-height: calc(56px * var(--deck-zoom));
+  --mdc-icon-size: calc(24px * var(--deck-zoom));
+
+  /* deck-only sizes, also in HA px times the zoom */
+  --deck-px: calc(1px * var(--deck-zoom));
+  --deck-sidebar-width: calc(56px * var(--deck-zoom));
+  --deck-headline-size: calc(28px * var(--deck-zoom)); /* = --ha-font-size-3xl */
+  --deck-hero-size: calc(56px * var(--deck-zoom));
+}
+
+/* ---- non-size tokens ---- */
+:root {
+  --ha-font-family-body: Roboto, Noto, sans-serif;
+  --ha-font-weight-light: 300;
+  --ha-font-weight-normal: 400;
+  --ha-font-weight-medium: 500;
+  --ha-font-weight-bold: 700;
+  --ha-font-weight-heading: var(--ha-font-weight-bold);
+  --ha-line-height-condensed: 1.2;
+  --ha-line-height-normal: 1.6;
+  --ha-line-height-expanded: 2;
+
+  --ha-animation-duration-instant: 75ms;
+  --ha-animation-duration-fast: 150ms;
+  --ha-animation-duration-normal: 250ms;
+  --ha-animation-duration-slow: 350ms;
+
+  /* core colours (color/core.globals.ts) */
+  --ha-color-black: #000000;
+  --ha-color-white: #ffffff;
+  --ha-color-primary-05: #001721;
+  --ha-color-primary-10: #002e3e;
+  --ha-color-primary-20: #004156;
+  --ha-color-primary-30: #006787;
+  --ha-color-primary-40: #009ac7;
+  --ha-color-primary-50: #18bcf2;
+  --ha-color-primary-60: #37c8fd;
+  --ha-color-primary-70: #7bd4fb;
+  --ha-color-primary-80: #b9e6fc;
+  --ha-color-neutral-05: #141414;
+  --ha-color-neutral-10: #202020;
+  --ha-color-neutral-20: #363636;
+  --ha-color-neutral-30: #4a4a4a;
+  --ha-color-neutral-40: #5e5e5e;
+  --ha-color-neutral-50: #7a7a7a;
+  --ha-color-neutral-60: #989898;
+  --ha-color-neutral-70: #b1b1b1;
+  --ha-color-neutral-80: #cccccc;
+  --ha-color-neutral-90: #e6e6e6;
+  --ha-color-orange-50: #c94e00;
+  --ha-color-orange-60: #f36d00;
+  --ha-color-orange-70: #ff9342;
+  --ha-color-red-50: #dc3146;
+  --ha-color-green-60: #00ac49;
+
+  /* main interface colours (color/color.globals.ts, darkColorStyles) */
+  --primary-color: var(--ha-color-primary-40);
+  --rgb-primary-color: 0, 154, 199;
+  --light-primary-color: #b3e5fc;
+  --accent-color: #ff9800;
+  --rgb-accent-color: 255, 152, 0;
+  --text-primary-color: #ffffff;
+  --text-light-primary-color: #212121;
+
+  --primary-background-color: #111111;
+  --secondary-background-color: #282828;
+  /* DEVIATION: HA dark uses #1c1c1c. Lifted to HA's own neutral-10 (#202020) so cards
+     still separate from the #111 page on a washed-out projector. */
+  --card-background-color: #202020;
+  --primary-text-color: #e1e1e1;
+  --rgb-primary-text-color: 225, 225, 225;
+  --secondary-text-color: #9b9b9b;
+  --disabled-text-color: #6f6f6f;
+  /* DEVIATION: HA dark uses alpha 0.12 for dividers and card borders; 0.16 here. */
+  --divider-color: rgba(225, 225, 225, 0.16);
+  --outline-color: rgba(225, 225, 225, 0.16);
+  --shadow-color: rgba(0, 0, 0, 0.48);
+
+  --error-color: #db4437;
+  --warning-color: #ffa600;
+  --success-color: #43a047;
+  --info-color: #039be5;
+
+  --state-icon-color: #44739e;
+  --state-active-color: var(--amber-color);
+  --state-inactive-color: var(--grey-color);
+
+  --red-color: #f44336;
+  --pink-color: #e91e63;
+  --purple-color: #926bc7;
+  --indigo-color: #3f51b5;
+  --blue-color: #2196f3;
+  --light-blue-color: #03a9f4;
+  --cyan-color: #00bcd4;
+  --teal-color: #009688;
+  --green-color: #4caf50;
+  --amber-color: #ffc107;
+  --orange-color: #ff9800;
+  --deep-orange-color: #ff6f22;
+  --grey-color: #9e9e9e;
+  --dark-grey-color: #606060;
+  --disabled-color: #464646;
+
+  --state-person-home-color: var(--green-color);
+  --state-person-active-color: var(--blue-color);
+  --state-switch-active-color: var(--amber-color);
+  --state-update-active-color: var(--orange-color);
+  --state-automation-active-color: var(--amber-color);
+
+  /* semantic colours, dark (color/semantic.globals.ts) */
+  --ha-color-text-secondary: var(--ha-color-neutral-80);
+  --ha-color-text-link: var(--ha-color-primary-60);
+  --ha-color-border-neutral-quiet: var(--ha-color-neutral-40);
+  --ha-color-border-neutral-normal: var(--ha-color-neutral-50);
+  --ha-color-border-primary-loud: var(--ha-color-primary-40);
+  --ha-color-fill-primary-normal-resting: var(--ha-color-primary-10);
+  --ha-color-fill-primary-loud-resting: var(--ha-color-primary-40);
+  --ha-color-fill-disabled-quiet-resting: var(--ha-color-neutral-10);
+  --ha-color-fill-neutral-normal-resting: var(--ha-color-neutral-10);
+  --ha-color-on-primary-normal: var(--ha-color-primary-60);
+  --ha-color-on-neutral-normal: var(--ha-color-neutral-60);
+  --ha-color-surface-default: var(--ha-color-neutral-10);
+  --ha-color-form-background: var(--ha-color-neutral-20);
+
+  /* app chrome */
+  --sidebar-background-color: var(--card-background-color);
+  --sidebar-text-color: var(--primary-text-color);
+  --sidebar-icon-color: rgba(var(--rgb-primary-text-color), 0.6);
+  --sidebar-selected-icon-color: var(--primary-color);
+  --app-header-background-color: var(--sidebar-background-color);
+  --app-header-text-color: var(--sidebar-text-color);
+  --app-header-border-bottom: var(--deck-px) solid var(--divider-color);
+  --dark-divider-opacity: 0.12;
+
+  /* semantic.globals.ts, darkSemanticStyles */
+  --ha-box-shadow-s: 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+  --ha-dialog-scrim-backdrop-filter: brightness(68%);
+
+  /* ---- the three meaning colours of the deck (CONTRACT.md) ---- */
+  --deck-room: var(--primary-color);       /* creator in the room */
+  --deck-point: var(--accent-color);       /* the one record or answer */
+  --deck-rest: var(--ha-color-neutral-50); /* everything else */
+
+  color-scheme: dark;
+}
