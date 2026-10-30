@@ -18,6 +18,7 @@ import {
   type DisplayPref,
   type DisplayPrefs,
 } from "./kioskDisplay";
+import { useQuizTimer } from "./quizTimer";
 
 // ---------------------------------------------------------------------------
 // Full Home-Assistant settings sub-pages. Each nav row on the settings screen
@@ -531,6 +532,7 @@ function PinPad({ onUnlock }: { onUnlock: () => void }) {
 function DisplaySettings({ onLock }: { onLock: () => void }) {
   const scale = useKioskScale();
   const prefs = useDisplayPrefs();
+  const quizTimer = useQuizTimer();
   const smaller = [...SCALE_STEPS].reverse().find((s) => s < scale);
   const larger = SCALE_STEPS.find((s) => s > scale);
   return (
@@ -600,6 +602,17 @@ function DisplaySettings({ onLock }: { onLock: () => void }) {
           </section>
         </div>
       ))}
+      <div className="k-set-group">
+        <CardTitle>Quiz</CardTitle>
+        <section className="k-set-card">
+          <ToggleRow
+            title="Rundenzeit"
+            sub="Jede Quizrunde läuft gegen die Uhr"
+            on={quizTimer.enabled}
+            onChange={quizTimer.setEnabled}
+          />
+        </section>
+      </div>
       <section className="k-set-card k-sys-restart k-display-actions">
         <button type="button" className="k-ha-btn plain" onClick={resetDisplay}>
           Alle Anzeige-Einstellungen zurücksetzen

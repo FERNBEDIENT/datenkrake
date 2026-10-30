@@ -96,7 +96,7 @@
      to show for it. Same answer as the quiz bar (ktoolbar): measure the bar and
      give up the date first, then spacing, then the labels of the inactive
      tabs. The quiz bar keeps its own rules. */
-  .k-toolbar:has(> .k-tabs):not(:has(> .k-tswitch)) { container: kbar / inline-size; }
+  .k-toolbar:has(> .k-tabs):not(.k-toolbar-quiz) { container: kbar / inline-size; }
 
   /* ---- notification drawer ---- */
   .k-drawer { width: 520px; }

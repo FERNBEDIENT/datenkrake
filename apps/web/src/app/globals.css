@@ -4118,11 +4118,11 @@ button.k-foot-item {
 /* Game tiles under the lock/result screen (GameGate.tsx). Portrait stage only. */
 .k-game-picker { display: none; }
 
-/* The quiz app bar holds six tabs, the timer switch and the clock. When that
-   does not fit, the tab row scrolls with nothing to show for it: on the portrait
-   screen "Mehr Spiele" and the four games behind it were simply cut off. Give up
-   the date first, then the labels of the inactive tabs. */
-.k-toolbar:has(> .k-tswitch) { container: ktoolbar / inline-size; }
+/* The quiz app bar holds six tabs and the clock. When that does not fit, the tab
+   row scrolls with nothing to show for it: on the portrait screen "Mehr Spiele"
+   and the four games behind it were simply cut off. Give up the date first, then
+   the labels of the inactive tabs. */
+.k-toolbar-quiz { container: ktoolbar / inline-size; }
 @container ktoolbar (max-width: 1359px) {
   .k-clock-date, .k-clock-sep { display: none; }
   .k-tab { padding: 0 12px; }

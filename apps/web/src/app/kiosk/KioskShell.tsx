@@ -11,7 +11,7 @@ import { OverviewTabBar } from "./OverviewTabBar";
 import { ChannelTabBar } from "./ChannelTabBar";
 import { VideoTabBar } from "./VideoTabBar";
 import { QuizTabBar } from "./QuizTabBar";
-import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
+import { QuizTimerProvider } from "./quizTimer";
 import { PlayGateProvider } from "./playGate";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
 import { SettingsToolbar, sectionDefaultTab, sectionTabs, sectionTitle } from "./KioskSettingsSections";
@@ -404,7 +404,7 @@ export function KioskShell({
       </aside>
 
       <div className="k-main">
-        <header className="k-toolbar">
+        <header className={`k-toolbar ${isQuiz ? "k-toolbar-quiz" : ""}`}>
           <button
             type="button"
             className="k-toolbar-menu"
@@ -448,7 +448,6 @@ export function KioskShell({
           ) : (
             <span className="k-toolbar-title">{title}</span>
           )}
-          {isQuiz && <QuizTimerSwitch />}
           {/* HA's subpage app bar has no clock — hide it inside settings sub-pages */}
           {!settingsSection && <Clock />}
         </header>
