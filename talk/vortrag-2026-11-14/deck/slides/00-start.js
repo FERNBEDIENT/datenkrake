@@ -188,14 +188,14 @@
     ["kiosk_app_104", "television", "Kiosk-App 1.0.4", "kommt {minutes_kiosk} nach der ersten Version"],
     ["grafana", "chart-line", "Grafana", "merkt, wenn YouTube anders zählt"],
     ["audit", "magnify", "Datenbank", "wird einmal komplett geprüft"],
-    ["woerter", "map-outline", "Wörter-Karte", "kommt dazu, zum Reinzoomen"],
+    ["woerter", "map-outline", "Wörter-Karte", "kommt dazu"],
     ["prometheus", "archive-outline", "Prometheus", "hebt die Messwerte jetzt zehn Jahre auf"],
     ["slides", "presentation", "Folien-Plugin", "holt Diagramme direkt aus der Datenkrake"],
     ["jan", "source-commit", "Jan", "macht seinen ersten Commit{jan_rest}"],
     ["kiosk_pin", "lock-outline", "Kiosk", "bekommt PIN-Sperre und Bildschirmtastatur"],
     ["nako", "numeric", "Zahlen-Konvention", "regelt jedes Komma im Kiosk"],
-    ["funfacts", "lightbulb-on-outline", "Fun Facts", "laufen im Kiosk, alle nachgeprüft"],
-    ["open_data", "earth", "Offene Daten", "für alle, die selbst nachrechnen wollen"],
+    ["funfacts", "lightbulb-on-outline", "Fun Facts", "laufen im Kiosk"],
+    ["open_data", "earth", "Offene Daten", "sind für alle abrufbar"],
     ["vortrag", "presentation-play", "Dieser Vortrag", "bekommt eine erste Gliederung"],
   ];
 
