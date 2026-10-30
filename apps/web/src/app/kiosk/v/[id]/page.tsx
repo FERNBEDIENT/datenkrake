@@ -10,6 +10,7 @@ import { Music } from "@/components/Music";
 import type { CtaStats, PronounStats } from "@/lib/api";
 import { resolveVideoTab } from "../../videoTabs";
 import { isChannelHidden } from "@/lib/kioskChannels";
+import { categoryDe } from "@/lib/kioskCategories";
 
 export const dynamic = "force-dynamic";
 
@@ -605,7 +606,7 @@ export default async function KioskVideoPage({
                 <div className="k-prod-name">{p.name}</div>
                 <div className="k-prod-tags">
                   {p.brand && <span className="k-prod-tag">{p.brand}</span>}
-                  {p.category && <span className="k-prod-tag">{p.category}</span>}
+                  {categoryDe(p.category) && <span className="k-prod-tag">{categoryDe(p.category)}</span>}
                   {p.source === "comments" && <span className="k-prod-tag src">aus Kommentaren</span>}
                   {p.source === "both" && <span className="k-prod-tag src">Video + Kommentare</span>}
                 </div>

@@ -5,6 +5,7 @@ import { BigStat, StatGrid, CorrelationBars, ActivityGrid } from "@/components/K
 import { RecipeStep, RecipeCheck } from "../RecipeStep";
 import { hiddenChannelIds } from "@/lib/kioskChannels";
 import { filterGrowth } from "@/lib/kioskFilters";
+import { categoryDe } from "@/lib/kioskCategories";
 
 export const dynamic = "force-dynamic";
 
@@ -691,11 +692,15 @@ export default async function KioskRezeptPage() {
           <div className="k-recipe">
             <RecipeStep
               n={llm.analyzedVideos}
-              instruction={`Bleib im Kern der Szene: ${llm.categories.slice(0, 3).map((c) => c.category).join(", ")}.`}
+              instruction={`Bleib im Kern der Szene: ${llm.categories.map((c) => categoryDe(c.category)).filter(Boolean).slice(0, 3).join(", ")}.`}
               evidence={
                 <>
                   Meistbehandelte Kategorien über alle KI-ausgewerteten Videos:{" "}
-                  {llm.categories.slice(0, 5).map((c) => `${c.category} (${fmtNum(c.mentions)}×)`).join(" · ")}.
+                  {llm.categories
+                    .filter((c) => categoryDe(c.category))
+                    .slice(0, 5)
+                    .map((c) => `${categoryDe(c.category)} (${fmtNum(c.mentions)}-mal)`)
+                    .join(" · ")}.
                   Das misst Abdeckung, nicht garantierte Reichweite.
                 </>
               }
