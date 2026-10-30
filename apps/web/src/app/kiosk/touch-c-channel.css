@@ -95,6 +95,13 @@
     justify-content: flex-start;
     padding-top: calc(27vh / var(--kiosk-scale, 1));
   }
+  /* Video pages: title, picture and figures stay in one place from tab to tab.
+     Centred, a short tab and a long one put them 300 to 700 px apart, so every
+     tab tap moved the head away from where the eyes were. */
+  .k-page[data-kpage="video"] {
+    justify-content: flex-start;
+    padding-top: calc(8vh / var(--kiosk-scale, 1));
+  }
 
   /* ---- page head ---- */
   /* back link: a button, not a line of text stretched across the page */
