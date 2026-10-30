@@ -335,6 +335,10 @@ export function KioskShell({
             <span className="k-ico"><Icon name="accountSearch" /></span>
             <span className="k-item-text">Finde dich selbst</span>
           </Link>
+          <Link href="/kiosk/woerter" className={`k-nav-item ${isWords ? "active" : ""}`} onClick={closePanel}>
+            <span className="k-ico"><Icon name="magnify" /></span>
+            <span className="k-item-text">Finde ein Wort</span>
+          </Link>
           <Link href="/kiosk/funfacts" className={`k-nav-item ${isFunfacts ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="lightbulb" /></span>
             <span className="k-item-text">Fun Facts</span>

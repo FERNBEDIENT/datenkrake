@@ -124,7 +124,6 @@ function parentOf(url: string): string | null {
     const ch = document.querySelector<HTMLElement>(".k-page[data-channel]")?.dataset.channel;
     return ch ? `/kiosk/c/${ch}` : "/kiosk";
   }
-  if (p === "/kiosk/woerter") return "/kiosk?tab=woerter";
   return null;
 }
 
