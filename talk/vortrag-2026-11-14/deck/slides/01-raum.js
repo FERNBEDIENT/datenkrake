@@ -300,7 +300,7 @@
       pair = pair || byJ[0];
 
       var v = K.view(el, {
-        headline: F.num(val.pairs_connected) + " von " + F.num(val.pairs_total) + " Kanalpaaren teilen sich Kommentierende: kein Archipel, sondern ein Festland",
+        headline: F.num(val.pairs_connected) + " von " + F.num(val.pairs_total) + " Kanalpaaren teilen sich Kommentierende, die Szene hängt also fast komplett zusammen",
         fill: true,
         layout: "8+4",
       });

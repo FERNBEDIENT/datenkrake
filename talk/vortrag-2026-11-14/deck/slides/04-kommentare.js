@@ -427,7 +427,7 @@
       if (model.quiet) {
         var q = model.quiet;
         v.add(K.sensorCard({ name: "Stille Verehrung", icon: "heart-outline", value: F.num(q.comments) + " : " + F.num(q.back), size: "xl",
-          secondary: ctx.title(q.from) + " hat " + F.num(q.comments) + "-mal bei " + ctx.title(q.to) + " kommentiert. Zurück kam bisher nichts." }));
+          secondary: ctx.title(q.from) + " hat " + F.num(q.comments) + "-mal bei " + ctx.title(q.to) + " kommentiert, zurück kam bisher nichts." }));
       }
       // whole people only: ticks in steps of 1, 2, 5, 10 …
       var step = [1, 2, 5, 10, 20, 50].find(function (x) { return x >= model.others / 5; }) || 100;

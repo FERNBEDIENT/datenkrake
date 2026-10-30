@@ -1,4 +1,4 @@
-# YouTube Mining – der Vortrag beim Gastspiel am 14.11.2026
+# YouTube Mining: der Vortrag beim Gastspiel am 14.11.2026
 
 Das Deck ist eine Webseite im Look von Home Assistant (dunkles Theme). Es läuft offline im
 Browser, nur die Live-Folien fragen die offene API ab und fallen ohne Netz auf den Snapshot

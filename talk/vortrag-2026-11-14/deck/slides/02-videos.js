@@ -629,7 +629,7 @@
       var reached = ser.filter(function (d) { return d.day >= val.published && d.subs >= val.subs_last; })[0];
       var daysToGain = reached ? daysBetween(val.published, reached.day) : null;
       var headline = name + " gewann von " + F.MONTHS_LONG[ymd(val.first_day).m - 1] + " bis " + F.MONTHS_LONG[ymd(dayBefore).m - 1] + " " +
-        F.plural(val.gain_before, "Abo", "Abos") + " – dann kam der Serverschrank";
+        F.plural(val.gain_before, "Abo", "Abos") + ", dann kam der Serverschrank";
       // the video in the view's badge row, as HA shows entity states above the cards
       var views = fact.views || [];
       var lastViews = views.length ? views[views.length - 1] : null;

@@ -210,7 +210,7 @@
         icon: "alert-circle-outline",
         color: "var(--warning-color)",
         name: "Datenkrake: Ältere Videos werden seit Juni nicht mehr abgefragt",
-        secondary: "Bekannt. Steht auf der Liste. Die Liste ist lang.",
+        secondary: "Ist bekannt und steht auf der Liste, aber die Liste ist lang.",
       }),
     });
     dom.app.root.appendChild(dom.repairs);

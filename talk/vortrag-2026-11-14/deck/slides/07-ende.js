@@ -173,7 +173,7 @@
       if (uRank > 0) badges.push(K.badge({ icon: "calendar-week", size: "l", label: "Uploads pro Woche laut Kiosk-Rangliste",
         content: F.rate(upw[uRank - 1].uploads_per_week) + " · Platz " + F.num(uRank) }));
 
-      var v = K.view(el, { headline: "Wir sind der Wachstums-Champion der Szene.", badges: badges, fill: true, layout: "8+4" });
+      var v = K.view(el, { headline: "Wir sind der Wachstums-Champion der Szene", badges: badges, fill: true, layout: "8+4" });
 
       // History graph: one value per day, gaps stay gaps (no measurement), upload days as points.
       var byDay = {};
@@ -238,7 +238,7 @@
     },
     step: function (el, ctx, n) {
       var p = el._parts;
-      p.headline.textContent = n >= 1 ? "Wir sind der Wachstums-Champion der Szene. Relativ." : "Wir sind der Wachstums-Champion der Szene.";
+      p.headline.textContent = n >= 1 ? "Wir sind der Wachstums-Champion der Szene, relativ" : "Wir sind der Wachstums-Champion der Szene";
       ctx.kit.reveal(p.cmp, n >= 1);
     },
     enter: function (el, ctx) {
@@ -536,7 +536,7 @@
         secondary: F.num(thanks) + "-mal, eure eigenen Antworten eingerechnet",
       }));
       v.add(K.markdownCard({ text: [
-        "Von uns kommt jetzt eins dazu – an alle, die erklären, antworten, herzen und hochladen.",
+        "Von uns kommt jetzt eins dazu, und zwar an alle, die erklären, antworten, herzen und hochladen.",
         "Und ganz besonders an Andreas fürs Gastgeben.",
       ] }));
 

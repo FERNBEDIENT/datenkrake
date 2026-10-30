@@ -129,7 +129,7 @@ variables of the file.
   `view({ layout: "8+4" })` and `v.add(card)` without `span` takes the next width
   (`"6+6"` and `"4+4+4"` exist for tiles and badge rows). A second message goes into the
   notes, not into a side card.
-- At most three cards on a slide, usually one or two. Lots of dark space. Left-aligned.
+- At most three cards on a slide, usually one or two, left-aligned, with plenty of dark space.
 - Chapter slides: no card. Use the view header itself:
   `K.view(el, { headline: "Videos & Shorts", subtitle: "…", badges: [ …number badges…, K.personBadge({ name: "Linus", stateText: "spricht" }) ] })`.
 - Readable from the back row: anything the audience must read is at least 28 px on stage
@@ -337,7 +337,7 @@ disposed when the slide leaves.
 `ctx.live` polls the public PostgREST API only while the slide is visible and never more
 than one request every 2 s for the whole deck; default interval 45 s. In preview and print
 mode it makes no requests. On any failure it keeps showing the last known value with
-"Stand: …", starting with your `fallback` from deck-data.json. Never an error or spinner.
+"Stand: …", starting with your `fallback` from deck-data.json. It never shows an error or a spinner.
 
 ```js
 const card = ctx.live.sensorCard({

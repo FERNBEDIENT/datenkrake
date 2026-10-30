@@ -431,7 +431,7 @@
       var f = ctx.fact();
       var x = f.values || {};
       var duels = x.question_duels != null ? x.question_duels : x.question_won + x.no_question_won;
-      var headline = "Fragezeichen im Titel? Dem Publikum egal: " + F.num(x.question_won) + " zu " + F.num(x.no_question_won);
+      var headline = "Dem Publikum ist ein Fragezeichen im Titel egal: " + F.num(x.question_won) + " zu " + F.num(x.no_question_won);
       var v = K.view(el, { headline: headline, layout: "12", fill: true });
       var a = windowStart(f.window), b = windowEnd(f.window);
       var since = ctx.value("titel.values.start_date", null);
