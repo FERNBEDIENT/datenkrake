@@ -237,8 +237,9 @@ export function KioskShell({
   const isWords = path === "/kiosk/woerter";
   const isRezept = path === "/kiosk/rezept";
   const isQuiz = path === "/kiosk/quiz";
+  // the id segment only, so the fans pages below a channel keep it highlighted
   const activeChannel = path.startsWith("/kiosk/c/")
-    ? decodeURIComponent(path.slice("/kiosk/c/".length))
+    ? decodeURIComponent(path.split("/")[3] ?? "")
     : null;
   const isVideo = path.startsWith("/kiosk/v/");
 

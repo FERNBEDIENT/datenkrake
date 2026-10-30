@@ -6,10 +6,13 @@ import { CHANNEL_TABS, resolveChannelTab, channelTabHref } from "./channelTabs";
 
 // Home-Assistant-style view tabs for a single channel, rendered in the top app bar.
 // The channel id comes from the path; the active tab from the URL (?tab=) so the
-// server page can render the matching panel.
+// server page can render the matching panel. Below the channel page (the fans
+// roster and a fan's page) the tabs lead back to the channel and none is active.
 export function ChannelTabBar() {
-  const id = decodeURIComponent(usePathname().slice("/kiosk/c/".length));
-  const active = resolveChannelTab(useSearchParams().get("tab"));
+  const parts = usePathname().split("/");
+  const id = decodeURIComponent(parts[3] ?? "");
+  const tab = resolveChannelTab(useSearchParams().get("tab"));
+  const active = parts.length === 4 ? tab : null;
   return (
     <nav className="k-tabs" aria-label="Kanal-Ansichten">
       {CHANNEL_TABS.map((t) => (
