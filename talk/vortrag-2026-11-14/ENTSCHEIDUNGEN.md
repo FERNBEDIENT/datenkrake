@@ -34,3 +34,29 @@ Was ohne Rückfrage entschieden wurde, eine Zeile je Entscheidung.
 - Kanal-Schlüssel im Stil von Home-Assistant-Objekt-IDs (`spiel_und_zeug`, `jan_poertner`), festgelegt in `deck/CONTRACT.md`.
 - Farbbedeutung auf jeder Folie gleich: Raumfarbe = HA-Primärblau, eine Akzentfarbe für den Rekord oder die Antwort, alles andere HA-Grau.
 - Playwright läuft über `NODE_PATH` auf die node_modules eines anderen Checkouts (nur lesend), weil es in diesem Repo nicht installiert ist.
+
+## Design (aus der Kit- und Engine-Arbeit)
+
+- Design-Tokens aus home-assistant/frontend 20260930.5 (HA 2026.10.4, aktuelles Stable), Vorlage demo.home-assistant.io im dunklen Theme; Quellen und Abweichungen in `design/HA_TOKENS.md`.
+- Auf dem Beamer wird HA mit Zoom 2 gezeichnet (Fließtext 28 px, Überschrift 56 px, nichts unter 20 px); Referentenansicht und Personen-Seite in Zoom 1.
+- Kartenhintergrund `#202020` statt `#1c1c1c` und Trennlinien mit Alpha 0,16 statt 0,12, damit Karten auf einem blassen Beamer sichtbar bleiben.
+- Bedeutungsfarben: Raum `#009ac7` (HA-Primärfarbe), Rekord/Antwort `#ff9800` (HA-Akzent), Rest `#7a7a7a` (HA neutral-50).
+- Die Folienüberschrift sitzt dort, wo HA in der Sections-Ansicht den Kopf hat; ein 12-Spalten-Raster, höchstens drei Karten.
+- Die eingeklappte HA-Seitenleiste bleibt auf jeder Folie sichtbar; die Kapitel sind die Ansicht-Tabs oben.
+- Balken voll mit abgerundetem Ende (wie HAs Energie-Ansicht), Linien 2 px, Diagramme als SVG, damit sie in jeder Größe scharf bleiben.
+- Folienwechsel als 250-ms-Überblendung, nichts fliegt über die Bühne.
+- `serve.py` (Port 8714) statt `python -m http.server`, weil der einfache Server bei drei gleichzeitigen Seiten (Referentenansicht) Verbindungen abwies.
+- Die Uhr startet beim ersten Weiterschalten, misst je Teil und Folie, `t` setzt zurück; gedruckte Notizen zeigen bei „nur wenn da“ beide Varianten.
+- Druck- und Vorschaumodus fragen nichts live ab und setzen „jetzt“ auf den Snapshot.
+
+## Daten (aus der Pipeline)
+
+- Aufrufe je Kanal sind die Summe der höchsten Messung je Video; `channel_stats.total_views` ist im offenen Schema leer.
+- „Kommentare“ ist `analysis_comments_channel.totalComments` wie im Kiosk und bei Jan.
+- Premieren bleiben überall drin; nur Livestreams ab 60 Minuten fallen bei Länge, Abschied und Heatmap heraus.
+- Tempo und „einfach“ nach der Kiosk-Formel nachgebaut; „einfach“ direkt aus den Transkripten gezählt gibt dieselben 77,1 %.
+- Rot = Farbton 330° bis 30° bei mindestens 25 % Sättigung; reproduziert Jans 27 %.
+- Gemeinsamer Starttag für Abo-Vergleiche: 20.06.2026, Tagesmaxima.
+- „Zur vollen Stunde“ = Minute 0 (nicht Sekunde 0), sonst fallen fast alle geplanten Uploads heraus.
+- „Krieg und Frieden“ mit 587.287 Wörtern der englischen Übersetzung, weil für die deutsche keine geprüfte Zahl zu finden war.
+- Die Traktor-Treffer sind von Hand eingeordnet (`hof.sql`); neue Treffer am 12.11. erscheinen als `traktor_unlabelled`.
