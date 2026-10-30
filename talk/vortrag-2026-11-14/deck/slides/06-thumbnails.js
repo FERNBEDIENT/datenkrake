@@ -31,15 +31,15 @@
     return ma + " bis " + mb;
   }
 
-  // Thresholds the pipeline states in its method sentence ("Kanäle ab 30 Thumbnails"), so the
-  // context line names them without typing a number into the slide.
+  // Thresholds the pipeline puts into the fact's values, so the context line names them
+  // without typing a number into the slide.
   function minThumbs(fact) {
-    var m = /ab (\d+) Thumbnails/.exec((fact && fact.method) || "");
-    return m ? Number(m[1]) : null;
+    var v = fact && fact.values;
+    return v && v.min_thumbnails != null ? v.min_thumbnails : null;
   }
   function warmHue(fact) {
-    var m = /Warm[^=]*=\s*Farbton (\d+)° bis (\d+)°/.exec((fact && fact.method) || "");
-    return m ? [Number(m[1]), Number(m[2])] : null;
+    var v = fact && fact.values;
+    return v && v.warm_hue_from != null && v.warm_hue_to != null ? [v.warm_hue_from, v.warm_hue_to] : null;
   }
   function channelsFrom(F, fact) {
     var t = minThumbs(fact);
@@ -179,7 +179,8 @@
       var n = f.n != null ? f.n : pts.length;
       var hue = warmHue(f);
       var ctxGuess = "Ein Punkt je Thumbnail, n = " + F.num(n) + ". Ähnliche Bilder liegen beieinander, helle rechts. " + stand(ctx) + ".";
-      var ctxAnswer = "Farbig: warme Töne" + (hue ? " (Farbton " + F.num(hue[0]) + "° bis " + F.num(hue[1]) + "°)" : "") +
+      var ctxAnswer = "Farbig: warme Töne" + (hue ? " (Farbton " + F.num(hue[0]) + "° bis " + F.num(hue[1]) + "°" +
+        (vals.warm_min_saturation != null ? ", Sättigung ab " + F.share(vals.warm_min_saturation) : "") + ")" : "") +
         ", n = " + F.num(n) + ". Häufigste Farbe nur für " + channelsFrom(F, f) +
         (vals.channels_min30 != null ? " (" + F.num(vals.channels_min30) + " von " + F.num(ctx.value("meta.channels_visible", null)) + ")" : "") +
         ", Gleichstände zählen nicht. " + stand(ctx) + ".";
@@ -249,7 +250,9 @@
         var ringWidth = Math.max(1, zoom * 0.5);
         drawMap(layers[0], pts, box, function () { return restC; }, { k: k, r: r, alpha: 0.55 });
         drawMap(layers[1], pts, box, function (p) { return palette[p[2]] || restC; }, { k: k, r: r, ring: ring, ringWidth: ringWidth });
-        drawMap(layers[2], pts, box, function (p) { return bucket[p[2]] === "rot" ? palette[p[2]] : null; },
+        // warm flag from the real colour (points[i][4]); drawn in the rounded map colour
+        var isWarm = function (p) { return p.length > 4 ? p[4] === 1 : bucket[p[2]] === "rot"; };
+        drawMap(layers[2], pts, box, function (p) { return isWarm(p) ? palette[p[2]] || restC : null; },
           { k: k, r: r, ring: ring, ringWidth: ringWidth });
       }
       el._parts = { v: v, g: g, layers: layers, answer: answer, rowColour: rowColour, rowWarm: rowWarm,
