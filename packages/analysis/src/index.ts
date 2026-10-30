@@ -12,3 +12,5 @@ export * from "./keywords.js";
 export * from "./llm.js";
 export * from "./llm-sponsor.js";
 export * from "./ideas.js";
+export * from "./comment-labels.js";
+export * from "./comment-signals.js";

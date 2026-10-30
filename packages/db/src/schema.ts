@@ -4,6 +4,7 @@ import {
   timestamp,
   bigint,
   integer,
+  smallint,
   boolean,
   bigserial,
   jsonb,
@@ -366,6 +367,48 @@ export const analysisCommentsChannel = pgTable("analysis_comments_channel", {
   channelId: text("channel_id")
     .primaryKey()
     .references(() => channels.id, { onDelete: "cascade" }),
+  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  data: jsonb("data").notNull(),
+});
+
+// LLM label per viewer comment (backfill-comment-labels.ts): kinds, tone, whether a
+// question got answered, and the brands, products and video timestamps it names.
+// Creator comments are not labelled. Private like the comments themselves.
+export const commentLabels = pgTable(
+  "comment_labels",
+  {
+    commentId: text("comment_id")
+      .primaryKey()
+      .references(() => comments.id, { onDelete: "cascade" }),
+    videoId: text("video_id")
+      .notNull()
+      .references(() => videos.id, { onDelete: "cascade" }),
+    model: text("model").notNull(),
+    kinds: text("kinds").array().notNull().default(sql`'{}'::text[]`),
+    sentiment: smallint("sentiment").notNull(),
+    // 0 normal, 1 rude, 2 hate
+    toxicity: smallint("toxicity").notNull(),
+    // questions only: open | creator | community
+    answered: text("answered"),
+    target: text("target"),
+    aboutAd: boolean("about_ad").notNull().default(false),
+    brands: text("brands").array().notNull().default(sql`'{}'::text[]`),
+    products: text("products").array().notNull().default(sql`'{}'::text[]`),
+    // video timestamps in seconds the comment refers to
+    times: integer("times").array().notNull().default(sql`'{}'::integer[]`),
+    labelledAt: timestamp("labelled_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    byVideo: index("comment_labels_video_idx").on(t.videoId),
+  }),
+);
+
+// Per-video counts over comment_labels plus the badges shown on kiosk thumbnails
+// (recompute-comment-signals.ts).
+export const analysisCommentSignals = pgTable("analysis_comment_signals", {
+  videoId: text("video_id")
+    .primaryKey()
+    .references(() => videos.id, { onDelete: "cascade" }),
   generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
   data: jsonb("data").notNull(),
 });

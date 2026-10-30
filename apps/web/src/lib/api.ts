@@ -57,7 +57,42 @@ export type VideoRow = {
   has_ai: boolean;
   is_sponsored: boolean;
   sponsor_name: string | null;
+  comment_badges: CommentBadgeItem[] | null;
 };
+
+/** A thumbnail badge from the comment signals; level 2 = top 5 % of all videos. */
+export type CommentBadgeItem = { key: string; level: number };
+
+export type CommentSignalExample = { id: string; author: string | null; text: string; likes: number; isReply: boolean };
+
+export type CommentSignalsResp =
+  | { status: "not_ready" }
+  | {
+      status: "ok";
+      generatedAt: string;
+      data: {
+        labelled: number;
+        creatorComments: number;
+        kinds: Record<string, number>;
+        questions: number;
+        openQuestions: number;
+        answeredByCreator: number;
+        answeredByCommunity: number;
+        positive: number;
+        negative: number;
+        sentimentMean: number;
+        rude: number;
+        hate: number;
+        adComments: number;
+        adSentiment: number | null;
+        brands: Array<{ name: string; n: number }>;
+        products: Array<{ name: string; n: number }>;
+        moments: Array<{ t: number; n: number }>;
+        scores: Record<string, { value: number; rank: number }>;
+        badges: Array<CommentBadgeItem & { value: number; rank: number }>;
+      };
+      examples: Record<string, CommentSignalExample[]>;
+    };
 
 export type Channel = {
   id: string;
@@ -1453,6 +1488,7 @@ export const api = {
   transcript: (id: string) => get<TranscriptResp>(`/videos/${id}/transcript`),
   videoComments: (id: string) => get<CommentsResp>(`/videos/${id}/comments`),
   videoCommentsAnalysis: (id: string) => get<VideoCommentsAnalysisResp>(`/videos/${id}/comments-analysis`),
+  videoCommentSignals: (id: string) => get<CommentSignalsResp>(`/videos/${id}/comment-signals`),
   channelCommentsAnalysis: (id: string) => get<ChannelCommentsAnalysisResp>(`/channels/${id}/comments-analysis`),
   channelSuperfans: (id: string) => get<ChannelSuperfansResp>(`/channels/${id}/superfans`),
   superfanDetail: (id: string, authorId: string) =>
