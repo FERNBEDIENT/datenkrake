@@ -52,42 +52,41 @@
         else rest = (n === 1 ? " ist" : " sind") + " hier, zusammen mit " + F.pct(views) + " der Aufrufe";
       }
 
-      // Person badges, HA style: one person entity per creator in the room, state „Zuhause“ (or „Unterwegs?“ if unsure).
+      // Person badges, HA style, with the channel name as the content in 28 px (show_state off): the icon
+      // colour carries the state (green Zuhause); unsure creators keep „Unterwegs?“ as a small label.
       var people = ctx.room.keys().map(function (k) { return ctx.room.get(k); });
       var coll = typeof Intl !== "undefined" ? new Intl.Collator("de", { sensitivity: "base" }) : null;
       people.sort(function (a, b) { return coll ? coll.compare(a.title, b.title) : a.title < b.title ? -1 : 1; });
       var badges = people.map(function (p) {
-        var st = p.unsure ? "unsure" : "home";
-        return K.badge({ person: p.person || p.title, label: p.title, content: K.PERSON_STATE[st], class: "ha-person state-" + st });
+        return K.personBadge({ name: p.title, state: p.unsure ? "unsure" : "home", size: "l", showState: !!p.unsure });
       });
 
-      var v = K.view(el, { headline: first, badges: badges.length ? badges : null });
+      // Cards: views and comments; the audience card joins once the prod pattern table exists.
+      var aud = audience(ctx);
+      var v = K.view(el, { headline: first, badges: badges.length ? badges : null, layout: aud ? "4+4+4" : "6+6" });
       var restEl = K.h("span", null, rest);
       v.headline.appendChild(restEl);
       el._rest = restEl;
 
-      var aud = audience(ctx);
       var scene = "der " + F.num(total) + " Kanäle";
       var cards = [
         K.sensorCard({ name: "Aufrufe", icon: "eye", value: F.pct(views), size: "hero", tone: "room",
           secondary: "aller Aufrufe " + scene + " gehören euch" }),
         K.sensorCard({ name: "Kommentare", icon: "comment-text-multiple-outline", value: F.pct(comments), size: "hero", tone: "room",
-          secondary: "aller Kommentare stehen unter euren Videos" }),
-        aud
-          ? K.sensorCard({ name: "Publikum", icon: "account-group", value: F.pct(aud.share), size: "hero", tone: "room",
-            secondary: "der " + F.short(aud.cross) + " kanalübergreifend Kommentierenden waren schon bei mindestens einem von euch" })
-          // until the prod pattern table exists: the share of the displayed subscriptions, labelled as such
-          : K.sensorCard({ name: "Abos", icon: "youtube-subscription", value: F.pct(ctx.room.share("subs") || 0), size: "hero", tone: "room",
-            secondary: "aller angezeigten Abos " + scene + ", nicht bereinigt" }),
+          secondary: "aller Kommentare " + scene + " stehen unter euren Videos" }),
       ];
-      cards.forEach(function (c) { v.add(c, { span: 4 }); });
+      if (aud) {
+        cards.push(K.sensorCard({ name: "Publikum", icon: "account-group", value: F.pct(aud.share), size: "hero", tone: "room",
+          secondary: "der " + F.short(aud.cross) + " kanalübergreifend Kommentierenden waren schon bei mindestens einem von euch" }));
+      }
+      cards.forEach(function (c) { v.add(c); });
       el._cards = cards;
     },
-    // 0: who is here (badges), 1: views and comments with the punchline, 2: the audience card
+    // 0: who is here (badges), 1: views with the punchline, 2: comments (and the audience, once it exists)
     step: function (el, ctx, n) {
       var K = ctx.kit;
       K.reveal(el._rest, n >= 1);
-      (el._cards || []).forEach(function (c, i) { K.reveal(c, n >= (i < 2 ? 1 : 2)); });
+      (el._cards || []).forEach(function (c, i) { K.reveal(c, n >= (i === 0 ? 1 : 2)); });
     },
   });
 
@@ -182,12 +181,19 @@
     var C = ctx.charts;
     var z = parseFloat(getComputedStyle(host).getPropertyValue("--deck-zoom")) || 2;
     var W = host.clientWidth, H = host.clientHeight;
-    var fs = 12 * z, gap = 4 * z, h = fs * 1.15;
+    var fs = 14 * z, gap = 4 * z, h = fs * 1.15;
     var rest = C.color("rest"), room = C.color("room"), point = C.color("point"), card = C.color("card"), text = C.color("text"), muted = C.color("muted");
 
     var nodes = o.nodes, maxC = Math.max.apply(null, nodes.map(function (d) { return d.commenters || 0; }).concat([1]));
+    // Fit the main cloud, not a far-off outlier (the stored layout puts one tiny channel far away):
+    // nodes more than four median deviations from the median are left out of the fit and drawn at the edge.
+    var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a[a.length >> 1]; };
+    var mx = med(nodes.map(function (d) { return d.x; })), my = med(nodes.map(function (d) { return d.y; }));
+    var dx = med(nodes.map(function (d) { return Math.abs(d.x - mx); })) || 1, dy = med(nodes.map(function (d) { return Math.abs(d.y - my); })) || 1;
+    var core = nodes.filter(function (d) { return Math.abs(d.x - mx) <= 4 * dx && Math.abs(d.y - my) <= 4 * dy; });
+    if (core.length < 3) core = nodes;
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    nodes.forEach(function (d) { minX = Math.min(minX, d.x); maxX = Math.max(maxX, d.x); minY = Math.min(minY, d.y); maxY = Math.max(maxY, d.y); });
+    core.forEach(function (d) { minX = Math.min(minX, d.x); maxX = Math.max(maxX, d.x); minY = Math.min(minY, d.y); maxY = Math.max(maxY, d.y); });
     var padX = 70 * z, padY = 18 * z;
     // The layout has no axes, so a mild stretch (at most 1,35× between x and y) is allowed to give the labels room.
     var availW = W - 2 * padX;
@@ -197,7 +203,9 @@
     var ox = padX + (availW - (maxX - minX) * kx) / 2 - minX * kx, oy = (H - (maxY - minY) * ky) / 2 - minY * ky;
     var pos = {};
     nodes.forEach(function (d) {
-      pos[d.ch] = { x: d.x * kx + ox, y: d.y * ky + oy, r: (2 + 14 * Math.sqrt((d.commenters || 0) / maxC)) * z, d: d };
+      var r = (2 + 14 * Math.sqrt((d.commenters || 0) / maxC)) * z;
+      var x = Math.max(r + gap, Math.min(W - r - gap, d.x * kx + ox)), y = Math.max(r + gap, Math.min(H - r - gap, d.y * ky + oy));
+      pos[d.ch] = { x: x, y: y, r: r, d: d };
     });
 
     var svg = s("svg", { class: "deck-svg-chart", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": o.aria });
@@ -210,8 +218,9 @@
       var a = pos[e.a], b = pos[e.b];
       if (!a || !b) return;
       var t = (e.jaccard || 0) / jMax;
-      gEdges.appendChild(s("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: rest, "stroke-width": (0.5 + 1.5 * t) * z,
-        "stroke-opacity": (0.08 + 0.55 * t).toFixed(3), "stroke-linecap": "round" }));
+      // edges in the light secondary grey, so the mesh survives a washed-out projector
+      gEdges.appendChild(s("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: muted, "stroke-width": (0.5 + 1.5 * t) * z,
+        "stroke-opacity": (0.14 + 0.5 * t).toFixed(3), "stroke-linecap": "round" }));
     });
     var pa = o.pair && pos[o.pair.a], pb = o.pair && pos[o.pair.b];
     if (pa && pb) gEdges.appendChild(s("line", { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: point, "stroke-width": 3 * z, "stroke-linecap": "round" }));
@@ -237,10 +246,20 @@
       function (a, b) { return a.y - b.y; },
       function (a, b) { return widths[b.d.ch] - widths[a.d.ch]; },
     ];
+    var sequences = orders.map(function (ord) { return want.slice().sort(ord); });
+    // plus a few shuffled orders from a fixed seed, so the result is the same on every render
+    var seed = 7;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (var t = 0; t < 24; t++) {
+      var sq = want.slice();
+      for (var i = sq.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var tmp = sq[i]; sq[i] = sq[j]; sq[j] = tmp; }
+      sequences.push(sq);
+    }
     var best = null;
-    orders.forEach(function (ord) {
+    sequences.forEach(function (sq) {
       DIRS.forEach(function (dirs) {
-        var res = placeLabels(want.slice().sort(ord), list, sizeOf, W, H, gap, h, dirs);
+        if (best && best.score === 0) return;
+        var res = placeLabels(sq, list, sizeOf, W, H, gap, h, dirs);
         if (!best || res.score < best.score) best = res;
       });
     });
@@ -280,21 +299,24 @@
       var here = !!pair;
       pair = pair || byJ[0];
 
-      var v = K.view(el, { headline: "Die Szene ist kein Archipel, sondern ein Festland", fill: true });
+      var v = K.view(el, {
+        headline: F.num(val.pairs_connected) + " von " + F.num(val.pairs_total) + " Kanalpaaren teilen sich Kommentierende: kein Archipel, sondern ein Festland",
+        fill: true,
+        layout: "8+4",
+      });
+      // mixes the room with the other channels: blue = here today, grey = the rest, orange = the closest pair
       var g = v.add(K.graphCard({
-        context: "Punkt = Kanal, Linie = gemeinsame Kommentierende, " + F.num(nodes.length) + " Kanäle, Stand " +
-          ctx.value("meta.snapshot_label", F.EMPTY) + "." }), { span: 8, fill: true });
+        context: "Punkt = Kanal, Größe nach Kommentierenden; Linie = mindestens eine Person hat bei beiden kommentiert; " +
+          F.num(nodes.length) + " Kanäle, Stand " + ctx.value("meta.snapshot_label", F.EMPTY) + ". Blau: heute hier." }), { fill: true });
 
-      var cards = [
-        K.sensorCard({ name: "Verbundene Kanalpaare", icon: "account-multiple", value: F.num(val.pairs_connected),
-          unit: "von " + F.num(val.pairs_total), secondary: "mindestens eine Person hat bei beiden kommentiert" }),
-      ];
       if (pair) {
-        cards.push(K.sensorCard({ name: here ? "Engstes Publikum im Raum" : "Engstes Publikum der Szene", icon: "account-group",
-          value: F.share(pair.jaccard), unit: "Überschneidung", size: "xl", tone: "point",
-          secondary: ctx.title(pair.a) + " und " + ctx.title(pair.b) + ": " + F.num(pair.weight) + " Menschen kommentieren bei beiden" }));
+        // Jaccard = shared / everyone who commented on either; the denominator follows from the two stored values
+        var either = pair.jaccard > 0 ? pair.weight / pair.jaccard : null;
+        v.add(K.sensorCard({ name: here ? "Engstes Publikum im Raum" : "Engstes Publikum der Szene", icon: "account-group",
+          value: F.share(pair.jaccard), size: "xl", tone: "point",
+          secondary: ctx.title(pair.a) + " und " + ctx.title(pair.b) + ": " + F.num(pair.weight) +
+            (either ? " von " + F.short(either) : "") + " Kommentierenden waren bei beiden" }));
       }
-      v.add(K.stack(cards, { gap: "l" }), { span: 4 });
 
       drawNetwork(g.chartEl, ctx, {
         nodes: nodes, edges: edges, room: ctx.room, pair: pair,
