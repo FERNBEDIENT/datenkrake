@@ -26,16 +26,6 @@
     var m = /(\d{4}-\d{2}-\d{2})\D+(\d{4}-\d{2}-\d{2})/.exec((fact && fact.window) || "");
     return m ? [m[1], m[2]] : null;
   }
-  // A date written "01.01.2025" after `word` in a method sentence → "2025-01-01"
-  function methodDate(fact, word) {
-    var m = new RegExp(word + " (\\d{2})\\.(\\d{2})\\.(\\d{4})").exec((fact && fact.method) || "");
-    return m ? m[3] + "-" + m[2] + "-" + m[1] : null;
-  }
-  // A threshold "ab 10 Uploads" in a method sentence → 10
-  function methodMin(fact, unit) {
-    var m = new RegExp("ab (\\d+) " + unit).exec((fact && fact.method) || "");
-    return m ? Number(m[1]) : null;
-  }
   function byTitle(ctx) {
     var coll = typeof Intl !== "undefined" ? new Intl.Collator("de", { sensitivity: "base" }) : null;
     return function (a, b) {
@@ -138,7 +128,7 @@
         : ["Sonntag ist Smart-Home-Tag"];
 
       // The creator in the room who publishes most reliably on the record day (one fact, same message).
-      var since = methodDate(f, "seit");
+      var since = ctx.value("sonntag.values.since", null); // start of the "fixed day" window
       var fan = inRoom(ctx, f.rows).filter(function (r) { return top && r.top_dow === top.dow && r.top_share > 0.5; })
         .sort(function (a, b) { return b.top_share - a.top_share; })[0] || null;
 
@@ -195,9 +185,8 @@
       var f = ctx.fact();
       var byHour = function (a, b) { return a.mean_hour - b.mean_hour; };
       var byUploads = function (a, b) { return b.uploads - a.uploads; };
-      var minUploads = methodMin(f, "Uploads");
-      var win = windowOf(f);
-      var year = win ? win[0].slice(0, 4) : "";
+      var minUploads = ctx.value("uhrzeit.values.min_uploads", null);
+      var year = String(ctx.value("uhrzeit.values.year", ""));
       var here = inRoom(ctx, f.rows);
       var scene = here.length < 2;
       var pool = scene ? notSelf(f.rows) : here;
