@@ -7,6 +7,7 @@ import { ViewTimeline, type TLMarker, type TLItem } from "@/components/ViewTimel
 import { PublishHeatmap } from "@/components/PublishHeatmap";
 import { HBars, SentimentBar } from "@/components/KioskCharts";
 import { Section } from "@/components/Section";
+import { CommentBadges } from "@/components/CommentBadges";
 import { ThumbnailMap } from "@/app/netzwerk/thumbnails/ThumbnailMap";
 import { ThumbnailStats } from "@/app/netzwerk/thumbnails/ThumbnailStats";
 import { EmbeddedGraph } from "@/app/netzwerk/EmbeddedGraph";
@@ -64,6 +65,7 @@ function VideoCard({ v }: { v: VideoRow }) {
             )}
           </div>
         )}
+        <CommentBadges badges={v.comment_badges} />
       </div>
       <div className="k-vid-title">{v.title ?? v.id}</div>
       <div className="k-vid-meta">
