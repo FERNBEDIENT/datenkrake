@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { ChannelRow } from "@/lib/api";
@@ -158,6 +158,29 @@ export function KioskShell({
   useEffect(() => {
     if (panel !== "settings") setSettingsStack([]);
   }, [panel]);
+
+  // The settings share the page's scroll pane: they open at the top, and closing
+  // them puts the page back where it was (unless a sidebar tap left for another).
+  const contentRef = useRef<HTMLDivElement>(null);
+  const pageScroll = useRef<{ url: string | null; top: number } | null>(null);
+  const settingsOpen = panel === "settings";
+  // read before the page is hidden: afterwards the pane has clamped its scroll
+  const toggleSettings = () => {
+    if (!settingsOpen) pageScroll.current = { url, top: contentRef.current?.scrollTop ?? 0 };
+    setPanel((p) => (p === "settings" ? "none" : "settings"));
+  };
+  useLayoutEffect(() => {
+    const c = contentRef.current;
+    if (!c) return;
+    if (settingsOpen) {
+      c.scrollTo({ top: 0, behavior: "instant" });
+    } else if (pageScroll.current) {
+      if (pageScroll.current.url === url) c.scrollTo({ top: pageScroll.current.top, behavior: "instant" });
+      pageScroll.current = null;
+    }
+    // only on opening and closing; url is read, not watched
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsOpen]);
 
   // The badge next to Einstellungen mirrors HA: the number of pending repairs +
   // updates waiting on the settings screen.
@@ -377,7 +400,7 @@ export function KioskShell({
             type="button"
             className={`k-foot-item ${panel === "settings" ? "active" : ""}`}
             title="Einstellungen"
-            onClick={() => setPanel((p) => (p === "settings" ? "none" : "settings"))}
+            onClick={toggleSettings}
           >
             <span className="k-ico">
               <Icon name="cog" />
@@ -455,8 +478,8 @@ export function KioskShell({
           {/* HA's subpage app bar has no clock — hide it inside settings sub-pages */}
           {!settingsSection && <Clock />}
         </header>
-        <div className="k-content">
-          {inSettings ? (
+        <div className="k-content" ref={contentRef}>
+          {inSettings && (
             <SettingsBody
               channels={channels}
               section={settingsSection}
@@ -464,13 +487,19 @@ export function KioskShell({
               tab={activeTab}
               setTab={setSectionTab}
             />
-          ) : isQuiz ? (
-            // The games are gated behind a badge scan; the provider listens for the
-            // scanner and arms each play-through (see GameGate around every game).
-            <PlayGateProvider>{children}</PlayGateProvider>
-          ) : (
-            children
           )}
+          {/* The page stays mounted under the settings, only hidden, so closing them
+              brings back its search, game round and scroll position. `contents`
+              keeps it a direct child of the pane for the layout. */}
+          <div style={{ display: inSettings ? "none" : "contents" }}>
+            {isQuiz ? (
+              // The games are gated behind a badge scan; the provider listens for the
+              // scanner and arms each play-through (see GameGate around every game).
+              <PlayGateProvider>{children}</PlayGateProvider>
+            ) : (
+              children
+            )}
+          </div>
         </div>
         {/* Back to the page the visitor came from, low on the screen where every
             hand reaches; labelled with where it leads. */}
