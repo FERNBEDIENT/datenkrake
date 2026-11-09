@@ -1,6 +1,7 @@
 # Deck online hinter SSO
 
-Ziel: `https://vortrag.datenkrake.gastspiel.rath.li`, statisch aus `/var/www/vortrag` auf VM 102,
+Ziel: `https://vortrag.datenkrake.gastspiel.rath.li/viewer/`, statisch aus `/var/www/vortrag` auf VM 102
+(`/` und alles außerhalb von `/viewer/` gibt 404),
 geschützt durch den gemeinsamen oauth2-proxy (wer im Dashboard angemeldet ist, kommt rein).
 DNS stimmt schon (Wildcard auf VM 102).
 

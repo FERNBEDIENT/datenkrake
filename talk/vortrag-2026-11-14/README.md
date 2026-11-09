@@ -21,7 +21,7 @@ Auf der Bühne:
 
 ## Auf dem Handy ansehen
 
-Online unter `https://vortrag.datenkrake.gastspiel.rath.li` (mit Dashboard-Login, siehe
+Online unter `https://vortrag.datenkrake.gastspiel.rath.li/viewer/` (mit Dashboard-Login, siehe
 `deploy/README.md`). Auf einem Handy oder Tablet schaltet das Deck selbst in die Handy-Ansicht:
 hochkant oben die Folie, darunter Vor/Zurück, „Folie N von M“, Sprecher und Minuten, die
 Notiz zum Aufklappen, die Folienliste und „Wer ist da?“. Quer füllt die Folie den Bildschirm,

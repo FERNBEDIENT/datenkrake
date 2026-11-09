@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Upload the talk deck to VM 102 and swap it into /var/www/vortrag
-# (served at https://vortrag.datenkrake.gastspiel.rath.li behind the dashboard SSO).
+# (served at https://vortrag.datenkrake.gastspiel.rath.li/viewer/ behind the dashboard SSO).
 #
 #   bash talk/vortrag-2026-11-14/deploy/deploy.sh
 #
