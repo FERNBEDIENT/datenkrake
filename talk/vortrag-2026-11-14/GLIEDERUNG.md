@@ -19,9 +19,9 @@ Rate-Folien ist der erste Zustand die Frage.
 | 01 Videos & Shorts | Linus | 6,25 |
 | 02 Wie die Szene spricht | Jan | 7,75 |
 | 03 Kommentare | Linus | 5 (3,25, solange `besuch` und `top-kommentar` auf die Prod-Daten warten) |
-| 04 Rhythmus | Jan | 4 |
-| 05 Thumbnails & Titel | Linus | 5 |
-| 06 Geld & Produkte | Jan | 5 |
+| 04 Rhythmus | Jan | 3,5 |
+| 05 Thumbnails & Titel | Linus | 4,25 |
+| 06 Geld & Produkte | Jan | 4,25 |
 | Selbstexperiment FERNBEDIENT | beide | 3 |
 | Danke + Fragen | beide | 2 |
 
@@ -31,8 +31,8 @@ unserem eigenen Kanal ohne Code und ohne Werbung und übergibt von dort an „Wi
 unseren Abos gekommen sind“. Die A/B-Tests kommen im Experiment als „vier Titel, ganz wie die
 Großen“ zurück (siehe ENTSCHEIDUNGEN.md).
 
-Zwölf Rate-Momente: erstes Video, acht Minuten, „einfach“, Tempo, Herzen, Update-Rennen, Farbe
-der Szene, Titel-Rekord, Sponsor oder Abo-Bitte, Akara, ein Gerät, die Zahl im Code. Dazwischen Namen, Lacher und zwei Live-Zähler.
+Elf Rate-Momente: erstes Video, acht Minuten, „einfach“, Tempo, Herzen, Update-Rennen, Farbe
+der Szene, Titel-Rekord, Sponsor oder Abo-Bitte, Akara, die Zahl im Code. Dazwischen Namen, Lacher und zwei Live-Zähler.
 
 ## Folien
 
@@ -60,7 +60,7 @@ der Szene, Titel-Rekord, Sponsor oder Abo-Bitte, Akara, ein Gerät, die Zahl im 
 | 20 | `tempo` | sprache | jan | 1,25 | Z | 1 | Jan Pörtner auf 0,75× ist immer noch schneller als smartrev |  |
 | 21 | `fuellwoerter` | sprache | jan | 1 | S | 0 | verdrahtet sagt „halt“ 4,7-mal so oft wie die Szene |  |
 | 22 | `laengste-woerter` | sprache | jan | 0,75 | S | 1 | Den Rekord hält Spiel und Zeug mit 40 Buchstaben |  |
-| 23 | `besitzer` | sprache | jan | 0,75 | S | 1 | Manche Wörter gehören einer einzigen Person |  |
+| 23 | `besitzer` | sprache | jan | 0,75 | S | 3 | Manche Wörter gehören einer einzigen Person |  |
 | 24 | `ki` | sprache | jan | 0,75 | Z | 0 | 2021 fiel „KI“ alle 122.000 Wörter, 2026 schon alle 2.700 |  |
 | 25 | `woerterkarte` | sprache | jan | 1,5 | S | 3 | Wörter, die oft zusammen fallen, liegen nah beieinander |  |
 | 26 | `ciao` | sprache | jan | 0,75 | Z | 0 | Jedes zweite Video endet mit Ciao oder Tschüss, aber gehört wird es kaum |  |
@@ -75,28 +75,25 @@ der Szene, Titel-Rekord, Sponsor oder Abo-Bitte, Akara, ein Gerät, die Zahl im 
 | 35 | `uhrzeit` | rhythmus | jan | 0,75 | S | 0 | smarterkram lädt im Schnitt um 08:00 Uhr hoch |  |
 | 36 | `rennen` | rhythmus | jan | 1 | Z | 1 | Smartzeug ist beim Update in 36 von 50 Monaten zuerst online, meist schon vor dem Release |  |
 | 37 | `serie` | rhythmus | jan | 0,5 | S | 0 | simon42 lädt seit 158 Wochen jede Woche hoch, den Rekord im Raum hält Spiel und Zeug mit 164 |  |
-| 38 | `gleichzeitig` | rhythmus | jan | 0,5 | S | 0 | Am 9. September 2024 gingen 10 Kanäle in 44 Sekunden online, 8 davon sind heute hier |  |
-| 39 | `saison` | rhythmus | jan | 0,5 | S | 0 | Das typische Weihnachtsvideo der Szene kommt um den 8. Dezember |  |
-| 40 | `kapitel-thumbnails` | thumbnails | linus | 0,25 | K | 0 | Thumbnails & Titel |  |
-| 41 | `farbe` | thumbnails | linus | 1,25 | S | 2 | Die Szene ist warm, aber kaum rot |  |
-| 42 | `gesichter` | thumbnails | linus | 0,5 | Z | 0 | Bei T-Flow Smart Home ist auf 98 % der Thumbnails ein Gesicht, bei Jan Pörtner auf 13 % |  |
-| 43 | `elf-titel` | thumbnails | linus | 1,25 | S | 1 | simon42 hat für dieses Video 10 Titel ausprobiert | requires simon42 |
-| 44 | `kein-rezept` | thumbnails | linus | 0,75 | Z | 0 | Dem Publikum ist ein Fragezeichen im Titel egal: 61 zu 64 |  |
-| 45 | `sowie` | thumbnails | linus | 1 | S | 0 | Von 88 Titeln mit „sowie“ sind 83 von smartrev |  |
-| 46 | `kapitel-geld` | geld | jan | 0,25 | K | 0 | Geld & Produkte |  |
-| 47 | `werbung-wo` | geld | jan | 0,75 | Z | 1 | Der Sponsor kommt in der ersten Hälfte, die Bitte ums Abo am Schluss |  |
-| 48 | `aqara-welle` | geld | jan | 0,75 | Z | 0 | Zu den Prime Deal Days hatten 9 Kanäle in 71 Stunden ein Video mit Aqara-Code oder Werbehinweis |  |
-| 49 | `akara` | geld | jan | 0,75 | S | 1 | YouTubes Untertitel schreiben Aqara, Dreame und Narwal fast nie richtig |  |
-| 50 | `ein-geraet` | geld | jan | 0,75 | S | 1 | Aqara FP2 und UGREEN DXP4800 Plus standen bei je 11 von 39 Kanälen im Titel |  |
-| 51 | `links` | geld | jan | 0,75 | Z | 0 | In euren Beschreibungen führen 38 % der Links zu Amazon und 40 % zu euren eigenen Seiten und Kanälen |  |
-| 52 | `codes` | geld | jan | 1 | S | 3 | Die Zahl hinter eurem Namen ist in sieben von acht Fällen der Rabatt in Prozent |  |
-| 53 | `fernbedient` | experiment | beide | 1,5 | S | 0 | Unser Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille |  |
-| 54 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene, relativ |  |
-| 55 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
-| 56 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 518.000 Aufrufen |  |
-| 57 | `danke` | danke | beide | 0,75 | T | 4 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
+| 38 | `saison` | rhythmus | jan | 0,5 | S | 0 | Das typische Weihnachtsvideo der Szene kommt um den 8. Dezember |  |
+| 39 | `kapitel-thumbnails` | thumbnails | linus | 0,25 | K | 0 | Thumbnails & Titel |  |
+| 40 | `farbe` | thumbnails | linus | 1,25 | S | 2 | Die Szene ist warm, aber kaum rot |  |
+| 41 | `gesichter` | thumbnails | linus | 0,5 | Z | 0 | Bei T-Flow Smart Home ist auf 98 % der Thumbnails ein Gesicht, bei Jan Pörtner auf 13 % |  |
+| 42 | `elf-titel` | thumbnails | linus | 1,25 | S | 1 | simon42 hat für dieses Video 10 Titel ausprobiert | requires simon42 |
+| 43 | `sowie` | thumbnails | linus | 1 | S | 0 | Von 88 Titeln mit „sowie“ sind 83 von smartrev |  |
+| 44 | `kapitel-geld` | geld | jan | 0,25 | K | 0 | Geld & Produkte |  |
+| 45 | `werbung-wo` | geld | jan | 0,75 | Z | 2 | Der Sponsor kommt in der ersten Hälfte, die Bitte ums Abo am Schluss |  |
+| 46 | `aqara-welle` | geld | jan | 0,75 | Z | 0 | Zu den Prime Deal Days hatten 9 Kanäle in 71 Stunden ein Video mit Aqara-Code oder Werbehinweis |  |
+| 47 | `akara` | geld | jan | 0,75 | S | 1 | YouTubes Untertitel schreiben Aqara, Dreame und Narwal fast nie richtig |  |
+| 48 | `links` | geld | jan | 0,75 | Z | 0 | In euren Beschreibungen führen 38 % der Links zu Amazon und 40 % zu euren eigenen Seiten und Kanälen |  |
+| 49 | `codes` | geld | jan | 1 | S | 3 | Die Zahl hinter eurem Namen ist in sieben von acht Fällen der Rabatt in Prozent |  |
+| 50 | `fernbedient` | experiment | beide | 1,5 | S | 0 | Unser Selbstexperiment: 2 Videos, 10 Shorts, dann Funkstille |  |
+| 51 | `champion` | experiment | beide | 1,5 | Z | 1 | Wir sind der Wachstums-Champion der Szene, relativ |  |
+| 52 | `hof` | danke | jan | 0,75 | S | 1 | Das Gastspiel kam schon in 26 Videos von 5 Kanälen vor |  |
+| 53 | `live-raum` | danke | linus | 0,5 | Z | 0 | Eure Videos der letzten 7 Tage stehen zusammen bei 518.000 Aufrufen |  |
+| 54 | `danke` | danke | beide | 0,75 | T | 4 | Das häufigste Gefühl in euren Kommentarspalten ist auch unseres |  |
 
-57 Folien, davon 55 mit der Standard-Anwesenheit sichtbar; geplant 45,5 Min., ohne übersprungene 43,75 Min.
+54 Folien, davon 52 mit der Standard-Anwesenheit sichtbar; geplant 43,5 Min., ohne übersprungene 41,75 Min.
 
 ## Was sich seit der dritten Fassung geändert hat
 
@@ -162,18 +159,15 @@ summiert. Für die neuen Folien liegen geprüfte Abfragen in `kandidaten/raum/sq
 - `uhrzeit`: zirkuläres Mittel der Upload-Uhrzeit 2026 je Kanal, Anteil :00:00.
 - `rennen`: Release-Videos je Monat und Kanal mit Zeitpunkt, Sieger je Release unter allen Kanälen, sodass der Browser den Sieger unter den Anwesenden wählt (raum 01).
 - `serie`: längste und laufende Wochenserie je Kanal; Samstage von Spiel und Zeug (raum 06, szene S01).
-- `gleichzeitig`: die Uploads vom 09.09.2024 um 17 Uhr (Kanal, Sekunde, Titel), Name des Projekts.
 - `saison`: Weihnachtstitel je Saison mit Datum und Kanal, Median je Saison (szene S02); Black Friday je Jahr für die Notiz (szene S03).
 - `farbe`: Punkte aus analysis_network `thumbnails` (x, y, Farbe, Kanal), Anteil rot, Kanäle mit Rot vorn.
 - `gesichter`: Gesichtsanteil je Kanal.
 - `elf-titel`: alle Titel des Videos mit Zeitraum, observation_n, kanonisch; Gesamtzahl Titel, Videos mit mehr als einem Titel/Thumbnail.
-- `kein-rezept`: Duelle mit genau einem Fragezeichen und die Wahl des Publikums.
 - `sowie`: je Kanal das Titelwort mit dem höchsten Besitzanteil; erster Shelly-Titel (raum 03).
 - `kapitel-geld`: Anteil langer Videos mit Amazon-Link, Rabattcodes, Videos mit Sponsor-Ansage (aus `codes`, `werbung-wo`).
 - `werbung-wo`: erste Sponsor-Ansage und erste Abo-Bitte je langem Video im Transkript, Position in Zehnteln der Laufzeit.
 - `aqara-welle`: Marken mit Code oder Werbehinweis in der Beschreibung oder als Sponsor gesprochen; die breiteste 72-Stunden-Welle, die breiteste Woche jeder anderen Marke.
 - `akara`: Marken in automatischen Untertiteln, richtig gegen verhört; sevDesk-Schreibweisen für die Notiz.
-- `ein-geraet`: Einzelgeräte in allen Titelfassungen, Kanäle je Gerät, je Kanal für die Zählung im Raum.
 - `links`: alle Links in der aktuellen Beschreibung langer Videos nach Art der Adresse; die Beschreibung mit den meisten Links.
 - `codes`: Rabattcodes in allen Beschreibungsfassungen, Zahl am Ende gegen Prozentsatz daneben, Ausnahmen, Rekord-Code, Amazon-Anteil; unsere eigene Zeile zur Werbung.
 - `fernbedient`: Uploads, Aufrufe, Varianten des ersten Videos, letzter Upload, Abos; Willkommens-Kommentare (Prod-Aggregat).

@@ -430,7 +430,7 @@
     "minuten": 0.75,
     "regie": [
       "[Raum kurz raten lassen, 5 s]",
-      "[auf Klick: Auflösung]"
+      "[pro Klick eine Karte auflösen: offenbar, Däumchen, YAML]"
     ],
     "absaetze": [
       "Manche Wörter gehören einer einzigen Person. Ratet mal: Wer sagt „offenbar“? Wer sagt „Däumchen“? Und wer sagt nie „YAML“?",
@@ -441,13 +441,13 @@
       },
       {
         "nurWennDa": "smartrev",
-        "text": "„Däumchen“ gehört Jörg, {{besitzer.rows[ch=smartrev].daeumchen|num}} von {{besitzer.values.daeumchen_total|num}}. Alle anderen sagen einfach Daumen.",
-        "sonst": "„Däumchen“ sagt fast nur smartrev, {{besitzer.rows[ch=smartrev].daeumchen|num}} von {{besitzer.values.daeumchen_total|num}}, alle anderen sagen einfach Daumen."
+        "text": "[Klick] „Däumchen“ gehört Jörg, {{besitzer.rows[ch=smartrev].daeumchen|num}} von {{besitzer.values.daeumchen_total|num}}. Alle anderen sagen einfach Daumen.",
+        "sonst": "[Klick] „Däumchen“ sagt fast nur smartrev, {{besitzer.rows[ch=smartrev].daeumchen|num}} von {{besitzer.values.daeumchen_total|num}}, alle anderen sagen einfach Daumen."
       },
       {
         "nurWennDa": "spiel_und_zeug",
-        "text": "Und „YAML“ hat Andreas in {{besitzer.rows[ch=spiel_und_zeug].words|short}} gesprochenen Wörtern kein einziges Mal gesagt.",
-        "sonst": "Und „YAML“ hat Spiel und Zeug in {{besitzer.rows[ch=spiel_und_zeug].words|short}} gesprochenen Wörtern kein einziges Mal gesagt."
+        "text": "[Klick] Und „YAML“ hat Andreas in {{besitzer.rows[ch=spiel_und_zeug].words|short}} gesprochenen Wörtern kein einziges Mal gesagt.",
+        "sonst": "[Klick] Und „YAML“ hat Spiel und Zeug in {{besitzer.rows[ch=spiel_und_zeug].words|short}} gesprochenen Wörtern kein einziges Mal gesagt."
       },
       {
         "nurWennDa": "smarterkram",
@@ -732,16 +732,6 @@
     ],
     "methode": "{{serie.method}} n = {{serie.n|num}} Kanäle, Stand {{meta.snapshot_label}}."
   },
-  "gleichzeitig": {
-    "sprecher": "jan",
-    "typ": "Schaufenster",
-    "minuten": 0.5,
-    "absaetze": [
-      "Manchmal ist die Szene erstaunlich synchron. An diesem Tag gingen innerhalb von {{gleichzeitig.values.span_seconds|num}} Sekunden {{gleichzeitig.values.channels|num}} Kanäle online. Das war der gemeinsame Community-Showcase, bei dem sich die deutschsprachigen Home-Assistant-Kanäle gegenseitig vorgestellt haben, deshalb heißt die Hälfte der Videos auch gleich.",
-      "Einige von euch waren dabei und haben die Uhrzeit fast auf die Sekunde gehalten. So pünktlich waren wir mit unserem eigenen Kanal übrigens nie."
-    ],
-    "methode": "{{gleichzeitig.method}} n = {{gleichzeitig.n|num}} Kanäle, {{gleichzeitig.window}}, Stand {{meta.snapshot_label}}."
-  },
   "saison": {
     "sprecher": "jan",
     "typ": "Schaufenster",
@@ -833,17 +823,6 @@
     ],
     "methode": "{{elf-titel.method}} n = {{elf-titel.n|num}} Videos, {{elf-titel.window}}, Stand {{meta.snapshot_label}}. Das Rekordvideo stand am {{elf-titel.record.views_measured|dateLong}} bei {{elf-titel.record.views|short}} Aufrufen."
   },
-  "kein-rezept": {
-    "sprecher": "linus",
-    "typ": "Zusammenhang",
-    "minuten": 0.75,
-    "absaetze": [
-      "Gibt es ein Rezept für den Titel, der gewinnt? Wir haben alle entschiedenen Titel-Tests angeschaut, bei denen genau einer der Titel ein Fragezeichen hatte. Das sind {{kein-rezept.values.question_duels|num}} Duelle aus {{kein-rezept.values.tests|num}} Tests von {{kein-rezept.values.channels|num}} Kanälen.",
-      "Das Publikum hat {{kein-rezept.values.question_won|num}}-mal den Titel mit Fragezeichen gewählt und {{kein-rezept.values.no_question_won|num}}-mal den ohne, das ist also praktisch ein Münzwurf. Ob ihr im Titel eine Frage stellt, ist eurem Publikum offenbar ziemlich egal.",
-      "Und noch einmal, weil es wichtig ist: Welcher Titel bleibt, entscheidet nicht YouTube. YouTube verteilt nur, wie oft welche Version gezeigt wird, gewählt wird mit Klicks und Wiedergabezeit."
-    ],
-    "methode": "{{kein-rezept.method}} n = {{kein-rezept.n|num}}, {{kein-rezept.window}}, Stand {{meta.snapshot_label}}. Für Nachfragen: Bei einer Zahl im Titel steht es {{kein-rezept.rows[merkmal=Zahl].mit_gewann|num}} zu {{kein-rezept.rows[merkmal=Zahl].ohne_gewann|num}}, beim Ausrufezeichen {{kein-rezept.rows[merkmal=Ausrufezeichen].mit_gewann|num}} zu {{kein-rezept.rows[merkmal=Ausrufezeichen].ohne_gewann|num}}; das Ausrufezeichen liegt vorn, für ein sicheres Rezept sind das aber zu wenige Duelle."
-  },
   "sowie": {
     "sprecher": "linus",
     "typ": "Schaufenster",
@@ -903,12 +882,12 @@
     "minuten": 0.75,
     "regie": [
       "[Raum raten lassen, 10 s]",
-      "[auf Klick: Auflösung zeigen]"
+      "[erster Klick: Sponsor, zweiter Klick: Abo-Bitte]"
     ],
     "absaetze": [
       "Eine Frage, die ihr euch bei jedem Video stellt: Wo kommt der Sponsor hin, und wo die Bitte ums Abo? Wir haben in euren Untertiteln nach den typischen Sätzen gesucht. Was schätzt ihr?",
       "[Klick] Der Sponsor kommt nach vorn: {{werbung-wo.values.sponsor_first_half|share0}} der Ansagen fallen in die erste Hälfte, im letzten Viertel liegen gerade mal {{werbung-wo.values.sponsor_last_quarter|share0}}.",
-      "Die Bitte ums Abo gehört dagegen in den Abspann, {{werbung-wo.values.abo_last_quarter|share0}} davon kommen im letzten Viertel. Abgesprochen hat das vermutlich niemand, trotzdem machen es fast alle so."
+      "[Klick] Die Bitte ums Abo gehört dagegen in den Abspann, {{werbung-wo.values.abo_last_quarter|share0}} davon kommen im letzten Viertel. Abgesprochen hat das vermutlich niemand, trotzdem machen es fast alle so."
     ],
     "methode": "{{werbung-wo.method}} n = {{werbung-wo.n|num}} lange Videos mit Transkript von {{werbung-wo.values.channels_with_transcript|num}} Kanälen, davon {{werbung-wo.values.sponsor_videos|num}} mit Sponsor-Ansage und {{werbung-wo.values.abo_videos|num}} mit Abo-Bitte; {{werbung-wo.window}}, Stand {{meta.snapshot_label}}. Ohne {{werbung-wo.values.sponsor_top_channel}}, den Kanal mit den meisten Ansagen, liegen {{werbung-wo.values.sponsor_last_quarter_without_top|share1}} der Sponsor-Ansagen im letzten Viertel."
   },
@@ -944,21 +923,6 @@
     ],
     "methode": "{{akara.method}} n = {{akara.n|num}} Videos mit automatischen Untertiteln, {{akara.window}}, Stand {{meta.snapshot_label}}. sevDesk: {{akara.values.sevdesk.mentions|num}} Nennungen in {{akara.values.sevdesk.videos|num}} Videos, richtig geschrieben in {{akara.values.sevdesk.right_videos|num}} Transkripten."
   },
-  "ein-geraet": {
-    "sprecher": "jan",
-    "typ": "Schaufenster",
-    "minuten": 0.75,
-    "regie": [
-      "[Raum raten lassen, 10 s]",
-      "[auf Klick: die Zahlen]"
-    ],
-    "absaetze": [
-      "Jetzt die Produkte. Welches dieser vier Geräte stand bei den meisten Kanälen im Titel: der Präsenzmelder, die Kamera, das Schloss oder das NAS?",
-      "[Klick] Gleichstand: Aqaras FP2 und das UGREEN DXP4800 Plus stehen bei je {{ein-geraet.rows[device=FP2].channels|num}} von {{meta.channels_visible}} Kanälen im Titel. Dass ausgerechnet ein NAS hier vorn liegt, hätten wir auch nicht gedacht.",
-      "Der FP2 ist schon seit {{ein-geraet.rows[device=FP2].first_day|monthLong}} dabei, das NAS erst seit {{ein-geraet.rows[device=DXP4800 Plus].first_day|monthLong}}."
-    ],
-    "methode": "{{ein-geraet.method}} n = {{ein-geraet.n|num}} Videos, {{ein-geraet.window}}, Stand {{meta.snapshot_label}}. Ohne Shorts liegt der FP2 mit {{ein-geraet.rows[device=FP2].channels_long|num}} Kanälen vor dem NAS mit {{ein-geraet.rows[device=DXP4800 Plus].channels_long|num}}."
-  },
   "links": {
     "sprecher": "jan",
     "typ": "Zusammenhang",
@@ -967,7 +931,7 @@
       "[bei „Rekord“ auf die Karte rechts zeigen]"
     ],
     "absaetze": [
-      "Wo wir schon bei Geräten sind: Die meisten davon verlinkt ihr in der Beschreibung. Dort stehen {{links.values.links|short}} Links, und wir haben nachgeschaut, wohin sie führen. {{links.rows[kind=amazon].share|share0}} gehen zu Amazon, und ungefähr genauso viele, {{links.values.own_share|share0}}, zu euch selbst, also zu euren Websites, Social-Media-Profilen und Unterstützer-Seiten.",
+      "Wo wir schon bei Marken sind: Ihre Geräte verlinkt ihr meistens in der Beschreibung. Dort stehen {{links.values.links|short}} Links, und wir haben nachgeschaut, wohin sie führen. {{links.rows[kind=amazon].share|share0}} gehen zu Amazon, und ungefähr genauso viele, {{links.values.own_share|share0}}, zu euch selbst, also zu euren Websites, Social-Media-Profilen und Unterstützer-Seiten.",
       "Andere Partnerprogramme als Amazon kommen zusammen auf {{links.rows[kind=partner].share|share1}}. Bei {{links.rows[kind=own_short].share|share0}} der Links sehen wir nur einen eigenen Kurzlink und nicht, wohin er führt.",
       "Eine typische Beschreibung hat {{links.values.median_links|num}} Links. Den Rekord hält Jan Pörtner mit {{links.record.links|num}} Links in einer einzigen Beschreibung, {{links.record.amazon|num}} davon zu Amazon. Bei {{links.record.chars|num}} Zeichen ist das alle {{links.record.chars_per_link|int}} Zeichen ein Link."
     ],

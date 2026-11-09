@@ -1,6 +1,6 @@
 # Notizen Linus
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 19:38 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus. Daten: 30. Okt. 2026. Erzeugt 5. Nov. 2026, 00:24 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -310,11 +310,11 @@ Damit sind wir durch die Kommentarspalten. Jan erzählt euch jetzt, wann die Sze
 
 **Danach** übernimmt Jan mit Folie 31 Kapitel: Rhythmus: „Kapitel vier: Rhythmus.“
 
-## 05 Thumbnails & Titel · ab Folie 38
+## 05 Thumbnails & Titel · ab Folie 37
 
-**Stichwort davor** (Jan, Folie 37 Weihnachten): „Und damit das Weihnachtsvideo dann auch jemand anklickt, übernimmt jetzt Linus.“ [Übergabe an Linus]
+**Stichwort davor** (Jan, Folie 36 Weihnachten): „Und damit das Weihnachtsvideo dann auch jemand anklickt, übernimmt jetzt Linus.“ [Übergabe an Linus]
 
-### 38. Kapitel Thumbnails & Titel
+### 37. Kapitel Thumbnails & Titel
 
 *Linus · Kapitel · 0,25 Min.*
 
@@ -322,7 +322,7 @@ Kapitel fünf: das Schaufenster, also Thumbnails und Titel. Und das Schaufenster
 
 *Methode:* Alle Titel und Thumbnails, die die Datenkrake je Video gesehen hat (video_titles, thumbnails, A/B-Varianten eingeschlossen), seit Beginn der Erfassung, 39 Kanäle. Titel werden vor dem Zählen vereinheitlicht (Unicode NFC, sonst zählt ein „ü“ aus zwei Zeichen als eigener Titel). Nicht gezählt werden YouTubes automatische Übersetzungen: ein Titel, der genau einmal gesehen wurde, kein deutsches Merkmal hat (Umlaut, ß oder eines von gut 50 häufigen deutschen Wörtern) und zu einem Video gehört, das einen Titel mit deutschem Merkmal hat. observation_n = in wie vielen unserer Abfragen der Titel auftauchte (keine Aufrufe). Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 13.899 Videos, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 39. Farbe der Szene
+### 38. Farbe der Szene
 
 *Linus · Schaufenster · 1,25 Min.*
 
@@ -342,7 +342,7 @@ Die häufigste einzelne Farbe ist übrigens Braun mit 15 %, und 41 % der auf
 
 *Methode:* Thumbnail-Karte aus analysis_network (scope thumbnails): Lage x/y aus dem gespeicherten Layout (PCA der Bildmerkmale, 2000 × 2000), Farbe = auffälligste Farbe des Thumbnails (meta.color, die Farbfläche mit dem größten Produkt aus Anteil und Sättigung); nur Thumbnails der 39 Kanäle, Shorts eingeschlossen. Feine Farbnamen (bucket_fine): Helligkeit unter 25 % = dunkel, Sättigung unter 25 % = grau; sonst nach Farbton: rot 345° bis 15° (nur kräftig: Sättigung ab 50 %, Helligkeit ab 40 %, sonst braun), orange 15° bis 45° (nur kräftig: Sättigung und Helligkeit ab 60 %, sonst braun, das fängt Haut- und Holztöne), gelb bis 70°, grün bis 170°, türkis bis 200°, blau bis 260°, violett bis 300°, pink bis 345°. Warm (warm_*, die frühere „rot“-Zahl) = Farbton 330° bis 30° mit Sättigung ab 25 %, also Rot, Orange, Braun und Haut zusammen. „Häufigste Farbe“ eines Kanals = der häufigste Farbname ohne grau und dunkel, Kanäle ab 30 Thumbnails; bei Gleichstand zweier Farben zählt der Kanal für keine (top_tie, top_fine_tie). Für die Karte sind die Farben auf 4 Bit je Kanal gerundet; points = [x, y, Index in palette, Index in channel_keys, warm 0/1], warm aus der echten Farbe nach derselben Regel wie warm_share. n = 12.583 Thumbnails, Stand 30. Okt. 2026.
 
-### 40. Gesichter
+### 39. Gesichter
 
 *Linus · Zusammenhang · 0,5 Min.*
 
@@ -366,7 +366,7 @@ Die häufigste einzelne Farbe ist übrigens Braun mit 15 %, und 41 % der auf
 
 *Methode:* Gesichtserkennung auf dem aktuellen Thumbnail (thumbnail_features.data.faces > 0), lange Videos der 39 Kanäle, Kanäle ab 30 Thumbnails; Szene gesamt über alle Thumbnails einschließlich Shorts. n = 12.583 Thumbnails, Stand 30. Okt. 2026.
 
-### 41. Zehn Titel
+### 40. Zehn Titel
 
 *Linus · Schaufenster · 1,25 Min. · nur wenn simon42 da*
 
@@ -386,19 +386,7 @@ Simon testet Titel bei 11 % seiner Videos.
 
 *Methode:* Alle Titel und Thumbnails, die die Datenkrake je Video gesehen hat (video_titles, thumbnails, A/B-Varianten eingeschlossen), seit Beginn der Erfassung, 39 Kanäle. Titel werden vor dem Zählen vereinheitlicht (Unicode NFC, sonst zählt ein „ü“ aus zwei Zeichen als eigener Titel). Nicht gezählt werden YouTubes automatische Übersetzungen: ein Titel, der genau einmal gesehen wurde, kein deutsches Merkmal hat (Umlaut, ß oder eines von gut 50 häufigen deutschen Wörtern) und zu einem Video gehört, das einen Titel mit deutschem Merkmal hat. observation_n = in wie vielen unserer Abfragen der Titel auftauchte (keine Aufrufe). Welcher Titel bleibt, entscheidet das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 13.899 Videos, 2026-05-25 – 2026-10-30, Stand 30. Okt. 2026. Das Rekordvideo stand am 30. Oktober 2026 bei 127.000 Aufrufen.
 
-### 42. Kein Rezept
-
-*Linus · Zusammenhang · 0,75 Min.*
-
-Gibt es ein Rezept für den Titel, der gewinnt? Wir haben alle entschiedenen Titel-Tests angeschaut, bei denen genau einer der Titel ein Fragezeichen hatte. Das sind 125 Duelle aus 249 Tests von 27 Kanälen.
-
-Das Publikum hat 61-mal den Titel mit Fragezeichen gewählt und 64-mal den ohne, das ist also praktisch ein Münzwurf. Ob ihr im Titel eine Frage stellt, ist eurem Publikum offenbar ziemlich egal.
-
-Und noch einmal, weil es wichtig ist: Welcher Titel bleibt, entscheidet nicht YouTube. YouTube verteilt nur, wie oft welche Version gezeigt wird, gewählt wird mit Klicks und Wiedergabezeit.
-
-*Methode:* Entschiedene Titel-A/B-Tests der 39 Kanäle: Videos mit mindestens zwei verschiedenen Titeln in den gezeigten Titel-Thumbnail-Paaren (video_variants), veröffentlicht mindestens 16 Tage vor dem Snapshot (YouTube testet höchstens 14 Tage), deren heutiger Titel einer der getesteten ist. Jedes Paar aus heutigem und unterlegenem Titel, bei dem nur einer das Merkmal hat, zählt einmal. Gewählt hat das Publikum über Klicks und Wiedergabezeit; YouTube verteilt nur, wie oft jede Version gezeigt wird. n = 474, 2026-01-15 – 2026-10-14, Stand 30. Okt. 2026. Für Nachfragen: Bei einer Zahl im Titel steht es 45 zu 50, beim Ausrufezeichen 62 zu 44; das Ausrufezeichen liegt vorn, für ein sicheres Rezept sind das aber zu wenige Duelle.
-
-### 43. Titelwörter mit Besitzer
+### 41. Titelwörter mit Besitzer
 
 *Linus · Schaufenster · 1 Min.*
 
@@ -434,13 +422,13 @@ Damit sind wir mit den Titeln durch. Bleibt die Frage, womit ihr das alles bezah
 
 *Methode:* Aktuelle Videotitel der 39 Kanäle (videos.title), Groß- und Kleinschreibung ignoriert. Je Wort: in wie vielen Titeln es steht und welcher Kanal die meisten davon hat (Besitzanteil). Gezeigt: die Wörter von Jans v2-Folie, neu gezählt (ganze Wörter). Weitere Kandidaten je Kanal: Wörter ab 4 Zeichen in mindestens 6 Titeln mit mindestens 75 % Besitzanteil, ohne Wörter aus dem eigenen Kanalnamen, sortiert nach Anzahl × Anteil. Dazu der erste Titel mit „Shelly“ unter den 39 Kanälen (heute öffentliche Videos, heutiger Titel). n = 39 Kanäle, Stand 30. Okt. 2026.
 
-**Danach** übernimmt Jan mit Folie 44 Kapitel: Geld & Produkte: „Kapitel sechs: Geld.“
+**Danach** übernimmt Jan mit Folie 42 Kapitel: Geld & Produkte: „Kapitel sechs: Geld.“
 
-## Selbstexperiment FERNBEDIENT · ab Folie 51
+## Selbstexperiment FERNBEDIENT · ab Folie 48
 
-**Stichwort davor** (Jan, Folie 50 Rabattcodes): „Wie wir überhaupt zu diesen 103 Abos gekommen sind, erzählen wir jetzt zu zweit.“ [Übergabe an beide]
+**Stichwort davor** (Jan, Folie 47 Rabattcodes): „Wie wir überhaupt zu diesen 103 Abos gekommen sind, erzählen wir jetzt zu zweit.“ [Übergabe an beide]
 
-### 51. Selbstexperiment
+### 48. Selbstexperiment
 
 *Linus & Jan · Schaufenster · 1,5 Min.*
 
@@ -462,7 +450,7 @@ _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist
 
 *Methode:* Unser eigener Kanal FERNBEDIENT: Videoliste, Aufrufe = höchste gemessene Zahl je Video mit dem Tag dieser Messung (views_measured; die langen Videos werden seltener abgefragt, die Summe ist eine Untergrenze), summiert; A/B-Tests des ersten langen Videos = gesehene Titel (video_titles) und Thumbnails (thumbnails); Abos wie bei allen Kanälen (Tagesmaximum). „Weg“ (gone) = ein Video, das die Datenkrake seit mehr als 30 Tagen vor dem Snapshot nirgends mehr gesehen hat (keine Messung, kein Titel, kein Thumbnail), vermutlich gelöscht oder privat. Die Tage seit dem letzten Upload rechnet die Folie aus dem Datum. Willkommens-Kommentare von Creator-Accounts der 39 Kanäle kommen aus der privaten Kommentartabelle (Prod-Aggregat). n = 12 Videos, Aufrufe gemessen 24. September 2026 bis 30. Oktober 2026, Stand 30. Okt. 2026.
 
-### 52. Wachstums-Champion
+### 49. Wachstums-Champion
 
 *Linus & Jan · Zusammenhang · 1,5 Min.*
 
@@ -486,13 +474,13 @@ _[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempe
 
 *Methode:* Abo-Verlauf FERNBEDIENT (höchster angezeigter Wert je Tag, unter 1.000 genau). „Wer wächst am schnellsten?“ wie im Kiosk: letzter Wert je Berliner Tag über die ganze Erfassung, Wachstum je 30 Tage = (letzter / erster Wert) hoch (30 / Tage) minus 1, Kanäle mit mindestens vier Messtagen und sieben Tagen Abstand. Vergleich: Abo-Zuwachs aller Kanäle im selben Zeitraum wie unserer (erster bis letzter Messtag von FERNBEDIENT), umgerechnet auf die Zeit, die sie für unseren Zuwachs brauchen. Uploads pro Woche wie im Kiosk: (Uploads − 1) / Wochen zwischen erstem und letztem Upload. n = 118 Messtage, 2026-06-28 – 2026-10-30, Stand 30. Okt. 2026.
 
-**Danach** übernimmt Jan mit Folie 53 Hof: „Bleibt noch das Gastspiel, in der Szene längst ein Begriff: Es kam schon in 26 Videos von 5 Kanälen vor.“
+**Danach** übernimmt Jan mit Folie 50 Hof: „Bleibt noch das Gastspiel, in der Szene längst ein Begriff: Es kam schon in 26 Videos von 5 Kanälen vor.“
 
-## Danke + Fragen · ab Folie 54
+## Danke + Fragen · ab Folie 51
 
-**Stichwort davor** (Jan, Folie 53 Hof): „[Nur wenn die Live-Folie kommt:] Eine Live-Zahl hat Linus noch.“ [Übergabe an Linus]
+**Stichwort davor** (Jan, Folie 50 Hof): „[Nur wenn die Live-Folie kommt:] Eine Live-Zahl hat Linus noch.“ [Übergabe an Linus]
 
-### 54. Live: Aufrufe im Raum
+### 51. Live: Aufrufe im Raum
 
 *Linus · Zusammenhang · 0,5 Min.*
 
@@ -512,7 +500,7 @@ Und damit kommen wir zum Schluss.
 
 *Methode:* Basis für den Live-Zähler: je Kanal die Videos der sieben Tage vor dem Snapshot mit ihrer letzten Aufrufzahl und deren Messzeit (genau das, was die offene API liefert); der Browser summiert die Anwesenden und zieht beim ersten Abruf nach Vortragsbeginn diese Werte ab. Dazu das neueste lange Video von Spiel und Zeug. Aufrufe seit dem 24.08.2026 zählen ab dem ersten Bild. n = 68 Videos, 2026-10-23T17:08:06 – 2026-10-30T17:08:06, Stand 30. Okt. 2026.
 
-### 55. Danke
+### 52. Danke
 
 *Linus & Jan · Titel · 0,75 Min.*
 

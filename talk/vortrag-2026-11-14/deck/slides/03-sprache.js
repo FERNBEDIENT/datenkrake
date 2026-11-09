@@ -409,7 +409,7 @@
     speaker: "jan",
     type: "schaufenster",
     minutes: 0.75,
-    steps: 1,
+    steps: 3,
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt;
       var fact = ctx.fact();
@@ -460,7 +460,8 @@
       el._cards = cards;
     },
     step: function (el, ctx, n) {
-      (el._cards || []).forEach(function (c) { setLines(c.card, n >= 1 ? c.who : c.ask); });
+      // one click per card, left to right
+      (el._cards || []).forEach(function (c, i) { setLines(c.card, n > i ? c.who : c.ask); });
     },
   });
 

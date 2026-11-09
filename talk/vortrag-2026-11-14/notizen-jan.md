@@ -1,6 +1,6 @@
 # Notizen Jan
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 30. Okt. 2026, 19:38 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Jan. Daten: 30. Okt. 2026. Erzeugt 5. Nov. 2026, 00:24 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -254,7 +254,7 @@ Jetzt kommen die längsten Wörter, die ihr je gesagt habt, so wie YouTubes auto
 
 _[Raum kurz raten lassen, 5 s]_
 
-_[auf Klick: Auflösung]_
+_[pro Klick eine Karte auflösen: offenbar, Däumchen, YAML]_
 
 Manche Wörter gehören einer einzigen Person. Ratet mal: Wer sagt „offenbar“? Wer sagt „Däumchen“? Und wer sagt nie „YAML“?
 
@@ -262,13 +262,13 @@ Manche Wörter gehören einer einzigen Person. Ratet mal: Wer sagt „offenbar�
 
 **Sonst:** [Klick] „Offenbar“ sagt fast nur Spiel und Zeug: 508 von 530.
 
-**[nur wenn smartrev da]** „Däumchen“ gehört Jörg, 287 von 293. Alle anderen sagen einfach Daumen.
+**[nur wenn smartrev da]** [Klick] „Däumchen“ gehört Jörg, 287 von 293. Alle anderen sagen einfach Daumen.
 
-**Sonst:** „Däumchen“ sagt fast nur smartrev, 287 von 293, alle anderen sagen einfach Daumen.
+**Sonst:** [Klick] „Däumchen“ sagt fast nur smartrev, 287 von 293, alle anderen sagen einfach Daumen.
 
-**[nur wenn Spiel und Zeug da]** Und „YAML“ hat Andreas in 1 Mio. gesprochenen Wörtern kein einziges Mal gesagt.
+**[nur wenn Spiel und Zeug da]** [Klick] Und „YAML“ hat Andreas in 1 Mio. gesprochenen Wörtern kein einziges Mal gesagt.
 
-**Sonst:** Und „YAML“ hat Spiel und Zeug in 1 Mio. gesprochenen Wörtern kein einziges Mal gesagt.
+**Sonst:** [Klick] Und „YAML“ hat Spiel und Zeug in 1 Mio. gesprochenen Wörtern kein einziges Mal gesagt.
 
 **[nur wenn smarterkram da]** Am häufigsten sagt es hier im Raum Olli, 106-mal in 27 Videos.
 
@@ -416,17 +416,7 @@ _[nur wenn Spiel und Zeug da: zu Andreas schauen]_
 
 *Methode:* Wochen am Stück mit mindestens einem Upload (Shorts zählen mit, Wochen ab Montag in Berliner Zeit, nur heute öffentliche Videos), je Kanal die längste Serie (bei zwei gleich langen die jüngere) und die laufende (bis zur Woche des Snapshots); dazu nur lange Videos. Spiel und Zeug: Samstage ab 04.01.2025 bis zum letzten Samstag vor dem Snapshot mit einem langen Video, davon zwischen 9:00 und 9:04 Uhr. n = 39 Kanäle, Stand 30. Okt. 2026.
 
-### 36. Gleichzeitig
-
-*Jan · Schaufenster · 0,5 Min.*
-
-Manchmal ist die Szene erstaunlich synchron. An diesem Tag gingen innerhalb von 44 Sekunden 10 Kanäle online. Das war der gemeinsame Community-Showcase, bei dem sich die deutschsprachigen Home-Assistant-Kanäle gegenseitig vorgestellt haben, deshalb heißt die Hälfte der Videos auch gleich.
-
-Einige von euch waren dabei und haben die Uhrzeit fast auf die Sekunde gehalten. So pünktlich waren wir mit unserem eigenen Kanal übrigens nie.
-
-*Methode:* Lange Videos der 39 Kanäle, die am 09.09.2024 zwischen 17:00:00 und 17:01:59 Uhr Berliner Zeit erschienen sind, auf die Sekunde (published_at). n = 10 Kanäle, 2024-09-09 – 2024-09-09, Stand 30. Okt. 2026.
-
-### 37. Weihnachten
+### 36. Weihnachten
 
 *Jan · Schaufenster · 0,5 Min.*
 
@@ -442,13 +432,13 @@ Für diese Saison zählt die Datenkrake bisher 0 Weihnachtstitel, ihr habt also 
 
 *Methode:* Weihnachtstitel = „Weihnacht“, „Christmas“, „Advent“ oder „Nikolaus“ in irgendeiner Titelversion, die wir gesehen haben (video_titles und heutiger Titel), 39 Kanäle, Berliner Datum; Saison = 1. August bis Ende Februar. Median = mittlerer Tag der Weihnachtstitel ab August je Saison. Black Friday = „Black Friday“, „Black Week“ oder „Cyber Monday“ im Titel, je Jahr. Die Überschrift nimmt den mittleren der Saison-Mediane. n = 140 Videos, 2019-08-01 – 2026-10-30, Stand 30. Okt. 2026. Für Nachfragen: „Black Friday“ stand 2023 in 0 Titeln, 2024 in 21 und 2025 in 12.
 
-**Danach** übernimmt Linus mit Folie 38 Kapitel Thumbnails & Titel: „Kapitel fünf: das Schaufenster, also Thumbnails und Titel.“
+**Danach** übernimmt Linus mit Folie 37 Kapitel Thumbnails & Titel: „Kapitel fünf: das Schaufenster, also Thumbnails und Titel.“
 
-## 06 Geld & Produkte · ab Folie 44
+## 06 Geld & Produkte · ab Folie 42
 
-**Stichwort davor** (Linus, Folie 43 Titelwörter mit Besitzer): „Bleibt die Frage, womit ihr das alles bezahlt, und die stellt Jan.“ [Übergabe an Jan]
+**Stichwort davor** (Linus, Folie 41 Titelwörter mit Besitzer): „Bleibt die Frage, womit ihr das alles bezahlt, und die stellt Jan.“ [Übergabe an Jan]
 
-### 44. Kapitel: Geld & Produkte
+### 42. Kapitel: Geld & Produkte
 
 *Jan · Kapitel · 0,25 Min.*
 
@@ -456,23 +446,23 @@ Kapitel sechs: Geld. Sponsoring zahlt bei vielen von euch die Miete, und genau s
 
 *Methode:* Amazon-Links in der aktuellen Beschreibung von 9.628 langen Videos, Rabattcodes in allen gespeicherten Beschreibungsfassungen, Sponsor-Ansagen in den Untertiteln; Einzelheiten auf den nächsten Folien. Stand 30. Okt. 2026.
 
-### 45. Werbung und Abo-Bitte
+### 43. Werbung und Abo-Bitte
 
 *Jan · Zusammenhang · 0,75 Min.*
 
 _[Raum raten lassen, 10 s]_
 
-_[auf Klick: Auflösung zeigen]_
+_[erster Klick: Sponsor, zweiter Klick: Abo-Bitte]_
 
 Eine Frage, die ihr euch bei jedem Video stellt: Wo kommt der Sponsor hin, und wo die Bitte ums Abo? Wir haben in euren Untertiteln nach den typischen Sätzen gesucht. Was schätzt ihr?
 
 [Klick] Der Sponsor kommt nach vorn: 86 % der Ansagen fallen in die erste Hälfte, im letzten Viertel liegen gerade mal 4 %.
 
-Die Bitte ums Abo gehört dagegen in den Abspann, 64 % davon kommen im letzten Viertel. Abgesprochen hat das vermutlich niemand, trotzdem machen es fast alle so.
+[Klick] Die Bitte ums Abo gehört dagegen in den Abspann, 64 % davon kommen im letzten Viertel. Abgesprochen hat das vermutlich niemand, trotzdem machen es fast alle so.
 
 *Methode:* Gesprochene Stichworte in den Transkripten langer Videos (ohne Shorts, ohne Livestreams und Premieren ab einer Stunde), je Video die erste Fundstelle als Anteil der Laufzeit. Sponsor-Ansage = „dieses Video wird unterstützt von“, „Sponsor des heutigen Videos“, „heutiger Partner“, „gesponsert von“, „kommen wir zum Sponsor“ und Ähnliches, ohne „nicht gesponsert“; Abo-Bitte = „abonnieren“, „Glocke“, „Daumen nach oben“, „ein Like“ und Ähnliches. Fenster: eine Untertitelzeile und die nächste. Die Sponsor-Liste findet nur angesagte Werbung und nicht jeden Werbeblock; die Zahlen sagen also, wo die Ansage kommt, nicht wie oft es Werbung gibt. n = 5.359 lange Videos mit Transkript von 38 Kanälen, davon 194 mit Sponsor-Ansage und 3.986 mit Abo-Bitte; 2011-11-04 – 2026-10-30, Stand 30. Okt. 2026. Ohne Spiel und Zeug, den Kanal mit den meisten Ansagen, liegen 5,2 % der Sponsor-Ansagen im letzten Viertel.
 
-### 46. Aqara-Welle
+### 44. Aqara-Welle
 
 *Jan · Zusammenhang · 0,75 Min.*
 
@@ -484,7 +474,7 @@ Keine andere Marke kam je auf mehr als 4 Kanäle in einer Woche. Ein paar von eu
 
 *Methode:* Eine Marke zählt in einem Video, wenn eine Zeile der Beschreibung (irgendeine gespeicherte Fassung) sie nennt und einen Rabattcode oder einen Werbehinweis trägt („Werbung“, „Sponsor“, „Kooperation“, „unterstützt von“ …; reine Affiliate-Linklisten zählen nicht), oder wenn sie im Transkript höchstens 20 Sekunden neben „Sponsor“, „Werbung“, „unterstützt von“, „mit meinem Code“ und Ähnlichem fällt. Eine feste Markenliste, 39 Kanäle. Welle = die meisten verschiedenen Kanäle einer Marke innerhalb von 72 Stunden; zum Vergleich die breiteste Woche jeder anderen Marke. Ohne LLM-Daten. Uploads vom 4. Oktober 2026 bis 7. Oktober 2026, jedes Video von Hand gelesen; die nächstbreiteste Welle hatte SwitchBot im Oktober 2024. Reine Amazon-Linklisten zählen nicht. n = 603 Videos mit einer der 54 Marken, 2016-01-31 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 47. Akara
+### 45. Akara
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -502,29 +492,13 @@ Bleiben wir bei Aqara. Das hier sind vier Wörter aus euren automatischen Untert
 
 *Methode:* Markennamen in YouTubes automatischen Untertiteln (nicht übersetzt) der 39 Kanäle, gezählt im ganzen Text eines Videos. Richtig = so geschrieben wie vom Hersteller (auch getrennt); falsch = eine von Hand ausgewählte Verhörung („Akara“, „Dreamy“, „Naval“, „Switchboard“ …), gefunden über Lautähnlichkeit in Videos, deren Beschreibung die Marke nennt, und im Zusammenhang gelesen. Die Liste der Verhörungen ist eine Untergrenze. sevDesk: von Hand gesammelte Schreibweisen in den Videos mit sevDesk in der Beschreibung. n = 7.647 Videos mit automatischen Untertiteln, 2011-11-04 – 2026-10-30, Stand 30. Okt. 2026. sevDesk: 76 Nennungen in 24 Videos, richtig geschrieben in 0 Transkripten.
 
-### 48. Ein Gerät
-
-*Jan · Schaufenster · 0,75 Min.*
-
-_[Raum raten lassen, 10 s]_
-
-_[auf Klick: die Zahlen]_
-
-Jetzt die Produkte. Welches dieser vier Geräte stand bei den meisten Kanälen im Titel: der Präsenzmelder, die Kamera, das Schloss oder das NAS?
-
-[Klick] Gleichstand: Aqaras FP2 und das UGREEN DXP4800 Plus stehen bei je 11 von 39 Kanälen im Titel. Dass ausgerechnet ein NAS hier vorn liegt, hätten wir auch nicht gedacht.
-
-Der FP2 ist schon seit Juli 2022 dabei, das NAS erst seit Mai 2024.
-
-*Methode:* Einzelgeräte im Titel: ein Kanal zählt, wenn das genaue Modell in irgendeiner Titelfassung eines seiner Videos steht (A/B-Titel und Shorts eingeschlossen, Groß- und Kleinschreibung und Sonderzeichen egal). Nur das genaue Modell: kein DXP4800 Pro oder GT, kein Lock Ultra Max, kein Nuki Smart Lock Ultra. Produktfamilien (Raspberry Pi, FRITZ!Box, ESP32) zählen nicht. Eine Suche über alle Wortfolgen mit Ziffer in den Titeln fand kein Einzelgerät bei mehr Kanälen. n = 14.862 Videos, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026. Ohne Shorts liegt der FP2 mit 11 Kanälen vor dem NAS mit 10.
-
-### 49. Links
+### 46. Links
 
 *Jan · Zusammenhang · 0,75 Min.*
 
 _[bei „Rekord“ auf die Karte rechts zeigen]_
 
-Wo wir schon bei Geräten sind: Die meisten davon verlinkt ihr in der Beschreibung. Dort stehen 132.000 Links, und wir haben nachgeschaut, wohin sie führen. 38 % gehen zu Amazon, und ungefähr genauso viele, 40 %, zu euch selbst, also zu euren Websites, Social-Media-Profilen und Unterstützer-Seiten.
+Wo wir schon bei Marken sind: Ihre Geräte verlinkt ihr meistens in der Beschreibung. Dort stehen 132.000 Links, und wir haben nachgeschaut, wohin sie führen. 38 % gehen zu Amazon, und ungefähr genauso viele, 40 %, zu euch selbst, also zu euren Websites, Social-Media-Profilen und Unterstützer-Seiten.
 
 Andere Partnerprogramme als Amazon kommen zusammen auf 0,8 %. Bei 7 % der Links sehen wir nur einen eigenen Kurzlink und nicht, wohin er führt.
 
@@ -532,7 +506,7 @@ Eine typische Beschreibung hat 12 Links. Den Rekord hält Jan Pörtner mit 79 Li
 
 *Methode:* Alle Links (http/https) in der aktuellen Beschreibung langer Videos der 39 Kanäle, jeder Link einzeln gezählt, auch wenn er als Vorlage in vielen Beschreibungen steht. Einteilung nach Adresse über eine Handliste: Amazon (amzn.to, amazon.*, link.amazon und Ähnliches), andere Partnerprogramme (AliExpress-, eBay-, Awin-, Tradedoubler-Links …), eigene Seiten der Creator (Blog, Forum, Podcast), eigene Kurzlinks, deren Ziel wir nicht sehen (jp-ho.me, zeug.cool, haus-auto.com …), Social Media, YouTube-Videos und Playlists, Unterstützen und eigene Produkte (Patreon, PayPal, Kanalmitgliedschaft, Merch, Kurse), Wissen (GitHub, Home-Assistant-Doku, Foren), Hersteller und Shops, fremde Kurzlinks (bit.ly …), Rest. n = 9.628 lange Videos, 131.693 Links, 2008-02-21 – 2026-10-30, Stand 30. Okt. 2026. Rekord: „Cloudflare down, Sicherheitslücke bei UniFi Access, Black Friday Deals 2025 | Jans Netzwerk News #3“ vom 23. November 2025; Platz zwei hat 76 Links.
 
-### 50. Rabattcodes
+### 47. Rabattcodes
 
 *Jan · Schaufenster · 1 Min.*
 
@@ -562,7 +536,7 @@ Wie wir überhaupt zu diesen 103 Abos gekommen sind, erzählen wir jetzt zu zwei
 
 *Methode:* Rabattcodes in allen gespeicherten Fassungen der Videobeschreibungen (seit Mai 2026 gelesen). Code = das Wort nach „Code“, „Rabattcode“, „Gutscheincode“ und Ähnlichem (oder vor „als Code“), Links vorher entfernt; es zählt, wenn es eine Ziffer enthält, in Großbuchstaben steht oder den Namen des Kanals enthält. Prozentsatz = die Zahl mit „%“ oder „Prozent“, die in derselben Zeile am nächsten am Code steht (bei „bis zu 30 % + zusätzliche 5 % mit dem Code …“ also die 5). Regelbasiert, nicht jeder Code von Hand geprüft. Amazon-Link = Link auf amzn.to, amazon.*, link.amazon, amzlink.to oder amzn.eu in der aktuellen Beschreibung. 481 Codes von 29 Kanälen in 976 Videos; 5 oder 10 Prozent bei 53 % der 294 Kombinationen aus Kanal, Code und Prozentsatz. Rekord: SIMON42, 6 Videos vom 18. Februar 2026 bis 13. September 2026. n = 12.854 Videos mit gespeicherter Beschreibung, Stand 30. Okt. 2026.
 
-### 51. Selbstexperiment
+### 48. Selbstexperiment
 
 *Linus & Jan · Schaufenster · 1,5 Min.*
 
@@ -584,7 +558,7 @@ _[Willkommens-Kommentare stehen nur auf der Folie, wenn das Prod-Aggregat da ist
 
 *Methode:* Unser eigener Kanal FERNBEDIENT: Videoliste, Aufrufe = höchste gemessene Zahl je Video mit dem Tag dieser Messung (views_measured; die langen Videos werden seltener abgefragt, die Summe ist eine Untergrenze), summiert; A/B-Tests des ersten langen Videos = gesehene Titel (video_titles) und Thumbnails (thumbnails); Abos wie bei allen Kanälen (Tagesmaximum). „Weg“ (gone) = ein Video, das die Datenkrake seit mehr als 30 Tagen vor dem Snapshot nirgends mehr gesehen hat (keine Messung, kein Titel, kein Thumbnail), vermutlich gelöscht oder privat. Die Tage seit dem letzten Upload rechnet die Folie aus dem Datum. Willkommens-Kommentare von Creator-Accounts der 39 Kanäle kommen aus der privaten Kommentartabelle (Prod-Aggregat). n = 12 Videos, Aufrufe gemessen 24. September 2026 bis 30. Oktober 2026, Stand 30. Okt. 2026.
 
-### 52. Wachstums-Champion
+### 49. Wachstums-Champion
 
 *Linus & Jan · Zusammenhang · 1,5 Min.*
 
@@ -608,7 +582,7 @@ _[Die Abo-Karte rechts ist live; ohne Netz zeigt sie den Snapshot mit Zeitstempe
 
 *Methode:* Abo-Verlauf FERNBEDIENT (höchster angezeigter Wert je Tag, unter 1.000 genau). „Wer wächst am schnellsten?“ wie im Kiosk: letzter Wert je Berliner Tag über die ganze Erfassung, Wachstum je 30 Tage = (letzter / erster Wert) hoch (30 / Tage) minus 1, Kanäle mit mindestens vier Messtagen und sieben Tagen Abstand. Vergleich: Abo-Zuwachs aller Kanäle im selben Zeitraum wie unserer (erster bis letzter Messtag von FERNBEDIENT), umgerechnet auf die Zeit, die sie für unseren Zuwachs brauchen. Uploads pro Woche wie im Kiosk: (Uploads − 1) / Wochen zwischen erstem und letztem Upload. n = 118 Messtage, 2026-06-28 – 2026-10-30, Stand 30. Okt. 2026.
 
-### 53. Hof
+### 50. Hof
 
 *Jan · Schaufenster · 0,75 Min.*
 
@@ -638,13 +612,13 @@ Und weil wir auf einem Hof sind: Hühner kommen in 29 Videos vor. Das Wort Trakt
 
 *Methode:* „Gastspiel“ in einer Titelversion, einer Beschreibung oder im Transkript (automatische Untertitel) der 39 Kanäle, ein Video zählt einmal; ein Treffer von 2021 ohne Bezug zum Event („halte das Gastspiel an“) ist ausgenommen. Kommentare zählen nicht (die Begriffs-Trends im Kiosk zählen sie mit). „Traktor“ im Transkript mit Handbewertung jedes Treffers (echt, verhörter „Aktor“, „Extraktor“, unklar); neue, unbewertete Treffer stehen in traktor_unlabelled. Hühner = „Hühner…“ (auch Hühnerstall, Hühnerklappe) in Titel, Beschreibung oder Transkript. n = 26 Videos, Stand 30. Okt. 2026.
 
-**Danach** übernimmt Linus mit Folie 54 Live: Aufrufe im Raum: „Während wir hier geredet haben, ist da draußen einiges passiert.“
+**Danach** übernimmt Linus mit Folie 51 Live: Aufrufe im Raum: „Während wir hier geredet haben, ist da draußen einiges passiert.“
 
-## Danke + Fragen · ab Folie 55
+## Danke + Fragen · ab Folie 52
 
-**Stichwort davor** (Linus, Folie 54 Live: Aufrufe im Raum): „Und damit kommen wir zum Schluss.“ [Übergabe an beide]
+**Stichwort davor** (Linus, Folie 51 Live: Aufrufe im Raum): „Und damit kommen wir zum Schluss.“ [Übergabe an beide]
 
-### 55. Danke
+### 52. Danke
 
 *Linus & Jan · Titel · 0,75 Min.*
 

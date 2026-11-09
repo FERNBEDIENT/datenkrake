@@ -1,5 +1,5 @@
 /* 06-thumbnails: chapter 05 „Thumbnails & Titel“ (Linus), see GLIEDERUNG.md.
- * Slides: kapitel-thumbnails, farbe, gesichter, elf-titel, kein-rezept, sowie.
+ * Slides: kapitel-thumbnails, farbe, gesichter, elf-titel, sowie.
  * Every number comes from deck-data.json (facts.<slide-id>); room-dependent picks are made
  * from ctx.room at render time. */
 (function () {
@@ -11,24 +11,6 @@
   function dm(F, iso) {
     var s = F.dateNum(iso);
     return s.length >= 6 ? s.slice(0, 6) : s;
-  }
-
-  // First and last date of a fact window "2026-05-25 – 2026-10-30"
-  function windowStart(win) {
-    var m = /^(\d{4}-\d{2}-\d{2})/.exec(win || "");
-    return m ? m[1] : null;
-  }
-  function windowEnd(win) {
-    var m = /(\d{4}-\d{2}-\d{2})\s*$/.exec(win || "");
-    return m ? m[1] : null;
-  }
-
-  // "Jan. bis Okt. 2026" (the year once when both ends share it)
-  function monthRange(F, a, b) {
-    if (!a || !b) return "";
-    var ma = F.monthShort(a), mb = F.monthShort(b);
-    if (a.slice(0, 4) === b.slice(0, 4)) ma = ma.replace(/\s*\d{4}$/, "");
-    return ma + " bis " + mb;
   }
 
   // Thresholds the pipeline puts into the fact's values, so the context line names them
@@ -419,55 +401,6 @@
       p.tile.setState(n >= 1 ? p.after : p.before);
       setRevealRow(p.row, n >= 1);
       ctx.kit.reveal(p.card, n >= 1);
-    },
-  });
-
-  // ---------- 44. Kein Rezept: question mark or not, the audience does not care ----------
-  Deck.slide({
-    id: "kein-rezept",
-    title: "Kein Rezept",
-    part: "thumbnails",
-    speaker: "linus",
-    type: "zusammenhang",
-    minutes: 0.75,
-    skip: function (ctx) { var x = ctx.fact().values; return !x || x.question_won == null || x.no_question_won == null; },
-    render: function (el, ctx) {
-      var K = ctx.kit, F = ctx.fmt;
-      var f = ctx.fact();
-      var x = f.values || {};
-      var duels = x.question_duels != null ? x.question_duels : x.question_won + x.no_question_won;
-      var headline = "Dem Publikum ist ein Fragezeichen im Titel egal: " + F.num(x.question_won) + " zu " + F.num(x.no_question_won);
-      var v = K.view(el, { headline: headline, layout: "12", fill: true });
-      var a = windowStart(f.window), b = windowEnd(f.window);
-      var since = ctx.value("titel.values.start_date", null);
-      var g = K.graphCard({
-        header: "Titel-Duelle mit Fragezeichen", minHeight: "calc(160px * var(--deck-zoom))",
-        context: F.num(duels) + " Duelle aus " + F.num(x.tests) + " Titel-Tests von " + F.num(x.channels) +
-          " Kanälen: heutiger gegen abgelösten Titel, genau einer mit Fragezeichen. " +
-          (a && b ? "Videos veröffentlicht " + monthRange(F, a, b) : "") +
-          (since ? ", Tests beobachtet seit dem " + F.date(since) : "") + ".",
-      });
-      v.add(g, { fill: true });
-      // Axis just past the longer bar, so the coin-flip line (half of all duels) sits between the bar ends.
-      var sc = ctx.charts.scale(Math.max(x.question_won, x.no_question_won), 3);
-      var inst = ctx.charts.bars(g.chartEl, {
-        unit: "Duelle, in denen das Publikum diesen Titel wählte", sort: "none", labels: "highlight",
-        rows: [
-          { label: "Titel mit Fragezeichen", value: x.question_won, showLabel: true },
-          { label: "Titel ohne Fragezeichen", value: x.no_question_won, showLabel: true },
-        ],
-        format: F.num, axisFormat: F.num,
-        max: sc.max, interval: sc.step,
-        ref: { value: duels / 2, label: "Münzwurf" },
-      });
-      // Two bars in a card that fills the slide: let them be thick instead of the list default.
-      inst.setOption({ series: [{ barMaxWidth: 120, barCategoryGap: "40%" }] });
-      var longer = Math.max(x.question_won, x.no_question_won);
-      var data = (inst.getOption().series[0].data || []).map(function (d) {
-        var dx = inst.convertToPixel({ xAxisIndex: 0 }, longer) - inst.convertToPixel({ xAxisIndex: 0 }, d.value);
-        return Object.assign({}, d, { label: Object.assign({}, d.label, { offset: [dx, 0] }) });
-      });
-      inst.setOption({ series: [{ data: data }] });
     },
   });
 

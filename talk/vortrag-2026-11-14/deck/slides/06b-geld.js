@@ -1,7 +1,7 @@
 /* 06b-geld: chapter 06 „Geld & Produkte“ (Jan), between Thumbnails & Titel and the
  * FERNBEDIENT experiment. See GLIEDERUNG.md and recherche-sponsoren/VERIFY.md (only verified
  * findings). Every number comes from deck-data.json (facts werbung-wo, aqara-welle, akara,
- * ein-geraet, codes, champion) and is formatted with Fmt; counts that depend on the room are
+ * links, codes, champion) and is formatted with Fmt; counts that depend on the room are
  * computed from ctx.room at render time. FERNBEDIENT never counts as a creator in the room.
  * Tone (brief): sponsoring pays the creators' rent. Nothing here ranks who advertises most or
  * says anything about disclosure. */
@@ -107,7 +107,8 @@
   // ---------- werbung-wo (raten) ----------
   // Two rows like small multiples: where the first sponsor read and the first request to
   // subscribe sit in a long video (tenths of the running time). Step 0: the empty rows; step 1:
-  // the bars and a band over the last quarter with its share.
+  // the sponsor bars with the first-half band and its share; step 2: the same for the request
+  // to subscribe, and the answer in the headline.
   var WO_Q = "Wo im Video kommt der Sponsor, wo die Bitte ums Abo?";
   var WO_KINDS = [
     { kind: "sponsor", title: "Sponsor-Ansage", band: [0, 50], bandLabel: "erste Hälfte", bandPos: "insideTop" },
@@ -141,10 +142,12 @@
     });
     var inst = C.init(el, { animationDurationUpdate: 400, title: titles, grid: grids, xAxis: xAxes, yAxis: yAxes, series: series });
     var barW = Math.max(4, (((el.clientWidth || 1000) - yLab - 16 * z) / 10) * 0.78);
-    // the bars exist in both states (height 0 before the click), so the layout never changes
-    inst._show = function (on) {
+    // the bars exist in every state (height 0 before their click), so the layout never changes;
+    // _show(k) shows the first k panels
+    inst._show = function (k) {
       inst.setOption({
-        series: panels.map(function (p) {
+        series: panels.map(function (p, i) {
+          var on = i < k;
           return {
             barWidth: barW,
             data: p.shares.map(function (s, b) {
@@ -157,7 +160,7 @@
         }),
       });
     };
-    inst._show(false);
+    inst._show(0);
     return inst;
   }
 
@@ -168,7 +171,7 @@
     speaker: "jan",
     type: "zusammenhang",
     minutes: 0.75,
-    steps: 1,
+    steps: 2,
     skip: function (ctx) { return !(ctx.fact().series || []).length; },
     enter: watchCharts,
     leave: unwatchCharts,
@@ -207,11 +210,12 @@
     step: function (el, ctx, n) {
       var p = el._p;
       if (!p) return;
-      var on = n >= 1;
-      p.headline.show(on);
-      setRevealRow(p.row, on);
-      ctx.kit.reveal(p.card, on);
-      p.chart._show(on);
+      // one click per row: first the sponsor, then the request to subscribe and the answer
+      p.headline.show(n >= 2);
+      setRevealRow(p.row, n >= 2);
+      ctx.kit.reveal(p.card, n >= 1);
+      p.card.rows.forEach(function (r, i) { ctx.kit.reveal(r, n > i); });
+      p.chart._show(n);
     },
   });
 
@@ -336,62 +340,6 @@
     },
   });
 
-  // ---------- ein-geraet (raten) ----------
-  // The four single devices with the most channels as sensor cards; the counts appear on the
-  // click, the leaders in orange, with how many of their channels are here today.
-  var GERAET_Q = "Welches einzelne Gerät stand bei den meisten Kanälen im Titel?";
-  Deck.slide({
-    id: "ein-geraet",
-    title: "Ein Gerät",
-    part: PART,
-    speaker: "jan",
-    type: "schaufenster",
-    minutes: 0.75,
-    steps: 1,
-    skip: function (ctx) { return (ctx.fact().rows || []).length < 4; },
-    render: function (el, ctx) {
-      var K = ctx.kit, F = ctx.fmt;
-      var fact = ctx.fact();
-      var top = (fact.rows || []).slice().sort(function (a, b) { return b.channels - a.channels || b.videos - a.videos || (a.device < b.device ? -1 : 1); }).slice(0, 4);
-      var maxCh = top[0].channels;
-      var leaders = top.filter(function (r) { return r.channels === maxCh; });
-      // the options in a fixed order that gives nothing away: by maker
-      var shown = top.slice().sort(function (a, b) { return (a.maker + a.device).localeCompare(b.maker + b.device, "de"); });
-      var here = {};
-      (fact.channels || []).forEach(function (r) {
-        if (r.ch !== SELF && ctx.room.has(r.ch)) here[r.device] = (here[r.device] || 0) + 1;
-      });
-      var total = ctx.value("meta.channels_visible", null);
-      var names = leaders.map(function (r) { return r.maker + " " + r.device; });
-      var answer = leaders.length > 1
-        ? joinAnd(names) + " standen bei je " + F.num(maxCh) + " von " + F.num(total) + " Kanälen im Titel"
-        : names[0] + " stand bei " + F.num(maxCh) + " von " + F.num(total) + " Kanälen im Titel";
-      var v = K.view(el, {
-        headline: GERAET_Q, layout: "6+6",
-        subtitle: "Ein Kanal zählt, wenn das genaue Modell in einem seiner Titel steht, A/B-Titel und Shorts eingeschlossen. " + stand(ctx),
-      });
-      var hl = guessHeadline(K, v.headline, GERAET_Q, answer);
-      var cards = shown.map(function (r) {
-        var c = K.sensorCard({ name: r.maker + " " + r.device, icon: r.icon, size: "xl", value: F.EMPTY, unit: F.NBSP, secondary: F.NBSP });
-        v.add(c);
-        return { card: c, row: r, lead: r.channels === maxCh };
-      });
-      el._p = { headline: hl, cards: cards, here: here };
-    },
-    step: function (el, ctx, n) {
-      var p = el._p, F = ctx.fmt;
-      if (!p) return;
-      var on = n >= 1;
-      p.headline.show(on);
-      p.cards.forEach(function (c) {
-        var h = p.here[c.row.device] || 0;
-        c.card.setValue(on ? F.num(c.row.channels) : F.EMPTY, on ? (c.row.channels === 1 ? "Kanal" : "Kanäle") : F.NBSP);
-        c.card.setSecondary(on ? (ctx.room.count() ? F.num(h) + " davon heute hier" : "seit " + F.monthLong(c.row.first_day)) : F.NBSP);
-        c.card.classList.toggle("tone-point", on && c.lead);
-      });
-    },
-  });
-
   // ---------- links ----------
   // Every link in the current descriptions of long videos, sorted into kinds by its address.
   // Amazon is the answer (orange); the record description and the typical one on the right.
@@ -491,18 +439,50 @@
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt, C = ctx.charts, h = K.h;
       var fact = ctx.fact(), val = fact.values || {}, rec = fact.record || {};
-      // one code per channel: the one in the most videos (ties: alphabetical)
-      var best = {};
+      // one code per channel, with as many different numbers on the wall as the codes allow
+      var byCh = {};
       (fact.rows || []).forEach(function (r) {
         if (!r.plain || r.ch === SELF || r.code.length > MAX_CODE_CHARS) return;
-        var b = best[r.ch];
-        if (!b || r.videos > b.videos || (r.videos === b.videos && r.code < b.code)) best[r.ch] = r;
+        (byCh[r.ch] = byCh[r.ch] || []).push(r);
       });
+      // a code that carries the channel name beats one with a first name (verdrahtet18, not Stefan17)
+      var named = function (r) { return r.code.toLowerCase().replace(/[^a-z]/g, "").indexOf(r.ch.replace(/[^a-z]/g, "").slice(0, 4)) >= 0 ? 1 : 0; };
+      var byCode = function (a, b) { return b.videos - a.videos || named(b) - named(a) || (a.code < b.code ? -1 : 1); };
       var byUse = function (a, b) { return b.videos - a.videos || (a.ch < b.ch ? -1 : 1); };
-      var all = Object.keys(best).map(function (k) { return best[k]; }).sort(byUse);
-      var room = all.filter(function (r) { return ctx.room.has(r.ch); });
-      var picks = room.slice(0, MAX_CODES);
-      if (picks.length < 6) picks = picks.concat(all.filter(function (r) { return !ctx.room.has(r.ch); }).slice(0, 6 - picks.length));
+      // up to n tiles from one code per channel: tiles with a number not shown yet come first,
+      // repeats fill the rest
+      function wall(rows, n) {
+        var used = {}, fresh = [], repeat = [];
+        rows.slice().sort(byUse).forEach(function (r) { if (used[r.pct]) repeat.push(r); else { used[r.pct] = 1; fresh.push(r); } });
+        return fresh.concat(repeat).slice(0, n).sort(byUse);
+      }
+      function spread(chs, n) {
+        // per channel its best code for each percentage it uses; then every combination, keeping
+        // the one with the most different numbers on the wall (ties: more videos, channel names)
+        var opts = chs.map(function (ch) {
+          var best = {};
+          byCh[ch].slice().sort(byCode).forEach(function (r) { if (!best[r.pct]) best[r.pct] = r; });
+          return Object.keys(best).map(function (k) { return best[k]; }).sort(byCode);
+        });
+        var combos = opts.reduce(function (t, o) { return t * o.length; }, 1);
+        if (combos > 20000) return wall(opts.map(function (o) { return o[0]; }), n);
+        var top = null, topKey = null, cur = [];
+        (function walk(i) {
+          if (i === opts.length) {
+            var w = wall(cur, n), pcts = {};
+            w.forEach(function (r) { pcts[r.pct] = 1; });
+            var key = [Object.keys(pcts).length, w.reduce(function (t, r) { return t + r.videos; }, 0), w.reduce(function (t, r) { return t + named(r); }, 0)];
+            if (!topKey || key[0] > topKey[0] || (key[0] === topKey[0] && (key[1] > topKey[1] || (key[1] === topKey[1] && key[2] > topKey[2])))) { top = w; topKey = key; }
+            return;
+          }
+          opts[i].forEach(function (r) { cur.push(r); walk(i + 1); cur.pop(); });
+        })(0);
+        return top || [];
+      }
+      var chs = Object.keys(byCh);
+      var roomChs = chs.filter(function (ch) { return ctx.room.has(ch); });
+      var picks = spread(roomChs, MAX_CODES);
+      if (picks.length < 6) picks = picks.concat(spread(chs.filter(function (ch) { return !ctx.room.has(ch); }), 6 - picks.length));
       var mixed = picks.some(function (r) { return !ctx.room.has(r.ch); }) && picks.some(function (r) { return ctx.room.has(r.ch); });
 
       var share = val.number_and_pct ? val.number_is_pct / val.number_and_pct : 0;
@@ -523,9 +503,9 @@
       var self = K.tile({ icon: "tag-off-outline", name: ctx.title(SELF), state: "Unbekannt", active: false });
       var grid = h("div", { style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "var(--ha-space-3)", alignContent: "start", flex: "1", minHeight: "0" } },
         tiles.map(function (t) { return t.tile; }).concat([self]));
-      var context = "Je Kanal der meistgenutzte Code mit dem Kanalnamen und einer Zahl am Ende, bei dem in derselben Zeile genau dieser Prozentsatz steht; " +
-        "aus allen gespeicherten Beschreibungen" + (mixed ? ". Blau: heute hier." : room.length ? ", nur Kanäle im Raum" +
-        (picks.length < room.length ? ", die " + F.num(picks.length) + " mit den meistgenutzten von " + F.num(room.length) + "." : ".") : ".") + " " + stand(ctx);
+      var context = "Je Kanal ein Code mit dem Kanalnamen und einer Zahl am Ende, bei dem in derselben Zeile genau dieser Prozentsatz steht, " +
+        "möglichst mit verschiedenen Zahlen; aus allen gespeicherten Beschreibungen" + (mixed ? ". Blau: heute hier." : roomChs.length ? ", nur Kanäle im Raum" +
+        (picks.length < roomChs.length ? ", " + F.num(picks.length) + " von " + F.num(roomChs.length) + "." : ".") : ".") + " " + stand(ctx);
       v.add(K.card({ content: [grid, h("div", { class: "context" }, context)], class: "ha-graph" }), { fill: true });
 
       // the two most frequent percentages next to a code, and their share of all

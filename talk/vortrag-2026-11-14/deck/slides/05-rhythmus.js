@@ -1,6 +1,6 @@
 /* 05-rhythmus: chapter 04 „Rhythmus“ (Jan), see GLIEDERUNG.md.
- * Every number comes from deck-data.json (facts.sonntag, uhrzeit, rennen, serie, gleichzeitig,
- * saison, was). Everything that names or counts creators in the room is computed from ctx.room
+ * Every number comes from deck-data.json (facts.sonntag, uhrzeit, rennen, serie, saison,
+ * was). Everything that names or counts creators in the room is computed from ctx.room
  * at render time; FERNBEDIENT never counts as a creator in the room.
  * Colour rule (CONTRACT.md): a chart with only creators in the room is grey with the answer in
  * orange; a chart that mixes room and scene uses blue for the room and says „Blau: heute hier.“ */
@@ -41,15 +41,6 @@
     return (rows || []).filter(function (r) { return r.ch !== SELF; });
   }
   // "09:00:27" → seconds of the day
-  function secOfDay(t) {
-    var p = String(t || "").split(":").map(Number);
-    return p.length === 3 && p.every(isFinite) ? p[0] * 3600 + p[1] * 60 + p[2] : null;
-  }
-  function hms(sec) {
-    var pad = function (x) { return (x < 10 ? "0" : "") + x; };
-    sec = ((Math.round(sec) % 86400) + 86400) % 86400;
-    return pad(Math.floor(sec / 3600)) + ":" + pad(Math.floor((sec % 3600) / 60)) + ":" + pad(sec % 60);
-  }
   // "8. Dezember" from a date string
   function dayMonthLong(F, iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
@@ -461,87 +452,6 @@
           }
           return { label: ctx.title(r.ch), key: r.ch, value: r.longest_weeks, labelText: label, color: named[r.ch] ? "point" : undefined };
         }),
-      });
-    },
-  });
-
-  // ---------- 38 gleichzeitig ----------
-  Deck.slide({
-    id: "gleichzeitig",
-    title: "Gleichzeitig",
-    part: PART,
-    speaker: "jan",
-    type: "schaufenster",
-    minutes: 0.5,
-    render: function (el, ctx) {
-      var K = ctx.kit, F = ctx.fmt, C = ctx.charts;
-      var f = ctx.fact();
-      var rows = notSelf(f.rows).slice().sort(function (a, b) { return a.seconds_after_17 - b.seconds_after_17; });
-      var win = windowOf(f);
-      var nCh = ctx.value("gleichzeitig.values.channels", null);
-      var span = ctx.value("gleichzeitig.values.span_seconds", null);
-      var firstS = rows.length ? rows[0].seconds_after_17 : 0;
-      // the channels inside the span (the values the headline names)
-      var inside = rows.filter(function (r) { return span == null || r.seconds_after_17 <= firstS + span; });
-      var lastIn = inside[inside.length - 1];
-      var here = inside.filter(function (r) { return ctx.room.has(r.ch); }).length;
-      var headline = ["Am " + (win ? F.dateLong(win[0]) : F.EMPTY) + " gingen " + F.num(nCh != null ? nCh : inside.length) + " Kanäle ",
-        { keep: "in " + F.plural(span, "Sekunde", "Sekunden") + " online" }];
-      if (here === inside.length && here > 1) headline.push(", alle sind heute hier");
-      else if (here > 0) headline.push(", " + F.num(here) + " davon " + (here === 1 ? "ist" : "sind") + " heute hier");
-
-      // Why: the title most of them share (emoji and punctuation left out).
-      var norm = function (t) { return String(t || "").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim(); };
-      var counts = {};
-      inside.forEach(function (r) { var k = norm(r.title); if (k) counts[k] = (counts[k] || 0) + 1; });
-      var common = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
-      var subtitle = common && counts[common] > 1
-        ? F.num(counts[common]) + " von " + F.num(inside.length) + " Videos heißen " + F.quote(common) + "."
-        : null;
-      var v = K.view(el, { headline: "–", subtitle: subtitle, fill: true, layout: "12" });
-      setHeadline(v.headline, headline);
-
-      var base = rows.length ? secOfDay(rows[0].time_local) - rows[0].seconds_after_17 : 0;
-      var g = K.graphCard({
-        context: "Lange Videos der " + (channelsVisible(ctx) != null ? F.num(channelsVisible(ctx)) + " " : "") +
-          "Kanäle am " + (win ? F.date(win[0]) : F.EMPTY) + " ab " + hms(base) + F.NBSP + "Uhr (Berliner Zeit), auf die Sekunde genau, n = " +
-          F.plural(rows.length, "Video", "Videos") + ". Blau: heute hier.",
-      });
-      v.add(g, { fill: true });
-
-      var z = zoomOf(el);
-      var text = C.color("text"), muted = C.color("muted");
-      var cats = rows.map(function (r) { return ctx.title(r.ch); });
-      var maxS = rows.length ? rows[rows.length - 1].seconds_after_17 : 60;
-      var step = 15;
-      var xMax = Math.ceil((maxS + 10) / step) * step;
-      el._chart = C.init(g.chartEl, {
-        grid: { left: Math.max.apply(null, cats.map(function (c) { return C.textWidth(c, 14 * z); }).concat([0])) + 12 * z,
-          right: 16 * z, top: 28 * z, bottom: 30 * z },
-        xAxis: { type: "value", min: 0, max: xMax, interval: step,
-          axisLabel: { formatter: function (s) { return hms(base + s); } } },
-        yAxis: { type: "category", inverse: true, data: cats, splitLine: { show: false },
-          axisLabel: { interval: 0, fontSize: 14 * z, margin: 12 * z,
-            color: function (c) { var r = rows[cats.indexOf(c)]; return r && ctx.room.has(r.ch) ? text : muted; } } },
-        series: [{
-          type: "scatter", symbolSize: 12 * z, silent: true,
-          itemStyle: { borderColor: C.color("card"), borderWidth: 2 * z, opacity: 1 },
-          data: rows.map(function (r) {
-            var edge = r === rows[0] || r === lastIn; // time labels only at the first and last upload of the span
-            return {
-              value: [r.seconds_after_17, ctx.title(r.ch)],
-              itemStyle: { color: C.color(ctx.room.has(r.ch) ? "room" : "rest") },
-              label: { show: edge, position: "right", distance: 10 * z, fontSize: 14 * z, fontWeight: 500, color: text, formatter: r.time_local },
-            };
-          }),
-          markArea: span != null && rows.length ? {
-            silent: true,
-            itemStyle: { color: C.color("muted"), opacity: 0.12 },
-            label: { show: true, position: "top", distance: 6 * z, color: text, fontSize: 14 * z, fontWeight: 500,
-              formatter: F.plural(span, "Sekunde", "Sekunden") },
-            data: [[{ xAxis: firstS }, { xAxis: firstS + span }]],
-          } : undefined,
-        }],
       });
     },
   });
