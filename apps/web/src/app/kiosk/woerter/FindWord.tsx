@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import type { KeywordGraph, KeywordResp, SearchResult, CommentHit, TranscriptHit } from "@/lib/api";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import { KioskKeywordMap } from "./KioskKeywordMap";
 
 type Status = "idle" | "searching" | "done";
 
-export function FindWord() {
-  const [input, setInput] = useState("");
+export function FindWord({ initial = "" }: { initial?: string }) {
+  const [input, setInput] = useState(initial);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [map, setMap] = useState<KeywordGraph | null>(null);
@@ -33,6 +34,7 @@ export function FindWord() {
     const trimmed = q.trim();
     setQuery(trimmed);
     if (trimmed.length < 2) {
+      ++reqId.current; // a search still on its way must not refill the cleared list
       setStatus("idle");
       setComments([]);
       setTranscripts([]);
@@ -54,6 +56,12 @@ export function FindWord() {
     }
     if (id === reqId.current) setStatus("done");
   }
+
+  // A word handed in through the URL is searched right away.
+  useEffect(() => {
+    if (initial.length >= 2) run(initial);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Indices of map nodes whose term matches the query (exact first, else prefix/substring).
   const highlight = useMemo(() => {
@@ -102,13 +110,19 @@ export function FindWord() {
         <input
           type="search"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value);
+            // emptied (keyboard's clear key, the field's ×): the old results go too
+            if (!e.target.value.trim()) run("");
+          }}
           placeholder="Ein Wort … (z. B. Matter, Hue, Akku)"
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
         />
-        <button type="submit">Suchen</button>
+        <button type="submit" disabled={status === "searching"}>
+          {status === "searching" ? "Sucht …" : "Suchen"}
+        </button>
       </form>
 
       {status === "done" && (
@@ -156,12 +170,12 @@ export function FindWord() {
           <div className="k-card-h"><span>So fällt das Wort in Videos</span></div>
           <div className="k-comments">
             {transcripts.slice(0, 8).map((t, i) => (
-              <div className="k-comment" key={i}>
+              <Link className="k-comment k-comment-link" key={i} href={`/kiosk/v/${t.video_id}?tab=inhalt`}>
                 <div className="k-comment-text">…{t.text}…</div>
                 <div className="k-comment-meta">
                   {t.channel_title ?? ""}{t.video_title ? ` · ${t.video_title}` : ""}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
@@ -172,7 +186,7 @@ export function FindWord() {
           <div className="k-card-h"><span>In Kommentaren</span></div>
           <div className="k-comments">
             {comments.slice(0, 8).map((h) => (
-              <div className="k-comment" key={h.id}>
+              <Link className="k-comment k-comment-link" key={h.id} href={`/kiosk/v/${h.video_id}?tab=community`}>
                 <div className="k-comment-top">
                   <span className="k-comment-author">{h.author_name ?? "(anonym)"}</span>
                   {h.like_count ? <span className="k-comment-likes">{fmtShort(h.like_count)} ♥</span> : null}
@@ -181,7 +195,7 @@ export function FindWord() {
                 <div className="k-comment-meta">
                   {h.channel_title ?? ""}{h.video_title ? ` · ${h.video_title}` : ""}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

@@ -16,6 +16,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { useTapGuard } from "./quizTapGuard";
 import { fmtPct } from "@/lib/fmt";
 
 function thumbHref(storagePath: string | null): string {
@@ -77,6 +78,8 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
     markPlayed();
   });
   const urgent = timerActive && remaining <= 3;
+  // the second tap of a double tap on the guest button or "Nächste Runde" lands here
+  const tapLive = useTapGuard(`${start}-${pos}`);
 
   // Report the play-through's tally to the gate once the final screen appears.
   const reportComplete = useGameComplete();
@@ -111,7 +114,7 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
   }
 
   function choose(sponsorName: string) {
-    if (revealed) return;
+    if (revealed || !tapLive()) return;
     setStarted(true); // first pick arms the clock for every round after this one
     setPicked(sponsorName);
     setAnswered((n) => n + 1);
@@ -230,8 +233,9 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
                 disabled={revealed}
               >
                 <div className="k-quiz-opt-title">{sponsor.name}</div>
+                {/* "Richtig!" only for a hit; after a miss the line below says "Daneben" */}
                 {revealed && isWinner ? (
-                  <div className="k-quiz-opt-meta">Richtig!</div>
+                  <div className="k-quiz-opt-meta">{isPick ? "Richtig!" : "Richtige Antwort"}</div>
                 ) : null}
               </button>
             );
@@ -246,10 +250,12 @@ export function SponsorQuiz({ rounds }: { rounds: SponsorQuizRound[] }) {
                 : timedOut
                   ? "Zeit abgelaufen. Das war " + winner?.name + "."
                   : "Daneben. Der Sponsor war " + winner?.name + "."}
-              {round.videoTitle && <span className="k-quiz-chan"> · {round.videoTitle}</span>}
+              {/* .k-quiz-chan is a line of its own, so no leading separator */}
+              {round.videoTitle && <span className="k-quiz-chan">{round.videoTitle}</span>}
             </div>
             <div className="k-quiz-actions">
-              <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>
+              {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+              {!showResults && <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>}
               {isLast ? (
                 <button type="button" className="k-quiz-btn" onClick={() => setDone(true)}>Ergebnis ansehen →</button>
               ) : (

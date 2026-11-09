@@ -13,6 +13,89 @@
    component (KioskCommenterMap / KioskKeywordMap read the canvas' own height). */
 .k-map-wrap canvas { height: var(--map-h, 560px); }
 
+/* A tapped link answers at once (kioskNav.tsx marks it until the next page is
+   there): tabs and sidebar rows take the active colour, everything else gets an
+   outline. If the page takes longer than a moment, the pane fades so a second
+   tap isn't the first thing a visitor tries. */
+.kiosk a[data-pending] { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.kiosk .k-tab[data-pending] { outline: none; color: var(--primary-color); border-bottom-color: var(--primary-color); }
+.kiosk :is(.k-nav-item, .k-chan, .k-menu-title)[data-pending] { outline: none; color: var(--primary-color); background: rgba(var(--rgb-primary-color), 0.12); }
+.kiosk.k-navigating .k-content { opacity: 0.6; transition: opacity 150ms ease 300ms; }
+
+/* Back button (KioskShell, kioskNav.tsx): a labelled pill floating at the lower
+   left of the content pane, the part of the 1.2 m panel every visitor reaches.
+   It gives way to the on-screen keyboard, which docks in the same place. */
+.k-main { position: relative; }
+.k-back-fab {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 48px);
+  height: 64px;
+  padding: 0 28px 0 20px;
+  border: 1px solid var(--divider-color);
+  border-radius: 32px;
+  background: var(--card-background-color);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  color: var(--primary-text-color);
+  font-size: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.k-back-fab svg { flex: 0 0 28px; width: 28px; height: 28px; fill: currentColor; }
+.k-back-fab span { overflow: hidden; text-overflow: ellipsis; }
+.kiosk .k-back-fab:active { border-color: var(--primary-color); color: var(--primary-color); }
+.kiosk:has(.k-osk) .k-back-fab { display: none; }
+/* room under the last row, so the pill never covers it at the end of a page */
+.k-main:has(> .k-back-fab) > .k-content { padding-bottom: 104px; }
+
+/* The page's tabs again at its end (TabPicker.tsx), as the quiz game picker's
+   tiles (whose rules only apply inside the quiz container, hence the copy);
+   upright only, where the top tab row is out of reach */
+@media (orientation: portrait) and (min-width: 871px) {
+  .k-tab-picker { display: block; padding: 20px 28px 28px; }
+  .k-tab-picker .k-game-picker-h {
+    margin-bottom: 14px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--secondary-text-color);
+  }
+  .k-tab-picker .k-game-picker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .k-tab-picker .k-game-pick {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 84px;
+    padding: 0 18px;
+    border: 1px solid var(--divider-color);
+    border-radius: 10px;
+    background: var(--secondary-background-color);
+    color: var(--primary-text-color);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.25;
+    touch-action: manipulation;
+  }
+  .k-tab-picker .k-game-pick svg { flex: 0 0 30px; width: 30px; height: 30px; fill: var(--primary-color); }
+  .k-tab-picker .k-game-pick:active { border-color: var(--primary-color); }
+  .k-tab-picker .k-game-pick.active:active { background: rgba(var(--rgb-primary-color), 0.24); }
+  .k-tab-picker .k-game-pick.active { border-color: var(--primary-color); background: rgba(var(--rgb-primary-color), 0.14); }
+}
+
+/* "Noch da?" before the idle reset (kioskIdle.ts): readable from a step back,
+   and the whole scrim answers a tap, not just the button */
+.k-idle { width: 520px; padding: 32px 32px 28px; text-align: center; }
+.k-idle .k-dialog-title { font-size: 30px; }
+.k-idle .k-dialog-lead { margin: 10px 0 0; font-size: 18px; }
+.k-idle-count { margin: 18px 0 26px; font-size: 72px; line-height: 1; color: var(--primary-color); font-variant-numeric: tabular-nums; }
+.k-idle .k-ha-btn { min-width: 220px; height: 64px; padding: 0 32px; border-radius: 32px; font-size: 20px; }
+
 @media (orientation: portrait) and (min-width: 871px) {
   /* ---- sidebar ---- */
   .k-nav-item,
@@ -49,7 +132,7 @@
      to show for it. Same answer as the quiz bar (ktoolbar): measure the bar and
      give up the date first, then spacing, then the labels of the inactive
      tabs. The quiz bar keeps its own rules. */
-  .k-toolbar:has(> .k-tabs):not(:has(> .k-tswitch)) { container: kbar / inline-size; }
+  .k-toolbar:has(> .k-tabs):not(.k-toolbar-quiz) { container: kbar / inline-size; }
 
   /* ---- notification drawer ---- */
   .k-drawer { width: 520px; }

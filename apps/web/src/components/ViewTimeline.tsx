@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { fmtNum, fmtShort } from "@/lib/fmt";
 import { useChartScrub, useDismissOutside } from "./ChartTap";
 
@@ -355,7 +356,7 @@ function MarkerPopover({
             </>
           );
           return it.href ? (
-            <a className="k-tl-pop-variant k-tl-pop-link" href={it.href} key={i}>{inner}</a>
+            <Link className="k-tl-pop-variant k-tl-pop-link" href={it.href} key={i}>{inner}</Link>
           ) : (
             <div className="k-tl-pop-variant" key={i}>{inner}</div>
           );

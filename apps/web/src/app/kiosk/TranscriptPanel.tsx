@@ -47,13 +47,13 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
   const fastest = stats.channels
     .filter((c) => c.channel)
     .slice(0, 12)
-    .map((c) => ({ label: c.channel!, value: c.wpm }));
+    .map((c) => ({ id: c.channelId, label: c.channel!, value: c.wpm }));
 
   const talkers = [...stats.channels]
     .filter((c) => c.channel)
     .sort((a, b) => b.fillerPer100 - a.fillerPer100)
     .slice(0, 12)
-    .map((c) => ({ label: c.channel!, value: c.fillerPer100 }));
+    .map((c) => ({ id: c.channelId, label: c.channel!, value: c.fillerPer100 }));
 
   return (
     <>
@@ -125,13 +125,13 @@ export async function TranscriptPanel({ channelId }: { channelId?: string } = {}
           <section className="k-card">
             <div className="k-card-h"><span>Schnellste Redner</span></div>
             <p className="k-card-note">Durchschnittliches Sprechtempo (Wörter pro Minute) je Kanal.</p>
-            <HBars data={fastest} />
+            <HBars data={fastest} href={(cid) => `/kiosk/c/${cid}`} />
           </section>
           {talkers.some((t) => t.value > 0) && (
             <section className="k-card">
               <div className="k-card-h"><span>Meiste Füllwörter</span></div>
               <p className="k-card-note">Füllwörter wie „äh“, „halt“ und „quasi“ je 100 gesprochene Wörter.</p>
-              <HBars data={talkers} />
+              <HBars data={talkers} href={(cid) => `/kiosk/c/${cid}`} />
             </section>
           )}
         </div>

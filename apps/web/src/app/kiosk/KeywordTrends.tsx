@@ -102,8 +102,10 @@ type ChartLine = {
   avg: number | null; // mean raw share over months with data
 };
 
-export function KeywordTrends() {
-  const [keywords, setKeywords] = useState<string[]>(["Matter", "Zigbee", "Alexa"]);
+// Links elsewhere in the kiosk open a term here (trendsHref in overviewTabs.ts);
+// the page passes it in as `initial`.
+export function KeywordTrends({ initial }: { initial?: string[] }) {
+  const [keywords, setKeywords] = useState<string[]>(initial?.length ? initial : ["Matter", "Zigbee", "Alexa"]);
   const [input, setInput] = useState("");
   const [range, setRange] = useState("6j");
   const [source, setSource] = useState<TrendSource>("any");
@@ -421,13 +423,16 @@ export function KeywordTrends() {
                     im Titel von {fmtNum(t.title.videos)}, in {fmtNum(t.description.videos)} Beschreibungen
                     · {fmtNum(t.comments.mentions)} Kommentare
                     {s.debut && (
-                      <> · zuerst {fmtMonth(s.debut.month)} bei {channelTitle(s.debut.channelId)}</>
+                      <>
+                        {" · zuerst "}{fmtMonth(s.debut.month)} bei{" "}
+                        <Link href={`/kiosk/c/${s.debut.channelId}`} className="k-trend-vid">{channelTitle(s.debut.channelId)}</Link>
+                      </>
                     )}
                     {" · am häufigsten bei "}
                     {top.map(([cid, n], j) => (
                       <span key={cid}>
                         {j > 0 && ", "}
-                        {channelTitle(cid)} ({fmtNum(n)})
+                        <Link href={`/kiosk/c/${cid}`} className="k-trend-vid">{channelTitle(cid)}</Link> ({fmtNum(n)})
                       </span>
                     ))}
                     {topVideo && topVideo.title && (

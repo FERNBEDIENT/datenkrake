@@ -27,11 +27,10 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
   const { id, fanId } = await params;
   // Hidden from the kiosk (dashboard setting) — the admin /c/<id> still works.
   await assertChannelVisible(id);
-  const [chan, detail] = await Promise.all([safe(api.channel(id)), safe(api.superfanDetail(id, fanId))]);
+  const detail = await safe(api.superfanDetail(id, fanId));
 
   if (!detail || detail.status !== "ok") notFound();
 
-  const channelTitle = chan?.channel.title ?? id;
   const a = detail.author;
   const name = a.authorName ?? "(anonym)";
   const neutralPct = Math.max(0, 100 - a.positivePct - a.negativePct);
@@ -46,18 +45,9 @@ export default async function FanDetailPage({ params }: { params: Promise<{ id: 
   return (
     <div className="k-page" data-kpage="fan">
       <div className="k-hero">
-        <Link href={`/kiosk/c/${id}/fans`} className="k-back">← Superfans · {channelTitle}</Link>
         <h1>{name}</h1>
         <p>
           {fmtNum(a.comments)} Kommentare unter {fmtNum(a.videos)} Videos · vom {fmtDateTime(a.firstSeen, { time: false })} bis {fmtDateTime(a.lastSeen, { time: false })}
-          {a.authorChannelId.startsWith("UC") ? (
-            <>
-              {" · "}
-              <a href={`https://www.youtube.com/channel/${a.authorChannelId}`} target="_blank" rel="noreferrer">
-                ↗ Kanal
-              </a>
-            </>
-          ) : null}
         </p>
       </div>
 

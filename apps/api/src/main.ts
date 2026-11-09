@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { resolve } from "node:path";
-import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, videoHeatmap, videoAdSegments, videoStoryboard, videoMusic, channelPosts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, kioskChannelConfig, eq, desc, asc, sql, and } from "@datenkrake/db";
+import { createDb, channels, videos, videoStats, channelStats, videoTitles, thumbnails, videoVariants, transcripts, videoHeatmap, videoAdSegments, videoStoryboard, videoMusic, channelPosts, analysisVideo, analysisChannel, analysisCommentsVideo, analysisCommentsChannel, analysisCommentSignals, analysisLlmVideo, comments, commentsMeta, sponsorQuizConfig, kioskChannelConfig, eq, desc, asc, sql, and } from "@datenkrake/db";
 import { SPONSORS, validateSponsor } from "./sponsors-config.js";
 import { env, createLogger } from "@datenkrake/shared";
 import { createMetrics } from "./metrics.js";
@@ -481,6 +481,7 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
     has_ai: boolean;
     is_sponsored: boolean;
     sponsor_name: string | null;
+    comment_badges: Array<{ key: string; level: number }> | null;
   }>(sql`
     SELECT
       v.id, ct.title, v.published_at, v.duration_s, v.is_short, v.tier,
@@ -508,7 +509,8 @@ app.get<{ Params: { id: string } }>("/channels/:id", async (req) => {
       (SELECT count(*) FROM ${thumbnails} t WHERE t.video_id = v.id) AS thumb_count,
       (la.present IS NOT NULL) AS has_ai,
       (COALESCE(la.sponsor_count, 0) > 0) AS is_sponsored,
-      la.sponsor_name
+      la.sponsor_name,
+      (SELECT cs.data->'badges' FROM ${analysisCommentSignals} cs WHERE cs.video_id = v.id) AS comment_badges
     FROM ${videos} v
     LEFT JOIN LATERAL (
       SELECT title FROM ${videoTitles}
@@ -742,6 +744,33 @@ app.get<{ Params: { id: string } }>("/videos/:id/comments-analysis", async (req)
   const row = (await db.select().from(analysisCommentsVideo).where(eq(analysisCommentsVideo.videoId, id)).limit(1))[0];
   if (!row) return { status: "not_ready" as const };
   return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data };
+});
+
+// Per-comment LLM labels rolled up per video (recompute-comment-signals.ts), with the
+// example comments resolved so the page can list them.
+app.get<{ Params: { id: string } }>("/videos/:id/comment-signals", async (req) => {
+  const id = req.params.id;
+  const row = (await db.select().from(analysisCommentSignals).where(eq(analysisCommentSignals.videoId, id)).limit(1))[0];
+  if (!row) return { status: "not_ready" as const };
+  const data = row.data as { examples?: Record<string, string[]> };
+  const ids = [...new Set(Object.values(data.examples ?? {}).flat())];
+  const rows = ids.length
+    ? await db.execute<{ id: string; author_name: string | null; text: string | null; like_count: number | null; reply_level: number }>(sql`
+        SELECT id, author_name, text, like_count, reply_level FROM ${comments}
+        WHERE id IN (${sql.join(ids.map((x) => sql`${x}`), sql`, `)})
+      `)
+    : [];
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const examples = Object.fromEntries(
+    Object.entries(data.examples ?? {}).map(([kind, list]) => [
+      kind,
+      list
+        .map((cid) => byId.get(cid))
+        .filter((c): c is NonNullable<typeof c> => !!c?.text)
+        .map((c) => ({ id: c.id, author: c.author_name, text: c.text!, likes: c.like_count ?? 0, isReply: c.reply_level > 0 })),
+    ]),
+  );
+  return { status: "ok" as const, generatedAt: row.generatedAt, data: row.data, examples };
 });
 
 app.get<{ Params: { id: string } }>("/channels/:id/comments-analysis", async (req) => {

@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import Link from "next/link";
 import type { KeywordTrendsResult } from "@/lib/api";
 import { fmtNum, fmtShort, fmtDec, fmtRate, fmtPct } from "@/lib/fmt";
 import { BigStat, StatGrid, CorrelationBars, ActivityGrid } from "@/components/KioskStats";
@@ -6,6 +7,7 @@ import { RecipeStep, RecipeCheck } from "../RecipeStep";
 import { hiddenChannelIds } from "@/lib/kioskChannels";
 import { filterGrowth } from "@/lib/kioskFilters";
 import { categoryDe } from "@/lib/kioskCategories";
+import { trendsHref } from "../overviewTabs";
 
 export const dynamic = "force-dynamic";
 
@@ -711,10 +713,10 @@ export default async function KioskRezeptPage() {
               <div className="k-sub-h">Produkte, die die Szene bewegen</div>
               <div className="k-chips">
                 {llm.products.slice(0, 24).map((p, i) => (
-                  <span key={i} className="k-chip" title={`${fmtNum(p.videos)}× Video`}>
+                  <Link key={i} href={trendsHref(p.name)} className="k-chip">
                     {p.name}
-                    <span className="k-chip-count k-tap-only">{p.videos}</span>
-                  </span>
+                    <span className="k-chip-count k-tap-only">{fmtNum(p.videos)}</span>
+                  </Link>
                 ))}
               </div>
             </>

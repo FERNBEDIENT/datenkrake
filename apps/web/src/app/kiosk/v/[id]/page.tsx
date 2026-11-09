@@ -8,9 +8,12 @@ import { Heatmap } from "@/components/Heatmap";
 import { Storyboard } from "@/components/Storyboard";
 import { Music } from "@/components/Music";
 import type { CtaStats, PronounStats } from "@/lib/api";
-import { resolveVideoTab } from "../../videoTabs";
-import { isChannelHidden } from "@/lib/kioskChannels";
+import { VIDEO_TABS, resolveVideoTab, videoTabHref } from "../../videoTabs";
+import { TabPicker } from "../../TabPicker";
+import { isChannelHidden, visibleChannels } from "@/lib/kioskChannels";
 import { categoryDe } from "@/lib/kioskCategories";
+import { trendsHref } from "../../overviewTabs";
+import { CommentSignalsPanel } from "../../CommentSignalsPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +33,15 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
   }
 }
 
+// "claude-haiku-5-5" -> "Haiku 5.5", "deepseek/deepseek-v4.1-flash" -> "DeepSeek".
+function modelLabel(model: string | null | undefined): string {
+  if (!model) return "KI";
+  const m = /claude-(haiku|sonnet|opus)-(\d+)-(\d+)/.exec(model);
+  if (m) return `${m[1]![0]!.toUpperCase()}${m[1]!.slice(1)} ${m[2]}.${m[3]}`;
+  if (model.includes("deepseek")) return "DeepSeek";
+  return model;
+}
+
 function thumbHref(storagePath: string): string {
   const norm = storagePath.replace(/\\/g, "/");
   const idx = norm.lastIndexOf("/thumbs/");
@@ -44,6 +56,21 @@ function splitContradiction(s: string): { video: string; community: string } | n
   const m = s.match(/^\s*(?:Video|Aussage)\s*:?\s*(.+?)\s+(?:Kommentar(?:e)?|Feedback[^:]*|Community)\s*:\s*(.+)$/is);
   if (!m) return null;
   return { video: m[1]!.trim().replace(/[.;,\s]+$/, ""), community: m[2]!.trim() };
+}
+
+// A figure tile that opens the tab holding its detail; on that tab it stays plain.
+function TabTile({ id, tab, to, v, l }: { id: string; tab: string; to: string; v: string; l: string }) {
+  const body = (
+    <>
+      <div className="v">{v}</div>
+      <div className="l">{l}</div>
+    </>
+  );
+  return tab === to ? (
+    <div className="k-tile">{body}</div>
+  ) : (
+    <Link className="k-tile k-tile-link" href={videoTabHref(id, to)}>{body}</Link>
+  );
 }
 
 // Products: video-confirmed and cross-confirmed first, then comment-only mentions.
@@ -185,11 +212,17 @@ export default async function KioskVideoPage({
   // A video of a channel hidden from the kiosk is a 404 here too, or the channel
   // would still be named on every one of its video pages.
   if (await isChannelHidden(video.channelId)) notFound();
+  // The channel's name for the line under the title; the list is the request-cached
+  // one the kiosk layout already loaded.
+  const channel = (await safe(visibleChannels()))?.find((c) => c.id === video.channelId) ?? null;
 
   // The channel-wide language profile ("gesamt") gives context to this video's
   // own numbers; only needed on the Sprache tab, and degrades gracefully.
   const channelAnalysisResp = tab === "sprache" ? await safe(api.channelAnalysis(video.channelId)) : null;
   const chProfile = channelAnalysisResp?.status === "ok" ? channelAnalysisResp.data : null;
+  // Per-comment labels rolled up for this video; only the Community tab shows them.
+  const signalsResp = tab === "community" ? await safe(api.videoCommentSignals(id)) : null;
+  const signals = signalsResp?.status === "ok" ? signalsResp : null;
 
   const canonical = titles.find((t) => t.isCanonical) ?? titles[0];
   const latest = stats[0];
@@ -225,10 +258,7 @@ export default async function KioskVideoPage({
 
   const ca = commentsAnalysis?.status === "ok" ? commentsAnalysis.data : null;
   const llm = llmAnalysis?.status === "ok" ? llmAnalysis.data : null;
-  const llmModelLabel =
-    llmAnalysis?.status === "ok"
-      ? (llmAnalysis.model?.includes("haiku") ? "Haiku 4.5" : llmAnalysis.model?.includes("sonnet") ? "Sonnet 4.6" : llmAnalysis.model ?? "KI")
-      : "KI";
+  const llmModelLabel = llmAnalysis?.status === "ok" ? modelLabel(llmAnalysis.model) : "KI";
   const monetization = llm
     ? [...llm.description.sponsors, ...llm.description.affiliateOrDiscountCodes]
     : [];
@@ -245,9 +275,10 @@ export default async function KioskVideoPage({
   // an analysed "no sponsor" so the tile doesn't claim a false negative.
   const hasSponsorData = llm != null || va != null;
   const isSponsored = sponsorNames.length > 0 || sponsorMentions > 0;
+  // every name, not "Nuki +1" with the rest in a hover title the touchscreen never shows
   const sponsorBy =
     sponsorNames.length > 0
-      ? sponsorNames[0] + (sponsorNames.length > 1 ? ` +${sponsorNames.length - 1}` : "")
+      ? sponsorNames.join(", ")
       : null;
 
   // Like-Quote: likes per view, the engagement signal that's comparable across videos.
@@ -388,14 +419,13 @@ export default async function KioskVideoPage({
         llm.description.callsToAction.length > 0));
 
   return (
-    <div className="k-page" data-kpage="video" data-tab={tab}>
+    <div className="k-page" data-kpage="video" data-tab={tab} data-channel={video.channelId}>
       <div className="k-hero">
-        <Link href={`/kiosk/c/${video.channelId}`} className="k-back">← Kanal</Link>
         <h1>{canonical?.title ?? video.id}</h1>
         <p>
+          <Link href={`/kiosk/c/${video.channelId}`}>{channel?.title ?? channel?.handle ?? "Kanal"}</Link> ·{" "}
           {fmtShort(latest?.views ?? null)} Aufrufe · {fmtDuration(video.durationS)} ·{" "}
-          veröffentlicht am {fmtDateTime(video.publishedAt)} ·{" "}
-          <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noreferrer">↗ auf YouTube</a>
+          veröffentlicht am {fmtDateTime(video.publishedAt)}
         </p>
       </div>
 
@@ -406,7 +436,7 @@ export default async function KioskVideoPage({
           <div className="k-tiles k-vid-tiles">
             <div className="k-tile"><div className="v">{fmtShort(latest?.views ?? null)}</div><div className="l">Aufrufe</div></div>
             {latest?.likes != null && <div className="k-tile"><div className="v">{fmtShort(latest.likes)}</div><div className="l">Likes</div></div>}
-            {latest?.comments != null && <div className="k-tile"><div className="v">{fmtShort(latest.comments)}</div><div className="l">Kommentare</div></div>}
+            {latest?.comments != null && <TabTile id={video.id} tab={tab} to="community" v={fmtShort(latest.comments)} l="Kommentare" />}
             {likeRate != null && <div className="k-tile"><div className="v">{fmtPct(likeRate)}</div><div className="l">Like-Quote</div></div>}
             <div className="k-tile"><div className="v">{fmtDuration(video.durationS)}</div><div className="l">{video.isShort ? "Short" : "Dauer"}</div></div>
             {hasSponsorData && (
@@ -414,17 +444,16 @@ export default async function KioskVideoPage({
               <div
                 className={`v${isSponsored && sponsorBy ? " k-tile-text" : ""}`}
                 style={isSponsored ? { color: "var(--warn)" } : undefined}
-                title={sponsorNames.length > 1 ? sponsorNames.join(", ") : undefined}
               >
                 {isSponsored ? (sponsorBy ?? "Ja") : "Nein"}
               </div>
               <div className="l">{isSponsored && sponsorBy ? "Gesponsert von" : "Gesponsert"}</div>
             </div>
             )}
-            {productCount > 0 && <div className="k-tile"><div className="v">{productCount}</div><div className="l">Produkte</div></div>}
-            <div className="k-tile"><div className="v">{variants.length}</div><div className="l">A/B-Varianten</div></div>
-            <div className="k-tile"><div className="v">{thumbnails.length}</div><div className="l">Thumbnails</div></div>
-            <div className="k-tile"><div className="v">{titles.length}</div><div className="l">Titel-Versionen</div></div>
+            {productCount > 0 && <TabTile id={video.id} tab={tab} to="inhalt" v={fmtNum(productCount)} l="Produkte" />}
+            <TabTile id={video.id} tab={tab} to="verlauf" v={fmtNum(variants.length)} l="A/B-Varianten" />
+            <TabTile id={video.id} tab={tab} to="verlauf" v={fmtNum(thumbnails.length)} l="Thumbnails" />
+            <TabTile id={video.id} tab={tab} to="verlauf" v={fmtNum(titles.length)} l="Titel-Versionen" />
             {video.lastPolledAt && (
               <div className="k-tile"><div className="v k-tile-text">{fmtAgo(video.lastPolledAt)}</div><div className="l">zuletzt gemessen</div></div>
             )}
@@ -554,17 +583,7 @@ export default async function KioskVideoPage({
             Wohin die Zuschauer:innen zurückspulen: je höher die Kurve, desto öfter wurde diese Stelle erneut
             angesehen. Eine direkte Spur dessen, was beim Publikum hängenbleibt.
           </p>
-          <Heatmap markers={heatmap.markers} durationMs={heatmap.durationMs} videoId={video.id} adSegments={heatmap.adSegments} />
-        </section>
-      )}
-
-      {tab === "inhalt" && storyboard && (
-        <section className="k-card">
-          <div className="k-card-h">
-            <span>Vorschaubilder</span>
-            <span className="k-card-note" style={{ margin: 0 }}>Storyboard · {storyboard.totalFrames} Bilder</span>
-          </div>
-          <Storyboard data={storyboard} videoId={video.id} />
+          <Heatmap markers={heatmap.markers} durationMs={heatmap.durationMs} adSegments={heatmap.adSegments} />
         </section>
       )}
 
@@ -603,18 +622,23 @@ export default async function KioskVideoPage({
             <span className="k-card-note" style={{ margin: 0 }}>{products.length} erkannt</span>
           </div>
           <div className="k-prodgrid">
-            {shownProducts.map((p, i) => (
-              <div className="k-prod" key={i}>
-                <div className="k-prod-name">{p.name}</div>
-                <div className="k-prod-tags">
-                  {p.brand && <span className="k-prod-tag">{p.brand}</span>}
-                  {categoryDe(p.category) && <span className="k-prod-tag">{categoryDe(p.category)}</span>}
-                  {p.source === "comments" && <span className="k-prod-tag src">aus Kommentaren</span>}
-                  {p.source === "both" && <span className="k-prod-tag src">Video + Kommentare</span>}
-                </div>
-                {p.context && <div className="k-prod-ctx">{p.context}</div>}
-              </div>
-            ))}
+            {shownProducts.map((p, i) => {
+              // the brand says more over time than a model name like "Opener"
+              const term = p.brand || p.name;
+              return (
+                <Link className="k-prod" key={i} href={trendsHref(term)}>
+                  <div className="k-prod-name">{p.name}</div>
+                  <div className="k-prod-tags">
+                    {p.brand && <span className="k-prod-tag">{p.brand}</span>}
+                    {categoryDe(p.category) && <span className="k-prod-tag">{categoryDe(p.category)}</span>}
+                    {p.source === "comments" && <span className="k-prod-tag src">aus Kommentaren</span>}
+                    {p.source === "both" && <span className="k-prod-tag src">Video + Kommentare</span>}
+                  </div>
+                  {p.context && <div className="k-prod-ctx">{p.context}</div>}
+                  <span className="k-prod-go">{term} im Verlauf →</span>
+                </Link>
+              );
+            })}
           </div>
           {products.length > shownProducts.length && (
             <p className="k-card-note" style={{ margin: "14px 0 0" }}>
@@ -623,6 +647,20 @@ export default async function KioskVideoPage({
           )}
         </section>
       )}
+
+      {/* last on the tab: hundreds of frames, which would push the key points and
+          products screens down */}
+      {tab === "inhalt" && storyboard && (
+        <section className="k-card">
+          <div className="k-card-h">
+            <span>Vorschaubilder</span>
+            <span className="k-card-note" style={{ margin: 0 }}>Storyboard · {storyboard.totalFrames} Bilder</span>
+          </div>
+          <Storyboard data={storyboard} />
+        </section>
+      )}
+
+      {tab === "community" && signals && <CommentSignalsPanel resp={signals} />}
 
       {/* ───────── Resonanz in der Community ───────── */}
       {tab === "community" && hasCommunity && <div className="k-section-h">Resonanz in der Community</div>}
@@ -839,7 +877,7 @@ export default async function KioskVideoPage({
               <>
                 <div className="k-sub-h">Häufigste Füllwörter</div>
                 <div className="k-chips">
-                  {va.topFillers.slice(0, 12).map((f, i) => <span key={i} className="k-chip">{f.phrase} · {f.n}</span>)}
+                  {va.topFillers.slice(0, 12).map((f, i) => <span key={i} className="k-chip">{f.phrase} · {fmtNum(f.n)}</span>)}
                 </div>
               </>
             )}
@@ -890,6 +928,8 @@ export default async function KioskVideoPage({
           </section>
         </>
       )}
+
+      <TabPicker tabs={VIDEO_TABS} active={tab} href={(k) => videoTabHref(id, k)} />
     </div>
   );
 }

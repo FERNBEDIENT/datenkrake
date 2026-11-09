@@ -8,10 +8,11 @@ import type { ReactNode } from "react";
 
 const MIN_N = 30;
 
+// accent is HA's orange, as on the BigStats: the primary blue marks what a tap opens
 const TONE: Record<string, string> = {
   good: "var(--good)",
   bad: "var(--bad)",
-  accent: "var(--primary-color)",
+  accent: "var(--accent-color)",
 };
 
 export function RecipeStep({

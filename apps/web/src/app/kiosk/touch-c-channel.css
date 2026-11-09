@@ -13,10 +13,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 12px;
-  border: 1px solid var(--divider-color);
-  border-radius: 6px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--divider-color);
 }
+.k-sub-h.k-poll-h { margin: 0; }
 .k-poll-choice img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 4px; object-fit: cover; }
 .k-card-note.k-poll-total { margin: 2px 0 0; }
 .k-post-video {
@@ -95,6 +95,13 @@
     justify-content: flex-start;
     padding-top: calc(27vh / var(--kiosk-scale, 1));
   }
+  /* Video pages: title, picture and figures stay in one place from tab to tab.
+     Centred, a short tab and a long one put them 300 to 700 px apart, so every
+     tab tap moved the head away from where the eyes were. */
+  .k-page[data-kpage="video"] {
+    justify-content: flex-start;
+    padding-top: calc(8vh / var(--kiosk-scale, 1));
+  }
 
   /* ---- page head ---- */
   /* back link: a button, not a line of text stretched across the page */
@@ -111,8 +118,8 @@
     font-weight: 500;
   }
   .k-page[data-kpage] .k-back:active { border-color: var(--primary-color); }
-  /* "↗ auf YouTube" / "↗ Kanal" inside the meta line: the text stays where it
-     is, the box around it is 48 px high */
+  /* a link inside the meta line (the channel on a video page): the text stays
+     where it is, the box around it is 48 px high */
   .k-page[data-kpage] .k-hero p a {
     display: inline-block;
     margin: -11px -8px;
@@ -179,6 +186,12 @@
   .k-page[data-kpage="video"] .k-prod-tags { gap: 8px; }
   .k-page[data-kpage="video"] .k-prod-tag { font-size: 14px; padding: 2px 9px; }
   .k-page[data-kpage="video"] .k-prod-ctx { font-size: 15px; }
+  /* each product card opens its brand's trend: the last line says so, the card
+     answers a press, and the source tag no longer wears the link colour */
+  .k-page[data-kpage="video"] a.k-prod { color: inherit; touch-action: manipulation; }
+  .k-page[data-kpage="video"] a.k-prod:active { border-color: var(--primary-color); }
+  .k-page[data-kpage="video"] .k-prod-go { margin-top: auto; padding-top: 4px; font-size: 15px; color: var(--primary-color); }
+  .k-page[data-kpage="video"] .k-prod-tag.src { color: var(--secondary-text-color); border-style: dashed; border-color: var(--divider-color); }
 
   .k-page[data-kpage="video"] .k-diff { gap: 14px; }
   .k-page[data-kpage="video"] .k-diff-side { padding: 16px 18px; font-size: 16px; }
@@ -201,17 +214,14 @@
   }
   .k-page[data-kpage="video"] .k-titlerow > .k-bar-track + .k-titlerow-m { flex: 0 0 56px; text-align: right; }
 
-  /* storyboard: larger frames, a timestamp that can be read; each frame opens
-     the video at that second */
+  /* storyboard: larger frames, a timestamp that can be read */
   .k-page[data-kpage="video"] .k-sb-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
   .k-page[data-kpage="video"] .k-sb-frame { border-radius: 4px; }
-  .k-page[data-kpage="video"] .k-sb-frame:active { outline: 2px solid var(--primary-color); outline-offset: -2px; }
   .k-page[data-kpage="video"] .k-sb-time { left: 4px; bottom: 4px; padding: 0 6px; font-size: 14px; line-height: 20px; }
 
-  /* music: rows tall enough to tap, artist and album readable */
+  /* music: artist and album readable */
   .k-page[data-kpage="video"] .k-music { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
   .k-page[data-kpage="video"] .k-track { gap: 14px; padding: 12px; border-radius: 10px; font-size: 16px; }
-  .k-page[data-kpage="video"] a.k-track:active { border-color: var(--primary-color); }
   .k-page[data-kpage="video"] .k-track-cover { width: 64px; height: 64px; border-radius: 6px; }
   .k-page[data-kpage="video"] .k-track-artist { font-size: 15px; }
   .k-page[data-kpage="video"] .k-track-album { font-size: 14px; }
@@ -230,6 +240,12 @@
   .k-page[data-kpage="channel"] .k-vid-badges { left: 8px; top: 8px; right: 8px; gap: 6px; justify-content: flex-end; }
   .k-page[data-kpage="channel"] .k-vid-badge { flex: 0 0 auto; width: 30px; height: 30px; }
   .k-page[data-kpage="channel"] .k-vid-badge svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  /* comment badges as large as the sponsor badge; the legend above each grid
+     names every mark (BadgeLegend), since there is no hover title to ask */
+  .k-page[data-kpage="channel"] .k-vid-cbadges { left: 8px; bottom: 8px; gap: 6px; }
+  .k-page[data-kpage="channel"] .k-cbadge { width: 30px; height: 30px; }
+  .k-page[data-kpage="channel"] .k-cbadge svg { width: 18px; height: 18px; }
+  .k-page[data-kpage="channel"] .k-vid-legend { gap: 10px 22px; margin: 0 0 16px; font-size: 15px; color: var(--secondary-text-color); }
   .k-page[data-kpage="channel"] .k-vid-badge-sponsor { flex: 0 1 auto; width: auto; min-width: 30px; padding: 0 8px 0 6px; gap: 5px; }
   .k-page[data-kpage="channel"] .k-vid-badge-label {
     position: static;
@@ -258,7 +274,7 @@
   .k-page[data-kpage="channel"] .k-post-imgs img { max-height: 280px; border-radius: 8px; }
   .k-page[data-kpage="channel"] .k-post-imgs.single img { max-height: 480px; }
   .k-page[data-kpage="channel"] .k-poll { gap: 8px; }
-  .k-page[data-kpage="channel"] .k-poll-choice { gap: 14px; min-height: 56px; padding: 8px 16px; border-radius: 8px; font-size: 16px; }
+  .k-page[data-kpage="channel"] .k-poll-choice { gap: 14px; min-height: 48px; padding: 8px 0; font-size: 16px; }
   .k-page[data-kpage="channel"] .k-poll-choice img { width: 48px; height: 48px; }
   .k-page[data-kpage="channel"] .k-post-video { gap: 16px; padding: 10px; border-radius: 10px; font-size: 16px; }
   .k-page[data-kpage="channel"] .k-post-video:active { border-color: var(--primary-color); }
@@ -399,9 +415,10 @@
   /* several hundred comments: keep two columns down to 340 px each, so UI
      scale 1.25 does not fall back to one column and double the page */
   .k-page[data-kpage="fan"] .k-comments-2col { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-  .k-page[data-kpage="fan"] .k-comment-link { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 6px; }
-  .k-page[data-kpage="fan"] .k-comment-link:active { background: var(--divider-color); }
-  .k-page[data-kpage="fan"] .k-comment-link .k-comment-author { color: var(--primary-color); }
+  /* a comment or mention that opens its video (fan page, the two find pages) */
+  .k-page .k-comment-link { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 6px; }
+  .k-page .k-comment-link:active { background: var(--divider-color); }
+  .k-page .k-comment-link .k-comment-author { color: var(--primary-color); }
 }
 
 /* a narrow pane (a large UI scale): the roster gives up the creator column */

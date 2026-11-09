@@ -167,6 +167,9 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
   // (via the gate) makes that span every kiosk device. New plays go via markSeen.
   const { seen: seenInit, markSeen } = useGameSeen();
   const playerCode = useGamePlayer();
+  // Only a badge keeps a depot. Guests share one account, so a carried depot would
+  // open at a stranger's balance; every guest run starts at START_CAPITAL.
+  const depotCode = playerCode && playerCode !== "guest" ? playerCode : null;
 
   // Load the persistent depot for this player at run start (defaults to the starting
   // capital for a first-time player), and only then allow trading.
@@ -174,10 +177,10 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     let cancelled = false;
     void (async () => {
       let bal = START_CAPITAL;
-      if (playerCode) {
+      if (depotCode) {
         try {
           const res = await fetch(
-            `/kiosk/data/play/balance?game=boerse&code=${encodeURIComponent(playerCode)}`,
+            `/kiosk/data/play/balance?game=boerse&code=${encodeURIComponent(depotCode)}`,
             { cache: "no-store" },
           );
           if (res.ok) {
@@ -197,7 +200,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     return () => {
       cancelled = true;
     };
-  }, [playerCode]);
+  }, [depotCode]);
 
   // After mount, deal charts this player hasn't seen in this game first.
   useEffect(() => {
@@ -318,11 +321,11 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
     setPhase("revealed");
     markPlayed();
     // Persist the depot so it carries to the next play-through and across devices.
-    if (playerCode) {
+    if (depotCode) {
       void fetch("/kiosk/data/play/balance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: playerCode, game: "boerse", balance: Math.round(next) }),
+        body: JSON.stringify({ code: depotCode, game: "boerse", balance: Math.round(next) }),
       }).catch(() => {});
     }
   }
@@ -595,12 +598,14 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
               Börse erwartet daraus das <b>{fmtRate(round.expectedRemaining)}</b>-fache bis Tag{" "}
               {round.horizonDays} (gestrichelt). Schlägt es die Erwartung?
             </p>
+            {/* held until the history has drawn: "Nächster Trade" sat in this spot, so a
+                double tap would otherwise place the next order blind */}
             <div className="k-stock-actions">
               <button
                 type="button"
                 className="k-quiz-btn k-stock-sell"
                 onClick={() => settle("sell")}
-                disabled={!balanceLoaded}
+                disabled={!balanceLoaded || histProg < 1}
               >
                 <span className="k-stock-btn-main">▼ Verkaufen</span>
                 <span className="k-stock-btn-sub">Strohfeuer, die Luft ist raus</span>
@@ -609,7 +614,7 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
                 type="button"
                 className="k-quiz-btn k-stock-buy"
                 onClick={() => settle("buy")}
-                disabled={!balanceLoaded}
+                disabled={!balanceLoaded || histProg < 1}
               >
                 <span className="k-stock-btn-main">▲ Kaufen</span>
                 <span className="k-stock-btn-sub">Dauerbrenner, läuft weiter</span>
@@ -651,18 +656,24 @@ export function StockGame({ rounds }: { rounds: StockRound[] }) {
               )}
             </div>
             <div className="k-quiz-actions">
-              <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>
+              {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+              {!showResults && <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>}
+              {/* held until the reveal has played, for the same double-tap reason */}
               {isLast ? (
-                <button type="button" className="k-quiz-btn" onClick={() => setDone(true)}>Bilanz ansehen →</button>
+                <button type="button" className="k-quiz-btn" onClick={() => setDone(true)} disabled={revProg < 1}>
+                  Bilanz ansehen →
+                </button>
               ) : (
-                <button type="button" className="k-quiz-btn" onClick={nextRound}>Nächster Trade →</button>
+                <button type="button" className="k-quiz-btn" onClick={nextRound} disabled={revProg < 1}>
+                  Nächster Trade →
+                </button>
               )}
             </div>
           </div>
         )}
       </div>
 
-      {celebrate && <Confetti key={`${start}-${pos}`} />}
+      {celebrate && <Confetti key={`c-${start}-${pos}`} />}
     </section>
   );
 }

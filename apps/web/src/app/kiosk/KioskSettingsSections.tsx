@@ -18,6 +18,9 @@ import {
   type DisplayPref,
   type DisplayPrefs,
 } from "./kioskDisplay";
+import { useQuizTimer } from "./quizTimer";
+import { OVERVIEW_TABS } from "./overviewTabs";
+import { QUIZ_TABS } from "./quizTabs";
 
 // ---------------------------------------------------------------------------
 // Full Home-Assistant settings sub-pages. Each nav row on the settings screen
@@ -86,6 +89,11 @@ export function sectionTabs(section: string): Tab[] {
 
 export function sectionDefaultTab(section: string): string {
   return sectionTabs(section)[0]?.key ?? "";
+}
+
+// A section's page title, for the back button that leads to it.
+export function sectionTitle(section: string): string {
+  return SECTIONS[section]?.title ?? "Einstellungen";
 }
 
 // A titled ha-card holding a vertical list of navigation rows.
@@ -526,6 +534,7 @@ function PinPad({ onUnlock }: { onUnlock: () => void }) {
 function DisplaySettings({ onLock }: { onLock: () => void }) {
   const scale = useKioskScale();
   const prefs = useDisplayPrefs();
+  const quizTimer = useQuizTimer();
   const smaller = [...SCALE_STEPS].reverse().find((s) => s < scale);
   const larger = SCALE_STEPS.find((s) => s > scale);
   return (
@@ -595,6 +604,17 @@ function DisplaySettings({ onLock }: { onLock: () => void }) {
           </section>
         </div>
       ))}
+      <div className="k-set-group">
+        <CardTitle>Quiz</CardTitle>
+        <section className="k-set-card">
+          <ToggleRow
+            title="Rundenzeit"
+            sub="Jede Quizrunde läuft gegen die Uhr"
+            on={quizTimer.enabled}
+            onChange={quizTimer.setEnabled}
+          />
+        </section>
+      </div>
       <section className="k-set-card k-sys-restart k-display-actions">
         <button type="button" className="k-ha-btn plain" onClick={resetDisplay}>
           Alle Anzeige-Einstellungen zurücksetzen
@@ -974,10 +994,10 @@ function AppsSection() {
 
 function DashboardsSection({ onOpen }: Ctx) {
   const rows: SetItem[] = [
-    { d: SI.dashboard, color: "#B1345C", title: "Übersicht", sub: "Standard · /kiosk · 6 Ansichten" },
-    { d: SI.puzzle, color: "#B1345C", title: "Quiz", sub: "/kiosk/quiz · 4 Ansichten" },
-    { d: SI.console, color: "#B1345C", title: "Finde ein Wort", sub: "/kiosk/woerter · 1 Ansicht" },
-    { d: SI.account, color: "#B1345C", title: "Finde dich selbst", sub: "/kiosk/me · 1 Ansicht" },
+    { d: SI.dashboard, color: "#B1345C", title: "Übersicht", sub: `Standard · /kiosk · ${OVERVIEW_TABS.length} Ansichten`, href: "/kiosk" },
+    { d: SI.puzzle, color: "#B1345C", title: "Quiz", sub: `/kiosk/quiz · ${QUIZ_TABS.length} Ansichten`, href: "/kiosk/quiz" },
+    { d: SI.console, color: "#B1345C", title: "Finde ein Wort", sub: "/kiosk/woerter · 1 Ansicht", href: "/kiosk/woerter" },
+    { d: SI.account, color: "#B1345C", title: "Finde dich selbst", sub: "/kiosk/me · 1 Ansicht", href: "/kiosk/me" },
   ];
   return <NavCard items={rows} onOpen={onOpen} />;
 }

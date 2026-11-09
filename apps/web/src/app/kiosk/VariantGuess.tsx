@@ -16,6 +16,7 @@ import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { useTapGuard } from "./quizTapGuard";
 import { fmtNum, fmtPct } from "@/lib/fmt";
 
 // storage_path → browser URL under /thumbs/ (nginx serves that prefix). Mirrors the
@@ -90,6 +91,8 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
     markPlayed();
   });
   const urgent = timerActive && remaining <= 3;
+  // A 3-variant round puts a card where the 2-variant round had "Nächste Runde".
+  const tapLive = useTapGuard(`${start}-${pos}`);
 
   // Report the play-through's result to the surrounding gate exactly once, when the
   // final screen appears, so the score is recorded under the scanned badge.
@@ -126,7 +129,7 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
   }
 
   function choose(v: GuessVariant) {
-    if (revealed) return;
+    if (revealed || !tapLive()) return;
     setStarted(true); // first pick arms the clock for every round after this one
     setPicked(v.id);
     setAnswered((n) => n + 1);
@@ -284,7 +287,8 @@ export function VariantGuess({ rounds }: { rounds: GuessRound[] }) {
                   : "Daneben. Das Publikum sah es anders."}
             </div>
             <div className="k-quiz-actions">
-              <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>
+              {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+              {!showResults && <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>}
               {isLast ? (
                 <button type="button" className="k-quiz-btn" onClick={() => setDone(true)}>Ergebnis ansehen →</button>
               ) : (

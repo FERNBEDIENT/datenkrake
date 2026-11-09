@@ -26,7 +26,8 @@ import {
   filterStats,
   filterVideoChanges,
 } from "@/lib/kioskFilters";
-import { resolveTab } from "./overviewTabs";
+import { OVERVIEW_TABS, resolveTab, tabHref, trendsHref } from "./overviewTabs";
+import { TabPicker } from "./TabPicker";
 import { HalfLifePanel, HalfLifeEmpty } from "./HalfLifePanel";
 import { KeywordTrends } from "./KeywordTrends";
 import { SponsorsPanel, SponsorsEmpty } from "./SponsorsPanel";
@@ -63,9 +64,16 @@ async function safe<T>(p: Promise<T>): Promise<T | null> {
 export default async function KioskHome({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; kw?: string }>;
 }) {
-  const tab = resolveTab((await searchParams).tab);
+  const sp = await searchParams;
+  const tab = resolveTab(sp.tab);
+  // terms opened from a chip elsewhere (trendsHref), same limits as typing them in
+  const trendTerms = (sp.kw ?? "")
+    .split(",")
+    .map((t) => t.trim().replace(/\s+/g, " "))
+    .filter((t) => t.length >= 2 && t.length <= 40)
+    .slice(0, 5);
 
   // Fetch only what the active tab needs. The channel list is essential and lets
   // the page 500 (which nginx serves stale-good for) if the API is down; the rest
@@ -317,15 +325,15 @@ export default async function KioskHome({
               </div>
               <p className="k-card-note">
                 Produkte, Marken und Integrationen, die Claude aus Transkripten und Kommentaren herausgelesen hat.
-                Je größer, desto mehr Videos nennen sie.
+                Je größer, desto mehr Videos nennen sie. Antippen zeigt den Verlauf.
               </p>
               <div className="k-chips">
                 {llm.products.slice(0, 40).map((p, i) => (
-                  <span key={i} className="k-chip" style={{ fontSize: `${Math.min(30, 14 + p.videos * 3)}px` }} title={`${fmtNum(p.videos)}× Video · ${fmtNum(p.mentions)} Nennungen`}>
+                  <Link key={i} href={trendsHref(p.name)} className="k-chip" style={{ fontSize: `${Math.min(30, 14 + p.videos * 3)}px` }}>
                     {p.name}
-                    {/* the hover title's figure, for a screen without hover */}
-                    <span className="k-chip-count k-tap-only">{p.videos}</span>
-                  </span>
+                    {/* the video count a mouse got from a hover title */}
+                    <span className="k-chip-count k-tap-only">{fmtNum(p.videos)}</span>
+                  </Link>
                 ))}
               </div>
               {llm.categories.length > 0 && (
@@ -354,9 +362,15 @@ export default async function KioskHome({
               </div>
               <p className="k-card-note">
                 Zwei Kanäle sind verbunden, wenn dieselbe Person bei beiden kommentiert. Gleiche Farbe heißt: oft
-                dieselben Leute. Punkte lassen sich verschieben.
+                dieselben Leute.
               </p>
-              <NetworkGraph nodes={netOk.nodes} edges={netOk.edges} palette={netOk.palette} />
+              <NetworkGraph
+                nodes={netOk.nodes}
+                edges={netOk.edges}
+                palette={netOk.palette}
+                nodeHrefBase="/kiosk/c/"
+                touch
+              />
             </section>
           )}
         </>
@@ -502,7 +516,7 @@ export default async function KioskHome({
                   return s1 != null ? (
                     <BigStat
                       value={fmtPct(s1 * 100)}
-                      label="aller Kommentar-Likes gehen an 1\u202f% der Kommentare"
+                      label={"aller Kommentar-Likes gehen an 1\u202f% der Kommentare"}
                     />
                   ) : null;
                 })()}
@@ -528,14 +542,17 @@ export default async function KioskHome({
                 <p className="k-empty">noch keine Daten</p>
               ) : (
                 topLiked.map((cm) => (
-                  <div className="k-comment" key={cm.id}>
+                  <Link className="k-comment k-comment-link" key={cm.id} href={`/kiosk/v/${cm.videoId}?tab=community`}>
                     <div className="k-comment-top">
                       <span className="k-comment-author">{cm.authorName ?? "(anonym)"}</span>
                       <span className="k-comment-likes">{fmtShort(cm.likes)} ♥</span>
                     </div>
                     <div className="k-comment-text">{cm.text}</div>
-                    <div className="k-comment-meta">{cm.channelTitle ?? ""}</div>
-                  </div>
+                    <div className="k-comment-meta">
+                      {cm.channelTitle ?? ""}
+                      {cm.videoTitle ? ` · ${cm.videoTitle}` : ""}
+                    </div>
+                  </Link>
                 ))
               )}
             </div>
@@ -712,22 +729,26 @@ export default async function KioskHome({
 
       {tab === "woerter" && (
         <>
+          {/* a term opened from a chip elsewhere: its trend first, where the visitor lands */}
+          {trendTerms.length > 0 && <KeywordTrends key={trendTerms.join(",")} initial={trendTerms} />}
+
           <section className="k-card">
             <div className="k-card-h">
               <span>Häufigste Wörter</span>
               <Link href="/kiosk/woerter" className="k-card-cta">Wörter-Karte →</Link>
             </div>
             <p className="k-card-note">
-              Worüber über alle Kanäle hinweg am meisten gesprochen wird. Größe = Häufigkeit.
+              Worüber über alle Kanäle hinweg am meisten gesprochen wird. Größe = Häufigkeit. Antippen zeigt den
+              Verlauf.
             </p>
             {topWords.length === 0 ? (
               <p className="k-empty">noch keine Daten</p>
             ) : (
               <div className="k-chips">
                 {topWords.map((w, i) => (
-                  <span key={i} className="k-chip" style={{ fontSize: `${Math.min(34, 14 + w.total / 300)}px` }}>
+                  <Link key={i} href={trendsHref(w.word)} className="k-chip" style={{ fontSize: `${Math.min(34, 14 + w.total / 300)}px` }}>
                     {w.word}
-                  </span>
+                  </Link>
                 ))}
               </div>
             )}
@@ -737,13 +758,13 @@ export default async function KioskHome({
             {comments && comments.topBigrams && comments.topBigrams.length > 0 && (
               <section className="k-card">
                 <div className="k-card-h"><span>Häufigste Wortpaare</span></div>
-                <p className="k-card-note">Wörter, die in Kommentaren am häufigsten zusammen stehen.</p>
+                <p className="k-card-note">Wörter, die in Kommentaren am häufigsten zusammen stehen. Antippen zeigt den Verlauf.</p>
                 <div className="k-titlelist">
                   {comments.topBigrams.slice(0, 12).map((b, i) => (
-                    <div className="k-titlerow" key={i}>
+                    <Link className="k-titlerow" key={i} href={trendsHref(b.phrase)}>
                       <span className="k-titlerow-t">{b.phrase}</span>
                       <span className="k-titlerow-m">{fmtNum(b.total)}×</span>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </section>
@@ -765,7 +786,7 @@ export default async function KioskHome({
           </div>
 
           {/* "Trends" merged in: term-share-over-time, the old standalone tab. */}
-          <KeywordTrends />
+          {trendTerms.length === 0 && <KeywordTrends />}
         </>
       )}
 
@@ -1023,6 +1044,8 @@ export default async function KioskHome({
         (halfLife ? <HalfLifePanel data={halfLife} /> : <HalfLifeEmpty />)}
 
       {tab === "sprache" && <TranscriptPanel />}
+
+      <TabPicker tabs={OVERVIEW_TABS} active={tab} href={tabHref} />
     </div>
   );
 }

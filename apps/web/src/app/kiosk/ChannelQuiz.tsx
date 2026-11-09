@@ -103,10 +103,13 @@ export function ChannelQuiz({
     }
   }, [done, score, answered, reportComplete]);
 
+  // Once a round is answered the mode is fixed: a switch would wipe the run's score.
+  const modeLocked = answered > 0;
+
   // Flip difficulty: changing `rounds` re-runs the deal effect (resets order/pos),
   // but the score and reveal state are ours to clear so the new mode starts clean.
   function setMode(next: boolean) {
-    if (next === difficult) return;
+    if (next === difficult || modeLocked) return;
     if (next && !hardAvailable) return;
     setDifficult(next);
     setPicked(null);
@@ -117,26 +120,32 @@ export function ChannelQuiz({
     setStarted(false);
   }
 
+  // The touchscreen shows no title tooltips, so why Schwer is off is spelled out.
   const modeToggle = (
-    <div className="k-quiz-mode" role="group" aria-label="Schwierigkeit">
-      <button
-        type="button"
-        className={`k-quiz-mode-btn${!difficult ? " active" : ""}`}
-        onClick={() => setMode(false)}
-        aria-pressed={!difficult}
-      >
-        Normal
-      </button>
-      <button
-        type="button"
-        className={`k-quiz-mode-btn${difficult ? " active" : ""}`}
-        onClick={() => setMode(true)}
-        aria-pressed={difficult}
-        disabled={!hardAvailable}
-        title={hardAvailable ? "Nur Thumbnails ohne oder mit mehreren Gesichtern" : "Noch nicht genug analysierte Thumbnails"}
-      >
-        Schwer
-      </button>
+    <div className="k-quiz-mode-row">
+      <div className="k-quiz-mode" role="group" aria-label="Schwierigkeit">
+        <button
+          type="button"
+          className={`k-quiz-mode-btn${!difficult ? " active" : ""}`}
+          onClick={() => setMode(false)}
+          aria-pressed={!difficult}
+          disabled={modeLocked}
+        >
+          Normal
+        </button>
+        <button
+          type="button"
+          className={`k-quiz-mode-btn${difficult ? " active" : ""}`}
+          onClick={() => setMode(true)}
+          aria-pressed={difficult}
+          disabled={!hardAvailable || modeLocked}
+        >
+          Schwer
+        </button>
+      </div>
+      {!hardAvailable && (
+        <span className="k-quiz-mode-note">Für Schwer sind noch zu wenige Thumbnails analysiert.</span>
+      )}
     </div>
   );
 
@@ -286,8 +295,9 @@ export function ChannelQuiz({
                 disabled={revealed}
               >
                 <div className="k-quiz-opt-title">{channel.title}</div>
+                {/* "Richtig!" only for a hit; after a miss the line below says "Daneben" */}
                 {revealed && isWinner ? (
-                  <div className="k-quiz-opt-meta">Richtig!</div>
+                  <div className="k-quiz-opt-meta">{isPick ? "Richtig!" : "Richtige Antwort"}</div>
                 ) : null}
               </button>
             );
@@ -302,10 +312,12 @@ export function ChannelQuiz({
                 : timedOut
                   ? "Zeit abgelaufen. Das war " + winner?.title + "."
                   : "Daneben. Der Kanal war " + winner?.title + "."}
-              {round.videoTitle && <span className="k-quiz-chan"> · {round.videoTitle}</span>}
+              {/* .k-quiz-chan is a line of its own, so no leading separator */}
+              {round.videoTitle && <span className="k-quiz-chan">{round.videoTitle}</span>}
             </div>
             <div className="k-quiz-actions">
-              <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>
+              {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+              {!showResults && <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>}
               {isLast ? (
                 <button type="button" className="k-quiz-btn" onClick={() => setDone(true)}>Ergebnis ansehen →</button>
               ) : (

@@ -91,6 +91,28 @@
      button is sized by its owner. */
   :where(.k-page:not(.k-quiz-page)) .k-chips { gap: 10px; }
   :where(.k-page:not(.k-quiz-page)) .k-chip { font-size: 16px; padding: 6px 14px; border-radius: 18px; }
+  /* a chip that links somewhere is a finger-sized target that answers a press */
+  :where(.k-page:not(.k-quiz-page)) a.k-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 24px;
+    touch-action: manipulation;
+  }
+  .kiosk a.k-chip { color: var(--primary-color); }
+  .kiosk a.k-chip:active { background: rgba(var(--rgb-primary-color), 0.26); }
+  /* a chip that leads nowhere is a label: a flat grey tag in text colour, neither
+     the tinted pill that opens something nor the outlined pill of a button (the
+     cohort chips on the word map keep their cohort colour as a side stripe) */
+  :where(.k-page:not(.k-quiz-page)) span.k-chip:not(.k-chip-sponsor) {
+    background: rgba(255, 255, 255, 0.07);
+    border: 0;
+    border-radius: 6px;
+    color: var(--primary-text-color);
+  }
+  :where(.k-page:not(.k-quiz-page)) span.k-chip[style*="border-color"] { border-left-width: 4px; border-left-style: solid; }
+  :where(.k-page:not(.k-quiz-page)) span.k-chip:not(.k-chip-sponsor) .k-chip-count { background: rgba(255, 255, 255, 0.08); }
 
   /* label / value rows */
   :where(.k-page:not(.k-quiz-page)) .k-titlerow { padding: 13px 0; align-items: baseline; }
@@ -99,6 +121,16 @@
   :where(.k-page:not(.k-quiz-page)) .k-titlerow-m { font-size: 15px; white-space: normal; text-align: right; }
   /* a row that is a link is a 48 px target */
   :where(.k-page:not(.k-quiz-page)) a.k-titlerow { min-height: 48px; align-items: center; }
+  :where(.k-page:not(.k-quiz-page)) a.k-titlerow:active { background: rgba(255, 255, 255, 0.05); }
+  :where(.k-page:not(.k-quiz-page)) a.k-titlerow:active .k-titlerow-t { color: var(--primary-color); }
+  :where(.k-page:not(.k-quiz-page)) a.k-titlerow::after {
+    content: "›";
+    flex: 0 0 auto;
+    margin-left: -6px;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--secondary-text-color);
+  }
 
   /* comment feed */
   :where(.k-page:not(.k-quiz-page)) .k-comment { padding: 14px 0; }
@@ -240,6 +272,10 @@
     border: 3px solid var(--card-background-color);
   }
   .k-page[data-ov] .net-svg { max-height: none; }
+  /* the graph took every touch, so a third of the screen would not scroll. Now
+     a vertical swipe scrolls wherever it starts, also on a channel (which a
+     sideways drag still moves) */
+  .k-page[data-ov] .net-svg { touch-action: pan-y; }
   .k-page[data-ov] .net-svg text { font-size: 13px; }
 
   /* ---- Videos ---- */
@@ -452,3 +488,24 @@
   cursor: pointer;
 }
 .k-more:active { border-color: var(--primary-color); }
+/* "N weitere zeigen" next to "Weniger zeigen" under a long list */
+.k-more-row { display: flex; gap: 12px; }
+.k-more-row > .k-more { flex: 1 1 0; }
+
+/* Channel names that open the channel (the Aktivität winner cards and ranking,
+   the change cards on Videos) and the before/after thumbnails that open the
+   video: the link colour says they can be tapped, a press answers. */
+@media (orientation: portrait) and (min-width: 871px) {
+  .kiosk a.k-winner-link { color: inherit; touch-action: manipulation; }
+  .kiosk a.k-winner-link .k-winner-name { color: var(--primary-color); }
+  /* the figure is a figure, not the link: HA's orange accent, as on the BigStats */
+  .k-winner-metric { color: var(--accent-color); }
+  .kiosk a.k-winner-link:active { border-color: var(--primary-color); }
+  .kiosk a.k-rt-chan { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--primary-color); touch-action: manipulation; }
+  .kiosk a.k-rt-chan:active { text-decoration: underline; }
+  /* in the card heading: the text stays put, the box around it is 48 px high */
+  .kiosk a.k-vchange-chan { display: inline-block; margin: -12px -8px; padding: 12px 8px; color: var(--primary-color); touch-action: manipulation; }
+  .kiosk a.k-vchange-chan:active { text-decoration: underline; }
+  .kiosk a.k-vchange-thumbs { color: inherit; touch-action: manipulation; }
+  .kiosk a.k-vchange-thumbs:active img { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+}

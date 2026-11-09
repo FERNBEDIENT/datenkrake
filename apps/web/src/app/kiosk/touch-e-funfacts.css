@@ -2,6 +2,13 @@
    hero as the overview. Sizes follow touch-b-overview.css. */
 
 .k-ff-page { display: flex; flex-direction: column; }
+/* Upright, the controls sat in the top fifth of a 1.2 m panel with the lower
+   half empty. The page now hangs from a fixed offset (like the channel's Ideen
+   tab), so the buttons sit where hands are and stay put from fact to fact while
+   the card runs down from them. vh grows with the kiosk zoom, hence the division. */
+@media (orientation: portrait) and (min-width: 871px) {
+  .k-ff-page { padding-top: calc(18vh / var(--kiosk-scale, 1)); }
+}
 
 .k-ff-controls {
   display: flex;

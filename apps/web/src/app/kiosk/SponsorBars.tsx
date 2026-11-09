@@ -5,7 +5,7 @@
 // (the same "short" card as Unter der Lupe) DIRECTLY beneath that row. Pure client
 // state — everything rides along in the sponsors payload.
 
-import { Fragment, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { fmtNum } from "@/lib/fmt";
 import type { SponsorAgg } from "@/lib/api";
 import { ExampleVideoGrid } from "./ExampleVideoGrid";
@@ -97,26 +97,27 @@ function SponsorDetail({ s }: { s: SponsorAgg }) {
 }
 
 // The list starts with the biggest sponsors only; hundreds of rows make the page so long
-// that nobody at the screen reaches what comes after it. Search always looks at all.
+// that nobody at the screen reaches what comes after it. More come in steps, and
+// "Weniger" jumps back to the top of the list. Search always looks at all.
 const FIRST = 20;
 
 export function SponsorBars({ sponsors }: { sponsors: SponsorAgg[] }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
-  const [all, setAll] = useState(false);
+  const [count, setCount] = useState(FIRST);
+  const topRef = useRef<HTMLInputElement>(null);
   // Bar widths stay absolute (scaled to the busiest sponsor overall), not to the
   // filtered subset, so a search doesn't rescale the bars.
   const max = Math.max(1, ...sponsors.map((s) => s.videos));
   const q = query.trim().toLowerCase();
   const shown = q
     ? sponsors.filter((s) => s.sponsor.toLowerCase().includes(q))
-    : all
-      ? sponsors
-      : sponsors.slice(0, FIRST);
+    : sponsors.slice(0, count);
 
   return (
     <>
       <input
+        ref={topRef}
         type="search"
         className="k-sp-search"
         placeholder={`Sponsor suchen … (${fmtNum(sponsors.length)})`}
@@ -147,9 +148,25 @@ export function SponsorBars({ sponsors }: { sponsors: SponsorAgg[] }) {
         })}
       </div>
       {!q && sponsors.length > FIRST && (
-        <button type="button" className="k-more" onClick={() => setAll((a) => !a)}>
-          {all ? `Nur die ${fmtNum(FIRST)} größten zeigen` : `Alle ${fmtNum(sponsors.length)} Sponsoren zeigen`}
-        </button>
+        <div className="k-more-row">
+          {count < sponsors.length && (
+            <button type="button" className="k-more" onClick={() => setCount((c) => c + FIRST)}>
+              {fmtNum(Math.min(FIRST, sponsors.length - count))} weitere von {fmtNum(sponsors.length)} zeigen
+            </button>
+          )}
+          {count > FIRST && (
+            <button
+              type="button"
+              className="k-more"
+              onClick={() => {
+                setCount(FIRST);
+                topRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+              }}
+            >
+              Weniger zeigen
+            </button>
+          )}
+        </div>
       )}
 
       {shown.length === 0 && (

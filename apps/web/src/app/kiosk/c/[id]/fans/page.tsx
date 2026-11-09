@@ -1,7 +1,6 @@
 import { api } from "@/lib/api";
 import { fmtNum, fmtShort, fmtPct } from "@/lib/fmt";
 import { topShare } from "@/lib/lorenz";
-import { notFound } from "next/navigation";
 import Link from "next/link";
 import { HBars } from "@/components/KioskCharts";
 import { ParetoBars } from "@/components/KioskStats";
@@ -23,9 +22,21 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
   await assertChannelVisible(id);
   const [chan, fans] = await Promise.all([safe(api.channel(id)), safe(api.channelSuperfans(id))]);
 
-  if (!fans) notFound();
-
   const channelTitle = chan?.channel.title ?? id;
+
+  // The superfans endpoint failing is no reason to drop the visitor on a 404.
+  if (!fans) {
+    return (
+      <div className="k-page" data-kpage="fans">
+        <div className="k-hero">
+          <h1>Superfans von {channelTitle}</h1>
+        </div>
+        <section className="k-card">
+          <p className="k-empty">Noch keine Superfans erfasst.</p>
+        </section>
+      </div>
+    );
+  }
   const superfans = fans.superfans;
 
   // Top fans as horizontal bars (by comment count), each linking to its detail.
@@ -43,8 +54,7 @@ export default async function FansPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="k-page" data-kpage="fans">
       <div className="k-hero">
-        <Link href={`/kiosk/c/${id}`} className="k-back">← {channelTitle}</Link>
-        <h1>Superfans</h1>
+        <h1>Superfans von {channelTitle}</h1>
         <p>
           {fmtNum(fans.superfanCount)} Zuschauer haben unter mindestens {fmtNum(fans.minVideos)} der{" "}
           {fmtNum(fans.capturedVideos)} erfassten Videos kommentiert (≥{fmtPct(fans.minShare * 100, { digits: 0 })} des Katalogs).

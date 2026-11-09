@@ -109,7 +109,11 @@ function ChangeCard({ change }: { change: VideoChange }) {
     <section className="k-card">
       <div className="k-card-h">
         <span>
-          {change.channelTitle ?? "Unbekannter Kanal"}
+          {change.channelTitle ? (
+            <Link href={`/kiosk/c/${change.channelId}`} className="k-vchange-chan">{change.channelTitle}</Link>
+          ) : (
+            "Unbekannter Kanal"
+          )}
           {change.videoTitle ? ` · ${change.videoTitle}` : ""}
         </span>
         <span className="k-card-note" style={{ margin: 0 }}>
@@ -135,7 +139,8 @@ function ChangeCard({ change }: { change: VideoChange }) {
         </div>
       )}
       {showThumbs && (
-        <div className="k-variants" style={{ marginTop: showTitles ? 14 : 0 }}>
+        // the pair opens the video on its Verlauf tab, where every title and thumbnail it had is listed
+        <Link className="k-variants k-vchange-thumbs" href={`/kiosk/v/${change.videoId}?tab=verlauf`} style={{ marginTop: showTitles ? 14 : 0 }}>
           <div className="k-variant">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={thumbHref(change.oldThumb!)} alt="" />
@@ -146,7 +151,7 @@ function ChangeCard({ change }: { change: VideoChange }) {
             <img src={thumbHref(change.newThumb!)} alt="" />
             <div className="k-variant-meta">Nachher</div>
           </div>
-        </div>
+        </Link>
       )}
       {vel && (
         <p className="k-card-note" style={{ margin: "14px 0 0" }}>

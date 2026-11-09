@@ -6,7 +6,7 @@
 // from every comment that names the brand, plus how the creators frame it. Client
 // island so the list can be re-sorted (score / A–Z / sponsorings / comments).
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { fmtNum } from "@/lib/fmt";
 import { SentimentBar } from "@/components/KioskCharts";
 import type { SponsorInsight } from "@/lib/api";
@@ -215,14 +215,16 @@ function SponsorCard({ s, full }: { s: SponsorInsight; full: boolean }) {
 export function SponsorInsights({ sponsors }: { sponsors: SponsorInsight[] }) {
   const [sortKey, setSortKey] = useState<SortKey>("score");
   const [full, setFull] = useState(false);
-  const [all, setAll] = useState(false);
+  // the first few by the chosen order, more in steps on request (all of them run
+  // for metres); "Weniger" jumps back to the top of the card
+  const FIRST = 24;
+  const [count, setCount] = useState(FIRST);
+  const topRef = useRef<HTMLElement>(null);
   if (sponsors.length === 0) return null;
   const sorted = sortSponsors(sponsors, sortKey);
-  // the first few by the chosen order; the full list on request (it runs for metres)
-  const FIRST = 24;
-  const shown = all ? sorted : sorted.slice(0, FIRST);
+  const shown = sorted.slice(0, count);
   return (
-    <section className="k-card">
+    <section className="k-card" ref={topRef}>
       <div className="k-card-h">
         <span>Sponsoren unter der Lupe</span>
         <span className="k-card-note" style={{ margin: 0 }}>{fmtNum(sponsors.length)} Marken</span>
@@ -268,9 +270,25 @@ export function SponsorInsights({ sponsors }: { sponsors: SponsorInsight[] }) {
         ))}
       </div>
       {sorted.length > FIRST && (
-        <button type="button" className="k-more" onClick={() => setAll((a) => !a)}>
-          {all ? `Nur die ersten ${fmtNum(FIRST)} zeigen` : `Alle ${fmtNum(sorted.length)} Marken zeigen`}
-        </button>
+        <div className="k-more-row">
+          {count < sorted.length && (
+            <button type="button" className="k-more" onClick={() => setCount((c) => c + FIRST)}>
+              {fmtNum(Math.min(FIRST, sorted.length - count))} weitere von {fmtNum(sorted.length)} zeigen
+            </button>
+          )}
+          {count > FIRST && (
+            <button
+              type="button"
+              className="k-more"
+              onClick={() => {
+                setCount(FIRST);
+                topRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+              }}
+            >
+              Weniger zeigen
+            </button>
+          )}
+        </div>
       )}
     </section>
   );

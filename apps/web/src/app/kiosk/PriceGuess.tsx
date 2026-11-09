@@ -345,14 +345,17 @@ export function PriceGuess({ rounds }: { rounds: PriceQuizRound[] }) {
       {locked && band && (
         <div className="k-quiz-foot">
           <div className={`k-quiz-verdict ${band.tone}`}>
-            {band.label} · {fmtNum(band.points)} Punkte
+            {/* a time-out still scores the slider where it stood */}
+            {timedOut ? "Zeit abgelaufen" : band.label} · {fmtNum(band.points)} Punkte
+            {/* .k-quiz-chan is a line of its own, so no leading separator */}
             <span className="k-quiz-chan">
-              {" "}· dein Tipp {fmtEur(guess)}
+              Dein Tipp {fmtEur(guess)}
               {offPct === 0 ? "" : offPct > 0 ? ` (${fmtPct(offPct, { digits: 0 })} zu hoch)` : ` (${fmtPct(-offPct, { digits: 0 })} zu niedrig)`}
             </span>
           </div>
           <div className="k-quiz-actions">
-            <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>
+            {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+            {!showResults && <Link href={`/kiosk/v/${round.videoId}`} className="k-card-cta">Zum Video →</Link>}
             {isLast ? (
               <button type="button" className="k-quiz-btn" onClick={() => setDone(true)}>Ergebnis ansehen →</button>
             ) : (

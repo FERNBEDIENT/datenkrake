@@ -16,10 +16,11 @@ import { thumbHref } from "@/lib/thumbs";
 import { useCountdown } from "./useCountdown";
 import { useQuizTimer } from "./quizTimer";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
+import { useTapGuard } from "./quizTapGuard";
+import { fmtNum } from "@/lib/fmt";
 
 const TURN_SECONDS = 10;
 
-const fmtViews = new Intl.NumberFormat("de-DE");
 const MIN_RATIO = 1.15;
 
 // Shuffle, then float videos this player hasn't seen in this game to the front, so a
@@ -69,7 +70,7 @@ function CountUp({ value, animate }: { value: number; animate: boolean }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [value, animate]);
-  return <>{fmtViews.format(display)}</>;
+  return <>{fmtNum(display)}</>;
 }
 
 function shuffled<T>(xs: T[]): T[] {
@@ -102,7 +103,6 @@ function Card({
   showViews,
   animateViews,
   now,
-  onPick,
   className,
   children,
 }: {
@@ -110,31 +110,14 @@ function Card({
   showViews: boolean;
   animateViews: boolean;
   now: number | null;
-  onPick?: () => void;
   className?: string;
   children?: React.ReactNode;
 }) {
-  // While a pick is open the whole card is the button ("this one has more
-  // views"); once revealed it's a static result card.
-  const pickable = !!onPick;
+  // A static card (the "revealed" look, undimmed): only the two buttons under the
+  // right card answer. When the whole card meant "more", a near miss of the
+  // "Weniger" button inside it recorded the opposite answer.
   return (
-    <div
-      className={`k-quiz-opt ${pickable ? "pickable" : "revealed"} ${className ?? ""}`}
-      style={pickable ? { cursor: "pointer" } : { opacity: 1, cursor: "default" }}
-      onClick={onPick}
-      role={pickable ? "button" : undefined}
-      tabIndex={pickable ? 0 : undefined}
-      onKeyDown={
-        pickable
-          ? (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onPick!();
-              }
-            }
-          : undefined
-      }
-    >
+    <div className={`k-quiz-opt revealed ${className ?? ""}`} style={{ opacity: 1 }}>
       {video.thumb && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -233,6 +216,9 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
     setLosses((n) => n + 1);
   });
   const urgent = timerActive && remaining <= 3;
+  // Titles of different length resize the cards, so the next pair's buttons can sit
+  // under "Weiter". `revealed` is in the key because a restart can deal the same pair.
+  const tapLive = useTapGuard(`${pair.left}-${pair.right}-${revealed}`);
 
   // The run ends when a guess misses (or the deck is exhausted). Report the streak
   // reached to the gate once, so it's stored under the scanned badge.
@@ -242,7 +228,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   useEffect(() => {
     if ((lost || exhausted) && !reportedRef.current) {
       reportedRef.current = true;
-      reportComplete({ score: streak, max: null, label: `${streak} Treffer in Folge` });
+      reportComplete({ score: streak, max: null, label: `${fmtNum(streak)} Treffer in Folge` });
     }
   }, [lost, exhausted, streak, reportComplete]);
 
@@ -259,7 +245,7 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
   }
 
   function guess(dir: "higher" | "lower") {
-    if (revealed) return;
+    if (revealed || !tapLive()) return;
     setStarted(true); // first guess arms the clock for every turn after this one
     const ok = (right!.views > left!.views) === (dir === "higher");
     setRevealed(true);
@@ -318,23 +304,24 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
         <div className="k-quiz-final-body">
           <div className="k-quiz-final-score">
             {bigStreak ? (
-              <>{streak}<span className="k-quiz-final-of"> Treffer in Folge</span></>
+              <>{fmtNum(streak)}<span className="k-quiz-final-of"> Treffer in Folge</span></>
             ) : (
-              <>{best}<span className="k-quiz-final-of"> bester Lauf</span></>
+              <>{fmtNum(best)}<span className="k-quiz-final-of"> bester Lauf</span></>
             )}
           </div>
           <div className="k-quiz-final-pct">
             {bigStreak
-              ? streak >= best ? "Neuer Rekord!" : `Rekord: ${best}`
-              : `nach ${losses} Läufen`}
+              ? streak >= best ? "Neuer Rekord!" : `Rekord: ${fmtNum(best)}`
+              : `nach ${fmtNum(losses)} Läufen`}
           </div>
           <p className="k-quiz-final-msg">{verdict}</p>
           <p className="k-card-note k-quiz-final-note">
             {timedOut ? "Zeit abgelaufen: " : "Serie gerissen: "}„{right.title}“ hatte{" "}
-            {fmtViews.format(right.views)} Aufrufe, „{left.title}“ {fmtViews.format(left.views)}.
+            {fmtNum(right.views)} Aufrufe, „{left.title}“ {fmtNum(left.views)}.
           </p>
           <div className="k-quiz-actions" style={{ justifyContent: "center", marginTop: 4 }}>
-            <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>
+            {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+            {!showResults && <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>}
             {showResults ? (
               <button type="button" className="k-quiz-btn k-quiz-final-btn" onClick={showResults}>
                 Ergebnis &amp; Bestenliste →
@@ -355,8 +342,8 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
       <div className="k-card-h">
         <span>Höher oder Tiefer</span>
         <span className="k-quiz-score">
-          {timerActive && <span className="k-quiz-timer">⏱ {Math.ceil(remaining)}&nbsp;Sek.</span>} Serie:{" "}
-          {streak} · Rekord: {best}
+          {timerActive && <span className="k-quiz-timer">⏱ {fmtNum(Math.ceil(remaining))}&nbsp;Sek.</span>} Serie:{" "}
+          {fmtNum(streak)} · Rekord: {fmtNum(best)}
         </span>
       </div>
       <p className="k-card-note">
@@ -366,28 +353,15 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
       </p>
 
       <div className="k-quiz-grid" data-n={2}>
-        {/* Tap a thumbnail to pick the video you think has more views — the left
-            card claims "left is higher" (= right lower), the right "right higher".
-            Each card ends in a slot that keeps its height through the reveal, so
-            the cards don't shrink under the player's finger: hint and buttons
-            before, the true answer after. */}
-        <Card
-          video={left}
-          showViews
-          animateViews={false}
-          now={now}
-          onPick={revealed ? undefined : () => guess("lower")}
-        >
-          <div className="k-duel-slot">
-            {!revealed && <div className="k-duel-pick-hint">Tippen, wenn <b>mehr</b> Aufrufe</div>}
-          </div>
-        </Card>
+        {/* The right card ends in a slot that keeps its height through the
+            reveal, so nothing moves under the player's finger: the two answer
+            buttons before, the true answer after. */}
+        <Card video={left} showViews animateViews={false} now={now} />
         <Card
           video={right}
           showViews={revealed}
           animateViews={revealed}
           now={now}
-          onPick={revealed ? undefined : () => guess("higher")}
           className={revealed ? (correct ? "winner" : "wrong") : ""}
         >
           <div className="k-duel-slot">
@@ -397,24 +371,10 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
               </div>
             ) : (
               <div className="k-quiz-actions k-duel-btns">
-                <button
-                  type="button"
-                  className="k-quiz-btn k-duel-less"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    guess("lower");
-                  }}
-                >
+                <button type="button" className="k-quiz-btn k-duel-less" onClick={() => guess("lower")}>
                   ▼ Weniger Aufrufe
                 </button>
-                <button
-                  type="button"
-                  className="k-quiz-btn k-duel-more"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    guess("higher");
-                  }}
-                >
+                <button type="button" className="k-quiz-btn k-duel-more" onClick={() => guess("higher")}>
                   ▲ Mehr Aufrufe
                 </button>
               </div>
@@ -427,18 +387,19 @@ export function ViewDuel({ videos }: { videos: DuelVideo[] }) {
         <div className="k-quiz-foot">
           <div className={`k-quiz-verdict ${correct ? "good" : "bad"}`}>
             {exhausted
-              ? `Stapel durchgespielt, Serie ${streak}.`
+              ? `Stapel durchgespielt, Serie ${fmtNum(streak)}.`
               : correct
                 ? "Richtig, die Kette geht weiter."
                 : timedOut
-                  ? `Zeit abgelaufen, Serie gerissen bei ${streak}.`
-                  : `Daneben, Serie gerissen bei ${streak}.`}
+                  ? `Zeit abgelaufen, Serie gerissen bei ${fmtNum(streak)}.`
+                  : `Daneben, Serie gerissen bei ${fmtNum(streak)}.`}
             <span className="k-quiz-chan">
-              {" "}· {fmtViews.format(right.views)} vs. {fmtViews.format(left.views)} Aufrufe
+              {fmtNum(right.views)} vs. {fmtNum(left.views)} Aufrufe
             </span>
           </div>
           <div className="k-quiz-actions">
-            <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>
+            {/* not in a gated run: leaving the page mid-run drops the run and its score */}
+            {!showResults && <Link href={`/kiosk/v/${right.videoId}`} className="k-card-cta">Zum Video →</Link>}
             {lost || exhausted ? (
               showResults ? (
                 <button type="button" className="k-quiz-btn" onClick={showResults}>

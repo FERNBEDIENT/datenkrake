@@ -20,6 +20,8 @@ import {
 import Link from "next/link";
 import { GameCompleteProvider, type GameResult } from "./gameComplete";
 import { usePlayGate, type Leaderboard, type Player, type SubmitResult } from "./playGate";
+import { useTapGuard } from "./quizTapGuard";
+import { IDLE_MS, WARN_S } from "./kioskIdle";
 import { MORE_GAMES, MORE_TAB_KEY, QUIZ_TABS, quizTabHref } from "./quizTabs";
 import { fmtPct, fmtNum } from "@/lib/fmt";
 
@@ -41,7 +43,7 @@ const ALL_GAMES = [...QUIZ_TABS.filter((t) => t.key !== MORE_TAB_KEY), ...MORE_G
 // Every game as a tile, under the lock and result screens. Only shown on the
 // portrait touchscreen (globals.css): there the top app bar's tabs sit above head
 // height, so switching games has to be possible from the middle of the screen.
-function GamePicker({ current }: { current: string }) {
+function GamePicker({ current, tapLive }: { current: string; tapLive: () => boolean }) {
   return (
     <nav className="k-card k-game-picker" aria-label="Spiel wechseln">
       <div className="k-game-picker-h">Anderes Spiel</div>
@@ -58,7 +60,16 @@ function GamePicker({ current }: { current: string }) {
           return g.key === current ? (
             <span key={g.key} className="k-game-pick active" aria-current="page">{body}</span>
           ) : (
-            <Link key={g.key} href={quizTabHref(g.key)} className="k-game-pick">{body}</Link>
+            <Link
+              key={g.key}
+              href={quizTabHref(g.key)}
+              className="k-game-pick"
+              onClick={(e) => {
+                if (!tapLive()) e.preventDefault();
+              }}
+            >
+              {body}
+            </Link>
           );
         })}
       </div>
@@ -70,13 +81,39 @@ function GamePicker({ current }: { current: string }) {
 // or the API's answer with the fresh standing.
 type SubmitState = "saving" | "failed" | SubmitResult;
 
+// A run walked away from would keep the scanner muted for the next visitor. It is
+// dropped after this long without a touch: the shell's idle time plus its "Noch
+// da?" warning (kioskIdle.ts), so the visitor is asked first, and a tap on the
+// warning counts as a touch here too.
+const RUN_IDLE_MS = IDLE_MS + WARN_S * 1000;
+
+// playGate's shared guest account. Its standing, plays, best and history belong to
+// every guest so far, so a guest's result screen leaves them out, and its best (all
+// guests' best) stays off the Bestenliste.
+const GUEST_CODE = "guest";
+
+// The API ranks the guest account like a player. Leaving it off the board shifts a
+// badge's place by one when the guest sat above it; the guest's position is known
+// whenever it is in the fetched top list (20), which is where an all-guests best
+// ends up.
+function withoutGuest(rank: number, entries: number, board: Leaderboard) {
+  const g = board.top.findIndex((e) => e.code === GUEST_CODE);
+  if (g < 0) return { rank, entries };
+  return { rank: g < rank - 1 ? rank - 1 : rank, entries: entries - 1 };
+}
+
 export function GameGate({
   game,
   label,
+  empty = false,
   children,
 }: {
   game: string;
   label: string;
+  // The game has no rounds (nothing collected yet, or the API failed). The gate
+  // then stays on its lock card with a note and the picker, and never starts a run:
+  // a run would only show the game's empty card with the scanner muted.
+  empty?: boolean;
   children: ReactNode;
 }) {
   const { player, armedToken, setBusy, playAsGuest, submitScore, fetchLeaderboard } = usePlayGate();
@@ -137,12 +174,13 @@ export function GameGate({
   // out of a finished game (reported), so "scan again to play again" always works
   // without hunting for a button first.
   useEffect(() => {
+    if (empty) return;
     const idle = phase === "locked" || phase === "done" || (phase === "playing" && reported);
     if (armedToken !== consumedRef.current && idle && player) {
       consumedRef.current = armedToken;
       void startRun();
     }
-  }, [armedToken, phase, reported, player, startRun]);
+  }, [empty, armedToken, phase, reported, player, startRun]);
 
   // Pause the global scanner while a game is loading or mid-run, so a passer-by's
   // scan can't interrupt. Once the run has reported, scanning is live again — the
@@ -197,6 +235,37 @@ export function GameGate({
     setPhase("done");
   }, []);
 
+  // Drop the running game without a score: back to the lock screen, which also
+  // lets the busy effect above re-arm the scanner.
+  const endRun = useCallback(() => {
+    setResult(null);
+    setPhase("locked");
+  }, []);
+
+  // Idle timeout for an unfinished run, restarted by every touch anywhere.
+  useEffect(() => {
+    if (phase !== "playing" || reported) return;
+    let t = window.setTimeout(endRun, RUN_IDLE_MS);
+    const bump = () => {
+      clearTimeout(t);
+      t = window.setTimeout(endRun, RUN_IDLE_MS);
+    };
+    // capture: a game may stop the event before it bubbles up
+    window.addEventListener("pointerdown", bump, true);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("pointerdown", bump, true);
+    };
+  }, [phase, reported, endRun]);
+
+  // The second tap of a double tap on "Ergebnis & Bestenliste" or "Runde beenden"
+  // lands on the next screen's picker tile or guest button; drop taps there for a
+  // moment.
+  const tapLive = useTapGuard(phase, 500);
+  const startGuest = useCallback(() => {
+    if (tapLive()) playAsGuest();
+  }, [tapLive, playAsGuest]);
+
   if (phase === "playing") {
     return (
       <GameCompleteProvider
@@ -209,6 +278,12 @@ export function GameGate({
         }}
       >
         <div key={runKey} className="k-game-run">{children}</div>
+        {/* the saved bar takes this button's place once the run has reported */}
+        {!reported && (
+          <button type="button" className="k-gate-guest k-gate-end" onClick={endRun}>
+            Runde beenden
+          </button>
+        )}
         {reported && (
           <div className="k-gate-savedbar">
             <span className="k-gate-savedbar-txt">
@@ -216,7 +291,9 @@ export function GameGate({
                 ? "Ergebnis wird gespeichert…"
                 : submitState === "failed"
                   ? "Ergebnis konnte nicht gespeichert werden."
-                  : `Gespeichert als ${runPlayer?.name ?? "–"} · Platz ${submitState.rank} von ${submitState.entries}`}
+                  : runPlayer?.code === GUEST_CODE || !board
+                    ? `Gespeichert als ${runPlayer?.name ?? "–"}`
+                    : `Gespeichert als ${runPlayer?.name ?? "–"} · ${placeLabel(submitState, board)}`}
             </span>
             <button type="button" className="k-gate-savedbar-btn" onClick={showResults}>
               Ergebnis &amp; Bestenliste →
@@ -244,7 +321,7 @@ export function GameGate({
           submitState={submitState}
           board={board}
           runPlayer={runPlayer}
-          onGuest={playAsGuest}
+          onGuest={startGuest}
         />
       ) : loading ? (
         <div className="k-gate-lock">
@@ -255,27 +332,35 @@ export function GameGate({
             Deine Runde wird vorbereitet
           </div>
         </div>
-      ) : (
+      ) : empty ? (
         <div className="k-gate-lock">
           <Glyph path={ICON_LOCK} />
-          <div className="k-gate-title">Gesperrt</div>
-          <p className="k-gate-sub">
-            Scanne deinen Badge, um eine Runde zu spielen. Dein Ergebnis wird unter
-            deinem Code gespeichert.
-          </p>
+          <div className="k-gate-title">Gerade keine Runden</div>
+          <p className="k-gate-sub">Für dieses Spiel liegen im Moment keine Daten vor.</p>
+        </div>
+      ) : (
+        <div className="k-gate-lock">
+          <Glyph path={ICON_SCAN} />
+          <div className="k-gate-title">Badge scannen oder als Gast spielen</div>
+          <p className="k-gate-sub">Mit Badge kommt dein Ergebnis unter deinem Namen in die Bestenliste.</p>
           <div className="k-gate-wait">
             <span className="k-gate-dot" />
             Warte auf Scan…
           </div>
-          <button type="button" className="k-gate-guest" onClick={playAsGuest}>
-            Als Gast ohne Badge spielen
+          <button type="button" className="k-quiz-btn k-gate-start" onClick={startGuest}>
+            Als Gast spielen
           </button>
         </div>
       )}
     </section>
-    {!loading && <GamePicker current={game} />}
+    {!loading && <GamePicker current={game} tapLive={tapLive} />}
     </>
   );
+}
+
+function placeLabel(s: SubmitResult, board: Leaderboard): string {
+  const { rank, entries } = withoutGuest(s.rank, s.entries, board);
+  return `Platz ${fmtNum(rank)} von ${fmtNum(entries)}`;
 }
 
 function fmtScore(r: GameResult): string {
@@ -303,15 +388,19 @@ function DoneBody({
       ? Math.round((result.score / result.max) * 100)
       : null;
 
+  // A guest run shows its own score only: the guest account's rank, plays, best and
+  // history mix in every guest before.
+  const isGuest = runPlayer?.code === GUEST_CODE;
+  const me = isGuest ? null : (board?.me ?? null);
+
   // Top 10, with the run's player appended when their best sits below the cut, so
   // everyone finds themselves on the board.
-  const top = board?.top.slice(0, 10) ?? [];
+  const top = (board?.top ?? []).filter((e) => e.code !== GUEST_CODE).slice(0, 10);
   const meBelowTop =
-    board?.me && board.me.rank > 0 && runPlayer && !top.some((e) => e.code === runPlayer.code)
-      ? board.me
-      : null;
+    me && me.rank > 0 && runPlayer && !top.some((e) => e.code === runPlayer.code) ? me : null;
+  const belowRank = meBelowTop && board ? withoutGuest(meBelowTop.rank, 0, board).rank : 0;
 
-  const history = board?.me?.history ?? [];
+  const history = me?.history ?? [];
 
   return (
     <div className="k-gate-done">
@@ -327,14 +416,12 @@ function DoneBody({
           <div className="k-gate-rank k-gate-rank-pending">
             Konnte nicht gespeichert werden. Die Runde zählt leider nicht.
           </div>
-        ) : (
-          <div className="k-gate-rank">
-            Platz {submitState.rank} von {submitState.entries}
-          </div>
+        ) : isGuest || !board ? null : (
+          <div className="k-gate-rank">{placeLabel(submitState, board)}</div>
         )}
-        {board?.me && board.me.plays > 1 && (
+        {board && me && me.plays > 1 && (
           <div className="k-gate-saved">
-            {fmtNum(board.me.plays)} Runden gespielt · Bestwert {bestLabel(board)}
+            {fmtNum(me.plays)} Runden gespielt · Bestwert {bestLabel(board)}
           </div>
         )}
       </div>
@@ -346,7 +433,7 @@ function DoneBody({
             {top.map((e, i) => (
               <li
                 key={e.code}
-                className={`k-gate-board-row${runPlayer && e.code === runPlayer.code ? " me" : ""}`}
+                className={`k-gate-board-row${!isGuest && runPlayer && e.code === runPlayer.code ? " me" : ""}`}
               >
                 <span className="k-gate-board-pos">{i + 1}</span>
                 <span className="k-gate-board-name">{e.name ?? "–"}</span>
@@ -355,7 +442,7 @@ function DoneBody({
             ))}
             {meBelowTop && (
               <li className="k-gate-board-row me">
-                <span className="k-gate-board-pos">{meBelowTop.rank}</span>
+                <span className="k-gate-board-pos">{belowRank}</span>
                 <span className="k-gate-board-name">{meBelowTop.name ?? "–"}</span>
                 <span className="k-gate-board-score">{meBelowTop.best}</span>
               </li>
@@ -384,7 +471,7 @@ function DoneBody({
         Erneut scannen, um nochmal zu spielen
       </div>
       <button type="button" className="k-gate-guest" onClick={onGuest}>
-        {runPlayer?.code === "guest" ? "Nochmal als Gast spielen" : "Als Gast ohne Badge spielen"}
+        {isGuest ? "Nochmal als Gast spielen" : "Als Gast ohne Badge spielen"}
       </button>
     </div>
   );

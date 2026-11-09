@@ -46,56 +46,73 @@ export default async function KioskQuizPage({
       tab === "verbindungen" ? safe(api.connections()) : Promise.resolve(null),
     ]);
 
+  // A game with nothing to deal (no data yet, or the API failed) keeps its gate on
+  // the lock card with the game picker instead of starting an empty run.
+  const guessRounds = guessResp?.rounds ?? [];
+  const duelVideos = duelResp?.videos ?? [];
+  const stockRounds = stockResp?.rounds ?? [];
+  const sponsorRounds = sponsorResp?.rounds ?? [];
+  const priceRounds = priceResp?.rounds ?? [];
+  const statusRounds = statusResp?.rounds ?? [];
+  const channelRounds = channelResp?.rounds ?? [];
+  const channelHardRounds = channelHardResp?.rounds ?? [];
+  const commentRounds = commentResp?.rounds ?? [];
+  const connPuzzles = connResp?.puzzles ?? [];
+
   return (
     // k-quiz-page: on the portrait touchscreen the page is a fixed stage the height
     // of the content pane, with the game centred in reach (see globals.css).
     <div className="k-page k-quiz-page">
       {tab === "varianten" && (
-        <GameGate game="varianten" label="Varianten-Duell">
-          <VariantGuess rounds={guessResp?.rounds ?? []} />
+        <GameGate game="varianten" label="Varianten-Duell" empty={guessRounds.length === 0}>
+          <VariantGuess rounds={guessRounds} />
         </GameGate>
       )}
       {tab === "aufrufe" && (
-        <GameGate game="aufrufe" label="Höher oder Tiefer">
-          <ViewDuel videos={duelResp?.videos ?? []} />
+        <GameGate game="aufrufe" label="Höher oder Tiefer" empty={duelVideos.length < 2}>
+          <ViewDuel videos={duelVideos} />
         </GameGate>
       )}
       {tab === "boerse" && (
-        <GameGate game="boerse" label="Video-Börse">
-          <StockGame rounds={stockResp?.rounds ?? []} />
+        <GameGate game="boerse" label="Video-Börse" empty={stockRounds.length === 0}>
+          <StockGame rounds={stockRounds} />
         </GameGate>
       )}
       {tab === "sponsoren" && (
-        <GameGate game="sponsoren" label="Sponsor-Spiegel">
-          <SponsorQuiz rounds={sponsorResp?.rounds ?? []} />
+        <GameGate game="sponsoren" label="Sponsor-Spiegel" empty={sponsorRounds.length === 0}>
+          <SponsorQuiz rounds={sponsorRounds} />
         </GameGate>
       )}
       {tab === "preise" && (
-        <GameGate game="preise" label="Preis-Alarm">
-          <PriceGuess rounds={priceResp?.rounds ?? []} />
+        <GameGate game="preise" label="Preis-Alarm" empty={priceRounds.length === 0}>
+          <PriceGuess rounds={priceRounds} />
         </GameGate>
       )}
       {tab === "friedhof" && (
-        <GameGate game="friedhof" label="Hype-Friedhof">
-          <StatusQuiz rounds={statusResp?.rounds ?? []} />
+        <GameGate game="friedhof" label="Hype-Friedhof" empty={statusRounds.length === 0}>
+          <StatusQuiz rounds={statusRounds} />
         </GameGate>
       )}
       {tab === "kanal" && (
-        <GameGate game="kanal" label="Wessen Kanal?">
+        <GameGate
+          game="kanal"
+          label="Wessen Kanal?"
+          empty={channelRounds.length === 0 && channelHardRounds.length === 0}
+        >
           <ChannelQuiz
-            rounds={channelResp?.rounds ?? []}
-            hardRounds={channelHardResp?.rounds ?? []}
+            rounds={channelRounds}
+            hardRounds={channelHardRounds}
           />
         </GameGate>
       )}
       {tab === "kommentare" && (
-        <GameGate game="kommentare" label="Top-Kommentar">
-          <CommentQuiz rounds={commentResp?.rounds ?? []} />
+        <GameGate game="kommentare" label="Top-Kommentar" empty={commentRounds.length === 0}>
+          <CommentQuiz rounds={commentRounds} />
         </GameGate>
       )}
       {tab === "verbindungen" && (
-        <GameGate game="verbindungen" label="Verbindungen">
-          <Connections puzzles={connResp?.puzzles ?? []} />
+        <GameGate game="verbindungen" label="Verbindungen" empty={connPuzzles.length === 0}>
+          <Connections puzzles={connPuzzles} />
         </GameGate>
       )}
       {tab === "mehr" && <MoreGames />}

@@ -20,8 +20,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ConnGroup, ConnPuzzle, ConnRank } from "@/lib/api";
 import { useGameComplete, useGameSeen, useShowResults } from "./gameComplete";
 import { orderUnseenFirst } from "./quizRecency";
+import { useTapGuard } from "./quizTapGuard";
+import { fmtNum } from "@/lib/fmt";
 
 const MAX_MISTAKES = 4;
+// A double tap on one tile would select it and deselect it again at once.
+const SAME_TILE_MS = 350;
 
 const DIFFS: { rank: ConnRank; label: string }[] = [
   { rank: 1, label: "Leicht" },
@@ -47,11 +51,29 @@ type Board = {
   tiles: string[]; // remaining (unsolved) words, in display order
   selected: string[]; // currently tapped words (≤4)
   mistakes: number;
+  misses: string[]; // setKey of every wrong set, so a repeat doesn't cost a try
   msg: string | null; // transient feedback under the grid
   status: "playing" | "won" | "lost";
 };
 
-const EMPTY_BOARD: Board = { solved: [], tiles: [], selected: [], mistakes: 0, msg: null, status: "playing" };
+const EMPTY_BOARD: Board = {
+  solved: [],
+  tiles: [],
+  selected: [],
+  mistakes: 0,
+  misses: [],
+  msg: null,
+  status: "playing",
+};
+
+// Order-independent identity of a selection.
+const setKey = (words: string[]) => words.map(norm).sort().join("|");
+const REPEAT_MSG = "Schon probiert.";
+
+// Boards run from 3×3 to 5×5, so the counts in the messages are spelled out like
+// the rest of the copy; anything else falls back to digits.
+const COUNT_WORDS: Record<number, string> = { 3: "drei", 4: "vier", 5: "fünf" };
+const countWord = (n: number) => COUNT_WORDS[n] ?? fmtNum(n);
 
 // Fresh board for a puzzle. `reshuffle` is false only for the SSR/first-render board,
 // so the server and client markup agree before the post-mount deal kicks in.
@@ -74,6 +96,10 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   // Square board: N groups of N words. Read the size off the puzzle so the selection
   // size, the "one away" hint and the grid column count all follow the difficulty.
   const groupSize = puzzle ? puzzle.groups.length : 4;
+  // A new board (mount, level, "Neue Wörter") can sit under the second tap of a
+  // double tap on the guest button.
+  const tilesLive = useTapGuard(puzzle?.id ?? "");
+  const lastToggleRef = useRef({ word: "", at: 0 });
 
   // Each puzzle is shown only once per game for a given badge; the DB-backed seen-set
   // (via the gate) makes that span every kiosk device. Puzzle ids are unique across
@@ -111,6 +137,11 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   }, [puzzles, dealDifficulty, seenInit]);
 
   function toggle(word: string) {
+    if (!tilesLive()) return;
+    const now = performance.now();
+    const last = lastToggleRef.current;
+    if (last.word === word && now - last.at < SAME_TILE_MS) return;
+    lastToggleRef.current = { word, at: now };
     setBoard((b) => {
       if (b.status !== "playing") return b;
       if (b.selected.includes(word)) return { ...b, selected: b.selected.filter((w) => w !== word) };
@@ -130,6 +161,9 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
   function submit() {
     setBoard((b) => {
       if (b.status !== "playing" || b.selected.length !== groupSize || !puzzle) return b;
+      // A missed set stays selected, so a double tap on Prüfen would submit it twice.
+      const key = setKey(b.selected);
+      if (b.misses.includes(key)) return { ...b, msg: REPEAT_MSG };
       const sel = new Set(b.selected.map(norm));
       const unsolved = puzzle.groups.filter((g) => !b.solved.some((s) => s.label === g.label));
 
@@ -163,7 +197,8 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
       return {
         ...b,
         mistakes,
-        msg: oneAway ? "Eins daneben." : "Diese vier gehören nicht zusammen.",
+        misses: [...b.misses, key],
+        msg: oneAway ? "Eins daneben." : `Diese ${countWord(groupSize)} gehören nicht zusammen.`,
       };
     });
   }
@@ -180,9 +215,15 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
 
   const triesLeft = MAX_MISTAKES - board.mistakes;
   const done = board.status !== "playing";
+  // The end button appears where Prüfen was; a double tap on Prüfen must not skip
+  // the solution.
+  const endLive = useTapGuard(done, 500);
   // A game is "fresh" until the player commits to it — nothing solved, no mistakes.
   // Only then may they swap the whole puzzle out for new words without penalty.
   const fresh = board.solved.length === 0 && board.mistakes === 0;
+  // The selection is a set that already missed: Prüfen stays off and the line says so.
+  const repeat = board.selected.length === groupSize && board.misses.includes(setKey(board.selected));
+  const footMsg = board.msg ?? (repeat ? REPEAT_MSG : null);
 
   // Report the puzzle's outcome to the gate once it's won or lost, so the score
   // (groups cracked) is stored under the scanned badge.
@@ -209,6 +250,10 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
       ? [...board.solved, ...puzzle.groups.filter((g) => !board.solved.some((s) => s.label === g.label))]
       : board.solved;
 
+  // A level switch deals a new board, so it is offered only before the first guess
+  // on this one, or after the end when the game isn't gated (a gated run has already
+  // reported, so a second board would go unscored); mid-puzzle it reset the tries.
+  const canSwitch = fresh || (done && !showResults);
   const difficultyBar = (
     <div className="k-conn-diff">
       {DIFFS.map((d) => (
@@ -217,6 +262,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
           type="button"
           className={`k-conn-diff-btn${d.rank === difficulty ? " active" : ""}`}
           onClick={() => dealDifficulty(d.rank)}
+          disabled={!canSwitch}
         >
           {d.label}
         </button>
@@ -287,8 +333,12 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
           </div>
 
           <div className="k-quiz-foot">
-            <div className={`k-quiz-verdict ${board.msg && board.msg.startsWith("Treffer") ? "good" : "bad"}`}>
-              {board.msg ?? " "}
+            <div
+              className={`k-quiz-verdict ${
+                footMsg?.startsWith("Treffer") ? "good" : footMsg === REPEAT_MSG ? "" : "bad"
+              }`}
+            >
+              {footMsg ?? " "}
             </div>
             <div className="k-quiz-actions">
               <button type="button" className="k-conn-ghost" onClick={mix}>Mischen</button>
@@ -307,7 +357,7 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
                 type="button"
                 className="k-quiz-btn"
                 onClick={submit}
-                disabled={board.selected.length !== groupSize}
+                disabled={board.selected.length !== groupSize || repeat}
               >
                 Prüfen
               </button>
@@ -323,15 +373,17 @@ export function Connections({ puzzles }: { puzzles: ConnPuzzle[] }) {
               ? board.mistakes === 0
                 ? "Ohne einen Fehler gelöst!"
                 : `Gelöst mit ${board.mistakes} ${board.mistakes === 1 ? "Fehler" : "Fehlern"}.`
-              : "Vorbei. So hätten die vier Gruppen ausgesehen."}
+              : `Vorbei. So hätten die ${countWord(puzzle.groups.length)} Gruppen ausgesehen.`}
           </div>
           <div className="k-quiz-actions">
             {showResults ? (
-              <button type="button" className="k-quiz-btn" onClick={showResults}>
+              <button type="button" className="k-quiz-btn" onClick={() => endLive() && showResults()}>
                 Ergebnis &amp; Bestenliste →
               </button>
             ) : (
-              <button type="button" className="k-quiz-btn" onClick={next}>Nochmal spielen</button>
+              <button type="button" className="k-quiz-btn" onClick={() => endLive() && next()}>
+                Nochmal spielen
+              </button>
             )}
           </div>
         </div>

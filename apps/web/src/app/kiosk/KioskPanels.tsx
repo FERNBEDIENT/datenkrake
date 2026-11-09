@@ -331,6 +331,8 @@ export type SetItem = {
   sub: string;
   // when set, clicking the row opens the matching full settings sub-page
   section?: string;
+  // when set, the row is a link to that kiosk page (the Dashboards list)
+  href?: string;
 };
 
 // A repair row that also carries everything the repair-issue dialog needs.
@@ -495,6 +497,26 @@ const NAV_GROUPS: SetItem[][] = [
 export const SETTINGS_PENDING = 36;
 
 export function SettingsRow({ item, onClick }: { item: SetItem; onClick?: () => void }) {
+  const body = (
+    <>
+      <span className="k-set-ico" style={{ background: item.color }}>
+        <Glyph d={item.d} viewBox={item.viewBox} />
+      </span>
+      <span className="k-set-text">
+        <span className="k-set-title">{item.title}</span>
+        <span className="k-set-sub">{item.sub}</span>
+      </span>
+      {/* the chevron only where a tap leads somewhere */}
+      {(onClick || item.href) && <span className="k-set-chev"><Glyph d={SI.chevron} /></span>}
+    </>
+  );
+  if (item.href) {
+    return (
+      <Link className="k-set-row" href={item.href}>
+        {body}
+      </Link>
+    );
+  }
   return (
     <div
       className="k-set-row"
@@ -512,14 +534,7 @@ export function SettingsRow({ item, onClick }: { item: SetItem; onClick?: () => 
           : undefined
       }
     >
-      <span className="k-set-ico" style={{ background: item.color }}>
-        <Glyph d={item.d} viewBox={item.viewBox} />
-      </span>
-      <span className="k-set-text">
-        <span className="k-set-title">{item.title}</span>
-        <span className="k-set-sub">{item.sub}</span>
-      </span>
-      <span className="k-set-chev"><Glyph d={SI.chevron} /></span>
+      {body}
     </div>
   );
 }

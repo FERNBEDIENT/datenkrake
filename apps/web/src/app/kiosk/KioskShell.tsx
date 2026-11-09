@@ -1,22 +1,24 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { ChannelRow } from "@/lib/api";
-import { fmtShort } from "@/lib/fmt";
+import { fmtNum, fmtShort } from "@/lib/fmt";
 import { thumbHref } from "@/lib/thumbs";
 import { OverviewTabBar } from "./OverviewTabBar";
 import { ChannelTabBar } from "./ChannelTabBar";
 import { VideoTabBar } from "./VideoTabBar";
 import { QuizTabBar } from "./QuizTabBar";
-import { QuizTimerProvider, QuizTimerSwitch } from "./quizTimer";
+import { QuizTimerProvider } from "./quizTimer";
 import { PlayGateProvider } from "./playGate";
 import { NotificationDrawer, AccountDialog, SettingsBody, SETTINGS_PENDING } from "./KioskPanels";
-import { SettingsToolbar, sectionDefaultTab, sectionTabs } from "./KioskSettingsSections";
+import { SettingsToolbar, sectionDefaultTab, sectionTabs, sectionTitle } from "./KioskSettingsSections";
 import { applyDisplay } from "./kioskDisplay";
 import { KioskKeyboard } from "./KioskKeyboard";
+import { UrlWatch, useBackTarget, useTapFeedback } from "./kioskNav";
+import { useIdleReset } from "./kioskIdle";
 
 // Stable per-channel accent colour so the dot in the sidebar gives each channel a
 // recognisable swatch.
@@ -58,6 +60,7 @@ const ICONS: Record<string, string> = {
   // mdiFormatListChecks — the data-driven recipe / checklist
   recipe:
     "M3,5H9V11H3V5M5,7V9H7V7H5M11,7H21V9H11V7M11,15H21V17H11V15M5,20L1.5,16.5L2.91,15.09L5,17.17L9.59,12.58L11,14L5,20Z",
+  arrowLeft: "M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z",
 };
 
 function Icon({ name }: { name: keyof typeof ICONS | string }) {
@@ -122,6 +125,11 @@ export function KioskShell({
   fontClass?: string;
 }) {
   const path = usePathname();
+  // path + query, reported by UrlWatch (tab switches only change the query);
+  // null until the first report so the trail doesn't start with a half URL
+  const [url, setUrl] = useState<string | null>(null);
+  const navigating = useTapFeedback(url);
+  const { target: back, restart } = useBackTarget(url, channels);
 
   // Which footer overlay is open: the notification drawer, the account dialog,
   // or the (fake) Home-Assistant settings screen.
@@ -150,6 +158,43 @@ export function KioskShell({
   useEffect(() => {
     if (panel !== "settings") setSettingsStack([]);
   }, [panel]);
+
+  // The settings share the page's scroll pane: they open at the top, and closing
+  // them puts the page back where it was (unless a sidebar tap left for another).
+  const contentRef = useRef<HTMLDivElement>(null);
+  const pageScroll = useRef<{ url: string | null; top: number } | null>(null);
+  const settingsOpen = panel === "settings";
+  // A link inside the settings (the Dashboards list) closes them, also when it
+  // points at the page already open under them.
+  useEffect(() => {
+    const c = contentRef.current;
+    if (!settingsOpen || !c) return;
+    const onClick = (e: MouseEvent) => {
+      // real page links only: the fake tip links ("Foren", "Blog", …) point at "#"
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (a && !a.getAttribute("href")!.startsWith("#")) setPanel("none");
+    };
+    c.addEventListener("click", onClick);
+    return () => c.removeEventListener("click", onClick);
+  }, [settingsOpen]);
+
+  // read before the page is hidden: afterwards the pane has clamped its scroll
+  const toggleSettings = () => {
+    if (!settingsOpen) pageScroll.current = { url, top: contentRef.current?.scrollTop ?? 0 };
+    setPanel((p) => (p === "settings" ? "none" : "settings"));
+  };
+  useLayoutEffect(() => {
+    const c = contentRef.current;
+    if (!c) return;
+    if (settingsOpen) {
+      c.scrollTo({ top: 0, behavior: "instant" });
+    } else if (pageScroll.current) {
+      if (pageScroll.current.url === url) c.scrollTo({ top: pageScroll.current.top, behavior: "instant" });
+      pageScroll.current = null;
+    }
+    // only on opening and closing; url is read, not watched
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsOpen]);
 
   // The badge next to Einstellungen mirrors HA: the number of pending repairs +
   // updates waiting on the settings screen.
@@ -188,6 +233,35 @@ export function KioskShell({
     setDrawerOpen(false);
     setPanel("none");
   }, [path]);
+
+  // Return to the start when the screen has been left alone: the next visitor
+  // finds the Übersicht at the top, not the last one's page, search or settings.
+  const idle = useIdleReset(
+    () => {
+      const c = document.querySelector(".kiosk .k-content");
+      const a = document.activeElement;
+      return (
+        url !== "/kiosk" ||
+        panel !== "none" ||
+        drawerOpen ||
+        collapsed ||
+        (c?.scrollTop ?? 0) > 0 ||
+        (a instanceof HTMLInputElement || a instanceof HTMLTextAreaElement)
+      );
+    },
+    () => {
+      setPanel("none");
+      setSettingsStack([]);
+      setDrawerOpen(false);
+      (document.activeElement as HTMLElement | null)?.blur?.();
+      if (collapsed) {
+        setCollapsed(false);
+        localStorage.setItem("kioskSidebarCollapsed", "0");
+      }
+      if (url !== "/kiosk") restart("/kiosk");
+      else document.querySelector(".kiosk .k-content")?.scrollTo({ top: 0, behavior: "instant" });
+    },
+  );
 
   // Escape backs out one level: from a settings sub-page to the dashboard, then
   // out of settings entirely — like stepping back through HA's panels.
@@ -237,30 +311,37 @@ export function KioskShell({
   const isWords = path === "/kiosk/woerter";
   const isRezept = path === "/kiosk/rezept";
   const isQuiz = path === "/kiosk/quiz";
+  // the id segment only, so the fans pages below a channel keep it highlighted
   const activeChannel = path.startsWith("/kiosk/c/")
-    ? decodeURIComponent(path.slice("/kiosk/c/".length))
+    ? decodeURIComponent(path.split("/")[3] ?? "")
     : null;
   const isVideo = path.startsWith("/kiosk/v/");
 
   // Toolbar title mirrors the HA top app bar, which shows the current view name.
   const activeChan = activeChannel ? channels.find((c) => c.id === activeChannel) : null;
   let title = "datenkrake";
-  if (inSettings) title = "Einstellungen";
-  else if (isHome) title = "Übersicht";
+  if (isHome) title = "Übersicht";
   else if (isMe) title = "Finde dich selbst";
   else if (isWords) title = "Finde ein Wort";
+  else if (isFunfacts) title = "Fun Facts";
   else if (isRezept) title = "Das Rezept";
   else if (isQuiz) title = "Quiz";
   else if (activeChan) title = activeChan.title ?? activeChan.handle ?? activeChan.id;
   else if (path.startsWith("/kiosk/v/")) title = "Video";
+  // the page under the settings overlay, which the settings back button returns to
+  const pageTitle = title;
+  if (inSettings) title = "Einstellungen";
 
   return (
     <QuizTimerProvider>
     <div
       className={`kiosk ${fontClass ?? ""} ${showCollapsed ? "collapsed" : ""} ${
         narrow && drawerOpen ? "drawer-open" : ""
-      }`}
+      } ${navigating ? "k-navigating" : ""}`}
     >
+      <Suspense fallback={null}>
+        <UrlWatch path={path} onChange={setUrl} />
+      </Suspense>
       <aside className="k-side">
         <div className="k-menu">
           <button
@@ -271,27 +352,31 @@ export function KioskShell({
           >
             <Icon name={showCollapsed ? "menu" : "menuOpen"} />
           </button>
-          <Link href="/kiosk" className="k-menu-title">datenkrake</Link>
+          <Link href="/kiosk" className="k-menu-title" onClick={closePanel}>datenkrake</Link>
         </div>
 
         <nav className="k-nav">
-          <Link href="/kiosk" className={`k-nav-item ${isHome && !inSettings ? "active" : ""}`}>
+          <Link href="/kiosk" className={`k-nav-item ${isHome && !inSettings ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="dashboard" /></span>
             <span className="k-item-text">Übersicht</span>
           </Link>
-          <Link href="/kiosk/rezept" className={`k-nav-item ${isRezept ? "active" : ""}`}>
+          <Link href="/kiosk/rezept" className={`k-nav-item ${isRezept ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="recipe" /></span>
             <span className="k-item-text">Rezept</span>
           </Link>
-          <Link href="/kiosk/quiz" className={`k-nav-item ${isQuiz ? "active" : ""}`}>
+          <Link href="/kiosk/quiz" className={`k-nav-item ${isQuiz ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="gamepad" /></span>
             <span className="k-item-text">Quiz</span>
           </Link>
-          <Link href="/kiosk/me" className={`k-nav-item ${isMe ? "active" : ""}`}>
+          <Link href="/kiosk/me" className={`k-nav-item ${isMe ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="accountSearch" /></span>
             <span className="k-item-text">Finde dich selbst</span>
           </Link>
-          <Link href="/kiosk/funfacts" className={`k-nav-item ${isFunfacts ? "active" : ""}`}>
+          <Link href="/kiosk/woerter" className={`k-nav-item ${isWords ? "active" : ""}`} onClick={closePanel}>
+            <span className="k-ico"><Icon name="magnify" /></span>
+            <span className="k-item-text">Finde ein Wort</span>
+          </Link>
+          <Link href="/kiosk/funfacts" className={`k-nav-item ${isFunfacts ? "active" : ""}`} onClick={closePanel}>
             <span className="k-ico"><Icon name="lightbulb" /></span>
             <span className="k-item-text">Fun Facts</span>
           </Link>
@@ -307,6 +392,7 @@ export function KioskShell({
               key={c.id}
               href={`/kiosk/c/${c.id}`}
               className={`k-chan ${activeChannel === c.id ? "active" : ""}`}
+              onClick={closePanel}
             >
               <span className="k-chan-ico">
                 {c.avatar_path ? (
@@ -328,7 +414,7 @@ export function KioskShell({
             type="button"
             className={`k-foot-item ${panel === "settings" ? "active" : ""}`}
             title="Einstellungen"
-            onClick={() => setPanel((p) => (p === "settings" ? "none" : "settings"))}
+            onClick={toggleSettings}
           >
             <span className="k-ico">
               <Icon name="cog" />
@@ -359,7 +445,7 @@ export function KioskShell({
       </aside>
 
       <div className="k-main">
-        <header className="k-toolbar">
+        <header className={`k-toolbar ${isQuiz ? "k-toolbar-quiz" : ""}`}>
           <button
             type="button"
             className="k-toolbar-menu"
@@ -377,7 +463,12 @@ export function KioskShell({
                 setTab={setSectionTab}
               />
             ) : (
-              <span className="k-toolbar-title">Einstellungen</span>
+              <>
+                <button type="button" className="k-toolbar-back" aria-label="Einstellungen schließen" onClick={closePanel}>
+                  <Icon name="arrowLeft" />
+                </button>
+                <span className="k-toolbar-title">Einstellungen</span>
+              </>
             )
           ) : isHome ? (
             <Suspense fallback={<span className="k-toolbar-title">Übersicht</span>}>
@@ -398,12 +489,11 @@ export function KioskShell({
           ) : (
             <span className="k-toolbar-title">{title}</span>
           )}
-          {isQuiz && <QuizTimerSwitch />}
           {/* HA's subpage app bar has no clock — hide it inside settings sub-pages */}
           {!settingsSection && <Clock />}
         </header>
-        <div className="k-content">
-          {inSettings ? (
+        <div className="k-content" ref={contentRef}>
+          {inSettings && (
             <SettingsBody
               channels={channels}
               section={settingsSection}
@@ -411,14 +501,41 @@ export function KioskShell({
               tab={activeTab}
               setTab={setSectionTab}
             />
-          ) : isQuiz ? (
-            // The games are gated behind a badge scan; the provider listens for the
-            // scanner and arms each play-through (see GameGate around every game).
-            <PlayGateProvider>{children}</PlayGateProvider>
-          ) : (
-            children
           )}
+          {/* The page stays mounted under the settings, only hidden, so closing them
+              brings back its search, game round and scroll position. `contents`
+              keeps it a direct child of the pane for the layout. */}
+          <div style={{ display: inSettings ? "none" : "contents" }}>
+            {isQuiz ? (
+              // The games are gated behind a badge scan; the provider listens for the
+              // scanner and arms each play-through (see GameGate around every game).
+              <PlayGateProvider>{children}</PlayGateProvider>
+            ) : (
+              children
+            )}
+          </div>
         </div>
+        {/* Back to the page the visitor came from, low on the screen where every
+            hand reaches; labelled with where it leads. */}
+        {inSettings ? (
+          <button type="button" className="k-back-fab" onClick={settingsSection ? goBack : closePanel}>
+            <Icon name="arrowLeft" />
+            <span>
+              {settingsStack.length > 1
+                ? sectionTitle(settingsStack[settingsStack.length - 2]!)
+                : settingsSection
+                  ? "Einstellungen"
+                  : pageTitle}
+            </span>
+          </button>
+        ) : (
+          back && (
+            <Link href={back.href} scroll={back.kind === "root"} data-nav={back.kind} className="k-back-fab">
+              <Icon name="arrowLeft" />
+              <span>{back.label}</span>
+            </Link>
+          )
+        )}
       </div>
 
       {/* Scrim behind the modal sidebar drawer (narrow only); tap to dismiss. */}
@@ -429,6 +546,17 @@ export function KioskShell({
         tabIndex={drawerOpen ? 0 : -1}
         onClick={() => setDrawerOpen(false)}
       />
+
+      {idle.left !== null && (
+        <div className="k-scrim center open" onClick={idle.stay}>
+          <div className="k-dialog open k-idle" role="alertdialog" aria-labelledby="k-idle-title">
+            <div className="k-dialog-title" id="k-idle-title">Noch da?</div>
+            <p className="k-dialog-lead">Sonst geht es gleich zurück zur Übersicht.</p>
+            <div className="k-idle-count">{fmtNum(idle.left)}</div>
+            <button type="button" className="k-ha-btn filled">Weiter</button>
+          </div>
+        </div>
+      )}
 
       <NotificationDrawer open={panel === "notes"} onClose={closePanel} />
       <AccountDialog open={panel === "account"} onClose={closePanel} channelCount={channels.length} />
