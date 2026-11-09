@@ -298,6 +298,24 @@ hand-rolled chord diagram of the top-quartile Jaccard edges
 (`g4_network_chord.png`, no chord-diagram library is installed), and the
 dendrogram above.
 
+**Creators commenting on each other** (`45_creator_comments.py`,
+`g4_creator_comments_chord.png`, `data/creator_comment_edges.csv`,
+`data/creator_comment_nodes.csv`): the directed companion to the chord
+diagram. A comment counts when `comments.author_channel_id` is one of the 47
+tracked channel ids and the video belongs to a *different* tracked channel
+(183,039 own-video creator comments dropped). That leaves 2,387 comments over
+298 ordered pairs; 34 creators commented elsewhere, 35 channels received
+creator comments. Same arc order and community colours as the shared-audience
+chord; ribbons start wide at the commenter and taper to a point at the
+channel. Who writes and who receives is easier to read off the two
+companion views: `g4_creator_comments_flow.png` (writers on the left,
+receivers on the right, ribbon width = comments, all 298 pairs) and
+`g4_creator_comments_matrix.png` (writers x receivers with every count
+printed and written/received totals in the margins). haus_automation alone wrote 861 of the 2,387 (315 on verdrahtet,
+146 on spielundzeug); spielundzeug received 330 while writing 28, simon42
+received 159 while writing 22. Only the tracked channel id is matched, so a
+creator commenting from a second personal account is invisible here.
+
 ## 4. Where a-priori and empirical groupings disagree
 
 Agreement between every a-priori/topic dimension and `grp_cluster`
