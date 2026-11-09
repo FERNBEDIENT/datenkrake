@@ -19,7 +19,7 @@
  *     -e LLM_MODEL=deepseek/deepseek-chat-v3.1 -e LLM_CONCURRENCY=4 \
  *     worker pnpm --filter @datenkrake/worker exec tsx src/backfill-llm-sponsors.ts
  *
- * Args: [topChannels=3]. Env: LLM_MODEL, LLM_CONCURRENCY, LLM_FORCE=1, LLM_TOP_CHANNELS.
+ * Args: [topChannels=3]. Env: LLM_MODEL, LLM_CONCURRENCY, LLM_FORCE=1, LLM_TOP_CHANNELS, LLM_BUDGET_USD.
  */
 import { createDb, sql } from "@datenkrake/db";
 import { env, createLogger } from "@datenkrake/shared";
@@ -32,6 +32,9 @@ const TOP_CHANNELS = Math.max(0, Number(process.argv[2] ?? process.env.LLM_TOP_C
 const MODEL = process.env.LLM_MODEL ?? "claude-haiku-4-5";
 const CONCURRENCY = Math.max(1, Number(process.env.LLM_CONCURRENCY ?? 4));
 const FORCE = process.env.LLM_FORCE === "1";
+// Stop starting new calls once this many dollars are spent (0 = no limit). Calls already
+// in flight still finish, so the overshoot is at most CONCURRENCY calls.
+const BUDGET_USD = Number(process.env.LLM_BUDGET_USD ?? 0);
 
 /** Run `worker` over `items` with at most `limit` in flight at once. */
 async function pool<T>(items: T[], limit: number, worker: (item: T) => Promise<void>): Promise<void> {
@@ -98,15 +101,20 @@ async function main(): Promise<void> {
     ORDER BY count(*) DESC
   `);
 
-  log.info(`sponsor backfill model=${MODEL} force=${FORCE} concurrency=${CONCURRENCY} scope=${scopeLabel} brands=${brandRows.length}`);
+  log.info(`sponsor backfill model=${MODEL} force=${FORCE} concurrency=${CONCURRENCY} budget=$${BUDGET_USD || "none"} scope=${scopeLabel} brands=${brandRows.length}`);
 
   let ok = 0;
   let skipped = 0;
   let failed = 0;
   let done = 0;
   let totalCost = 0;
+  let overBudget = 0;
 
   await pool(brandRows, CONCURRENCY, async (b) => {
+    if (BUDGET_USD > 0 && totalCost >= BUDGET_USD) {
+      overBudget++;
+      return;
+    }
     const res = await analyzeLlmSponsor(db, b.brand_key, b.brand, { model: MODEL, force: FORCE });
     done++;
     if (res.ok) {
@@ -123,7 +131,7 @@ async function main(): Promise<void> {
     }
   });
 
-  log.info(`done: ok=${ok} skipped=${skipped} failed=${failed} totalCost=$${totalCost.toFixed(4)}`);
+  log.info(`done: ok=${ok} skipped=${skipped} failed=${failed} notStarted(budget)=${overBudget} totalCost=${totalCost.toFixed(4)}`);
   process.exit(0);
 }
 

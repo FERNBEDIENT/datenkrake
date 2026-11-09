@@ -18,8 +18,14 @@ const MAX_TOKENS = Number(process.env.LLM_MAX_TOKENS ?? 8000);
 const MAX_VIDEOS = 30;
 const MAX_COMMENTS = 150;
 // Pin OpenRouter's upstream to a single provider (default Google Vertex) so inference
-// runs only there, no fallback. Set OPENROUTER_ONLY_PROVIDER="" to let OpenRouter pick.
+// runs only there, no fallback. Set OPENROUTER_ONLY_PROVIDER="" to let OpenRouter pick:
+// then only fp8 providers that honour the strict json_schema, cheapest first.
 const ONLY_PROVIDER = process.env.OPENROUTER_ONLY_PROVIDER ?? "google-vertex";
+const PROVIDER = ONLY_PROVIDER
+  ? { only: [ONLY_PROVIDER], allow_fallbacks: false }
+  : { require_parameters: true, quantizations: ["fp8"], sort: "price" };
+// Reasoning models (DeepSeek V4+) bill thinking as output tokens; "low" keeps that small.
+const REASONING_EFFORT = process.env.LLM_REASONING_EFFORT ?? "";
 
 // $ per 1M tokens (input, output). OpenRouter slugs contain a "/".
 const PRICING: Record<string, { in: number; out: number }> = {
@@ -27,6 +33,7 @@ const PRICING: Record<string, { in: number; out: number }> = {
   "claude-sonnet-4-6": { in: 3.0, out: 15.0 },
   "claude-opus-4-8": { in: 5.0, out: 25.0 },
   "deepseek/deepseek-chat-v3.1": { in: 0.21, out: 0.79 },
+  "deepseek/deepseek-v4.1-flash": { in: 0.15, out: 0.6 },
   "google/gemini-2.5-flash": { in: 0.3, out: 2.5 },
   "google/gemini-2.5-flash-lite": { in: 0.1, out: 0.4 },
 };
@@ -43,7 +50,8 @@ export type SponsorJobResult =
   | { ok: true; cost: number; inputTokens: number; outputTokens: number; videos: number; comments: number }
   | { ok: false; reason: string };
 
-type Completion = { text: string; inputTokens: number; outputTokens: number };
+// cost: what OpenRouter actually billed, when it reports it.
+type Completion = { text: string; inputTokens: number; outputTokens: number; cost?: number };
 
 async function callAnthropic(model: string, system: string, user: string): Promise<Completion> {
   const resp = await anthropic().messages.create({
@@ -71,7 +79,8 @@ async function callOpenRouter(model: string, system: string, user: string): Prom
         { role: "user", content: user },
       ],
       usage: { include: true },
-      ...(ONLY_PROVIDER ? { provider: { only: [ONLY_PROVIDER], allow_fallbacks: false } } : {}),
+      provider: PROVIDER,
+      ...(REASONING_EFFORT ? { reasoning: { effort: REASONING_EFFORT, exclude: true } } : {}),
       response_format: useSchema
         ? { type: "json_schema", json_schema: { name: "sponsor_analysis", strict: true, schema: LLM_SPONSOR_SCHEMA } }
         : { type: "json_object" },
@@ -95,7 +104,12 @@ async function callOpenRouter(model: string, system: string, user: string): Prom
   }
   const text: string = j.choices?.[0]?.message?.content ?? "";
   const u = j.usage ?? {};
-  return { text, inputTokens: u.prompt_tokens ?? 0, outputTokens: u.completion_tokens ?? 0 };
+  return {
+    text,
+    inputTokens: u.prompt_tokens ?? 0,
+    outputTokens: u.completion_tokens ?? 0,
+    cost: typeof u.cost === "number" ? u.cost : undefined,
+  };
 }
 
 /**
@@ -199,6 +213,7 @@ export async function analyzeLlmSponsor(
   let parsed: LlmSponsorAnalysis;
   let inputTokens: number;
   let outputTokens: number;
+  let billed: number | undefined;
   try {
     const c = isOpenRouter(model)
       ? await callOpenRouter(model, LLM_SPONSOR_SYSTEM, user)
@@ -207,6 +222,7 @@ export async function analyzeLlmSponsor(
     parsed = JSON.parse(c.text) as LlmSponsorAnalysis;
     inputTokens = c.inputTokens;
     outputTokens = c.outputTokens;
+    billed = c.cost;
   } catch (e) {
     log.warn(`${brand} llm failed: ${String(e)}`);
     return { ok: false, reason: `llm:${String(e)}` };
@@ -242,7 +258,7 @@ export async function analyzeLlmSponsor(
     });
 
   const price = PRICING[model] ?? { in: 0, out: 0 };
-  const cost = (inputTokens * price.in + outputTokens * price.out) / 1e6;
+  const cost = billed ?? (inputTokens * price.in + outputTokens * price.out) / 1e6;
   log.info(`${brand} ok model=${model} ${inputTokens}/${outputTokens} tok $${cost.toFixed(4)} videos=${videosFed} comments=${commentsFed} picked=+${pickedPositiveComments.length}/-${pickedNegativeComments.length}`);
   return { ok: true, cost, inputTokens, outputTokens, videos: videosFed, comments: commentsFed };
 }

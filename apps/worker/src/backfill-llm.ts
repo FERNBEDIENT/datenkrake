@@ -18,8 +18,11 @@
  *     -e LLM_MODEL=deepseek/deepseek-chat-v3.1 -e LLM_CONCURRENCY=10 \
  *     worker pnpm --filter @datenkrake/worker exec tsx src/backfill-llm.ts all 10
  *
+ * Target: a channel id, "all" (last N per channel) or "recent" (the N newest videos
+ * without an analysis, across all channels).
  * Defaults: channel UCM1jNA8DM90LE4ywxBe8RmA, last 5 videos, concurrency 4.
- * Env: LLM_MODEL, LLM_CONCURRENCY, LLM_FORCE=1 to re-analyse existing.
+ * Env: LLM_MODEL, LLM_CONCURRENCY, LLM_FORCE=1 to re-analyse existing, LLM_BUDGET_USD,
+ * LLM_SHARD=i/n (recent only) to split the backlog between parallel runs.
  */
 import { createDb, channels, videos, sql } from "@datenkrake/db";
 import { env, createLogger } from "@datenkrake/shared";
@@ -32,6 +35,11 @@ const COUNT = Number(process.argv[3] ?? 5);
 const MODEL = process.env.LLM_MODEL ?? "claude-haiku-4-5";
 const CONCURRENCY = Math.max(1, Number(process.env.LLM_CONCURRENCY ?? 4));
 const FORCE = process.env.LLM_FORCE === "1";
+// Stop starting new calls once this many dollars are spent (0 = no limit). Calls already
+// in flight still finish, so the overshoot is at most CONCURRENCY calls.
+const BUDGET_USD = Number(process.env.LLM_BUDGET_USD ?? 0);
+// "i/n": only videos whose id hashes to shard i of n, so parallel runs never pick the same video.
+const [SHARD_I, SHARD_N] = (process.env.LLM_SHARD ?? "0/1").split("/").map(Number) as [number, number];
 const MAX_DURATION_S = 3600; // only videos under 1 hour
 // Optional scope limits (0 = unlimited).
 const MAX_AGE_YEARS = Number(process.env.LLM_MAX_AGE_YEARS ?? 0); // only videos newer than N years
@@ -78,7 +86,9 @@ async function main(): Promise<void> {
   const db = createDb(env.DATABASE_URL());
 
   let channelIds: string[];
-  if (TARGET === "all") {
+  if (TARGET === "recent") {
+    channelIds = [];
+  } else if (TARGET === "all") {
     // Biggest channels first (latest subscriber snapshot) so the most important
     // data lands first and a resumed/interrupted run has the big channels done.
     const rows = await db.execute<{ id: string }>(sql`
@@ -97,20 +107,40 @@ async function main(): Promise<void> {
   // Resolve the target video set first (per-channel last N), then process the
   // flattened list with a global concurrency pool.
   const targets: string[] = [];
-  for (const channelId of channelIds) {
-    const ids = await recentVideoIds(db, channelId, COUNT);
-    targets.push(...ids);
+  if (TARGET === "recent") {
+    const rows = await db.execute<{ id: string }>(sql`
+      SELECT v.id FROM ${videos} v
+      LEFT JOIN analysis_llm_video a ON a.video_id = v.id
+      WHERE a.video_id IS NULL
+        AND v.was_livestream = false
+        AND v.duration_s IS NOT NULL
+        AND v.duration_s < ${MAX_DURATION_S}
+        AND mod(abs(hashtext(v.id)), ${SHARD_N}) = ${SHARD_I}
+      ORDER BY v.published_at DESC NULLS LAST, v.first_seen_at DESC
+      LIMIT ${COUNT}
+    `);
+    targets.push(...rows.map((r) => r.id));
+  } else {
+    for (const channelId of channelIds) {
+      const ids = await recentVideoIds(db, channelId, COUNT);
+      targets.push(...ids);
+    }
   }
 
-  log.info(`backfill model=${MODEL} force=${FORCE} concurrency=${CONCURRENCY} channels=${channelIds.length} targets=${targets.length}`);
+  log.info(`backfill model=${MODEL} force=${FORCE} concurrency=${CONCURRENCY} budget=$${BUDGET_USD || "none"} shard=${SHARD_I}/${SHARD_N} channels=${channelIds.length} targets=${targets.length}`);
 
   let ok = 0;
   let skipped = 0;
   let failed = 0;
   let done = 0;
   let totalCost = 0;
+  let overBudget = 0;
 
   await pool(targets, CONCURRENCY, async (id) => {
+    if (BUDGET_USD > 0 && totalCost >= BUDGET_USD) {
+      overBudget++;
+      return;
+    }
     const res = await analyzeLlmVideo(db, id, { model: MODEL, force: FORCE });
     done++;
     if (res.ok) {
@@ -127,7 +157,7 @@ async function main(): Promise<void> {
     }
   });
 
-  log.info(`done: ok=${ok} skipped=${skipped} failed=${failed} totalCost=$${totalCost.toFixed(4)}`);
+  log.info(`done: ok=${ok} skipped=${skipped} failed=${failed} notStarted(budget)=${overBudget} totalCost=${totalCost.toFixed(4)}`);
   process.exit(0);
 }
 
