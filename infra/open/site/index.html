@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenkrake open data</title>
+<style>
+  :root { --bg: #111; --fg: #ddd; --muted: #888; --line: #333; --code: #1b1b1b; --link: #8ab4f8; }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; margin: 0; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  a { color: var(--link); }
+  code, pre { font: 13px/1.45 ui-monospace, Consolas, monospace; background: var(--code); }
+  code { padding: 1px 4px; }
+  pre { padding: 10px 12px; overflow-x: auto; border: 1px solid var(--line); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: normal; }
+</style>
+</head>
+<body>
+<main>
+<h1>Datenkrake open data</h1>
+<p class="muted">Read-only access to the data the Datenkrake collects about German smart-home YouTube channels: videos, view/like/comment counts over time, titles and thumbnails including A/B tests, transcripts, sponsor positions and the analyses built on them.</p>
+
+<h2>SQL</h2>
+<p>Any Postgres client works: psql, DBeaver, DataGrip, pgAdmin, Metabase, Grafana, Excel/Power BI, pandas, R, DuckDB.</p>
+<table>
+  <tr><th>Host</th><td><code>open.datenkrake.gastspiel.rath.li</code></td></tr>
+  <tr><th>Port</th><td><code>5432</code></td></tr>
+  <tr><th>Database</th><td><code>datenkrake</code></td></tr>
+  <tr><th>User / password</th><td><code>open</code> / <code>open</code></td></tr>
+  <tr><th>Schema</th><td><code>open</code> (the default search path)</td></tr>
+</table>
+<pre>psql "postgresql://open:open@open.datenkrake.gastspiel.rath.li:5432/datenkrake?sslmode=require"
+
+-- daily views of the newest videos
+SELECT v.title, s.observed_at::date AS day, max(s.views) AS views
+FROM videos v JOIN video_stats s ON s.video_id = v.id
+WHERE v.published_at &gt; now() - interval '7 days'
+GROUP BY 1, 2 ORDER BY 1, 2;
+
+# DuckDB
+INSTALL postgres; LOAD postgres;
+ATTACH 'host=open.datenkrake.gastspiel.rath.li user=open password=open dbname=datenkrake' AS dk (TYPE postgres, READ_ONLY);
+SELECT count(*) FROM dk.open.video_stats;</pre>
+<p>Every table has a comment explaining it: <code>\d+ open.*</code> in psql, or the comment column in your client.</p>
+
+<h2>HTTP API</h2>
+<p>The same tables as JSON or CSV, through <a href="https://postgrest.org/en/v12/references/api/tables_views.html">PostgREST</a>. The OpenAPI description is at <a href="/api/">/api/</a>.</p>
+<pre>curl 'https://open.datenkrake.gastspiel.rath.li/api/channels?select=id,title'
+curl 'https://open.datenkrake.gastspiel.rath.li/api/videos?channel_id=eq.UC…&amp;order=published_at.desc&amp;limit=20'
+curl 'https://open.datenkrake.gastspiel.rath.li/api/video_stats?video_id=eq.…&amp;order=observed_at' -H 'Accept: text/csv'</pre>
+<p>Responses are capped at 10 000 rows; page with <code>limit</code> and <code>offset</code>, or use SQL for bulk work.</p>
+
+<h2>Tables</h2>
+<table>
+  <tr><td><code>channels</code>, <code>channel_stats</code></td><td>tracked channels, subscriber and view counts over time</td></tr>
+  <tr><td><code>videos</code>, <code>video_stats</code></td><td>videos, view/like/comment counts over time (one row per poll)</td></tr>
+  <tr><td><code>video_titles</code>, <code>thumbnails</code>, <code>video_variants</code></td><td>every title and thumbnail seen, and which ones YouTube served together</td></tr>
+  <tr><td><code>video_descriptions</code>, <code>transcripts</code></td><td>description history, timed transcripts</td></tr>
+  <tr><td><code>video_heatmap</code>, <code>video_ad_segments</code>, <code>video_storyboard</code>, <code>video_music</code></td><td>most-replayed curve, sponsor positions, preview geometry, credited songs</td></tr>
+  <tr><td><code>channel_posts</code>, <code>comment_counts</code></td><td>community posts, number of comments collected per video</td></tr>
+  <tr><td><code>analysis_*</code>, <code>thumbnail_features</code></td><td>transcript, comment, LLM and thumbnail analyses, precomputed graphs</td></tr>
+</table>
+<p>Not included: the comments themselves and anything that names individual commenters.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>Queries stop after 60 seconds; idle sessions close after 15 minutes.</li>
+  <li>40 SQL connections in total, shared by everyone. Disconnect when you are done.</li>
+  <li>The HTTP API allows 10 requests per second per IP.</li>
+  <li>The data comes from a replica and is usually a few seconds behind. Long queries can be cancelled when the replica applies changes; just run them again.</li>
+  <li>Since 24 August 2026 YouTube counts a view from the first frame. View counts of videos uploaded after that are not comparable with earlier ones.</li>
+</ul>
+</main>
+</body>
+</html>

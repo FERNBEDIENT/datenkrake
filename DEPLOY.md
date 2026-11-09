@@ -7,6 +7,8 @@ How this project gets from your machine to production. Two independent surfaces:
 
 Plus the **local dev stack** (run the app on your machine against prod data) and the **on-demand LLM backfill**.
 
+The **public data endpoint** (open.datenkrake.gastspiel.rath.li: SQL on port 5432 and PostgREST, both on a read-only replica) is its own compose project; see `infra/open/README.md`.
+
 ---
 
 ## TL;DR

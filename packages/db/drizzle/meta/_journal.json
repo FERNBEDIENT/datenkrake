@@ -169,6 +169,27 @@
       "when": 1790025738241,
       "tag": "0023_yellow_gertrude_yorkes",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1792246400000,
+      "tag": "0024_open_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1792250000000,
+      "tag": "0025_open_sponsor_no_quotes",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1792253600000,
+      "tag": "0026_open_llm_no_commenters",
+      "breakpoints": true
     }
   ]
 }

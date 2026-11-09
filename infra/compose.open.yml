@@ -1,0 +1,60 @@
+# Public, read-only access to the insensitive data: a streaming replica of the main
+# Postgres that anyone can query with any SQL client, and PostgREST on top of it.
+# Separate project so it never touches the main stack. See infra/open/README.md.
+#
+#   docker compose -f infra/compose.open.yml --env-file .env up -d
+name: datenkrake-open
+
+services:
+  # Hot standby of the main postgres. Only the role "open" may log in (infra/open/pg_hba.conf),
+  # and it only sees the views in schema "open" (migration 0024). The memory cap keeps a heavy
+  # public query from taking the box down; at worst this container restarts.
+  replica:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    user: "70:70"
+    mem_limit: 1536m
+    entrypoint: ["/bin/sh", "/open/replica-entrypoint.sh"]
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+      REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:?must-set}
+    volumes:
+      - pg:/var/lib/postgresql/data
+      - ./open:/open:ro
+      - /opt/datenkrake/open-tls:/tls:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U open -d datenkrake"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+
+  # REST/JSON (and CSV) over the same views, behind nginx at https://open.datenkrake.gastspiel.rath.li/api/
+  postgrest:
+    image: postgrest/postgrest:v12.2.3
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      PGRST_DB_URI: postgres://open:open@replica:5432/datenkrake
+      PGRST_DB_SCHEMAS: open
+      PGRST_DB_ANON_ROLE: open
+      PGRST_DB_POOL: 5
+      PGRST_DB_MAX_ROWS: 10000
+      # A standby can't LISTEN; restart this container after a migration to reload the schema.
+      PGRST_DB_CHANNEL_ENABLED: "false"
+      PGRST_OPENAPI_SERVER_PROXY_URI: https://open.datenkrake.gastspiel.rath.li/api
+      PGRST_SERVER_PORT: 3000
+    ports:
+      - "127.0.0.1:3014:3000"
+    depends_on:
+      replica:
+        condition: service_healthy
+
+networks:
+  default:
+    name: datenkrake_default
+    external: true
+
+volumes:
+  pg:
