@@ -119,12 +119,7 @@
       if (v.words != null) badges.push(K.badge({ icon: "text-long", label: "Wörter", content: F.short(v.words), size: "l" }));
       if (v.transcripts != null) badges.push(K.badge({ icon: "text-box-outline", label: "Transkripte", content: F.short(v.transcripts), size: "l" }));
       badges.push(K.badge({ icon: "youtube", label: "Kanäle", content: F.num(nChannels(ctx)), size: "l" }));
-      K.view(el, {
-        headline: title,
-        // "Halbe Bibel" is a meme; the Luther Bible 1912 counted with the transcript word rule
-        subtitle: v.bibles != null ? "Halbe Bibel? Nein, " + F.plural(v.bibles, "Bibel", "Bibeln", F.rate) + "." : null,
-        badges: badges,
-      });
+      K.view(el, { headline: title, badges: badges });
     },
   });
 
