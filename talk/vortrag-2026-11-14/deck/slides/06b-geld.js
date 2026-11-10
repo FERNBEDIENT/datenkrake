@@ -313,10 +313,10 @@
       var fact = ctx.fact();
       var rows = AKARA_ORDER.map(function (b) { return (fact.rows || []).filter(function (r) { return r.brand === b; })[0]; }).filter(Boolean);
       var never = rows.filter(function (r) { return r.wrong_share >= 0.95; }).map(function (r) { return r.brand; });
-      var answer = "YouTubes Untertitel schreiben " + joinAnd(never) + " fast nie richtig";
+      var answer = "YouTubes Transkripte schreiben " + joinAnd(never) + " fast nie richtig";
       var v = K.view(el, {
         headline: AKARA_Q, layout: "6+6",
-        subtitle: "So stehen die Marken in YouTubes automatischen Untertiteln: " + nEq(F, fact.n, "Videos") + " der " +
+        subtitle: "So stehen die Marken in YouTubes automatischen Transkripten: " + nEq(F, fact.n, "Videos") + " der " +
           F.num(ctx.value("meta.channels_visible", null)) + " Kanäle, jede Nennung gezählt. " + stand(ctx),
       });
       var hl = guessHeadline(K, v.headline, AKARA_Q, answer);
