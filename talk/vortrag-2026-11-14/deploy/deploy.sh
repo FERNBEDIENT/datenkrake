@@ -8,7 +8,7 @@
 # as /var/www/vortrag.old until the next deploy. No nginx reload needed for content changes.
 set -euo pipefail
 
-HOST="${VORTRAG_HOST:-ubuntu@62.176.249.205}"
+HOST="${VORTRAG_HOST:-ubuntu@10.10.10.70}"
 KEY="${VORTRAG_KEY:-$HOME/.ssh/id_colo_ed25519}"
 DECK="$(cd "$(dirname "$0")/../deck" && pwd)"
 

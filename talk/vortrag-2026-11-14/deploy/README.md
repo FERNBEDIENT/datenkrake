@@ -1,6 +1,6 @@
 # Deck online hinter SSO
 
-Ziel: `https://vortrag.datenkrake.gastspiel.rath.li/viewer/`, statisch aus `/var/www/vortrag` auf VM 102
+Ziel: `https://vortrag.datenkrake.gastspiel.rath.li/viewer/`, statisch aus `/var/www/vortrag` auf VM 102 (`10.10.10.70`, nur über WireGuard erreichbar)
 (`/` und alles außerhalb von `/viewer/` gibt 404),
 geschützt durch den gemeinsamen oauth2-proxy (wer im Dashboard angemeldet ist, kommt rein).
 DNS stimmt schon (Wildcard auf VM 102).
@@ -8,9 +8,9 @@ DNS stimmt schon (Wildcard auf VM 102).
 Einmalig (Zertifikat und vhost; erledigt am 30.10.2026, Zertifikat erneuert certbot selbst):
 
 ```sh
-ssh ubuntu@62.176.249.205 'sudo certbot certonly --nginx --non-interactive --keep-until-expiring -d vortrag.datenkrake.gastspiel.rath.li'
-scp talk/vortrag-2026-11-14/deploy/nginx-vortrag.conf ubuntu@62.176.249.205:/tmp/nginx-vortrag.conf
-ssh ubuntu@62.176.249.205 'sudo cp /tmp/nginx-vortrag.conf /etc/nginx/sites-available/vortrag.datenkrake.gastspiel.rath.li && sudo ln -sf /etc/nginx/sites-available/vortrag.datenkrake.gastspiel.rath.li /etc/nginx/sites-enabled/ && sudo nginx -t && sudo systemctl reload nginx'
+ssh ubuntu@10.10.10.70 'sudo certbot certonly --nginx --non-interactive --keep-until-expiring -d vortrag.datenkrake.gastspiel.rath.li'
+scp talk/vortrag-2026-11-14/deploy/nginx-vortrag.conf ubuntu@10.10.10.70:/tmp/nginx-vortrag.conf
+ssh ubuntu@10.10.10.70 'sudo cp /tmp/nginx-vortrag.conf /etc/nginx/sites-available/vortrag.datenkrake.gastspiel.rath.li && sudo ln -sf /etc/nginx/sites-available/vortrag.datenkrake.gastspiel.rath.li /etc/nginx/sites-enabled/ && sudo nginx -t && sudo systemctl reload nginx'
 ```
 
 Inhalt aktualisieren (nach jeder Änderung am Deck, z. B. nach dem Snapshot vom 12.11.):
