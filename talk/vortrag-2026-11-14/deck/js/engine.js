@@ -195,8 +195,14 @@
     dom.stage = stage;
     dom.app = app;
     dom.black = document.body.appendChild(K.h("div", { class: "deck-black", "aria-hidden": "true" }));
-    // Easter egg: one open repair, like every real HA install has. Key n opens it.
-    if (!STATIC && app.sidebar.setCount) app.sidebar.setCount("Benachrichtigungen", 1);
+    // Easter egg: open repairs, like every real HA install has, and one more every 1 to 4 seconds. Key n opens them.
+    if (!STATIC && app.sidebar.setCount) {
+      var repairs = 36;
+      app.sidebar.setCount("Benachrichtigungen", repairs);
+      (function next() {
+        root.setTimeout(function () { app.sidebar.setCount("Benachrichtigungen", ++repairs); next(); }, 1000 + Math.random() * 3000);
+      })();
+    }
     fit();
     root.addEventListener("resize", fit);
   }
