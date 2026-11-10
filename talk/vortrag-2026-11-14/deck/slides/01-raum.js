@@ -90,7 +90,10 @@
     },
   });
 
-  // ---------- 8. festland: the channel network from the stored layout ----------
+  // ---------- 8. festland: the channel network as a ring ----------
+  // Every channel sits on a circle, in the angular order of the stored layout, so channels the layout puts
+  // side by side stay neighbours. Every pair with shared commenters is a chord. The labels of the room
+  // stand outside the ring in two columns that hug the circle, so no label ever sits in the mesh.
   var NS = "http://www.w3.org/2000/svg";
   function s(tag, attrs, text) {
     var e = document.createElementNS(NS, tag);
@@ -98,182 +101,149 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  function overlaps(a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; }
-  function rectDist(r, c) {
-    var dx = Math.max(r.x - c.x, 0, c.x - (r.x + r.w)), dy = Math.max(r.y - c.y, 0, c.y - (r.y + r.h));
-    return Math.sqrt(dx * dx + dy * dy);
-  }
-  function hitsCircle(r, c) { return rectDist(r, c) < c.r; }
-  // nearest point of a label box (top-left c, size w×h) to a node centre
-  function nearest(c, w, h, p) { return { x: Math.max(c.x, Math.min(p.x, c.x + w)), y: Math.max(c.y, Math.min(p.y, c.y + h)) }; }
-  function segHitsRect(x1, y1, x2, y2, r) {
-    for (var i = 0; i <= 16; i++) {
-      var x = x1 + ((x2 - x1) * i) / 16, y = y1 + ((y2 - y1) * i) / 16;
-      if (x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h) return true;
-    }
-    return false;
-  }
-  function segHitsCircle(x1, y1, x2, y2, c) {
-    var dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy || 1;
-    var t = Math.max(0, Math.min(1, ((c.x - x1) * dx + (c.y - y1) * dy) / l2));
-    var px = x1 + t * dx - c.x, py = y1 + t * dy - c.y;
-    return px * px + py * py < c.r * c.r;
+
+  // Label centres for one side: in the order of the wanted y, at least d apart, inside [lo, hi].
+  function spread(items, d, lo, hi) {
+    items.sort(function (a, b) { return a.want - b.want; });
+    var prev = -Infinity;
+    items.forEach(function (it) { it.y = Math.max(it.want, lo, prev + d); prev = it.y; });
+    var next = Infinity;
+    for (var i = items.length - 1; i >= 0; i--) { items[i].y = Math.min(items[i].y, hi, next - d); next = items[i].y; }
+    return items;
   }
 
-  // Label directions around a node: the eight compass points, and a second set of twelve for crowded spots.
-  var DIRS = [
-    [0, 180, 315, 45, 270, 90, 225, 135],
-    [0, 180, 330, 30, 210, 150, 300, 60, 240, 120, 270, 90],
-    [270, 90, 0, 180, 315, 45, 225, 135],
-    [0, 180, 337.5, 22.5, 202.5, 157.5, 315, 45, 225, 135, 292.5, 67.5, 247.5, 112.5, 270, 90],
-  ].map(function (set) { return set.map(function (d) { return (d * Math.PI) / 180; }); });
-
-  // Places one label per wanted node. Greedy, so the result depends on the order and the directions tried:
-  // the caller runs a few variants and keeps the one with the best score (no forced labels, few loose ones, short leaders).
-  function placeLabels(want, list, sizeOf, W, H, gap, h, dirs) {
-    var placed = [], leaders = [], out = [], score = 0;
-    want.forEach(function (p) {
-      var w = sizeOf(p), found = null;
-      // first pass: unambiguous (nearest to its own labelled node, leader crosses no other one); second pass: free space only
-      [true, false].some(function (strict) {
-        return [gap, gap * 4, gap * 8, gap * 13, gap * 20, gap * 28, gap * 38].some(function (dd) {
-          var R = p.r + dd;
-          return dirs.some(function (a) {
-            var cx = Math.cos(a), cy = Math.sin(a);
-            var ext = Math.abs(cx) * w / 2 + Math.abs(cy) * h / 2;
-            var c = { x: p.x + cx * (R + ext) - w / 2, y: p.y + cy * (R + ext) - h / 2 };
-            var r = { x: c.x - gap / 2, y: c.y - gap / 2, w: w + gap, h: h + gap };
-            if (r.x < 0 || r.y < 0 || r.x + r.w > W || r.y + r.h > H) return false;
-            if (placed.some(function (q) { return overlaps(r, q); })) return false;
-            if (list.some(function (q) { return hitsCircle(r, { x: q.x, y: q.y, r: q.r + gap / 2 }); })) return false;
-            var lp = nearest(c, w, h, p);
-            if (dd > gap && placed.some(function (q) { return segHitsRect(p.x, p.y, lp.x, lp.y, q); })) return false;
-            if (leaders.some(function (l) { return segHitsRect(l[0], l[1], l[2], l[3], r); })) return false;
-            if (strict) {
-              var own = rectDist(r, p) - p.r;
-              if (want.some(function (q) { return q !== p && rectDist(r, q) - q.r < own; })) return false;
-              if (dd > gap && want.some(function (q) { return q !== p && segHitsCircle(p.x, p.y, lp.x, lp.y, q); })) return false;
-            }
-            found = { x: c.x, y: c.y, far: dd > gap };
-            placed.push(r);
-            if (found.far) {
-              leaders.push([p.x, p.y, lp.x, lp.y]);
-              score += Math.sqrt((lp.x - p.x) * (lp.x - p.x) + (lp.y - p.y) * (lp.y - p.y)) / 6;
-            }
-            if (!strict) score += 200;
-            return true;
-          });
-        });
-      });
-      if (!found) {
-        // last resort: right of the node, even if it touches something
-        found = { x: Math.min(p.x + p.r + gap, W - w), y: p.y - h / 2, far: false };
-        placed.push({ x: found.x, y: found.y, w: w, h: h });
-        score += 1000;
-      }
-      out.push({ p: p, w: w, at: found });
-    });
-    return { items: out, score: score };
-  }
-
-  // Draws nodes (stored x/y), edges and labels as SVG into the graph card.
   function drawNetwork(host, ctx, o) {
     var C = ctx.charts;
     var z = parseFloat(getComputedStyle(host).getPropertyValue("--deck-zoom")) || 2;
     var W = host.clientWidth, H = host.clientHeight;
-    var fs = 14 * z, gap = 4 * z, h = fs * 1.15;
+    var gap = 4 * z;
     var rest = C.color("rest"), room = C.color("room"), point = C.color("point"), card = C.color("card"), text = C.color("text"), muted = C.color("muted");
+    var isRoom = function (ch) { return ctx.tone(ch) === "room"; };
+    var inPair = function (ch) { return !!o.pair && (ch === o.pair.a || ch === o.pair.b); };
 
-    var nodes = o.nodes, maxC = Math.max.apply(null, nodes.map(function (d) { return d.commenters || 0; }).concat([1]));
-    // Fit the main cloud, not a far-off outlier (the stored layout puts one tiny channel far away):
-    // nodes more than four median deviations from the median are left out of the fit and drawn at the edge.
+    // order on the ring: angle around the middle of the stored layout; the labelled channels are spread
+    // evenly over the ring (in that order), so their labels share both sides, and the rest fill the gaps
+    var all = o.nodes.slice();
+    if (!all.length) return;
     var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a[a.length >> 1]; };
-    var mx = med(nodes.map(function (d) { return d.x; })), my = med(nodes.map(function (d) { return d.y; }));
-    var dx = med(nodes.map(function (d) { return Math.abs(d.x - mx); })) || 1, dy = med(nodes.map(function (d) { return Math.abs(d.y - my); })) || 1;
-    var core = nodes.filter(function (d) { return Math.abs(d.x - mx) <= 4 * dx && Math.abs(d.y - my) <= 4 * dy; });
-    if (core.length < 3) core = nodes;
-    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    core.forEach(function (d) { minX = Math.min(minX, d.x); maxX = Math.max(maxX, d.x); minY = Math.min(minY, d.y); maxY = Math.max(maxY, d.y); });
-    var padX = 70 * z, padY = 18 * z;
-    // The layout has no axes, so a mild stretch (at most 1,35× between x and y) is allowed to give the labels room.
-    var availW = W - 2 * padX;
-    var kx = availW / Math.max(1, maxX - minX), ky = (H - 2 * padY) / Math.max(1, maxY - minY);
-    kx = Math.min(kx, ky * 1.35);
-    ky = Math.min(ky, kx * 1.35);
-    var ox = padX + (availW - (maxX - minX) * kx) / 2 - minX * kx, oy = (H - (maxY - minY) * ky) / 2 - minY * ky;
-    var pos = {};
-    nodes.forEach(function (d) {
-      var r = (2 + 14 * Math.sqrt((d.commenters || 0) / maxC)) * z;
-      var x = Math.max(r + gap, Math.min(W - r - gap, d.x * kx + ox)), y = Math.max(r + gap, Math.min(H - r - gap, d.y * ky + oy));
-      pos[d.ch] = { x: x, y: y, r: r, d: d };
+    var mx = med(all.map(function (d) { return d.x; })), my = med(all.map(function (d) { return d.y; }));
+    var angle = {};
+    all.forEach(function (d) { angle[d.ch] = Math.atan2(d.y - my, d.x - mx); });
+    all.sort(function (a, b) { return angle[a.ch] - angle[b.ch]; });
+    var wanted = all.filter(function (d) { return o.labels.indexOf(d.ch) >= 0; });
+    var others = all.filter(function (d) { return o.labels.indexOf(d.ch) < 0; });
+    var n = all.length, step = (2 * Math.PI) / n;
+    var nodes = [];
+    for (var k = 0, wi = 0, oi = 0; k < n; k++) {
+      var take = Math.floor(((k + 1) * wanted.length) / n) > Math.floor((k * wanted.length) / n);
+      nodes.push(take && wi < wanted.length ? wanted[wi++] : oi < others.length ? others[oi++] : wanted[wi++]);
+    }
+    var maxC = Math.max.apply(null, nodes.map(function (d) { return d.commenters || 0; }).concat([1]));
+
+    // labels: the room and the pair; if they do not fit at full size, smaller type, then the smallest channels go unlabelled
+    var fs, h, d, labelled, maxW;
+    [14, 13, 12, 11].some(function (px) {
+      fs = px * z; h = fs * 1.15; d = h + gap;
+      labelled = wanted;
+      var cap = 2 * Math.floor((H - h) / d + 1);
+      if (wanted.length > cap) {
+        if (px > 11) return false;
+        labelled = wanted.slice().sort(function (a, b) { return (inPair(b.ch) ? 1 : 0) - (inPair(a.ch) ? 1 : 0) || b.commenters - a.commenters; }).slice(0, cap);
+      }
+      return true;
     });
+    var widths = {};
+    labelled.forEach(function (p) { widths[p.ch] = C.textWidth(ctx.title(p.ch), fs, 500); });
+    maxW = Math.max.apply(null, labelled.map(function (p) { return widths[p.ch]; }).concat([0]));
+
+    // ring size: fits the height, and leaves the widest label room on both sides
+    var rMaxNode = 11 * z;
+    var R = Math.max(40 * z, Math.min(H / 2 - h / 2, W / 2 - maxW - 3 * gap) - rMaxNode - gap);
+    var cx = W / 2, cy = H / 2;
+    var rNode = function (dd) { return (2.5 + 8.5 * Math.sqrt((dd.commenters || 0) / maxC)) * z; };
+    var Rl = R + rMaxNode + gap;   // labels start outside this circle
+    var lo = h / 2, hi = H - h / 2;
+
+    // Place the labels for a given rotation of the ring; returns the cost (leader length) and the placement.
+    function layout(rot) {
+      var pos = {};
+      nodes.forEach(function (dd, i) {
+        var a = rot + i * step;
+        pos[dd.ch] = { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), r: rNode(dd), d: dd, a: a };
+      });
+      var sides = { left: [], right: [] };
+      labelled.forEach(function (dd) {
+        var p = pos[dd.ch];
+        sides[p.x >= cx ? "right" : "left"].push({ p: p, want: p.y, w: widths[dd.ch] });
+      });
+      // a side with more labels than rows hands its labels nearest the top or bottom to the other side
+      var cap = Math.floor((hi - lo) / d) + 1;
+      ["left", "right"].forEach(function (k) {
+        var other = k === "left" ? "right" : "left";
+        while (sides[k].length > cap && sides[other].length < cap) {
+          sides[k].sort(function (a, b) { return Math.abs(a.p.x - cx) - Math.abs(b.p.x - cx); });
+          sides[other].push(sides[k].shift());
+        }
+      });
+      var cost = 0, items = [];
+      ["left", "right"].forEach(function (k) {
+        spread(sides[k], d, lo, hi).forEach(function (it) {
+          var dy = it.y - cy;
+          var hx = Math.sqrt(Math.max(0, Rl * Rl - dy * dy));
+          it.side = k;
+          it.x = k === "right" ? cx + hx + gap : cx - hx - gap;   // text anchor (start on the right, end on the left)
+          var ax = it.x + (k === "right" ? -gap / 2 : gap / 2);
+          cost += Math.sqrt((ax - it.p.x) * (ax - it.p.x) + (it.y - it.p.y) * (it.y - it.p.y));
+          if ((k === "right") !== (it.p.x >= cx)) cost += 4 * R;   // label on the far side of its node
+          items.push(it);
+        });
+      });
+      return { pos: pos, items: items, cost: cost };
+    }
+    var best = null;
+    for (var t = 0; t < 72; t++) {
+      var res = layout(-Math.PI / 2 + (t * step) / 6);
+      if (!best || res.cost < best.cost - 0.5) best = res;
+    }
+    var pos = best.pos;
 
     var svg = s("svg", { class: "deck-svg-chart", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": o.aria });
-    var gEdges = s("g"), gNodes = s("g"), gLabels = s("g");
-    svg.appendChild(gEdges); svg.appendChild(gNodes); svg.appendChild(gLabels);
+    var gEdges = s("g"), gLeaders = s("g"), gNodes = s("g"), gLabels = s("g");
+    svg.appendChild(gEdges); svg.appendChild(gLeaders); svg.appendChild(gNodes); svg.appendChild(gLabels);
 
-    // edges: hairlines, stronger overlap = more opaque; the pair of the callout on top in the point colour
+    // chords: hairlines, a closer audience is thicker and lighter; the pair of the callout on top in the point colour
     var jMax = Math.max.apply(null, o.edges.map(function (e) { return e.jaccard || 0; }).concat([0.001]));
     o.edges.slice().sort(function (a, b) { return a.jaccard - b.jaccard; }).forEach(function (e) {
       var a = pos[e.a], b = pos[e.b];
       if (!a || !b) return;
-      var t = (e.jaccard || 0) / jMax;
-      // edges in the light secondary grey, so the mesh survives a washed-out projector
-      gEdges.appendChild(s("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: muted, "stroke-width": (0.5 + 1.5 * t) * z,
-        "stroke-opacity": (0.14 + 0.5 * t).toFixed(3), "stroke-linecap": "round" }));
+      var tt = Math.sqrt((e.jaccard || 0) / jMax);
+      gEdges.appendChild(s("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: muted, "stroke-width": (0.4 + 1.8 * tt * tt) * z,
+        "stroke-opacity": (0.05 + 0.45 * tt * tt).toFixed(3), "stroke-linecap": "round" }));
     });
     var pa = o.pair && pos[o.pair.a], pb = o.pair && pos[o.pair.b];
     if (pa && pb) gEdges.appendChild(s("line", { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: point, "stroke-width": 3 * z, "stroke-linecap": "round" }));
 
     // nodes: grey first, the room on top; the pair gets a ring in the point colour
-    var isRoom = function (p) { return ctx.tone(p.d.ch) === "room"; };
-    var inPair = function (p) { return !!o.pair && (p.d.ch === o.pair.a || p.d.ch === o.pair.b); };
-    var list = Object.keys(pos).map(function (key) { return pos[key]; });
-    list.sort(function (a, b) { return (isRoom(a) ? 1 : 0) - (isRoom(b) ? 1 : 0) || b.r - a.r; });
+    var list = Object.keys(pos).map(function (k) { return pos[k]; });
+    list.sort(function (a, b) { return (isRoom(a.d.ch) ? 1 : 0) - (isRoom(b.d.ch) ? 1 : 0) || b.r - a.r; });
     list.forEach(function (p) {
-      if (inPair(p)) gNodes.appendChild(s("circle", { cx: p.x, cy: p.y, r: p.r + 3 * z, fill: "none", stroke: point, "stroke-width": 2 * z }));
-      gNodes.appendChild(s("circle", { cx: p.x, cy: p.y, r: p.r, fill: isRoom(p) ? room : rest, stroke: card, "stroke-width": 1.5 * z }));
+      if (inPair(p.d.ch)) gNodes.appendChild(s("circle", { cx: p.x, cy: p.y, r: p.r + 3 * z, fill: "none", stroke: point, "stroke-width": 2 * z }));
+      gNodes.appendChild(s("circle", { cx: p.x, cy: p.y, r: p.r, fill: isRoom(p.d.ch) ? room : rest, stroke: card, "stroke-width": 1.5 * z }));
     });
 
-    // labels for the room and the pair: try a few orders and direction sets, keep the best
-    var want = list.filter(function (p) { return o.labels.indexOf(p.d.ch) >= 0; });
-    var widths = {};
-    want.forEach(function (p) { widths[p.d.ch] = C.textWidth(ctx.title(p.d.ch), fs, 500); });
-    var sizeOf = function (p) { return widths[p.d.ch]; };
-    var orders = [
-      function (a, b) { return b.r - a.r; },
-      function (a, b) { return (inPair(b) ? 1 : 0) - (inPair(a) ? 1 : 0) || b.r - a.r; },
-      function (a, b) { return a.y - b.y; },
-      function (a, b) { return widths[b.d.ch] - widths[a.d.ch]; },
-    ];
-    var sequences = orders.map(function (ord) { return want.slice().sort(ord); });
-    // plus a few shuffled orders from a fixed seed, so the result is the same on every render
-    var seed = 7;
-    var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    for (var t = 0; t < 24; t++) {
-      var sq = want.slice();
-      for (var i = sq.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var tmp = sq[i]; sq[i] = sq[j]; sq[j] = tmp; }
-      sequences.push(sq);
-    }
-    var best = null;
-    sequences.forEach(function (sq) {
-      DIRS.forEach(function (dirs) {
-        if (best && best.score === 0) return;
-        var res = placeLabels(sq, list, sizeOf, W, H, gap, h, dirs);
-        if (!best || res.score < best.score) best = res;
-      });
-    });
-    (best ? best.items : []).forEach(function (it) {
-      var p = it.p, at = it.at;
-      if (at.far) {
-        // a short leader from the node edge to the nearest point of the label
-        var np = nearest(at, it.w, h, p);
-        var dx = np.x - p.x, dy = np.y - p.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
-        gLabels.appendChild(s("line", { x1: p.x + (dx / len) * p.r, y1: p.y + (dy / len) * p.r, x2: np.x - (dx / len) * gap / 2, y2: np.y - (dy / len) * gap / 2,
-          stroke: muted, "stroke-width": 1 * z }));
+    // labels with a thin leader from the node, outward
+    best.items.forEach(function (it) {
+      var p = it.p, right = it.side === "right";
+      var ax = it.x + (right ? -gap / 2 : gap / 2), ay = it.y;
+      var dx = ax - p.x, dy = ay - p.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ring = inPair(p.d.ch) ? 3 * z : 0;
+      if (len > p.r + ring + gap) {
+        gLeaders.appendChild(s("line", { x1: p.x + (dx / len) * (p.r + ring), y1: p.y + (dy / len) * (p.r + ring), x2: ax, y2: ay,
+          stroke: inPair(p.d.ch) ? point : muted, "stroke-width": 1 * z, "stroke-opacity": 0.8 }));
       }
-      gLabels.appendChild(s("text", { x: at.x, y: at.y + h * 0.8, fill: isRoom(p) ? text : muted, "font-size": fs, "font-weight": 500,
-        "font-family": "Roboto, Noto, sans-serif", stroke: card, "stroke-width": 3 * z, "paint-order": "stroke", "stroke-linejoin": "round" }, ctx.title(p.d.ch)));
+      gLabels.appendChild(s("text", { x: it.x, y: it.y, "dominant-baseline": "central", "text-anchor": right ? "start" : "end",
+        fill: inPair(p.d.ch) ? point : isRoom(p.d.ch) ? text : muted, "font-size": fs, "font-weight": 500,
+        "font-family": "Roboto, Noto, sans-serif" }, ctx.title(p.d.ch)));
     });
     host.appendChild(svg);
   }

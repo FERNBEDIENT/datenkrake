@@ -1,6 +1,6 @@
 # Skript gesamt
 
-YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus & Jan. Daten: 30. Okt. 2026. Erzeugt 10. Nov. 2026, 21:47 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
+YouTube Mining · Gastspiel, 14. Nov. 2026 · Linus & Jan. Daten: 30. Okt. 2026. Erzeugt 10. Nov. 2026, 21:58 Uhr aus deck/data/notizen.json; Anwesenheit laut data/anwesend.json (15 von 39 Kanälen).
 
 Absätze mit **[nur wenn … da]** gelten nur, wenn die Person im Raum ist; sonst gilt der Satz unter **Sonst:**.
 
@@ -164,7 +164,7 @@ Mit euren Videos geht es bei Linus weiter.
 
 **[Übergabe an Linus]**
 
-*Methode:* Kanalnetz aus analysis_network (scope channels): Kante = Zahl der Menschen, die bei beiden Kanälen kommentiert haben (alle gesammelten Kommentare samt Antworten, ohne Mindestzahl), Jaccard = gemeinsame geteilt durch alle Kommentierenden der beiden; Lage x/y aus dem gespeicherten Layout (1000 × 1000), nur die 39 Kiosk-Kanäle und ihre Kanten untereinander. Der Browser wählt das engste Paar unter den Anwesenden (höchster Jaccard). Podcast: Uploads von haus:automation und verdrahtet, die höchstens 60 Sekunden auseinanderliegen. n = 39 Kanäle, 693 von 741 Paaren verbunden, Stand 30. Okt. 2026.
+*Methode:* Kanalnetz aus analysis_network (scope channels): Kante = Zahl der Menschen, die bei beiden Kanälen kommentiert haben (alle gesammelten Kommentare samt Antworten, ohne Mindestzahl), Jaccard = gemeinsame geteilt durch alle Kommentierenden der beiden; auf der Folie als Ring in der Reihenfolge des Winkels im gespeicherten Layout (1000 × 1000), die Anwesenden gleichmäßig über den Ring verteilt; nur die 39 Kiosk-Kanäle und ihre Kanten untereinander. Der Browser wählt das engste Paar unter den Anwesenden (höchster Jaccard). Podcast: Uploads von haus:automation und verdrahtet, die höchstens 60 Sekunden auseinanderliegen. n = 39 Kanäle, 693 von 741 Paaren verbunden, Stand 30. Okt. 2026.
 
 ## 01 Videos & Shorts · Linus · 6,25 Min.
 
