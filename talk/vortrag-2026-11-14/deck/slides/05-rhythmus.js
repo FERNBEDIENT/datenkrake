@@ -436,7 +436,7 @@
       setHeadline(v.headline, headline);
 
       var g = K.graphCard({
-        context: "Wochen (Montag bis Sonntag, Berliner Zeit) mit mindestens einem heute öffentlichen Upload, Shorts zählen mit; " +
+        context: "Je Kanal die längste Serie: Wochen (Montag bis Sonntag, Berliner Zeit) mit mindestens einem heute öffentlichen Upload, Shorts zählen mit; " +
           (scene ? "die " + F.num(rows.length) + " längsten Serien der Szene, Blau: heute hier" : "nur Kanäle im Raum, die " + F.num(rows.length) + " längsten Serien") +
           ", Stand " + stand(ctx) + ".",
       });
@@ -444,13 +444,18 @@
 
       el._chart = C.bars(g.chartEl, {
         unit: "Wochen am Stück mit Upload", room: ctx.room, labels: "highlight",
+        // every bar says when its streak ran, or since when it runs
         rows: rows.map(function (r) {
           var isRunning = r.running_weeks > 0 && r.running_weeks === r.longest_weeks;
-          var label = F.num(r.longest_weeks) + (isRunning ? " · läuft" : "");
-          if (!isRunning && r.longest_from && r.longest_to) {
-            label += " · " + r.longest_from.slice(0, 4) + " bis " + r.longest_to.slice(0, 4);
+          var label = F.num(r.longest_weeks);
+          if (isRunning && r.longest_from) label += " · seit " + F.monthShort(r.longest_from) + ", läuft";
+          else if (r.longest_from && r.longest_to) label += " · " + F.monthShort(r.longest_from) + " bis " + F.monthShort(r.longest_to);
+          // the running streak the headline names, when it is not this channel's longest
+          if (!isRunning && r === run && named[r.ch] && r.running_since) {
+            label += " · jetzt " + F.num(r.running_weeks) + " seit " + F.monthShort(r.running_since);
           }
-          return { label: ctx.title(r.ch), key: r.ch, value: r.longest_weeks, labelText: label, color: named[r.ch] ? "point" : undefined };
+          return { label: ctx.title(r.ch), key: r.ch, value: r.longest_weeks, labelText: label, showLabel: true,
+            color: named[r.ch] ? "point" : undefined };
         }),
       });
     },
