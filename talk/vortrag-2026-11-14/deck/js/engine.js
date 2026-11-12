@@ -195,12 +195,12 @@
     dom.stage = stage;
     dom.app = app;
     dom.black = document.body.appendChild(K.h("div", { class: "deck-black", "aria-hidden": "true" }));
-    // Easter egg: open repairs, like every real HA install has, and one more every 1 to 4 seconds. Key n opens them.
+    // Easter egg: open repairs on Settings, as HA counts them, and one more every 1 to 4 seconds. Key n opens them.
     if (!STATIC && app.sidebar.setCount) {
       var repairs = 36;
-      app.sidebar.setCount("Benachrichtigungen", repairs);
+      app.sidebar.setCount("Einstellungen", repairs);
       (function next() {
-        root.setTimeout(function () { app.sidebar.setCount("Benachrichtigungen", ++repairs); next(); }, 1000 + Math.random() * 3000);
+        root.setTimeout(function () { app.sidebar.setCount("Einstellungen", ++repairs); next(); }, 1000 + Math.random() * 3000);
       })();
     }
     fit();
