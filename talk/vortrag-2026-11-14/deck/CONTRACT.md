@@ -175,6 +175,8 @@ Deck.slide({
   minutes: 1,               // planned speaking time
   steps: 1,                 // reveal steps after the initial state (0 = none)
   requires: [],             // channel keys; the slide is skipped when any of them is absent
+  sidebar: true,            // optional: keep the HA sidebar (the title slides); hidden otherwise
+  tabs: ['Wetter', …],      // optional: other names for the nine chapter tabs while this slide shows
   skip(ctx) {},             // optional: return true to skip the slide (e.g. ctx.fact().pending != null);
                             // re-evaluated on every key press and attendee change, see ENGINE.md
   render(el, ctx) {},       // build the slide into el: the view area below the top bar and right of the

@@ -132,9 +132,12 @@
   function topBar(opts) {
     opts = opts || {};
     var tabs = h("div", { class: "ha-tabs", role: "tablist" });
+    var named = [];   // tabs with a text label, for setLabels
     (opts.tabs || []).forEach(function (t) {
-      tabs.appendChild(h("div", { class: "ha-tab", role: "tab", dataset: { id: t.id } },
-        t.icon ? icon(t.icon) : null, t.label || null));
+      var tab = h("div", { class: "ha-tab", role: "tab", dataset: { id: t.id } },
+        t.icon ? icon(t.icon) : null, t.label || null);
+      if (t.label) named.push({ el: tab, label: t.label });
+      tabs.appendChild(tab);
     });
     // With the sidebar hidden HA puts the menu button into the toolbar (ha-menu-button).
     var el = h("header", { class: "ha-topbar" },
@@ -149,6 +152,10 @@
         t.classList.toggle("active", on);
         t.setAttribute("aria-selected", on ? "true" : "false");
       });
+    };
+    // other names for the text tabs, in order (the wrong dashboard at the start); null puts the originals back
+    el.setLabels = function (labels) {
+      named.forEach(function (t, i) { t.el.lastChild.textContent = labels && labels[i] ? labels[i] : t.label; });
     };
     if (opts.active) el.setActive(opts.active);
     return el;

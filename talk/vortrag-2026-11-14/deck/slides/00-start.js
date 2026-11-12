@@ -27,6 +27,8 @@
     minutes: 0.5,
     steps: 1,
     sidebar: true,
+    // the wrong dashboard has its own views instead of the chapters
+    tabs: ["Nieselbus", "Tropfen/s", "Graupelmodus", "Sofa", "Kamin", "Tee", "Regen 2.0", "Wolken-SSO", "Pfützen"],
     render: function (el, ctx) {
       var K = ctx.kit, F = ctx.fmt, h = K.h;
       var v = K.view(el, {

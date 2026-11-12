@@ -276,6 +276,7 @@
     var prev = current;
     current = { def: def, index: index, step: step, layer: layer, overlay: overlay, ctx: ctx };
     dom.app.topbar.setActive(def.part);
+    if (dom.app.topbar.setLabels) dom.app.topbar.setLabels(def.tabs || null);
     document.title = "YouTube Mining – " + (def.title || def.id);
     if (prev) teardown(prev);
     if (fade && prev) {
