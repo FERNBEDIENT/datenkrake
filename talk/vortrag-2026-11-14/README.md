@@ -124,6 +124,32 @@ Playwright): Es prüft, dass jeder Platzhalter für „alle da“, `anwesend.jso
 aufgelöst wird, listet Pfade nach Zeilennummer, vergleicht Sprecher, Typ und Minuten mit den
 Folien und zählt die Wörter je Teil; mit `--words` auch je Folie.
 
+## Notizen online bearbeiten
+
+Online (`/viewer/`) hat die Notiz einen Stift: in der Referentenansicht oben rechts in der
+Notiz, auf dem Handy „Notiz bearbeiten“ unter den Notizen. Bearbeitet wird der Text mit den
+Platzhaltern (`{{…}}` stehen lassen), je Absatz ein Feld, bei „nur wenn … da“ dazu das
+„Sonst“. Ein leerer Absatz wird gelöscht. „Speichern“ legt die Änderung auf VM 102 ab; die
+anderen Fenster und Geräte zeigen sie nach spätestens 20 Sekunden. Hat in der Zwischenzeit
+jemand anderes dieselbe Notiz gespeichert, fragt der Editor, welche Fassung gilt. In der
+Zeile über der Notiz steht „online geändert …“, solange die Änderung nur online ist. Lokal
+(`start.cmd`) gibt es keinen Stift.
+
+Ins Repo holen, vor jedem Deploy und spätestens vor dem Vortrag (das Deck auf der Bühne läuft
+lokal und kennt nur `notizen.json`):
+
+```sh
+node talk/vortrag-2026-11-14/scripts/pull_note_edits.mjs           # Online-Änderungen nach deck/data/notizen.json
+node talk/vortrag-2026-11-14/scripts/check_notes.mjs
+NODE_PATH="C:/Users/info/Downloads/jmap-webmail/node_modules" node talk/vortrag-2026-11-14/scripts/build_notes.mjs
+```
+
+`deploy.sh` bricht ab, solange online etwas steht, das noch nicht in `notizen.json` ist
+(`pull_note_edits.mjs --check`). Hatte sich eine Folie auch im Repo geändert, gewinnt beim
+Holen die Online-Fassung, und das Skript sagt, wo die alte Dateifassung gesichert liegt. Der
+Dienst dahinter steht in `deploy/notes/` (Einrichtung: `bash deploy/notes/install.sh`), jede
+Speicherung landet zusätzlich in `/var/lib/vortrag-notes/history.jsonl`.
+
 ## Für alle, die Folien bauen
 
 `deck/CONTRACT.md` (Absprachen), `deck/ENGINE.md` (wie man eine Folie schreibt),

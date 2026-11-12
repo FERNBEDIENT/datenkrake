@@ -1,0 +1,18 @@
+[Unit]
+Description=Talk deck: saves speaker-note edits (vortrag.datenkrake.gastspiel.rath.li/viewer/api/notes)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/vortrag-notes/notes_server.py
+Environment=NOTES_PORT=3016
+Environment=PYTHONUNBUFFERED=1
+DynamicUser=yes
+StateDirectory=vortrag-notes
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

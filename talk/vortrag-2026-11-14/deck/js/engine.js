@@ -98,15 +98,63 @@
       .catch(function () { return null; });
   }
   Deck.load = function () {
-    return Promise.all([fetchJSON("data/deck-data.json"), fetchJSON("data/anwesend.json"), fetchJSON("data/notizen.json")])
+    return Promise.all([fetchJSON("data/deck-data.json"), fetchJSON("data/anwesend.json"), fetchJSON("data/notizen.json"), fetchEdits()])
       .then(function (r) {
         var d = r[0] || {};
         state.data = { meta: d.meta || {}, channels: d.channels || {}, facts: d.facts || {} };
         state.dataLoaded = !!r[0];
-        state.notes = r[2] || {};
+        setNotes(r[2] || {}, r[3]);
         A.init(r[1], state.data.channels);
         Deck.data = state.data;
       });
+  };
+
+  // ---------- notes: the file plus the edits saved online ----------
+  // Online (/viewer/) the save service of deploy/notes answers api/notes; the local server
+  // (serve.py) answers { local: true }, the PDF export does not ask. state.notesApi is true when
+  // edits can be saved.
+  state.noteFile = {};
+  state.noteEdits = {};
+  state.notesApi = false;
+  function fetchEdits() {
+    if (MODE === "print" || MODE === "preview") return Promise.resolve(null);
+    return fetch("api/notes", { cache: "no-store", credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function setNotes(file, res) {
+    if (file) state.noteFile = file;
+    if (res) {
+      state.notesApi = !res.local;
+      state.noteEdits = res.edits || {};
+    }
+    state.notes = N.applyEdits(state.noteFile, state.noteEdits);
+  }
+  // Reloads the file and the edits; emits "change" when a note changed.
+  Deck.refreshNotes = function () {
+    var before = N.canon(state.notes);
+    return Promise.all([fetchJSON("data/notizen.json"), fetchEdits()]).then(function (r) {
+      setNotes(r[0], r[1]);
+      if (N.canon(state.notes) !== before) emit("change", Deck.current());
+    });
+  };
+  // Deck.saveNote(id, { regie, absaetze, base, rev }) → Promise of { ok, status, edit, current, error }
+  Deck.saveNote = function (id, body) {
+    return fetch("api/notes/" + encodeURIComponent(id), {
+      method: "PUT", credentials: "same-origin", cache: "no-store",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok && j.edit) {
+          state.noteEdits[id] = j.edit;
+          setNotes(null, null);
+          send({ type: "reload-notes" });
+          emit("change", Deck.current());
+          return { ok: true, status: r.status, edit: j.edit };
+        }
+        return { ok: false, status: r.status, current: j.current || null, error: j.error || null };
+      });
+    }, function (e) { return { ok: false, status: 0, error: String(e && e.message || e) }; });
   };
 
   // Load the slide files listed in index.html (used by the presenter view so the list lives in one place).
@@ -481,7 +529,7 @@
     } else if (m.type === "timer") {
       emit("timer", readTimer());
     } else if (m.type === "reload-notes") {
-      fetchJSON("data/notizen.json").then(function (n) { if (n) { state.notes = n; emit("change", Deck.current()); } });
+      Deck.refreshNotes();
     }
   }
 
@@ -561,6 +609,13 @@
         emit("room");
         emit("change", Deck.current());
       });
+      // Note edits from the other device show up within 20 s, and right away when the window
+      // comes back to the front (a phone waking up). Only online, where edits can be saved.
+      if (role === "stage" || role === "presenter") {
+        var pollNotes = function () { if (state.notesApi && document.visibilityState !== "hidden") Deck.refreshNotes(); };
+        root.setInterval(pollNotes, 20000);
+        document.addEventListener("visibilitychange", pollNotes);
+      }
       // The first position is not broadcast: a reloaded or second window must not move the others.
       var p = parseHash();
       if (p) go(p.index, p.step, { instant: true, remote: true });

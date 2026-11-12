@@ -31,6 +31,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def do_GET(self):
+        # Note edits are saved only online (deploy/notes); locally the deck shows the file
+        # and hides the edit buttons.
+        if self.path.split("?")[0] == "/api/notes":
+            data = b'{"edits": {}, "local": true}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        super().do_GET()
+
     def log_message(self, fmt, *args):
         if len(args) > 1 and str(args[1]).startswith(("4", "5")):
             sys.stderr.write("%s\n" % (fmt % args))

@@ -199,6 +199,11 @@ body.deck-mobile-landscape.m-open .m-scrim {
   color: var(--secondary-text-color);
 }
 
+.m-note-foot {
+  display: flex;
+  padding: 0 16px 16px;
+}
+
 .m-actions {
   display: flex;
   gap: 12px;

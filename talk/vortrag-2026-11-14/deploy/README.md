@@ -23,3 +23,15 @@ Ohne Sitzung leitet der vhost zum Login auf `datenkrake.gastspiel.rath.li`. Weil
 `OAUTH2_PROXY_WHITELIST_DOMAINS` diesen Host nicht kennt, landet man nach dem Login im Dashboard
 und öffnet den Vortrags-Link noch einmal. Die Live-Folien, die Referentenansicht (Taste `s`)
 und die Anwesenheits-Schalter (Taste `p`) funktionieren dort wie lokal.
+
+Notizen online bearbeiten (Dienst `vortrag-notes`, siehe `notes/` und den Abschnitt im
+README des Vortrags): einmalig und nach Änderungen an `notes/` oder dieser vhost-Datei
+
+```sh
+bash talk/vortrag-2026-11-14/deploy/notes/install.sh
+```
+
+Das installiert `notes_server.py` nach `/opt/vortrag-notes`, die Unit nach
+`/etc/systemd/system/vortrag-notes.service` (127.0.0.1:3016, Daten in `/var/lib/vortrag-notes`)
+und `nginx-vortrag.conf` als vhost; bei einem Fehler in `nginx -t` bleibt der alte vhost.
+`deploy.sh` prüft vor dem Hochladen, ob online geänderte Notizen schon im Repo sind.

@@ -203,9 +203,46 @@
     return out.join("\n");
   }
 
+  // ---------- edits saved online (deploy/notes, js/noteedit.js) ----------
+  // An edit replaces a slide's regie and absaetze. It records `base`, the fingerprint of the
+  // file's version it started from, so a later file (with the edit pulled in, or changed in the
+  // repo) is never overwritten by an old edit.
+  function canon(v) {
+    if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
+    if (v && typeof v === "object") {
+      return "{" + Object.keys(v).sort().filter(function (k) { return v[k] !== undefined; })
+        .map(function (k) { return JSON.stringify(k) + ":" + canon(v[k]); }).join(",") + "}";
+    }
+    return JSON.stringify(v === undefined ? null : v);
+  }
+  function editable(n) { return { regie: (n && n.regie) || [], absaetze: (n && n.absaetze) || [] }; }
+  // FNV-1a over the canonical text of regie and absaetze, 8 hex digits
+  function fingerprint(n) {
+    var s = canon(editable(n)), x = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+    return ("0000000" + x.toString(16)).slice(-8);
+  }
+  // "offen": the file is still the version the edit started from, so the edit applies;
+  // "drin": the file already says the same; "alt": the file changed since, the file wins.
+  function editState(fileEntry, ed) {
+    if (canon(editable(fileEntry)) === canon(editable(ed))) return "drin";
+    return fingerprint(fileEntry) === ed.base ? "offen" : "alt";
+  }
+  // The notes the deck shows: the file, with every open edit applied.
+  function applyEdits(notes, edits) {
+    var out = Object.assign({}, notes || {});
+    Object.keys(edits || {}).forEach(function (id) {
+      var ed = edits[id];
+      if (!ed || editState(out[id], ed) !== "offen") return;
+      out[id] = Object.assign({}, out[id] || {}, { regie: ed.regie || [], absaetze: ed.absaetze || [] });
+    });
+    return out;
+  }
+
   var Notes = {
     resolvePath: resolvePath, tokens: tokens, render: render, entry: entry, toHTML: toHTML, toMarkdown: toMarkdown,
     speakerName: speakerName, format: format, minutes: minutes,
+    canon: canon, fingerprint: fingerprint, editState: editState, applyEdits: applyEdits,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = Notes;
   root.Notes = Notes;

@@ -12,6 +12,15 @@ HOST="${VORTRAG_HOST:-ubuntu@10.10.10.70}"
 KEY="${VORTRAG_KEY:-$HOME/.ssh/id_colo_ed25519}"
 DECK="$(cd "$(dirname "$0")/../deck" && pwd)"
 
+# Note edits saved online (deploy/notes) must be in notizen.json first: a deployed file that
+# changed those slides would hide them. VORTRAG_SKIP_NOTES_CHECK=1 deploys anyway.
+if [ "${VORTRAG_SKIP_NOTES_CHECK:-0}" != "1" ]; then
+  if ! node "$DECK/../scripts/pull_note_edits.mjs" --check; then
+    echo "Abbruch: erst die Online-Notizen holen (scripts/pull_note_edits.mjs), oder VORTRAG_SKIP_NOTES_CHECK=1." >&2
+    exit 1
+  fi
+fi
+
 echo "Deck: $DECK -> $HOST:/var/www/vortrag"
 tar -C "$DECK" -cf - \
   --exclude='*.md' --exclude='serve.py' --exclude='start.cmd' --exclude='start.sh' \

@@ -406,3 +406,102 @@ body.presenter {
     opacity: 1;
   }
 }
+
+/* ---------- note editor (js/noteedit.js), presenter view and phone panel ---------- */
+.presenter .p-note .p-note-header {
+  position: relative;
+  padding-inline-end: 56px;
+}
+.presenter .p-note-edit {
+  position: absolute;
+  top: var(--ha-space-2);
+  right: var(--ha-space-2);
+  border: none;
+  background: transparent;
+  color: var(--secondary-text-color);
+  cursor: pointer;
+}
+.presenter .p-note-edit:hover {
+  background: var(--secondary-background-color);
+  color: var(--primary-text-color);
+}
+.p-note-edit[hidden],
+.m-note-foot[hidden] {
+  display: none;
+}
+.ne-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.presenter .ne-form {
+  font-size: 20px;
+}
+.ne-title {
+  font-weight: var(--ha-font-weight-medium);
+}
+.ne-hint {
+  margin: 0;
+  color: var(--secondary-text-color);
+  font-size: 0.8em;
+}
+.ne-paras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ne-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ne-label {
+  color: var(--secondary-text-color);
+  font-size: 0.75em;
+}
+.ne-text {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 2.6em;
+  padding: 8px 10px;
+  resize: vertical;
+  overflow: hidden;
+  font: inherit;
+  color: var(--primary-text-color);
+  background: var(--secondary-background-color);
+  border: 1px solid var(--divider-color);
+  border-radius: var(--ha-border-radius-md);
+}
+.ne-text:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -1px;
+}
+.ne-cond {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--divider-color);
+}
+.ne-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ne-spacer {
+  flex: 1;
+}
+.ne-status {
+  min-height: 1.2em;
+  color: var(--secondary-text-color);
+  font-size: 0.8em;
+}
+.ne-status.error {
+  color: var(--error-color);
+}
+.ne-status .ha-button {
+  margin: 8px 8px 0 0;
+}

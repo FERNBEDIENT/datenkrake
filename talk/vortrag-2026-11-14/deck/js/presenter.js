@@ -45,7 +45,16 @@
     el.noteMeta = h("span", { class: "p-meta" });
     el.noteTitle = h("span", { class: "name" });
     el.noteBody = h("div", { class: "card-content" });
-    el.note = h("div", { class: "ha-card p-note" }, h("div", { class: "card-header p-note-header" }, el.noteTitle, el.noteMeta), el.noteBody);
+    // pencil: edit the note online (js/noteedit.js); hidden when the deck runs locally
+    el.noteEdit = h("button", { class: "ha-icon-button p-note-edit", type: "button", title: "Notiz bearbeiten", "aria-label": "Notiz bearbeiten", hidden: "" },
+      K.icon("pencil"));
+    el.noteEdit.addEventListener("click", function () {
+      var cur = Deck.current();
+      if (!cur) return;
+      root.NoteEdit.open(el.noteBody, cur.id, { onClose: renderNote });
+      renderNote();
+    });
+    el.note = h("div", { class: "ha-card p-note" }, h("div", { class: "card-header p-note-header" }, el.noteTitle, el.noteMeta, el.noteEdit), el.noteBody);
 
     // previews
     function preview(label) {
@@ -101,12 +110,24 @@
   function renderNote() {
     var cur = Deck.current();
     if (!cur) return;
+    var NE = root.NoteEdit;
+    var editing = !!(NE && NE.isOpen());
+    el.noteEdit.hidden = !Deck.state.notesApi || editing;
+    // while the editor is open it keeps the note card, even when the slide changes
+    if (editing) {
+      var ed = Deck.get(NE.id()) || {};
+      el.noteTitle.textContent = ed.title || NE.id();
+      el.noteMeta.textContent = "wird bearbeitet";
+      return;
+    }
     var def = Deck.get(cur.id);
     var e = N.entry(cur.id, Deck.state.notes, Deck.state.data, A.room(Deck.state.data));
     el.noteTitle.textContent = def.title || def.id;
     var bits = [N.speakerName(e && e.sprecher || def.speaker), e && e.typ || def.type, N.minutes(e && e.minuten != null ? e.minuten : def.minutes)];
     if (def.steps) bits.push("Schritt " + cur.step + "/" + def.steps);
     if (Deck.isSkipped(def.id)) bits.push("übersprungen");
+    var stamp = NE && NE.stamp(cur.id);
+    if (stamp) bits.push(stamp);
     el.noteMeta.textContent = bits.join(" · ");
     var html = N.toHTML(e);
     var err = errors();

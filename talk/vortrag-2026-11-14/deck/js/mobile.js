@@ -71,9 +71,17 @@
     dom.next.setAttribute("aria-label", "Weiter");
     dom.meta = h("div", { class: "m-meta" });
     dom.noteBody = h("div", { class: "m-note-body" });
+    // edit the note online (js/noteedit.js); hidden when the deck runs locally
+    dom.noteEdit = K.button({ label: "Notiz bearbeiten", icon: "pencil", variant: "neutral", onClick: function () {
+      var cur = root.Deck.current();
+      if (!cur || !root.NoteEdit) return;
+      root.NoteEdit.open(dom.noteBody, cur.id, { onClose: render });
+      render();
+    } });
+    dom.noteFoot = h("div", { class: "m-note-foot" }, dom.noteEdit);
     dom.notes = h("details", { class: "ha-card m-notes" },
       h("summary", null, K.icon("text-box-outline"), h("span", null, "Notizen"), K.icon("chevron-down", { class: "m-chevron" })),
-      dom.noteBody);
+      dom.noteBody, dom.noteFoot);
     if (readOpen()) dom.notes.setAttribute("open", "");
     dom.notes.addEventListener("toggle", function () { writeOpen(dom.notes.open); });
     var list = K.button({ label: "Folienliste", icon: "format-list-bulleted", variant: "neutral", onClick: openList });
@@ -112,8 +120,14 @@
     var bits = [N.speakerName(e && e.sprecher || def.speaker), e && e.typ || def.type,
       N.minutes(e && e.minuten != null ? e.minuten : def.minutes)];
     if (def.steps) bits.push("Schritt " + cur.step + " von " + def.steps);
+    var NE = root.NoteEdit;
+    var stamp = NE && NE.stamp(cur.id);
+    if (stamp) bits.push(stamp);
     dom.meta.textContent = bits.join(" · ");
-    dom.noteBody.innerHTML = N.toHTML(e);
+    var editing = !!(NE && NE.isOpen());
+    dom.noteFoot.hidden = !root.Deck.state.notesApi || editing;
+    // while the editor is open it keeps the note area, even when the slide changes
+    if (!editing) dom.noteBody.innerHTML = N.toHTML(e);
     var peek = D.peekNext();
     dom.next.disabled = !peek;
     dom.prev.disabled = pos <= 0 && cur.step === 0;
@@ -168,7 +182,7 @@
   // ---------- touch ----------
   var touch = null;
   function ignored(t) {
-    return !!(t.closest && t.closest(".m-panel, .m-fab, .m-sheet, .m-scrim, .deck-settings-shell, button, a, input, summary, label"));
+    return !!(t.closest && t.closest(".m-panel, .m-fab, .m-sheet, .m-scrim, .deck-settings-shell, button, a, input, textarea, summary, label"));
   }
   function onStart(ev) {
     if (!M.active || ev.touches.length !== 1 || ignored(ev.target)) { touch = null; return; }
