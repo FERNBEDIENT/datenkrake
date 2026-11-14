@@ -21,6 +21,8 @@ import {
 import { useQuizTimer } from "./quizTimer";
 import { OVERVIEW_TABS } from "./overviewTabs";
 import { QUIZ_TABS } from "./quizTabs";
+import { useDeviceLight, setDeviceLight } from "./kioskLight";
+import { useLights } from "./LightsCard";
 
 // ---------------------------------------------------------------------------
 // Full Home-Assistant settings sub-pages. Each nav row on the settings screen
@@ -604,6 +606,7 @@ function DisplaySettings({ onLock }: { onLock: () => void }) {
           </section>
         </div>
       ))}
+      <LightSetting />
       <div className="k-set-group">
         <CardTitle>Quiz</CardTitle>
         <section className="k-set-card">
@@ -631,6 +634,50 @@ function DisplaySettings({ onLock }: { onLock: () => void }) {
         </span>
       </p>
     </>
+  );
+}
+
+// Which DMX light this screen controls (kioskLight.ts). One switch per light,
+// working like radio buttons; none on = no "Lichter" card on this screen.
+// Below them, how the DMX bridge on the dongle's kiosk box is doing.
+function LightSetting() {
+  const mine = useDeviceLight();
+  const data = useLights();
+  const lights = data?.lights ?? [];
+  const b = data?.bridge;
+  const bridgeSub = !data
+    ? "Verbinde …"
+    : !b?.online
+      ? b?.seen
+        ? `Offline seit ${new Date(b.seen).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr`
+        : "Noch nie verbunden: Kiosk-Shell mit dmx.enabled starten"
+      : b.connected
+        ? `Sendet über ${b.port ?? "?"}`
+        : `Online, aber kein DMX: ${b.error ?? "Dongle nicht gefunden"}`;
+  return (
+    <div className="k-set-group">
+      <CardTitle>Licht</CardTitle>
+      <section className="k-set-card">
+        {lights.map((l) => (
+          <ToggleRow
+            key={l.entity_id}
+            title={l.attributes.friendly_name}
+            sub={`${l.entity_id} · zeigt die Karte „Lichter“ auf der Übersicht mit diesem Licht`}
+            on={mine === l.entity_id}
+            onChange={(v) => setDeviceLight(v ? l.entity_id : null)}
+          />
+        ))}
+        {mine && !lights.some((l) => l.entity_id === mine) && data && (
+          <ToggleRow title={mine} sub="Unbekanntes Licht" on onChange={() => setDeviceLight(null)} />
+        )}
+        <div className="k-set-row k-toggle-row" aria-live="polite">
+          <span className="k-set-text">
+            <span className="k-set-title">DMX-Brücke</span>
+            <span className="k-set-sub">{bridgeSub}</span>
+          </span>
+        </div>
+      </section>
+    </div>
   );
 }
 

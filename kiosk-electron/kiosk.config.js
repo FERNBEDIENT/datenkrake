@@ -81,4 +81,25 @@ module.exports = {
   kioskCss: true,
   // Start in windowed mode (for development).
   startWindowed: false,
+
+  // ---- DMX lights (Enttec Open DMX USB) ----------------------------------
+  // Only on the box the dongle is plugged into: set `"dmx": {"enabled": true}`
+  // in its config.json (or KIOSK_DMX=1 / --dmx). That shell then drives the
+  // lights from the state on the server (/kiosk/data/lights); every kiosk
+  // switches them from the "Lichter" card. See README "DMX lights".
+  dmx: {
+    enabled: false,
+    // 'auto' = the first FTDI 0403:6001 (Open DMX), else e.g. '/dev/ttyUSB0' or 'COM31'.
+    port: 'auto',
+    // Frames per second. DMX tops out at ~44; 30 is plenty and easy on the USB.
+    fps: 30,
+    // One entry per fixture. `id` becomes the entity light.<id> on the kiosk.
+    // `channels`: dimmer | rgb | drgb | rgbw | drgbw, or a list per DMX slot
+    // from `address` on, e.g. ["dimmer", "red", "green", "blue", 0, 0] for a
+    // 6-channel PAR whose strobe and macro slots must stay at 0.
+    lights: [
+      { id: 'kiosk_1', name: 'Kiosk 1', address: 1, channels: 'rgb' },
+      { id: 'kiosk_2', name: 'Kiosk 2', address: 4, channels: 'rgb' },
+    ],
+  },
 };

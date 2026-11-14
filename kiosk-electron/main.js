@@ -131,7 +131,33 @@ function loadConfig() {
   cfg.unlock.key = String(cfg.unlock.key).toLowerCase();
   cfg.unlock.modifiers = (cfg.unlock.modifiers || []).map((m) => String(m).toLowerCase());
   cfg.unlock.presses = Math.max(1, Number(cfg.unlock.presses) || 1);
+  cfg.dmx = Object.assign({}, defaults.dmx, cfg.dmx || {});
+  if (env.KIOSK_DMX !== undefined) cfg.dmx.enabled = bool(env.KIOSK_DMX);
+  if (env.KIOSK_DMX_PORT) cfg.dmx.port = env.KIOSK_DMX_PORT;
+  for (const arg of process.argv.slice(1)) {
+    if (arg === '--dmx') cfg.dmx.enabled = true;
+    else if (arg.startsWith('--dmx-port=')) cfg.dmx.port = arg.slice('--dmx-port='.length);
+  }
   return cfg;
+}
+
+// DMX lights bridge (only on the box with the Open DMX dongle, cfg.dmx.enabled).
+let lightsBridge = null;
+function startLights(ses) {
+  if (!cfg.dmx.enabled) return;
+  try {
+    const { LightsBridge } = require('./lights-bridge.js');
+    lightsBridge = new LightsBridge({
+      origin: new URL(cfg.url).origin,
+      dmx: cfg.dmx,
+      // the window's session: same cookies, and auth.install() adds the bearer
+      fetch: (url, init) => ses.fetch(url, init),
+      bearer: () => (auth ? auth.bearer() : null),
+      log,
+    }).start();
+  } catch (e) {
+    log(`lights: not started: ${e.message}`);
+  }
 }
 
 function log(...args) {
@@ -661,11 +687,19 @@ app.whenReady().then(async () => {
   }
 
   createWindow();
+  startLights(ses);
 });
 
-app.on('will-quit', () => {
+app.on('will-quit', (e) => {
   if (powerBlockerId !== null && powerSaveBlocker.isStarted(powerBlockerId)) {
     powerSaveBlocker.stop(powerBlockerId);
+  }
+  // Send one dark frame and close the port before exiting (at most 1 s).
+  if (lightsBridge) {
+    const b = lightsBridge;
+    lightsBridge = null;
+    e.preventDefault();
+    Promise.race([b.stop(), new Promise((r) => setTimeout(r, 1000))]).finally(() => app.quit());
   }
 });
 

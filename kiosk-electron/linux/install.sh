@@ -36,6 +36,16 @@ JSON
   chown "$KIOSK_USER:$KIOSK_USER" "$HOME_DIR/.config/datenkrake-kiosk/config.json"
 fi
 
+# DMX lights: the Open DMX dongle shows up as /dev/ttyUSB0 (group dialout).
+# Harmless on the box without a dongle; takes effect at the next login.
+usermod -aG dialout "$KIOSK_USER"
+# brltty (Braille displays, preinstalled on many desktops) claims FTDI 0403:6001
+# and the ttyUSB device disappears again right after plugging in.
+if dpkg -s brltty >/dev/null 2>&1; then
+  echo "NOTE: brltty is installed and may grab the Open DMX dongle (FTDI 0403:6001)."
+  echo "      On the DMX box, if /dev/ttyUSB0 vanishes after plugging in:  sudo apt remove brltty"
+fi
+
 # No blanking / sleeping / lock screen for the kiosk user (GNOME + X fallbacks).
 if command -v gsettings >/dev/null; then
   sudo -u "$KIOSK_USER" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u "$KIOSK_USER")/bus" bash -c '

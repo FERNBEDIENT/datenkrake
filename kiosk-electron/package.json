@@ -1,6 +1,6 @@
 {
   "name": "datenkrake-kiosk",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Fullscreen, unclosable Electron kiosk shell for the Datenkrake touch-TV dashboard",
   "private": true,
   "main": "main.js",
@@ -19,10 +19,13 @@
     "dist:deb": "electron-builder --linux deb",
     "dist:appimage": "electron-builder --linux AppImage",
     "dist:wsl": "wsl.exe -d Ubuntu -e bash scripts/build-linux-wsl.sh",
-    "smoke": "node scripts/smoke.js"
+    "smoke": "node scripts/smoke.js",
+    "dmx-test": "node scripts/dmx-test.js",
+    "test": "node scripts/dmx.test.js"
   },
   "dependencies": {
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "serialport": "^12.0.0"
   },
   "devDependencies": {
     "cross-env": "^7.0.3",
@@ -40,6 +43,8 @@
     "files": [
       "main.js",
       "auth.js",
+      "dmx.js",
+      "lights-bridge.js",
       "kiosk.config.js",
       "package.json"
     ],
@@ -70,7 +75,11 @@
       ],
       "maintainer": "Linus Rath <139418639+rathlinus@users.noreply.github.com>"
     },
-    "afterPack": "scripts/after-pack.js"
+    "afterPack": "scripts/after-pack.js",
+    "npmRebuild": false,
+    "asarUnpack": [
+      "node_modules/@serialport/bindings-cpp/prebuilds/**"
+    ]
   },
   "homepage": "https://kiosk.datenkrake.gastspiel.rath.li"
 }

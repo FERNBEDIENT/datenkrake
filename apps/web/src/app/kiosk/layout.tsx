@@ -9,6 +9,7 @@ import "./touch-d-charts.css";
 import "./touch-b-overview.css";
 import "./touch-c-channel.css";
 import "./touch-e-funfacts.css";
+import "./touch-f-lights.css";
 
 export const dynamic = "force-dynamic";
 

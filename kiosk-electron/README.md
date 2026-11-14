@@ -111,7 +111,7 @@ npm run dist:wsl         # from Windows: builds inside the "Ubuntu" WSL distro
 npm run dist             # on a Linux host / inside WSL
 ```
 
-Output: `dist/datenkrake-kiosk-1.0.6.deb` and `dist/datenkrake-kiosk-1.0.6.AppImage`.
+Output: `dist/datenkrake-kiosk-1.0.7.deb` and `dist/datenkrake-kiosk-1.0.7.AppImage`.
 
 `dist:wsl` runs [scripts/build-linux-wsl.sh](scripts/build-linux-wsl.sh): it
 installs Node 22 into WSL if missing, rsyncs the sources to
@@ -123,7 +123,7 @@ Building Linux targets directly on Windows does not work (app-builder crashes).
 ## Install on the TV box (Ubuntu 22.04 – 26.04)
 
 ```sh
-sudo apt install ./datenkrake-kiosk-1.0.6.deb
+sudo apt install ./datenkrake-kiosk-1.0.7.deb
 datenkrake-kiosk                 # that's it — fullscreen, locked
 ```
 
@@ -145,7 +145,7 @@ Optional extras via `install.sh` (autostart on login, screen-blanking off,
 `kiosk` as a short alias):
 
 ```sh
-sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.6.deb <desktop-user>
+sudo bash linux/install.sh dist/datenkrake-kiosk-1.0.7.deb <desktop-user>
 ```
 
 Then enable **automatic login** for that user (Settings → Users, or
@@ -172,7 +172,83 @@ Notes:
 - Logs go to stdout (`journalctl --user -u datenkrake-kiosk -f` with the unit).
 - `KIOSK_DISABLE_GPU=1` (or `--disable-gpu`) for boxes without usable GL.
 
+## DMX lights
+
+Two DMX fixtures, one per kiosk, hang on an **Enttec Open DMX USB** (FTDI
+FT232R, USB `0403:6001`) plugged into one of the kiosk boxes. On the kiosk page
+they are Home Assistant lights: a "Lichter" card on the Überblick with HA's
+tile (tap the icon to toggle, slide for brightness) and, on a tap, HA's
+more-info dialog (big brightness slider, power, colour wheel, favourite colours,
+attributes). Each screen shows only its own light.
+
+```
+kiosk 1 page ─┐                                        ┌─ heartbeat every 5 s
+kiosk 2 page ─┴─ POST /kiosk/data/lights ─▶ web server ─┴─ SSE /kiosk/data/lights/stream ─▶ shell with dongle ─▶ USB ─▶ DMX
+```
+
+The state lives on the web server (in memory: a web restart switches both
+lights off). The shell on the box with the dongle (`dmx.enabled`) follows it
+over server-sent events with its normal login and renders it to DMX with a
+0.4 s fade ([lights-bridge.js](lights-bridge.js), [dmx.js](dmx.js)). Without a
+heartbeat for 15 s, or with the dongle unplugged, both lights show
+"Nicht verfügbar" like an HA entity whose device is gone.
+
+**On the box with the dongle** (Debian: it appears as `/dev/ttyUSB0`, group
+`dialout`; `install.sh` adds the kiosk user to it). In
+`~/.config/datenkrake-kiosk/config.json`:
+
+```json
+{ "dmx": { "enabled": true } }
+```
+
+or start with `KIOSK_DMX=1` / `--dmx`. `port` defaults to `auto` (the first
+FTDI 0403:6001); set `"port": "/dev/ttyUSB0"` (or `--dmx-port=`) to pin it.
+The other box needs nothing.
+
+**On each screen:** Einstellungen → System → Anzeige (PIN) → Licht → switch on
+"Kiosk 1" or "Kiosk 2". The row "DMX-Brücke" below shows whether the bridge is
+online and which port it sends on.
+
+**Fixtures:** the default assumes 3-channel RGB fixtures, light 1 at DMX
+address 1, light 2 at address 4. Change `dmx.lights` once the fixtures are known
+(the whole list replaces the default):
+
+```json
+{ "dmx": { "enabled": true, "lights": [
+  { "id": "kiosk_1", "name": "Kiosk 1", "address": 1, "channels": "drgb" },
+  { "id": "kiosk_2", "name": "Kiosk 2", "address": 5, "channels": ["dimmer", "red", "green", "blue", 0, 0] }
+] } }
+```
+
+`channels` is `dimmer`, `rgb`, `drgb`, `rgbw`, `drgbw` or a list per slot
+(`dimmer` `red` `green` `blue` `white`, or a fixed value 0–255 for strobe/mode
+slots). The layout decides what the card offers: colour wheel for rgb/rgbw,
+only brightness for `dimmer`. Keep the ids `kiosk_1` / `kiosk_2`, or pick the
+light again in each screen's settings.
+
+**Finding out what a fixture does** (stop the kiosk first, only one program can
+open the port):
+
+```sh
+node scripts/dmx-test.js ports              # is the dongle there?
+node scripts/dmx-test.js chase 1 8          # channel 1…8 to full, 2 s each: watch what lights up
+node scripts/dmx-test.js set 1=255 2=0 3=0  # hold values until Ctrl+C
+node scripts/dmx-test.js light drgb 1 255 80 0 128   # a colour through a layout at an address
+node scripts/dmx-test.js blackout
+```
+
+Many cheap PARs need a mode channel at 0 (or a dimmer at 255) before RGB does
+anything; the chase shows that. Tests without hardware: `npm test`.
+
 ## Troubleshooting
+
+**Lights show "Nicht verfügbar"** — look at "DMX-Brücke" in the Anzeige
+settings and at the shell's log (`lights:` / `dmx:` lines). "Noch nie verbunden":
+no shell with `dmx.enabled` is running. "kein DMX: … Permission denied": the
+kiosk user isn't in `dialout` yet (log out and in after `install.sh`). "no Open
+DMX found" and `/dev/ttyUSB0` gone: unplug/replug; if `dmesg` mentions brltty,
+`sudo apt remove brltty`. "Access denied"/"busy": another program
+(`dmx-test.js`, a second shell) has the port open.
 
 **`Authorization required, but no authorization protocol specified`, white window, `Failed to connect to the bus: Could not parse server address`, `Exiting GPU process`**
 — reproduced 1:1 in a GNOME 50 Wayland session (Ubuntu 26.04): this is the raw

@@ -39,6 +39,7 @@ import { ChannelGrowth, ChannelGrowthEmpty } from "./ChannelGrowth";
 import { TranscriptPanel } from "./TranscriptPanel";
 import talkFacts from "./funfacts/vortrag.json";
 import { EightMinutes } from "./EightMinutes";
+import { LightsCard } from "./LightsCard";
 import { categoryDe } from "@/lib/kioskCategories";
 import { topShare } from "@/lib/lorenz";
 
@@ -234,6 +235,9 @@ export default async function KioskHome({
               die Kanäle, unter „Finde dich selbst“ deine eigenen Kommentare.
             </p>
           </div>
+
+          {/* this screen's DMX light; renders nothing on screens without one */}
+          <LightsCard />
 
           <div className="k-tiles">
             <div className="k-tile">
