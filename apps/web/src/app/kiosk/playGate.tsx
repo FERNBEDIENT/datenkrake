@@ -19,6 +19,7 @@ import {
   type ReactNode,
 } from "react";
 import type { GameResult } from "./gameComplete";
+import { scannerChar } from "./scanKeys";
 
 export type Player = { code: string; name: string };
 
@@ -179,10 +180,10 @@ export function PlayGateProvider({ children }: { children: ReactNode }) {
         }
         return;
       }
-      // Only single printable characters are part of a scanned code.
-      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        buffer += e.key;
-      }
+      // Rebuilt from the physical key on a US layout, which is what the
+      // scanner sends; e.key would be garbled by the box's German layout.
+      const ch = scannerChar(e);
+      if (ch !== null) buffer += ch;
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
@@ -212,7 +213,8 @@ export function PlayGateProvider({ children }: { children: ReactNode }) {
       }
       return;
     }
-    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) b.buf += e.key;
+    const ch = scannerChar(e);
+    if (ch !== null) b.buf += ch;
   }
 
   useEffect(() => {
