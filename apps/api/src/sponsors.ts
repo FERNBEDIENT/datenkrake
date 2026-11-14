@@ -191,6 +191,8 @@ export async function computeSponsors(
 
   // Up to 6 example videos per sponsor (most-viewed first), keyed by lower(sponsor)
   // to match the leaderboard above — so tapping a sponsor bar can show its videos.
+  // Latest views per video come from a LATERAL lookup on video_stats' primary key
+  // (video_id, observed_at). A DISTINCT ON over all of video_stats takes ~30 s.
   const sponsorExampleRows = await db.execute<{
     skey: string;
     video_id: string;
@@ -199,12 +201,7 @@ export async function computeSponsors(
     channel_title: string | null;
     views: number;
   }>(sql`
-    WITH latest_views AS (
-      SELECT DISTINCT ON (video_id) video_id, views
-      FROM video_stats
-      ORDER BY video_id, observed_at DESC
-    ),
-    vids AS (
+    WITH vids AS (
       SELECT DISTINCT lower(NULLIF(trim(s->>'sponsor'), '')) AS skey, a.video_id
       FROM analysis_llm_video a
       JOIN videos v ON v.id = a.video_id
@@ -219,7 +216,10 @@ export async function computeSponsors(
           ORDER BY COALESCE(lv.views, 0) DESC, vd.video_id
         ) AS rn
       FROM vids vd
-      LEFT JOIN latest_views lv ON lv.video_id = vd.video_id
+      LEFT JOIN LATERAL (
+        SELECT views FROM video_stats WHERE video_id = vd.video_id
+        ORDER BY observed_at DESC LIMIT 1
+      ) lv ON true
     )
     SELECT r.skey, r.video_id, r.views::bigint AS views,
       vt.title AS title,
@@ -439,12 +439,7 @@ export async function computeSponsors(
     channel_title: string | null;
     views: number;
   }>(sql`
-    WITH latest_views AS (
-      SELECT DISTINCT ON (video_id) video_id, views
-      FROM video_stats
-      ORDER BY video_id, observed_at DESC
-    ),
-    vids AS (
+    WITH vids AS (
       SELECT DISTINCT COALESCE(NULLIF(trim(sp->>'type'), ''), 'other') AS type, a.video_id
       FROM analysis_llm_video a
       JOIN videos v ON v.id = a.video_id
@@ -458,7 +453,10 @@ export async function computeSponsors(
           ORDER BY COALESCE(lv.views, 0) DESC, vd.video_id
         ) AS rn
       FROM vids vd
-      LEFT JOIN latest_views lv ON lv.video_id = vd.video_id
+      LEFT JOIN LATERAL (
+        SELECT views FROM video_stats WHERE video_id = vd.video_id
+        ORDER BY observed_at DESC LIMIT 1
+      ) lv ON true
     )
     SELECT r.type, r.video_id, r.views::bigint AS views,
       vt.title AS title,
@@ -506,12 +504,7 @@ export async function computeSponsors(
     channel_title: string | null;
     views: number;
   }>(sql`
-    WITH latest_views AS (
-      SELECT DISTINCT ON (video_id) video_id, views
-      FROM video_stats
-      ORDER BY video_id, observed_at DESC
-    ),
-    ranked AS (
+    WITH ranked AS (
       SELECT
         a.video_id,
         (a.data->'videoStats'->>'commercialIntent')::int AS intent,
@@ -521,8 +514,11 @@ export async function computeSponsors(
           ORDER BY COALESCE(lv.views, 0) DESC, a.video_id
         ) AS rn
       FROM analysis_llm_video a
-      LEFT JOIN latest_views lv ON lv.video_id = a.video_id
       JOIN videos v ON v.id = a.video_id
+      LEFT JOIN LATERAL (
+        SELECT views FROM video_stats WHERE video_id = a.video_id
+        ORDER BY observed_at DESC LIMIT 1
+      ) lv ON true
       WHERE a.data->'videoStats'->>'commercialIntent' IS NOT NULL ${onChan}
     )
     SELECT r.intent, r.video_id, r.views::bigint AS views,
@@ -564,18 +560,16 @@ export async function computeSponsors(
   // Median views, split by whether the video carries a sponsor read. Uses each
   // video's latest snapshot; only videos with a real view count contribute.
   const viewLiftRows = await db.execute<{ sponsored: boolean; n: number; median_views: number | null }>(sql`
-    WITH latest_views AS (
-      SELECT DISTINCT ON (video_id) video_id, views
-      FROM video_stats
-      ORDER BY video_id, observed_at DESC
-    )
     SELECT
       COALESCE((a.data->'videoStats'->>'hasSponsor')::boolean, false) AS sponsored,
       count(*)::int AS n,
       percentile_cont(0.5) WITHIN GROUP (ORDER BY lv.views)::float AS median_views
     FROM analysis_llm_video a
     JOIN videos v ON v.id = a.video_id
-    JOIN latest_views lv ON lv.video_id = a.video_id
+    CROSS JOIN LATERAL (
+      SELECT views FROM video_stats WHERE video_id = a.video_id
+      ORDER BY observed_at DESC LIMIT 1
+    ) lv
     WHERE lv.views IS NOT NULL AND lv.views > 0 ${onChan}
     GROUP BY 1
   `);
