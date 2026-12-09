@@ -85,3 +85,6 @@ analysis/audit-*/global/D-causal/data/50_correlation_battery.csv
 
 # --- Audit derived caches / large intermediates (keep reports + figures, drop the rest) ---
 analysis
+
+# --- Build output ---
+*.exe
