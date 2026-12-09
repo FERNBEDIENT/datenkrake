@@ -18,6 +18,8 @@
 # scores of people who played at the kiosk), kiosk_channel_config and
 # sponsor_quiz_config (kiosk settings), api_calls (unused).
 set -euo pipefail
+# Git Bash would rewrite container paths such as /t into Windows paths.
+export MSYS_NO_PATHCONV=1
 
 : "${DK_HOST:?set DK_HOST to user@host or local}"
 CTR="${DK_CTR:-datenkrake-postgres-1}"
