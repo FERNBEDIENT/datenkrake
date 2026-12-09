@@ -4,6 +4,7 @@ can run on real numbers without touching prod.
     docker compose -f infra/compose.dev.yml up -d          # Postgres :5433, Redis :6380
     DATABASE_URL=postgres://datenkrake:datenkrake@127.0.0.1:5433/datenkrake npx tsx packages/db/src/migrate.ts
     python scripts/load_snapshot_local.py data/csv-2026-10-30
+    # another container: DK_DEV_CTR=<name> python scripts/load_snapshot_local.py ...
     # API:  DATABASE_URL=... REDIS_URL=redis://127.0.0.1:6380 API_PORT=3011 npx tsx apps/api/src/main.ts
     # web:  npx next dev -p 3010   (in apps/web)
 
@@ -22,7 +23,9 @@ What the snapshot lacks, and what that means locally:
 Only for this throwaway dev database: it truncates every table it loads.
 """
 import csv
+import gzip
 import io
+import os
 import pathlib
 import subprocess
 import sys
@@ -30,7 +33,7 @@ import time
 
 csv.field_size_limit(10**9)
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CONTAINER = "datenkrake-dev-postgres-1"
+CONTAINER = os.environ.get("DK_DEV_CTR", "datenkrake-dev-postgres-1")
 PSQL = ["docker", "exec", "-i", CONTAINER, "psql", "-U", "datenkrake", "-v", "ON_ERROR_STOP=1", "-q"]
 CONFIG = ROOT / "talk/vortrag-2026-11-14/scripts/kiosk_channel_config.csv"
 
@@ -53,10 +56,12 @@ def main():
     for line in q("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'").splitlines():
         t, c = line.split("|")
         cols.setdefault(t, set()).add(c)
-    files = {f.stem: f for f in snap.glob("*.csv") if f.stem in cols}
+    # plain .csv or the .csv.gz files that scripts/export_dataset.sh writes
+    files = {f.name.split(".")[0]: f for f in sorted(snap.glob("*.csv*")) if f.name.split(".")[0] in cols}
     for t in ["channels", "videos"] + sorted(set(files) - {"channels", "videos"}):
         t0 = time.time()
-        with open(files[t], encoding="utf-8", newline="") as fh:
+        opener = gzip.open if files[t].suffix == ".gz" else open
+        with opener(files[t], "rt", encoding="utf-8", newline="") as fh:
             rd = csv.reader(fh)
             hdr = next(rd)
             # the open views add a few convenience columns the tables do not have
