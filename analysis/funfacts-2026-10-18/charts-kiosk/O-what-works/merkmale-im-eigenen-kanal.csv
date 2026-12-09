@@ -1,0 +1,114 @@
+channel,feature,n,rho,label
+Alles Automatisch,brightness,43,-0.13614225856344556,Helligkeit Thumbnail
+Marc testet...,brightness,30,-0.22204917258328638,Helligkeit Thumbnail
+SmarthomeAssistent,brightness,55,0.19740615815184961,Helligkeit Thumbnail
+Spiel und Zeug,brightness,23,0.09686187594937509,Helligkeit Thumbnail
+T-Flow Smart Home,brightness,32,-0.09256713447364293,Helligkeit Thumbnail
+Techpool,brightness,26,0.2315321612830657,Helligkeit Thumbnail
+simon42,brightness,23,-0.04101803930509251,Helligkeit Thumbnail
+verdrahtet,brightness,20,0.3181647460804427,Helligkeit Thumbnail
+Alles Automatisch,colorfulness,43,0.23641786553641045,Farbigkeit Thumbnail
+Marc testet...,colorfulness,30,-0.1301590841294815,Farbigkeit Thumbnail
+SmarthomeAssistent,colorfulness,55,0.2849618500075768,Farbigkeit Thumbnail
+Spiel und Zeug,colorfulness,23,-0.16209538424181139,Farbigkeit Thumbnail
+T-Flow Smart Home,colorfulness,32,0.34937219466685826,Farbigkeit Thumbnail
+Techpool,colorfulness,26,-0.1193570521237665,Farbigkeit Thumbnail
+simon42,colorfulness,23,0.33061528066393847,Farbigkeit Thumbnail
+verdrahtet,colorfulness,20,-0.18879279259146836,Farbigkeit Thumbnail
+Alles Automatisch,face_frac,43,-0.012656317544810307,Gesichtsgröße Thumbnail
+Marc testet...,face_frac,30,0.159549917596798,Gesichtsgröße Thumbnail
+SmarthomeAssistent,face_frac,55,-0.19305669468302372,Gesichtsgröße Thumbnail
+Spiel und Zeug,face_frac,23,-0.29683638161146814,Gesichtsgröße Thumbnail
+T-Flow Smart Home,face_frac,32,0.1303749934711649,Gesichtsgröße Thumbnail
+Techpool,face_frac,26,-0.19401630540367165,Gesichtsgröße Thumbnail
+simon42,face_frac,23,0.38507167572911516,Gesichtsgröße Thumbnail
+verdrahtet,face_frac,20,-0.039141892121116316,Gesichtsgröße Thumbnail
+Alles Automatisch,fri_sun,43,0.20853074911945507,Freitag bis Sonntag
+Marc testet...,fri_sun,30,0.011988841184217093,Freitag bis Sonntag
+SmarthomeAssistent,fri_sun,55,0.06547737153611238,Freitag bis Sonntag
+Spiel und Zeug,fri_sun,23,0.04768491078692808,Freitag bis Sonntag
+T-Flow Smart Home,fri_sun,32,0.24904923014824742,Freitag bis Sonntag
+Techpool,fri_sun,26,0.2922186182206035,Freitag bis Sonntag
+simon42,fri_sun,23,0.20150552618961007,Freitag bis Sonntag
+verdrahtet,fri_sun,20,0.16821142655323684,Freitag bis Sonntag
+Alles Automatisch,gap_prev_days,43,0.07795258216145325,Pause seit letztem Upload
+Marc testet...,gap_prev_days,30,-0.05450117469075087,Pause seit letztem Upload
+SmarthomeAssistent,gap_prev_days,55,0.023774735288966394,Pause seit letztem Upload
+Spiel und Zeug,gap_prev_days,23,0.3639455875297982,Pause seit letztem Upload
+T-Flow Smart Home,gap_prev_days,32,0.3942810024808039,Pause seit letztem Upload
+Techpool,gap_prev_days,26,0.237346115111444,Pause seit letztem Upload
+simon42,gap_prev_days,23,0.07842232155683102,Pause seit letztem Upload
+verdrahtet,gap_prev_days,20,0.4655886000562506,Pause seit letztem Upload
+Alles Automatisch,has_caps_word,43,0.03999383212456856,Wort in Großbuchstaben
+Marc testet...,has_caps_word,30,-0.09827481356059084,Wort in Großbuchstaben
+SmarthomeAssistent,has_caps_word,55,-0.19104568883134643,Wort in Großbuchstaben
+Spiel und Zeug,has_caps_word,23,0.20756562158718622,Wort in Großbuchstaben
+T-Flow Smart Home,has_caps_word,32,-0.19651007748683635,Wort in Großbuchstaben
+Techpool,has_caps_word,26,-0.2255257080669227,Wort in Großbuchstaben
+simon42,has_caps_word,23,0.3017428913001208,Wort in Großbuchstaben
+verdrahtet,has_caps_word,20,-0.2818892455028566,Wort in Großbuchstaben
+Alles Automatisch,has_exclam,43,-0.23872365820899058,Ausrufezeichen
+Marc testet...,has_exclam,30,0.04324091796665997,Ausrufezeichen
+SmarthomeAssistent,has_exclam,55,0.1099734635118651,Ausrufezeichen
+Spiel und Zeug,has_exclam,23,-0.04866820827421304,Ausrufezeichen
+T-Flow Smart Home,has_exclam,32,0.104066645674174,Ausrufezeichen
+Techpool,has_exclam,26,0.09165591017037746,Ausrufezeichen
+simon42,has_exclam,23,0.5414465112578994,Ausrufezeichen
+verdrahtet,has_exclam,20,0.416101949894849,Ausrufezeichen
+Alles Automatisch,has_number,43,-0.14089915481044263,Zahl im Titel
+Marc testet...,has_number,30,0.1273852155224541,Zahl im Titel
+SmarthomeAssistent,has_number,55,-0.15430613328685674,Zahl im Titel
+Spiel und Zeug,has_number,23,0.19478867531662308,Zahl im Titel
+T-Flow Smart Home,has_number,32,-0.40318094549849925,Zahl im Titel
+Techpool,has_number,26,0.020519837041335216,Zahl im Titel
+simon42,has_number,23,0.36270994714129806,Zahl im Titel
+Marc testet...,has_question,30,0.3947859623765782,Fragezeichen
+SmarthomeAssistent,has_question,55,-0.0706111524727836,Fragezeichen
+Spiel und Zeug,has_question,23,0.05225753654275462,Fragezeichen
+T-Flow Smart Home,has_question,32,-0.07483002988252098,Fragezeichen
+Techpool,has_question,26,-0.062301218737079306,Fragezeichen
+verdrahtet,has_question,20,-0.217683595701686,Fragezeichen
+Alles Automatisch,hour_berlin,43,-0.18828692736967,Uhrzeit (später)
+Marc testet...,hour_berlin,30,0.08877122256200558,Uhrzeit (später)
+SmarthomeAssistent,hour_berlin,55,0.04679341554564087,Uhrzeit (später)
+Spiel und Zeug,hour_berlin,23,0.15800307704076158,Uhrzeit (später)
+T-Flow Smart Home,hour_berlin,32,-0.028336471693113197,Uhrzeit (später)
+Techpool,hour_berlin,26,-0.06618149874113329,Uhrzeit (später)
+simon42,hour_berlin,23,-0.36370459646128617,Uhrzeit (später)
+verdrahtet,hour_berlin,20,-0.05251980394332501,Uhrzeit (später)
+Alles Automatisch,n_desc72,43,-0.11923362725845076,Beschreibungsversionen
+SmarthomeAssistent,n_desc72,55,0.1448190486757604,Beschreibungsversionen
+Spiel und Zeug,n_desc72,23,0.08788445656870542,Beschreibungsversionen
+T-Flow Smart Home,n_desc72,32,-0.0737406070522784,Beschreibungsversionen
+Alles Automatisch,saturation,43,0.16619473715925884,Sättigung Thumbnail
+Marc testet...,saturation,30,-0.18333518858579956,Sättigung Thumbnail
+SmarthomeAssistent,saturation,55,0.004653763596781543,Sättigung Thumbnail
+Spiel und Zeug,saturation,23,-0.13046701658487256,Sättigung Thumbnail
+T-Flow Smart Home,saturation,32,0.1484740176705956,Sättigung Thumbnail
+Techpool,saturation,26,-0.238714104247533,Sättigung Thumbnail
+simon42,saturation,23,0.23424759795920305,Sättigung Thumbnail
+verdrahtet,saturation,20,-0.5362918769630157,Sättigung Thumbnail
+Alles Automatisch,text_words,43,0.09075765015388489,Wörter im Thumbnail
+Marc testet...,text_words,30,-0.2904681874456595,Wörter im Thumbnail
+SmarthomeAssistent,text_words,55,-0.0033102875401315943,Wörter im Thumbnail
+Spiel und Zeug,text_words,23,0.1581546440099902,Wörter im Thumbnail
+T-Flow Smart Home,text_words,32,0.1675157741073631,Wörter im Thumbnail
+Techpool,text_words,26,-0.217959306988495,Wörter im Thumbnail
+simon42,text_words,23,-0.14131998996440578,Wörter im Thumbnail
+verdrahtet,text_words,20,-0.2653663485885904,Wörter im Thumbnail
+Alles Automatisch,title_len,43,0.1552767856502033,Titellänge
+Marc testet...,title_len,30,0.2763044964256418,Titellänge
+SmarthomeAssistent,title_len,55,0.16333938860504255,Titellänge
+Spiel und Zeug,title_len,23,0.13349981146631076,Titellänge
+T-Flow Smart Home,title_len,32,0.1601065133265763,Titellänge
+Techpool,title_len,26,-0.1228820973195171,Titellänge
+simon42,title_len,23,0.08219609740522585,Titellänge
+verdrahtet,title_len,20,0.29179225140177406,Titellänge
+Alles Automatisch,uploads_next72,43,0.13848413715415084,weitere Uploads in 72 h
+Marc testet...,uploads_next72,30,0.04796221833268437,weitere Uploads in 72 h
+SmarthomeAssistent,uploads_next72,55,0.02856845980431114,weitere Uploads in 72 h
+Spiel und Zeug,uploads_next72,23,0.3275033672895928,weitere Uploads in 72 h
+T-Flow Smart Home,uploads_next72,32,-0.2292436158881054,weitere Uploads in 72 h
+Techpool,uploads_next72,26,-0.10867407281655912,weitere Uploads in 72 h
+simon42,uploads_next72,23,0.03763012677021178,weitere Uploads in 72 h
+verdrahtet,uploads_next72,20,-0.16647636808550556,weitere Uploads in 72 h

@@ -1,0 +1,22 @@
+# N-records: dead ends
+
+- Channel age from channels.created_at: NULL for all 47. I used the first video's published_at instead (sql/11), so a channel that deleted its early uploads looks younger than it is.
+- Longest Short beyond 60 s: only 371 of 8 198 Shorts have duration_s, all at most 60 s (8 tie at 60). The Shorts up to 3 minutes that YouTube has allowed since 2024 have no duration in our data. No record possible.
+- Shortest non-Short as a real record: below 61 s there are only two aborted livestreams (11 s and 29 s, both Smartzeug "Podcast Folge 21"). At 61 s, 16 videos tie, so there is no single winner.
+- Gap between upload and publication: uploaded_at equals published_at in every row (trap 9). Not computable.
+- Total views per channel: channel_stats.total_views is NULL. No "most viewed channel" record.
+- Most comments per video from YouTube's counter: video_stats.comments is always NULL. Only comment_counts.total_fetched (our coverage) exists, and the top 5 are all cold-tier archive videos from the comment sprints.
+- Comments per 1 000 views over the whole corpus: cold-tier views stopped on 2026-06-30 while comments kept being fetched, so the ratio mixes dates. I limited it to the hot and warm tiers (sql/24).
+- Likes per view, raw leader y1dYJzBBvyA (84,7 %): broken like field (likes stuck at about 10 875 while views rose twelvefold on 2026-07-29, NULL afterwards). Excluded in sql/22.
+- Subscriber gain from the first poll: simon42's first poll (2026-05-25 20:06) is a one-row 136 000 before 195 000. The ramp-up and onboarding waves start channels on different days, so I used a common start of 2026-06-20 (sql/25).
+- Relative subscriber gain as a headline: FERNBEDIENT (3 → 103) and SmartHütte (13 → 18) win on a tiny base, and subscriber counts are rounded to 3 significant figures. I gave a ">= 500 at start" variant instead.
+- Biggest hour from consecutive polls, raw: duplicate polls milliseconds apart give division by zero, and single dip rows (e.g. HNdo6-bDtSc 2026-06-30 16:52, 4 508 between 9 135 and 11 767) make fake jumps. Fixed with a 4-minute minimum interval and a monotonic neighbour check (sql/17). The rate from short intervals still extrapolates, so sql/18 gives the 60-minute gain as well.
+- Most community posts ever: channel_posts captures at most 12 posts per pass (sort_index 0 to 11), so totals are bounded by our captures (max 25), not by what the channel posted. Only "most captured" is possible.
+- Most-voted poll beyond our captures: only polls still on the community tab at capture time are in channel_posts.
+- Most polled channel-day as an interesting fact: the leader (CTech&Media, 393 rows on 2026-06-01) and the rest of the top 4 fall in the 2026-05-31 to 06-01 ramp-up. That reflects collector behaviour, not the channel.
+- Highest median heatmap score over all videos: the top 4 are clips under 3 minutes, where 100 markers cover a few seconds each. I added a ">= 10 min" variant.
+- Most replayed peak furthest into the video by share: 17 videos peak at the last marker (99 %), usually the end screen. There is no single winner. Tiebroken by video length.
+- Longest word from longestWords[0]: c't 3003 uses manual captions with hyphen chains (68 characters). The unhyphenated record (43 characters) comes from auto captions and could be ASR glue, although "zivilisationsuntergangswahrscheinlichkeiten" reads like a real compound.
+- Time to notice a new video, longest: published_at of a video that went public late may still be its original upload date, so pixeledi's 38 to 59 day "lags" are probably late publication, not slow detection. The 155 negative gaps are premieres or scheduled uploads.
+- Longest silence: only videos that are public now are in the corpus. A deleted video inside Tristans Smartes Heim's 2008 to 2021 gap would shorten it, and we can't see that.
+- Longest-running A/B bundle (title+thumbnail pair) as a time span: video_variants first_seen_at/last_seen_at are not tied to the canonical switch, and overlapping bundles have no clean "rotation length". I dropped it and kept only the longest-lived non-canonical title (sql/35).

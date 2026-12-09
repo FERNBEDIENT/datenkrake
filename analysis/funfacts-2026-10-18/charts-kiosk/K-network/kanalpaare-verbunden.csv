@@ -1,0 +1,693 @@
+source_title,target_title,shared_commenters,jaccard
+Spiel und Zeug,SmarthomeAssistent,4115,0.051699
+Spiel und Zeug,simon42,4009,0.056812
+Spiel und Zeug,haus:automation,2990,0.044076
+Steuer dein Leben,simon42,2351,0.117327
+haus:automation,simon42,2257,0.08138
+Spiel und Zeug,verdrahtet,2159,0.033699
+haus:automation,verdrahtet,2083,0.106498
+verdrahtet,simon42,1718,0.072578
+Smart-Live,simon42,1525,0.077909
+simon42,smart home & more,1470,0.079438
+Smartzeug,simon42,1423,0.070659
+technik inside,Spiel und Zeug,1312,0.021155
+Spiel und Zeug,smartrev,1311,0.021644
+smartrev,simon42,1259,0.063628
+Techpool,Spiel und Zeug,1248,0.020306
+SmartHome yourself,simon42,1247,0.063114
+Steuer dein Leben,Spiel und Zeug,1230,0.01984
+Marc testet...,Spiel und Zeug,1147,0.018019
+Tristans Smartes Heim,simon42,1130,0.06276
+Smartzeug,Spiel und Zeug,1120,0.018277
+smartrev,haus:automation,1105,0.068235
+SmarthomeAssistent,simon42,1024,0.024468
+Smart-Live,Spiel und Zeug,1024,0.016811
+simon42,Alex Kly,1006,0.054022
+simon42,CTech&Media,997,0.049768
+Steuer dein Leben,haus:automation,930,0.052507
+Steuer dein Leben,Smart-Live,927,0.105066
+SmartHomeFox,SmarthomeAssistent,912,0.031821
+Steuer dein Leben,smart home & more,903,0.116923
+Spiel und Zeug,achNina,900,0.014178
+Spiel und Zeug,Alex Kly,887,0.014888
+smartrev,verdrahtet,855,0.072201
+T-Flow Smart Home,simon42,838,0.048119
+Spiel und Zeug,SmartHome yourself,817,0.013388
+Spiel und Zeug,CTech&Media,811,0.013283
+Steuer dein Leben,verdrahtet,808,0.061064
+Steuer dein Leben,Smartzeug,804,0.08545
+haus:automation,SmarthomeAssistent,781,0.020367
+Spiel und Zeug,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,763,0.012671
+Smart-Live,haus:automation,752,0.045301
+haus:automation,SmartHome yourself,747,0.045243
+Spiel und Zeug,smart home & more,736,0.012251
+Smartzeug,haus:automation,736,0.043094
+smarterkram | Olli,simon42,735,0.041909
+Steuer dein Leben,smartrev,732,0.081651
+verdrahtet,SmarthomeAssistent,724,0.021419
+Steuer dein Leben,SmartHome yourself,690,0.076957
+haus:automation,smart home & more,684,0.044004
+Alles Automatisch,simon42,677,0.038422
+Steuer dein Leben,Tristans Smartes Heim,675,0.094923
+Smart-Live,smart home & more,650,0.097218
+haus:automation,Kleines Zuhause,648,0.047275
+technik inside,SmarthomeAssistent,630,0.020323
+Smart-Live,verdrahtet,622,0.051286
+Spiel und Zeug,Tristans Smartes Heim,613,0.010327
+Smartzeug,verdrahtet,598,0.047404
+SmartHomeFox,Spiel und Zeug,590,0.009723
+verdrahtet,smart home & more,584,0.052889
+smartrev,SmartHome yourself,582,0.075281
+haus:automation,Alex Kly,578,0.03777
+Smartzeug,Smart-Live,577,0.069135
+Techpool,SmarthomeAssistent,569,0.018694
+haus:automation,CTech&Media,559,0.033425
+Smartzeug,smart home & more,553,0.076318
+Smart-Live,smartrev,551,0.070137
+Steuer dein Leben,smarterkram | Olli,540,0.084586
+verdrahtet,SmartHome yourself,540,0.044569
+Spiel und Zeug,T-Flow Smart Home,536,0.009154
+Steuer dein Leben,T-Flow Smart Home,533,0.08366
+Steuer dein Leben,CTech&Media,529,0.057802
+Marc testet...,simon42,523,0.022309
+Smartzeug,smartrev,507,0.060624
+simon42,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,507,0.025824
+Smart-Live,SmartHome yourself,502,0.063835
+Smart-Live,Tristans Smartes Heim,498,0.083028
+technik inside,simon42,497,0.022594
+Steuer dein Leben,Alex Kly,496,0.063729
+haus:automation,Tristans Smartes Heim,495,0.033237
+smartrev,smart home & more,461,0.067575
+Smartzeug,SmarthomeAssistent,458,0.015146
+Steuer dein Leben,Alles Automatisch,456,0.07024
+smartrev,SmarthomeAssistent,456,0.01534
+Smartzeug,SmartHome yourself,450,0.053706
+Techpool,simon42,448,0.020913
+haus:automation,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,446,0.027968
+Meine smarte Welt,simon42,446,0.025656
+SmartHome yourself,smart home & more,439,0.06453
+SmartHome yourself,Tristans Smartes Heim,439,0.073621
+Tristans Smartes Heim,smart home & more,422,0.085253
+smarterkram | Olli,smart home & more,412,0.100537
+verdrahtet,Tristans Smartes Heim,407,0.039214
+Marc testet...,verdrahtet,402,0.026421
+smartrev,Tristans Smartes Heim,399,0.066016
+Spiel und Zeug,Alles Automatisch,399,0.006793
+simon42,Kleines Zuhause,397,0.022423
+Smart-Live,CTech&Media,397,0.049662
+T-Flow Smart Home,smart home & more,397,0.096995
+verdrahtet,CTech&Media,396,0.032234
+Smart-Live,SmarthomeAssistent,395,0.013237
+verdrahtet,Alex Kly,394,0.036197
+Smartzeug,Tristans Smartes Heim,392,0.059692
+Smartzeug,Alex Kly,390,0.055225
+smartrev,CTech&Media,389,0.048937
+Marc testet...,haus:automation,389,0.019617
+haus:automation,T-Flow Smart Home,387,0.02741
+Spiel und Zeug,Kleines Zuhause,378,0.006455
+Smart-Live,T-Flow Smart Home,377,0.071988
+Spiel und Zeug,smarterkram | Olli,374,0.006367
+Marc testet...,SmarthomeAssistent,373,0.011397
+Steuer dein Leben,SmarthomeAssistent,372,0.011941
+smart home & more,CTech&Media,371,0.053799
+Smart-Live,smarterkram | Olli,367,0.069679
+smarterkram | Olli,haus:automation,363,0.02563
+verdrahtet,Kleines Zuhause,360,0.038326
+smattex,Spiel und Zeug,357,0.00612
+Smartzeug,CTech&Media,356,0.041892
+smattex,simon42,351,0.020055
+Marc testet...,Alex Kly,350,0.036819
+Smart-Live,Alex Kly,350,0.052719
+SmartHome yourself,CTech&Media,347,0.043648
+smart home & more,Alex Kly,343,0.062115
+Smartzeug,T-Flow Smart Home,343,0.059819
+Alles Automatisch,smart home & more,337,0.080295
+smartrev,T-Flow Smart Home,335,0.064103
+Smartzeug,Marc testet...,328,0.028616
+SmartHome yourself,Alex Kly,327,0.049787
+T-Flow Smart Home,verdrahtet,327,0.034144
+smartrev,Alex Kly,322,0.048685
+Smart-Live,Alles Automatisch,320,0.059948
+Alles Automatisch,haus:automation,318,0.022344
+verdrahtet,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,318,0.027717
+Smartzeug,smarterkram | Olli,317,0.054844
+technik inside,haus:automation,313,0.016979
+Tristans Smartes Heim,CTech&Media,308,0.050335
+smarterkram | Olli,verdrahtet,295,0.030637
+SmarthomeAssistent,SmartHome yourself,295,0.009884
+smarterkram | Olli,smartrev,294,0.055608
+smarterkram | Olli,T-Flow Smart Home,293,0.117435
+Smartzeug,Alles Automatisch,293,0.050275
+Tristans Smartes Heim,Alex Kly,289,0.061022
+CTech&Media,Alex Kly,282,0.042483
+technik inside,Techpool,275,0.026567
+Alles Automatisch,verdrahtet,274,0.028323
+Techpool,haus:automation,272,0.015237
+T-Flow Smart Home,Tristans Smartes Heim,271,0.080201
+T-Flow Smart Home,SmartHome yourself,266,0.050628
+simon42,achNina,259,0.011124
+Smartzeug,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,259,0.033615
+T-Flow Smart Home,CTech&Media,258,0.048799
+Steuer dein Leben,Meine smarte Welt,254,0.04079
+smarterkram | Olli,Alles Automatisch,253,0.0981
+Techpool,verdrahtet,252,0.018992
+Alles Automatisch,T-Flow Smart Home,249,0.097152
+smartrev,Alles Automatisch,247,0.046099
+smarterkram | Olli,SmartHome yourself,246,0.046468
+smarterkram | Olli,Tristans Smartes Heim,244,0.07122
+SmarthomeAssistent,CTech&Media,244,0.008155
+Spiel und Zeug,Meine smarte Welt,244,0.004176
+SmarthomeAssistent,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,243,0.00837
+SmarthomeAssistent,Alex Kly,237,0.008308
+smarterkram | Olli,CTech&Media,235,0.04409
+technik inside,verdrahtet,235,0.016894
+Alles Automatisch,Tristans Smartes Heim,233,0.067322
+Aber Einfach,Spiel und Zeug,225,0.003842
+Techpool,Marc testet...,221,0.018607
+haus:automation,achNina,217,0.011084
+Alles Automatisch,SmartHome yourself,215,0.040194
+Steuer dein Leben,Marc testet...,214,0.017254
+Steuer dein Leben,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,213,0.024831
+SmarthomeAssistent,Tristans Smartes Heim,211,0.00752
+T-Flow Smart Home,Alex Kly,206,0.052324
+Alles Automatisch,CTech&Media,204,0.037883
+smarterkram | Olli,Alex Kly,203,0.051263
+technik inside,Smartzeug,203,0.020069
+smartrev,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,198,0.02731
+Smart-Live,Meine smarte Welt,198,0.039656
+smartrev,Kleines Zuhause,197,0.03779
+Meine smarte Welt,haus:automation,197,0.014187
+Marc testet...,smartrev,195,0.017601
+SmarthomeAssistent,smart home & more,194,0.006709
+Smartzeug,Techpool,194,0.020421
+Spiel und Zeug,Flotomation | Flo,193,0.003329
+Aber Einfach,simon42,193,0.010865
+smattex,haus:automation,192,0.013799
+Techpool,smartrev,190,0.021139
+Smartzeug,Meine smarte Welt,188,0.034394
+technik inside,smartrev,186,0.019343
+Meine smarte Welt,smart home & more,182,0.046847
+Smart-Live,Marc testet...,181,0.016239
+technik inside,Steuer dein Leben,181,0.016509
+Alles Automatisch,Alex Kly,180,0.044921
+Flotomation | Flo,simon42,179,0.010432
+Steuer dein Leben,Kleines Zuhause,176,0.02676
+Smart-Live,Techpool,176,0.019437
+SmarthomeAssistent,achNina,171,0.00526
+technik inside,Marc testet...,171,0.013624
+Meine smarte Welt,Tristans Smartes Heim,171,0.055955
+smart home & more,Kleines Zuhause,169,0.040528
+technik inside,Smart-Live,168,0.017343
+Smart-Live,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,168,0.02291
+Marc testet...,SmartHome yourself,168,0.015183
+Steuer dein Leben,Techpool,165,0.015933
+smart home & more,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,163,0.026231
+Techpool,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,163,0.020101
+Stecker Checker,Spiel und Zeug,163,0.002789
+Smartzeug,Kleines Zuhause,160,0.027749
+Meine smarte Welt,SmartHome yourself,160,0.032408
+SmartHomeFox,simon42,160,0.007891
+technik inside,Alex Kly,157,0.019084
+Aber Einfach,haus:automation,157,0.011172
+SmartHome yourself,Kleines Zuhause,156,0.029925
+technik inside,SmartHomeFox,155,0.017152
+Tech_Sweety I Svetlana,simon42,155,0.009101
+T-Flow Smart Home,SmarthomeAssistent,154,0.005654
+Jan Pörtner - Smart Home | Heimnetzwerk | Technik,Alex Kly,154,0.026208
+Smartzeug,smattex,152,0.027511
+Flotomation | Flo,haus:automation,151,0.011236
+Meine smarte Welt,verdrahtet,151,0.016184
+Steuer dein Leben,smattex,150,0.023607
+Jan Pörtner - Smart Home | Heimnetzwerk | Technik,CTech&Media,148,0.020319
+Marc testet...,smart home & more,148,0.014719
+Aber Einfach,Smartzeug,147,0.026092
+technik inside,CTech&Media,145,0.01504
+Smart-Live,Kleines Zuhause,144,0.027073
+smattex,verdrahtet,143,0.015276
+technik inside,SmartHome yourself,142,0.014762
+Marc testet...,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,142,0.013886
+technik inside,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,139,0.015873
+Techpool,CTech&Media,137,0.01518
+Techpool,SmartHome yourself,137,0.015222
+SmartHome yourself,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,137,0.018845
+smartrev,Meine smarte Welt,135,0.026984
+Techpool,SmartHomeFox,135,0.016009
+Alex Kly,achNina,133,0.014303
+Alles Automatisch,SmarthomeAssistent,132,0.004835
+Smartzeug,SmartHomeFox,132,0.01624
+Smart-Live,smattex,131,0.025772
+Techpool,smart home & more,131,0.016424
+Kleines Zuhause,Alex Kly,129,0.033394
+smattex,smartrev,129,0.025636
+Spiel und Zeug,Smart Home Nerd,128,0.002198
+smattex,SmarthomeAssistent,128,0.004765
+verdrahtet,achNina,125,0.008296
+Aber Einfach,smartrev,125,0.024319
+Aber Einfach,verdrahtet,125,0.013181
+technik inside,smart home & more,124,0.014407
+technik inside,achNina,123,0.010103
+Steuer dein Leben,Tech_Sweety I Svetlana,123,0.021522
+Meine smarte Welt,CTech&Media,122,0.0244
+Meine smarte Welt,Alex Kly,120,0.033333
+technik inside,smattex,119,0.018336
+Techpool,Alex Kly,113,0.014777
+Kleines Zuhause,CTech&Media,112,0.021204
+technik inside,T-Flow Smart Home,111,0.016092
+Steuer dein Leben,Flotomation | Flo,110,0.018714
+Kleines Zuhause,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,108,0.024568
+T-Flow Smart Home,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,107,0.023527
+Marc testet...,CTech&Media,106,0.009505
+Tristans Smartes Heim,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,103,0.018955
+Tristans Smartes Heim,Kleines Zuhause,102,0.030026
+Techpool,Alles Automatisch,102,0.016121
+Alles Automatisch,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,102,0.022188
+smattex,Alex Kly,102,0.028014
+smattex,smart home & more,102,0.025577
+Meine smarte Welt,T-Flow Smart Home,101,0.045009
+Marc testet...,SmartHomeFox,101,0.009562
+Steuer dein Leben,achNina,101,0.008353
+technik inside,Tristans Smartes Heim,100,0.012835
+smarterkram | Olli,Meine smarte Welt,100,0.04415
+Smart-Live,Tech_Sweety I Svetlana,100,0.022482
+Marc testet...,Tristans Smartes Heim,99,0.010687
+SmartHomeFox,verdrahtet,97,0.00809
+Flotomation | Flo,verdrahtet,96,0.010796
+SmartHomeFox,haus:automation,95,0.005725
+Carsten's world,simon42,93,0.005489
+Meine smarte Welt,SmarthomeAssistent,93,0.003461
+Aber Einfach,Marc testet...,92,0.011368
+haus:automation,Tech_Sweety I Svetlana,92,0.006892
+Alles Automatisch,Meine smarte Welt,92,0.040052
+technik inside,Alles Automatisch,92,0.013216
+Aber Einfach,SmarthomeAssistent,91,0.00337
+verdrahtet,Tech_Sweety I Svetlana,91,0.010404
+smarterkram | Olli,SmarthomeAssistent,91,0.003331
+SmartHome yourself,achNina,90,0.008396
+Techpool,Tristans Smartes Heim,90,0.01254
+Aber Einfach,Steuer dein Leben,90,0.013808
+smattex,T-Flow Smart Home,89,0.039052
+Stecker Checker,SmarthomeAssistent,89,0.00332
+smarterkram | Olli,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,89,0.019407
+smattex,CTech&Media,88,0.017402
+Techpool,achNina,87,0.007508
+Marc testet...,Kleines Zuhause,87,0.010554
+Smart-Live,Flotomation | Flo,87,0.018868
+Tech_Sweety I Svetlana,smart home & more,87,0.026071
+technik inside,smarterkram | Olli,87,0.012532
+smarterkram | Olli,Kleines Zuhause,86,0.033712
+smattex,Alles Automatisch,86,0.036973
+Spiel und Zeug,Tech_Sweety I Svetlana,86,0.001484
+Techpool,T-Flow Smart Home,86,0.013653
+smartrev,Flotomation | Flo,85,0.01864
+T-Flow Smart Home,Kleines Zuhause,85,0.03357
+SmarthomeAssistent,Kleines Zuhause,84,0.003093
+smattex,SmartHome yourself,84,0.01668
+smartrev,Tech_Sweety I Svetlana,83,0.018812
+Marc testet...,Alles Automatisch,83,0.009832
+SmarthomeAssistent,Smart Home Nerd,83,0.003124
+Smartzeug,Flotomation | Flo,82,0.016145
+Flotomation | Flo,smart home & more,82,0.023482
+CTech&Media,achNina,81,0.007533
+Flotomation | Flo,SmartHome yourself,80,0.017683
+Marc testet...,T-Flow Smart Home,80,0.009523
+Smartzeug,Tech_Sweety I Svetlana,78,0.015812
+Alles Automatisch,Tech_Sweety I Svetlana,78,0.046763
+Aber Einfach,Alex Kly,77,0.020424
+smartrev,achNina,77,0.007147
+Aber Einfach,SmartHome yourself,76,0.014763
+Flotomation | Flo,SmarthomeAssistent,76,0.002879
+Marc testet...,achNina,75,0.005476
+smattex,Tristans Smartes Heim,75,0.023622
+Flotomation | Flo,Tristans Smartes Heim,73,0.027433
+Smart Dome,simon42,73,0.004301
+Flotomation | Flo,T-Flow Smart Home,72,0.040449
+Flotomation | Flo,Alex Kly,71,0.022497
+Carsten's world,Spiel und Zeug,70,0.001211
+Alles Automatisch,Kleines Zuhause,70,0.027017
+Tech_Sweety I Svetlana,Tristans Smartes Heim,69,0.027435
+Smartzeug,achNina,69,0.006108
+Smart Home Nerd,simon42,69,0.003955
+smattex,Techpool,69,0.011663
+smattex,smarterkram | Olli,68,0.02931
+PowerHausAI,simon42,67,0.003954
+smarterkram | Olli,Tech_Sweety I Svetlana,66,0.039855
+smattex,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,66,0.015756
+Stecker Checker,Marc testet...,66,0.008331
+Aber Einfach,Smart-Live,66,0.012567
+Flotomation | Flo,CTech&Media,65,0.014242
+Aber Einfach,smart home & more,64,0.015496
+Flotomation | Flo,Alles Automatisch,63,0.03437
+Marc testet...,smarterkram | Olli,62,0.007347
+Spiel und Zeug,Niels Maseberg,62,0.001068
+Steuer dein Leben,SmartHomeFox,60,0.006647
+Steuer dein Leben,Smart Dome,60,0.010642
+Stecker Checker,simon42,60,0.00339
+Smart-Live,achNina,59,0.005441
+Techpool,smarterkram | Olli,59,0.009297
+Smart-Live,SmartHomeFox,57,0.007364
+smart home & more,achNina,57,0.005863
+Carsten's world,Steuer dein Leben,56,0.009947
+smattex,Marc testet...,56,0.006978
+T-Flow Smart Home,Tech_Sweety I Svetlana,56,0.034022
+Tech_Sweety I Svetlana,CTech&Media,55,0.012432
+smarterkram | Olli,Flotomation | Flo,55,0.03027
+SmartHomeFox,smartrev,55,0.007153
+Niels Maseberg,simon42,55,0.003198
+Aber Einfach,Tristans Smartes Heim,54,0.016364
+Flotomation | Flo,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,53,0.014379
+Tech_Sweety I Svetlana,SmartHome yourself,53,0.012043
+Carsten's world,haus:automation,52,0.003929
+Aber Einfach,T-Flow Smart Home,52,0.021488
+Carsten's world,smart home & more,52,0.016149
+Carsten's world,Smart-Live,51,0.011738
+Tristans Smartes Heim,achNina,50,0.005625
+technik inside,Flotomation | Flo,49,0.008107
+Spiel und Zeug,Richard Polzer,49,0.000848
+Smart Dome,Spiel und Zeug,49,0.000847
+Marc testet...,Meine smarte Welt,48,0.005993
+Stecker Checker,verdrahtet,47,0.005019
+Steuer dein Leben,PowerHausAI,47,0.00837
+Meine smarte Welt,Kleines Zuhause,47,0.021891
+Jan Pörtner - Smart Home | Heimnetzwerk | Technik,achNina,47,0.004749
+Carsten's world,verdrahtet,47,0.00544
+SmartHomeFox,Alex Kly,47,0.007485
+Flotomation | Flo,Kleines Zuhause,46,0.027795
+Carsten's world,smartrev,46,0.010705
+Aber Einfach,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,46,0.010665
+technik inside,Aber Einfach,46,0.0069
+Tech_Sweety I Svetlana,Alex Kly,46,0.015177
+technik inside,Kleines Zuhause,45,0.006605
+Aber Einfach,CTech&Media,44,0.008453
+Smart Dome,haus:automation,44,0.003319
+Stecker Checker,haus:automation,43,0.003078
+SmartHomeFox,SmartHome yourself,43,0.005614
+smattex,Meine smarte Welt,42,0.02207
+Smart Dome,smartrev,42,0.009738
+Carsten's world,Smartzeug,42,0.008719
+smattex,Kleines Zuhause,42,0.01931
+technik inside,Meine smarte Welt,42,0.006418
+Smart Dome,Smart-Live,42,0.00962
+T-Flow Smart Home,achNina,42,0.00524
+Carsten's world,SmartHome yourself,41,0.009622
+Stecker Checker,Techpool,41,0.007007
+SmartHomeFox,achNina,41,0.00402
+Stecker Checker,SmartHomeFox,40,0.009054
+Smart Dome,Tristans Smartes Heim,40,0.016639
+SmartHomeFox,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,40,0.005884
+technik inside,Stecker Checker,39,0.006021
+Aber Einfach,smarterkram | Olli,39,0.015899
+haus:automation,Smart Home Nerd,38,0.002767
+Smart Dome,verdrahtet,38,0.004388
+Techpool,Kleines Zuhause,37,0.005971
+Aber Einfach,Alles Automatisch,37,0.014925
+Carsten's world,CTech&Media,37,0.008625
+PowerHausAI,Smart-Live,37,0.008535
+Smart Dome,smart home & more,37,0.011395
+Aber Einfach,Techpool,36,0.005947
+Smart Dome,Smartzeug,36,0.007446
+Richard Polzer,haus:automation,36,0.00273
+Meine smarte Welt,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,36,0.00858
+Smart Dome,T-Flow Smart Home,36,0.023591
+Smart Dome,CTech&Media,35,0.008132
+Aber Einfach,Kleines Zuhause,35,0.015311
+Kleines Zuhause,achNina,34,0.004319
+Carsten's world,smarterkram | Olli,34,0.022135
+Smart Dome,Alex Kly,34,0.011712
+smattex,achNina,34,0.00446
+Techpool,Meine smarte Welt,34,0.005735
+Tech:Things - Vieles Rund um Technik-Gadgets,Spiel und Zeug,33,0.00057
+Stecker Checker,Smartzeug,33,0.005945
+Smart Dome,SmartHome yourself,33,0.007708
+Aber Einfach,smattex,33,0.016184
+Carsten's world,T-Flow Smart Home,33,0.021753
+Steuer dein Leben,Smart Home Nerd,33,0.005379
+Carsten's world,Alles Automatisch,33,0.02114
+Carsten's world,Alex Kly,33,0.011411
+Stecker Checker,Alex Kly,32,0.008845
+Tech:Things - Vieles Rund um Technik-Gadgets,simon42,32,0.001877
+Techpool,Flotomation | Flo,32,0.005886
+Smart Dome,smarterkram | Olli,31,0.019987
+Flotomation | Flo,Meine smarte Welt,31,0.022175
+Carsten's world,Tristans Smartes Heim,31,0.012911
+haus:automation,Niels Maseberg,31,0.0023
+Meine smarte Welt,Tech_Sweety I Svetlana,31,0.02484
+technik inside,Smart Home Nerd,30,0.004805
+Techpool,Smart Home Nerd,30,0.005339
+PowerHausAI,smart home & more,30,0.009323
+Smart Dome,Alles Automatisch,30,0.019036
+SmarthomeAssistent,Tech_Sweety I Svetlana,29,0.001103
+SmartHome yourself,Smart Home Nerd,29,0.006099
+PowerHausAI,verdrahtet,29,0.003359
+SmartHomeFox,smart home & more,29,0.004365
+PowerHausAI,haus:automation,29,0.002191
+Aber Einfach,Meine smarte Welt,29,0.014356
+Alles Automatisch,achNina,29,0.003593
+Smart-Live,Smart Home Nerd,28,0.005773
+Smartzeug,Smart Home Nerd,28,0.00527
+SmartHomeFox,CTech&Media,28,0.003636
+PowerHausAI,Smartzeug,27,0.005616
+Richard Polzer,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,27,0.008072
+smarterkram | Olli,achNina,27,0.003354
+Richard Polzer,simon42,27,0.001594
+Tech_Sweety I Svetlana,Kleines Zuhause,27,0.017717
+smartrev,Smart Home Nerd,27,0.005627
+Richard Polzer,verdrahtet,27,0.003142
+verdrahtet,Smart Home Nerd,27,0.002954
+technik inside,Tech_Sweety I Svetlana,26,0.004394
+SmartHomeFox,Alles Automatisch,26,0.005232
+SmartHomeFox,T-Flow Smart Home,26,0.005279
+PowerHausAI,Spiel und Zeug,26,0.00045
+Stecker Checker,Smart-Live,25,0.004906
+Meine smarte Welt,achNina,25,0.003286
+Niels Maseberg,CTech&Media,25,0.005529
+SmartHomeFox,Tristans Smartes Heim,25,0.004304
+Niels Maseberg,verdrahtet,24,0.002702
+Stecker Checker,smartrev,23,0.004559
+Marc testet...,Tech_Sweety I Svetlana,23,0.003111
+Niels Maseberg,Alex Kly,23,0.007367
+PowerHausAI,smartrev,23,0.005354
+PowerHausAI,smarterkram | Olli,23,0.015102
+PowerHausAI,CTech&Media,22,0.005139
+smattex,Tech_Sweety I Svetlana,22,0.017188
+Techpool,Niels Maseberg,22,0.004101
+Smart Home Nerd,CTech&Media,22,0.004596
+Tech_Sweety I Svetlana,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,22,0.006168
+PowerHausAI,Alex Kly,22,0.007642
+Aber Einfach,achNina,22,0.002843
+Tristans Smartes Heim,Smart Home Nerd,22,0.007607
+PowerHausAI,Alles Automatisch,22,0.014212
+Flotomation | Flo,achNina,22,0.00309
+Tech:Things - Vieles Rund um Technik-Gadgets,SmarthomeAssistent,22,0.00084
+smattex,Flotomation | Flo,22,0.015385
+Tech:Things - Vieles Rund um Technik-Gadgets,haus:automation,22,0.001653
+Smartzeug,Richard Polzer,21,0.0044
+PowerHausAI,Tristans Smartes Heim,21,0.008798
+Stecker Checker,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,21,0.005071
+Stecker Checker,CTech&Media,20,0.003975
+Niels Maseberg,smart home & more,20,0.00576
+Tech:Things - Vieles Rund um Technik-Gadgets,verdrahtet,20,0.002297
+PowerHausAI,SmartHome yourself,19,0.004461
+smattex,SmartHomeFox,19,0.004192
+Stecker Checker,Steuer dein Leben,19,0.002972
+technik inside,Carsten's world,19,0.003292
+Smart-Live,Niels Maseberg,19,0.004133
+Niels Maseberg,SmarthomeAssistent,18,0.000683
+Smart Dome,SmarthomeAssistent,18,0.000688
+Stecker Checker,SmartHome yourself,18,0.003594
+Niels Maseberg,SmartHome yourself,18,0.003996
+Smart Home Nerd,smart home & more,18,0.004818
+smartrev,Richard Polzer,17,0.00399
+Carsten's world,Techpool,17,0.003301
+Tech:Things - Vieles Rund um Technik-Gadgets,Smart-Live,17,0.003845
+Smart Home Nerd,achNina,17,0.002327
+Richard Polzer,Alex Kly,17,0.00598
+SmartHomeFox,Smart Home Nerd,17,0.00405
+Marc testet...,Flotomation | Flo,17,0.002252
+Flotomation | Flo,Tech_Sweety I Svetlana,16,0.020779
+Tech:Things - Vieles Rund um Technik-Gadgets,Techpool,16,0.003081
+technik inside,Smart Dome,16,0.002765
+PowerHausAI,T-Flow Smart Home,16,0.010596
+SmartHomeFox,Flotomation | Flo,16,0.003981
+Carsten's world,SmarthomeAssistent,16,0.000612
+Tech:Things - Vieles Rund um Technik-Gadgets,smart home & more,16,0.004851
+Stecker Checker,T-Flow Smart Home,16,0.007083
+T-Flow Smart Home,Smart Home Nerd,15,0.007437
+Smart Dome,Tech_Sweety I Svetlana,15,0.031185
+Smartzeug,Niels Maseberg,15,0.002962
+Richard Polzer,Kleines Zuhause,15,0.011372
+Steuer dein Leben,Niels Maseberg,15,0.002546
+Stecker Checker,Alles Automatisch,15,0.00651
+Smart Home Nerd,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,15,0.003842
+Richard Polzer,SmarthomeAssistent,15,0.000575
+Tech:Things - Vieles Rund um Technik-Gadgets,Steuer dein Leben,14,0.00245
+Carsten's world,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,14,0.00409
+Steuer dein Leben,Richard Polzer,14,0.002497
+smartrev,Niels Maseberg,14,0.003078
+Niels Maseberg,T-Flow Smart Home,14,0.007973
+technik inside,Richard Polzer,14,0.002451
+technik inside,Niels Maseberg,14,0.002335
+Techpool,Tech_Sweety I Svetlana,13,0.00245
+Richard Polzer,smart home & more,13,0.00407
+Niels Maseberg,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,13,0.003568
+Alles Automatisch,Niels Maseberg,13,0.007218
+Marc testet...,Smart Home Nerd,13,0.001681
+Spiel und Zeug,FERNBEDIENT,13,0.000225
+Carsten's world,Kleines Zuhause,13,0.00938
+Carsten's world,Meine smarte Welt,13,0.01167
+Stecker Checker,smart home & more,13,0.003263
+smattex,Richard Polzer,12,0.011184
+Aber Einfach,SmartHomeFox,12,0.002585
+Smart Dome,Meine smarte Welt,12,0.010648
+Tech:Things - Vieles Rund um Technik-Gadgets,smartrev,12,0.002744
+Stecker Checker,Tristans Smartes Heim,12,0.003816
+Carsten's world,Marc testet...,12,0.001655
+Tech:Things - Vieles Rund um Technik-Gadgets,CTech&Media,12,0.002754
+Tech:Things - Vieles Rund um Technik-Gadgets,Smartzeug,12,0.002454
+Marc testet...,Niels Maseberg,12,0.001606
+SmartHomeFox,smarterkram | Olli,12,0.00242
+Richard Polzer,T-Flow Smart Home,12,0.008147
+Niels Maseberg,achNina,12,0.001703
+Aber Einfach,Flotomation | Flo,11,0.00712
+Alles Automatisch,Smart Home Nerd,11,0.005327
+Richard Polzer,CTech&Media,11,0.002588
+PowerHausAI,Meine smarte Welt,11,0.010073
+Richard Polzer,SmartHome yourself,11,0.002603
+Smart Home Nerd,Alex Kly,11,0.003239
+Carsten's world,smattex,11,0.009658
+Flotomation | Flo,Richard Polzer,11,0.019713
+Stecker Checker,Kleines Zuhause,10,0.00473
+PowerHausAI,Tech_Sweety I Svetlana,10,0.022222
+Stecker Checker,achNina,10,0.001324
+SmartHomeFox,Meine smarte Welt,10,0.002213
+smarterkram | Olli,Niels Maseberg,10,0.005618
+PowerHausAI,Kleines Zuhause,10,0.007326
+Smart Dome,Marc testet...,10,0.001376
+PowerHausAI,SmarthomeAssistent,10,0.000383
+Smart Dome,smattex,9,0.007806
+Tech:Things - Vieles Rund um Technik-Gadgets,Marc testet...,9,0.001234
+smattex,Smart Home Nerd,9,0.005545
+Tech:Things - Vieles Rund um Technik-Gadgets,Alex Kly,9,0.003043
+Niels Maseberg,Tristans Smartes Heim,9,0.003405
+Smart Dome,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,9,0.002616
+Smart Dome,Techpool,9,0.001741
+Smart Dome,Flotomation | Flo,9,0.014129
+Techpool,Richard Polzer,8,0.00157
+Richard Polzer,Tristans Smartes Heim,8,0.003391
+Aber Einfach,Smart Dome,8,0.006359
+Tech:Things - Vieles Rund um Technik-Gadgets,smarterkram | Olli,8,0.004988
+Smart Dome,Kleines Zuhause,8,0.005702
+SmartHomeFox,Kleines Zuhause,8,0.001669
+smarterkram | Olli,Richard Polzer,8,0.005344
+Smart Dome,achNina,8,0.001169
+Tech:Things - Vieles Rund um Technik-Gadgets,SmartHome yourself,8,0.001845
+PowerHausAI,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,8,0.002349
+smarterkram | Olli,Smart Home Nerd,8,0.003914
+Meine smarte Welt,Smart Home Nerd,7,0.00437
+Stecker Checker,Smart Home Nerd,7,0.004569
+Tech:Things - Vieles Rund um Technik-Gadgets,Tristans Smartes Heim,7,0.002837
+FERNBEDIENT,simon42,7,0.000415
+Stecker Checker,Aber Einfach,7,0.00355
+Carsten's world,Flotomation | Flo,7,0.011164
+Carsten's world,Tech_Sweety I Svetlana,7,0.014675
+Aber Einfach,Smart Home Nerd,7,0.004049
+Tech:Things - Vieles Rund um Technik-Gadgets,T-Flow Smart Home,7,0.004416
+Stecker Checker,smarterkram | Olli,7,0.003059
+Stecker Checker,Flotomation | Flo,7,0.005178
+Niels Maseberg,Kleines Zuhause,7,0.004342
+Carsten's world,achNina,7,0.001025
+PowerHausAI,smattex,7,0.006256
+Stecker Checker,smattex,7,0.003747
+Aber Einfach,Carsten's world,7,0.005613
+Stecker Checker,Meine smarte Welt,6,0.00325
+FERNBEDIENT,Alex Kly,6,0.002161
+Aber Einfach,Richard Polzer,6,0.005072
+Smart Home Nerd,Kleines Zuhause,6,0.0032
+Smart Dome,SmartHomeFox,6,0.001605
+haus:automation,FERNBEDIENT,6,0.000457
+Smart-Live,Richard Polzer,6,0.001387
+Tech:Things - Vieles Rund um Technik-Gadgets,Alles Automatisch,6,0.003681
+Richard Polzer,achNina,6,0.000887
+FERNBEDIENT,smart home & more,5,0.001601
+Stecker Checker,Smart Dome,5,0.004699
+Alles Automatisch,Richard Polzer,5,0.003281
+FERNBEDIENT,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,5,0.00152
+Tech:Things - Vieles Rund um Technik-Gadgets,technik inside,5,0.000858
+smattex,Niels Maseberg,5,0.003663
+smartrev,FERNBEDIENT,5,0.001192
+Meine smarte Welt,Richard Polzer,5,0.00473
+Meine smarte Welt,Niels Maseberg,5,0.003726
+PowerHausAI,Smart Dome,5,0.015873
+Smart-Live,FERNBEDIENT,5,0.001177
+FERNBEDIENT,verdrahtet,5,0.000586
+PowerHausAI,Flotomation | Flo,5,0.008264
+Niels Maseberg,Smart Home Nerd,5,0.004859
+Aber Einfach,Tech_Sweety I Svetlana,5,0.003569
+Flotomation | Flo,Niels Maseberg,5,0.005889
+Carsten's world,PowerHausAI,4,0.013158
+Richard Polzer,Tech_Sweety I Svetlana,4,0.009639
+Tech:Things - Vieles Rund um Technik-Gadgets,SmartHomeFox,4,0.001061
+Tech:Things - Vieles Rund um Technik-Gadgets,Kleines Zuhause,4,0.002784
+FERNBEDIENT,CTech&Media,4,0.000957
+FERNBEDIENT,Kleines Zuhause,4,0.003195
+smarterkram | Olli,FERNBEDIENT,4,0.002811
+technik inside,FERNBEDIENT,4,0.000709
+Tech_Sweety I Svetlana,achNina,4,0.000572
+Flotomation | Flo,Smart Home Nerd,4,0.003597
+PowerHausAI,Techpool,4,0.000778
+Tech:Things - Vieles Rund um Technik-Gadgets,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,4,0.001151
+FERNBEDIENT,Tristans Smartes Heim,4,0.001751
+FERNBEDIENT,SmartHome yourself,4,0.000963
+PowerHausAI,Marc testet...,4,0.000553
+technik inside,PowerHausAI,4,0.000694
+Flotomation | Flo,FERNBEDIENT,4,0.008214
+Carsten's world,Smart Home Nerd,3,0.003699
+Smart Dome,Niels Maseberg,3,0.005348
+SmartHomeFox,Tech_Sweety I Svetlana,3,0.000773
+Tech:Things - Vieles Rund um Technik-Gadgets,Meine smarte Welt,3,0.002573
+Alles Automatisch,FERNBEDIENT,3,0.002072
+Tech:Things - Vieles Rund um Technik-Gadgets,Niels Maseberg,3,0.005076
+FERNBEDIENT,SmarthomeAssistent,3,0.000115
+Aber Einfach,PowerHausAI,3,0.002445
+Richard Polzer,FERNBEDIENT,3,0.024793
+T-Flow Smart Home,FERNBEDIENT,3,0.002137
+Smartzeug,FERNBEDIENT,3,0.000637
+Niels Maseberg,Tech_Sweety I Svetlana,3,0.00428
+Steuer dein Leben,FERNBEDIENT,3,0.000542
+PowerHausAI,achNina,3,0.00044
+Carsten's world,Richard Polzer,2,0.007547
+Tech:Things - Vieles Rund um Technik-Gadgets,Stecker Checker,2,0.001823
+FERNBEDIENT,achNina,2,0.000299
+Tech:Things - Vieles Rund um Technik-Gadgets,smattex,2,0.001681
+Tech:Things - Vieles Rund um Technik-Gadgets,Aber Einfach,2,0.001546
+Aber Einfach,Niels Maseberg,2,0.001359
+Smart Dome,Smart Home Nerd,2,0.002427
+Techpool,FERNBEDIENT,2,0.000398
+Carsten's world,Smart Dome,2,0.005848
+smattex,FERNBEDIENT,2,0.00199
+Marc testet...,Richard Polzer,2,0.000278
+Tech_Sweety I Svetlana,Smart Home Nerd,2,0.002075
+Tech:Things - Vieles Rund um Technik-Gadgets,Smart Dome,1,0.002597
+Niels Maseberg,FERNBEDIENT,1,0.002451
+Stecker Checker,Niels Maseberg,1,0.000784
+PowerHausAI,SmartHomeFox,1,0.00027
+PowerHausAI,Niels Maseberg,1,0.001898
+PowerHausAI,Richard Polzer,1,0.004132
+Richard Polzer,Niels Maseberg,1,0.002058
+simon42,SmartHütte,1,5.9e-05
+Tech:Things - Vieles Rund um Technik-Gadgets,achNina,1,0.000145
+SmartHütte,Jan Pörtner - Smart Home | Heimnetzwerk | Technik,1,0.000306
+Spiel und Zeug,SmartHütte,1,1.7e-05
+PowerHausAI,Smart Home Nerd,1,0.001267
+Aber Einfach,FERNBEDIENT,1,0.000901
+Stecker Checker,Tech_Sweety I Svetlana,1,0.000828
+haus:automation,SmartHütte,1,7.6e-05
+Stecker Checker,PowerHausAI,1,0.000969
+SmartHomeFox,Richard Polzer,1,0.000273
+SmarthomeAssistent,SmartHütte,1,3.8e-05
+Tristans Smartes Heim,SmartHütte,1,0.000441
+Stecker Checker,Carsten's world,1,0.000947
+Carsten's world,Niels Maseberg,1,0.001815
+Smart Dome,Richard Polzer,1,0.003597
+Carsten's world,SmartHomeFox,1,0.000268
+Tech:Things - Vieles Rund um Technik-Gadgets,Flotomation | Flo,1,0.001481
+Tech:Things - Vieles Rund um Technik-Gadgets,Tech_Sweety I Svetlana,1,0.001905

@@ -1,0 +1,18 @@
+# E-sponsors, kiosk edition
+
+All numbers without the eight kiosk-hidden channels unless the column says "all 47". Scripts in `scripts/`, run from the repo root.
+
+| fact id | chart (path or "none") | holds without hidden channels? | number (all 47) | number (kiosk 39) | de (kiosk edition) | note |
+|---|---|---|---|---|---|---|
+| E003 | mit-hinweisen/werbeende-replay.png | yes, weaker, now one channel | 117 of 244 videos (48 %), chance 5,4 | 48 of 127 videos (38 %), chance 3,0; aligned curve 150 segments: 0,14 during the read, 0,58 at its end | Bei 48 von 127 Videos mit markierter Werbung ist die meistgesehene Stelle genau das Ende der Werbung, also der Punkt, an dem die Leute nach dem Vorspulen landen, zufällig wären es drei. | Settled definition (end marker or the next). Spiel und Zeug is 46 of 109; the other visible channels add 2 of 18. Curve redrawn from visible segments only. |
+| E036 | mit-hinweisen/werbung-mitten-im-video.png | no, the early-ad half of the contrast is a hidden channel; drawn what is true now | early channel 78,1 % in the first 10 %, Spiel und Zeug 8,3 %, median 361 s; all 285 segments 41,8 % early | 156 segments: 11,5 % in the first 10 %, median start 6:01 min, 30 % into the video; Spiel und Zeug 133 of them | Die markierte Werbung beginnt im Mittel nach sechs Minuten, also nach knapp einem Drittel des Videos, und nur etwa jeder neunte Werbeblock kommt gleich am Anfang. | Mostly Spiel und Zeug; small bump of reads in the last 5 %. |
+| E037 | mit-hinweisen/aqara-welle.png | yes, unchanged | at least 7 channels in 2 days 17 h | same: 7 channels, 4. Okt. 21:10 to 7. Okt. 13:49 UTC | Zu den Prime Deal Days im Oktober hatten mindestens sieben Kanäle innerhalb von drei Tagen Aqara-Werbung in der Videobeschreibung. | Six from the LLM subset, haus:automation from the raw description. No hidden channel involved. |
+| E082 | mit-hinweisen/hoechster-rabattcode.png | yes as record, but one channel instead of three | 87 % Internxt, 3 channels, 12 descriptions | 87 % Internxt at simon42 (6 descriptions); verdrahtet 85 % for Internxt in the LLM code field | Der großzügigste Rabattcode im Datensatz bringt 87 % auf Cloud-Speicher von Internxt, bei simon42, und verdrahtet kommt mit 85 % für denselben Anbieter knapp dahinter. | Only entries that name a code, coupon or Gutschein; "über 90 %" on a Refoss trial device is not a code. |
+| E084 | mit-hinweisen/links-pro-beschreibung.png | yes | median 56 links (n 191), record 79; all descriptions median 6 | median 56 (n 191), record 79 (elPoCEJrubI); all 12.751 visible descriptions median 10 | Bei Jan Pörtner stehen in einer Videobeschreibung im Mittel 56 Links, beim Rekordvideo sind es 79, während eine typische Beschreibung zehn hat. | Overall median rises from 6 to 10 because hidden channels had short descriptions. |
+| E083 | none | only hidden | 516 descriptions | n/a | n/a | Not chartable for the kiosk. |
+| E140 | mit-hinweisen/zehn-prozent-rabatt.png | yes | 263 of 702 videos (22 channels); spoken 66 vs 40 for 20 % | 227 of 471 videos (48 %, 18 channels); spoken 54 vs 36 for 20 % | Der typische Rabattcode bringt 10 %, das steht in Beschreibungen und wird im Video gesagt öfter als jede andere Zahl. | Descriptions: LLM subset only. |
+| E142 | mit-hinweisen/sponsoren-ein-kanal.png | yes | 416 of 562 brands (74 %); Ugreen, SwitchBot 16 channels | 275 of 379 brands (73 %); SwitchBot 15, Ugreen 13 channels | Fast drei von vier Sponsoren tauchen nur bei einem einzigen Kanal auf, SwitchBot dagegen bei 15 Kanälen. | Amazon (affiliate store) left out. LLM subset, 1.284 visible videos with a sponsor. |
+
+Not chartable for the kiosk:
+
+- E083: the Helden e-bike insurance link is on one hidden channel only.

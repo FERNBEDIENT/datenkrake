@@ -1,0 +1,1 @@
+select c.id, c.title, count(v.id) n, sum(case when v.is_short then 1 else 0 end) shorts, min(v.published_at) first_pub from channels c left join videos v on v.channel_id=c.id group by 1,2 order by n desc;

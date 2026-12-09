@@ -1,0 +1,18 @@
+# Dead ends, theme L (music, storyboards, community posts)
+
+- Poll results (option shares, the most lopsided poll): not in the data. YouTube hides the shares until you vote, so the parser stores only the choice texts and `totalVotesText` (see packages/yt/src/posts.ts).
+- `channel_posts.votes_text` is the post's like count, not poll votes. Poll votes are only in `data.poll.totalVotesText`.
+- Posts with an attached video: 0 of 537 rows have `data.video`. Either nobody links videos or the parser misses the current attachment format. Not usable, so "posts per video" cannot be built from links.
+- Multi-image posts: `max(json_array_length(data.images))` is 1. No multi-image post captured, possibly a parser gap. Not usable.
+- Posts per channel as a measure of activity: the posts fetch only gets the first page (sort_index 0 to 11, continuation never adds rows). Channels have 12 to 25 rows only because the top 12 changes over time. Row counts are not post counts. Used the displayed age instead (sql/03).
+- `channel_posts.first_seen_at` as a publication date: 139 of the 198 rows first seen more than a day after their channel's first capture carry ages like "vor 2 Jahren". The posts tab reshuffles old posts into the top 12. Not a publish time.
+- SmarthomeAssistent's 6 post rows were last captured 2026-08-23. Its posts fetch has not returned rows since; its zero recent posts may be a fetch problem as well as silence.
+- Storyboard frames per minute by channel: the interval is a step function of video length only (1 s up to 2 min, 2 s up to 5 min, 5 s up to about 12 to 15 min, 10 s above, overlap 701 to 900 s). Every channel gets the same interval at the same length (692 videos of 15 to 30 min on 33 channels, all 10 s). Nothing channel-specific to find. Used as candidate 9 instead.
+- Storyboard `level` (2 or 3): it is YouTube's `recommendedLevel` that the fetcher picks, not a property of the content. No signal.
+- `total_frames` vs duration: matches `duration_s / interval + 1` for 1 392 of 1 394 videos (already audit finding 23). Two misfits: 7lOTf1VEJ-U (Tipps, Tests & News, 361 frames at 10 s for a 701 s video, captured 10 min after publishing) and EZ2Jv3BPMlI (Smartzeug, captured 10 min after publishing). Probably a storyboard built from an upload still processing. Too thin for a fact.
+- Two storyboard sentinel rows (sheet_count 0) still carry total_frames > 0 because the sentinel upsert only resets sheet_count. Excluded from the frame total.
+- Do Shorts with a music credit get more views? Within channel (15 channels, 168 music Shorts), geometric mean ratio 0.91, music higher in 4 of 15 channels. No effect (sql/90_dead_end_shorts_music_views.sql). Long-form has only one channel with enough music videos (T-Flow, 1.88x), which is a single channel, not a result.
+- `video_music.captured_at` as "date the credit appeared": it is overwritten on every refresh (24 h gate), 209 of 281 rows were refreshed in the last week. Not a first-seen date.
+- Music coverage before 2026-06-25: the credit is only read during a stats poll, and the cold tier stopped on 2026-06-30, so 14 209 videos were never checked. The covered subset (9 001 videos) is mostly hot/warm Shorts (7 827). Any "share of all videos" would be wrong; all shares here are of the covered subset.
+- Image vs text posts: image posts get a median 12 likes vs 5 for text, and within channel image posts are higher in 15 of 17 channels (median 1,7x). Real but predictable, scored below 6 (sql/10).
+- Poll-only channels: Smart Home Nerd 12 of 12 posts are polls, Alex Kly 22 of 24. True, scored 5, kept out of the candidates (sql/11).

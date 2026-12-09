@@ -1,0 +1,58 @@
+{
+ "top": 50,
+ "drop": {
+  "F011": "same fact as E003 (settled by verifier 3 at 117 of 244); E003 keeps the figure",
+  "K055": "same number as J047 (22,2 % creator replies)",
+  "O063": "same point as C029 (face is a channel decision); C029 has the per-channel shares",
+  "A129": "overlaps A064 (half-life per channel); explorer A said use one of the two",
+  "B070": "same fact as I100 (Home Assistant peaked in titles in 2024); I100 has the within-channel check",
+  "B071": "weakened anecdote; G039 and C026 already tell the joint-upload story",
+  "J048": "weakened: 'vielen dank' is the most frequent phrase, not 'beste grüße'; J004 and J047 carry the creator-reply point",
+  "J049": "weakened: the Danke ranking can be the creators' own thanks; cannot credit the audience",
+  "M168": "same count as D081 (22,8 million transcript words); D081 kept",
+  "H148": "same total hours as M058 (3.738 h); M058 kept with the better angle",
+  "M169": "verifier 1: do not show 793.456 next to the 824.675 used by J047",
+  "F143": "per-channel follow-up of F012, weakened; F012 kept",
+  "E141": "weakened to 5 and overlaps the kiosk sponsor share bars",
+  "I151": "weakened to 5: every early peak is one channel",
+  "F176": "weakened to 4: half the list is one channel",
+  "O174": "weakened to 5: a property of the collector, not a creator fact; recorded in README instead"
+ },
+ "kiosk_penalty": {
+  "A064": 2,
+  "G040": 1,
+  "G089": 1,
+  "G092": 1,
+  "A067": 1,
+  "E036": 1,
+  "F012": 1,
+  "B006": 1,
+  "I100": 1,
+  "A020": 1,
+  "O061": 1
+ },
+ "refreshed": [
+  "M060",
+  "K160",
+  "H099",
+  "B023"
+ ],
+ "de_override": {
+  "J004": "Unter den Videos von WeLoveTech stehen auf 100 Zuschauerkommentare 173 Antworten des Kanals selbst, bei c't 3003 sind es 4.",
+  "C028": "Fast drei Viertel der angeblich doppelten Thumbnails sind Shorts, bei denen die Bildsuche nur einen hellen Streifen zwischen zwei schwarzen Balken sieht, und deshalb sehen 70 Shorts von 18 Kanälen für sie gleich aus.",
+  "B006": "2017 stand in jedem zehnten Titel Alexa, meist bei SmarthomeAssistent, dieses Jahr nur noch in acht Titeln, und KI steht inzwischen in 160 Titeln von 31 Kanälen.",
+  "D009": "Zwei von drei „letztendlich“ in 23 Mio. Wörtern kommen von einem einzigen Kanal, nämlich Jan Pörtner, und das „letztlich“ gehört fast genauso exklusiv Olli von smarterkram.",
+  "J051": "Bei Smartzeug bekommt fast jeder zweite Kommentar ein Herz vom Creator, bei appgefahren nur einer von 250.",
+  "O017": "Innerhalb eines Kanals sagt die Titellänge nichts über die Aufrufe, in neun Kanälen laufen längere Titel etwas besser, in fünf etwas schlechter, und zusammen kommt praktisch null heraus."
+ },
+ "fact_override": {
+  "B005": "Among long-form videos the single most frequent title length is exactly 100 characters, YouTube's limit (340 titles), ahead of 99 (298) and every \"natural\" length (best: 67 characters, 289); 32 of 47 channels have a long-form title at exactly 100 characters (34 counting Shorts)."
+ },
+ "boost": {
+  "H097": 0.5,
+  "I101": 0.5,
+  "M121": 0.5,
+  "K114": 0.5,
+  "E082": 0.5
+ }
+}

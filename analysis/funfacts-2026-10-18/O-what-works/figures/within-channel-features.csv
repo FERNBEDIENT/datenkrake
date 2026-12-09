@@ -1,0 +1,211 @@
+channel,feature,n,rho,label
+"Tipps, Tests & News",title_len,50,-0.12673963611060993,Titellänge
+"Tipps, Tests & News",has_number,50,-0.007561164861648859,Zahl im Titel
+"Tipps, Tests & News",has_question,50,-0.008487386507161207,Fragezeichen
+"Tipps, Tests & News",has_exclam,50,0.05093273837327904,Ausrufezeichen
+"Tipps, Tests & News",has_caps_word,50,-0.059963917472796724,Wort in Großbuchstaben
+"Tipps, Tests & News",face_frac,48,-0.06401257845600859,Gesichtsgröße Thumbnail
+"Tipps, Tests & News",text_words,48,-0.14694456064319175,Wörter im Thumbnail
+"Tipps, Tests & News",brightness,48,0.32008901963237324,Helligkeit Thumbnail
+"Tipps, Tests & News",saturation,48,-0.24111165426606782,Sättigung Thumbnail
+"Tipps, Tests & News",colorfulness,48,-0.04423818060037039,Farbigkeit Thumbnail
+"Tipps, Tests & News",duration_s,50,0.3280829815538571,Länge
+"Tipps, Tests & News",hour_berlin,50,-0.11135764616222538,Uhrzeit (später)
+"Tipps, Tests & News",gap_prev_days,50,0.16413753380431553,Pause seit letztem Upload
+c't 3003,title_len,33,-0.5529726739757237,Titellänge
+c't 3003,has_number,33,-0.4666873666796997,Zahl im Titel
+c't 3003,has_question,33,-0.33218886178346574,Fragezeichen
+c't 3003,has_exclam,33,-0.08304721544586643,Ausrufezeichen
+c't 3003,has_caps_word,33,0.08304721544586643,Wort in Großbuchstaben
+c't 3003,face_frac,33,-0.5695059787513841,Gesichtsgröße Thumbnail
+c't 3003,text_words,33,-0.5725690060116877,Wörter im Thumbnail
+c't 3003,brightness,33,-0.23318011597980207,Helligkeit Thumbnail
+c't 3003,saturation,33,0.5629753624515937,Sättigung Thumbnail
+c't 3003,colorfulness,33,0.7132469927496884,Farbigkeit Thumbnail
+c't 3003,duration_s,33,-0.7030505862444785,Länge
+c't 3003,hour_berlin,33,-0.1987652910640131,Uhrzeit (später)
+c't 3003,ab_test72,33,-0.12191751021051637,Titel-A/B-Test
+c't 3003,n_desc72,33,0.028921933074279167,Beschreibungsversionen
+c't 3003,gap_prev_days,33,-0.656942240864102,Pause seit letztem Upload
+Techpool,title_len,26,-0.1228820973195171,Titellänge
+Techpool,has_number,26,0.020519837041335216,Zahl im Titel
+Techpool,has_question,26,-0.062301218737079306,Fragezeichen
+Techpool,has_exclam,26,0.09165591017037746,Ausrufezeichen
+Techpool,has_caps_word,26,-0.2255257080669227,Wort in Großbuchstaben
+Techpool,face_frac,26,-0.19401630540367165,Gesichtsgröße Thumbnail
+Techpool,text_words,26,-0.217959306988495,Wörter im Thumbnail
+Techpool,brightness,26,0.2315321612830657,Helligkeit Thumbnail
+Techpool,saturation,26,-0.238714104247533,Sättigung Thumbnail
+Techpool,colorfulness,26,-0.1193570521237665,Farbigkeit Thumbnail
+Techpool,duration_s,26,0.24555404992797805,Länge
+Techpool,hour_berlin,26,-0.06618149874113329,Uhrzeit (später)
+Techpool,ab_test72,26,-0.07517523602230756,Titel-A/B-Test
+Techpool,gap_prev_days,26,0.237346115111444,Pause seit letztem Upload
+Daniel Klozbücher / IT-ION GmbH,title_len,21,-0.004224894600756654,Titellänge
+Daniel Klozbücher / IT-ION GmbH,has_number,21,-0.4063338682360031,Zahl im Titel
+Daniel Klozbücher / IT-ION GmbH,has_question,21,-0.41718847860146574,Fragezeichen
+Daniel Klozbücher / IT-ION GmbH,has_exclam,21,0.38945702489508016,Ausrufezeichen
+Daniel Klozbücher / IT-ION GmbH,has_caps_word,21,-0.17546235219281953,Wort in Großbuchstaben
+Daniel Klozbücher / IT-ION GmbH,face_frac,21,0.18291098115659518,Gesichtsgröße Thumbnail
+Daniel Klozbücher / IT-ION GmbH,text_words,21,0.4572197633534648,Wörter im Thumbnail
+Daniel Klozbücher / IT-ION GmbH,brightness,21,-0.09028905964991091,Helligkeit Thumbnail
+Daniel Klozbücher / IT-ION GmbH,saturation,21,-0.19291978932391035,Sättigung Thumbnail
+Daniel Klozbücher / IT-ION GmbH,colorfulness,21,-0.08119519752689829,Farbigkeit Thumbnail
+Daniel Klozbücher / IT-ION GmbH,duration_s,21,0.512187222368653,Länge
+Daniel Klozbücher / IT-ION GmbH,hour_berlin,21,-0.3077883144344708,Uhrzeit (später)
+Daniel Klozbücher / IT-ION GmbH,ab_test72,21,-0.07011628914154905,Titel-A/B-Test
+Daniel Klozbücher / IT-ION GmbH,gap_prev_days,21,-0.34621632225469434,Pause seit letztem Upload
+Marc testet...,title_len,30,0.2763044964256418,Titellänge
+Marc testet...,has_number,30,0.1273852155224541,Zahl im Titel
+Marc testet...,has_question,30,0.3947859623765782,Fragezeichen
+Marc testet...,has_exclam,30,0.04324091796665997,Ausrufezeichen
+Marc testet...,has_caps_word,30,-0.09827481356059084,Wort in Großbuchstaben
+Marc testet...,face_frac,30,0.159549917596798,Gesichtsgröße Thumbnail
+Marc testet...,text_words,30,-0.2904681874456595,Wörter im Thumbnail
+Marc testet...,brightness,30,-0.22204917258328638,Helligkeit Thumbnail
+Marc testet...,saturation,30,-0.18333518858579956,Sättigung Thumbnail
+Marc testet...,colorfulness,30,-0.1301590841294815,Farbigkeit Thumbnail
+Marc testet...,duration_s,30,0.3168316851288575,Länge
+Marc testet...,hour_berlin,30,0.08877122256200558,Uhrzeit (später)
+Marc testet...,ab_test72,30,-0.3370124069068349,Titel-A/B-Test
+Marc testet...,gap_prev_days,30,-0.05450117469075087,Pause seit letztem Upload
+pixeledi Tech Hub,title_len,41,0.010378063040005055,Titellänge
+pixeledi Tech Hub,has_number,41,-0.06805078118108773,Zahl im Titel
+pixeledi Tech Hub,has_question,41,0.22823761448510962,Fragezeichen
+pixeledi Tech Hub,has_caps_word,41,-0.03505646303268156,Wort in Großbuchstaben
+pixeledi Tech Hub,face_frac,41,0.1931983214745065,Gesichtsgröße Thumbnail
+pixeledi Tech Hub,text_words,41,-0.056865344890410896,Wörter im Thumbnail
+pixeledi Tech Hub,brightness,41,-0.06795017013326597,Helligkeit Thumbnail
+pixeledi Tech Hub,saturation,41,-0.20202108274236386,Sättigung Thumbnail
+pixeledi Tech Hub,colorfulness,41,-0.18642738985280663,Farbigkeit Thumbnail
+pixeledi Tech Hub,duration_s,41,0.29791775570656914,Länge
+pixeledi Tech Hub,hour_berlin,41,-0.22589506102392315,Uhrzeit (später)
+pixeledi Tech Hub,ab_test72,41,-0.048005717938624105,Titel-A/B-Test
+pixeledi Tech Hub,n_desc72,41,-0.04838993101571866,Beschreibungsversionen
+pixeledi Tech Hub,gap_prev_days,41,-0.1646882411797074,Pause seit letztem Upload
+Spiel und Zeug,title_len,23,0.13349981146631076,Titellänge
+Spiel und Zeug,has_number,23,0.19478867531662308,Zahl im Titel
+Spiel und Zeug,has_question,23,0.05225753654275462,Fragezeichen
+Spiel und Zeug,has_exclam,23,-0.04866820827421304,Ausrufezeichen
+Spiel und Zeug,has_caps_word,23,0.20756562158718622,Wort in Großbuchstaben
+Spiel und Zeug,face_frac,23,-0.29683638161146814,Gesichtsgröße Thumbnail
+Spiel und Zeug,text_words,23,0.1581546440099902,Wörter im Thumbnail
+Spiel und Zeug,brightness,23,0.09686187594937509,Helligkeit Thumbnail
+Spiel und Zeug,saturation,23,-0.13046701658487256,Sättigung Thumbnail
+Spiel und Zeug,colorfulness,23,-0.16209538424181139,Farbigkeit Thumbnail
+Spiel und Zeug,duration_s,23,-0.04250061903901152,Länge
+Spiel und Zeug,hour_berlin,23,0.15800307704076158,Uhrzeit (später)
+Spiel und Zeug,ab_test72,23,-0.08531145824449782,Titel-A/B-Test
+Spiel und Zeug,n_desc72,23,0.08788445656870542,Beschreibungsversionen
+Spiel und Zeug,gap_prev_days,23,0.3639455875297982,Pause seit letztem Upload
+Alles Automatisch,title_len,43,0.1552767856502033,Titellänge
+Alles Automatisch,has_number,43,-0.14089915481044263,Zahl im Titel
+Alles Automatisch,has_exclam,43,-0.23872365820899058,Ausrufezeichen
+Alles Automatisch,has_caps_word,43,0.03999383212456856,Wort in Großbuchstaben
+Alles Automatisch,face_frac,43,-0.012656317544810307,Gesichtsgröße Thumbnail
+Alles Automatisch,text_words,43,0.09075765015388489,Wörter im Thumbnail
+Alles Automatisch,brightness,43,-0.13614225856344556,Helligkeit Thumbnail
+Alles Automatisch,saturation,43,0.16619473715925884,Sättigung Thumbnail
+Alles Automatisch,colorfulness,43,0.23641786553641045,Farbigkeit Thumbnail
+Alles Automatisch,duration_s,43,0.5173858877852074,Länge
+Alles Automatisch,hour_berlin,43,-0.18828692736967,Uhrzeit (später)
+Alles Automatisch,ab_test72,43,0.07754327840890589,Titel-A/B-Test
+Alles Automatisch,n_desc72,43,-0.11923362725845076,Beschreibungsversionen
+Alles Automatisch,gap_prev_days,43,0.07795258216145325,Pause seit letztem Upload
+T-Flow Smart Home,title_len,32,0.1601065133265763,Titellänge
+T-Flow Smart Home,has_number,32,-0.40318094549849925,Zahl im Titel
+T-Flow Smart Home,has_question,32,-0.07483002988252098,Fragezeichen
+T-Flow Smart Home,has_exclam,32,0.104066645674174,Ausrufezeichen
+T-Flow Smart Home,has_caps_word,32,-0.19651007748683635,Wort in Großbuchstaben
+T-Flow Smart Home,face_frac,32,0.1303749934711649,Gesichtsgröße Thumbnail
+T-Flow Smart Home,text_words,32,0.1675157741073631,Wörter im Thumbnail
+T-Flow Smart Home,brightness,32,-0.09256713447364293,Helligkeit Thumbnail
+T-Flow Smart Home,saturation,32,0.1484740176705956,Sättigung Thumbnail
+T-Flow Smart Home,colorfulness,32,0.34937219466685826,Farbigkeit Thumbnail
+T-Flow Smart Home,duration_s,32,0.1794683776351971,Länge
+T-Flow Smart Home,hour_berlin,32,-0.028336471693113197,Uhrzeit (später)
+T-Flow Smart Home,ab_test72,32,-0.03275167958113939,Titel-A/B-Test
+T-Flow Smart Home,n_desc72,32,-0.0737406070522784,Beschreibungsversionen
+T-Flow Smart Home,gap_prev_days,32,0.3942810024808039,Pause seit letztem Upload
+verdrahtet,title_len,20,0.29179225140177406,Titellänge
+verdrahtet,has_question,20,-0.217683595701686,Fragezeichen
+verdrahtet,has_exclam,20,0.416101949894849,Ausrufezeichen
+verdrahtet,has_caps_word,20,-0.2818892455028566,Wort in Großbuchstaben
+verdrahtet,face_frac,20,-0.039141892121116316,Gesichtsgröße Thumbnail
+verdrahtet,text_words,20,-0.2653663485885904,Wörter im Thumbnail
+verdrahtet,brightness,20,0.3181647460804427,Helligkeit Thumbnail
+verdrahtet,saturation,20,-0.5362918769630157,Sättigung Thumbnail
+verdrahtet,colorfulness,20,-0.18879279259146836,Farbigkeit Thumbnail
+verdrahtet,duration_s,20,0.21361415576086457,Länge
+verdrahtet,hour_berlin,20,-0.05251980394332501,Uhrzeit (später)
+verdrahtet,ab_test72,20,-0.2478905233416122,Titel-A/B-Test
+verdrahtet,gap_prev_days,20,0.4655886000562506,Pause seit letztem Upload
+SmarthomeAssistent,title_len,55,0.16333938860504255,Titellänge
+SmarthomeAssistent,has_number,55,-0.15430613328685674,Zahl im Titel
+SmarthomeAssistent,has_question,55,-0.0706111524727836,Fragezeichen
+SmarthomeAssistent,has_exclam,55,0.1099734635118651,Ausrufezeichen
+SmarthomeAssistent,has_caps_word,55,-0.19104568883134643,Wort in Großbuchstaben
+SmarthomeAssistent,face_frac,55,-0.19305669468302372,Gesichtsgröße Thumbnail
+SmarthomeAssistent,text_words,55,-0.0033102875401315943,Wörter im Thumbnail
+SmarthomeAssistent,brightness,55,0.19740615815184961,Helligkeit Thumbnail
+SmarthomeAssistent,saturation,55,0.004653763596781543,Sättigung Thumbnail
+SmarthomeAssistent,colorfulness,55,0.2849618500075768,Farbigkeit Thumbnail
+SmarthomeAssistent,duration_s,55,-0.037014322305999485,Länge
+SmarthomeAssistent,hour_berlin,55,0.04679341554564087,Uhrzeit (später)
+SmarthomeAssistent,ab_test72,55,-0.06308913664169548,Titel-A/B-Test
+SmarthomeAssistent,n_desc72,55,0.1448190486757604,Beschreibungsversionen
+SmarthomeAssistent,gap_prev_days,55,0.023774735288966394,Pause seit letztem Upload
+appgefahren,title_len,21,0.11462094250430456,Titellänge
+appgefahren,has_number,21,-0.12600824987267212,Zahl im Titel
+appgefahren,has_question,21,0.03150206246816803,Fragezeichen
+appgefahren,has_exclam,21,-0.278614723544668,Ausrufezeichen
+appgefahren,face_frac,21,-0.44939857729048027,Gesichtsgröße Thumbnail
+appgefahren,text_words,21,0.04969481701340584,Wörter im Thumbnail
+appgefahren,brightness,21,-0.37025010072265624,Helligkeit Thumbnail
+appgefahren,saturation,21,0.170834695596594,Sättigung Thumbnail
+appgefahren,colorfulness,21,0.025982463208607455,Farbigkeit Thumbnail
+appgefahren,duration_s,21,-0.050016241676569345,Länge
+appgefahren,hour_berlin,21,-0.1503694275078336,Uhrzeit (später)
+appgefahren,ab_test72,21,-0.2493412373266383,Titel-A/B-Test
+appgefahren,n_desc72,21,-0.05129891760425771,Beschreibungsversionen
+appgefahren,gap_prev_days,21,-0.40922379553556737,Pause seit letztem Upload
+simon42,title_len,23,0.08219609740522585,Titellänge
+simon42,has_number,23,0.36270994714129806,Zahl im Titel
+simon42,has_exclam,23,0.5414465112578994,Ausrufezeichen
+simon42,has_caps_word,23,0.3017428913001208,Wort in Großbuchstaben
+simon42,face_frac,23,0.38507167572911516,Gesichtsgröße Thumbnail
+simon42,text_words,23,-0.14131998996440578,Wörter im Thumbnail
+simon42,brightness,23,-0.04101803930509251,Helligkeit Thumbnail
+simon42,saturation,23,0.23424759795920305,Sättigung Thumbnail
+simon42,colorfulness,23,0.33061528066393847,Farbigkeit Thumbnail
+simon42,duration_s,23,0.12503089089383623,Länge
+simon42,hour_berlin,23,-0.36370459646128617,Uhrzeit (später)
+simon42,gap_prev_days,23,0.07842232155683102,Pause seit letztem Upload
+WeLoveTech,title_len,89,-0.18738068058920443,Titellänge
+WeLoveTech,has_number,89,0.1436146773950774,Zahl im Titel
+WeLoveTech,has_question,89,0.012666063835056881,Fragezeichen
+WeLoveTech,has_caps_word,89,0.15402959313078007,Wort in Großbuchstaben
+WeLoveTech,face_frac,89,0.00674699057295103,Gesichtsgröße Thumbnail
+WeLoveTech,text_words,89,-0.1179918629305455,Wörter im Thumbnail
+WeLoveTech,brightness,89,-0.11118535574392387,Helligkeit Thumbnail
+WeLoveTech,saturation,89,-0.04395660519534703,Sättigung Thumbnail
+WeLoveTech,colorfulness,89,-0.052417655846813904,Farbigkeit Thumbnail
+WeLoveTech,duration_s,89,0.07642412069637611,Länge
+WeLoveTech,hour_berlin,89,-0.18121578959267656,Uhrzeit (später)
+WeLoveTech,ab_test72,89,0.1667698404949156,Titel-A/B-Test
+WeLoveTech,n_desc72,89,0.20313734727162333,Beschreibungsversionen
+WeLoveTech,gap_prev_days,89,-0.04119129101559643,Pause seit letztem Upload
+Alles Automatisch,fri_sun,43,0.20853074911945507,Freitag bis Sonntag
+Daniel Klozbücher / IT-ION GmbH,fri_sun,21,0.25249459321235534,Freitag bis Sonntag
+Marc testet...,fri_sun,30,0.011988841184217093,Freitag bis Sonntag
+SmarthomeAssistent,fri_sun,55,0.06547737153611238,Freitag bis Sonntag
+Spiel und Zeug,fri_sun,23,0.04768491078692808,Freitag bis Sonntag
+T-Flow Smart Home,fri_sun,32,0.24904923014824742,Freitag bis Sonntag
+Techpool,fri_sun,26,0.2922186182206035,Freitag bis Sonntag
+"Tipps, Tests & News",fri_sun,50,0.15378211591780416,Freitag bis Sonntag
+WeLoveTech,fri_sun,89,0.0,Freitag bis Sonntag
+appgefahren,fri_sun,21,-0.20033225469014013,Freitag bis Sonntag
+c't 3003,fri_sun,33,0.6273889206822045,Freitag bis Sonntag
+pixeledi Tech Hub,fri_sun,41,0.3323254736590629,Freitag bis Sonntag
+simon42,fri_sun,23,0.20150552618961007,Freitag bis Sonntag
+verdrahtet,fri_sun,20,0.16821142655323684,Freitag bis Sonntag

@@ -1,0 +1,1 @@
+select f.video_id, c.title ch, v.title, (data->>'$.faces')::int faces, (data->>'$.biggestFaceFrac')::double big from thumbnail_features f join videos v on v.id=f.video_id join channels c on c.id=v.channel_id order by faces desc nulls last limit 10

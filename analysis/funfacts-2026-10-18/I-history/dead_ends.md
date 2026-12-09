@@ -1,0 +1,13 @@
+# Dead ends, theme I (history)
+
+- Spoken brand counts per year (Homematic, FHEM, Zigbee in transcript_segments, sql/05_spoken_terms_by_year.sql): unusable. Homematic drops to 0 per million words in 2024 and Zigbee from 130 to 4, which is ASR spelling, not speech. Only "KI" and "Home Assistant" are stable enough.
+- Alexa peak 2017 (14,8 % of pooled titles): one channel. SmarthomeAssistent has 52 of the 61 Alexa titles that year; without it the share is 2,9 %. Only the channel-balanced series is in the chart.
+- FHEM and Homematic peaks are single channels too (haus:automation, verdrahtet). Good for the chart, not for a "the niche talked about X" sentence.
+- "Who said Matter first" in transcripts: the earliest hits (appgefahren 2019, verdrahtet 2019, WeLoveTech 2021-01) are the adjective "matter" (duller) or English. The first title (Spiel und Zeug, uJhkq9wUrkE) has no transcript. Reported the predecessor name instead.
+- First spoken "Home Assistant" vs first title: verdrahtet's first title (eE4psnUSQy4, 2019-12-16) has no transcript, so the first spoken one is SmartHome yourself 2020-08-31. Not a contradiction, just coverage.
+- recentVsOldNewTokens in analysis_channel compares the 5 newest with the 5 oldest videos only (see apps/web/src/app/c/[id]/page.tsx); it mostly measures video length. Not usable for "who still adds words".
+- vocabularyGrowth, new words per video in the last 50 vs first 50 transcribed videos (sql/14_vocab_plateau.py): the ranking is driven by video length and Shorts share (Heaps' law). Per 1.000 spoken words it ranks Shorts-heavy channels on top. The one readable line: SmarthomeAssistent's last 50 transcribed videos added 9,9 new words each (13 per 1.000 spoken words, lowest of 30 channels with 150+ transcripts), against 55,3 in its first 50. Too technical for stage.
+- Channel renames from `channels`: no history columns, descriptions contain no "früher/ehemals/umbenannt". Only the apfelcast case shows up, through video titles. Handles with digits (smarthomefox9323, TechLicious21) are YouTube's auto-generated handles; not a story.
+- channels.created_at is NULL for all, so channel age is first public upload; deleted or private early videos would make channels look younger than they are, and gaps longer.
+- Hours of video by year: 2020 (396 h) beats 2021 (309 h) and 2022 (267 h), mainly Techpool's podcast start and long Tipps, Tests & News / Spiel und Zeug streams. Explains itself, not a fact.
+- Titles naming "Ring" or "Eve" (case-sensitive) are too few (39 and 49) and "Ring" also catches smart rings; "Nest" needed a product-name regex and has 18 titles. No peak year reported for them.

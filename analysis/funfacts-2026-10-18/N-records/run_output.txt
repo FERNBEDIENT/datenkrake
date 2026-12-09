@@ -1,0 +1,612 @@
+===== 01_longest_video.sql
+            id              channel                                                                                            title  duration_s    hrs        published_at
+0  GUcQGlYtX7Q      Stecker Checker                                                     White Noise - Stecker Checker Studio Edition       36001  10.00 2023-09-01 06:00:04
+1  WOGezrWV_d0          CTech&Media                      Gaming PC Zusammenbau Stream | GTX 970 | i5 4690k I Wasserkühlung | CTechTV       11822   3.28 2016-06-01 18:46:36
+2  C2zQwqr1aEg   SmartHome yourself  Visual Studio Code mit Platform IO für Arduino/ESP Programmierung installieren und einrichten 2       10539   2.93 2021-02-08 16:38:35
+3  jc2z8ynZalg  Tipps, Tests & News                                      Star Citizen - Die Umgebung von Lorville - PU 3.4.2.1036777        9798   2.72 2019-01-22 10:52:07
+4  EgWOvAzZlAQ  Tipps, Tests & News                                   Star Citizen - Einsteiger Tutorial - de/ger - PU 3.4.3.1049749        9568   2.66 2019-03-12 07:20:50
+(0.0s)
+===== 02_longest_livestream.sql
+            id              channel                                                                      title  duration_s   hrs        published_at
+0  _dD0Bj2k2gU   SmartHome yourself                         Das erste mal Home Assistant installieren (Teil 2)       21491  5.97 2020-09-26 23:28:27
+1  mP6Gorp-uaU    Alles Automatisch  Home Assistant ABC - Das komplette Einsteiger Tutorial für Home Assistant       16606  4.61 2025-12-30 13:01:37
+2  sdeKJbnWb9M             c't 3003                           Keno versucht (!) seinen Rechner zusammenzubauen       16007  4.45 2023-12-22 16:38:31
+3  M7tp0qVVexE  Tipps, Tests & News                 Star Citizen - Live - PTU 3.13.1 - 7419754 - Wally´s Bar 🍻       14411  4.00 2021-05-16 18:42:04
+4  31Qz-Qc4af4  Tipps, Tests & News                                    ASMR - add a Black hole to Solar System       13403  3.72 2024-03-01 20:29:55
+(0.0s)
+===== 03_shortest_non_short.sql
+            id              channel                                                                          title  duration_s  was_livestream        published_at  ties
+0  _Qh0rw4C0Nk            Smartzeug                                                               Podcast Folge 21          11            True 2026-06-12 18:03:40     1
+1  wt7e0ZS3-H4            Smartzeug                                                               Podcast Folge 21          29            True 2026-06-12 18:13:38     1
+2  C87M_KHL_Ig          appgefahren                                                  Video Reverse - iPhone & iPad          61           False 2014-10-08 09:58:36    16
+3  SS4OXBCy3GY           Smart-Live  Philips Hue Bridge per Matter mit Home Assistant verbinden und Geräte steuern          61           False 2023-09-24 16:31:07    16
+4  oWeejHxiWns          appgefahren                                              MiniDock with Lightning Connector          61           False 2013-05-31 12:04:57    16
+5  a9-1-TtHPBI  Tipps, Tests & News                                                               Hunde und Schnee          61           False 2010-12-05 09:24:39    16
+6  Ee__pRVtqTU          appgefahren                                  Find the Line - Official Launch Trailer (iOS)          61           False 2014-05-23 06:15:39    16
+7  rVgRAKGRkTw          appgefahren                                             Mnemonizer - PIN & Password Keeper          61           False 2013-12-30 08:37:15    16
+(0.0s)
+===== 04_longest_short.sql
+            id              channel                                                                  title  duration_s        published_at  ties  shorts_with_duration
+0  fWSasylXYbE          appgefahren                                WhatsApp auf dem iPad nutzen, so geht's          60 2015-08-20 09:21:48     8                   371
+1  iaAMfoq8ekQ          appgefahren                                            Profile Videos for Facebook          60 2015-10-01 12:20:37     8                   371
+2  -nt3EMJGUH8   SmarthomeAssistent  Logitech Harmony Hub mit Amazon Alexa und Yonomi steuern - So geht's!          60 2017-07-12 16:44:54     8                   371
+3  43NijIzL6RY          appgefahren           Bose® QuietComfort® 20 Acoustic Noise Cancelling® headphones          60 2015-08-05 08:29:52     8                   371
+4  FB9KBiVQ9oM  Tipps, Tests & News                                                     HTC Network Plugin          60 2008-10-20 16:59:40     8                   371
+(0.0s)
+===== 05_fastest_talker_video.sql
+      kind           id              channel                                                                                            title    wpm  tokens  duration_s
+0  fastest  v4w7psGUG-Y             Techpool                         Weihnachten wird Smart! - Govee Weihnachtsbeleuchtung mit Matter im Test  250.1    4752        1143
+1  fastest  ZQvikoXRE3o             Techpool                            Ich habe mit 3D Druck meine Smart Home Bridges organisiert! (Endlich)  247.7    2972         713
+2  fastest  8eUYAE9i9kw             Techpool                               So nutzt du AirPlay auf allen Google Nest Hubs! | Techpool Podcast  246.0    2214         538
+3  fastest  eULu9oDKeis             Techpool                   Das Upgrade das sie verdient! - Apple Watch Ultra 3 Unboxing & erster Eindruck  245.1    2696         655
+4  fastest  nkNJra_sZRQ             Techpool  Viel Zubehör für das iPhone 17 (Pro & Air) ausgepackt. ESR, TORRAS, UGREEN & mehr + Gewinnspiel  243.5    8765        2119
+5  slowest  LGJYBIEP1k0  Tipps, Tests & News                           Star Citizen - in Lorville "no fly" Zone fliegen #3 - PU 3.4.3.1049749   32.9    1282        2308
+6  slowest  KPfID4GD4Bo  Tipps, Tests & News                                                    Star Citizen - PU 3.9 - 5125346 - Quantainium   34.7    2883        5387
+7  slowest  LSQ8-0_-yfA  Tipps, Tests & News                                                    Star Citizen - PTU 3.8 - Arccorp, Wala, Lyria   35.6    2561        4310
+8  slowest  4RXedUvDZWI  Tipps, Tests & News                                      Star Citizen - PU 3.9.1 - 5250536 - unendlich viele Details   35.6    1566        2702
+9  slowest  8KkMx9aVnH4  Tipps, Tests & News                                                       Star Citizen - PU 3.9 - 5107460 - GamePlay   36.7    2716        4409
+(1.0s)
+===== 06_talker_channel.sql
+                  channel_id                                            channel    wpm  videos_with_transcript
+0   UCGhqHo8Qfv1WSqFvK2eLugA                                           Techpool  206.2                     416
+1   UCXKmTBTiP4rH3hjGgyDH98Q                                        TechLicious  204.5                      95
+2   UCmFmdM1ZMo0xJW-A4vMrcfw  Jan Pörtner - Smart Home | Heimnetzwerk | Technik  201.8                     394
+3   UCiU--5PKQOMdfMTG7dTKc7g                                            simon42  193.1                     208
+4   UCrtm7z0VFSjLSMMgjHTOcGA                                      SmarterAtHome  192.7                      55
+5   UCvgSyOl0NdnpBEYF7fX7Y_A                                           Alex Kly  186.2                     450
+6   UCvU3GpIlqhoO64SKM53LEYw                                         WeLoveTech  183.4                     541
+7   UCOyx07uWVpEgQClNRz2x-gA                                  Alles Automatisch  180.6                     219
+8   UC9rJWdu8-jyyxo73DPevpKg                                         Smart-Live  179.5                     187
+9   UCGzvjCcqc9U6KkmgNx9t6VA                    Daniel Klozbücher / IT-ION GmbH  178.7                     402
+10  UC0rgZGosPuTxo2sWM-8KLOg                                     technik inside  177.1                     123
+11  UCz2tJ0QDNx8uA189xvMyMfA                                            achNina  176.4                     127
+12  UCRDCsZvUg75Bibp9qYbHivw                                    haus:automation  175.8                     584
+13  UCYh0OOdITnYFgkO_vjuvupA                                         verdrahtet  174.6                     241
+14  UCUCb8xPz36YBQrwlixHrZfw                                     Niels Maseberg  173.9                       9
+15  UCDkSQpc1PUXPY0ipXTDUKjA                                            smattex  173.1                     226
+16  UCaI0fhScgG93rrjX0J5hr9w                                 SmarthomeAssistent  171.4                     787
+17  UC9GhECy9pXpEnzedm_w07wA                                          Smartzeug  171.2                     176
+18  UCkiS_mf8Y6YkkVThPIn8uDQ                                         SmartHütte  170.6                      33
+19  UCl-yo1WhrZcGeCJF90jlUvg                                    Kleines Zuhause  167.2                      83
+20  UCJyUUL1IvGZCMTKK_nAIINA                                  pixeledi Tech Hub  166.4                    1346
+21  UCJJ0fiqPkZ3obx-JWU13YJQ                                     Marc testet...  166.2                     158
+22  UCoOZ8x60iJYz8aqpKZJ5Mkw                                        CTech&Media  166.1                     215
+23  UCkwdS6Kc2yibIyjM04A0bFQ                                  smart home & more  165.0                      78
+24  UCM1jNA8DM90LE4ywxBe8RmA                                     Spiel und Zeug  162.4                     288
+25  UC66phreQvczj6k74rwLCqLQ                                    Carsten's world  161.6                      47
+26  UC1t9VFj-O6YUDPQxaVg-NkQ                                           c't 3003  159.7                     283
+27  UC78B-KYk8lu9wCpJrMfY6aA                                        PowerHausAI  159.7                      28
+28  UCbyW8m3hBRICIf4Oi4ZXN1g                             Tech_Sweety I Svetlana  158.4                      52
+29  UCVYMlBWR5WRXQBRwWeFLn0A                                  T-Flow Smart Home  158.4                     257
+30  UCQFKC_zmRnhR3DcGL4JtWuQ                                     Richard Polzer  158.0                      25
+31  UC6tOdC66bmw1PTYZ9Mxup0g                                  Steuer dein Leben  155.6                     272
+32  UCM7eEwh4LABV-lnG2yRdVFA                                 smarterkram | Olli  155.3                     115
+33  UC0zj_ofOhrOkkXgLCRpOiBw                                    Stecker Checker  154.7                     156
+34  UCd-TcFifNC20TrnEiESNumw                                 SmartHome yourself  153.4                     209
+35  UCXHn09U_ix_Lk4URSoAiDig                                        FERNBEDIENT  148.1                      11
+36  UCO7l1F-8kyiveCXyqlj96CA                                  Flotomation | Flo  147.8                     274
+37  UCgqVMEUtOJTby0udjMA_PYA                                        appgefahren  147.1                    1204
+38  UCe06G4hqXjUlYhB-rDmns4g                              Tristans Smartes Heim  146.6                     139
+39  UC-y96Krw0FjF9nJpF4Nbh9g       Tech:Things - Vieles Rund um Technik-Gadgets  142.5                      30
+40  UCNvXHh8fiVdYo4NkbHph-9w                                           smartrev  142.5                     320
+41  UCiIVot3G9fFiKBTQB9THP7w                                    Smart Home Nerd  139.3                      63
+42  UCKubwNhhZgd7tn9K8VdwxkQ                                       SmartHomeFox  139.3                     473
+43  UC-5KmnMSdcO0w1ignxi4Ofw                                Tipps, Tests & News  122.5                    1387
+44  UC8RvGxjoMXrUj5g6TTkJMEw                                         Smart Dome  120.7                     162
+45  UCPpzG1lA071gQegxfKoKiqQ                                  Meine smarte Welt  111.6                     171
+46  UC5skEvfXKjNRnxtd5M5Yv9Q                                       Aber Einfach  107.7                     202
+(0.0s)
+===== 07_title_length.sql
+        kind           id              channel                                                                                                                title  chars
+0    longest  tbmr-BivL3g    pixeledi Tech Hub  TechTalk#8 Linux Mint, Distro Hopping, digitale Souveränität und Open Source mit @Nicht der Weisheit letzter Schluß    115
+1    longest  3_Ub8PpHAEg    pixeledi Tech Hub                TechTalk#2: 40 Jahre Tech-Erfahrung: Rückblick, Status quo und wohin wir gehen.@Der Hobbyelektroniker    101
+2    longest  Qtpi4esTNa8           WeLoveTech                 Timekettle W4 Plus Test | KI - Übersetzer - Ohrhörer | Reisen, Meetings & Telefonate | WhatsApp & Co    100
+3    longest  JxrXXOh2wwo   SmarthomeAssistent                 Philips Hue vs innr vs Ikea Tradfri vs tint vs Shyne vs icasa vs Linkind - Filament Lampen Vergleich    100
+4    longest  fGNmiWxWqGQ           WeLoveTech                 UGREEN Maxidok 17-in-1 Test | Thunderbolt 5, M.2-SSD-Slot & 2,5-Gbit-LAN für MacBook Pro und Windows    100
+5   shortest  sm_UA6qSk30          appgefahren                                                                                                                  SEQ      3
+6   shortest  l75lOPQScFM  Tipps, Tests & News                                                                                                                 WeFi      4
+7   shortest  ndR7iSHIlwQ          appgefahren                                                                                                                 Camu      4
+8   shortest  98IdWrasFpk          appgefahren                                                                                                                Sum-o      5
+9   shortest  sxSSwC0IV8o          CTech&Media                                                                                                                Intro      5
+10  shortest  D6_GGUHq4MU          appgefahren                                                                                                                Spark      5
+11  shortest  8QdUxiJGmTk  Tipps, Tests & News                                                                                                               Shazam      6
+12  shortest  MV5FstADeQ4          appgefahren                                                                                                               Capo 3      6
+(0.0s)
+===== 08_most_title_versions.sql
+            id       channel                                                                 title  titles
+0  nzUDV-gLJQo       simon42                   Was passiert, wenn ein Smart-Home-Nerd Vater wird 😅      11
+1  BW3x6lyCrFo  SmartHomeFox        Lymow One Plus im Test: Ist dieser Mähroboter wirklich so gut?       9
+2  ltZ05e1a60o       simon42             Temu Gadgets im Home Assistant Check: Was landet im Müll?       9
+3  _HkbCXATNGY       simon42  Die KI hat mein Garten-Dashboard gebaut - und es kann mehr als deins       8
+4  UCG6HYMcNbo      c't 3003            Nicht-Steam-Spiele unter Linux ✓ | Faugus, Heroic & Lutris       8
+(0.0s)
+===== 09_most_thumbnails.sql
+            id       channel                                                                                           title  thumbnail_rows  distinct_phash
+0  _HkbCXATNGY       simon42                            Die KI hat mein Garten-Dashboard gebaut - und es kann mehr als deins               8               8
+1  BW3x6lyCrFo  SmartHomeFox                                  Lymow One Plus im Test: Ist dieser Mähroboter wirklich so gut?               7               7
+2  IIlxpQLZUE8       simon42                                            Es gibt neue Reolink-Kameras (Sie sind wirklich gut)               7               7
+3  ihHUwl-YDZ8       simon42  Warum viele (Mieter) ihre Zähler nie auslesen konnten — und wer das jetzt (hoffentlich) ändert               7               7
+4  AY8qN_rz2yQ       simon42                          Wertig, günstig, für Home Assistant gemacht – und trotzdem … | simon42               7               7
+5  nzUDV-gLJQo       simon42                                             Was passiert, wenn ein Smart-Home-Nerd Vater wird 😅               7               7
+6  -4YfAIM34ow       simon42                        Du brauchst JETZT Zigbee2MQTT! (lokal, kostenfrei, herstellerunabhängig)               7               7
+7  -E4R_WfbbuA       simon42                    Vorsicht beim Mähroboter-Kauf: Warum der günstigere Mammotion oft besser ist               6               6
+(0.1s)
+===== 10_most_variants.sql
+            id       channel                                                                               title  bundles  titles  thumbs
+0  uiyfxtosuCk       simon42  Ich habe 3 Monate mit Claude in Home Assistant gelebt — Das sind meine Erfahrungen       12       7       5
+1  BW3x6lyCrFo  SmartHomeFox                      Lymow One Plus im Test: Ist dieser Mähroboter wirklich so gut?       10       6       5
+2  IIlxpQLZUE8       simon42                                Es gibt neue Reolink-Kameras (Sie sind wirklich gut)        9       5       6
+3  nzUDV-gLJQo       simon42                                 Was passiert, wenn ein Smart-Home-Nerd Vater wird 😅        9       7       5
+4  -E4R_WfbbuA       simon42        Vorsicht beim Mähroboter-Kauf: Warum der günstigere Mammotion oft besser ist        9       5       5
+5  ltZ05e1a60o       simon42                           Temu Gadgets im Home Assistant Check: Was landet im Müll?        9       9       3
+6  _HkbCXATNGY       simon42                Die KI hat mein Garten-Dashboard gebaut - und es kann mehr als deins        8       6       5
+7  3poLIMMUjdU       simon42        Warum jede smarte Türklingel scheitert – außer dieser einen (Home Assistant)        7       7       4
+(0.0s)
+===== 11_channel_age.sql
+                  channel_id                                            channel        first_upload  videos first_video_id                                                                                     first_video_title
+0   UC-5KmnMSdcO0w1ignxi4Ofw                                Tipps, Tests & News 2008-01-02 20:32:05    2301    gpm9kniUshI                                                                                    PointUI Home 1.01b
+1   UCe06G4hqXjUlYhB-rDmns4g                              Tristans Smartes Heim 2008-02-21 17:58:24     304    vvME8t9jKos                                                               EEE Pc Touchscreen Kalibrierung & Tests
+2   UCgqVMEUtOJTby0udjMA_PYA                                        appgefahren 2010-01-30 13:08:16    2032    wqPRwJIaIWs                                                          AppReview "Finger Physics" by appgefahren.de
+3   UCGzvjCcqc9U6KkmgNx9t6VA                    Daniel Klozbücher / IT-ION GmbH 2010-06-01 12:58:13     620    uGZgITd2RoI                                                                                     Über Apfelcast...
+4   UCoOZ8x60iJYz8aqpKZJ5Mkw                                        CTech&Media 2011-09-26 17:54:36     679    YdDmH-hm5ag                                                                       Kostenlos den Bildschirm Filmen
+5   UCM1jNA8DM90LE4ywxBe8RmA                                     Spiel und Zeug 2014-02-10 18:07:15     704    czx5ouvoH7A                                                                  Sonos Play:1 unboxing - Spiel & Zeug
+6   UCYh0OOdITnYFgkO_vjuvupA                                         verdrahtet 2015-02-25 13:12:36     700    5myDgVQQUw0                                                                         homematic Teil 1 - Einführung
+7   UCd-TcFifNC20TrnEiESNumw                                 SmartHome yourself 2015-10-23 23:47:10     420    MNnb62WhHS4                                                                      SmartHome yourself - Vorstellung
+8   UCz2tJ0QDNx8uA189xvMyMfA                                            achNina 2016-01-23 22:21:37     192    lCnG8Ay7pO0                                       Kannst DU mich RETTEN? [60 Seconds REALLIFE] Interaktives Video
+9   UCRDCsZvUg75Bibp9qYbHivw                                    haus:automation 2016-04-29 21:13:18     615    qx5v9Ca-7NY                                                                     FHEM mit Siri über iPhone steuern
+10  UCaI0fhScgG93rrjX0J5hr9w                                 SmarthomeAssistent 2016-11-10 20:37:50    1537    pg9-MrfOUTI                                       Amazon Echo (Alexa) mit der Philips Hue Bridge im Test & Review
+11  UC0rgZGosPuTxo2sWM-8KLOg                                     technik inside 2017-12-12 13:30:02     190    TjJbA-Z0gVU                                                          Nintendo Switch Test Deutsch (Langzeit Test)
+12  UCvU3GpIlqhoO64SKM53LEYw                                         WeLoveTech 2018-01-28 00:46:37     942    0AVbnpVwJ-A        Osram Lightify Smart+ Plug | Unboxing, erster Eindruck und Einrichtung mit Philips Hue / Alexa
+13  UCNvXHh8fiVdYo4NkbHph-9w                                           smartrev 2018-03-25 20:10:48     735    9tuScVlOGZ0                          Mein Smartes Zuhause (Smart Home) mit vielen Komponenten und Technik Reviews
+14  UCQFKC_zmRnhR3DcGL4JtWuQ                                     Richard Polzer 2019-03-31 18:50:38      29    BxkUYf7d2L4                                                                         Eberbach - Eine Stadt erwacht
+15  UC9rJWdu8-jyyxo73DPevpKg                                         Smart-Live 2019-09-28 20:06:53     421    zrwb1U61LRw                       Unboxing, Montage und Konfiguration des Friends Of Hue Busch Jäger Smart Switch
+16  UCiU--5PKQOMdfMTG7dTKc7g                                            simon42 2020-01-03 11:17:44     401    hl1TEgVAo8A                                                   HomeBridge auf iPhone hinzufügen via Apple Home App
+17  UCGhqHo8Qfv1WSqFvK2eLugA                                           Techpool 2020-02-08 23:23:30     599    9uURvNLM9ao                                                                         .techpool Episode 0 - Trailer
+18  UC6tOdC66bmw1PTYZ9Mxup0g                                  Steuer dein Leben 2020-09-27 05:09:41     610    pRxlhhhUGtY                                       Review: myStrom Wifi Button - Alternative zum HUE Smart Button?
+19  UCXKmTBTiP4rH3hjGgyDH98Q                                        TechLicious 2020-10-21 12:31:03     178    X3MdSklszms                   AirPods Pro kaufen oder nicht? Wie viel Kosten AirPods Pro? AirPods neue Funktionen
+20  UCiIVot3G9fFiKBTQB9THP7w                                    Smart Home Nerd 2020-11-25 19:21:00      83    utBQ_hm5iec                       Amazon Alexa Dashboard auf Fire Tablet nutzbar | Smart Home Dashboard [DEUTSCH]
+21  UC1t9VFj-O6YUDPQxaVg-NkQ                                           c't 3003 2021-04-24 04:30:05     487    xCoJkOl0h74                                                                  Kanaltrailer c't 3003 | BÄM TECHNIK!
+22  UCPpzG1lA071gQegxfKoKiqQ                                  Meine smarte Welt 2021-07-16 21:41:40     254    _Z7ZS8WGb1U                                                    Unboxing Google Nest Hub (2. Generation) [deutsch]
+23  UCmFmdM1ZMo0xJW-A4vMrcfw  Jan Pörtner - Smart Home | Heimnetzwerk | Technik 2021-09-21 16:00:07     468    I_wusC87bxA                                     #1 Netzwerk im Eigenheim 🏡  | Welche Komponenten werden benötigt?
+24  UCrtm7z0VFSjLSMMgjHTOcGA                                      SmarterAtHome 2021-10-29 14:18:23      82    m2GvRU5r0Mc  iPhone Kamera Einstellungen, die du SOFORT ändern solltest | Tipps und Tricks für Anfänger (Deutsch)
+25  UC5skEvfXKjNRnxtd5M5Yv9Q                                       Aber Einfach 2022-02-02 21:12:50     211    t1PDIvc2Pc4                                         Zeitschaltuhr einstellen... einfach erklärt, wie du es machst
+26  UCO7l1F-8kyiveCXyqlj96CA                                  Flotomation | Flo 2022-02-20 10:42:16     316    NIeCuRm32PU                                                                         HomeKit Doorbell UnifiProtect
+27  UCKubwNhhZgd7tn9K8VdwxkQ                                       SmartHomeFox 2022-03-16 07:42:53     965    rODkrUhI6nA                                                  Vorwerk Milbensauger: Matratzenreinigungsset im Test
+28  UC9GhECy9pXpEnzedm_w07wA                                          Smartzeug 2022-04-05 15:06:06     309    BNLRh4X27I0          Alle elektrischen Rollladen bequem smart machen - Shelly 2.5 leicht verkabelt & eingerichtet
+29  UCJyUUL1IvGZCMTKK_nAIINA                                  pixeledi Tech Hub 2022-09-24 09:42:47    2777    _bMeiQ0LiuM                                                          ever seen a BadUSB / rubber ducky in action?
+30  UCJJ0fiqPkZ3obx-JWU13YJQ                                     Marc testet... 2022-10-08 16:10:20     352    S5ik5RNniR4                                                             Notstromgenerator Ecoflow Smart Generator
+31  UCvgSyOl0NdnpBEYF7fX7Y_A                                           Alex Kly 2022-12-05 19:05:30     476    tIRAW9R0Stw                                                                        dummer Gaszähler smart machen?
+32  UCl-yo1WhrZcGeCJF90jlUvg                                    Kleines Zuhause 2023-03-08 09:58:44      83    Z3IJzH9NhzU                                               Windows 11 unter Proxmox installieren und konfigurieren
+33  UC0zj_ofOhrOkkXgLCRpOiBw                                    Stecker Checker 2023-03-28 07:16:54     189    IzVkKz1n_WU  Twist Steckdose von Bachmann - Wie gut ist diese Steckdose eigentlich für Schreibtisch, Büro & Küche
+34  UCkwdS6Kc2yibIyjM04A0bFQ                                  smart home & more 2023-11-04 20:28:02     133    LQ2cgMNRips                                                                         Home Assistant & Synology NAS
+35  UCOyx07uWVpEgQClNRz2x-gA                                  Alles Automatisch 2024-02-19 19:03:54     444    WLByfJBqO5E     Automatisierungen mit Make.com | Instagram Kommentare automatisch beantworten | Alles automatisch
+36  UCM7eEwh4LABV-lnG2yRdVFA                                 smarterkram | Olli 2024-05-07 15:59:47     151    hiq1uG178V4                                         Einkaufslisten-Benachrichtigung mit Bring! und Home Assistant
+37  UCVYMlBWR5WRXQBRwWeFLn0A                                  T-Flow Smart Home 2024-07-28 20:25:35     289    QZTi9BB5f0U       REVOLUTIONIER dein Zuhause mit GÜNSTIGER Home Assistant Hardware – Installation leicht gemacht!
+38  UCDkSQpc1PUXPY0ipXTDUKjA                                            smattex 2024-11-14 21:39:17     409    aj9W77WyIOM  Warum Matter dein Smarthome revolutioniert – Die Zukunft der Smart Home Technologie einfach erklärt!
+39  UC8RvGxjoMXrUj5g6TTkJMEw                                         Smart Dome 2024-12-18 10:39:28     209    lAkJKWoQQL4                                                       Home Assistant: Die Revolution für dein Zuhause
+40  UCbyW8m3hBRICIf4Oi4ZXN1g                             Tech_Sweety I Svetlana 2024-12-25 15:41:53     129    uXYJ7d0_Na4                                                                                              BMW M135
+41  UC-y96Krw0FjF9nJpF4Nbh9g       Tech:Things - Vieles Rund um Technik-Gadgets 2025-02-09 13:35:58      33    bti5AUrDnIE     Stromverbrauch eines Thin Client - Proxmox, Home Assistant und PiHole  auf dem Fujitsu Futro S740
+42  UC78B-KYk8lu9wCpJrMfY6aA                                        PowerHausAI 2025-05-11 15:45:09      28    oDGYugsbABQ                                    Home Assistant Tutorial 2025 – Installation, Steckdose & Dashboard
+43  UCUCb8xPz36YBQrwlixHrZfw                                     Niels Maseberg 2026-02-19 11:01:40       9    ymJFp5jkH4k                                                   Kündige TEURE Cloud Dienste! Nutze dein eigenes NAS
+44  UCkiS_mf8Y6YkkVThPIn8uDQ                                         SmartHütte 2026-02-24 11:32:39      38    yL2jcFCAuno                                              Home Assistant Hardware und professionelles Ausschweifen
+45  UC66phreQvczj6k74rwLCqLQ                                    Carsten's world 2026-03-14 08:22:06      65    0pn8w-mBaww   Batterie Sensoren unter Kontrolle - KI-Assistent hilft dem Smart Home (Home Assistant und OpenClaw)
+46  UCXHn09U_ix_Lk4URSoAiDig                                        FERNBEDIENT 2026-07-24 13:00:27      12    eYwGMY90Bow                                              Für 9 € schlägt IKEA alle: Smarte Steckdosen im Messtest
+(0.0s)
+===== 12_oldest_video.sql
+            id                channel                                              title        published_at  duration_s
+0  gpm9kniUshI    Tipps, Tests & News                                 PointUI Home 1.01b 2008-01-02 20:32:05         107
+1  LmLenimNqh0    Tipps, Tests & News                                  Pocket melody 0.3 2008-01-02 20:54:16          84
+2  wUM8hNgclfA    Tipps, Tests & News                                          MoDeeJay5 2008-01-13 17:31:22         271
+3  vvME8t9jKos  Tristans Smartes Heim            EEE Pc Touchscreen Kalibrierung & Tests 2008-02-21 17:58:24         242
+4  xduNtNGXqBg    Tipps, Tests & News  HTC_HERMES_S64_WM_6.1_TouchFlo2D_UC_V1_22.09.2008 2008-09-21 23:11:22         465
+(0.0s)
+===== 13_upload_streak.sql
+                 channel_id             channel  weeks    from_wk      to_wk
+0  UC6tOdC66bmw1PTYZ9Mxup0g   Steuer dein Leben    215 2022-06-27 2026-08-03
+1  UCaI0fhScgG93rrjX0J5hr9w  SmarthomeAssistent    196 2023-01-16 2026-10-12
+2  UC1t9VFj-O6YUDPQxaVg-NkQ            c't 3003    171 2021-05-03 2024-08-05
+3  UCM1jNA8DM90LE4ywxBe8RmA      Spiel und Zeug    164 2019-11-04 2022-12-19
+4  UCiU--5PKQOMdfMTG7dTKc7g             simon42    156 2023-10-23 2026-10-12
+5  UCgqVMEUtOJTby0udjMA_PYA         appgefahren    155 2011-04-11 2014-03-24
+6  UCJyUUL1IvGZCMTKK_nAIINA   pixeledi Tech Hub    146 2024-01-01 2026-10-12
+7  UCKubwNhhZgd7tn9K8VdwxkQ        SmartHomeFox    115 2024-08-05 2026-10-12
+(0.0s)
+===== 14_longest_silence.sql
+      kind                channel_id                          channel      prev_id      next_id                                                           next_title             prev_at        published_at    days
+0      gap  UCe06G4hqXjUlYhB-rDmns4g            Tristans Smartes Heim  vvME8t9jKos  fs_qyQEm5Xo  01 Schritt-für-Schritt Installation von Home Assistant im Jahr 2022 2008-02-21 17:58:24 2021-01-01 18:21:57  4698.0
+1      gap  UCQFKC_zmRnhR3DcGL4JtWuQ                   Richard Polzer  BxkUYf7d2L4  Z95wBOQ7OEQ                      Von Null auf Smart: Meine Home Automation Reise 2019-03-31 18:50:38 2023-09-03 09:39:52  1616.6
+2      gap  UCz2tJ0QDNx8uA189xvMyMfA                          achNina  IC6FmryXvIQ  6XJU8ZdDm8o             Diese Pflanze schreit dich an, sobald sie Wasser braucht 2016-01-30 01:40:32 2020-02-13 20:22:36  1475.8
+3      gap  UCGzvjCcqc9U6KkmgNx9t6VA  Daniel Klozbücher / IT-ION GmbH  7c7V2H6jvtE  760ccDJ744I          Was ist ownCloud?  ownCloud X Erklärt! - neue Tutorialreihe 2016-06-15 18:05:27 2018-08-30 11:31:25   805.7
+4      gap  UCiU--5PKQOMdfMTG7dTKc7g                          simon42  e8dIJCyGhg0  HBTKYoYyw5M                      Worx Landroid Spikes Erfahrungen - Teaser Video 2020-03-02 16:30:04 2021-05-14 18:15:55   438.1
+5  current  UCrtm7z0VFSjLSMMgjHTOcGA                    SmarterAtHome          NaN  ztCAdqanyTg                                                                  NaN 2023-07-30 07:00:16 2026-10-18 22:08:00  1176.6
+6  current  UCXKmTBTiP4rH3hjGgyDH98Q                      TechLicious          NaN  zwm9qfbPI6w                                                                  NaN 2024-10-05 16:56:04 2026-10-18 22:08:00   743.3
+7  current  UC78B-KYk8lu9wCpJrMfY6aA                      PowerHausAI          NaN  zCX7efP7Jjw                                                                  NaN 2026-06-14 15:00:34 2026-10-18 22:08:00   126.3
+(0.0s)
+===== 15_longest_sponsor_read.sql
+      video_id         channel                                                                               title  seconds  start_s  video_s  n_segments  n_videos
+0  ANR74_6UY2Y         simon42        Dieses Dashboard ist bestimmt nicht perfekt, aber es ist verdammt nah dran 🤫    220.3    605.0   2379.0         285       257
+1  4iRxkzd70XY         simon42                 🏡 Rollos für nur 15 € SMART machen & mit Home Assistant steuern! 💡    190.6    506.0   2256.0         285       257
+2  wmWBFqbp-5Q         simon42  Tschüss Alexa! Was ich über lokale Sprachsteuerung mit Home Assistant gelernt habe    148.0    376.0   3148.0         285       257
+3  03JgdHTRSEc  Spiel und Zeug                       Eure Smarthome-Automationen: Menschen, Tiere, Automationen #2    143.7    438.0   1305.0         285       257
+4  zMFD_NA27Wo         simon42                         NIE WIEDER Papierkram suchen! 😱 Paperless-NGX in der Praxis    141.3    344.0   1438.0         285       257
+(0.0s)
+===== 16_most_ad_segments.sql
+      video_id            channel                                                                               title  segments  sb_sponsor  transcript_points                                                                                       kinds
+0  j5ZpnZKAZJs           c't 3003                             OpenAI: Übernehmt endlich Verantwortung! | c't 4004 #38        10           2                  8                                                    transcript:sponsor, sponsorblock:sponsor
+1  Ngs7Zc-HCnc     Spiel und Zeug                                                      Was in der Technikwelt los ist         9           2                  3  sponsorblock:sponsor, sponsorblock:interaction, transcript:sponsor, sponsorblock:selfpromo
+2  pR8wqOGYk-4           c't 3003                                              So geht TV-Gucken! (feat. Open-Source)         9           1                  8                                                    sponsorblock:sponsor, transcript:sponsor
+3  xK03dCCiF3U            simon42  Nur bis morgen: Die echten Smart Home Deals im Amazon Herbst-Sale (Home Assistant)         8           0                  8                                                                          transcript:sponsor
+4  YQu2C0KWSpI           c't 3003                                           Das Geheimnis von Ox Alpha | c't 4004 #36         8           0                  8                                                                          transcript:sponsor
+5  DCBCx-4F2E4  Alles Automatisch                     Amazon Prime Deal Days + Gewinnspiel: 11 echte Smart-Home-Deals         8           0                  8                                                                          transcript:sponsor
+(0.0s)
+===== 17_biggest_hour_jump.sql
+      video_id              channel                                                                                              title        published_at                 prev_at             observed_at  minutes  prev_views   views   gain  views_per_hour
+0  IyzcgOAgRbY       Spiel und Zeug                                                          IFA 2026 - Die ultimative Zusammenfassung 2026-09-06 15:06:26 2026-09-06 21:42:33.446 2026-09-06 21:49:46.868      7.2       79016   88378   9362         77761.0
+1  xAJLjIHNll8       Spiel und Zeug                                                   Erster Eindruck zum iPhone Duo und iPhone 18 Pro 2026-09-10 06:02:53 2026-09-10 10:00:09.305 2026-09-10 10:19:17.206     19.1       19801   38724  18923         59346.0
+2  IyzcgOAgRbY       Spiel und Zeug                                                          IFA 2026 - Die ultimative Zusammenfassung 2026-09-06 15:06:26 2026-09-06 22:20:28.426 2026-09-06 22:27:11.259      6.7       97019  103052   6033         53915.0
+3  KW1zuOAfiaQ       Spiel und Zeug                                                                       Apples neue Smarthome-Geräte 2026-10-13 18:21:28 2026-10-13 22:33:40.094 2026-10-13 22:49:32.837     15.9       74649   87442  12793         48339.0
+4  KW1zuOAfiaQ       Spiel und Zeug                                                                       Apples neue Smarthome-Geräte 2026-10-13 18:21:28 2026-10-13 21:46:09.869 2026-10-13 21:51:44.710      5.6       50861   55310   4449         47833.0
+5  IyzcgOAgRbY       Spiel und Zeug                                                          IFA 2026 - Die ultimative Zusammenfassung 2026-09-06 15:06:26 2026-09-06 20:57:06.689 2026-09-06 21:41:47.716     44.7       43955   79016  35061         47079.0
+6  O2I2YHbN4wM           WeLoveTech                  IFA 2026 Messerundgang 🚀 Sunseeker & SwitchBot – 2 spannende Highlights der Messe 2026-09-09 16:00:00 2026-09-10 13:00:17.400 2026-09-10 13:07:28.951      7.2       22511   28076   5565         46423.0
+7  O1q2prpYuDA           verdrahtet  SCHLUSS mit 800W! Die neue Anker SOLIX Solarbank 4 Pro bricht ALLE Rekorde | verdrahtet.info [4K] 2026-05-12 15:00:42 2026-06-12 16:21:59.771 2026-06-12 17:24:16.650     62.3      322952  369613  46661         44952.0
+8  KW1zuOAfiaQ       Spiel und Zeug                                                                       Apples neue Smarthome-Geräte 2026-10-13 18:21:28 2026-10-13 20:59:40.225 2026-10-13 21:46:09.869     46.5       20980   50861  29881         38561.0
+9  qsRzyV0204w  Tipps, Tests & News         Hollyland LARK M3 im Praxistest: 4 Mikrofone, 4 Empfänger – ein System? #hollyland #larkm3 2026-09-29 15:00:16 2026-10-02 10:35:14.445 2026-10-02 10:39:30.987      4.3        5197    7745   2548         35756.0
+(0.5s)
+===== 18_biggest_hour_gain_rolling.sql
+      video_id         channel                                                                                              title        published_at                      t0                      t1      v0      v1   gain
+0  IyzcgOAgRbY  Spiel und Zeug                                                          IFA 2026 - Die ultimative Zusammenfassung 2026-09-06 15:06:26 2026-09-06 20:57:06.689 2026-09-06 22:08:19.773   43955   93546  49591
+1  O1q2prpYuDA      verdrahtet  SCHLUSS mit 800W! Die neue Anker SOLIX Solarbank 4 Pro bricht ALLE Rekorde | verdrahtet.info [4K] 2026-05-12 15:00:42 2026-06-12 16:21:59.771 2026-06-12 17:24:16.650  322952  369613  46661
+2  KW1zuOAfiaQ  Spiel und Zeug                                                                       Apples neue Smarthome-Geräte 2026-10-13 18:21:28 2026-10-13 20:59:40.225 2026-10-13 22:03:03.301   20980   60934  39954
+3  xAJLjIHNll8  Spiel und Zeug                                                   Erster Eindruck zum iPhone Duo und iPhone 18 Pro 2026-09-10 06:02:53 2026-09-10 10:00:09.305 2026-09-10 11:09:15.109   19801   43958  24157
+4  M1j_uRqKMKI        c't 3003                                                                Was ich über lokale KI gelernt habe 2026-08-28 14:29:31 2026-08-28 17:57:38.019 2026-08-28 19:10:02.940   12308   32759  20451
+5  yKCPsQL10Tc        c't 3003                                                                     Google Gemini: Komplett kaputt 2026-09-18 14:43:50 2026-09-18 19:48:26.134 2026-09-18 20:58:07.581   41262   61245  19983
+6  Gm8UFMQgDqk  Spiel und Zeug                                                                             Es war ein Ausrutscher 2026-09-05 06:59:01 2026-09-05 10:48:58.208 2026-09-05 11:58:22.841   18702   35594  16892
+7  vMykpEYmsv8        c't 3003                                                             RTX Spark im Test: Der MacBook-Killer? 2026-10-16 14:58:17 2026-10-16 17:59:20.642 2026-10-16 19:10:22.977    8740   24949  16209
+8  14g2yHNI17s  Spiel und Zeug                                                             Dein Zuhause kann jetzt Gedanken lesen 2026-09-19 07:00:37 2026-09-19 11:59:13.604 2026-09-19 13:08:19.680   33063   48189  15126
+9  IiBnvxYHNMI  Spiel und Zeug                                                          Ich habe meinen Briefkasten smart gemacht 2026-10-10 07:00:28 2026-10-10 10:49:54.738 2026-10-10 11:58:42.672   26151   40441  14290
+(1.2s)
+===== 19_biggest_24h_gain.sql
+      video_id         channel                                                                                              title        published_at                      t0                      t1      v0      v1    gain
+0  KW1zuOAfiaQ  Spiel und Zeug                                                                       Apples neue Smarthome-Geräte 2026-10-13 18:21:28 2026-10-13 20:59:40.225 2026-10-14 21:45:44.713   20980  234072  213092
+1  IyzcgOAgRbY  Spiel und Zeug                                                          IFA 2026 - Die ultimative Zusammenfassung 2026-09-06 15:06:26 2026-09-06 19:09:07.541 2026-09-07 19:19:02.203   12250  201200  188950
+2  yKCPsQL10Tc        c't 3003                                                                     Google Gemini: Komplett kaputt 2026-09-18 14:43:50 2026-09-18 14:59:01.799 2026-09-19 16:08:36.915     944  183013  182069
+3  M1j_uRqKMKI        c't 3003                                                                Was ich über lokale KI gelernt habe 2026-08-28 14:29:31 2026-08-28 17:19:34.321 2026-08-29 17:29:49.820    7678  174071  166393
+4  _RAq-tJfbwk  Spiel und Zeug                                                                   Schummelt Apple beim iPhone Duo? 2026-09-11 09:19:47 2026-09-11 10:09:51.863 2026-09-12 11:19:05.394    4444  168916  164472
+5  xAJLjIHNll8  Spiel und Zeug                                                   Erster Eindruck zum iPhone Duo und iPhone 18 Pro 2026-09-10 06:02:53 2026-09-10 06:48:48.117 2026-09-11 06:51:14.306    3908  167254  163346
+6  O1q2prpYuDA      verdrahtet  SCHLUSS mit 800W! Die neue Anker SOLIX Solarbank 4 Pro bricht ALLE Rekorde | verdrahtet.info [4K] 2026-05-12 15:00:42 2026-06-12 00:14:09.013 2026-06-13 01:04:16.508  241870  388841  146971
+7  IiBnvxYHNMI  Spiel und Zeug                                                          Ich habe meinen Briefkasten smart gemacht 2026-10-10 07:00:28 2026-10-10 08:57:41.010 2026-10-11 09:51:10.968    8376  143161  134785
+8  14g2yHNI17s  Spiel und Zeug                                                             Dein Zuhause kann jetzt Gedanken lesen 2026-09-19 07:00:37 2026-09-19 07:19:00.903 2026-09-20 07:20:37.502    1279  126317  125038
+9  Gm8UFMQgDqk  Spiel und Zeug                                                                             Es war ein Ausrutscher 2026-09-05 06:59:01 2026-09-05 07:08:48.731 2026-09-06 07:26:50.214    1055  122579  121524
+(1.2s)
+===== 20_most_viewed.sql
+                             kind     video_id         channel                                                                                            title        published_at poll_tier          last_polled_at    views
+0                         overall  kem6EjHg8Og         achNina                                                Viraler Magic Kartenscanner kommentiert Karten 💀🐟 2025-08-24 08:58:13      warm 2026-10-18 19:28:41.290  3666831
+1                         overall  BwTSTivF8sQ  Spiel und Zeug                                                             Das 10.000 EUR Waschbecken 🌊 #shorts 2022-09-04 06:30:46      warm 2026-10-18 13:39:38.748  1736614
+2                         overall  q0XzLj9dB6I  Spiel und Zeug                                                         Teslas neuer Waschanlagenmodus 💦 #shorts 2021-09-12 13:00:29      warm 2026-10-18 19:29:52.697  1492675
+3                         overall  xTmFKa8BGws      WeLoveTech  RoboUP Raccoon 2 SE – So spannend, dass der Zoll den smarten Mähroboter als Erster sehen möchte 2025-10-17 16:01:50      warm 2026-10-18 16:29:44.013  1111214
+4                         overall  mrHfgqnPvyE         achNina                                           Darf ich vorstellen: Koi Uwe. #arduino #Roboter #maker 2023-01-10 10:25:00      warm 2026-10-18 18:25:05.386  1093898
+5        long-form (not is_short)  EC2WJcTMYiY        c't 3003                                                  Die Wahrheit über Temu | Unsere Test-Bestellung 2023-11-10 13:31:58      cold 2026-06-21 12:06:49.211   908609
+6        long-form (not is_short)  ezQ8E6u-4s8  Spiel und Zeug                                                  DJI baut jetzt auch Saugroboter: Romo P im Test 2025-11-08 08:00:53      cold 2026-06-21 12:07:02.430   892896
+7        long-form (not is_short)  LKBHjAg-hus  Spiel und Zeug                                                               3D-Drucke für ein besseres Zuhause 2021-02-13 08:00:28      cold 2026-06-21 12:11:29.679   863970
+8             published in window  g5WdodZbky4     appgefahren                                                          Warum habe ich das erst jetzt entdeckt? 2026-08-06 16:30:03      warm 2026-10-18 13:30:09.609   852083
+9             published in window  kiu5DGCIEBw        Alex Kly                             Schaffe ich EXTREM Stromkosten mit dynamischen Stromtarif zu sparen? 2026-07-24 13:00:23      cool 2026-09-24 09:59:23.941   724629
+10            published in window  eT7bpVKRj5Q        c't 3003                                                               Warum ihr keine 5090er mehr kriegt 2026-06-02 10:57:10      warm 2026-10-18 15:35:37.932   608765
+11            published in window  hWQWZDHW1ME  Spiel und Zeug                                           Würdest du Werbung in deinem eigenen Auto akzeptieren? 2026-08-11 05:01:10      warm 2026-10-18 20:38:20.317   546992
+12            published in window  M1j_uRqKMKI        c't 3003                                                              Was ich über lokale KI gelernt habe 2026-08-28 14:29:31      warm 2026-10-18 13:39:19.491   527834
+13  long-form published in window  kiu5DGCIEBw        Alex Kly                             Schaffe ich EXTREM Stromkosten mit dynamischen Stromtarif zu sparen? 2026-07-24 13:00:23      cool 2026-09-24 09:59:23.941   724629
+14  long-form published in window  M1j_uRqKMKI        c't 3003                                                              Was ich über lokale KI gelernt habe 2026-08-28 14:29:31      warm 2026-10-18 13:39:19.491   527834
+15  long-form published in window  Xy3svlE4gIs  Spiel und Zeug                                                               3D-Drucke für ein besseres Zuhause 2026-08-15 07:02:42      cool 2026-10-14 21:24:49.454   483345
+(0.1s)
+===== 21_most_liked.sql
+      video_id         channel                                                   title        published_at poll_tier          last_polled_at  likes
+0  BwTSTivF8sQ  Spiel und Zeug                    Das 10.000 EUR Waschbecken 🌊 #shorts 2022-09-04 06:30:46      warm 2026-10-18 13:39:38.748  45990
+1  kem6EjHg8Og         achNina       Viraler Magic Kartenscanner kommentiert Karten 💀🐟 2025-08-24 08:58:13      warm 2026-10-18 19:28:41.290  40897
+2  mrHfgqnPvyE         achNina  Darf ich vorstellen: Koi Uwe. #arduino #Roboter #maker 2023-01-10 10:25:00      warm 2026-10-18 18:25:05.386  38110
+3  q0XzLj9dB6I  Spiel und Zeug                Teslas neuer Waschanlagenmodus 💦 #shorts 2021-09-12 13:00:29      warm 2026-10-18 19:29:52.697  37962
+4  LKBHjAg-hus  Spiel und Zeug                      3D-Drucke für ein besseres Zuhause 2021-02-13 08:00:28      cold 2026-06-21 12:11:29.679  26010
+(0.0s)
+===== 22_likes_per_view.sql
+      video_id         channel                                                                                                title  is_short        published_at             observed_at  views  likes  likes_pct  n_videos
+0  0TdeEhG05q0      WeLoveTech                                  Airseekers Tron | Der Mulchroboter von einem anderen Stern | Teaser      True 2025-11-20 17:00:02 2026-10-18 21:11:39.376  10073   2028      20.13      7359
+1  a2TFdIoT7qE  Spiel und Zeug                                                                        20.000 Abonnenten 🎉 VERLOSUNG     False 2019-10-12 11:10:37 2026-06-20 22:58:07.895  11930   2135      17.90      7359
+2  NM7V6FZ9R3Y      WeLoveTech                    Wie erstelle ich einen Screenshot auf meiner Samsung Galaxy Watch 5 / Watch5 Pro?      True 2022-08-18 13:00:10 2026-10-18 19:38:25.834  33721   5393      15.99      7359
+3  GO-5KXhsRRY      WeLoveTech      OpenRock S2 im Test – Offene Sport-Kopfhörer mit nur 7 Gramm Gewicht & 32 Stunden Akkulaufzeit!     False 2025-06-22 14:00:22 2026-06-21 01:06:02.732  13362   1997      14.95      7359
+4  NEAn6f0oKuw      WeLoveTech           LCMD MicroServer & AI Pod — Die private Cloud-Revolution für Home-Labs und KI-Enthusiasten     False 2025-09-07 16:00:41 2026-06-21 01:05:33.784  13621   1872      13.74      7359
+5  Ure6NyCsHjQ      WeLoveTech  Enabot EBO Air 2 | Test | Smarter Überwachungsroboter 2025 | 2K-Kamera, App-Steuerung & Emoji-Augen     False 2025-09-06 16:00:46 2026-06-21 01:05:33.309  15450   2123      13.74      7359
+6  Cpo4455OXgk         simon42                                                    Großes 100k Special 🎉 – Ich kündige meinen Job?!     False 2025-04-09 16:42:00 2026-06-21 19:37:34.442  31250   4154      13.29      7359
+7  kD-mj26BDFU      WeLoveTech  Der MOVA Jahresrückblick zum Black Friday 2025 | mit Z60 Ultra Roller Complete, V50 UC P50s und Z50     False 2025-11-21 17:01:26 2026-06-21 12:08:50.584  37225   4878      13.10      7359
+(0.1s)
+===== 23_music.sql
+      kind           id             channel                                                                                            title   n             artist  n_videos
+0    video  QvfBKasKCwM      Spiel und Zeug                                    Watchparty: Apples „Weiter voraus“ Event mit iPhones 14 & Co.   5                NaN      <NA>
+1    video  fMWwaf90bxg  SmartHome yourself       Welche Govee Stehlampe für Dein Smart Home? Kaufberatung mit Home Assistant, Matter & MQTT   3                NaN      <NA>
+2    video  txgHJpG4ON4   Steuer dein Leben                                               Vom Skeptiker zum Meditieren? 🧘 Mein 30-Tage-Fazit   2                NaN      <NA>
+3    video  tEoUYH4v06w             achNina  Leuchtende Ohrringe für Halloween🐈‍⬛🎃 Es ist endlich wieder die richtige Jahreszeit für sowas 😁   1                NaN      <NA>
+4    video  tvSIAndIPVk   Meine smarte Welt                                                                     Unboxing Eightree Smart Plug   1                NaN      <NA>
+5   artist          NaN                 NaN                                                                                              NaN  38  Anno Domini Beats        38
+6   artist          NaN                 NaN                                                                                              NaN  20       Corbyn Kites        20
+7   artist          NaN                 NaN                                                                                              NaN  15             Spence        15
+8   artist          NaN                 NaN                                                                                              NaN  11   Pascal Letoublon        11
+9   artist          NaN                 NaN                                                                                              NaN   7        Dylan Sitts         7
+10  artist          NaN                 NaN                                                                                              NaN   6             Dyalla         6
+11  artist          NaN                 NaN                                                                                              NaN   5        spring gang         5
+12  artist          NaN                 NaN                                                                                              NaN   5               Ooyy         5
+(0.0s)
+===== 24_comments.sql
+             kind     video_id            channel                                                                              title  total_fetched  maxviews  per_1000 poll_tier
+0  most collected  rg2kWAtSZ7Y        CTech&Media  Pokemon Go GPS Hack ANDROID (NO ROOT)(Einfachste Methode) | German | CTechTV | 4K           1312    172817       7.6      cold
+1  most collected  _QTtjkldhZs            simon42                 Home Assistant auf Intel NUC installieren (Generic x86-64 / HA OS)           1120    193816       5.8      cold
+2  most collected  vYVVRySM0B0            simon42                  Home Assistant Grundlagen für Anfänger - From Zero to Hero 🦸‍♂️           1083    613178       1.8      cold
+3  most collected  EsNPqoHAjs0            simon42                Warum Home Assistant auf ProxMox die BESTE & schnellste 🚀 Wahl ist!           1078    379560       2.8      cold
+4  most collected  C8Jrs3kvFa4            simon42        😲 ENDLICH: Der Fensterkontakt, der mehr kann! (offen, gekippt, geschlossen)           1055    141426       7.5      cold
+5  per 1000 views  06kK3Cs0dnI  Alles Automatisch                               Ein Kommentar, ein Zertifikat und eine Bitte an euch             49      1483      33.0      warm
+6  per 1000 views  qI7Be57Dvdw     technik inside                                            30.000 Abonennten Special + Gewinnspiel             81      3092      26.2      warm
+7  per 1000 views  iKLxKj3X1co            smattex                               Matter Smart Home: Einfach, Günstig & Sicher #shorts             24      1516      15.8      warm
+8  per 1000 views  bo-irY3jnMw  Alles Automatisch                      SwitchBot Gewinnspiel - Lock Ultra, Keypad Vision & Hub Mini!             21      1473      14.3      warm
+9  per 1000 views  Vj96PHizqTI  Flotomation | Flo                   Mein Proxmox war im Urlaub down! Und somit auch Home Assistant 🫠             15      1129      13.3      warm
+(0.1s)
+===== 25_subscribers.sql
+                  channel_id                                            channel  start_day  start_subs  last_subs    gain  gain_pct  last_video_count
+0   UC-5KmnMSdcO0w1ignxi4Ofw                                Tipps, Tests & News 2026-06-20      296000     437000  141000      47.6              2299
+1   UCM1jNA8DM90LE4ywxBe8RmA                                     Spiel und Zeug 2026-06-20      404000     417000   13000       3.2               704
+2   UCiU--5PKQOMdfMTG7dTKc7g                                            simon42 2026-06-20      208000     269000   61000      29.3               401
+3   UC1t9VFj-O6YUDPQxaVg-NkQ                                           c't 3003 2026-06-20      250000     261000   11000       4.4               487
+4   UCvU3GpIlqhoO64SKM53LEYw                                         WeLoveTech 2026-06-20      226000     253000   27000      11.9               942
+5   UCKubwNhhZgd7tn9K8VdwxkQ                                       SmartHomeFox 2026-06-20       85800     139000   53200      62.0               963
+6   UCRDCsZvUg75Bibp9qYbHivw                                    haus:automation 2026-06-20      136000     137000    1000       0.7               615
+7   UCaI0fhScgG93rrjX0J5hr9w                                 SmarthomeAssistent 2026-06-20      107000     110000    3000       2.8              1535
+8   UCGzvjCcqc9U6KkmgNx9t6VA                    Daniel Klozbücher / IT-ION GmbH 2026-06-20       74700      77400    2700       3.6               619
+9   UCYh0OOdITnYFgkO_vjuvupA                                         verdrahtet 2026-06-20       71000      71300     300       0.4               699
+10  UCz2tJ0QDNx8uA189xvMyMfA                                            achNina 2026-06-20       66900      67200     300       0.4               192
+11  UC0zj_ofOhrOkkXgLCRpOiBw                                    Stecker Checker 2026-06-20       50400      59300    8900      17.7               189
+12  UC9GhECy9pXpEnzedm_w07wA                                          Smartzeug 2026-06-20       35800      41700    5900      16.5               307
+13  UC6tOdC66bmw1PTYZ9Mxup0g                                  Steuer dein Leben 2026-06-20       39000      38500    -500      -1.3               610
+14  UCkwdS6Kc2yibIyjM04A0bFQ                                  smart home & more 2026-06-20       36000      36700     700       1.9               133
+15  UCd-TcFifNC20TrnEiESNumw                                 SmartHome yourself 2026-06-20       35000      35600     600       1.7               420
+16  UC0rgZGosPuTxo2sWM-8KLOg                                     technik inside 2026-06-20       25300      32100    6800      26.9               188
+17  UCvgSyOl0NdnpBEYF7fX7Y_A                                           Alex Kly 2026-06-20       24300      28100    3800      15.6               476
+18  UCM7eEwh4LABV-lnG2yRdVFA                                 smarterkram | Olli 2026-06-20       21300      27900    6600      31.0               144
+19  UCmFmdM1ZMo0xJW-A4vMrcfw  Jan Pörtner - Smart Home | Heimnetzwerk | Technik 2026-06-20       25600      27300    1700       6.6               465
+20  UC9rJWdu8-jyyxo73DPevpKg                                         Smart-Live 2026-06-20       25500      26900    1400       5.5               421
+21  UCJJ0fiqPkZ3obx-JWU13YJQ                                     Marc testet... 2026-06-20       24400      24900     500       2.0               351
+22  UCNvXHh8fiVdYo4NkbHph-9w                                           smartrev 2026-06-20       24100      24500     400       1.7               734
+23  UCGhqHo8Qfv1WSqFvK2eLugA                                           Techpool 2026-06-20       19000      20800    1800       9.5               599
+24  UCoOZ8x60iJYz8aqpKZJ5Mkw                                        CTech&Media 2026-06-20       18100      20600    2500      13.8               679
+25  UCgqVMEUtOJTby0udjMA_PYA                                        appgefahren 2026-06-20       15800      17000    1200       7.6              2035
+26  UCOyx07uWVpEgQClNRz2x-gA                                  Alles Automatisch 2026-06-20       13400      15100    1700      12.7               444
+27  UC8RvGxjoMXrUj5g6TTkJMEw                                         Smart Dome 2026-06-20       14200      14300     100       0.7               209
+28  UCe06G4hqXjUlYhB-rDmns4g                              Tristans Smartes Heim 2026-06-20       13800      14300     500       3.6               304
+29  UCJyUUL1IvGZCMTKK_nAIINA                                  pixeledi Tech Hub 2026-06-20       11400      14100    2700      23.7              2775
+30  UCXKmTBTiP4rH3hjGgyDH98Q                                        TechLicious 2026-06-20       14200      14100    -100      -0.7               173
+31  UCVYMlBWR5WRXQBRwWeFLn0A                                  T-Flow Smart Home 2026-06-20       10500      11300     800       7.6               295
+32  UCl-yo1WhrZcGeCJF90jlUvg                                    Kleines Zuhause 2026-06-20       11000      11100     100       0.9                83
+33  UCDkSQpc1PUXPY0ipXTDUKjA                                            smattex 2026-06-20        7630      10700    3070      40.2               403
+34  UC5skEvfXKjNRnxtd5M5Yv9Q                                       Aber Einfach 2026-06-20        9210       9490     280       3.0               210
+35  UCPpzG1lA071gQegxfKoKiqQ                                  Meine smarte Welt 2026-06-20        7990       8540     550       6.9               254
+36  UCrtm7z0VFSjLSMMgjHTOcGA                                      SmarterAtHome 2026-06-20        6600       6580     -20      -0.3                82
+37  UCUCb8xPz36YBQrwlixHrZfw                                     Niels Maseberg 2026-06-20        3160       3990     830      26.3                 9
+38  UCO7l1F-8kyiveCXyqlj96CA                                  Flotomation | Flo 2026-06-20        3240       3540     300       9.3               315
+39  UCiIVot3G9fFiKBTQB9THP7w                                    Smart Home Nerd 2026-06-20        2540       3530     990      39.0                83
+40  UC66phreQvczj6k74rwLCqLQ                                    Carsten's world 2026-06-20         921       2880    1959     212.7                65
+41  UCbyW8m3hBRICIf4Oi4ZXN1g                             Tech_Sweety I Svetlana 2026-06-20        2200       2320     120       5.5               129
+42  UC78B-KYk8lu9wCpJrMfY6aA                                        PowerHausAI 2026-06-20        1120       1370     250      22.3                28
+43  UC-y96Krw0FjF9nJpF4Nbh9g       Tech:Things - Vieles Rund um Technik-Gadgets 2026-06-20         837        906      69       8.2                33
+44  UCQFKC_zmRnhR3DcGL4JtWuQ                                     Richard Polzer 2026-06-20         575        583       8       1.4                29
+45  UCXHn09U_ix_Lk4URSoAiDig                                        FERNBEDIENT 2026-06-28           3        103     100    3333.3                 9
+46  UCkiS_mf8Y6YkkVThPIn8uDQ                                         SmartHütte 2026-06-20          13         18       5      38.5                38
+(0.0s)
+===== 26_videos_per_channel.sql
+                  channel_id                                            channel  videos  shorts  long_form
+0   UCJyUUL1IvGZCMTKK_nAIINA                                  pixeledi Tech Hub    2777    2256        521
+1   UC-5KmnMSdcO0w1ignxi4Ofw                                Tipps, Tests & News    2301    1052       1249
+2   UCgqVMEUtOJTby0udjMA_PYA                                        appgefahren    2032     463       1569
+3   UCaI0fhScgG93rrjX0J5hr9w                                 SmarthomeAssistent    1537     247       1290
+4   UCKubwNhhZgd7tn9K8VdwxkQ                                       SmartHomeFox     965     700        265
+5   UCvU3GpIlqhoO64SKM53LEYw                                         WeLoveTech     942      34        908
+6   UCNvXHh8fiVdYo4NkbHph-9w                                           smartrev     735      71        664
+7   UCM1jNA8DM90LE4ywxBe8RmA                                     Spiel und Zeug     704      71        633
+8   UCYh0OOdITnYFgkO_vjuvupA                                         verdrahtet     700      60        640
+9   UCoOZ8x60iJYz8aqpKZJ5Mkw                                        CTech&Media     679      12        667
+10  UCGzvjCcqc9U6KkmgNx9t6VA                    Daniel Klozbücher / IT-ION GmbH     620      30        590
+11  UCRDCsZvUg75Bibp9qYbHivw                                    haus:automation     615     110        505
+12  UC6tOdC66bmw1PTYZ9Mxup0g                                  Steuer dein Leben     610     253        357
+13  UCGhqHo8Qfv1WSqFvK2eLugA                                           Techpool     599      65        534
+14  UC1t9VFj-O6YUDPQxaVg-NkQ                                           c't 3003     487     173        314
+15  UCvgSyOl0NdnpBEYF7fX7Y_A                                           Alex Kly     476     386         90
+16  UCmFmdM1ZMo0xJW-A4vMrcfw  Jan Pörtner - Smart Home | Heimnetzwerk | Technik     468     277        191
+17  UCOyx07uWVpEgQClNRz2x-gA                                  Alles Automatisch     444     137        307
+18  UC9rJWdu8-jyyxo73DPevpKg                                         Smart-Live     421      78        343
+19  UCd-TcFifNC20TrnEiESNumw                                 SmartHome yourself     420     106        314
+20  UCDkSQpc1PUXPY0ipXTDUKjA                                            smattex     409     331         78
+21  UCiU--5PKQOMdfMTG7dTKc7g                                            simon42     401      96        305
+22  UCJJ0fiqPkZ3obx-JWU13YJQ                                     Marc testet...     352      54        298
+23  UCO7l1F-8kyiveCXyqlj96CA                                  Flotomation | Flo     316     276         40
+24  UC9GhECy9pXpEnzedm_w07wA                                          Smartzeug     309      51        258
+25  UCe06G4hqXjUlYhB-rDmns4g                              Tristans Smartes Heim     304      93        211
+26  UCVYMlBWR5WRXQBRwWeFLn0A                                  T-Flow Smart Home     289      96        193
+27  UCPpzG1lA071gQegxfKoKiqQ                                  Meine smarte Welt     254     148        106
+28  UC5skEvfXKjNRnxtd5M5Yv9Q                                       Aber Einfach     211      50        161
+29  UC8RvGxjoMXrUj5g6TTkJMEw                                         Smart Dome     209      92        117
+30  UCz2tJ0QDNx8uA189xvMyMfA                                            achNina     192     152         40
+31  UC0rgZGosPuTxo2sWM-8KLOg                                     technik inside     190      38        152
+32  UC0zj_ofOhrOkkXgLCRpOiBw                                    Stecker Checker     189      27        162
+33  UCXKmTBTiP4rH3hjGgyDH98Q                                        TechLicious     178       7        171
+34  UCM7eEwh4LABV-lnG2yRdVFA                                 smarterkram | Olli     151      15        136
+35  UCkwdS6Kc2yibIyjM04A0bFQ                                  smart home & more     133       2        131
+36  UCbyW8m3hBRICIf4Oi4ZXN1g                             Tech_Sweety I Svetlana     129      38         91
+37  UCl-yo1WhrZcGeCJF90jlUvg                                    Kleines Zuhause      83       0         83
+38  UCiIVot3G9fFiKBTQB9THP7w                                    Smart Home Nerd      83       0         83
+39  UCrtm7z0VFSjLSMMgjHTOcGA                                      SmarterAtHome      82       5         77
+40  UC66phreQvczj6k74rwLCqLQ                                    Carsten's world      65      32         33
+41  UCkiS_mf8Y6YkkVThPIn8uDQ                                         SmartHütte      38       0         38
+42  UC-y96Krw0FjF9nJpF4Nbh9g       Tech:Things - Vieles Rund um Technik-Gadgets      33       1         32
+43  UCQFKC_zmRnhR3DcGL4JtWuQ                                     Richard Polzer      29       3         26
+44  UC78B-KYk8lu9wCpJrMfY6aA                                        PowerHausAI      28       0         28
+45  UCXHn09U_ix_Lk4URSoAiDig                                        FERNBEDIENT      12      10          2
+46  UCUCb8xPz36YBQrwlixHrZfw                                     Niels Maseberg       9       0          9
+(0.0s)
+===== 27_descriptions.sql
+                                                      kind     video_id                                            channel                                                                                                title     n
+0                                                  longest  pK2DeJStDVM                                         WeLoveTech  ECOVACS DEEBOT X12 OmniCyclone Test | Flecken einweichen und wegwischen – High-End Saugroboter 2026  5000
+1                                                  longest  K334Q0EBLt4                                         WeLoveTech        DJI Osmo Mobile 8P Test | Osmo FrameTap & KI Tracking für perfekte Smartphone Videos im Check  5000
+2                                                  longest  EH0jM3TrYYE                                         WeLoveTech          AutoFull M6 Ultra+ 2.0 Test 🪑 Gamingstuhl mit Shiatsu-Massage, Zero Gravity & Sitzbelüftung  5000
+3                                                  longest  cBOZQULTHjk                                          Smartzeug                   Dreame L10S Ultra Gen2 Review & Erfahrungsbericht - Flaggschiff-Killer auf Mission  5000
+4                                            most versions  wUQBquBVnCY                                           Alex Kly                                                         Schluss mit Cloud: Die Wahrheit der IFA 2026     7
+5                                            most versions  EZ2Jv3BPMlI                                          Smartzeug                                           IFA 2026 ist komplett ESKALIERT! Jeder macht jetzt ALLES?!     5
+6                                            most versions  OlWZ8M_bpvo                                           Alex Kly                                                    30 Euro Display schlägt 500 Euro iPad an der Wand     5
+7                                            most versions  X2c2YN0bVlI                                     technik inside                                            Die Zukunft zum Anfassen: IFA 2026 Smart Home Highlights!     4
+8                                               most links  elPoCEJrubI  Jan Pörtner - Smart Home | Heimnetzwerk | Technik  Cloudflare down, Sicherheitslücke bei UniFi Access, Black Friday Deals 2025 | Jans Netzwerk News #3    79
+9                                               most links  usmqmgf1qIs                                          Smartzeug                       Smart Home Guide 2026: Welche Geräte sich WIRKLICH lohnen ✅ und welche nicht 😱    76
+10                                              most links  nMrV54izIIM  Jan Pörtner - Smart Home | Heimnetzwerk | Technik            Amazon Leo vs. Starlink? | 3D Drucker | UniFi Travel Router | Jans Netzwerk News Folge #5    74
+11                                              most links  xJCw2bbqSEY  Jan Pörtner - Smart Home | Heimnetzwerk | Technik                 UniFi Einsteiger Setup | Was ist ein gutes Setup für den Einstieg in die UniFi Welt?    73
+12  videos with a description at the 5 000-character limit          NaN                                                NaN                                                                                                  NaN     7
+(0.2s)
+===== 28_transcript_records.sql
+                kind     video_id              channel                                                                                 title      val                                                                 extra  duration_s
+0         most words  mP6Gorp-uaU    Alles Automatisch             Home Assistant ABC - Das komplette Einsteiger Tutorial für Home Assistant  51996.0                                                                   NaN       16606
+1         most words  _dD0Bj2k2gU   SmartHome yourself                                    Das erste mal Home Assistant installieren (Teil 2)  44707.0                                                                   NaN       21491
+2         most words  F6PbNb9wZ-M           verdrahtet                                            Live PV-Quartett - Wer gewinnt im Oktober?  35035.0                                                                   NaN       11635
+3         most words  vNkwpJFkBa4             c't 3003                         Wir beantworten eure Fragen zu Homeservern (und bauen welche)  33224.0                                                                   NaN       11045
+4   fillers per 1000  kBmjrF60ZPg           verdrahtet                                   WsDDSh - Kuber .... WAS ?!?  | verdrahtet.info [4K]    145.4                                                           949 of 6529        2502
+5   fillers per 1000  0WHQNolDuqE           verdrahtet  WsDDSh - Patricks Home Assistant Visualisierung haut mich um! | verdrahtet.info [4K]    130.9                                                           782 of 5975        2285
+6   fillers per 1000  angIX9PZBcA             c't 3003                                      KI-Fakes und nice Linux-Notebooks | c't 4004 #20    122.1                                                         1656 of 13563        5153
+7   fillers per 1000  YQu2C0KWSpI             c't 3003                                             Das Geheimnis von Ox Alpha | c't 4004 #36    118.8                                                         1554 of 13077        4923
+8       longest word  MKvDdsa6oyY             c't 3003                                                    Endlich Leben im Griff 🤓 | Anytype     68.0  projektmanagement-privatorganisations-tools-wissensmanagement-dinger        1088
+9       longest word  Ttbl6Jx4ltQ             c't 3003                                      So schnell wird (d)ein Fahrrad zu Elektroschrott     47.0                       always-connected-internet-of-things-smart-trend         514
+10      longest word  tsgAAS0dz_0             c't 3003                                                               128 GB für lokale KI? 😳     47.0                       gaming-pc-aliensäure-militär-irgendwas-ästhetik         796
+11      longest word  JPC6WHL3bnI             c't 3003                                       Rabbit R1 im Test: Die Wahrheit hinter dem Hype     47.0                       open-source-browser-automatisierungs-bibliothek        1197
+12      longest word  8_BbQXKg2wk             c't 3003                                                             Ohne kann ich nicht mehr!     46.0                        bluetooth-low-energy-hallo-hier-bin-ich-signal        1058
+13      longest word  MagmtiTOWiM             c't 3003                                                        Warum ist das so schwierig?! 😥     46.0                        stock-foto-linkedin-motivationsbild-shit-mäßig        1718
+14      longest word  NCpylBZu8HM             c't 3003                            Raspi 5 kann PS2, Wii und Ubuntu! | Eine Woche Alltagstest     45.0                         lieblings-spieleemulations-linux-distribution         651
+15      longest word  aOVxZRGzab8             c't 3003                                                    Weltuntergang feat. Detlef D. Slop     43.0                           zivilisationsuntergangswahrscheinlichkeiten        6177
+16      longest word  39rTfPV58F4             c't 3003                                                Ich habe mir einen KI-Cluster gebaut 😱     42.0                            gigabit-pro-sekunde-thunderbolt-verbindung        1033
+17      longest word  vMykpEYmsv8             c't 3003                                                RTX Spark im Test: Der MacBook-Killer?     42.0                            x86-für-arm-rechner-kompatibilitätsschicht        1191
+18      longest word  Iuf0K7tAWJg             c't 3003                                       Alle Browser kriegen KI (und wollen eure Daten)     41.0                             datenschutz-versus-perplexity-comet-thema        1030
+19      longest word  A8N3zKUJ0yE             c't 3003                                           So läuft DeepSeek lokal mit voller Qualität     41.0                             mathematisch-technisch-programmiermäßigen        1439
+20     longest pause  lorZ5mZzTCk   SmartHome yourself             KiCad Feedback,  User-Fragen, Ausblick, Home Assistant (was ist möglich?)    906.1                                                           at s 2279.0       11760
+21     longest pause  F9mfGhd3qx4  Tipps, Tests & News             Star Citizen - PU 3.9 - 5125346 - GamePlay - unterwegs mit der Prospector    397.5                                                           at s 3602.0        4887
+22     longest pause  Z5Z-LBvN0Ak  Tipps, Tests & News                                           Star Citizen - GamePlay - PTU 3.8.2.4511368    359.0                                                           at s 2347.0        4132
+23     longest pause  OR-xhAgvxVg  Tipps, Tests & News                         Star Citizen - versteckte Handelsterminals - PU 3.8.1.4451215    295.2                                                           at s 2431.0        4003
+24     longest pause  p2sWtAIvw6Y          CTech&Media                                               Smarthome 2020 - Lets Talk - LiveStream    280.0                                                           at s 2392.0        4368
+25     longest pause  lTiFSxiAIfk  Tipps, Tests & News                                                E - BIKE TUNING - SpeedChip - Bosch CX    267.9                                                            at s 496.0        3218
+(2.6s)
+===== 29_heatmap.sql
+                                     kind     video_id                          channel                                                                                 title     val  minute_at  video_min
+0                   peak furthest (share)  5r5hggPLRr0               SmarthomeAssistent                 iRobot, Vorwerk & Dyson - Warum es NICHT DIE BESTEN SAUGROBOTER sind!  99.000       57.4       58.0
+1                   peak furthest (share)  KF6mNQNiGog                         Alex Kly                                                Top 4 Hardware für Home Assistant 2026  99.000       46.0       46.5
+2                   peak furthest (share)  pzRiCL9yGKU                   Spiel und Zeug                       Worx Landroid einrichten und Begrenzungsdraht verlegen - SO500i  99.000       20.8       21.0
+3                   peak furthest (share)  Q_Vp80oAJek                   Spiel und Zeug                                                          Ich habe Geschenke für dich!  99.000       20.5       20.7
+4                   peak furthest (share)  tbY3F988pgc                   Spiel und Zeug                                                         Macbook Air M1 nach 2 Monaten  99.000       18.4       18.6
+5                   peak furthest (share)  By9XWOQ136E                   Spiel und Zeug                                                    1099€ für einen Familien-Roboter?!  99.000       15.2       15.3
+6                 peak furthest (minutes)  vNkwpJFkBa4                         c't 3003                         Wir beantworten eure Fragen zu Homeservern (und bauen welche)  85.000      156.5      184.1
+7                 peak furthest (minutes)  tN8hTsJt6BU                         c't 3003                                           ALLE können programmieren! (kein Clickbait)  93.000      137.2      147.5
+8                 peak furthest (minutes)  sdeKJbnWb9M                         c't 3003                                      Keno versucht (!) seinen Rechner zusammenzubauen  47.000      125.4      266.8
+9                 peak furthest (minutes)  5r5hggPLRr0               SmarthomeAssistent                 iRobot, Vorwerk & Dyson - Warum es NICHT DIE BESTEN SAUGROBOTER sind!  99.000       57.4       58.0
+10                   highest median score  SaL87kEqZ4Y              Tipps, Tests & News                                   HTC One vs. Samsung S3 - Audio recording comparison   0.788        NaN        0.8
+11                   highest median score  UpmpD6N_FDU               SmarthomeAssistent                              Philips Hue Lampen - Kopplungsmodus & Reset - So geht's!   0.649        NaN        2.5
+12                   highest median score  LlqJbJzI3eU                     SmartHomeFox                                                    Vorwerk Kobold vk7: Aufsatzwechsel   0.628        NaN        0.3
+13                   highest median score  t1PDIvc2Pc4                     Aber Einfach                         Zeitschaltuhr einstellen... einfach erklärt, wie du es machst   0.606        NaN        2.3
+14  highest median score, video >= 10 min  GMOyTYCfovU                  haus:automation                                                          KNX - MDT-Glastaster II (#6)   0.574        NaN       21.9
+15  highest median score, video >= 10 min  luVC_yfDV8M                       verdrahtet  ESPresence - So weiß Dein SmartHome, in welchem Raum Du bist! | verdrahtet.info [4K]   0.511        NaN       27.8
+16  highest median score, video >= 10 min  JgrPcQIQuF8  Daniel Klozbücher / IT-ION GmbH                     Nginx Proxy Manager - Reverse Proxy mit grafischer Oberfläche GUI   0.499        NaN       22.1
+17   videos whose peak is the last marker          NaN                              NaN                                                                                   NaN  17.000        NaN     2037.0
+(0.0s)
+===== 30_thumbnails.sql
+          kind     video_id                                       channel                                                                                                title     val     extra
+0        bytes  TzSa1LfclGw                                    WeLoveTech            NAVEE XT5 Max Test – Offroad E-Scooter mit 12-Zoll Reifen, Federung & 2.200 Peak Leistung  535060  1280x720
+1        bytes  UkXc4qeTWNg                                    WeLoveTech            Natural Expressions Performance 7 🌱 Die fast perfekte Hinderniserkennung im Extrem - Test  474575  1280x720
+2        bytes  wUQBquBVnCY                                      Alex Kly                                                         Schluss mit Cloud: Die Wahrheit der IFA 2026  462637  1280x720
+3        bytes  ig-viHywRNk  Tech:Things - Vieles Rund um Technik-Gadgets                          Mähroboter iSward G30 (GX) im Test: Die RTK-Überraschung einer neuen Marke?  439648  1280x720
+4        faces  PGz-Us3QSzM                                      Techpool                Keychron K2 HE mit Hall Effect Switches - Unboxing, erster Eindruck & Tastenvergleich      14      1280
+5        faces  ACm6dJWYils                                  SmartHomeFox                                    Joe vs Roboter 🥊🤖 Das wohl verrückteste Boxing-Match der CES 2026      10      1280
+6        faces  Sd3-08GvUZ8                                      smartrev     Deine 2 Lieblingsprodukte aus 2022? Für was würdest du dich entscheiden? 9 YT Kollegen gefragt..       9       360
+7        faces  uG97JntKPoY                             Flotomation | Flo                                                                                  4 Jahre Flotomation       9      1280
+8        faces  OQlXKuDsJIA                                      smartrev  Anwesenheitssteuerung - schwieriges Thema? Einführung und erste Tipps für Anfänger und Semi - Teil1       9       360
+9        faces  XnG2X3FVynQ                                Marc testet...                        Das sind die Menschen hinter Zendure! Neue Produkte auf der #intersolar  2025       9      1280
+10  text words  6SrTzvShKoU                             pixeledi Tech Hub                             Visidata das Tool für schnelle Analysen und Datenbearbeitung im Terminal     286     0.243
+11  text words  w1t1tKiMCvE                             pixeledi Tech Hub                                                                    pursaslicer nur mehr als flatpak?     194     0.296
+12  text words  s2dDu7SczhU                             pixeledi Tech Hub                                                         No-STD in Rust: Bare Metal Herausforderungen     138     0.312
+13  text words  BxV57TTUKmI                             pixeledi Tech Hub                                                                    Open Source Tools supporten lohnt     134     0.315
+14  text words  7Ym5i91K2iA                             pixeledi Tech Hub                                                                      KI-Fehler in Beratungsberichten     122     0.304
+15  text words  z9wp3kvSRoA                             pixeledi Tech Hub                                                                  Claude Code Limits schnell erreicht     110     0.156
+(0.1s)
+===== 31_community_posts.sql
+     kind                channel_id            channel                               post_id                                                                                     post_text        n      votes_text
+0   posts  UC6tOdC66bmw1PTYZ9Mxup0g  Steuer dein Leben                                   NaN                                                                                           NaN     25.0             NaN
+1   posts  UC9rJWdu8-jyyxo73DPevpKg         Smart-Live                                   NaN                                                                                           NaN     25.0             NaN
+2   posts  UCvgSyOl0NdnpBEYF7fX7Y_A           Alex Kly                                   NaN                                                                                           NaN     24.0             NaN
+3   posts  UCPpzG1lA071gQegxfKoKiqQ  Meine smarte Welt                                   NaN                                                                                           NaN     23.0             NaN
+4   posts  UCRDCsZvUg75Bibp9qYbHivw    haus:automation                                   NaN                                                                                           NaN     23.0             NaN
+5    poll  UCM1jNA8DM90LE4ywxBe8RmA     Spiel und Zeug  Ugkxa0dqRBQ_dT_zyLp-coa4zbRW_L8f2Ach                                                         Bist du interessiert an der Switch 2?  14344.0  14.344 Stimmen
+6    poll  UCM1jNA8DM90LE4ywxBe8RmA     Spiel und Zeug  UgkxeR-09oAb53YiyJ0hGBNVFyOWPVgynxWx                                                        Kauft ihr euch eine Nintendo Switch 2?   6916.0    6916 Stimmen
+7    poll  UCM1jNA8DM90LE4ywxBe8RmA     Spiel und Zeug  UgkxEprwk0DxQVTPFG0XIWgiCnBLl7mZgAo-                        Hallo, wie ist denn deine Schuhgröße? (Ich versuche mich an Smalltalk)   5339.0    5339 Stimmen
+8    poll  UCM1jNA8DM90LE4ywxBe8RmA     Spiel und Zeug  Ugkx7UgbO87LCNH8WHSNeGlxc_JSlcp6jHlb                          Zu welchem Thema würde dich ein 3D-Druck-Rundumschlag interessieren?   3468.0    3468 Stimmen
+9    poll  UCiU--5PKQOMdfMTG7dTKc7g            simon42  UgkxcKh2C_rUHUh4XT8DUQTXOB5whrStg1Oj    Neues Jahr, neues Smart Home! 🥂🏠 Wir alle kennen es: Wie viele angefangene HA-Projekte lie   3376.0    3376 Stimmen
+10   poll  UCiU--5PKQOMdfMTG7dTKc7g            simon42  UgkxEEfODBTYJ9yCKs5VV_Cqnl-bsCAJnavY  🗑️ Wie erinnert ihr euch an die Müllabholung?\n\nBei uns war das früher immer dasselbe Spiel   3190.0    3190 Stimmen
+(0.0s)
+===== 32_observations.sql
+               kind                        id            channel                                                                                                title     n    obs_day
+0        video rows               VDdIIwX_ayg           smartrev                     FP400 Presence in Home Assistant / Apple ohne Aqara Hub? Sowie FAQ von euch etc.  3390        NaT
+1        video rows               E7gpStceynM  Alles Automatisch                                             Wärmepumpe in Home Assistant: jeder Sensor in 10 Minuten  2066        NaT
+2        video rows               qQkR3ZaHKQU  Alles Automatisch                                  EVCC endlich in Home Assistant: Dashboard Steuerung einfach erklärt  2060        NaT
+3        video rows               IkaVkqFs1JE  Alles Automatisch  EVCC: Mein Auto lädt jetzt gratis mit Sonnenstrom - Dein kompletter Setup Guide zum Überschussladen  2057        NaT
+4  channel day rows  UCoOZ8x60iJYz8aqpKZJ5Mkw        CTech&Media                                                                                                  NaN   393 2026-06-01
+5  channel day rows  UCkwdS6Kc2yibIyjM04A0bFQ  smart home & more                                                                                                  NaN   371 2026-06-01
+6  channel day rows  UCoOZ8x60iJYz8aqpKZJ5Mkw        CTech&Media                                                                                                  NaN   369 2026-05-31
+7  channel day rows  UCYh0OOdITnYFgkO_vjuvupA         verdrahtet                                                                                                  NaN   363 2026-06-01
+(0.2s)
+===== 33_time_to_notice.sql
+                              kind           id                                       channel                                                                                            title        published_at              first_seen_at  lag_days       lag_min  is_short  in_blackout
+0                          longest  CWdQZ1HNbcQ                             pixeledi Tech Hub           LVGL 8 auf dem CrowPanel von @Elecrow  Vom Setup zur eigenen Touch-Oberfläche Teil 2/2 2026-08-14 11:15:09 2026-10-12 11:09:25.239243      59.0  84954.270000     False         True
+1                          longest  WYwpzGK32Q8                             pixeledi Tech Hub                        ESP32-P4 als Offline-Sprachassistent mit PicoTTS | @Waveshare Electronics 2026-08-11 07:26:10 2026-10-02 05:58:32.697108      51.9  74792.380000     False         True
+2                          longest  9q32mSBmYYM                             pixeledi Tech Hub                                         Node-RED Flows direkt per API ändern? So einfach geht's! 2026-08-24 07:25:43 2026-10-09 17:39:25.536757      46.4  66853.710000     False        False
+3                          longest  g4EloEzQVHo                             pixeledi Tech Hub                                      Zauberwürfel mit ESP32 verbinden: BLE-Protokoll analysieren 2026-08-19 14:05:12 2026-09-29 10:58:56.674208      40.9  58853.740000     False        False
+4                          longest  qp-oLxPBC7g                             pixeledi Tech Hub                                                LVGL ohne Library-Chaos: So geht’s mit PlatformIO 2026-08-19 13:29:12 2026-09-27 09:51:14.493855      38.8  55942.040000     False        False
+5                          longest  gKP4g-QkWK0                             pixeledi Tech Hub                                          FreeRTOS: Welche Stackgröße braucht mein Task wirklich? 2026-08-03 12:11:35 2026-09-10 07:37:44.910631      37.8  54446.170000     False        False
+6         longest outside blackout  9q32mSBmYYM                             pixeledi Tech Hub                                         Node-RED Flows direkt per API ändern? So einfach geht's! 2026-08-24 07:25:43 2026-10-09 17:39:25.536757      46.4  66853.710000     False        False
+7         longest outside blackout  g4EloEzQVHo                             pixeledi Tech Hub                                      Zauberwürfel mit ESP32 verbinden: BLE-Protokoll analysieren 2026-08-19 14:05:12 2026-09-29 10:58:56.674208      40.9  58853.740000     False        False
+8         longest outside blackout  qp-oLxPBC7g                             pixeledi Tech Hub                                                LVGL ohne Library-Chaos: So geht’s mit PlatformIO 2026-08-19 13:29:12 2026-09-27 09:51:14.493855      38.8  55942.040000     False        False
+9         longest outside blackout  gKP4g-QkWK0                             pixeledi Tech Hub                                          FreeRTOS: Welche Stackgröße braucht mein Task wirklich? 2026-08-03 12:11:35 2026-09-10 07:37:44.910631      37.8  54446.170000     False        False
+10                 shortest (>= 0)  z-1XkmIvQmY                                      Alex Kly                            30 Pflanzen gießen ohne Wasserhahn: So läuft die perfekte Bewässerung 2026-06-12 16:25:51 2026-06-12 16:26:03.885315       0.0      0.210000     False        False
+11                 shortest (>= 0)  pUgs3ecOUY8                             T-Flow Smart Home                                     Kann DAS gut gehen?! 11kW Wallbox, Unterverteilung aus '92 😨 2026-06-19 20:24:30 2026-06-19 20:24:44.858403       0.0      0.250000     False        False
+12                 shortest (>= 0)  3t-4YM1ei4o  Tech:Things - Vieles Rund um Technik-Gadgets  MOVA ViAX 500 - kann er eine zweite Zone über einen 30 m langen und 1 m schmalen Weg erreichen? 2026-08-21 15:48:43 2026-08-21 15:48:59.788292       0.0      0.280000     False        False
+13                 shortest (>= 0)  Uxh1hDFuuWU                           Tipps, Tests & News     Solar Lichterkette im 3er Set – 30 Meter Gartenbeleuchtung ohne Steckdose #SolarLichterkette 2026-07-29 13:06:42 2026-07-29 13:07:04.307880       0.0      0.370000     False        False
+14  negative (seen before publish)          NaN                                           NaN                                                                                              155                 NaT                        NaT       NaN -80824.548003      <NA>         <NA>
+15                               n          NaN                                           NaN                                                                                             2906                 NaT                        NaT       NaN      7.404433      <NA>         <NA>
+(0.0s)
+===== 34_busiest_upload_day.sql
+                 channel_id                                            channel upload_day  uploads  shorts   example_id
+0  UCmFmdM1ZMo0xJW-A4vMrcfw  Jan Pörtner - Smart Home | Heimnetzwerk | Technik 2026-09-07       63      63  0dGeytSiQK8
+1  UC-5KmnMSdcO0w1ignxi4Ofw                                Tipps, Tests & News 2026-06-05       30      28  0mVP82D2v9g
+2  UCkiS_mf8Y6YkkVThPIn8uDQ                                         SmartHütte 2026-02-24       27       0  A0_13IvBFNE
+3  UCO7l1F-8kyiveCXyqlj96CA                                  Flotomation | Flo 2025-01-10       26      26  2WcTDsYj65o
+4  UCKubwNhhZgd7tn9K8VdwxkQ                                       SmartHomeFox 2025-01-10       25      25  4qTxXPelY8c
+5  UC-5KmnMSdcO0w1ignxi4Ofw                                Tipps, Tests & News 2026-06-23       21      18  53UnRbQAgwU
+(0.0s)
+===== 35_longest_ab_bundle.sql
+                  kind     video_id            channel                                                                       title              first_seen_at            last_seen_at  days  observation_n
+0  non-canonical title  MG0QDxCwWZo     Marc testet...  Eine App für alles !!! CONOW und Tuya: Alle Geräte im Smart Home vernetzt! 2026-07-13 16:06:48.399072 2026-07-28 14:11:20.810  14.9             66
+1  non-canonical title  Mh-am24tn1Q  pixeledi Tech Hub                                                   Ladybird stops public PRs 2026-06-25 15:07:09.624173 2026-07-09 19:58:01.494  14.2             14
+2  non-canonical title  wcXylETVEiQ  Alles Automatisch              Haus kühlen ohne Klimaanlage  KWL Automation in Home Assistant 2026-07-04 20:08:02.417971 2026-07-16 13:09:58.769  11.7             59
+3  non-canonical title  lrtMm7-qJyc  pixeledi Tech Hub                                          ESP32 C5 starts Matter over Thread 2026-09-07 10:08:01.501299 2026-09-12 15:58:45.852   5.2              3
+4  non-canonical title  btd66ndsUuA            simon42        Wie sauber ist dein Home Assistant wirklich? (HAGHS prüft es selbst) 2026-05-25 21:23:16.628490 2026-05-30 23:24:18.857   5.1             65
+(0.0s)
+===== 36_longest_word_no_hyphen.sql
+       video_id                          channel                                                                                                 title                                         word  len  is_generated
+0   aOVxZRGzab8                         c't 3003                                                                    Weltuntergang feat. Detlef D. Slop  zivilisationsuntergangswahrscheinlichkeiten   43          True
+1   8JeIp7MnrxM                   Spiel und Zeug                                                                    Apples Neuheiten von der WWDC 2026     überwachungsverwaltungsdigitalfunktionen   40          True
+2   wT6QTGGjDNk                T-Flow Smart Home                  🧠 Smart Home Alarmanlage? Alarmo regelt’s! 🛡️ Einfach installieren & geschützt sein!       bewegungsempfindlichkeitsmöglichkeiten   38          True
+3   FoKQpJE9JEY                  Stecker Checker  Steinel EO Sensor: Bewegung, Temperatur, Anzahl Personen - die Revolution der smarten Gebäude ist da       heizungslüftungsklimatisierungsbranche   38          True
+4   72GmQ7VKDT4                       WeLoveTech   Jackery HomePower 2000 Ultra im Check – Modularer Solarspeicher | bis zu 8 kWh & 2800 W PV-Leistung        hochgeschwindigkeitslademöglichkeiten   37          True
+5   7qm76EvUmJk                       WeLoveTech  DOOGEE V40 | Outdoor - Gaming - Smartphone mit 120 Hz Display und 5G | Kurz-Test + Vergleich V40 Pro        speicherkartenerweiterungsmöglichkeit   37          True
+6   NRdrhAtlc-M                      FERNBEDIENT                                                     Was dein Smart Home mit einem Windpark zu tun hat         batterieladezustandsbenachrichtigung   36          True
+7   tftYL2AT8Do                T-Flow Smart Home                                           Ein alter Bekannter verschwindet! HA 2026.8 im Überblick! 🔎         batteriespeicherkombinationsfunktion   36          True
+8   W8SuKFKMgqQ                       WeLoveTech                MOVA LumeGret A4000 Test ⚡ Smarter Solarspeicher mit AI EMS & bis zu 20kWh Erweiterung         systemausgangsleistungskonfiguration   36          True
+9   DtoxEtelEVI                T-Flow Smart Home                          5 GENIALE Home Assistant AUTOMATIONEN die auch DEINEN Alltag REVOLUTIONIEREN          wohnzimmerambientebeleuchtungsszene   35          True
+10  P9hnSmXjhy0  Daniel Klozbücher / IT-ION GmbH                                 Die perfekte Nextcloud Hardware?! Nextcloud auf UGREEN NAS einrichten          detailübertragungsgeschwindigkeiten   35          True
+11  Hpeoiell2QY               SmarthomeAssistent                            Osotek H200 Pro Plus | Test | Kann jetzt Selbstreinigung mit heißem Wasser           heißwasserselbstreinigungsfunktion   34          True
+(0.9s)
+===== 37_biggest_channel_overtake.sql
+  first_day_ahead_for_good  ttn_that_day  suz_that_day   n_rows
+0               2026-10-01        417000        415000  1150827
+(0.0s)

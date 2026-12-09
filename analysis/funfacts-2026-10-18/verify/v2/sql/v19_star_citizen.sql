@@ -1,0 +1,2 @@
+select t.source_phash, count(*) n, count(distinct v.channel_id) ch, count(distinct v.title) titles, min(v.published_at), max(v.published_at), sum(v.was_livestream::int) live, any_value(v.title) from thumbnail_features t join videos v on v.id=t.video_id group by 1 order by 2 desc limit 8;
+select count(*) filter (where title ilike '%star citizen%') sc from videos v join thumbnail_features t on t.video_id=v.id where t.source_phash='00fb1b1f1868e000';

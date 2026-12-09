@@ -83,8 +83,11 @@ analysis/audit-*/forensics/E-anomaly/data/engagement_ratios.csv
 analysis/audit-*/global/F2-media/data/thumb_pca_coords.csv
 analysis/audit-*/global/D-causal/data/50_correlation_battery.csv
 
-# --- Audit derived caches / large intermediates (keep reports + figures, drop the rest) ---
-analysis
+# --- Regenerated analysis output ---
+analysis/audit-*/figures/simple/
+analysis/audit-*/data-snapshot/cx-cache/
+analysis/woerter-karte/out/
+analysis/woerter-karte/site/tiles/
 
 # --- Build output ---
 *.exe

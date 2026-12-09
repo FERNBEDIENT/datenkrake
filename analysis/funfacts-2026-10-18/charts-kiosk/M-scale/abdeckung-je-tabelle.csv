@@ -1,0 +1,16 @@
+table,label,videos,pct
+music,Musikliste,225,1.6314988035675442
+ad_segments,Werbeabschnitte,618,4.481183380465521
+storyboard,Storyboard,1129,8.186498441012255
+heatmap,Heatmap (meistgesehene Stellen),1457,10.564861141324052
+comment_analysis,Kommentar-Analyse,1818,13.182510332825755
+llm,KI-Analyse,3597,26.082227539699804
+variants,Titel-/Thumbnail-Varianten,6942,50.33717641940396
+transcript,Untertitel,8008,58.0668551954173
+transcript_analysis,Textanalyse,8008,58.0668551954173
+comments,Kommentare,11423,82.8293814806758
+thumb_features,Thumbnail-Merkmale,12491,90.5735624682764
+thumbnails,Thumbnail,12491,90.5735624682764
+description,Beschreibung,12751,92.45884997462113
+titles,Titelverlauf,13791,100.0
+stats,Aufruf-Zählungen,13791,100.0

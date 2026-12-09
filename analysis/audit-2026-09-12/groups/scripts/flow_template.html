@@ -1,0 +1,261 @@
+<title>Creator Comment Flow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one toolbar row, then the flow diagram beside a detail panel that stacks underneath on narrow screens.
+     Single dark theme on purpose: it matches the audit's PNG figures (dk.py palette). */
+  :root {
+    --bg: #1a1a19;
+    --panel: #121211;
+    --ink: #ffffff;
+    --ink2: #c3c2b7;
+    --ink3: #8a8a80;
+    --grid: #33332f;
+    --c0: #3987e5; --c1: #d95926; --c2: #199e70; --c3: #c98500; --c4: #d55181; --c5: #008300;
+    --mono: "IBM Plex Mono", Consolas, "DejaVu Sans Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink2); font-family: var(--sans); font-size: 13px; line-height: 1.45;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+         padding-block: 14px 24px; }
+  h1 { font-family: var(--mono); font-weight: 500; font-size: 17px; color: var(--ink); margin: 0 0 4px; text-wrap: balance; }
+  p.lede { margin: 0 0 12px; max-width: 70ch; color: var(--ink2); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 8px 10px; background: var(--panel);
+             border: 1px solid var(--grid); margin-bottom: 10px; font-family: var(--mono); font-size: 12px; }
+  .toolbar label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .toolbar input[type=range] { width: 120px; accent-color: var(--c0); }
+  .toolbar select, .toolbar input[type=search] { background: var(--bg); color: var(--ink); border: 1px solid var(--grid);
+             font-family: var(--mono); font-size: 12px; padding: 3px 6px; }
+  .toolbar input[type=search] { width: 150px; }
+  .toolbar button { background: var(--bg); color: var(--ink2); border: 1px solid var(--grid); font-family: var(--mono);
+             font-size: 12px; padding: 3px 8px; cursor: pointer; }
+  .toolbar button:hover, .toolbar button:focus-visible { color: var(--ink); border-color: var(--ink3); outline: none; }
+  .toolbar .stat { color: var(--ink3); }
+  .toolbar .stat b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; align-items: start; }
+  @media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); } }
+  .chart { min-width: 0; overflow-x: auto; background: var(--panel); border: 1px solid var(--grid); }
+  svg { display: block; min-width: 760px; width: 100%; height: auto; font-family: var(--mono); }
+  .ribbon { transition: opacity .12s; cursor: pointer; }
+  .bar { cursor: pointer; }
+  .bar.pinned { stroke: var(--ink); stroke-width: 1.5; }
+  .lab { fill: var(--ink2); font-size: 10.5px; pointer-events: none; }
+  .lab tspan.n { fill: var(--ink3); }
+  .lab.hot { fill: var(--ink); }
+  .head { fill: var(--ink); font-size: 11.5px; }
+  .dim .ribbon { opacity: .05 !important; }
+  .dim .ribbon.hot { opacity: .85 !important; }
+  .dim .bar { opacity: .25; }
+  .dim .bar.hot { opacity: 1; }
+  .dim .lab { opacity: .35; }
+  .dim .lab.hot { opacity: 1; }
+  .panel { background: var(--panel); border: 1px solid var(--grid); padding: 10px 12px; font-family: var(--mono); font-size: 12px; min-width: 0; }
+  .panel h2 { font-size: 13px; font-weight: 500; color: var(--ink); margin: 0 0 6px; }
+  .panel .sub { color: var(--ink3); margin: 0 0 10px; }
+  .panel h3 { font-size: 11px; font-weight: 500; color: var(--ink3); text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 4px; }
+  .panel table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .panel td { padding: 1px 4px 1px 0; vertical-align: top; }
+  .panel td.num { text-align: right; color: var(--ink); white-space: nowrap; }
+  .panel td.sw { width: 8px; padding-right: 6px; }
+  .panel td.sw i { display: inline-block; width: 8px; height: 8px; }
+  .panel .empty { color: var(--ink3); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--mono); font-size: 11px; color: var(--ink3); margin: 8px 0 0; }
+  .legend i { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 5px; }
+  .foot { font-family: var(--mono); font-size: 10.5px; color: var(--ink3); margin-top: 10px; white-space: pre-wrap; }
+  #tip { position: fixed; z-index: 20; pointer-events: none; background: var(--bg); color: var(--ink2); border: 1px solid var(--ink3);
+         padding: 6px 8px; font-family: var(--mono); font-size: 11.5px; line-height: 1.4; max-width: 280px; }
+  #tip b { color: var(--ink); font-weight: 500; }
+  #tip[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .ribbon { transition: none; } }
+</style>
+
+<h1>Creator Comment Flow</h1>
+<p class="lede">Which tracked creators leave comments on other tracked channels, and who receives them. Writers on the left, channels commented on at the right; ribbon width is the number of comments. Hover a ribbon or a bar, click a bar to pin it.</p>
+
+<div class="toolbar">
+  <label for="minc">min comments per pair <input id="minc" type="range" min="1" max="50" value="1"> <b id="mincv">1</b></label>
+  <label for="scale">width <select id="scale"><option value="linear">linear (true)</option><option value="sqrt">sqrt (small pairs visible)</option></select></label>
+  <label for="sort">order <select id="sort"><option value="count">by comments</option><option value="community">by community, then comments</option></select></label>
+  <label for="find">find <input id="find" type="search" placeholder="channel"></label>
+  <button id="clear" type="button">clear selection</button>
+  <span class="stat">showing <b id="stPairs">0</b> pairs, <b id="stComments">0</b> comments</span>
+</div>
+
+<div class="main">
+  <div class="chart"><svg id="flow" viewBox="0 0 980 940" role="img" aria-label="Flow of creator comments between tracked channels"></svg></div>
+  <aside class="panel" id="panel"><h2>Select a channel</h2><p class="sub">Hover or click a bar to list every pair it is part of.</p></aside>
+</div>
+<div class="legend" id="legend"></div>
+<div class="foot" id="foot"></div>
+<div id="tip" hidden></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const SERIES = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#008300', '#9085e9', '#e66767'];
+  const COMM_NAME = D.community_names || {};
+  const comm = {}; D.nodes.forEach(n => comm[n.slug] = n.community);
+  const col = s => SERIES[comm[s] % SERIES.length];
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('flow');
+  const tip = document.getElementById('tip');
+  const panel = document.getElementById('panel');
+  const W = 980, H = 940, TOP = 30, BOT = 10, X0 = 215, X1 = 745, BW = 14, LABEL_GAP = 8, MIN_H = 12.5, GAP = 3;
+  let pinned = null, hover = null;
+
+  const ctl = {
+    minc: document.getElementById('minc'), scale: document.getElementById('scale'),
+    sort: document.getElementById('sort'), find: document.getElementById('find'),
+  };
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function fmt(n) { return n.toLocaleString('de-DE'); }
+
+  function compute() {
+    const minc = +ctl.minc.value;
+    const sqrt = ctl.scale.value === 'sqrt';
+    const edges = D.edges.filter(e => e.c >= minc).map(e => ({ ...e, u: sqrt ? Math.sqrt(e.c) : e.c }));
+    const wTot = {}, rTot = {}, wCnt = {}, rCnt = {}, wU = {}, rU = {};
+    edges.forEach(e => {
+      wTot[e.s] = (wTot[e.s] || 0) + e.c; rTot[e.t] = (rTot[e.t] || 0) + e.c;
+      wU[e.s] = (wU[e.s] || 0) + e.u; rU[e.t] = (rU[e.t] || 0) + e.u;
+      wCnt[e.s] = (wCnt[e.s] || 0) + 1; rCnt[e.t] = (rCnt[e.t] || 0) + 1;
+    });
+    const byComm = ctl.sort.value === 'community';
+    const order = tot => Object.keys(tot).sort((a, b) =>
+      (byComm && comm[a] !== comm[b]) ? comm[a] - comm[b] : tot[b] - tot[a] || a.localeCompare(b));
+    const L = layout(order(wTot), wU), R = layout(order(rTot), rU);
+    return { edges, wTot, rTot, wCnt, rCnt, L, R };
+  }
+
+  function layout(keys, units) {
+    const n = keys.length, usable = H - TOP - BOT - GAP * (n - 1);
+    const sum = keys.reduce((a, k) => a + units[k], 0);
+    let h = keys.map(k => Math.max(units[k] / sum * usable, MIN_H));
+    const hs = h.reduce((a, b) => a + b, 0); h = h.map(x => x / hs * usable);
+    const out = {}; let y = TOP;
+    keys.forEach((k, i) => { out[k] = { y0: y, y1: y + h[i], per: h[i] / units[k], idx: i }; y += h[i] + GAP; });
+    return out;
+  }
+
+  function render() {
+    const S = compute(); window.__S = S;
+    svg.innerHTML = '';
+    const gR = el('g', { id: 'ribbons' }, svg), gB = el('g', { id: 'bars' }, svg), gL = el('g', { id: 'labels' }, svg);
+    el('text', { x: X0 + BW / 2, y: 18, class: 'head', 'text-anchor': 'middle' }, svg).textContent = 'writes comments on …';
+    el('text', { x: X1 + BW / 2, y: 18, class: 'head', 'text-anchor': 'middle' }, svg).textContent = '… other tracked channels';
+
+    // slot allocation: outgoing by target position, incoming by source position
+    const cur = {}, curR = {};
+    for (const k in S.L) cur[k] = S.L[k].y0;
+    for (const k in S.R) curR[k] = S.R[k].y0;
+    const byL = [...S.edges].sort((a, b) => S.L[a.s].idx - S.L[b.s].idx || S.R[a.t].idx - S.R[b.t].idx);
+    byL.forEach(e => { const w = e.u * S.L[e.s].per; e.a0 = cur[e.s]; e.a1 = cur[e.s] + w; cur[e.s] += w; });
+    const byR = [...S.edges].sort((a, b) => S.R[a.t].idx - S.R[b.t].idx || S.L[a.s].idx - S.L[b.s].idx);
+    byR.forEach(e => { const w = e.u * S.R[e.t].per; e.b0 = curR[e.t]; e.b1 = curR[e.t] + w; curR[e.t] += w; });
+
+    const x0 = X0 + BW, x1 = X1, cx0 = x0 + 0.45 * (x1 - x0), cx1 = x1 - 0.45 * (x1 - x0);
+    [...S.edges].sort((a, b) => a.c - b.c).forEach(e => {
+      const a0 = e.a0, a1 = Math.max(e.a1, e.a0 + 0.6), b0 = e.b0, b1 = Math.max(e.b1, e.b0 + 0.6);
+      const d = `M${x0},${a0}C${cx0},${a0} ${cx1},${b0} ${x1},${b0}L${x1},${b1}C${cx1},${b1} ${cx0},${a1} ${x0},${a1}Z`;
+      const p = el('path', { d, fill: col(e.s), class: 'ribbon', opacity: e.c < 3 ? 0.3 : e.c < 20 ? 0.5 : 0.7,
+                             'data-s': e.s, 'data-t': e.t }, gR);
+      p.addEventListener('mousemove', ev => showTip(ev, `<b>${e.s}</b> → <b>${e.t}</b><br>${fmt(e.c)} comments on ${fmt(e.v)} videos, ${fmt(e.r)} of them replies`));
+      p.addEventListener('mouseenter', () => setHover({ edge: e }));
+      p.addEventListener('mouseleave', () => { hideTip(); setHover(null); });
+    });
+
+    const bar = (k, side, pos, tot, cnt) => {
+      const x = side === 'L' ? X0 : X1;
+      const r = el('rect', { x, y: pos.y0, width: BW, height: pos.y1 - pos.y0, fill: col(k), class: 'bar',
+                             'data-k': k, 'data-side': side }, gB);
+      const t = el('text', { x: side === 'L' ? X0 - LABEL_GAP : X1 + BW + LABEL_GAP, y: (pos.y0 + pos.y1) / 2,
+                             class: 'lab', 'data-k': k, 'dominant-baseline': 'middle',
+                             'text-anchor': side === 'L' ? 'end' : 'start' }, gL);
+      if (side === 'L') { t.innerHTML = `${k} <tspan class="n">${fmt(tot)}</tspan>`; }
+      else { t.innerHTML = `<tspan class="n">${fmt(tot)}</tspan> ${k}`; }
+      const other = side === 'L' ? S.rTot[k] : S.wTot[k];
+      const otherCnt = side === 'L' ? S.rCnt[k] : S.wCnt[k];
+      const msg = side === 'L'
+        ? `<b>${k}</b><br>writes ${fmt(tot)} comments on ${cnt} channels` + (other ? `<br>receives ${fmt(other)} from ${otherCnt} creators` : '<br>receives none')
+        : `<b>${k}</b><br>receives ${fmt(tot)} comments from ${cnt} creators` + (other ? `<br>writes ${fmt(other)} on ${otherCnt} channels` : '<br>writes none');
+      r.addEventListener('mousemove', ev => showTip(ev, msg));
+      r.addEventListener('mouseenter', () => setHover({ node: k }));
+      r.addEventListener('mouseleave', () => { hideTip(); setHover(null); });
+      r.addEventListener('click', ev => { ev.stopPropagation(); pinned = pinned === k ? null : k; apply(); });
+    };
+    for (const k in S.L) bar(k, 'L', S.L[k], S.wTot[k], S.wCnt[k]);
+    for (const k in S.R) bar(k, 'R', S.R[k], S.rTot[k], S.rCnt[k]);
+
+    document.getElementById('stPairs').textContent = fmt(S.edges.length);
+    document.getElementById('stComments').textContent = fmt(S.edges.reduce((a, e) => a + e.c, 0));
+    apply();
+  }
+
+  function setHover(h) { hover = h; apply(); }
+
+  function apply() {
+    const S = window.__S;
+    const sel = hover || (pinned ? { node: pinned } : null) || (ctl.find.value.trim() ? { find: ctl.find.value.trim().toLowerCase() } : null);
+    svg.classList.toggle('dim', !!sel);
+    const hotNode = k => !sel ? false : sel.node ? k === sel.node : sel.edge ? (k === sel.edge.s || k === sel.edge.t) : k.toLowerCase().includes(sel.find);
+    svg.querySelectorAll('.ribbon').forEach(p => {
+      const s = p.dataset.s, t = p.dataset.t;
+      const hot = !sel ? false : sel.edge ? (s === sel.edge.s && t === sel.edge.t) : (hotNode(s) || hotNode(t));
+      p.classList.toggle('hot', hot);
+    });
+    svg.querySelectorAll('.bar').forEach(b => { b.classList.toggle('hot', hotNode(b.dataset.k)); b.classList.toggle('pinned', b.dataset.k === pinned); });
+    svg.querySelectorAll('.lab').forEach(l => l.classList.toggle('hot', hotNode(l.dataset.k)));
+    const focus = (hover && hover.node) || pinned || null;
+    renderPanel(focus, S);
+  }
+
+  function renderPanel(k, S) {
+    if (!k) {
+      panel.innerHTML = '<h2>Select a channel</h2><p class="sub">Hover or click a bar to list every pair it is part of. Pairs below the current minimum are not listed.</p>';
+      return;
+    }
+    const out = S.edges.filter(e => e.s === k).sort((a, b) => b.c - a.c);
+    const inn = S.edges.filter(e => e.t === k).sort((a, b) => b.c - a.c);
+    const row = (name, e) => `<tr><td class="sw"><i style="background:${col(name)}"></i></td><td>${name}</td><td class="num">${fmt(e.c)}</td><td class="num" style="color:var(--ink3)">${fmt(e.v)} vid</td></tr>`;
+    const sum = a => a.reduce((x, e) => x + e.c, 0);
+    panel.innerHTML = `<h2><i style="display:inline-block;width:9px;height:9px;background:${col(k)};margin-right:6px"></i>${k}</h2>
+      <p class="sub">${COMM_NAME[comm[k]] || 'community ' + comm[k]}${pinned === k ? ' · pinned (click bar again to release)' : ''}</p>
+      <h3>writes on (${fmt(sum(out))} comments, ${out.length} channels)</h3>
+      ${out.length ? `<table>${out.map(e => row(e.t, e)).join('')}</table>` : '<div class="empty">none</div>'}
+      <h3>receives from (${fmt(sum(inn))} comments, ${inn.length} creators)</h3>
+      ${inn.length ? `<table>${inn.map(e => row(e.s, e)).join('')}</table>` : '<div class="empty">none</div>'}`;
+  }
+
+  function showTip(ev, html) {
+    tip.innerHTML = html; tip.hidden = false;
+    const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + h > window.innerHeight - 8) y = ev.clientY - h - pad;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+
+  // legend + footer
+  const legend = document.getElementById('legend');
+  const comms = [...new Set(D.nodes.map(n => n.community))].sort();
+  legend.innerHTML = '<span>ribbon colour = commenting channel’s shared-audience community:</span>' +
+    comms.map(c => `<span><i style="background:${SERIES[c % SERIES.length]}"></i>${COMM_NAME[c] || 'community ' + c}</span>`).join('');
+  document.getElementById('foot').textContent = D.foot;
+
+  ['minc'].forEach(id => ctl[id].addEventListener('input', () => { document.getElementById('mincv').textContent = ctl.minc.value; render(); }));
+  ctl.scale.addEventListener('change', render); ctl.sort.addEventListener('change', render);
+  ctl.find.addEventListener('input', apply);
+  document.getElementById('clear').addEventListener('click', () => { pinned = null; ctl.find.value = ''; apply(); });
+  svg.addEventListener('click', () => { if (pinned) { pinned = null; apply(); } });
+  render();
+})();
+</script>
