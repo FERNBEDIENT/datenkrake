@@ -48,17 +48,18 @@ Jede Zahl im Deck kommt aus `deck/data/deck-data.json`. Die Datei schreibt nur
 `scripts/build_deck_data.py`, je Fakt aus einer SQL-Datei in `scripts/sql/`. Danach die Seite
 neu laden; Diagramme rechnen im Browser, es muss nichts neu gebaut werden.
 
-Der finale Snapshot am 12.11.2026, vom Repo-Wurzelverzeichnis aus:
+Der finale Snapshot am 12.11.2026, vom Repo-Wurzelverzeichnis aus. Vorher `VORTRAG_HOST`
+(`benutzer@server`) und `VORTRAG_KEY` (Pfad zum SSH-Schlüssel) setzen:
 
 ```sh
 # 1. Sichtbarkeit der Kiosk-Kanäle frisch aus Prod (SSH auf VM 102)
-ssh -i ~/.ssh/id_colo_ed25519 ubuntu@10.10.10.70 "sudo docker exec datenkrake-postgres-1 psql -U datenkrake -d datenkrake -c \"copy (select k.channel_id, c.title, k.visible, now() as read_at from kiosk_channel_config k join channels c on c.id=k.channel_id order by c.title) to stdout with csv header\"" > talk/vortrag-2026-11-14/scripts/kiosk_channel_config.csv
+ssh -i "$VORTRAG_KEY" "$VORTRAG_HOST" "sudo docker exec datenkrake-postgres-1 psql -U datenkrake -d datenkrake -c \"copy (select k.channel_id, c.title, k.visible, now() as read_at from kiosk_channel_config k join channels c on c.id=k.channel_id order by c.title) to stdout with csv header\"" > talk/vortrag-2026-11-14/scripts/kiosk_channel_config.csv
 # 2. Snapshot aus dem öffentlichen Replikat (Export, DuckDB, Hilfstabellen; 2 bis 3 Minuten)
 .venv-analysis/Scripts/python.exe -I talk/vortrag-2026-11-14/scripts/snapshot.py data/csv-2026-11-12
 # 3. die vier Kommentar-Aggregate aus Prod (nur lesend, nur Aggregate), je Datei:
 mkdir -p data/csv-2026-11-12/prod
 for q in besuch top_kommentar fernbedient_willkommen publikum_muster; do
-  ssh -i ~/.ssh/id_colo_ed25519 ubuntu@10.10.10.70 "sudo docker exec -i -e PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=120s' datenkrake-postgres-1 psql -U datenkrake -d datenkrake -X -q --csv -v ON_ERROR_STOP=1" < talk/vortrag-2026-11-14/scripts/prod_sql/$q.sql > data/csv-2026-11-12/prod/$q.csv
+  ssh -i "$VORTRAG_KEY" "$VORTRAG_HOST" "sudo docker exec -i -e PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=120s' datenkrake-postgres-1 psql -U datenkrake -d datenkrake -X -q --csv -v ON_ERROR_STOP=1" < talk/vortrag-2026-11-14/scripts/prod_sql/$q.sql > data/csv-2026-11-12/prod/$q.csv
 done
 # 4. deck-data.json neu schreiben und mit dem alten Stand vergleichen
 cp talk/vortrag-2026-11-14/deck/data/deck-data.json /tmp/deck-data-vorher.json
