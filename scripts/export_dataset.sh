@@ -14,6 +14,11 @@
 #   DK_SPLIT     split files larger than this, e.g. 1900M for GitHub releases
 #                (default: no splitting)
 #
+# No usernames: comments come without author name and channel id, and @handles
+# in their texts are masked. The sponsor and comment analyses and the networks come
+# through the views of schema "open", which drop the quoted comments and mask
+# handles (migrations 0024-0029).
+#
 # Not exported: kiosk_players, kiosk_scores, kiosk_seen, kiosk_balances (names and
 # scores of people who played at the kiosk), kiosk_channel_config and
 # sponsor_quiz_config (kiosk settings), api_calls (unused), analysis_llm_video (quotes
@@ -32,10 +37,17 @@ TABLES="channels channel_stats channel_posts
 videos video_stats video_titles video_descriptions video_variants
 thumbnails thumbnail_features
 transcripts video_heatmap video_ad_segments video_storyboard video_music
-comments comments_meta comment_labels
-analysis_video analysis_channel analysis_llm_sponsor
-analysis_comments_video analysis_comments_channel analysis_comment_signals
-analysis_network"
+comments_meta comment_labels
+analysis_video analysis_channel analysis_comment_signals"
+# Same rows as on the open endpoint.
+OPEN_VIEWS="analysis_llm_sponsor analysis_comments_video
+analysis_comments_channel analysis_network"
+# The handle pattern of migration 0029: "@" plus a name with at least one letter.
+HANDLE_RE='(^|[^A-Za-z0-9_.@-])@(?=[0-9_.-]*[^0-9_.\-[:space:],;:!?()\[\]{}"'"''"'„“”»«‹›/\\<>*|…+=&#%~^`$])[^[:space:],;:!?()\[\]{}"'"''"'„“”»«‹›/\\<>*|…+=&#%~^`$]*[^[:space:],;:!?()\[\]{}"'"''"'„“”»«‹›/\\<>*|…+=&#%~^`$.-]'
+COMMENTS_SQL="SELECT id, video_id, parent_id, reply_level, author_is_creator, author_is_verified,
+  regexp_replace(text, '$HANDLE_RE', '\1@…', 'g') AS text, like_count, reply_count, is_hearted,
+  published_time_text, rank_snapshot, first_seen_at, last_seen_at, observation_n
+FROM comments"
 
 # Runs a command on the docker host. Over SSH the arguments are re-quoted so they
 # survive the remote shell.
@@ -58,11 +70,14 @@ psql_host() {
 psql_host -c "select now()" | tr -d '\r' > "$OUT/EXPORT_TS.txt"
 echo "export timestamp (db clock): $(cat "$OUT/EXPORT_TS.txt")"
 
-for t in $TABLES; do
-  printf '  %-28s' "$t"
-  psql_host -c "COPY $t TO STDOUT WITH (FORMAT csv, HEADER true)" | gzip -6 > "$OUT/$t.csv.gz"
-  du -h "$OUT/$t.csv.gz" | cut -f1
-done
+copy_out() { # name, query
+  printf '  %-28s' "$1"
+  psql_host -c "COPY ($2) TO STDOUT WITH (FORMAT csv, HEADER true)" | gzip -6 > "$OUT/$1.csv.gz"
+  du -h "$OUT/$1.csv.gz" | cut -f1
+}
+for t in $TABLES; do copy_out "$t" "SELECT * FROM public.$t"; done
+for t in $OPEN_VIEWS; do copy_out "$t" "SELECT * FROM open.$t"; done
+copy_out comments "$COMMENTS_SQL"
 
 if [ -n "$THUMBS" ]; then
   printf '  %-28s' "thumbs.tar"

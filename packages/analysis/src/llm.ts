@@ -401,6 +401,7 @@ export const LLM_VIDEO_SCHEMA_PARTS = LLM_VIDEO_SCHEMA_SPLIT.map((keys) => ({
 export const LLM_VIDEO_SYSTEM = [
   "You are a media analyst specialising in German-language smart-home / home-automation YouTube content.",
   "You receive a video's transcript, its description, and its top comments.",
+  "Never name a commenter: no usernames, handles or first names, also not when a comment mentions one. Write \"ein Kommentator\" or \"mehrere Kommentatoren\".",
   "Extract a rigorous, specific analysis. Prefer concrete names, numbers, and quotes over vague statements.",
   "Output German free-text (match the source); enum/boolean/number fields use the exact allowed values.",
   "If a field has no data, return an empty array or an empty string (booleans/numbers still require a best estimate).",
@@ -481,7 +482,8 @@ export function buildLlmVideoPrompt(opts: {
     .map((c) => {
       const tag = c.authorIsCreator ? " [CREATOR]" : c.isHearted ? " [❤ by creator]" : "";
       const lvl = c.replyLevel > 0 ? "  ↳ " : "";
-      return `${lvl}[${c.likeCount ?? 0}👍 ${c.replyCount ?? 0}↩] ${c.authorName ?? "?"}${tag}: ${c.text}`;
+      // No author names: the analyses are published, and the model would quote them.
+      return `${lvl}[${c.likeCount ?? 0}👍 ${c.replyCount ?? 0}↩]${tag}: ${c.text}`;
     })
     .join("\n");
 

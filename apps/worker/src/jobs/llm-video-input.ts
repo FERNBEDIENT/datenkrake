@@ -1,5 +1,5 @@
-import { createDb, transcripts, videoDescriptions, videoTitles, comments, eq, desc } from "@datenkrake/db";
-import { buildLlmVideoPrompt, formatTimedTranscript, type LlmCommentInput } from "@datenkrake/analysis";
+import { createDb, transcripts, videoDescriptions, videoTitles, comments, eq, desc, and, sql } from "@datenkrake/db";
+import { buildLlmVideoPrompt, commenterMasker, formatTimedTranscript, type LlmCommentInput, type NameMasker } from "@datenkrake/analysis";
 
 type Segment = { text: string; start: number; duration: number };
 
@@ -44,4 +44,20 @@ export async function loadLlmVideoPrompt(db: ReturnType<typeof createDb>, videoI
 
   if (!transcript && commentInput.length === 0 && !description) return null;
   return buildLlmVideoPrompt({ title, description, transcript, transcriptNote, comments: commentInput });
+}
+
+/**
+ * The masker for one video's LLM result: the names of everyone who commented,
+ * except the creator, with the video's own words exempt from bare matches.
+ */
+export async function loadCommenterMasker(db: ReturnType<typeof createDb>, videoId: string): Promise<NameMasker> {
+  const authors = await db
+    .selectDistinct({ name: comments.authorName })
+    .from(comments)
+    .where(and(eq(comments.videoId, videoId), sql`${comments.authorIsCreator} IS NOT TRUE`));
+  const title = (await db.select({ t: videoTitles.title }).from(videoTitles).where(eq(videoTitles.videoId, videoId))).map((r) => r.t);
+  const descs = (await db.select({ d: videoDescriptions.description }).from(videoDescriptions).where(eq(videoDescriptions.videoId, videoId))).map((r) => r.d);
+  const tr = (await db.select({ s: transcripts.segments }).from(transcripts).where(eq(transcripts.videoId, videoId)).limit(1))[0];
+  const spoken = Array.isArray(tr?.s) ? (tr.s as Segment[]).map((x) => x.text).join(" ") : "";
+  return commenterMasker(authors.map((a) => a.name), [...title, ...descs, spoken].join("\n"));
 }

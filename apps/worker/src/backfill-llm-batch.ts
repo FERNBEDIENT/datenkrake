@@ -25,9 +25,9 @@
 import { readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 import { createDb, analysisLlmVideo, sql } from "@datenkrake/db";
-import { LLM_VIDEO_SYSTEM, LLM_VIDEO_SCHEMA_PARTS } from "@datenkrake/analysis";
+import { LLM_VIDEO_SYSTEM, LLM_VIDEO_SCHEMA_PARTS, maskLlmVideoData } from "@datenkrake/analysis";
 import { env, createLogger, sanitizeForJsonb } from "@datenkrake/shared";
-import { loadLlmVideoPrompt } from "./jobs/llm-video-input.js";
+import { loadCommenterMasker, loadLlmVideoPrompt } from "./jobs/llm-video-input.js";
 
 const log = createLogger("backfill-llm-batch");
 
@@ -139,7 +139,7 @@ async function main(): Promise<void> {
         failed.set(videoId, "missing-part");
         continue;
       }
-      const data = sanitizeForJsonb(Object.assign({}, ...list));
+      const data = maskLlmVideoData(sanitizeForJsonb(Object.assign({}, ...list)), await loadCommenterMasker(db, videoId));
       const model = models.get(videoId)!;
       await db
         .insert(analysisLlmVideo)

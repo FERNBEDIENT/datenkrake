@@ -188,6 +188,7 @@ export const LLM_SPONSOR_SYSTEM = [
   "overallScore is the FINAL verdict on a -10..+10 scale: weigh community reception and trust against skepticism, complaints and quality issues, plus how honestly the creators disclose and frame the brand. -10 = community rejects it / bad sponsor, 0 = genuinely mixed, +10 = strongly embraced / exemplary sponsor. It must be consistent with the other fields.",
   "If there are no comments (or only a handful), the community reception is UNKNOWN — do NOT treat missing community data as negative. Never lower overallScore just because positive signals are absent; with no community evidence set overallScore to 0, overallReception to \"mixed\", and the sentiment split to zeros. Weak ad disclosure alone is a minor factor, not grounds for a strongly negative score.",
   "Ground every community.* field in the COMMENTS only; ground every creator.* field in the videos/descriptions.",
+  "Never name a commenter: no usernames, handles or first names, also not when a comment mentions one.",
   "If a field has no data, return an empty array or empty string; booleans/numbers still require a best estimate.",
   "Do not invent complaints, claims, or products that are not actually present in the provided text. Quote standoutComments verbatim.",
   "community.sentimentSplit are integer percentages that sum to ~100, estimated from the provided comments only.",
@@ -256,7 +257,8 @@ export function buildLlmSponsorPrompt(opts: {
     .join("\n");
 
   const comments = selectSponsorComments(opts.comments, opts.maxComments ?? SPONSOR_MAX_COMMENTS)
-    .map((c, i) => `[#${i}] [${c.likes ?? 0}👍] ${c.author ?? "?"}${c.channelTitle ? ` @${c.channelTitle}` : ""}: ${c.text}`)
+    // No author names: the profiles are published, and the model would quote them.
+    .map((c, i) => `[#${i}] [${c.likes ?? 0}👍]${c.channelTitle ? ` @${c.channelTitle}` : ""}: ${c.text}`)
     .join("\n");
 
   return [

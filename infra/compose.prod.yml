@@ -119,6 +119,17 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  # One-shot: mask commenters' names in the stored LLM video analyses (archives the table first).
+  #   docker compose -f infra/compose.prod.yml --env-file .env run --rm scrub-llm-commenters
+  scrub-llm-commenters:
+    <<: *app
+    restart: "no"
+    profiles: ["tools"]
+    command: ["pnpm", "--filter", "@datenkrake/worker", "exec", "tsx", "src/scrub-llm-commenters.ts"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   web:
     <<: *app
     command: ["pnpm", "--filter", "@datenkrake/web", "start"]

@@ -13,11 +13,13 @@ import {
   LLM_VIDEO_SYSTEM,
   buildLlmVideoPrompt,
   formatTimedTranscript,
+  maskLlmVideoData,
   type LlmVideoAnalysis,
   type LlmCommentInput,
 } from "@datenkrake/analysis";
 import { createLogger, sanitizeForJsonb } from "@datenkrake/shared";
 import Anthropic from "@anthropic-ai/sdk";
+import { loadCommenterMasker } from "./llm-video-input.js";
 
 const log = createLogger("analyze-llm-video");
 
@@ -197,7 +199,7 @@ export async function analyzeLlmVideo(
     return { ok: false, reason: `llm:${String(e)}` };
   }
 
-  const data = sanitizeForJsonb(parsed);
+  const data = maskLlmVideoData(sanitizeForJsonb(parsed), await loadCommenterMasker(db, videoId));
   await db
     .insert(analysisLlmVideo)
     .values({ videoId, model, data })
