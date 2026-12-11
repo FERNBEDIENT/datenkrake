@@ -46,7 +46,7 @@ Die Datenbank ist ohne Anmeldung lesbar:
 
 - SQL: `postgresql://open:open@open.datenkrake.gastspiel.rath.li:5432/datenkrake`
 - HTTP: `https://open.datenkrake.gastspiel.rath.li/api/<tabelle>`
-- Download: Ein Snapshot aller Tabellen als csv.gz hängt an den
+- Download: Ein Snapshot der offenen Tabellen als csv.gz hängt an den
   [Releases](https://github.com/fernbedient/datenkrake/releases)
 
 [OPEN_DATA.md](OPEN_DATA.md) (englisch) beschreibt die Tabellen, die JSON-Spalten

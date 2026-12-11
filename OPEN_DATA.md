@@ -163,7 +163,6 @@ The thumbnail images themselves are not public, only their metadata and features
 |---|---|---|
 | `analysis_video` | video with transcript | language statistics of the transcript: words per minute, fillers, readability (`fleschGerman`), vocabulary, pronouns (du/Sie), calls to action, sponsor mentions, opener/closer, frequent words and phrases |
 | `analysis_channel` | channel | the same, aggregated per channel, plus brand words, style fingerprint, vocabulary growth |
-| `analysis_llm_video` | video (a subset) | summary by an LLM (Claude): `summary`, `topics`, `products`, `brands`, `targetAudience`, `videoTone`, `keyTakeaways`, `notableClaims`, `discounts`, paraphrased comment themes |
 | `analysis_llm_sponsor` | sponsor brand | how creators present the brand and how the community reacts: `summary`, `verdict`, `overallScore`, `creator`, `community`, `promotedProduct` |
 | `analysis_comments_video` | video with comments | comment statistics: count, sentiment, intents (praise, questions, purchase intent, …), frequent words, emojis, unique authors |
 | `analysis_comments_channel` | channel | the same per channel, plus the videos with most praise, critique, questions |
@@ -279,14 +278,6 @@ WHERE h.video_id = '<video id>'
 ORDER BY score DESC LIMIT 5;
 ```
 
-Most common topics in the LLM summaries:
-
-```sql
-SELECT topic, count(*) AS videos
-FROM analysis_llm_video, jsonb_array_elements_text(data->'topics') AS topic
-GROUP BY 1 ORDER BY 2 DESC;
-```
-
 Channels whose audiences overlap most:
 
 ```sql
@@ -317,8 +308,8 @@ ORDER BY overlap DESC LIMIT 20;
   tier. For daily series, group by `date_trunc('day', observed_at)` and take the `max`.
 - **`videos.title` is the current title.** The history and the A/B test versions are in
   `video_titles`.
-- **Not every video has every analysis.** Transcripts, heatmaps, storyboards and the LLM
-  summaries cover a subset (the LLM one about 900 videos).
+- **Not every video has every analysis.** Transcripts, heatmaps and storyboards cover a
+  subset.
 - **The LLM fields are model output,** not checked by hand. `model` says which model wrote it.
 
 ## Limits
@@ -336,3 +327,6 @@ ORDER BY overlap DESC LIMIT 20;
 The comments themselves and anything that identifies the people who wrote them: author names
 and channel ids, comment texts, the commenter network, and the lists of single comments and
 top commenters inside the analyses. The aggregate comment statistics are included.
+
+The LLM summaries per video (`analysis_llm_video`) are not included either, because they quote
+comments word for word.

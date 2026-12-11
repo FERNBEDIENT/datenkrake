@@ -10,8 +10,9 @@ Anyone can read the insensitive part of the database, without login:
 
 Only the views in schema `open`, created by migration 0024. The role `open` has SELECT on
 those views and nothing else. Left out: `comments`, the `commenters` network, the lists of
-single comments and commenters inside the comment analyses, the kiosk players/scores and the
-dashboard settings. To publish another table, add a view in a new migration, `GRANT SELECT`
+single comments and commenters inside the comment analyses, the LLM summaries per video
+(`analysis_llm_video`, they quote comments; view dropped in migration 0028), the kiosk
+players/scores and the dashboard settings. To publish another table, add a view in a new migration, `GRANT SELECT`
 to `open`, then restart `postgrest` (it can't hear schema reloads on a standby).
 
 A migration that changes the type of or drops a column used by an `open` view fails until it

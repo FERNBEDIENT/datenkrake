@@ -27,7 +27,7 @@ it appeared on YouTube:
 - comments and the names of their authors (the commenters)
 - music credits, and sponsor segments from SponsorBlock, which are licensed
   [CC BY-NC-SA 4.0](https://sponsor.ajay.app/) by SponsorBlock
-- the summaries in `analysis_llm_*`, which are model output
+- the summaries in `analysis_llm_sponsor`, which are model output
 
 We can't grant rights to that content. If you reuse it, the rules that apply are
 the ones for quoting and for research in your country, and YouTube's terms.

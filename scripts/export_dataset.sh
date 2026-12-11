@@ -16,7 +16,8 @@
 #
 # Not exported: kiosk_players, kiosk_scores, kiosk_seen, kiosk_balances (names and
 # scores of people who played at the kiosk), kiosk_channel_config and
-# sponsor_quiz_config (kiosk settings), api_calls (unused).
+# sponsor_quiz_config (kiosk settings), api_calls (unused), analysis_llm_video (quotes
+# comments word for word).
 set -euo pipefail
 # Git Bash would rewrite container paths such as /t into Windows paths.
 export MSYS_NO_PATHCONV=1
@@ -32,7 +33,7 @@ videos video_stats video_titles video_descriptions video_variants
 thumbnails thumbnail_features
 transcripts video_heatmap video_ad_segments video_storyboard video_music
 comments comments_meta comment_labels
-analysis_video analysis_channel analysis_llm_video analysis_llm_sponsor
+analysis_video analysis_channel analysis_llm_sponsor
 analysis_comments_video analysis_comments_channel analysis_comment_signals
 analysis_network"
 
