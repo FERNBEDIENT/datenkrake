@@ -94,3 +94,7 @@ analysis/woerter-karte/site/tiles/
 
 # --- Build output ---
 *.exe
+
+# --- Exports with comment texts: never commit ---
+scratch/docs.jsonl.gz
+scratch/llm-test/
