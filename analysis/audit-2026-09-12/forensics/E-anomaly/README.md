@@ -80,6 +80,10 @@ by a few hundred, not the needle.
 
 ## What was run
 
+`data/author_channel_spread_tail.csv` and `data/dup_exact_cross_channel.csv` are not in
+this repository because they contain commenter ids and comment texts. The scripts below
+write them again from a database that has the comments.
+
 | # | Task (PLAN §2E) | Script | Output |
 |---|---|---|---|
 | 1 | Engagement-ratio outliers | `60_engagement_outliers.py` | `data/engagement_ratios.csv`, `data/engagement_outliers.csv`, `e_engagement_raincloud_likes`, `e_engagement_raincloud_comments` |

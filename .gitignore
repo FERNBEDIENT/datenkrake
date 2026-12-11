@@ -79,6 +79,9 @@ analysis/audit-*/forensics/B-monotonicity/tables/decrements_likes.csv
 analysis/audit-*/forensics/E-anomaly/data/bought_view_candidates.csv
 analysis/audit-*/forensics/E-anomaly/data/dup_near_candidates.csv
 analysis/audit-*/forensics/E-anomaly/data/author_channel_spread.csv
+# comment texts and commenter ids: never commit
+analysis/audit-*/forensics/E-anomaly/data/author_channel_spread_tail.csv
+analysis/audit-*/forensics/E-anomaly/data/dup_exact_cross_channel.csv
 analysis/audit-*/forensics/E-anomaly/data/engagement_ratios.csv
 analysis/audit-*/global/F2-media/data/thumb_pca_coords.csv
 analysis/audit-*/global/D-causal/data/50_correlation_battery.csv
