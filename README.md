@@ -1,106 +1,108 @@
 # Datenkrake
 
-Datenkrake follows 47 German smart-home and tech YouTube channels and records what
-YouTube shows about their videos: view and like counts over time, every title and
-thumbnail (A/B tests included), descriptions, transcripts, comments, sponsor
-positions and the "most replayed" curve. On top of that it runs analyses and serves
-a dashboard and a touch-screen kiosk.
+Die Datenkrake beobachtet 47 deutschsprachige YouTube-Kanäle zu Smart Home und
+Technik und zeichnet auf, was YouTube über ihre Videos anzeigt: Aufrufe und Likes
+im Zeitverlauf, alle Titel und Thumbnails (auch die aus A/B-Tests), Beschreibungen,
+Transkripte, Kommentare, die Position von Werbeblöcken und die „Most replayed“-Kurve.
+Darauf laufen Auswertungen, und es gibt ein Dashboard und einen Kiosk für den
+Touchscreen.
 
-It has been collecting since 25 May 2026: 24,000 videos and 7 million view-count
-observations so far. The code, the data and the analyses are all here.
+Sie sammelt seit dem 25. Mai 2026, bisher 24.000 Videos und 7 Millionen Messwerte
+zu Aufrufzahlen. Code, Daten und Auswertungen liegen alle hier.
 
 <p>
-  <img src="docs/screenshots/kiosk-channel.png" width="32%" alt="Kiosk: channel page with profile and subscriber curve" />
-  <img src="docs/screenshots/kiosk-video.png" width="32%" alt="Kiosk: video page with A/B variants and the most replayed curve" />
-  <img src="docs/screenshots/kiosk-quiz.png" width="32%" alt="Kiosk: the Verbindungen game" />
+  <img src="docs/screenshots/kiosk-channel.png" width="32%" alt="Kiosk: Kanalseite mit Profil und Abonnentenkurve" />
+  <img src="docs/screenshots/kiosk-video.png" width="32%" alt="Kiosk: Videoseite mit A/B-Varianten und „Most replayed“-Kurve" />
+  <img src="docs/screenshots/kiosk-quiz.png" width="32%" alt="Kiosk: das Spiel „Verbindungen“" />
 </p>
 
-The kiosk ran on a touch TV at a convention: a page per channel and video, fun
-facts from the data, and nine games built on it.
+Der Kiosk lief auf einer Convention auf einem Touch-Fernseher: eine Seite pro Kanal
+und pro Video, Fun Facts aus den Daten und neun Spiele, die darauf aufbauen.
 
-## What it records
+## Was aufgezeichnet wird
 
-- **Views, likes and subscribers over time.** New videos are polled every five
-  minutes, older ones hourly to daily.
-- **Titles and thumbnails.** YouTube lets creators test several at once and shows
-  different viewers different versions. Datenkrake asks often enough to see them
-  all and records when each one appeared.
-- **Content.** Descriptions, transcripts, community posts, music credits, the
-  storyboard and the "most replayed" curve.
-- **Sponsor reads.** Their position in the video, from SponsorBlock and from the
-  transcript.
-- **Comments.** Up to 500 per video, with a label for what each one is about.
+- **Aufrufe, Likes und Abonnenten im Zeitverlauf.** Neue Videos werden alle fünf
+  Minuten abgefragt, ältere stündlich bis täglich.
+- **Titel und Thumbnails.** Auf YouTube können Kanäle mehrere Varianten gleichzeitig
+  testen, verschiedene Zuschauer sehen dann verschiedene Fassungen. Die Datenkrake
+  fragt oft genug ab, um alle zu erwischen, und hält fest, wann welche aufgetaucht ist.
+- **Inhalte.** Beschreibungen, Transkripte, Community-Beiträge, Musikangaben, das
+  Storyboard und die „Most replayed“-Kurve.
+- **Werbeblöcke.** Ihre Position im Video, aus SponsorBlock und aus dem Transkript.
+- **Kommentare.** Bis zu 500 pro Video, jeweils mit einem Label, worum es darin geht.
 
-![Dashboard: the latest title and thumbnail changes](docs/screenshots/changes.png)
+![Dashboard: die neuesten Änderungen an Titeln und Thumbnails](docs/screenshots/changes.png)
 
-The analyses on top: language statistics per video and channel (speaking rate,
-vocabulary, filler words), LLM summaries with products and brands, comment
-statistics, and graphs of shared audiences and of words that appear together.
+Dazu kommen die Auswertungen: Sprachstatistiken pro Video und Kanal (Sprechtempo,
+Wortschatz, Füllwörter), LLM-Zusammenfassungen mit Produkten und Marken,
+Kommentarstatistiken sowie Graphen, die zeigen, welche Kanäle sich ihr Publikum
+teilen und welche Wörter zusammen vorkommen.
 
-![Word map: words from titles, transcripts and comments, linked when they appear together](docs/screenshots/keyword-map.png)
+![Wortkarte: Wörter aus Titeln, Transkripten und Kommentaren, verbunden, wenn sie zusammen vorkommen](docs/screenshots/keyword-map.png)
 
-## Data
+## Daten
 
-The database is open to read, without sign-up:
+Die Datenbank ist ohne Anmeldung lesbar:
 
 - SQL: `postgresql://open:open@open.datenkrake.gastspiel.rath.li:5432/datenkrake`
-- HTTP: `https://open.datenkrake.gastspiel.rath.li/api/<table>`
-- Download: a snapshot of every table as csv.gz is attached to the
-  [releases](https://github.com/fernbedient/datenkrake/releases)
+- HTTP: `https://open.datenkrake.gastspiel.rath.li/api/<tabelle>`
+- Download: Ein Snapshot aller Tabellen als csv.gz hängt an den
+  [Releases](https://github.com/fernbedient/datenkrake/releases)
 
-[OPEN_DATA.md](OPEN_DATA.md) describes the tables, the JSON columns and the things
-to know before you trust a number (for example the change in how YouTube counts
-views on 24 August 2026).
+[OPEN_DATA.md](OPEN_DATA.md) (englisch) beschreibt die Tabellen, die JSON-Spalten
+und was man wissen muss, bevor man einer Zahl vertraut (zum Beispiel, dass YouTube
+seit dem 24. August 2026 Aufrufe anders zählt).
 
-To make your own snapshot of a Datenkrake database, comments and thumbnail images
-included, run `scripts/export_dataset.sh`. `scripts/load_snapshot_local.py` loads a
-snapshot into a local database.
+Einen eigenen Snapshot einer Datenkrake-Datenbank, samt Kommentaren und
+Thumbnail-Bildern, erstellt `scripts/export_dataset.sh`.
+`scripts/load_snapshot_local.py` lädt einen Snapshot in eine lokale Datenbank.
 
-## What is where
+## Was liegt wo
 
-| Folder | Content |
+| Ordner | Inhalt |
 |---|---|
-| `apps/worker` | the collector: BullMQ jobs that poll YouTube and compute the analyses |
-| `apps/api` | Fastify API on top of the database |
-| `apps/web` | Next.js dashboard and the kiosk (`/kiosk`) |
-| `packages/db` | Drizzle schema and migrations |
-| `packages/yt` | YouTube client (InnerTube, no API key needed) |
-| `packages/analysis`, `packages/shared` | text analysis and shared helpers |
-| `kiosk-electron` | fullscreen shell for the kiosk TV, with QR login and DMX lights |
-| `infra` | Docker Compose files, nginx configs, Grafana and Prometheus, the open data endpoint |
-| `analysis` | the September 2026 audit of the whole database, the fun-facts run, plots and the word map |
-| `talk` | the talk from 14 November 2026: deck, notes, chart plugin for ONLYOFFICE |
-| `legacy`, `scratch` | the first Python prototype and experiments |
+| `apps/worker` | der Sammler: BullMQ-Jobs, die YouTube abfragen und die Auswertungen berechnen |
+| `apps/api` | Fastify-API auf der Datenbank |
+| `apps/web` | Next.js-Dashboard und der Kiosk (`/kiosk`) |
+| `packages/db` | Drizzle-Schema und Migrationen |
+| `packages/yt` | YouTube-Client (InnerTube, kein API-Schlüssel nötig) |
+| `packages/analysis`, `packages/shared` | Textanalyse und gemeinsame Hilfsfunktionen |
+| `kiosk-electron` | Vollbild-Hülle für den Kiosk-Fernseher, mit QR-Login und DMX-Licht |
+| `infra` | Docker-Compose-Dateien, nginx-Konfigurationen, Grafana und Prometheus, der öffentliche Datenzugang |
+| `analysis` | das Audit der gesamten Datenbank vom September 2026, der Fun-Facts-Lauf, Diagramme und die Wortkarte |
+| `talk` | der Vortrag vom 14. November 2026: Folien, Notizen, Diagramm-Plugin für ONLYOFFICE |
+| `legacy`, `scratch` | der erste Python-Prototyp und Experimente |
 
-![Dashboard: the tracked channels](docs/screenshots/dashboard.png)
+![Dashboard: die beobachteten Kanäle](docs/screenshots/dashboard.png)
 
-## Running it locally
+## Lokal starten
 
-You need Node 22, pnpm 9 and Docker.
+Du brauchst Node 22, pnpm 9 und Docker.
 
 ```sh
 pnpm install
 cp .env.example .env
-pnpm dev:db          # Postgres on 5433, Redis on 6380
+pnpm dev:db          # Postgres auf 5433, Redis auf 6380
 pnpm db:migrate
-pnpm dev:worker      # starts collecting
+pnpm dev:worker      # fängt an zu sammeln
 pnpm dev:api         # http://localhost:3011
 pnpm dev:web         # http://localhost:3010
 ```
 
-The worker needs no YouTube API key. To start from our data instead of an empty
-database, download a snapshot from the releases and load it:
+Der Worker braucht keinen YouTube-API-Schlüssel. Wenn du mit unseren Daten statt mit
+einer leeren Datenbank anfangen willst, lade einen Snapshot aus den Releases herunter
+und spiele ihn ein:
 
 ```sh
-python scripts/load_snapshot_local.py <folder with the csv.gz files>
+python scripts/load_snapshot_local.py <Ordner mit den csv.gz-Dateien>
 ```
 
-[DEPLOY.md](DEPLOY.md) describes the production setup; the host names, addresses
-and logins in it and in `infra/` are ours, so replace them with your own.
+[DEPLOY.md](DEPLOY.md) (englisch) beschreibt die Produktivumgebung. Die Hostnamen,
+Adressen und Logins darin und in `infra/` sind unsere, ersetze sie durch deine eigenen.
 
-## License
+## Lizenz
 
-The code is under the [MIT license](LICENSE). The dataset and our own texts,
-figures and reports are under [CC BY 4.0](LICENSE-DATA.md). Titles, descriptions,
-transcripts, comments and thumbnails remain the work of their authors; see
-LICENSE-DATA.md for what that means when you reuse them.
+Der Code steht unter der [MIT-Lizenz](LICENSE). Der Datensatz und unsere eigenen
+Texte, Abbildungen und Berichte stehen unter [CC BY 4.0](LICENSE-DATA.md). Titel,
+Beschreibungen, Transkripte, Kommentare und Thumbnails bleiben Werke ihrer Urheber.
+Was das für die Weiterverwendung heißt, steht in LICENSE-DATA.md.
