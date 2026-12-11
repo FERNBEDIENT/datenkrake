@@ -24,7 +24,7 @@ it appeared on YouTube:
 - video titles, descriptions and community posts (the channels)
 - transcripts (the channels, or YouTube's automatic captions)
 - thumbnail images and storyboard references (the channels)
-- comments and the names of their authors (the commenters)
+- comments (the commenters)
 - music credits, and sponsor segments from SponsorBlock, which are licensed
   [CC BY-NC-SA 4.0](https://sponsor.ajay.app/) by SponsorBlock
 - the summaries in `analysis_llm_sponsor`, which are model output
@@ -34,9 +34,12 @@ the ones for quoting and for research in your country, and YouTube's terms.
 
 ## Personal data
 
-The comments contain the public names and channel ids of the people who wrote
-them. If you work with them, data protection law applies to you as well (in the EU
-the GDPR). Don't use the data to profile or contact individual commenters.
+The dataset doesn't name commenters. Comments come without author names and
+channel ids, @handles in comment texts are replaced by `@…`, and the analyses
+don't quote single comments or name the people who wrote them. A comment text can
+still say who its author is. If you work with the comments, data protection law
+applies to you as well (in the EU the GDPR). Don't try to identify, profile or
+contact individual commenters.
 
 If you wrote a comment that is in the dataset and want it removed, write to
 hallo@fernbedient.com with the link to the video or your channel.

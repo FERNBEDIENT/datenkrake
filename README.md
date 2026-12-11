@@ -30,6 +30,8 @@ und pro Video, Fun Facts aus den Daten und neun Spiele, die darauf aufbauen.
   Storyboard und die „Most replayed“-Kurve.
 - **Werbeblöcke.** Ihre Position im Video, aus SponsorBlock und aus dem Transkript.
 - **Kommentare.** Bis zu 500 pro Video, jeweils mit einem Label, worum es darin geht.
+  Ohne Namen: Der Datensatz enthält keine Autorennamen und Kanal-IDs, @Handles
+  in Texten und Analysen sind maskiert.
 
 ![Dashboard: die neuesten Änderungen an Titeln und Thumbnails](docs/screenshots/changes.png)
 
