@@ -8,7 +8,7 @@ figures, charts, talk slides, scripts for videos, documentation) are licensed un
 You may copy, share and adapt them for any purpose, including commercially, as long
 as you give credit. A line like this is enough:
 
-> Data: Datenkrake by Linus Rath, CC BY 4.0, https://github.com/fernbedient/datenkrake
+> Data: Datenkrake by Linus Rath and Jan Marienfeldt, CC BY 4.0, https://github.com/fernbedient/datenkrake
 
 The code is under the MIT license, see [LICENSE](LICENSE).
 
