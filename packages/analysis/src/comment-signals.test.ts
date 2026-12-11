@@ -8,7 +8,7 @@ import {
   type CommentSignalCounts,
 } from "./comment-signals.js";
 
-function counts(over: Partial<CommentSignalCounts> & { kinds?: Partial<CommentSignalCounts["kinds"]> } = {}): CommentSignalCounts {
+function counts(over: Partial<Omit<CommentSignalCounts, "kinds">> & { kinds?: Partial<CommentSignalCounts["kinds"]> } = {}): CommentSignalCounts {
   const { kinds, ...rest } = over;
   return {
     labelled: 40,
